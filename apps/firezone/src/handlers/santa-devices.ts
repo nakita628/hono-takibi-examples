@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getSantaDevicesIdRoute, getSantaDevicesRoute } from '../routes'
+import type { getSantaDevicesRoute, getSantaDevicesIdRoute } from '../routes'
 
 export const getSantaDevicesRouteHandler: RouteHandler<typeof getSantaDevicesRoute> = async (c) => {
   throw new Error('Not implemented')

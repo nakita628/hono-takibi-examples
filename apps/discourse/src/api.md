@@ -2958,7 +2958,13 @@ curl https://discourse.example.com/groups/0.json \
 
 ```json
 {
-  "success": "OK"
+  "success": "OK",
+  "flair_url": "string",
+  "flair_type": "icon",
+  "flair_icon": "string",
+  "flair_upload_id": 0,
+  "flair_bg_color": "string",
+  "flair_color": "string"
 }
 ```
 
@@ -2975,6 +2981,20 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |success|string|true|none|none|
+|flair_url|string \| null|true|none|none|
+|flair_type|string \| null|true|none|none|
+|flair_icon|string \| null|true|none|none|
+|flair_upload_id|integer \| null|true|none|none|
+|flair_bg_color|string \| null|true|none|none|
+|flair_color|string \| null|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|flair_type|icon|
+|flair_type|image|
+|flair_type|null|
 
 <aside class="success">
 This operation does not require authentication
@@ -3813,7 +3833,6 @@ curl https://discourse.example.com/notifications.json \
       }
     }
   ],
-  "total_rows_notifications": 0,
   "seen_notification_id": 0,
   "load_more_notifications": "string"
 }
@@ -3846,7 +3865,6 @@ Status Code **200**
 |» » badge_slug|string|false|none|none|
 |» » badge_title|boolean|false|none|none|
 |» » username|string|false|none|none|
-|total_rows_notifications|integer|false|none|none|
 |seen_notification_id|integer|false|none|none|
 |load_more_notifications|string|false|none|none|
 

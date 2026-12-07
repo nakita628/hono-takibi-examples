@@ -4,7 +4,7 @@
 
 The Foreign Exchange API allows you to manage and convert the currencies that are enabled for your integration.
 ## Authentication
-We recommend that you use an API key to connect to the Foreign Exchange API. You can generate an API key in your Customer Area. If you have an Adyen Issuing integration, generate an API key in your Balance Platform Customer Area.
+We recommend that you use an API key to connect to the Foreign Exchange API. You can generate an API key in your [Customer Area](https://ca-test.adyen.com/ca/).
 ### Credential format
 * For the `rates/calculate` endpoint: Generate an API key for the credential with the format **ws@BalancePlatform.[YourBalancePlatform]**.
 
@@ -24,10 +24,10 @@ The Foreign Exchange API supports [versioning](https://docs.adyen.com/developmen
 
 For example:
 
-https://balanceplatform-api-test.adyen.com/fx/v1/rates/calculate
+https://balanceplatform-api-test.adyen.com/fx/api/v1/rates/calculate
 
 ## Going live
-When going live, generate an API key in your [live Customer Area](https://ca-live.adyen.com/ca/). If you have an Adyen Issuing integration, [generate an API key](https://docs.adyen.com/issuing/manage-access/api-credentials-web-service/#generate-api-key) in your [live Balance Platform Customer Area](https://balanceplatform-live.adyen.com/balanceplatform/). You can then use the API key to send requests to `https://balanceplatform-api-test.adyen.com/fx/v1`.
+When going live, generate an API key in your [live Customer Area](https://ca-live.adyen.com/ca/). You can then use the API key to send requests to `https://balanceplatform-api-live.adyen.com/fx/api/v1`.
 
 Base URLs:
 
@@ -194,11 +194,13 @@ Returns the calculated amounts and rates required to convert the currency of a t
   "invalidFields": [
     {
       "name": "exchangeCalculations[0].sourceAmount.currency",
-      "message": "The currency is invalid."
+      "message": "The currency is invalid.",
+      "value": "EURO"
     },
     {
       "name": "exchangeCalculations[0].sourceAmount.value",
-      "message": "The value can't be negative."
+      "message": "The value can't be negative.",
+      "value": "-100"
     }
   ]
 }
@@ -237,8 +239,8 @@ This operation does not require authentication
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|currency|string|true|none|The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes).|
-|value|integer(int64)|true|none|The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).|
+|currency|string|true|none|The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.|
+|value|integer(int64)|true|none|The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).|
 
 <h2 id="tocS_CalculateRateRequest">CalculateRateRequest</h2>
 <!-- backwards compatibility -->
@@ -311,28 +313,7 @@ The request parameters required to calculate an amount in a different currency.
 |type|balanceConversion|
 |type|transfer|
 |type|splitRefund|
-
-<h2 id="tocS_ExchangeSide">ExchangeSide</h2>
-<!-- backwards compatibility -->
-<a id="schemaexchangeside"></a>
-<a id="schema_ExchangeSide"></a>
-<a id="tocSexchangeside"></a>
-<a id="tocsexchangeside"></a>
-
-```json
-"buy"
-```
-
-<h2 id="tocS_RateType">RateType</h2>
-<!-- backwards compatibility -->
-<a id="schemaratetype"></a>
-<a id="schema_RateType"></a>
-<a id="tocSratetype"></a>
-<a id="tocsratetype"></a>
-
-```json
-"splitPayment"
-```
+|type|mcpDirect|
 
 <h2 id="tocS_CalculateRateResponse">CalculateRateResponse</h2>
 <!-- backwards compatibility -->
@@ -418,9 +399,9 @@ The response parameters returned when you calculate an amount in a different cur
   "instance": "string",
   "invalidFields": [
     {
+      "message": "string",
       "name": "string",
-      "value": "string",
-      "message": "string"
+      "value": "string"
     }
   ],
   "requestId": "string",
@@ -445,6 +426,17 @@ Standardized error response following RFC-7807 format
 |title|string|false|none|A short, human-readable summary of the problem type.|
 |type|string|false|none|A URI that identifies the validation error type. It points to human-readable documentation for the problem type.|
 
+<h2 id="tocS_ExchangeSide">ExchangeSide</h2>
+<!-- backwards compatibility -->
+<a id="schemaexchangeside"></a>
+<a id="schema_ExchangeSide"></a>
+<a id="tocSexchangeside"></a>
+<a id="tocsexchangeside"></a>
+
+```json
+"buy"
+```
+
 <h2 id="tocS_InvalidField">InvalidField</h2>
 <!-- backwards compatibility -->
 <a id="schemainvalidfield"></a>
@@ -454,9 +446,9 @@ Standardized error response following RFC-7807 format
 
 ```json
 {
+  "message": "string",
   "name": "string",
-  "value": "string",
-  "message": "string"
+  "value": "string"
 }
 ```
 
@@ -464,6 +456,17 @@ Standardized error response following RFC-7807 format
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|message|string|true|none|Description of the validation error.|
 |name|string|true|none|The field that has an invalid value.|
 |value|string|true|none|The invalid value.|
-|message|string|true|none|Description of the validation error.|
+
+<h2 id="tocS_RateType">RateType</h2>
+<!-- backwards compatibility -->
+<a id="schemaratetype"></a>
+<a id="schema_RateType"></a>
+<a id="tocSratetype"></a>
+<a id="tocsratetype"></a>
+
+```json
+"splitPayment"
+```

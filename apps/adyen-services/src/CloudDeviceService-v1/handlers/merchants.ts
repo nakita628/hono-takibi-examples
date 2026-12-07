@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getMerchantsMerchantAccountConnectedDevicesRoute,
-  getMerchantsMerchantAccountDevicesDeviceIdStatusRoute,
   postMerchantsMerchantAccountDevicesDeviceIdAsyncRoute,
+  getMerchantsMerchantAccountDevicesDeviceIdStatusRoute,
   postMerchantsMerchantAccountDevicesDeviceIdSyncRoute,
 } from '../routes'
 

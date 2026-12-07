@@ -6,6 +6,42 @@ export async function getAccount(options?: ClientRequestOptions) {
   return await parseResponse(client.account.$get(undefined, options))
 }
 
+export async function putBrandingAccountWebsite(
+  args: InferRequestType<typeof client.branding.account.website.$put>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.branding.account.website.$put(args, options))
+}
+
+export async function getBrandingBrand(options?: ClientRequestOptions) {
+  return await parseResponse(client.branding.brand.$get(undefined, options))
+}
+
+export async function postBrandingBrand(
+  args: InferRequestType<typeof client.branding.brand.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.branding.brand.$post(args, options))
+}
+
+export async function postBrandingBrandFetch(
+  args: InferRequestType<(typeof client.branding)['brand-fetch']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.branding['brand-fetch'].$post(args, options))
+}
+
+export async function getBrandingSocialIcons(options?: ClientRequestOptions) {
+  return await parseResponse(client.branding['social-icons'].$get(undefined, options))
+}
+
+export async function postBrandingSocialIcons(
+  args: InferRequestType<(typeof client.branding)['social-icons']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.branding['social-icons'].$post(args, options))
+}
+
 export async function postCorporateGroup(
   args: InferRequestType<typeof client.corporate.group.$post>,
   options?: ClientRequestOptions,
@@ -2214,11 +2250,34 @@ export async function getSmtpStatisticsReports(
   return await parseResponse(client.smtp.statistics.reports.$get(args, options))
 }
 
+export async function postSmtpTemplateConvertHtml(
+  args: InferRequestType<(typeof client.smtp.template)['convert-html']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.smtp.template['convert-html'].$post(args, options))
+}
+
 export async function postSmtpTemplatePreview(
   args: InferRequestType<typeof client.smtp.template.preview.$post>,
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.smtp.template.preview.$post(args, options))
+}
+
+export async function postSmtpTemplateUserTemplates(
+  args: InferRequestType<(typeof client.smtp.template)['user-templates']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.smtp.template['user-templates'].$post(args, options))
+}
+
+export async function putSmtpTemplateUserTemplatesTemplateId(
+  args: InferRequestType<(typeof client.smtp.template)['user-templates'][':templateId']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.smtp.template['user-templates'][':templateId'].$put(args, options),
+  )
 }
 
 export async function getSmtpTemplates(

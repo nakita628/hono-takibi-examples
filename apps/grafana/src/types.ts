@@ -1,306 +1,276 @@
-type Permission = {
-  action?: string | undefined
-  created?: string | undefined
-  scope?: string | undefined
-  updated?: string | undefined
-}
+type Permission = { action?: string; created?: string; scope?: string; updated?: string }
 type RoleDTO = {
   created: string
-  delegatable?: boolean | undefined
+  delegatable?: boolean
   description: string
   displayName: string
-  global?: boolean | undefined
+  global?: boolean
   group: string
-  hidden?: boolean | undefined
-  mapped?: boolean | undefined
+  hidden?: boolean
+  mapped?: boolean
   name: string
-  permissions?: Permission[] | undefined
+  permissions?: Permission[]
   uid: string
   updated: string
   version: bigint
 }
-type ErrorResponseBody = {
-  error?: string | undefined
-  message: string
-  status?: string | undefined
-}
+type ErrorResponseBody = { error?: string; message: string; status?: string }
 type CreateRoleForm = {
-  description?: string | undefined
-  displayName?: string | undefined
-  global?: boolean | undefined
-  group?: string | undefined
-  hidden?: boolean | undefined
-  name?: string | undefined
-  permissions?: Permission[] | undefined
-  uid?: string | undefined
+  description?: string
+  displayName?: string
+  global?: boolean
+  group?: string
+  hidden?: boolean
+  name?: string
+  permissions?: Permission[]
+  uid?: string
 }
-type SuccessResponseBody = { message?: string | undefined }
+type SuccessResponseBody = { message?: string }
 type UpdateRoleCommand = {
   description: string
   displayName: string
-  global?: boolean | undefined
+  global?: boolean
   group: string
-  hidden?: boolean | undefined
-  name?: string | undefined
-  permissions?: Permission[] | undefined
+  hidden?: boolean
+  name?: string
+  permissions?: Permission[]
 }
 type RoleAssignmentsDTO = {
-  role_uid?: string | undefined
-  service_accounts?: bigint[] | undefined
-  teams?: bigint[] | undefined
-  users?: bigint[] | undefined
+  role_uid?: string
+  service_accounts?: bigint[]
+  teams?: bigint[]
+  users?: bigint[]
 }
-type SetRoleAssignmentsCommand = {
-  service_accounts?: bigint[] | undefined
-  teams?: bigint[] | undefined
-  users?: bigint[] | undefined
-}
-type AccessControlStatus = { enabled?: boolean | undefined }
+type SetRoleAssignmentsCommand = { service_accounts?: bigint[]; teams?: bigint[]; users?: bigint[] }
+type AccessControlStatus = { enabled?: boolean }
 type RolesSearchQuery = {
-  includeHidden?: boolean | undefined
-  orgId?: bigint | undefined
-  teamIds?: bigint[] | undefined
-  userIds?: bigint[] | undefined
+  includeHidden?: boolean
+  orgId?: bigint
+  teamIds?: bigint[]
+  userIds?: bigint[]
 }
-type AddTeamRoleCommand = { roleUid?: string | undefined }
-type SetTeamRolesCommand = { includeHidden?: boolean | undefined; roleUids?: string[] | undefined }
-type AddUserRoleCommand = { global?: boolean | undefined; roleUid?: string | undefined }
-type SetUserRolesCommand = {
-  global?: boolean | undefined
-  includeHidden?: boolean | undefined
-  roleUids?: string[] | undefined
-}
+type AddTeamRoleCommand = { roleUid?: string }
+type SetTeamRolesCommand = { includeHidden?: boolean; roleUids?: string[] }
+type AddUserRoleCommand = { global?: boolean; roleUid?: string }
+type SetUserRolesCommand = { global?: boolean; includeHidden?: boolean; roleUids?: string[] }
 type Assignments = {
-  builtInRoles?: boolean | undefined
-  serviceAccounts?: boolean | undefined
-  teams?: boolean | undefined
-  users?: boolean | undefined
+  builtInRoles?: boolean
+  serviceAccounts?: boolean
+  teams?: boolean
+  users?: boolean
 }
-type Description = { assignments?: Assignments | undefined; permissions?: string[] | undefined }
+type Description = { assignments?: Assignments; permissions?: string[] }
 type ResourcePermissionDTO = {
-  actions?: string[] | undefined
-  builtInRole?: string | undefined
-  id?: bigint | undefined
-  isInherited?: boolean | undefined
-  isManaged?: boolean | undefined
-  isServiceAccount?: boolean | undefined
-  permission?: string | undefined
-  roleName?: string | undefined
-  team?: string | undefined
-  teamAvatarUrl?: string | undefined
-  teamId?: bigint | undefined
-  teamUid?: string | undefined
-  userAvatarUrl?: string | undefined
-  userId?: bigint | undefined
-  userLogin?: string | undefined
-  userUid?: string | undefined
+  actions?: string[]
+  builtInRole?: string
+  id?: bigint
+  isInherited?: boolean
+  isManaged?: boolean
+  isServiceAccount?: boolean
+  permission?: string
+  roleName?: string
+  team?: string
+  teamAvatarUrl?: string
+  teamId?: bigint
+  teamUid?: string
+  userAvatarUrl?: string
+  userId?: bigint
+  userLogin?: string
+  userUid?: string
 }
 type SetResourcePermissionCommand = {
-  builtInRole?: string | undefined
-  permission?: string | undefined
-  teamId?: bigint | undefined
-  userId?: bigint | undefined
+  builtInRole?: string
+  permission?: string
+  teamId?: bigint
+  userId?: bigint
 }
-type SetPermissionsCommand = { permissions?: SetResourcePermissionCommand[] | undefined }
-type SetPermissionCommand = { permission?: string | undefined }
+type SetPermissionsCommand = { permissions?: SetResourcePermissionCommand[] }
+type SetPermissionCommand = { permission?: string }
 type Duration = bigint
-type FailedUser = { Error?: string | undefined; Login?: string | undefined }
+type FailedUser = { Error?: string; Login?: string }
 type SyncResult = {
-  Elapsed?: Duration | undefined
-  FailedUsers?: FailedUser[] | undefined
-  MissingUserIds?: bigint[] | undefined
-  Started?: string | undefined
-  UpdatedUserIds?: bigint[] | undefined
+  Elapsed?: Duration
+  FailedUsers?: FailedUser[]
+  MissingUserIds?: bigint[]
+  Started?: string
+  UpdatedUserIds?: bigint[]
 }
 type ActiveSyncStatusDTO = {
-  enabled?: boolean | undefined
-  nextSync?: string | undefined
-  prevSync?: SyncResult | undefined
-  schedule?: string | undefined
+  enabled?: boolean
+  nextSync?: string
+  prevSync?: SyncResult
+  schedule?: string
 }
-type SettingsBag = { [x: string]: { [x: string]: string } }
+type SettingsBag = { [key: string]: { [key: string]: string } }
 type AdminStats = {
-  activeAdmins?: bigint | undefined
-  activeDevices?: bigint | undefined
-  activeEditors?: bigint | undefined
-  activeSessions?: bigint | undefined
-  activeUsers?: bigint | undefined
-  activeViewers?: bigint | undefined
-  admins?: bigint | undefined
-  alerts?: bigint | undefined
-  dailyActiveAdmins?: bigint | undefined
-  dailyActiveEditors?: bigint | undefined
-  dailyActiveSessions?: bigint | undefined
-  dailyActiveUsers?: bigint | undefined
-  dailyActiveViewers?: bigint | undefined
-  dashboards?: bigint | undefined
-  datasources?: bigint | undefined
-  editors?: bigint | undefined
-  monthlyActiveUsers?: bigint | undefined
-  orgs?: bigint | undefined
-  playlists?: bigint | undefined
-  snapshots?: bigint | undefined
-  stars?: bigint | undefined
-  tags?: bigint | undefined
-  users?: bigint | undefined
-  viewers?: bigint | undefined
+  activeAdmins?: bigint
+  activeDevices?: bigint
+  activeEditors?: bigint
+  activeSessions?: bigint
+  activeUsers?: bigint
+  activeViewers?: bigint
+  admins?: bigint
+  alerts?: bigint
+  dailyActiveAdmins?: bigint
+  dailyActiveEditors?: bigint
+  dailyActiveSessions?: bigint
+  dailyActiveUsers?: bigint
+  dailyActiveViewers?: bigint
+  dashboards?: bigint
+  datasources?: bigint
+  editors?: bigint
+  monthlyActiveUsers?: bigint
+  orgs?: bigint
+  playlists?: bigint
+  snapshots?: bigint
+  stars?: bigint
+  tags?: bigint
+  users?: bigint
+  viewers?: bigint
 }
 type Password = string
 type AdminCreateUserForm = {
-  email?: string | undefined
-  login?: string | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  password?: Password | undefined
+  email?: string
+  login?: string
+  name?: string
+  orgId?: bigint
+  password?: Password
 }
-type AdminCreateUserResponse = {
-  id?: bigint | undefined
-  message?: string | undefined
-  uid?: string | undefined
-}
+type AdminCreateUserResponse = { id?: bigint; message?: string; uid?: string }
 type UserToken = {
-  AuthToken?: string | undefined
-  AuthTokenSeen?: boolean | undefined
-  ClientIp?: string | undefined
-  CreatedAt?: bigint | undefined
-  ExternalSessionId?: bigint | undefined
-  Id?: bigint | undefined
-  PrevAuthToken?: string | undefined
-  RevokedAt?: bigint | undefined
-  RotatedAt?: bigint | undefined
-  SeenAt?: bigint | undefined
-  UnhashedToken?: string | undefined
-  UpdatedAt?: bigint | undefined
-  UserAgent?: string | undefined
-  UserId?: bigint | undefined
+  AuthToken?: string
+  AuthTokenSeen?: boolean
+  ClientIp?: string
+  CreatedAt?: bigint
+  ExternalSessionId?: bigint
+  Id?: bigint
+  PrevAuthToken?: string
+  RevokedAt?: bigint
+  RotatedAt?: bigint
+  SeenAt?: bigint
+  UnhashedToken?: string
+  UpdatedAt?: bigint
+  UserAgent?: string
+  UserId?: bigint
 }
-type AdminUpdateUserPasswordForm = { password?: Password | undefined }
-type AdminUpdateUserPermissionsForm = { isGrafanaAdmin?: boolean | undefined }
+type AdminUpdateUserPasswordForm = { password?: Password }
+type AdminUpdateUserPermissionsForm = { isGrafanaAdmin?: boolean }
 type QuotaDTO = {
-  limit?: bigint | undefined
-  org_id?: bigint | undefined
-  target?: string | undefined
-  used?: bigint | undefined
-  user_id?: bigint | undefined
+  limit?: bigint
+  org_id?: bigint
+  target?: string
+  used?: bigint
+  user_id?: bigint
 }
-type UpdateQuotaCmd = { limit?: bigint | undefined; target?: string | undefined }
-type RevokeAuthTokenCmd = { authTokenId?: bigint | undefined }
-type Json = { [x: string]: unknown }
+type UpdateQuotaCmd = { limit?: bigint; target?: string }
+type RevokeAuthTokenCmd = { authTokenId?: bigint }
+type Json = { [key: string]: unknown }
 type Annotation = {
-  alertId?: bigint | undefined
-  alertName?: string | undefined
-  alertUID?: string | undefined
-  avatarUrl?: string | undefined
-  created?: bigint | undefined
-  dashboardId?: bigint | undefined
-  dashboardUID?: string | undefined
-  data?: Json | undefined
-  email?: string | undefined
-  id?: bigint | undefined
-  login?: string | undefined
-  newState?: string | undefined
-  panelId?: bigint | undefined
-  prevState?: string | undefined
-  tags?: string[] | undefined
-  text?: string | undefined
-  time?: bigint | undefined
-  timeEnd?: bigint | undefined
-  updated?: bigint | undefined
-  userId?: bigint | undefined
-  userUID?: string | undefined
+  alertId?: bigint
+  alertName?: string
+  alertUID?: string
+  avatarUrl?: string
+  created?: bigint
+  dashboardId?: bigint
+  dashboardUID?: string
+  data?: Json
+  email?: string
+  id?: bigint
+  login?: string
+  newState?: string
+  panelId?: bigint
+  prevState?: string
+  tags?: string[]
+  text?: string
+  time?: bigint
+  timeEnd?: bigint
+  updated?: bigint
+  userId?: bigint
+  userUID?: string
 }
 type PostAnnotationsCmd = {
-  dashboardId?: bigint | undefined
-  dashboardUID?: string | undefined
-  data?: Json | undefined
-  panelId?: bigint | undefined
-  tags?: string[] | undefined
+  dashboardId?: bigint
+  dashboardUID?: string
+  data?: Json
+  panelId?: bigint
+  tags?: string[]
   text: string
-  time?: bigint | undefined
-  timeEnd?: bigint | undefined
+  time?: bigint
+  timeEnd?: bigint
 }
-type PostGraphiteAnnotationsCmd = {
-  data?: string | undefined
-  tags?: { [x: string]: unknown } | undefined
-  what?: string | undefined
-  when?: bigint | undefined
-}
+type PostGraphiteAnnotationsCmd = { data?: string; tags?: any; what?: string; when?: bigint }
 type MassDeleteAnnotationsCmd = {
-  annotationId?: bigint | undefined
-  dashboardId?: bigint | undefined
-  dashboardUID?: string | undefined
-  panelId?: bigint | undefined
+  annotationId?: bigint
+  dashboardId?: bigint
+  dashboardUID?: string
+  panelId?: bigint
 }
-type TagsDTO = { count?: bigint | undefined; tag?: string | undefined }
-type FindTagsResult = { tags?: TagsDTO[] | undefined }
-type GetAnnotationTagsResponse = { result?: FindTagsResult | undefined }
+type TagsDTO = { count?: bigint; tag?: string }
+type FindTagsResult = { tags?: TagsDTO[] }
+type GetAnnotationTagsResponse = { result?: FindTagsResult }
 type PatchAnnotationsCmd = {
-  data?: Json | undefined
-  id?: bigint | undefined
-  tags?: string[] | undefined
-  text?: string | undefined
-  time?: bigint | undefined
-  timeEnd?: bigint | undefined
+  data?: Json
+  id?: bigint
+  tags?: string[]
+  text?: string
+  time?: bigint
+  timeEnd?: bigint
 }
 type UpdateAnnotationsCmd = {
-  data?: Json | undefined
-  id?: bigint | undefined
-  tags?: string[] | undefined
-  text?: string | undefined
-  time?: bigint | undefined
-  timeEnd?: bigint | undefined
+  data?: Json
+  id?: bigint
+  tags?: string[]
+  text?: string
+  time?: bigint
+  timeEnd?: bigint
 }
 type DeviceDTO = {
-  avatarUrl?: string | undefined
-  clientIp?: string | undefined
-  createdAt?: string | undefined
-  deviceId?: string | undefined
-  lastSeenAt?: string | undefined
-  updatedAt?: string | undefined
-  userAgent?: string | undefined
+  avatarUrl?: string
+  clientIp?: string
+  createdAt?: string
+  deviceId?: string
+  lastSeenAt?: string
+  updatedAt?: string
+  userAgent?: string
 }
 type DeviceSearchHitDTO = {
-  clientIp?: string | undefined
-  createdAt?: string | undefined
-  deviceId?: string | undefined
-  lastSeenAt?: string | undefined
-  updatedAt?: string | undefined
-  userAgent?: string | undefined
+  clientIp?: string
+  createdAt?: string
+  deviceId?: string
+  lastSeenAt?: string
+  updatedAt?: string
+  userAgent?: string
 }
 type SearchDeviceQueryResult = {
-  devices?: DeviceSearchHitDTO[] | undefined
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  totalCount?: bigint | undefined
+  devices?: DeviceSearchHitDTO[]
+  page?: bigint
+  perPage?: bigint
+  totalCount?: bigint
 }
 type CloudMigrationSessionResponseDTO = {
-  created?: string | undefined
-  slug?: string | undefined
-  uid?: string | undefined
-  updated?: string | undefined
+  created?: string
+  slug?: string
+  uid?: string
+  updated?: string
 }
-type CloudMigrationSessionListResponseDTO = {
-  sessions?: CloudMigrationSessionResponseDTO[] | undefined
-}
-type CloudMigrationSessionRequestDTO = { authToken?: string | undefined }
+type CloudMigrationSessionListResponseDTO = { sessions?: CloudMigrationSessionResponseDTO[] }
+type CloudMigrationSessionRequestDTO = { authToken?: string }
 type CreateSnapshotRequestDTO = {
-  resourceTypes?:
-    | (
-        | 'DASHBOARD'
-        | 'DATASOURCE'
-        | 'FOLDER'
-        | 'LIBRARY_ELEMENT'
-        | 'ALERT_RULE'
-        | 'ALERT_RULE_GROUP'
-        | 'CONTACT_POINT'
-        | 'NOTIFICATION_POLICY'
-        | 'NOTIFICATION_TEMPLATE'
-        | 'MUTE_TIMING'
-        | 'PLUGIN'
-      )[]
-    | undefined
+  resourceTypes?: (
+    | 'DASHBOARD'
+    | 'DATASOURCE'
+    | 'FOLDER'
+    | 'LIBRARY_ELEMENT'
+    | 'ALERT_RULE'
+    | 'ALERT_RULE_GROUP'
+    | 'CONTACT_POINT'
+    | 'NOTIFICATION_POLICY'
+    | 'NOTIFICATION_TEMPLATE'
+    | 'MUTE_TIMING'
+    | 'PLUGIN'
+  )[]
 }
-type CreateSnapshotResponseDTO = { uid?: string | undefined }
+type CreateSnapshotResponseDTO = { uid?: string }
 type MigrateDataResponseItemDTO = {
   errorCode?:
     | 'ALERT_RULES_QUOTA_REACHED'
@@ -316,10 +286,9 @@ type MigrateDataResponseItemDTO = {
     | 'UNEXPECTED_STATUS_CODE'
     | 'INTERNAL_SERVICE_ERROR'
     | 'GENERIC_ERROR'
-    | undefined
-  message?: string | undefined
-  name?: string | undefined
-  parentName?: string | undefined
+  message?: string
+  name?: string
+  parentName?: string
   refId: string
   status: 'OK' | 'WARNING' | 'ERROR' | 'PENDING' | 'UNKNOWN'
   type:
@@ -336,16 +305,16 @@ type MigrateDataResponseItemDTO = {
     | 'PLUGIN'
 }
 type SnapshotResourceStats = {
-  statuses?: { [x: string]: bigint } | undefined
-  total?: bigint | undefined
-  types?: { [x: string]: bigint } | undefined
+  statuses?: { [key: string]: bigint }
+  total?: bigint
+  types?: { [key: string]: bigint }
 }
 type GetSnapshotResponseDTO = {
-  created?: string | undefined
-  finished?: string | undefined
-  results?: MigrateDataResponseItemDTO[] | undefined
-  sessionUid?: string | undefined
-  stats?: SnapshotResourceStats | undefined
+  created?: string
+  finished?: string
+  results?: MigrateDataResponseItemDTO[]
+  sessionUid?: string
+  stats?: SnapshotResourceStats
   status?:
     | 'INITIALIZING'
     | 'CREATING'
@@ -357,13 +326,12 @@ type GetSnapshotResponseDTO = {
     | 'CANCELED'
     | 'ERROR'
     | 'UNKNOWN'
-    | undefined
-  uid?: string | undefined
+  uid?: string
 }
 type SnapshotDTO = {
-  created?: string | undefined
-  finished?: string | undefined
-  sessionUid?: string | undefined
+  created?: string
+  finished?: string
+  sessionUid?: string
   status?:
     | 'INITIALIZING'
     | 'CREATING'
@@ -375,26 +343,23 @@ type SnapshotDTO = {
     | 'CANCELED'
     | 'ERROR'
     | 'UNKNOWN'
-    | undefined
-  uid?: string | undefined
+  uid?: string
 }
-type SnapshotListResponseDTO = { snapshots?: SnapshotDTO[] | undefined }
+type SnapshotListResponseDTO = { snapshots?: SnapshotDTO[] }
 type ResourceDependencyDTO = {
-  dependencies?:
-    | (
-        | 'DASHBOARD'
-        | 'DATASOURCE'
-        | 'FOLDER'
-        | 'LIBRARY_ELEMENT'
-        | 'ALERT_RULE'
-        | 'ALERT_RULE_GROUP'
-        | 'CONTACT_POINT'
-        | 'NOTIFICATION_POLICY'
-        | 'NOTIFICATION_TEMPLATE'
-        | 'MUTE_TIMING'
-        | 'PLUGIN'
-      )[]
-    | undefined
+  dependencies?: (
+    | 'DASHBOARD'
+    | 'DATASOURCE'
+    | 'FOLDER'
+    | 'LIBRARY_ELEMENT'
+    | 'ALERT_RULE'
+    | 'ALERT_RULE_GROUP'
+    | 'CONTACT_POINT'
+    | 'NOTIFICATION_POLICY'
+    | 'NOTIFICATION_TEMPLATE'
+    | 'MUTE_TIMING'
+    | 'PLUGIN'
+  )[]
   resourceType?:
     | 'DASHBOARD'
     | 'DATASOURCE'
@@ -407,1532 +372,1360 @@ type ResourceDependencyDTO = {
     | 'NOTIFICATION_TEMPLATE'
     | 'MUTE_TIMING'
     | 'PLUGIN'
-    | undefined
 }
-type ResourceDependenciesResponseDTO = {
-  resourceDependencies?: ResourceDependencyDTO[] | undefined
-}
+type ResourceDependenciesResponseDTO = { resourceDependencies?: ResourceDependencyDTO[] }
 type GetAccessTokenResponseDTO = {
-  createdAt?: string | undefined
-  displayName?: string | undefined
-  expiresAt?: string | undefined
-  firstUsedAt?: string | undefined
-  id?: string | undefined
-  lastUsedAt?: string | undefined
+  createdAt?: string
+  displayName?: string
+  expiresAt?: string
+  firstUsedAt?: string
+  id?: string
+  lastUsedAt?: string
 }
-type CreateAccessTokenResponseDTO = { token?: string | undefined }
-type PrometheusRule = {
-  alert?: string | undefined
-  annotations?: { [x: string]: string } | undefined
-  expr?: string | undefined
-  for?: string | undefined
-  keep_firing_for?: string | undefined
-  labels?: { [x: string]: string } | undefined
-  record?: string | undefined
-}
-type PrometheusRuleGroup = {
-  interval?: Duration | undefined
-  labels?: { [x: string]: string } | undefined
-  limit?: bigint | undefined
-  name?: string | undefined
-  query_offset?: string | undefined
-  rules?: PrometheusRule[] | undefined
-}
-type PrometheusNamespace = { Body?: { [x: string]: PrometheusRuleGroup[] } | undefined }
+type CreateAccessTokenResponseDTO = { token?: string }
+type ConvertPrometheusResponse = { error?: string; errorType?: string; status?: string }
 type PublicError = {
-  extra?: { [x: string]: { [x: string]: unknown } } | undefined
-  message?: string | undefined
-  messageId?: string | undefined
-  statusCode?: bigint | undefined
+  extra?: { [key: string]: any }
+  message?: string
+  messageId?: string
+  statusCode?: bigint
 }
-type ForbiddenError = { body?: PublicError | undefined }
-type NotFound = { [x: string]: unknown }
-type ConvertPrometheusResponse = {
-  error?: string | undefined
-  errorType?: string | undefined
-  status?: string | undefined
-}
+type ForbiddenError = { body?: PublicError }
 type DashboardSnapshotDTO = {
-  created?: string | undefined
-  expires?: string | undefined
-  external?: boolean | undefined
-  externalUrl?: string | undefined
-  key?: string | undefined
-  name?: string | undefined
-  updated?: string | undefined
+  created?: string
+  expires?: string
+  external?: boolean
+  externalUrl?: string
+  key?: string
+  name?: string
+  updated?: string
 }
 type SaveDashboardCommand = {
-  UpdatedAt?: string | undefined
-  dashboard?: Json | undefined
-  folderId?: bigint | undefined
-  folderUid?: string | undefined
-  isFolder?: boolean | undefined
-  message?: string | undefined
-  overwrite?: boolean | undefined
-  userId?: bigint | undefined
+  UpdatedAt?: string
+  dashboard?: Json
+  folderId?: bigint
+  folderUid?: string
+  isFolder?: boolean
+  message?: string
+  overwrite?: boolean
+  userId?: bigint
 }
-type AnnotationActions = {
-  canAdd?: boolean | undefined
-  canDelete?: boolean | undefined
-  canEdit?: boolean | undefined
-}
-type AnnotationPermission = { dashboard?: AnnotationActions | undefined }
+type AnnotationActions = { canAdd?: boolean; canDelete?: boolean; canEdit?: boolean }
+type AnnotationPermission = { dashboard?: AnnotationActions }
 type DashboardMeta = {
-  annotationsPermissions?: AnnotationPermission | undefined
-  apiVersion?: string | undefined
-  canAdmin?: boolean | undefined
-  canDelete?: boolean | undefined
-  canEdit?: boolean | undefined
-  canSave?: boolean | undefined
-  canStar?: boolean | undefined
-  created?: string | undefined
-  createdBy?: string | undefined
-  expires?: string | undefined
-  folderId?: bigint | undefined
-  folderTitle?: string | undefined
-  folderUid?: string | undefined
-  folderUrl?: string | undefined
-  hasAcl?: boolean | undefined
-  isFolder?: boolean | undefined
-  isSnapshot?: boolean | undefined
-  provisioned?: boolean | undefined
-  provisionedExternalId?: string | undefined
-  publicDashboardEnabled?: boolean | undefined
-  slug?: string | undefined
-  type?: string | undefined
-  updated?: string | undefined
-  updatedBy?: string | undefined
-  url?: string | undefined
-  version?: bigint | undefined
+  annotationsPermissions?: AnnotationPermission
+  apiVersion?: string
+  canAdmin?: boolean
+  canDelete?: boolean
+  canEdit?: boolean
+  canSave?: boolean
+  canStar?: boolean
+  created?: string
+  createdBy?: string
+  expires?: string
+  folderId?: bigint
+  folderTitle?: string
+  folderUid?: string
+  folderUrl?: string
+  hasAcl?: boolean
+  isFolder?: boolean
+  isSnapshot?: boolean
+  provisioned?: boolean
+  provisionedExternalId?: string
+  publicDashboardEnabled?: boolean
+  slug?: string
+  type?: string
+  updated?: string
+  updatedBy?: string
+  url?: string
+  version?: bigint
 }
-type GetHomeDashboardResponse = {
-  dashboard?: Json | undefined
-  meta?: DashboardMeta | undefined
-  redirectUri?: string | undefined
+type GetHomeDashboardResponse = { dashboard?: Json; meta?: DashboardMeta } & {
+  redirectUri?: string
 }
-type ImportDashboardInput = {
-  name?: string | undefined
-  pluginId?: string | undefined
-  type?: string | undefined
-  value?: string | undefined
-}
+type ImportDashboardInput = { name?: string; pluginId?: string; type?: string; value?: string }
 type ImportDashboardRequest = {
-  dashboard?: Json | undefined
-  folderId?: bigint | undefined
-  folderUid?: string | undefined
-  inputs?: ImportDashboardInput[] | undefined
-  overwrite?: boolean | undefined
-  path?: string | undefined
-  pluginId?: string | undefined
+  dashboard?: Json
+  folderId?: bigint
+  folderUid?: string
+  inputs?: ImportDashboardInput[]
+  overwrite?: boolean
+  path?: string
+  pluginId?: string
 }
 type ImportDashboardResponse = {
-  dashboardId?: bigint | undefined
-  description?: string | undefined
-  folderId?: bigint | undefined
-  folderUid?: string | undefined
-  imported?: boolean | undefined
-  importedRevision?: bigint | undefined
-  importedUri?: string | undefined
-  importedUrl?: string | undefined
-  path?: string | undefined
-  pluginId?: string | undefined
-  removed?: boolean | undefined
-  revision?: bigint | undefined
-  slug?: string | undefined
-  title?: string | undefined
-  uid?: string | undefined
+  dashboardId?: bigint
+  description?: string
+  folderId?: bigint
+  folderUid?: string
+  imported?: boolean
+  importedRevision?: bigint
+  importedUri?: string
+  importedUrl?: string
+  path?: string
+  pluginId?: string
+  removed?: boolean
+  revision?: bigint
+  slug?: string
+  title?: string
+  uid?: string
 }
 type PublicDashboardListResponse = {
-  accessToken?: string | undefined
-  dashboardUid?: string | undefined
-  isEnabled?: boolean | undefined
-  slug?: string | undefined
-  title?: string | undefined
-  uid?: string | undefined
+  accessToken?: string
+  dashboardUid?: string
+  isEnabled?: boolean
+  slug?: string
+  title?: string
+  uid?: string
 }
 type PublicDashboardListResponseWithPagination = {
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  publicDashboards?: PublicDashboardListResponse[] | undefined
-  totalCount?: bigint | undefined
+  page?: bigint
+  perPage?: bigint
+  publicDashboards?: PublicDashboardListResponse[]
+  totalCount?: bigint
 }
 type PublicError2 = {
-  extra?: { [x: string]: { [x: string]: unknown } } | undefined
-  message?: string | undefined
+  extra?: { [key: string]: any }
+  message?: string
   messageId: string
   statusCode: bigint
 }
-type DashboardTagCloudItem = { count?: bigint | undefined; term?: string | undefined }
-type EmailDTO = { recipient?: string | undefined; uid?: string | undefined }
+type DashboardTagCloudItem = { count?: bigint; term?: string }
+type EmailDTO = { recipient?: string; uid?: string }
 type ShareType = string
 type PublicDashboard = {
-  accessToken?: string | undefined
-  annotationsEnabled?: boolean | undefined
-  createdAt?: string | undefined
-  createdBy?: bigint | undefined
-  dashboardUid?: string | undefined
-  isEnabled?: boolean | undefined
-  recipients?: EmailDTO[] | undefined
-  share?: ShareType | undefined
-  timeSelectionEnabled?: boolean | undefined
-  uid?: string | undefined
-  updatedAt?: string | undefined
-  updatedBy?: bigint | undefined
+  accessToken?: string
+  annotationsEnabled?: boolean
+  createdAt?: string
+  createdBy?: bigint
+  dashboardUid?: string
+  isEnabled?: boolean
+  recipients?: EmailDTO[]
+  share?: ShareType
+  timeSelectionEnabled?: boolean
+  uid?: string
+  updatedAt?: string
+  updatedBy?: bigint
 }
 type PublicDashboardDTO = {
-  accessToken?: string | undefined
-  annotationsEnabled?: boolean | undefined
-  isEnabled?: boolean | undefined
-  share?: ShareType | undefined
-  timeSelectionEnabled?: boolean | undefined
-  uid?: string | undefined
+  accessToken?: string
+  annotationsEnabled?: boolean
+  isEnabled?: boolean
+  share?: ShareType
+  timeSelectionEnabled?: boolean
+  uid?: string
 }
-type DashboardFullWithMeta = { dashboard?: Json | undefined; meta?: DashboardMeta | undefined }
+type DashboardFullWithMeta = { dashboard?: Json; meta?: DashboardMeta }
 type DashboardaccessPermissionType = bigint
 type DashboardACLInfoDTO = {
-  created?: string | undefined
-  dashboardId?: bigint | undefined
-  folderId?: bigint | undefined
-  folderUid?: string | undefined
-  inherited?: boolean | undefined
-  isFolder?: boolean | undefined
-  permission?: DashboardaccessPermissionType | undefined
-  permissionName?: string | undefined
-  role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined
-  slug?: string | undefined
-  team?: string | undefined
-  teamAvatarUrl?: string | undefined
-  teamEmail?: string | undefined
-  teamId?: bigint | undefined
-  teamUid?: string | undefined
-  title?: string | undefined
-  uid?: string | undefined
-  updated?: string | undefined
-  url?: string | undefined
-  userAvatarUrl?: string | undefined
-  userEmail?: string | undefined
-  userId?: bigint | undefined
-  userLogin?: string | undefined
-  userUid?: string | undefined
+  created?: string
+  dashboardId?: bigint
+  folderId?: bigint
+  folderUid?: string
+  inherited?: boolean
+  isFolder?: boolean
+  permission?: DashboardaccessPermissionType
+  permissionName?: string
+  role?: 'None' | 'Viewer' | 'Editor' | 'Admin'
+  slug?: string
+  team?: string
+  teamAvatarUrl?: string
+  teamEmail?: string
+  teamId?: bigint
+  teamUid?: string
+  title?: string
+  uid?: string
+  updated?: string
+  url?: string
+  userAvatarUrl?: string
+  userEmail?: string
+  userId?: bigint
+  userLogin?: string
+  userUid?: string
 }
 type DashboardACLUpdateItem = {
-  permission?: DashboardaccessPermissionType | undefined
-  role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined
-  teamId?: bigint | undefined
-  userId?: bigint | undefined
+  permission?: DashboardaccessPermissionType
+  role?: 'None' | 'Viewer' | 'Editor' | 'Admin'
+  teamId?: bigint
+  userId?: bigint
 }
-type UpdateDashboardACLCommand = { items?: DashboardACLUpdateItem[] | undefined }
-type RestoreDashboardVersionCommand = { version?: bigint | undefined }
+type UpdateDashboardACLCommand = { items?: DashboardACLUpdateItem[] }
+type RestoreDashboardVersionCommand = { version?: bigint }
 type DashboardVersionMeta = {
-  created?: string | undefined
-  createdBy?: string | undefined
-  dashboardId?: bigint | undefined
-  data?: Json | undefined
-  id?: bigint | undefined
-  message?: string | undefined
-  parentVersion?: bigint | undefined
-  restoredFrom?: bigint | undefined
-  uid?: string | undefined
-  version?: bigint | undefined
+  created?: string
+  createdBy?: string
+  dashboardId?: bigint
+  data?: Json
+  id?: bigint
+  message?: string
+  parentVersion?: bigint
+  restoredFrom?: bigint
+  uid?: string
+  version?: bigint
 }
-type DashboardVersionResponseMeta = {
-  continueToken?: string | undefined
-  versions?: DashboardVersionMeta[] | undefined
-}
+type DashboardVersionResponseMeta = { continueToken?: string; versions?: DashboardVersionMeta[] }
 type SharedVariableScope = string
 type SharedVariablePromoteRequest = {
-  clusterId?: string | undefined
-  dashboardUIDs?: string[] | undefined
-  folderUID?: string | undefined
-  scope?: SharedVariableScope | undefined
+  clusterId?: string
+  dashboardUIDs?: string[]
+  folderUID?: string
+  scope?: SharedVariableScope
 }
 type SharedVariableDashboardPromoteResult = {
-  dashboardUID?: string | undefined
-  error?: string | undefined
-  skipReason?: string | undefined
-  status?: string | undefined
+  dashboardUID?: string
+  error?: string
+  skipReason?: string
+  status?: string
 }
 type SharedVariablePromoteResult = {
-  clusterId?: string | undefined
-  folderUID?: string | undefined
-  remaining?: bigint | undefined
-  results?: SharedVariableDashboardPromoteResult[] | undefined
-  scope?: SharedVariableScope | undefined
-  variableAction?: string | undefined
-  variableName?: string | undefined
+  clusterId?: string
+  folderUID?: string
+  remaining?: bigint
+  results?: SharedVariableDashboardPromoteResult[]
+  scope?: SharedVariableScope
+  variableAction?: string
+  variableName?: string
 }
 type SharedVariableCluster = {
-  conflictReason?: string | undefined
-  count?: bigint | undefined
-  fingerprint?: string | undefined
-  folderUID?: string | undefined
-  id?: string | undefined
-  kind?: string | undefined
-  name?: string | undefined
-  nameConflict?: boolean | undefined
-  noWritableDashboards?: boolean | undefined
-  promoted?: boolean | undefined
-  scope?: string | undefined
-  spec?: { [x: string]: unknown } | undefined
+  conflictReason?: string
+  count?: bigint
+  fingerprint?: string
+  folderUID?: string
+  id?: string
+  kind?: string
+  name?: string
+  nameConflict?: boolean
+  noWritableDashboards?: boolean
+  promoted?: boolean
+  scope?: string
+  spec?: any
 }
 type SharedVariableClusters = {
-  clusters?: SharedVariableCluster[] | undefined
-  dashboards?: bigint | undefined
-  error?: string | undefined
-  progress?: bigint | undefined
-  scannedAt?: string | undefined
-  startedAt?: string | undefined
-  status?: string | undefined
-  totalClusters?: bigint | undefined
-  truncated?: boolean | undefined
+  clusters?: SharedVariableCluster[]
+  dashboards?: bigint
+  error?: string
+  progress?: bigint
+  scannedAt?: string
+  startedAt?: string
+  status?: string
+  totalClusters?: bigint
+  truncated?: boolean
 }
 type SharedVariableOccurrence = {
-  dashboardUID?: string | undefined
-  folderUID?: string | undefined
-  markedReadOnly?: boolean | undefined
-  skipReason?: string | undefined
-  storedVersion?: string | undefined
-  title?: string | undefined
-  writable?: boolean | undefined
+  dashboardUID?: string
+  folderUID?: string
+  markedReadOnly?: boolean
+  skipReason?: string
+  storedVersion?: string
+  title?: string
+  writable?: boolean
 }
-type SharedVariableOccurrences = {
-  id?: string | undefined
-  occurrences?: SharedVariableOccurrence[] | undefined
-}
-type SharedVariableRescanResult = { status?: string | undefined }
+type SharedVariableOccurrences = { id?: string; occurrences?: SharedVariableOccurrence[] }
+type SharedVariableRescanResult = { status?: string }
 type DsAccess = string
 type DataSourceListItemDTO = {
-  access?: DsAccess | undefined
-  basicAuth?: boolean | undefined
-  database?: string | undefined
-  id?: bigint | undefined
-  isDefault?: boolean | undefined
-  jsonData?: Json | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  readOnly?: boolean | undefined
-  type?: string | undefined
-  typeLogoUrl?: string | undefined
-  typeName?: string | undefined
-  uid?: string | undefined
-  url?: string | undefined
-  user?: string | undefined
+  access?: DsAccess
+  basicAuth?: boolean
+  database?: string
+  id?: bigint
+  isDefault?: boolean
+  jsonData?: Json
+  name?: string
+  orgId?: bigint
+  readOnly?: boolean
+  type?: string
+  typeLogoUrl?: string
+  typeName?: string
+  uid?: string
+  url?: string
+  user?: string
 }
 type DataSourceList = DataSourceListItemDTO[]
 type AddDataSourceCommand = {
-  access?: DsAccess | undefined
-  basicAuth?: boolean | undefined
-  basicAuthUser?: string | undefined
-  database?: string | undefined
-  isDefault?: boolean | undefined
-  jsonData?: Json | undefined
-  name?: string | undefined
-  secureJsonData?: { [x: string]: string } | undefined
-  type?: string | undefined
-  uid?: string | undefined
-  url?: string | undefined
-  user?: string | undefined
-  withCredentials?: boolean | undefined
+  access?: DsAccess
+  basicAuth?: boolean
+  basicAuthUser?: string
+  database?: string
+  isDefault?: boolean
+  jsonData?: Json
+  name?: string
+  secureJsonData?: { [key: string]: string }
+  type?: string
+  uid?: string
+  url?: string
+  user?: string
+  withCredentials?: boolean
 }
-type Metadata = { [x: string]: boolean }
+type Metadata = { [key: string]: boolean }
 type DataSource = {
-  access?: DsAccess | undefined
-  accessControl?: Metadata | undefined
-  basicAuth?: boolean | undefined
-  basicAuthUser?: string | undefined
-  database?: string | undefined
-  id?: bigint | undefined
-  isDefault?: boolean | undefined
-  jsonData?: Json | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  readOnly?: boolean | undefined
-  secureJsonFields?: { [x: string]: boolean } | undefined
-  type?: string | undefined
-  typeLogoUrl?: string | undefined
-  uid?: string | undefined
-  url?: string | undefined
-  user?: string | undefined
-  version?: bigint | undefined
-  withCredentials?: boolean | undefined
+  access?: DsAccess
+  accessControl?: Metadata
+  basicAuth?: boolean
+  basicAuthUser?: string
+  database?: string
+  id?: bigint
+  isDefault?: boolean
+  jsonData?: Json
+  name?: string
+  orgId?: bigint
+  readOnly?: boolean
+  secureJsonFields?: { [key: string]: boolean }
+  type?: string
+  typeLogoUrl?: string
+  uid?: string
+  url?: string
+  user?: string
+  version?: bigint
+  withCredentials?: boolean
 }
 type Transformation = {
-  expression?: string | undefined
-  field?: string | undefined
-  mapValue?: string | undefined
-  type?: 'regex' | 'logfmt' | undefined
+  expression?: string
+  field?: string
+  mapValue?: string
+  type?: 'regex' | 'logfmt'
 }
 type Transformations = Transformation[]
 type CorrelationType = string
 type CorrelationConfig = {
   field: string
-  target: { [x: string]: { [x: string]: unknown } }
-  transformations?: Transformations | undefined
-  type?: CorrelationType | undefined
+  target: { [key: string]: any }
+  transformations?: Transformations
+  type?: CorrelationType
 }
 type Correlation = {
-  config?: CorrelationConfig | undefined
-  description?: string | undefined
-  label?: string | undefined
-  orgId?: bigint | undefined
-  provisioned?: boolean | undefined
-  sourceUID?: string | undefined
-  targetUID?: string | undefined
-  type?: CorrelationType | undefined
-  uid?: string | undefined
+  config?: CorrelationConfig
+  description?: string
+  label?: string
+  orgId?: bigint
+  provisioned?: boolean
+  sourceUID?: string
+  targetUID?: string
+  type?: CorrelationType
+  uid?: string
 }
 type CreateCorrelationCommand = {
-  config?: CorrelationConfig | undefined
-  description?: string | undefined
-  label?: string | undefined
-  provisioned?: boolean | undefined
-  targetUID?: string | undefined
-  type?: CorrelationType | undefined
+  config?: CorrelationConfig
+  description?: string
+  label?: string
+  provisioned?: boolean
+  targetUID?: string
+  type?: CorrelationType
 }
-type CreateCorrelationResponseBody = {
-  message?: string | undefined
-  result?: Correlation | undefined
-}
+type CreateCorrelationResponseBody = { message?: string; result?: Correlation }
 type CorrelationConfigUpdateDTO = {
-  field?: string | undefined
-  target?: { [x: string]: { [x: string]: unknown } } | undefined
-  transformations?: Transformation[] | undefined
+  field?: string
+  target?: { [key: string]: any }
+  transformations?: Transformation[]
 }
 type UpdateCorrelationCommand = {
-  config?: CorrelationConfigUpdateDTO | undefined
-  description?: string | undefined
-  label?: string | undefined
-  type?: CorrelationType | undefined
+  config?: CorrelationConfigUpdateDTO
+  description?: string
+  label?: string
+  type?: CorrelationType
 }
-type UpdateCorrelationResponseBody = {
-  message?: string | undefined
-  result?: Correlation | undefined
-}
+type UpdateCorrelationResponseBody = { message?: string; result?: Correlation }
 type UpdateDataSourceCommand = {
-  access?: DsAccess | undefined
-  basicAuth?: boolean | undefined
-  basicAuthUser?: string | undefined
-  database?: string | undefined
-  isDefault?: boolean | undefined
-  jsonData?: Json | undefined
-  name?: string | undefined
-  secureJsonData?: { [x: string]: string } | undefined
-  type?: string | undefined
-  uid?: string | undefined
-  url?: string | undefined
-  user?: string | undefined
-  version?: bigint | undefined
-  withCredentials?: boolean | undefined
+  access?: DsAccess
+  basicAuth?: boolean
+  basicAuthUser?: string
+  database?: string
+  isDefault?: boolean
+  jsonData?: Json
+  name?: string
+  secureJsonData?: { [key: string]: string }
+  type?: string
+  uid?: string
+  url?: string
+  user?: string
+  version?: bigint
+  withCredentials?: boolean
 }
-type DeleteCorrelationResponseBody = { message?: string | undefined }
-type TeamLBACRule = {
-  rules?: string[] | undefined
-  teamId?: string | undefined
-  teamUid?: string | undefined
-}
-type TeamLBACRules = { rules?: TeamLBACRule[] | undefined }
-type UpdateTeamLBACCommand = { rules?: TeamLBACRule[] | undefined }
+type DeleteCorrelationResponseBody = { message?: string }
+type TeamLBACRule = { rules?: string[]; teamId?: string; teamUid?: string }
+type TeamLBACRules = { rules?: TeamLBACRule[] }
+type UpdateTeamLBACCommand = { rules?: TeamLBACRule[] }
 type CacheConfigResponse = {
-  created?: string | undefined
-  dataSourceID?: bigint | undefined
-  dataSourceUID?: string | undefined
-  defaultTTLMs?: bigint | undefined
-  enabled?: boolean | undefined
-  message?: string | undefined
-  ttlQueriesMs?: bigint | undefined
-  ttlResourcesMs?: bigint | undefined
-  updated?: string | undefined
-  useDefaultTTL?: boolean | undefined
+  created?: string
+  dataSourceID?: bigint
+  dataSourceUID?: string
+  defaultTTLMs?: bigint
+  enabled?: boolean
+  message?: string
+  ttlQueriesMs?: bigint
+  ttlResourcesMs?: bigint
+  updated?: string
+  useDefaultTTL?: boolean
 }
 type CacheConfigSetter = {
-  dataSourceID?: bigint | undefined
-  dataSourceUID?: string | undefined
-  enabled?: boolean | undefined
-  ttlQueriesMs?: bigint | undefined
-  ttlResourcesMs?: bigint | undefined
-  useDefaultTTL?: boolean | undefined
+  dataSourceID?: bigint
+  dataSourceUID?: string
+  enabled?: boolean
+  ttlQueriesMs?: bigint
+  ttlResourcesMs?: bigint
+  useDefaultTTL?: boolean
 }
-type MetricRequest = { debug?: boolean | undefined; from: string; queries: Json[]; to: string }
+type MetricRequest = { debug?: boolean; from: string; queries: Json[]; to: string }
 type Source = string
-type ExplorePanelsState = { [x: string]: unknown }
-type TimeRange = { from?: string | undefined; to?: string | undefined }
+type ExplorePanelsState = any
+type TimeRange = { from?: string; to?: string }
 type SupportedTransformationTypes = string
 type LinkTransformationConfig = {
-  expression?: string | undefined
-  field?: string | undefined
-  mapValue?: string | undefined
-  type?: SupportedTransformationTypes | undefined
+  expression?: string
+  field?: string
+  mapValue?: string
+  type?: SupportedTransformationTypes
 }
 type InternalDataLink = {
-  datasourceName?: string | undefined
-  datasourceUid?: string | undefined
-  panelsState?: ExplorePanelsState | undefined
-  query?: { [x: string]: unknown } | undefined
-  timeRange?: TimeRange | undefined
-  transformations?: LinkTransformationConfig[] | undefined
+  datasourceName?: string
+  datasourceUid?: string
+  panelsState?: ExplorePanelsState
+  query?: any
+  timeRange?: TimeRange
+  transformations?: LinkTransformationConfig[]
 }
-type DataLink = {
-  internal?: InternalDataLink | undefined
-  targetBlank?: boolean | undefined
-  title?: string | undefined
-  url?: string | undefined
-}
-type ValueMapping = { [x: string]: unknown }
+type DataLink = { internal?: InternalDataLink; targetBlank?: boolean; title?: string; url?: string }
+type ValueMapping = { [key: string]: unknown }
 type ValueMappings = ValueMapping[]
 type ConfFloat64 = number
 type ThresholdsMode = string
-type Threshold = {
-  color?: string | undefined
-  state?: string | undefined
-  value?: ConfFloat64 | undefined
-}
-type ThresholdsConfig = { mode?: ThresholdsMode | undefined; steps?: Threshold[] | undefined }
+type Threshold = { color?: string; state?: string; value?: ConfFloat64 }
+type ThresholdsConfig = { mode?: ThresholdsMode; steps?: Threshold[] }
 type EnumFieldConfig = {
-  color?: string[] | undefined
-  description?: string[] | undefined
-  icon?: string[] | undefined
-  text?: string[] | undefined
+  color?: string[]
+  description?: string[]
+  icon?: string[]
+  text?: string[]
 }
-type FieldTypeConfig = { enum?: EnumFieldConfig | undefined }
+type FieldTypeConfig = { enum?: EnumFieldConfig }
 type FieldConfig = {
-  color?: { [x: string]: { [x: string]: unknown } } | undefined
-  custom?: { [x: string]: { [x: string]: unknown } } | undefined
-  decimals?: number | undefined
-  description?: string | undefined
-  displayName?: string | undefined
-  displayNameFromDS?: string | undefined
-  filterable?: boolean | undefined
-  interval?: number | undefined
-  links?: DataLink[] | undefined
-  mappings?: ValueMappings | undefined
-  max?: ConfFloat64 | undefined
-  min?: ConfFloat64 | undefined
-  noValue?: string | undefined
-  path?: string | undefined
-  thresholds?: ThresholdsConfig | undefined
-  type?: FieldTypeConfig | undefined
-  unit?: string | undefined
-  writeable?: boolean | undefined
+  color?: { [key: string]: any }
+  custom?: { [key: string]: any }
+  decimals?: number
+  description?: string
+  displayName?: string
+  displayNameFromDS?: string
+  filterable?: boolean
+  interval?: number
+  links?: DataLink[]
+  mappings?: ValueMappings
+  max?: ConfFloat64
+  min?: ConfFloat64
+  noValue?: string
+  path?: string
+  thresholds?: ThresholdsConfig
+  type?: FieldTypeConfig
+  unit?: string
+  writeable?: boolean
 }
-type FrameLabels = { [x: string]: string }
-type Field = {
-  config?: FieldConfig | undefined
-  labels?: FrameLabels | undefined
-  name?: string | undefined
-}
+type FrameLabels = { [key: string]: string }
+type Field = { config?: FieldConfig; labels?: FrameLabels; name?: string }
+type FrameContinuation = { fields?: bigint[]; fillValue?: number; frameId?: string }
 type DataTopic = string
 type InspectType = bigint
 type NoticeSeverity = bigint
-type Notice = {
-  inspect?: InspectType | undefined
-  link?: string | undefined
-  severity?: NoticeSeverity | undefined
-  text?: string | undefined
-}
+type Notice = { inspect?: InspectType; link?: string; severity?: NoticeSeverity; text?: string }
 type VisType = string
 type QueryStat = {
-  color?: { [x: string]: { [x: string]: unknown } } | undefined
-  custom?: { [x: string]: { [x: string]: unknown } } | undefined
-  decimals?: number | undefined
-  description?: string | undefined
-  displayName?: string | undefined
-  displayNameFromDS?: string | undefined
-  filterable?: boolean | undefined
-  interval?: number | undefined
-  links?: DataLink[] | undefined
-  mappings?: ValueMappings | undefined
-  max?: ConfFloat64 | undefined
-  min?: ConfFloat64 | undefined
-  noValue?: string | undefined
-  path?: string | undefined
-  thresholds?: ThresholdsConfig | undefined
-  type?: FieldTypeConfig | undefined
-  unit?: string | undefined
-  value?: number | undefined
-  writeable?: boolean | undefined
+  color?: { [key: string]: any }
+  custom?: { [key: string]: any }
+  decimals?: number
+  description?: string
+  displayName?: string
+  displayNameFromDS?: string
+  filterable?: boolean
+  interval?: number
+  links?: DataLink[]
+  mappings?: ValueMappings
+  max?: ConfFloat64
+  min?: ConfFloat64
+  noValue?: string
+  path?: string
+  thresholds?: ThresholdsConfig
+  type?: FieldTypeConfig
+  unit?: string
+  value?: number
+  writeable?: boolean
 }
 type FrameType = string
 type FrameTypeVersion = bigint[]
 type FrameMeta = {
-  channel?: string | undefined
-  custom?: { [x: string]: unknown } | undefined
-  dataTopic?: DataTopic | undefined
-  executedQueryString?: string | undefined
-  notices?: Notice[] | undefined
-  path?: string | undefined
-  pathSeparator?: string | undefined
-  preferredVisualisationPluginId?: string | undefined
-  preferredVisualisationType?: VisType | undefined
-  stats?: QueryStat[] | undefined
-  type?: FrameType | undefined
-  typeVersion?: FrameTypeVersion | undefined
-  uniqueRowIdFields?: bigint[] | undefined
+  channel?: string
+  continues?: FrameContinuation
+  custom?: any
+  dataTopic?: DataTopic
+  executedQueryString?: string
+  notices?: Notice[]
+  path?: string
+  pathSeparator?: string
+  preferredVisualisationPluginId?: string
+  preferredVisualisationType?: VisType
+  stats?: QueryStat[]
+  type?: FrameType
+  typeVersion?: FrameTypeVersion
+  uniqueRowIdFields?: bigint[]
 }
-type Frame = {
-  Fields?: Field[] | undefined
-  Meta?: FrameMeta | undefined
-  Name?: string | undefined
-  RefID?: string | undefined
-}
+type Frame = { Fields?: Field[]; Meta?: FrameMeta; Name?: string; RefID?: string }
 type Frames = Frame[]
 type Status = bigint
-type DataResponse = {
-  Error?: string | undefined
-  ErrorSource?: Source | undefined
-  Frames?: Frames | undefined
-  Status?: Status | undefined
-}
-type Responses = { [x: string]: DataResponse }
-type QueryDataResponse = { results?: Responses | undefined }
+type DataResponse = { Error?: string; ErrorSource?: Source; Frames?: Frames; Status?: Status }
+type Responses = { [key: string]: DataResponse }
+type QueryDataResponse = { results?: Responses }
 type ManagerKind = string
 type FolderSearchHit = {
-  id?: bigint | undefined
-  managedBy?: ManagerKind | undefined
-  parentUid?: string | undefined
-  title?: string | undefined
-  uid?: string | undefined
+  id?: bigint
+  managedBy?: ManagerKind
+  parentUid?: string
+  title?: string
+  uid?: string
 }
 type CreateFolderCommand = {
-  description?: string | undefined
-  parentUid?: string | undefined
-  title?: string | undefined
-  uid?: string | undefined
+  description?: string
+  parentUid?: string
+  title?: string
+  uid?: string
 }
 type Folder = {
-  accessControl?: Metadata | undefined
-  canAdmin?: boolean | undefined
-  canDelete?: boolean | undefined
-  canEdit?: boolean | undefined
-  canSave?: boolean | undefined
-  created?: string | undefined
-  createdBy?: string | undefined
-  hasAcl?: boolean | undefined
-  id?: bigint | undefined
-  managedBy?: ManagerKind | undefined
-  orgId?: bigint | undefined
-  parentUid?: string | undefined
-  parents?: Folder[] | undefined
-  title?: string | undefined
-  uid?: string | undefined
-  updated?: string | undefined
-  updatedBy?: string | undefined
-  url?: string | undefined
-  version?: bigint | undefined
+  accessControl?: Metadata
+  canAdmin?: boolean
+  canDelete?: boolean
+  canEdit?: boolean
+  canSave?: boolean
+  created?: string
+  createdBy?: string
+  hasAcl?: boolean
+  id?: bigint
+  managedBy?: ManagerKind
+  orgId?: bigint
+  parentUid?: string
+  parents?: Folder[]
+  title?: string
+  uid?: string
+  updated?: string
+  updatedBy?: string
+  url?: string
+  version?: bigint
 }
 type UpdateFolderCommand = {
-  description?: string | undefined
-  overwrite?: boolean | undefined
-  title?: string | undefined
-  version?: bigint | undefined
+  description?: string
+  overwrite?: boolean
+  title?: string
+  version?: bigint
 }
-type DescendantCounts = { [x: string]: bigint }
-type MoveFolderCommand = { parentUid?: string | undefined }
+type DescendantCounts = { [key: string]: bigint }
+type MoveFolderCommand = { parentUid?: string }
 type HealthResponse = {
-  apiserver?: string | undefined
-  commit?: string | undefined
-  database?: string | undefined
-  enterpriseCommit?: string | undefined
-  version?: string | undefined
+  apiserver?: string
+  commit?: string
+  database?: string
+  enterpriseCommit?: string
+  version?: string
 }
-type LibraryElementDTOMetaUser = {
-  avatarUrl?: string | undefined
-  id?: bigint | undefined
-  name?: string | undefined
-}
+type LibraryElementDTOMetaUser = { avatarUrl?: string; id?: bigint; name?: string }
 type LibraryElementDTOMeta = {
-  connectedDashboards?: bigint | undefined
-  created?: string | undefined
-  createdBy?: LibraryElementDTOMetaUser | undefined
-  folderName?: string | undefined
-  folderUid?: string | undefined
-  updated?: string | undefined
-  updatedBy?: LibraryElementDTOMetaUser | undefined
+  connectedDashboards?: bigint
+  created?: string
+  createdBy?: LibraryElementDTOMetaUser
+  folderName?: string
+  folderUid?: string
+  updated?: string
+  updatedBy?: LibraryElementDTOMetaUser
 }
 type LibraryElementDTO = {
-  description?: string | undefined
-  folderId?: bigint | undefined
-  folderUid?: string | undefined
-  id?: bigint | undefined
-  kind?: bigint | undefined
-  meta?: LibraryElementDTOMeta | undefined
-  model?: { [x: string]: unknown } | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  schemaVersion?: bigint | undefined
-  type?: string | undefined
-  uid?: string | undefined
-  version?: bigint | undefined
+  description?: string
+  folderId?: bigint
+  folderUid?: string
+  id?: bigint
+  kind?: bigint
+  meta?: LibraryElementDTOMeta
+  model?: any
+  name?: string
+  orgId?: bigint
+  schemaVersion?: bigint
+  type?: string
+  uid?: string
+  version?: bigint
 }
 type LibraryElementSearchResult = {
-  elements?: LibraryElementDTO[] | undefined
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  totalCount?: bigint | undefined
+  elements?: LibraryElementDTO[]
+  page?: bigint
+  perPage?: bigint
+  totalCount?: bigint
 }
-type LibraryElementSearchResponse = { result?: LibraryElementSearchResult | undefined }
+type LibraryElementSearchResponse = { result?: LibraryElementSearchResult }
 type CreateLibraryElementCommand = {
-  folderId?: bigint | undefined
-  folderUid?: string | undefined
-  kind?: 1n | undefined
-  model?: { [x: string]: unknown } | undefined
-  name?: string | undefined
-  uid?: string | undefined
+  folderId?: bigint
+  folderUid?: string
+  kind?: 1n
+  model?: { [key: string]: unknown }
+  name?: string
+  uid?: string
 }
-type LibraryElementResponse = { result?: LibraryElementDTO | undefined }
-type LibraryElementArrayResponse = { result?: LibraryElementDTO[] | undefined }
+type LibraryElementResponse = { result?: LibraryElementDTO }
+type LibraryElementArrayResponse = { result?: LibraryElementDTO[] }
 type PatchLibraryElementCommand = {
-  folderId?: bigint | undefined
-  folderUid?: string | undefined
-  kind?: 1n | undefined
-  model?: { [x: string]: unknown } | undefined
-  name?: string | undefined
-  uid?: string | undefined
-  version?: bigint | undefined
+  folderId?: bigint
+  folderUid?: string
+  kind?: 1n
+  model?: any
+  name?: string
+  uid?: string
+  version?: bigint
 }
 type LibraryElementConnectionDTO = {
-  connectionId?: bigint | undefined
-  connectionUid?: string | undefined
-  created?: string | undefined
-  createdBy?: LibraryElementDTOMetaUser | undefined
-  elementId?: bigint | undefined
-  id?: bigint | undefined
-  kind?: bigint | undefined
+  connectionId?: bigint
+  connectionUid?: string
+  created?: string
+  createdBy?: LibraryElementDTOMetaUser
+  elementId?: bigint
+  id?: bigint
+  kind?: bigint
 }
-type LibraryElementConnectionsResponse = { result?: LibraryElementConnectionDTO[] | undefined }
+type LibraryElementConnectionsResponse = { result?: LibraryElementConnectionDTO[] }
 type ActiveUserStats = {
-  active_admins_and_editors?: bigint | undefined
-  active_anonymous_devices?: bigint | undefined
-  active_users?: bigint | undefined
-  active_viewers?: bigint | undefined
+  active_admins_and_editors?: bigint
+  active_anonymous_devices?: bigint
+  active_users?: bigint
+  active_viewers?: bigint
 }
-type DeleteTokenCommand = { instance?: string | undefined }
+type DeleteTokenCommand = { instance?: string }
 type TokenStatus = bigint
 type Token = {
-  account?: string | undefined
-  anonymousRatio?: bigint | undefined
-  company?: string | undefined
-  details_url?: string | undefined
-  exp?: bigint | undefined
-  iat?: bigint | undefined
-  included_users?: bigint | undefined
-  iss?: string | undefined
-  jti?: string | undefined
-  lexp?: bigint | undefined
-  lic_exp_warn_days?: bigint | undefined
-  lid?: string | undefined
-  limit_by?: string | undefined
-  max_concurrent_user_sessions?: bigint | undefined
-  nbf?: bigint | undefined
-  prod?: string[] | undefined
-  slug?: string | undefined
-  status?: TokenStatus | undefined
-  sub?: string | undefined
-  tok_exp_warn_days?: bigint | undefined
-  trial?: boolean | undefined
-  trial_exp?: bigint | undefined
-  update_days?: bigint | undefined
-  usage_billing?: boolean | undefined
+  account?: string
+  anonymousRatio?: bigint
+  company?: string
+  details_url?: string
+  exp?: bigint
+  iat?: bigint
+  included_users?: bigint
+  iss?: string
+  jti?: string
+  lexp?: bigint
+  lic_exp_warn_days?: bigint
+  lid?: string
+  limit_by?: string
+  max_concurrent_user_sessions?: bigint
+  nbf?: bigint
+  prod?: string[]
+  slug?: string
+  status?: TokenStatus
+  sub?: string
+  tok_exp_warn_days?: bigint
+  trial?: boolean
+  trial_exp?: bigint
+  update_days?: bigint
+  usage_billing?: boolean
 }
 type Address = {
-  address1?: string | undefined
-  address2?: string | undefined
-  city?: string | undefined
-  country?: string | undefined
-  state?: string | undefined
-  zipCode?: string | undefined
+  address1?: string
+  address2?: string
+  city?: string
+  country?: string
+  state?: string
+  zipCode?: string
 }
-type OrgDetailsDTO = {
-  address?: Address | undefined
-  id?: bigint | undefined
-  name?: string | undefined
-}
-type UpdateOrgForm = { name?: string | undefined }
+type OrgDetailsDTO = { address?: Address; id?: bigint; name?: string }
+type UpdateOrgForm = { name?: string }
 type UpdateOrgAddressForm = {
-  address1?: string | undefined
-  address2?: string | undefined
-  city?: string | undefined
-  country?: string | undefined
-  state?: string | undefined
-  zipcode?: string | undefined
+  address1?: string
+  address2?: string
+  city?: string
+  country?: string
+  state?: string
+  zipcode?: string
 }
 type TempUserStatus = string
 type TempUserDTO = {
-  code?: string | undefined
-  createdOn?: string | undefined
-  email?: string | undefined
-  emailSent?: boolean | undefined
-  emailSentOn?: string | undefined
-  id?: bigint | undefined
-  invitedByEmail?: string | undefined
-  invitedByLogin?: string | undefined
-  invitedByName?: string | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined
-  status?: TempUserStatus | undefined
-  url?: string | undefined
+  code?: string
+  createdOn?: string
+  email?: string
+  emailSent?: boolean
+  emailSentOn?: string
+  id?: bigint
+  invitedByEmail?: string
+  invitedByLogin?: string
+  invitedByName?: string
+  name?: string
+  orgId?: bigint
+  role?: 'None' | 'Viewer' | 'Editor' | 'Admin'
+  status?: TempUserStatus
+  url?: string
 }
 type AddInviteForm = {
-  loginOrEmail?: string | undefined
-  name?: string | undefined
-  role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined
-  sendEmail?: boolean | undefined
+  loginOrEmail?: string
+  name?: string
+  role?: 'None' | 'Viewer' | 'Editor' | 'Admin'
+  sendEmail?: boolean
 }
-type PreferencesNavbarPreference = { bookmarkUrls?: string[] | undefined }
-type PreferencesQueryHistoryPreference = { homeTab?: string | undefined }
+type PreferencesNavbarPreference = { bookmarkUrls?: string[] }
+type PreferencesQueryHistoryPreference = { homeTab?: string }
 type PreferencesSpec = {
-  homeDashboardUID?: string | undefined
-  homeURL?: string | undefined
-  language?: string | undefined
-  navbar?: PreferencesNavbarPreference | undefined
-  queryHistory?: PreferencesQueryHistoryPreference | undefined
-  theme?: string | undefined
-  timezone?: string | undefined
-  weekStart?: string | undefined
+  homeDashboardUID?: string
+  homeURL?: string
+  language?: string
+  navbar?: PreferencesNavbarPreference
+  queryHistory?: PreferencesQueryHistoryPreference
+  theme?: string
+  timezone?: string
+  weekStart?: string
 }
-type NavbarPreference = { bookmarkUrls?: string[] | undefined }
-type QueryHistoryPreference = { homeTab?: string | undefined }
+type NavbarPreference = { bookmarkUrls?: string[] }
+type QueryHistoryPreference = { homeTab?: string }
 type PatchPrefsCmd = {
-  homeDashboardId?: bigint | undefined
-  homeDashboardUID?: string | undefined
-  language?: string | undefined
-  navbar?: NavbarPreference | undefined
-  queryHistory?: QueryHistoryPreference | undefined
-  theme?: 'light' | 'dark' | undefined
-  timezone?: string | undefined
-  weekStart?: string | undefined
+  homeDashboardId?: bigint
+  homeDashboardUID?: string
+  language?: string
+  navbar?: NavbarPreference
+  queryHistory?: QueryHistoryPreference
+  theme?: 'light' | 'dark'
+  timezone?: string
+  weekStart?: string
 }
 type UpdatePrefsCmd = {
-  homeDashboardId?: bigint | undefined
-  homeDashboardUID?: string | undefined
-  language?: string | undefined
-  navbar?: NavbarPreference | undefined
-  queryHistory?: QueryHistoryPreference | undefined
-  theme?: 'light' | 'dark' | 'system' | undefined
-  timezone?: string | undefined
-  weekStart?: string | undefined
+  homeDashboardId?: bigint
+  homeDashboardUID?: string
+  language?: string
+  navbar?: NavbarPreference
+  queryHistory?: QueryHistoryPreference
+  theme?: 'light' | 'dark' | 'system'
+  timezone?: string
+  weekStart?: string
 }
 type OrgUserDTO = {
-  accessControl?: { [x: string]: boolean } | undefined
-  authLabels?: string[] | undefined
-  avatarUrl?: string | undefined
-  created?: string | undefined
-  email?: string | undefined
-  isDisabled?: boolean | undefined
-  isExternallySynced?: boolean | undefined
-  isProvisioned?: boolean | undefined
-  lastSeenAt?: string | undefined
-  lastSeenAtAge?: string | undefined
-  login?: string | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  role?: string | undefined
-  uid?: string | undefined
-  userId?: bigint | undefined
+  accessControl?: { [key: string]: boolean }
+  authLabels?: string[]
+  avatarUrl?: string
+  created?: string
+  email?: string
+  isDisabled?: boolean
+  isExternallySynced?: boolean
+  isProvisioned?: boolean
+  lastSeenAt?: string
+  lastSeenAtAge?: string
+  login?: string
+  name?: string
+  orgId?: bigint
+  role?: string
+  uid?: string
+  userId?: bigint
 }
-type AddOrgUserCommand = {
-  loginOrEmail?: string | undefined
-  role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined
-}
-type UserLookupDTO = {
-  avatarUrl?: string | undefined
-  login?: string | undefined
-  uid?: string | undefined
-  userId?: bigint | undefined
-}
-type UpdateOrgUserCommand = { role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined }
-type OrgDTO = { id?: bigint | undefined; name?: string | undefined }
-type CreateOrgCommand = { name?: string | undefined }
+type AddOrgUserCommand = { loginOrEmail?: string; role?: 'None' | 'Viewer' | 'Editor' | 'Admin' }
+type UserLookupDTO = { avatarUrl?: string; login?: string; uid?: string; userId?: bigint }
+type UpdateOrgUserCommand = { role?: 'None' | 'Viewer' | 'Editor' | 'Admin' }
+type OrgDTO = { id?: bigint; name?: string }
+type CreateOrgCommand = { name?: string }
 type SearchOrgUsersQueryResult = {
-  orgUsers?: OrgUserDTO[] | undefined
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  totalCount?: bigint | undefined
+  orgUsers?: OrgUserDTO[]
+  page?: bigint
+  perPage?: bigint
+  totalCount?: bigint
 }
-type Playlist = {
-  id?: bigint | undefined
-  interval?: string | undefined
-  name?: string | undefined
-  uid?: string | undefined
-}
+type Playlist = { id?: bigint; interval?: string; name?: string; uid?: string }
 type Playlists = Playlist[]
 type PlaylistItem = {
-  Id?: bigint | undefined
-  PlaylistId?: bigint | undefined
-  order?: bigint | undefined
-  title?: string | undefined
-  type?: string | undefined
-  value?: string | undefined
+  Id?: bigint
+  PlaylistId?: bigint
+  order?: bigint
+  title?: string
+  type?: string
+  value?: string
 }
-type CreatePlaylistCommand = {
-  interval?: string | undefined
-  items?: PlaylistItem[] | undefined
-  name?: string | undefined
-}
-type PlaylistItemDTO = {
-  title?: string | undefined
-  type?: string | undefined
-  value?: string | undefined
-}
-type PlaylistDTO = {
-  interval?: string | undefined
-  items?: PlaylistItemDTO[] | undefined
-  name?: string | undefined
-  uid?: string | undefined
-}
+type CreatePlaylistCommand = { interval?: string; items?: PlaylistItem[]; name?: string }
+type PlaylistItemDTO = { title?: string; type?: string; value?: string }
+type PlaylistDTO = { interval?: string; items?: PlaylistItemDTO[]; name?: string; uid?: string }
 type UpdatePlaylistCommand = {
-  interval?: string | undefined
-  items?: PlaylistItem[] | undefined
-  name?: string | undefined
-  uid?: string | undefined
+  interval?: string
+  items?: PlaylistItem[]
+  name?: string
+  uid?: string
 }
-type DataSourceRef = { type?: string | undefined; uid?: string | undefined }
-type AnnotationPanelFilter = { exclude?: boolean | undefined; ids?: number[] | undefined }
-type AnnotationTarget = {
-  limit?: bigint | undefined
-  matchAny?: boolean | undefined
-  tags?: string[] | undefined
-  type?: string | undefined
-}
+type DataSourceRef = { type?: string; uid?: string }
+type AnnotationPanelFilter = { exclude?: boolean; ids?: number[] }
+type AnnotationTarget = { limit?: bigint; matchAny?: boolean; tags?: string[]; type?: string }
 type AnnotationQuery = {
-  builtIn?: number | undefined
-  datasource?: DataSourceRef | undefined
-  enable?: boolean | undefined
-  filter?: AnnotationPanelFilter | undefined
-  hide?: boolean | undefined
-  iconColor?: string | undefined
-  name?: string | undefined
-  placement?: string | undefined
-  target?: AnnotationTarget | undefined
-  type?: string | undefined
+  builtIn?: number
+  datasource?: DataSourceRef
+  enable?: boolean
+  filter?: AnnotationPanelFilter
+  hide?: boolean
+  iconColor?: string
+  name?: string
+  placement?: string
+  target?: AnnotationTarget
+  type?: string
 }
 type AnnotationEvent = {
-  color?: string | undefined
-  dashboardId?: bigint | undefined
-  dashboardUID?: string | undefined
-  id?: bigint | undefined
-  isRegion?: boolean | undefined
-  panelId?: bigint | undefined
-  source?: AnnotationQuery | undefined
-  tags?: string[] | undefined
-  text?: string | undefined
-  time?: bigint | undefined
-  timeEnd?: bigint | undefined
+  color?: string
+  dashboardId?: bigint
+  dashboardUID?: string
+  id?: bigint
+  isRegion?: boolean
+  panelId?: bigint
+  source?: AnnotationQuery
+  tags?: string[]
+  text?: string
+  time?: bigint
+  timeEnd?: bigint
 }
 type QueryHistoryDTO = {
-  comment?: string | undefined
-  createdAt?: bigint | undefined
-  createdBy?: bigint | undefined
-  datasourceUid?: string | undefined
-  queries?: Json | undefined
-  starred?: boolean | undefined
-  uid?: string | undefined
+  comment?: string
+  createdAt?: bigint
+  createdBy?: bigint
+  datasourceUid?: string
+  queries?: Json
+  starred?: boolean
+  uid?: string
 }
 type QueryHistorySearchResult = {
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  queryHistory?: QueryHistoryDTO[] | undefined
-  totalCount?: bigint | undefined
+  page?: bigint
+  perPage?: bigint
+  queryHistory?: QueryHistoryDTO[]
+  totalCount?: bigint
 }
-type QueryHistorySearchResponse = { result?: QueryHistorySearchResult | undefined }
-type CreateQueryInQueryHistoryCommand = { datasourceUid?: string | undefined; queries: Json }
-type QueryHistoryResponse = { result?: QueryHistoryDTO | undefined }
-type QueryHistoryDeleteQueryResponse = { id?: bigint | undefined; message?: string | undefined }
-type PatchQueryCommentInQueryHistoryCommand = { comment?: string | undefined }
+type QueryHistorySearchResponse = { result?: QueryHistorySearchResult }
+type CreateQueryInQueryHistoryCommand = { datasourceUid?: string; queries: Json }
+type QueryHistoryResponse = { result?: QueryHistoryDTO }
+type QueryHistoryDeleteQueryResponse = { id?: bigint; message?: string }
+type PatchQueryCommentInQueryHistoryCommand = { comment?: string }
 type RecordingRuleJSON = {
-  active?: boolean | undefined
-  count?: boolean | undefined
-  description?: string | undefined
-  dest_data_source_uid?: string | undefined
-  id?: string | undefined
-  interval?: bigint | undefined
-  name?: string | undefined
-  prom_name?: string | undefined
-  queries?: { [x: string]: { [x: string]: unknown } }[] | undefined
-  range?: bigint | undefined
-  target_ref_id?: string | undefined
+  active?: boolean
+  count?: boolean
+  description?: string
+  dest_data_source_uid?: string
+  id?: string
+  interval?: bigint
+  name?: string
+  prom_name?: string
+  queries?: { [key: string]: any }[]
+  range?: bigint
+  target_ref_id?: string
 }
 type PrometheusRemoteWriteTargetJSON = {
-  data_source_uid?: string | undefined
-  id?: string | undefined
-  remote_write_path?: string | undefined
+  data_source_uid?: string
+  id?: string
+  remote_write_path?: string
 }
-type ReportDashboardID = {
-  id?: bigint | undefined
-  name?: string | undefined
-  uid?: string | undefined
-}
-type ReportTimeRange = { from?: string | undefined; to?: string | undefined }
+type ReportDashboardID = { id?: bigint; name?: string; uid?: string }
+type ReportTimeRange = { from?: string; to?: string }
 type ReportDashboard = {
-  dashboard?: ReportDashboardID | undefined
-  reportVariables?: { [x: string]: unknown } | undefined
-  timeRange?: ReportTimeRange | undefined
+  dashboard?: ReportDashboardID
+  reportVariables?: any
+  timeRange?: ReportTimeRange
 }
 type Type = string
 type ReportOptions = {
-  csvEncoding?: string | undefined
-  layout?: string | undefined
-  orientation?: string | undefined
-  pdfCombineOneFile?: boolean | undefined
-  pdfShowTemplateVariables?: boolean | undefined
-  timeRange?: ReportTimeRange | undefined
+  csvEncoding?: string
+  layout?: string
+  orientation?: string
+  pdfCombineOneFile?: boolean
+  pdfShowTemplateVariables?: boolean
+  timeRange?: ReportTimeRange
 }
 type ReportSchedule = {
-  dayOfMonth?: string | undefined
-  endDate?: string | undefined
-  frequency?: string | undefined
-  intervalAmount?: bigint | undefined
-  intervalFrequency?: string | undefined
-  startDate?: string | undefined
-  timeZone?: string | undefined
-  workdaysOnly?: boolean | undefined
+  dayOfMonth?: string
+  endDate?: string
+  frequency?: string
+  intervalAmount?: bigint
+  intervalFrequency?: string
+  startDate?: string
+  timeZone?: string
+  workdaysOnly?: boolean
 }
 type State = string
-type ReportURLItem = { title?: string | undefined; url?: string | undefined }
+type ReportURLItem = { title?: string; url?: string }
 type Report = {
-  created?: string | undefined
-  dashboards?: ReportDashboard[] | undefined
-  enableCsv?: boolean | undefined
-  enableDashboardUrl?: boolean | undefined
-  formats?: Type[] | undefined
-  id?: bigint | undefined
-  message?: string | undefined
-  name?: string | undefined
-  options?: ReportOptions | undefined
-  orgId?: bigint | undefined
-  recipients?: string | undefined
-  replyTo?: string | undefined
-  scaleFactor?: bigint | undefined
-  schedule?: ReportSchedule | undefined
-  state?: State | undefined
-  subject?: string | undefined
-  uid?: string | undefined
-  updated?: string | undefined
-  urls?: ReportURLItem[] | undefined
-  userId?: bigint | undefined
+  created?: string
+  dashboards?: ReportDashboard[]
+  enableCsv?: boolean
+  enableDashboardUrl?: boolean
+  formats?: Type[]
+  id?: bigint
+  message?: string
+  name?: string
+  options?: ReportOptions
+  orgId?: bigint
+  recipients?: string
+  replyTo?: string
+  scaleFactor?: bigint
+  schedule?: ReportSchedule
+  state?: State
+  subject?: string
+  uid?: string
+  updated?: string
+  urls?: ReportURLItem[]
+  userId?: bigint
 }
 type CreateOrUpdateReport = {
-  dashboards?: ReportDashboard[] | undefined
-  enableCsv?: boolean | undefined
-  enableDashboardUrl?: boolean | undefined
-  formats?: Type[] | undefined
-  message?: string | undefined
-  name?: string | undefined
-  options?: ReportOptions | undefined
-  recipients?: string | undefined
-  replyTo?: string | undefined
-  scaleFactor?: bigint | undefined
-  schedule?: ReportSchedule | undefined
-  state?: State | undefined
-  subject?: string | undefined
-  urls?: ReportURLItem[] | undefined
+  dashboards?: ReportDashboard[]
+  enableCsv?: boolean
+  enableDashboardUrl?: boolean
+  formats?: Type[]
+  message?: string
+  name?: string
+  options?: ReportOptions
+  recipients?: string
+  replyTo?: string
+  scaleFactor?: bigint
+  schedule?: ReportSchedule
+  state?: State
+  subject?: string
+  urls?: ReportURLItem[]
 }
-type ReportEmail = {
-  emails?: string | undefined
-  id?: string | undefined
-  uid?: string | undefined
-  useEmailsFromReport?: boolean | undefined
-}
+type ReportEmail = { emails?: string; id?: string; uid?: string; useEmailsFromReport?: boolean }
 type ReportBrandingOptions = {
-  emailFooterLink?: string | undefined
-  emailFooterMode?: string | undefined
-  emailFooterText?: string | undefined
-  emailLogoUrl?: string | undefined
-  reportLogoUrl?: string | undefined
+  emailFooterLink?: string
+  emailFooterMode?: string
+  emailFooterText?: string
+  emailLogoUrl?: string
+  reportLogoUrl?: string
 }
 type FooterItem = {
-  color?: string | undefined
-  fontSize?: string | undefined
-  fontStyle?: string | undefined
-  fontWeight?: string | undefined
-  type?: string | undefined
-  value?: string | undefined
+  color?: string
+  fontSize?: string
+  fontStyle?: string
+  fontWeight?: string
+  type?: string
+  value?: string
 }
 type ReportSettings = {
-  branding?: ReportBrandingOptions | undefined
-  embeddedImageTheme?: string | undefined
-  footerFontFamily?: string | undefined
-  footerItems?: FooterItem[] | undefined
-  id?: bigint | undefined
-  orgId?: bigint | undefined
-  pdfDashboardTitleEnabled?: boolean | undefined
-  pdfHeaderEnabled?: boolean | undefined
-  pdfTheme?: string | undefined
-  pdfTimeRangeEnabled?: boolean | undefined
-  userId?: bigint | undefined
+  branding?: ReportBrandingOptions
+  embeddedImageTheme?: string
+  footerFontFamily?: string
+  footerItems?: FooterItem[]
+  id?: bigint
+  orgId?: bigint
+  pdfDashboardTitleEnabled?: boolean
+  pdfHeaderEnabled?: boolean
+  pdfTheme?: string
+  pdfTimeRangeEnabled?: boolean
+  userId?: bigint
 }
 type HitType = string
 type Hit = {
-  description?: string | undefined
-  folderId?: bigint | undefined
-  folderTitle?: string | undefined
-  folderUid?: string | undefined
-  folderUrl?: string | undefined
-  id?: bigint | undefined
-  isDeleted?: boolean | undefined
-  isStarred?: boolean | undefined
-  orgId?: bigint | undefined
-  permanentlyDeleteDate?: string | undefined
-  slug?: string | undefined
-  sortMeta?: bigint | undefined
-  sortMetaName?: string | undefined
-  tags?: string[] | undefined
-  title?: string | undefined
-  type?: HitType | undefined
-  uid?: string | undefined
-  uri?: string | undefined
-  url?: string | undefined
+  description?: string
+  folderId?: bigint
+  folderTitle?: string
+  folderUid?: string
+  folderUrl?: string
+  id?: bigint
+  isDeleted?: boolean
+  isStarred?: boolean
+  orgId?: bigint
+  permanentlyDeleteDate?: string
+  slug?: string
+  sortMeta?: bigint
+  sortMetaName?: string
+  tags?: string[]
+  title?: string
+  type?: HitType
+  uid?: string
+  uri?: string
+  url?: string
 }
 type HitList = Hit[]
 type CreateServiceAccountForm = {
-  isDisabled?: boolean | undefined
-  name?: string | undefined
-  role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined
+  isDisabled?: boolean
+  name?: string
+  role?: 'None' | 'Viewer' | 'Editor' | 'Admin'
 }
 type ServiceAccountDTO = {
-  accessControl?: { [x: string]: boolean } | undefined
-  avatarUrl?: string | undefined
-  id?: bigint | undefined
-  isDisabled?: boolean | undefined
-  isExternal?: boolean | undefined
-  login?: string | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  role?: string | undefined
-  tokens?: bigint | undefined
-  uid?: string | undefined
+  accessControl?: { [key: string]: boolean }
+  avatarUrl?: string
+  id?: bigint
+  isDisabled?: boolean
+  isExternal?: boolean
+  login?: string
+  name?: string
+  orgId?: bigint
+  role?: string
+  tokens?: bigint
+  uid?: string
 }
 type SearchOrgServiceAccountsResult = {
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  serviceAccounts?: ServiceAccountDTO[] | undefined
-  totalCount?: bigint | undefined
+  page?: bigint
+  perPage?: bigint
+  serviceAccounts?: ServiceAccountDTO[]
+  totalCount?: bigint
 }
 type UpdateServiceAccountForm = {
-  isDisabled?: boolean | undefined
-  name?: string | undefined
-  role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined
-  serviceAccountId?: bigint | undefined
+  isDisabled?: boolean
+  name?: string
+  role?: 'None' | 'Viewer' | 'Editor' | 'Admin'
+  serviceAccountId?: bigint
 }
 type ServiceAccountProfileDTO = {
-  accessControl?: { [x: string]: boolean } | undefined
-  avatarUrl?: string | undefined
-  createdAt?: string | undefined
-  id?: bigint | undefined
-  isDisabled?: boolean | undefined
-  isExternal?: boolean | undefined
-  login?: string | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  requiredBy?: string | undefined
-  role?: string | undefined
-  teams?: string[] | undefined
-  tokens?: bigint | undefined
-  uid?: string | undefined
-  updatedAt?: string | undefined
+  accessControl?: { [key: string]: boolean }
+  avatarUrl?: string
+  createdAt?: string
+  id?: bigint
+  isDisabled?: boolean
+  isExternal?: boolean
+  login?: string
+  name?: string
+  orgId?: bigint
+  requiredBy?: string
+  role?: string
+  teams?: string[]
+  tokens?: bigint
+  uid?: string
+  updatedAt?: string
 }
 type TokenDTO = {
-  created?: string | undefined
-  expiration?: string | undefined
-  hasExpired?: boolean | undefined
-  id?: bigint | undefined
-  isRevoked?: boolean | undefined
-  lastUsedAt?: string | undefined
-  name?: string | undefined
-  secondsUntilExpiration?: number | undefined
+  created?: string
+  expiration?: string
+  hasExpired?: boolean
+  id?: bigint
+  isRevoked?: boolean
+  lastUsedAt?: string
+  name?: string
+  secondsUntilExpiration?: number
 }
-type AddServiceAccountTokenCommand = {
-  name?: string | undefined
-  secondsToLive?: bigint | undefined
-}
-type NewApiKeyResult = {
-  id?: bigint | undefined
-  key?: string | undefined
-  name?: string | undefined
-}
+type AddServiceAccountTokenCommand = { name?: string; secondsToLive?: bigint }
+type NewApiKeyResult = { id?: bigint; key?: string; name?: string }
 type IPMask = number[]
-type IPNet = { IP?: string | undefined; Mask?: IPMask | undefined }
+type IPNet = { IP?: string; Mask?: IPMask }
 type ExtKeyUsage = bigint
 type ObjectIdentifier = bigint[]
-type Extension = {
-  Critical?: boolean | undefined
-  Id?: ObjectIdentifier | undefined
-  Value?: number[] | undefined
-}
-type AttributeTypeAndValue = {
-  Type?: ObjectIdentifier | undefined
-  Value?: { [x: string]: unknown } | undefined
-}
+type Extension = { Critical?: boolean; Id?: ObjectIdentifier; Value?: number[] }
+type AttributeTypeAndValue = { Type?: ObjectIdentifier; Value?: any }
 type Name = {
-  CommonName?: string | undefined
-  Country?: string[] | undefined
-  ExtraNames?: AttributeTypeAndValue[] | undefined
-  Locality?: string[] | undefined
-  Names?: AttributeTypeAndValue[] | undefined
-  Organization?: string[] | undefined
-  OrganizationalUnit?: string[] | undefined
-  PostalCode?: string[] | undefined
-  Province?: string[] | undefined
-  SerialNumber?: string | undefined
-  StreetAddress?: string[] | undefined
+  CommonName?: string
+  Country?: string[]
+  ExtraNames?: AttributeTypeAndValue[]
+  Locality?: string[]
+  Names?: AttributeTypeAndValue[]
+  Organization?: string[]
+  OrganizationalUnit?: string[]
+  PostalCode?: string[]
+  Province?: string[]
+  SerialNumber?: string
+  StreetAddress?: string[]
 }
 type KeyUsage = bigint
-type PolicyMapping = {
-  IssuerDomainPolicy?: string | undefined
-  SubjectDomainPolicy?: string | undefined
-}
+type PolicyMapping = { IssuerDomainPolicy?: string; SubjectDomainPolicy?: string }
 type PublicKeyAlgorithm = bigint
 type SignatureAlgorithm = bigint
 type URL = string
 type Certificate = {
-  AuthorityKeyId?: number[] | undefined
-  BasicConstraintsValid?: boolean | undefined
-  CRLDistributionPoints?: string[] | undefined
-  DNSNames?: string[] | undefined
-  EmailAddresses?: string[] | undefined
-  ExcludedDNSDomains?: string[] | undefined
-  ExcludedEmailAddresses?: string[] | undefined
-  ExcludedIPRanges?: IPNet[] | undefined
-  ExcludedURIDomains?: string[] | undefined
-  ExtKeyUsage?: ExtKeyUsage[] | undefined
-  Extensions?: Extension[] | undefined
-  ExtraExtensions?: Extension[] | undefined
-  IPAddresses?: string[] | undefined
-  InhibitAnyPolicy?: bigint | undefined
-  InhibitAnyPolicyZero?: boolean | undefined
-  InhibitPolicyMapping?: bigint | undefined
-  InhibitPolicyMappingZero?: boolean | undefined
-  IsCA?: boolean | undefined
-  Issuer?: Name | undefined
-  IssuingCertificateURL?: string[] | undefined
-  KeyUsage?: KeyUsage | undefined
-  MaxPathLen?: bigint | undefined
-  MaxPathLenZero?: boolean | undefined
-  NotAfter?: string | undefined
-  NotBefore?: string | undefined
-  OCSPServer?: string[] | undefined
-  PermittedDNSDomains?: string[] | undefined
-  PermittedDNSDomainsCritical?: boolean | undefined
-  PermittedEmailAddresses?: string[] | undefined
-  PermittedIPRanges?: IPNet[] | undefined
-  PermittedURIDomains?: string[] | undefined
-  Policies?: string[] | undefined
-  PolicyIdentifiers?: ObjectIdentifier[] | undefined
-  PolicyMappings?: PolicyMapping[] | undefined
-  PublicKey?: { [x: string]: unknown } | undefined
-  PublicKeyAlgorithm?: PublicKeyAlgorithm | undefined
-  Raw?: number[] | undefined
-  RawIssuer?: number[] | undefined
-  RawSignatureAlgorithm?: number[] | undefined
-  RawSubject?: number[] | undefined
-  RawSubjectPublicKeyInfo?: number[] | undefined
-  RawTBSCertificate?: number[] | undefined
-  RequireExplicitPolicy?: bigint | undefined
-  RequireExplicitPolicyZero?: boolean | undefined
-  SerialNumber?: number | undefined
-  Signature?: number[] | undefined
-  SignatureAlgorithm?: SignatureAlgorithm | undefined
-  Subject?: Name | undefined
-  SubjectKeyId?: number[] | undefined
-  URIs?: URL[] | undefined
-  UnhandledCriticalExtensions?: ObjectIdentifier[] | undefined
-  UnknownExtKeyUsage?: ObjectIdentifier[] | undefined
-  Version?: bigint | undefined
+  AuthorityKeyId?: number[]
+  BasicConstraintsValid?: boolean
+  CRLDistributionPoints?: string[]
+  DNSNames?: string[]
+  EmailAddresses?: string[]
+  ExcludedDNSDomains?: string[]
+  ExcludedEmailAddresses?: string[]
+  ExcludedIPRanges?: IPNet[]
+  ExcludedURIDomains?: string[]
+  ExtKeyUsage?: ExtKeyUsage[]
+  Extensions?: Extension[]
+  ExtraExtensions?: Extension[]
+  IPAddresses?: string[]
+  InhibitAnyPolicy?: bigint
+  InhibitAnyPolicyZero?: boolean
+  InhibitPolicyMapping?: bigint
+  InhibitPolicyMappingZero?: boolean
+  IsCA?: boolean
+  Issuer?: Name
+  IssuingCertificateURL?: string[]
+  KeyUsage?: KeyUsage
+  MaxPathLen?: bigint
+  MaxPathLenZero?: boolean
+  NotAfter?: string
+  NotBefore?: string
+  OCSPServer?: string[]
+  PermittedDNSDomains?: string[]
+  PermittedDNSDomainsCritical?: boolean
+  PermittedEmailAddresses?: string[]
+  PermittedIPRanges?: IPNet[]
+  PermittedURIDomains?: string[]
+  Policies?: string[]
+  PolicyIdentifiers?: ObjectIdentifier[]
+  PolicyMappings?: PolicyMapping[]
+  PublicKey?: any
+  PublicKeyAlgorithm?: PublicKeyAlgorithm
+  Raw?: number[]
+  RawIssuer?: number[]
+  RawSignatureAlgorithm?: number[]
+  RawSubject?: number[]
+  RawSubjectPublicKeyInfo?: number[]
+  RawTBSCertificate?: number[]
+  RequireExplicitPolicy?: bigint
+  RequireExplicitPolicyZero?: boolean
+  SerialNumber?: number
+  Signature?: number[]
+  SignatureAlgorithm?: SignatureAlgorithm
+  Subject?: Name
+  SubjectKeyId?: number[]
+  URIs?: URL[]
+  UnhandledCriticalExtensions?: ObjectIdentifier[]
+  UnknownExtKeyUsage?: ObjectIdentifier[]
+  Version?: bigint
 }
 type JSONWebKey = {
-  Algorithm?: string | undefined
-  CertificateThumbprintSHA1?: number[] | undefined
-  CertificateThumbprintSHA256?: number[] | undefined
-  Certificates?: Certificate[] | undefined
-  CertificatesURL?: URL | undefined
-  Key?: { [x: string]: unknown } | undefined
-  KeyID?: string | undefined
-  Use?: string | undefined
+  Algorithm?: string
+  CertificateThumbprintSHA1?: number[]
+  CertificateThumbprintSHA256?: number[]
+  Certificates?: Certificate[]
+  CertificatesURL?: URL
+  Key?: any
+  KeyID?: string
+  Use?: string
 }
-type Unstructured = { Object?: { [x: string]: { [x: string]: unknown } } | undefined }
+type Unstructured = { Object?: { [key: string]: any } }
 type CreateDashboardSnapshotCommand = {
-  apiVersion?: string | undefined
+  apiVersion?: string
   dashboard: Unstructured
-  deleteKey?: string | undefined
-  expires?: bigint | undefined
-  external?: boolean | undefined
-  key?: string | undefined
-  kind?: string | undefined
-  name?: string | undefined
+  deleteKey?: string
+  expires?: bigint
+  external?: boolean
+  key?: string
+  kind?: string
+  name?: string
 }
-type CreateTeamCommand = { email?: string | undefined; name: string }
+type CreateTeamCommand = { email?: string; name: string }
 type TeamPermissionType = bigint
 type TeamDTO = {
-  accessControl?: { [x: string]: boolean } | undefined
-  avatarUrl?: string | undefined
-  email?: string | undefined
-  externalUID?: string | undefined
+  accessControl?: { [key: string]: boolean }
+  avatarUrl?: string
+  email?: string
+  externalUID?: string
   id: bigint
   isProvisioned: boolean
   memberCount: bigint
   name: string
   orgId: bigint
-  permission?: TeamPermissionType | undefined
+  permission?: TeamPermissionType
   uid: string
 }
 type SearchTeamQueryResult = {
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  teams?: TeamDTO[] | undefined
-  totalCount?: bigint | undefined
+  page?: bigint
+  perPage?: bigint
+  teams?: TeamDTO[]
+  totalCount?: bigint
 }
 type TeamGroupDTO = {
-  groupId?: string | undefined
-  orgId?: bigint | undefined
-  teamId?: bigint | undefined
-  teamUid?: string | undefined
-  uid?: string | undefined
+  groupId?: string
+  orgId?: bigint
+  teamId?: bigint
+  teamUid?: string
+  uid?: string
 }
-type TeamGroupMapping = { groupId?: string | undefined }
+type TeamGroupMapping = { groupId?: string }
 type SearchTeamGroupsQueryResult = {
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  teamGroups?: TeamGroupDTO[] | undefined
-  totalCount?: bigint | undefined
+  page?: bigint
+  perPage?: bigint
+  teamGroups?: TeamGroupDTO[]
+  totalCount?: bigint
 }
-type UpdateTeamCommand = { email?: string | undefined; name?: string | undefined }
+type UpdateTeamCommand = { email?: string; name?: string }
 type TeamMemberDTO = {
-  auth_module?: string | undefined
-  avatarUrl?: string | undefined
-  email?: string | undefined
-  labels?: string[] | undefined
-  login?: string | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  permission?: TeamPermissionType | undefined
-  teamId?: bigint | undefined
-  teamUID?: string | undefined
-  uid?: string | undefined
-  userId?: bigint | undefined
-  userUID?: string | undefined
+  auth_module?: string
+  avatarUrl?: string
+  email?: string
+  labels?: string[]
+  login?: string
+  name?: string
+  orgId?: bigint
+  permission?: TeamPermissionType
+  teamId?: bigint
+  teamUID?: string
+  uid?: string
+  userId?: bigint
+  userUID?: string
 }
 type AddTeamMemberCommand = { userId: bigint }
-type SetTeamMembershipsCommand = { admins?: string[] | undefined; members?: string[] | undefined }
-type UpdateTeamMemberCommand = { permission?: TeamPermissionType | undefined }
+type SetTeamMembershipsCommand = { admins?: string[]; members?: string[] }
+type UpdateTeamMemberCommand = { permission?: TeamPermissionType }
 type UserProfileDTO = {
-  accessControl?: { [x: string]: boolean } | undefined
-  authLabels?: string[] | undefined
-  avatarUrl?: string | undefined
-  createdAt?: string | undefined
-  email?: string | undefined
-  id?: bigint | undefined
-  isDisabled?: boolean | undefined
-  isExternal?: boolean | undefined
-  isExternallySynced?: boolean | undefined
-  isGrafanaAdmin?: boolean | undefined
-  isGrafanaAdminExternallySynced?: boolean | undefined
-  isProvisioned?: boolean | undefined
-  login?: string | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  theme?: string | undefined
-  uid?: string | undefined
-  updatedAt?: string | undefined
+  accessControl?: { [key: string]: boolean }
+  authLabels?: string[]
+  avatarUrl?: string
+  createdAt?: string
+  email?: string
+  id?: bigint
+  isDisabled?: boolean
+  isExternal?: boolean
+  isExternallySynced?: boolean
+  isGrafanaAdmin?: boolean
+  isGrafanaAdminExternallySynced?: boolean
+  isProvisioned?: boolean
+  login?: string
+  name?: string
+  orgId?: bigint
+  theme?: string
+  uid?: string
+  updatedAt?: string
 }
-type UpdateUserCommand = {
-  email?: string | undefined
-  login?: string | undefined
-  name?: string | undefined
-  theme?: string | undefined
-}
-type UserOrgDTO = {
-  name?: string | undefined
-  orgId?: bigint | undefined
-  role?: 'None' | 'Viewer' | 'Editor' | 'Admin' | undefined
-}
-type ChangeUserPasswordCommand = {
-  newPassword?: Password | undefined
-  oldPassword?: Password | undefined
-}
+type UpdateUserCommand = { email?: string; login?: string; name?: string; theme?: string }
+type UserOrgDTO = { name?: string; orgId?: bigint; role?: 'None' | 'Viewer' | 'Editor' | 'Admin' }
+type ChangeUserPasswordCommand = { newPassword?: Password; oldPassword?: Password }
 type UserSearchHitDTO = {
-  accessControl?: { [x: string]: boolean } | undefined
-  authLabels?: string[] | undefined
-  avatarUrl?: string | undefined
-  created?: string | undefined
-  email?: string | undefined
-  id?: bigint | undefined
-  isAdmin?: boolean | undefined
-  isDisabled?: boolean | undefined
-  isProvisioned?: boolean | undefined
-  lastSeenAt?: string | undefined
-  lastSeenAtAge?: string | undefined
-  login?: string | undefined
-  name?: string | undefined
-  role?: string | undefined
-  uid?: string | undefined
+  accessControl?: { [key: string]: boolean }
+  authLabels?: string[]
+  avatarUrl?: string
+  created?: string
+  email?: string
+  id?: bigint
+  isAdmin?: boolean
+  isDisabled?: boolean
+  isProvisioned?: boolean
+  lastSeenAt?: string
+  lastSeenAtAge?: string
+  login?: string
+  name?: string
+  role?: string
+  uid?: string
 }
 type SearchUserQueryResult = {
-  page?: bigint | undefined
-  perPage?: bigint | undefined
-  totalCount?: bigint | undefined
-  users?: UserSearchHitDTO[] | undefined
+  page?: bigint
+  perPage?: bigint
+  totalCount?: bigint
+  users?: UserSearchHitDTO[]
 }
-type RelativeTimeRange = { from?: Duration | undefined; to?: Duration | undefined }
+type RelativeTimeRange = { from?: Duration; to?: Duration }
 type AlertQuery = {
-  datasourceUid?: string | undefined
-  model?: { [x: string]: unknown } | undefined
-  queryType?: string | undefined
-  refId?: string | undefined
-  relativeTimeRange?: RelativeTimeRange | undefined
+  datasourceUid?: string
+  model?: { [key: string]: unknown }
+  queryType?: string
+  refId?: string
+  relativeTimeRange?: RelativeTimeRange
 }
 type AlertRuleNotificationSettings = {
-  active_time_intervals?: string[] | undefined
-  group_by?: string[] | undefined
-  group_interval?: string | undefined
-  group_wait?: string | undefined
-  mute_time_intervals?: string[] | undefined
-  policy?: string | undefined
+  active_time_intervals?: string[]
+  group_by?: string[]
+  group_interval?: string
+  group_wait?: string
+  mute_time_intervals?: string[]
+  policy?: string
   receiver: string
-  repeat_interval?: string | undefined
+  repeat_interval?: string
 }
 type Provenance = string
-type Record = { from: string; metric: string; target_datasource_uid?: string | undefined }
+type Record = { from: string; metric: string; target_datasource_uid?: string }
 type ProvisionedAlertRule = {
-  annotations?: { [x: string]: string } | undefined
+  annotations?: { [key: string]: string }
   condition: string
   data: AlertQuery[]
   execErrState: 'OK' | 'Alerting' | 'Error'
   folderUID: string
   for: string
-  id?: bigint | undefined
-  isPaused?: boolean | undefined
-  keep_firing_for?: string | undefined
-  labels?: { [x: string]: string } | undefined
-  missingSeriesEvalsToResolve?: bigint | undefined
+  id?: bigint
+  isPaused?: boolean
+  keep_firing_for?: string
+  labels?: { [key: string]: string }
+  missingSeriesEvalsToResolve?: bigint
   noDataState: 'Alerting' | 'NoData' | 'OK'
-  notification_settings?: AlertRuleNotificationSettings | undefined
+  notification_settings?: AlertRuleNotificationSettings
   orgID: bigint
-  provenance?: Provenance | undefined
-  record?: Record | undefined
+  provenance?: Provenance
+  record?: Record
   ruleGroup: string
   title: string
-  uid?: string | undefined
-  updated?: string | undefined
+  uid?: string
+  updated?: string
 }
 type ProvisionedAlertRules = ProvisionedAlertRule[]
-type ValidationError = { message?: string | undefined }
-type RawMessage = { [x: string]: unknown }
+type ValidationError = { message?: string }
+type RawMessage = { [key: string]: unknown }
 type ReceiverExport = {
-  disableResolveMessage?: boolean | undefined
-  settings?: RawMessage | undefined
-  type?: string | undefined
-  uid?: string | undefined
+  disableResolveMessage?: boolean
+  settings?: RawMessage
+  type?: string
+  uid?: string
 }
-type ContactPointExport = {
-  name?: string | undefined
-  orgId?: bigint | undefined
-  receivers?: ReceiverExport[] | undefined
-}
-type RelativeTimeRangeExport = { from?: bigint | undefined; to?: bigint | undefined }
+type ContactPointExport = { name?: string; orgId?: bigint; receivers?: ReceiverExport[] }
+type RelativeTimeRangeExport = { from?: bigint; to?: bigint }
 type AlertQueryExport = {
-  datasourceUid?: string | undefined
-  model?: { [x: string]: { [x: string]: unknown } } | undefined
-  queryType?: string | undefined
-  refId?: string | undefined
-  relativeTimeRange?: RelativeTimeRangeExport | undefined
+  datasourceUid?: string
+  model?: { [key: string]: any }
+  queryType?: string
+  refId?: string
+  relativeTimeRange?: RelativeTimeRangeExport
 }
 type AlertRuleNotificationSettingsExport = {
-  active_time_intervals?: string[] | undefined
-  group_by?: string[] | undefined
-  group_interval?: string | undefined
-  group_wait?: string | undefined
-  mute_time_intervals?: string[] | undefined
-  receiver?: string | undefined
-  repeat_interval?: string | undefined
+  active_time_intervals?: string[]
+  group_by?: string[]
+  group_interval?: string
+  group_wait?: string
+  mute_time_intervals?: string[]
+  receiver?: string
+  repeat_interval?: string
 }
-type AlertRuleRecordExport = {
-  from?: string | undefined
-  metric?: string | undefined
-  targetDatasourceUid?: string | undefined
-}
+type AlertRuleRecordExport = { from?: string; metric?: string; targetDatasourceUid?: string }
 type AlertRuleExport = {
-  annotations?: { [x: string]: string } | undefined
-  condition?: string | undefined
-  dashboardUid?: string | undefined
-  data?: AlertQueryExport[] | undefined
-  execErrState?: 'OK' | 'Alerting' | 'Error' | undefined
-  for?: Duration | undefined
-  isPaused?: boolean | undefined
-  keepFiringFor?: Duration | undefined
-  labels?: { [x: string]: string } | undefined
-  missing_series_evals_to_resolve?: bigint | undefined
-  noDataState?: 'Alerting' | 'NoData' | 'OK' | undefined
-  notification_settings?: AlertRuleNotificationSettingsExport | undefined
-  panelId?: bigint | undefined
-  record?: AlertRuleRecordExport | undefined
-  title?: string | undefined
-  uid?: string | undefined
+  annotations?: { [key: string]: string }
+  condition?: string
+  dashboardUid?: string
+  data?: AlertQueryExport[]
+  execErrState?: 'OK' | 'Alerting' | 'Error'
+  for?: Duration
+  isPaused?: boolean
+  keepFiringFor?: Duration
+  labels?: { [key: string]: string }
+  missing_series_evals_to_resolve?: bigint
+  noDataState?: 'Alerting' | 'NoData' | 'OK'
+  notification_settings?: AlertRuleNotificationSettingsExport
+  panelId?: bigint
+  record?: AlertRuleRecordExport
+  title?: string
+  uid?: string
 }
 type AlertRuleGroupExport = {
-  folder?: string | undefined
-  interval?: Duration | undefined
-  name?: string | undefined
-  orgId?: bigint | undefined
-  rules?: AlertRuleExport[] | undefined
+  folder?: string
+  interval?: Duration
+  name?: string
+  orgId?: bigint
+  rules?: AlertRuleExport[]
 }
-type TimeInterval = { name?: string | undefined; time_intervals?: TimeInterval[] | undefined }
-type MuteTimeIntervalExport = {
-  name?: string | undefined
-  orgId?: bigint | undefined
-  time_intervals?: TimeInterval[] | undefined
-}
-type MatchRegexps = { [x: string]: string }
+type TimeInterval = { name?: string; time_intervals?: TimeInterval[] }
+type MuteTimeIntervalExport = { name?: string; orgId?: bigint; time_intervals?: TimeInterval[] }
+type MatchRegexps = { [key: string]: string }
 type MatchType = bigint
-type Matcher = {
-  Name?: string | undefined
-  Type?: MatchType | undefined
-  Value?: string | undefined
-}
+type Matcher = { Name?: string; Type?: MatchType; Value?: string }
 type Matchers = Matcher[]
 type ObjectMatcher = string[]
 type ObjectMatchers = ObjectMatcher[]
 type RouteExport = {
-  active_time_intervals?: string[] | undefined
-  continue?: boolean | undefined
-  group_by?: string[] | undefined
-  group_interval?: string | undefined
-  group_wait?: string | undefined
-  match?: { [x: string]: string } | undefined
-  match_re?: MatchRegexps | undefined
-  matchers?: Matchers | undefined
-  mute_time_intervals?: string[] | undefined
-  object_matchers?: ObjectMatchers | undefined
-  receiver?: string | undefined
-  repeat_interval?: string | undefined
-  routes?: RouteExport[] | undefined
+  active_time_intervals?: string[]
+  continue?: boolean
+  group_by?: string[]
+  group_interval?: string
+  group_wait?: string
+  match?: { [key: string]: string }
+  match_re?: MatchRegexps
+  matchers?: Matchers
+  mute_time_intervals?: string[]
+  object_matchers?: ObjectMatchers
+  receiver?: string
+  repeat_interval?: string
+  routes?: RouteExport[]
 }
 type NotificationPolicyExport = {
-  active_time_intervals?: string[] | undefined
-  continue?: boolean | undefined
-  group_by?: string[] | undefined
-  group_interval?: string | undefined
-  group_wait?: string | undefined
-  match?: { [x: string]: string } | undefined
-  match_re?: MatchRegexps | undefined
-  matchers?: Matchers | undefined
-  mute_time_intervals?: string[] | undefined
-  object_matchers?: ObjectMatchers | undefined
-  orgId?: bigint | undefined
-  receiver?: string | undefined
-  repeat_interval?: string | undefined
-  routes?: RouteExport[] | undefined
+  active_time_intervals?: string[]
+  continue?: boolean
+  group_by?: string[]
+  group_interval?: string
+  group_wait?: string
+  match?: { [key: string]: string }
+  match_re?: MatchRegexps
+  matchers?: Matchers
+  mute_time_intervals?: string[]
+  object_matchers?: ObjectMatchers
+  orgId?: bigint
+  receiver?: string
+  repeat_interval?: string
+  routes?: RouteExport[]
 }
 type AlertingFileExport = {
-  apiVersion?: bigint | undefined
-  contactPoints?: ContactPointExport[] | undefined
-  groups?: AlertRuleGroupExport[] | undefined
-  muteTimes?: MuteTimeIntervalExport[] | undefined
-  policies?: NotificationPolicyExport[] | undefined
+  apiVersion?: bigint
+  contactPoints?: ContactPointExport[]
+  groups?: AlertRuleGroupExport[]
+  muteTimes?: MuteTimeIntervalExport[]
+  policies?: NotificationPolicyExport[]
 }
 type EmbeddedContactPoint = {
-  disableResolveMessage?: boolean | undefined
-  name?: string | undefined
-  provenance?: string | undefined
+  disableResolveMessage?: boolean
+  name?: string
+  provenance?: string
   settings: Json
   type:
     | 'alertmanager'
@@ -1953,43 +1746,44 @@ type EmbeddedContactPoint = {
     | 'victorops'
     | 'webhook'
     | 'wecom'
-  uid?: string | undefined
+  uid?: string
 }
 type ContactPoints = EmbeddedContactPoint[]
-type PermissionDenied = { [x: string]: unknown }
-type Ack = { [x: string]: unknown }
+type PermissionDenied = { [key: string]: unknown }
+type Ack = { [key: string]: unknown }
+type NotFound = { [key: string]: unknown }
 type AlertRuleGroup = {
-  folderUid?: string | undefined
-  interval?: bigint | undefined
-  rules?: ProvisionedAlertRule[] | undefined
-  title?: string | undefined
+  folderUid?: string
+  interval?: bigint
+  rules?: ProvisionedAlertRule[]
+  title?: string
 }
-type MuteTimeInterval = { name?: string | undefined; time_intervals?: TimeInterval[] | undefined }
+type MuteTimeInterval = { name?: string; time_intervals?: TimeInterval[] }
 type MuteTimings = MuteTimeInterval[]
 type Route = {
-  active_time_intervals?: string[] | undefined
-  continue?: boolean | undefined
-  group_by?: string[] | undefined
-  group_interval?: string | undefined
-  group_wait?: string | undefined
-  match?: { [x: string]: string } | undefined
-  match_re?: MatchRegexps | undefined
-  matchers?: Matchers | undefined
-  mute_time_intervals?: string[] | undefined
-  object_matchers?: ObjectMatchers | undefined
-  provenance?: Provenance | undefined
-  receiver?: string | undefined
-  repeat_interval?: string | undefined
-  routes?: Route[] | undefined
+  active_time_intervals?: string[]
+  continue?: boolean
+  group_by?: string[]
+  group_interval?: string
+  group_wait?: string
+  match?: { [key: string]: string }
+  match_re?: MatchRegexps
+  matchers?: Matchers
+  mute_time_intervals?: string[]
+  object_matchers?: ObjectMatchers
+  provenance?: Provenance
+  receiver?: string
+  repeat_interval?: string
+  routes?: Route[]
 }
 type NotificationTemplate = {
-  name?: string | undefined
-  provenance?: Provenance | undefined
-  template?: string | undefined
-  version?: string | undefined
+  name?: string
+  provenance?: Provenance
+  template?: string
+  version?: string
 }
 type NotificationTemplates = NotificationTemplate[]
-type NotificationTemplateContent = { template?: string | undefined; version?: string | undefined }
+type NotificationTemplateContent = { template?: string; version?: string }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -1997,11 +1791,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                delegatable?: boolean | undefined
-                includeHidden?: boolean | undefined
-                targetOrgId?: bigint | undefined
-              }
+              query: { delegatable?: string; includeHidden?: string; targetOrgId?: unknown }
             }
             output: RoleDTO[]
             outputFormat: 'json'
@@ -2009,11 +1799,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                delegatable?: boolean | undefined
-                includeHidden?: boolean | undefined
-                targetOrgId?: bigint | undefined
-              }
+              query: { delegatable?: string; includeHidden?: string; targetOrgId?: unknown }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -2021,11 +1807,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                delegatable?: boolean | undefined
-                includeHidden?: boolean | undefined
-                targetOrgId?: bigint | undefined
-              }
+              query: { delegatable?: string; includeHidden?: string; targetOrgId?: unknown }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -2056,33 +1838,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/access-control/roles/:roleUID': {
       $delete:
         | {
-            input: { param: { roleUID: string } } & {
-              query: { force?: boolean | undefined; global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string } } & { query: { force?: string; global?: string } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { roleUID: string } } & {
-              query: { force?: boolean | undefined; global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string } } & { query: { force?: string; global?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { roleUID: string } } & {
-              query: { force?: boolean | undefined; global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string } } & { query: { force?: string; global?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { roleUID: string } } & {
-              query: { force?: boolean | undefined; global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string } } & { query: { force?: string; global?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -2204,7 +1978,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { json: RolesSearchQuery }
-            output: { [x: string]: RoleDTO[] }
+            output: { [key: string]: RoleDTO[] }
             outputFormat: 'json'
             status: 200
           }
@@ -2231,97 +2005,97 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/access-control/teams/:teamId/roles': {
       $get:
         | {
-            input: { param: { teamId: bigint } } & { query: { targetOrgId?: bigint | undefined } }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { teamId: bigint } } & { query: { targetOrgId?: bigint | undefined } }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { teamId: bigint } } & { query: { targetOrgId?: bigint | undefined } }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { teamId: bigint } } & { query: { targetOrgId?: bigint | undefined } }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
-            input: { param: { teamId: bigint } } & { json: AddTeamRoleCommand }
+            input: { param: { teamId: unknown } } & { json: AddTeamRoleCommand }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { teamId: bigint } } & { json: AddTeamRoleCommand }
+            input: { param: { teamId: unknown } } & { json: AddTeamRoleCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { teamId: bigint } } & { json: AddTeamRoleCommand }
+            input: { param: { teamId: unknown } } & { json: AddTeamRoleCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { teamId: bigint } } & { json: AddTeamRoleCommand }
+            input: { param: { teamId: unknown } } & { json: AddTeamRoleCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { teamId: bigint } } & { json: AddTeamRoleCommand }
+            input: { param: { teamId: unknown } } & { json: AddTeamRoleCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { teamId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetTeamRolesCommand }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetTeamRolesCommand
+            }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { teamId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetTeamRolesCommand }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetTeamRolesCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { teamId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetTeamRolesCommand }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetTeamRolesCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { teamId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetTeamRolesCommand }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetTeamRolesCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { teamId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetTeamRolesCommand }
+            input: { param: { teamId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetTeamRolesCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -2331,31 +2105,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/access-control/teams/:teamId/roles/:roleUID': {
       $delete:
         | {
-            input: { param: { roleUID: string; teamId: bigint } }
+            input: { param: { roleUID: string; teamId: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { roleUID: string; teamId: bigint } }
+            input: { param: { roleUID: string; teamId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { roleUID: string; teamId: bigint } }
+            input: { param: { roleUID: string; teamId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { roleUID: string; teamId: bigint } }
+            input: { param: { roleUID: string; teamId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { roleUID: string; teamId: bigint } }
+            input: { param: { roleUID: string; teamId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -2366,7 +2140,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { json: RolesSearchQuery }
-            output: { [x: string]: RoleDTO[] }
+            output: { [key: string]: RoleDTO[] }
             outputFormat: 'json'
             status: 200
           }
@@ -2393,32 +2167,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/access-control/users/:userId/roles': {
       $get:
         | {
-            input: { param: { userId: bigint } } & {
-              query: { includeHidden?: boolean | undefined; targetOrgId?: bigint | undefined }
+            input: { param: { userId: unknown } } & {
+              query: { includeHidden?: string; targetOrgId?: unknown }
             }
             output: RoleDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: bigint } } & {
-              query: { includeHidden?: boolean | undefined; targetOrgId?: bigint | undefined }
+            input: { param: { userId: unknown } } & {
+              query: { includeHidden?: string; targetOrgId?: unknown }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { userId: bigint } } & {
-              query: { includeHidden?: boolean | undefined; targetOrgId?: bigint | undefined }
+            input: { param: { userId: unknown } } & {
+              query: { includeHidden?: string; targetOrgId?: unknown }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { userId: bigint } } & {
-              query: { includeHidden?: boolean | undefined; targetOrgId?: bigint | undefined }
+            input: { param: { userId: unknown } } & {
+              query: { includeHidden?: string; targetOrgId?: unknown }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -2426,66 +2200,66 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { userId: bigint } } & { json: AddUserRoleCommand }
+            input: { param: { userId: unknown } } & { json: AddUserRoleCommand }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: bigint } } & { json: AddUserRoleCommand }
+            input: { param: { userId: unknown } } & { json: AddUserRoleCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { userId: bigint } } & { json: AddUserRoleCommand }
+            input: { param: { userId: unknown } } & { json: AddUserRoleCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { userId: bigint } } & { json: AddUserRoleCommand }
+            input: { param: { userId: unknown } } & { json: AddUserRoleCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { userId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetUserRolesCommand }
+            input: { param: { userId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetUserRolesCommand
+            }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { userId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetUserRolesCommand }
+            input: { param: { userId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetUserRolesCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { userId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetUserRolesCommand }
+            input: { param: { userId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetUserRolesCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { userId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetUserRolesCommand }
+            input: { param: { userId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetUserRolesCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { userId: bigint } } & {
-              query: { targetOrgId?: bigint | undefined }
-            } & { json: SetUserRolesCommand }
+            input: { param: { userId: unknown } } & { query: { targetOrgId?: unknown } } & {
+              json: SetUserRolesCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -2495,41 +2269,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/access-control/users/:userId/roles/:roleUID': {
       $delete:
         | {
-            input: { param: { roleUID: string; userId: bigint } } & {
-              query: { global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string; userId: unknown } } & { query: { global?: string } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { roleUID: string; userId: bigint } } & {
-              query: { global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string; userId: unknown } } & { query: { global?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { roleUID: string; userId: bigint } } & {
-              query: { global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string; userId: unknown } } & { query: { global?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { roleUID: string; userId: bigint } } & {
-              query: { global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string; userId: unknown } } & { query: { global?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { roleUID: string; userId: bigint } } & {
-              query: { global?: boolean | undefined }
-            }
+            input: { param: { roleUID: string; userId: unknown } } & { query: { global?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -2674,7 +2438,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/access-control/:resource/:resourceID/teams/:teamID': {
       $post:
         | {
-            input: { param: { resource: string; resourceID: string; teamID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; teamID: unknown } } & {
               json: SetPermissionCommand
             }
             output: SuccessResponseBody
@@ -2682,7 +2446,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { resource: string; resourceID: string; teamID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; teamID: unknown } } & {
               json: SetPermissionCommand
             }
             output: ErrorResponseBody
@@ -2690,7 +2454,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { resource: string; resourceID: string; teamID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; teamID: unknown } } & {
               json: SetPermissionCommand
             }
             output: ErrorResponseBody
@@ -2698,7 +2462,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { resource: string; resourceID: string; teamID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; teamID: unknown } } & {
               json: SetPermissionCommand
             }
             output: ErrorResponseBody
@@ -2706,7 +2470,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { resource: string; resourceID: string; teamID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; teamID: unknown } } & {
               json: SetPermissionCommand
             }
             output: ErrorResponseBody
@@ -2718,7 +2482,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/access-control/:resource/:resourceID/users/:userID': {
       $post:
         | {
-            input: { param: { resource: string; resourceID: string; userID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; userID: unknown } } & {
               json: SetPermissionCommand
             }
             output: SuccessResponseBody
@@ -2726,7 +2490,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { resource: string; resourceID: string; userID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; userID: unknown } } & {
               json: SetPermissionCommand
             }
             output: ErrorResponseBody
@@ -2734,7 +2498,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { resource: string; resourceID: string; userID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; userID: unknown } } & {
               json: SetPermissionCommand
             }
             output: ErrorResponseBody
@@ -2742,7 +2506,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { resource: string; resourceID: string; userID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; userID: unknown } } & {
               json: SetPermissionCommand
             }
             output: ErrorResponseBody
@@ -2750,7 +2514,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { resource: string; resourceID: string; userID: bigint } } & {
+            input: { param: { resource: string; resourceID: string; userID: unknown } } & {
               json: SetPermissionCommand
             }
             output: ErrorResponseBody
@@ -2782,25 +2546,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/ldap/sync/:user_id': {
       $post:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -2924,31 +2688,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id': {
       $delete:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -2958,25 +2722,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/auth-tokens': {
       $get:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: UserToken[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -2986,31 +2750,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/disable': {
       $post:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3020,31 +2784,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/enable': {
       $post:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3054,37 +2818,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/logout': {
       $post:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3094,31 +2858,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/password': {
       $put:
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPasswordForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPasswordForm }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPasswordForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPasswordForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPasswordForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPasswordForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPasswordForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPasswordForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPasswordForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPasswordForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3128,31 +2892,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/permissions': {
       $put:
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPermissionsForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPermissionsForm }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPermissionsForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPermissionsForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPermissionsForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPermissionsForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPermissionsForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPermissionsForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } } & { json: AdminUpdateUserPermissionsForm }
+            input: { param: { user_id: string } } & { json: AdminUpdateUserPermissionsForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3162,31 +2926,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/quotas': {
       $get:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: QuotaDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3196,31 +2960,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/quotas/:quota_target': {
       $put:
         | {
-            input: { param: { quota_target: string; user_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; user_id: unknown } } & { json: UpdateQuotaCmd }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { quota_target: string; user_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; user_id: unknown } } & { json: UpdateQuotaCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { quota_target: string; user_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; user_id: unknown } } & { json: UpdateQuotaCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { quota_target: string; user_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; user_id: unknown } } & { json: UpdateQuotaCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { quota_target: string; user_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; user_id: unknown } } & { json: UpdateQuotaCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3230,37 +2994,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/users/:user_id/revoke-auth-token': {
       $post:
         | {
-            input: { param: { user_id: bigint } } & { json: RevokeAuthTokenCmd }
+            input: { param: { user_id: string } } & { json: RevokeAuthTokenCmd }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } } & { json: RevokeAuthTokenCmd }
+            input: { param: { user_id: string } } & { json: RevokeAuthTokenCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } } & { json: RevokeAuthTokenCmd }
+            input: { param: { user_id: string } } & { json: RevokeAuthTokenCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } } & { json: RevokeAuthTokenCmd }
+            input: { param: { user_id: string } } & { json: RevokeAuthTokenCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } } & { json: RevokeAuthTokenCmd }
+            input: { param: { user_id: string } } & { json: RevokeAuthTokenCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } } & { json: RevokeAuthTokenCmd }
+            input: { param: { user_id: string } } & { json: RevokeAuthTokenCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3272,18 +3036,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                userId?: bigint | undefined
-                userUID?: string | undefined
-                alertUID?: string | undefined
-                dashboardId?: bigint | undefined
-                dashboardUID?: string | undefined
-                panelId?: bigint | undefined
-                limit?: bigint | undefined
-                tags?: string[] | undefined
-                type?: 'alert' | 'annotation' | undefined
-                matchAny?: boolean | undefined
+                from?: unknown
+                to?: unknown
+                userId?: unknown
+                userUID?: string
+                alertUID?: string
+                dashboardId?: unknown
+                dashboardUID?: string
+                panelId?: unknown
+                limit?: unknown
+                tags?: unknown
+                type?: 'alert' | 'annotation'
+                matchAny?: string
               }
             }
             output: Annotation[]
@@ -3293,18 +3057,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                userId?: bigint | undefined
-                userUID?: string | undefined
-                alertUID?: string | undefined
-                dashboardId?: bigint | undefined
-                dashboardUID?: string | undefined
-                panelId?: bigint | undefined
-                limit?: bigint | undefined
-                tags?: string[] | undefined
-                type?: 'alert' | 'annotation' | undefined
-                matchAny?: boolean | undefined
+                from?: unknown
+                to?: unknown
+                userId?: unknown
+                userUID?: string
+                alertUID?: string
+                dashboardId?: unknown
+                dashboardUID?: string
+                panelId?: unknown
+                limit?: unknown
+                tags?: unknown
+                type?: 'alert' | 'annotation'
+                matchAny?: string
               }
             }
             output: ErrorResponseBody
@@ -3314,18 +3078,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                userId?: bigint | undefined
-                userUID?: string | undefined
-                alertUID?: string | undefined
-                dashboardId?: bigint | undefined
-                dashboardUID?: string | undefined
-                panelId?: bigint | undefined
-                limit?: bigint | undefined
-                tags?: string[] | undefined
-                type?: 'alert' | 'annotation' | undefined
-                matchAny?: boolean | undefined
+                from?: unknown
+                to?: unknown
+                userId?: unknown
+                userUID?: string
+                alertUID?: string
+                dashboardId?: unknown
+                dashboardUID?: string
+                panelId?: unknown
+                limit?: unknown
+                tags?: unknown
+                type?: 'alert' | 'annotation'
+                matchAny?: string
               }
             }
             output: ErrorResponseBody
@@ -3335,18 +3099,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                userId?: bigint | undefined
-                userUID?: string | undefined
-                alertUID?: string | undefined
-                dashboardId?: bigint | undefined
-                dashboardUID?: string | undefined
-                panelId?: bigint | undefined
-                limit?: bigint | undefined
-                tags?: string[] | undefined
-                type?: 'alert' | 'annotation' | undefined
-                matchAny?: boolean | undefined
+                from?: unknown
+                to?: unknown
+                userId?: unknown
+                userUID?: string
+                alertUID?: string
+                dashboardId?: unknown
+                dashboardUID?: string
+                panelId?: unknown
+                limit?: unknown
+                tags?: unknown
+                type?: 'alert' | 'annotation'
+                matchAny?: string
               }
             }
             output: ErrorResponseBody
@@ -3445,19 +3209,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/annotations/tags': {
       $get:
         | {
-            input: { query: { tag?: string | undefined; limit?: string | undefined } }
+            input: { query: { tag?: string; limit?: string } }
             output: GetAnnotationTagsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { tag?: string | undefined; limit?: string | undefined } }
+            input: { query: { tag?: string; limit?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { tag?: string | undefined; limit?: string | undefined } }
+            input: { query: { tag?: string; limit?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -3733,11 +3497,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uid: string; snapshotUid: string } } & {
               query: {
-                resultPage?: bigint | undefined
-                resultLimit?: bigint | undefined
-                resultSortColumn?: string | undefined
-                resultSortOrder?: string | undefined
-                errorsOnly?: boolean | undefined
+                resultPage?: unknown
+                resultLimit?: unknown
+                resultSortColumn?: string
+                resultSortOrder?: string
+                errorsOnly?: string
               }
             }
             output: GetSnapshotResponseDTO
@@ -3747,11 +3511,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uid: string; snapshotUid: string } } & {
               query: {
-                resultPage?: bigint | undefined
-                resultLimit?: bigint | undefined
-                resultSortColumn?: string | undefined
-                resultSortOrder?: string | undefined
-                errorsOnly?: boolean | undefined
+                resultPage?: unknown
+                resultLimit?: unknown
+                resultSortColumn?: string
+                resultSortOrder?: string
+                errorsOnly?: string
               }
             }
             output: ErrorResponseBody
@@ -3761,11 +3525,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uid: string; snapshotUid: string } } & {
               query: {
-                resultPage?: bigint | undefined
-                resultLimit?: bigint | undefined
-                resultSortColumn?: string | undefined
-                resultSortOrder?: string | undefined
-                errorsOnly?: boolean | undefined
+                resultPage?: unknown
+                resultLimit?: unknown
+                resultSortColumn?: string
+                resultSortOrder?: string
+                errorsOnly?: string
               }
             }
             output: ErrorResponseBody
@@ -3775,11 +3539,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uid: string; snapshotUid: string } } & {
               query: {
-                resultPage?: bigint | undefined
-                resultLimit?: bigint | undefined
-                resultSortColumn?: string | undefined
-                resultSortOrder?: string | undefined
-                errorsOnly?: boolean | undefined
+                resultPage?: unknown
+                resultLimit?: unknown
+                resultSortColumn?: string
+                resultSortOrder?: string
+                errorsOnly?: string
               }
             }
             output: ErrorResponseBody
@@ -3789,11 +3553,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uid: string; snapshotUid: string } } & {
               query: {
-                resultPage?: bigint | undefined
-                resultLimit?: bigint | undefined
-                resultSortColumn?: string | undefined
-                resultSortOrder?: string | undefined
-                errorsOnly?: boolean | undefined
+                resultPage?: unknown
+                resultLimit?: unknown
+                resultSortColumn?: string
+                resultSortOrder?: string
+                errorsOnly?: string
               }
             }
             output: ErrorResponseBody
@@ -3874,11 +3638,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { uid: string } } & {
-              query: {
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: string | undefined
-              }
+              query: { page?: unknown; limit?: unknown; sort?: string }
             }
             output: SnapshotListResponseDTO
             outputFormat: 'json'
@@ -3886,11 +3646,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { uid: string } } & {
-              query: {
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: string | undefined
-              }
+              query: { page?: unknown; limit?: unknown; sort?: string }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -3898,11 +3654,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { uid: string } } & {
-              query: {
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: string | undefined
-              }
+              query: { page?: unknown; limit?: unknown; sort?: string }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -3910,11 +3662,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { uid: string } } & {
-              query: {
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: string | undefined
-              }
+              query: { page?: unknown; limit?: unknown; sort?: string }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -3922,11 +3670,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { uid: string } } & {
-              query: {
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                sort?: string | undefined
-              }
+              query: { page?: unknown; limit?: unknown; sort?: string }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -3988,9 +3732,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/convert/api/prom/rules': {
       $get:
-        | { input: {}; output: PrometheusNamespace; outputFormat: 'text'; status: 200 }
-        | { input: {}; output: ForbiddenError; outputFormat: 'text'; status: 403 }
-        | { input: {}; output: NotFound; outputFormat: 'text'; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 403 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
       $post:
         | { input: {}; output: ConvertPrometheusResponse; outputFormat: 'json'; status: 202 }
         | { input: {}; output: ForbiddenError; outputFormat: 'json'; status: 403 }
@@ -4013,34 +3757,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { NamespaceTitle: string } }
-            output: PrometheusNamespace
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { NamespaceTitle: string } }
-            output: ForbiddenError
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
             input: { param: { NamespaceTitle: string } }
-            output: NotFound
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
       $post:
         | {
             input: { param: { NamespaceTitle: string } } & {
               header: {
-                'x-grafana-alerting-datasource-uid'?: string | undefined
-                'x-grafana-alerting-recording-rules-paused'?: boolean | undefined
-                'x-grafana-alerting-alert-rules-paused'?: boolean | undefined
-                'x-grafana-alerting-target-datasource-uid'?: string | undefined
-                'x-grafana-alerting-folder-uid'?: string | undefined
-                'x-grafana-alerting-notification-settings'?: string | undefined
+                'x-grafana-alerting-datasource-uid'?: string
+                'x-grafana-alerting-recording-rules-paused'?: string
+                'x-grafana-alerting-alert-rules-paused'?: string
+                'x-grafana-alerting-target-datasource-uid'?: string
+                'x-grafana-alerting-folder-uid'?: string
+                'x-grafana-alerting-notification-settings'?: string
               }
-            } & { json: PrometheusRuleGroup }
+            }
             output: ConvertPrometheusResponse
             outputFormat: 'json'
             status: 202
@@ -4048,14 +3792,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { NamespaceTitle: string } } & {
               header: {
-                'x-grafana-alerting-datasource-uid'?: string | undefined
-                'x-grafana-alerting-recording-rules-paused'?: boolean | undefined
-                'x-grafana-alerting-alert-rules-paused'?: boolean | undefined
-                'x-grafana-alerting-target-datasource-uid'?: string | undefined
-                'x-grafana-alerting-folder-uid'?: string | undefined
-                'x-grafana-alerting-notification-settings'?: string | undefined
+                'x-grafana-alerting-datasource-uid'?: string
+                'x-grafana-alerting-recording-rules-paused'?: string
+                'x-grafana-alerting-alert-rules-paused'?: string
+                'x-grafana-alerting-target-datasource-uid'?: string
+                'x-grafana-alerting-folder-uid'?: string
+                'x-grafana-alerting-notification-settings'?: string
               }
-            } & { json: PrometheusRuleGroup }
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -4079,29 +3823,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { NamespaceTitle: string; Group: string } }
-            output: PrometheusRuleGroup
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { NamespaceTitle: string; Group: string } }
-            output: ForbiddenError
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
             input: { param: { NamespaceTitle: string; Group: string } }
-            output: NotFound
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
     }
   } & {
     '/convert/prometheus/config/v1/rules': {
       $get:
-        | { input: {}; output: PrometheusNamespace; outputFormat: 'text'; status: 200 }
-        | { input: {}; output: ForbiddenError; outputFormat: 'text'; status: 403 }
-        | { input: {}; output: NotFound; outputFormat: 'text'; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 403 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
       $post:
         | { input: {}; output: ConvertPrometheusResponse; outputFormat: 'json'; status: 202 }
         | { input: {}; output: ForbiddenError; outputFormat: 'json'; status: 403 }
@@ -4124,34 +3868,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { NamespaceTitle: string } }
-            output: PrometheusNamespace
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { NamespaceTitle: string } }
-            output: ForbiddenError
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
             input: { param: { NamespaceTitle: string } }
-            output: NotFound
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
       $post:
         | {
             input: { param: { NamespaceTitle: string } } & {
               header: {
-                'x-grafana-alerting-datasource-uid'?: string | undefined
-                'x-grafana-alerting-recording-rules-paused'?: boolean | undefined
-                'x-grafana-alerting-alert-rules-paused'?: boolean | undefined
-                'x-grafana-alerting-target-datasource-uid'?: string | undefined
-                'x-grafana-alerting-folder-uid'?: string | undefined
-                'x-grafana-alerting-notification-settings'?: string | undefined
+                'x-grafana-alerting-datasource-uid'?: string
+                'x-grafana-alerting-recording-rules-paused'?: string
+                'x-grafana-alerting-alert-rules-paused'?: string
+                'x-grafana-alerting-target-datasource-uid'?: string
+                'x-grafana-alerting-folder-uid'?: string
+                'x-grafana-alerting-notification-settings'?: string
               }
-            } & { json: PrometheusRuleGroup }
+            }
             output: ConvertPrometheusResponse
             outputFormat: 'json'
             status: 202
@@ -4159,14 +3903,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { NamespaceTitle: string } } & {
               header: {
-                'x-grafana-alerting-datasource-uid'?: string | undefined
-                'x-grafana-alerting-recording-rules-paused'?: boolean | undefined
-                'x-grafana-alerting-alert-rules-paused'?: boolean | undefined
-                'x-grafana-alerting-target-datasource-uid'?: string | undefined
-                'x-grafana-alerting-folder-uid'?: string | undefined
-                'x-grafana-alerting-notification-settings'?: string | undefined
+                'x-grafana-alerting-datasource-uid'?: string
+                'x-grafana-alerting-recording-rules-paused'?: string
+                'x-grafana-alerting-alert-rules-paused'?: string
+                'x-grafana-alerting-target-datasource-uid'?: string
+                'x-grafana-alerting-folder-uid'?: string
+                'x-grafana-alerting-notification-settings'?: string
               }
-            } & { json: PrometheusRuleGroup }
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -4190,20 +3934,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { NamespaceTitle: string; Group: string } }
-            output: PrometheusRuleGroup
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { NamespaceTitle: string; Group: string } }
-            output: ForbiddenError
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
             input: { param: { NamespaceTitle: string; Group: string } }
-            output: NotFound
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 404
           }
     }
@@ -4211,13 +3955,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/dashboard/snapshots': {
       $get:
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { query?: string; limit?: unknown } }
             output: DashboardSnapshotDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { query?: string; limit?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -4229,7 +3973,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { json: SaveDashboardCommand }
             output: {
-              folderUid?: string | undefined
+              folderUid?: string
               id: bigint
               status: string
               title: string
@@ -4333,7 +4077,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/dashboards/interpolate': {
       $post:
-        | { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: any; outputFormat: 'json'; status: 200 }
         | { input: {}; output: ErrorResponseBody; outputFormat: 'json'; status: 400 }
         | { input: {}; output: ErrorResponseBody; outputFormat: 'json'; status: 401 }
         | { input: {}; output: ErrorResponseBody; outputFormat: 'json'; status: 422 }
@@ -4643,7 +4387,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uid: string } } & { json: RestoreDashboardVersionCommand }
             output: {
-              folderUid?: string | undefined
+              folderUid?: string
               id: bigint
               status: string
               title: string
@@ -4689,41 +4433,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/dashboards/uid/:uid/versions': {
       $get:
         | {
-            input: { param: { uid: string } } & {
-              query: { limit?: bigint | undefined; start?: bigint | undefined }
-            }
+            input: { param: { uid: string } } & { query: { limit?: unknown; start?: unknown } }
             output: DashboardVersionResponseMeta
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { uid: string } } & {
-              query: { limit?: bigint | undefined; start?: bigint | undefined }
-            }
+            input: { param: { uid: string } } & { query: { limit?: unknown; start?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { uid: string } } & {
-              query: { limit?: bigint | undefined; start?: bigint | undefined }
-            }
+            input: { param: { uid: string } } & { query: { limit?: unknown; start?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { uid: string } } & {
-              query: { limit?: bigint | undefined; start?: bigint | undefined }
-            }
+            input: { param: { uid: string } } & { query: { limit?: unknown; start?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { uid: string } } & {
-              query: { limit?: bigint | undefined; start?: bigint | undefined }
-            }
+            input: { param: { uid: string } } & { query: { limit?: unknown; start?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -4733,31 +4467,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/dashboards/uid/:uid/versions/:DashboardVersionID': {
       $get:
         | {
-            input: { param: { DashboardVersionID: bigint; uid: string } }
+            input: { param: { DashboardVersionID: unknown; uid: string } }
             output: DashboardVersionMeta
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { DashboardVersionID: bigint; uid: string } }
+            input: { param: { DashboardVersionID: unknown; uid: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { DashboardVersionID: bigint; uid: string } }
+            input: { param: { DashboardVersionID: unknown; uid: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { DashboardVersionID: bigint; uid: string } }
+            input: { param: { DashboardVersionID: unknown; uid: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { DashboardVersionID: bigint; uid: string } }
+            input: { param: { DashboardVersionID: unknown; uid: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -4904,49 +4638,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/datasources/correlations': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                sourceUID?: string[] | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page?: unknown; sourceUID?: unknown } }
             output: Correlation[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                sourceUID?: string[] | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page?: unknown; sourceUID?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                sourceUID?: string[] | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page?: unknown; sourceUID?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: {
-              query: {
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                sourceUID?: string[] | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page?: unknown; sourceUID?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -5123,57 +4833,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { datasource_proxy_route: string; uid: string } } & {
-              json: { [x: string]: unknown }
-            }
+            input: { param: { datasource_proxy_route: string; uid: string } } & { json: any }
             output: {}
             outputFormat: string
             status: 201
           }
         | {
-            input: { param: { datasource_proxy_route: string; uid: string } } & {
-              json: { [x: string]: unknown }
-            }
+            input: { param: { datasource_proxy_route: string; uid: string } } & { json: any }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { datasource_proxy_route: string; uid: string } } & {
-              json: { [x: string]: unknown }
-            }
+            input: { param: { datasource_proxy_route: string; uid: string } } & { json: any }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { datasource_proxy_route: string; uid: string } } & {
-              json: { [x: string]: unknown }
-            }
+            input: { param: { datasource_proxy_route: string; uid: string } } & { json: any }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { datasource_proxy_route: string; uid: string } } & {
-              json: { [x: string]: unknown }
-            }
+            input: { param: { datasource_proxy_route: string; uid: string } } & { json: any }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { datasource_proxy_route: string; uid: string } } & {
-              json: { [x: string]: unknown }
-            }
+            input: { param: { datasource_proxy_route: string; uid: string } } & { json: any }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { datasource_proxy_route: string; uid: string } } & {
-              json: { [x: string]: unknown }
-            }
+            input: { param: { datasource_proxy_route: string; uid: string } } & { json: any }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -5534,11 +5230,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { uid: string } } & { json: UpdateTeamLBACCommand }
             output: {
-              id?: bigint | undefined
-              message?: string | undefined
-              name?: string | undefined
-              rules?: TeamLBACRule[] | undefined
-              uid?: string | undefined
+              id?: bigint
+              message?: string
+              name?: string
+              rules?: TeamLBACRule[]
+              uid?: string
             }
             outputFormat: 'json'
             status: 200
@@ -5618,42 +5314,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/datasources/:dataSourceUID/cache': {
       $get:
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } }
             output: CacheConfigResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            } & { json: CacheConfigSetter }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } } & {
+              json: CacheConfigSetter
+            }
             output: CacheConfigResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            } & { json: CacheConfigSetter }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } } & {
+              json: CacheConfigSetter
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            } & { json: CacheConfigSetter }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } } & {
+              json: CacheConfigSetter
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -5679,17 +5371,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/datasources/:dataSourceUID/cache/disable': {
       $post:
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } }
             output: CacheConfigResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -5699,17 +5387,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/datasources/:dataSourceUID/cache/enable': {
       $post:
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } }
             output: CacheConfigResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { dataSourceUID: string } } & {
-              query: { dataSourceType?: string | undefined }
-            }
+            input: { param: { dataSourceUID: string } } & { query: { dataSourceType?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -5761,10 +5445,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                parentUid?: string | undefined
-                permission?: 'Edit' | 'View' | undefined
+                limit?: unknown
+                page?: unknown
+                parentUid?: string
+                permission?: 'Edit' | 'View'
               }
             }
             output: FolderSearchHit[]
@@ -5774,10 +5458,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                parentUid?: string | undefined
-                permission?: 'Edit' | 'View' | undefined
+                limit?: unknown
+                page?: unknown
+                parentUid?: string
+                permission?: 'Edit' | 'View'
               }
             }
             output: ErrorResponseBody
@@ -5787,10 +5471,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                parentUid?: string | undefined
-                permission?: 'Edit' | 'View' | undefined
+                limit?: unknown
+                page?: unknown
+                parentUid?: string
+                permission?: 'Edit' | 'View'
               }
             }
             output: ErrorResponseBody
@@ -5800,10 +5484,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                parentUid?: string | undefined
-                permission?: 'Edit' | 'View' | undefined
+                limit?: unknown
+                page?: unknown
+                parentUid?: string
+                permission?: 'Edit' | 'View'
               }
             }
             output: ErrorResponseBody
@@ -5852,49 +5536,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/folders/:folder_uid': {
       $delete:
         | {
-            input: { param: { folder_uid: string } } & {
-              query: { forceDeleteRules?: boolean | undefined }
-            }
+            input: { param: { folder_uid: string } } & { query: { forceDeleteRules?: string } }
             output: { id: bigint; message: string; title: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { folder_uid: string } } & {
-              query: { forceDeleteRules?: boolean | undefined }
-            }
+            input: { param: { folder_uid: string } } & { query: { forceDeleteRules?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { folder_uid: string } } & {
-              query: { forceDeleteRules?: boolean | undefined }
-            }
+            input: { param: { folder_uid: string } } & { query: { forceDeleteRules?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { folder_uid: string } } & {
-              query: { forceDeleteRules?: boolean | undefined }
-            }
+            input: { param: { folder_uid: string } } & { query: { forceDeleteRules?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { folder_uid: string } } & {
-              query: { forceDeleteRules?: boolean | undefined }
-            }
+            input: { param: { folder_uid: string } } & { query: { forceDeleteRules?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { folder_uid: string } } & {
-              query: { forceDeleteRules?: boolean | undefined }
-            }
+            input: { param: { folder_uid: string } } & { query: { forceDeleteRules?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -6119,15 +5791,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                searchString?: string | undefined
-                kind?: 1n | undefined
-                sortDirection?: 'alpha-asc' | 'alpha-desc' | undefined
-                typeFilter?: string | undefined
-                excludeUid?: string | undefined
-                folderFilter?: string | undefined
-                folderFilterUIDs?: string | undefined
-                perPage?: bigint | undefined
-                page?: bigint | undefined
+                searchString?: string
+                kind?: unknown
+                sortDirection?: 'alpha-asc' | 'alpha-desc'
+                typeFilter?: string
+                excludeUid?: string
+                folderFilter?: string
+                folderFilterUIDs?: string
+                perPage?: unknown
+                page?: unknown
               }
             }
             output: LibraryElementSearchResponse
@@ -6137,15 +5809,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                searchString?: string | undefined
-                kind?: 1n | undefined
-                sortDirection?: 'alpha-asc' | 'alpha-desc' | undefined
-                typeFilter?: string | undefined
-                excludeUid?: string | undefined
-                folderFilter?: string | undefined
-                folderFilterUIDs?: string | undefined
-                perPage?: bigint | undefined
-                page?: bigint | undefined
+                searchString?: string
+                kind?: unknown
+                sortDirection?: 'alpha-asc' | 'alpha-desc'
+                typeFilter?: string
+                excludeUid?: string
+                folderFilter?: string
+                folderFilterUIDs?: string
+                perPage?: unknown
+                page?: unknown
               }
             }
             output: ErrorResponseBody
@@ -6155,15 +5827,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                searchString?: string | undefined
-                kind?: 1n | undefined
-                sortDirection?: 'alpha-asc' | 'alpha-desc' | undefined
-                typeFilter?: string | undefined
-                excludeUid?: string | undefined
-                folderFilter?: string | undefined
-                folderFilterUIDs?: string | undefined
-                perPage?: bigint | undefined
-                page?: bigint | undefined
+                searchString?: string
+                kind?: unknown
+                sortDirection?: 'alpha-asc' | 'alpha-desc'
+                typeFilter?: string
+                excludeUid?: string
+                folderFilter?: string
+                folderFilterUIDs?: string
+                perPage?: unknown
+                page?: unknown
               }
             }
             output: ErrorResponseBody
@@ -6453,19 +6125,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/licensing/token/renew': {
       $post:
         | {
-            input: { json: { [x: string]: unknown } }
+            input: { json: { [key: string]: unknown } }
             output: boolean
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { [x: string]: unknown } }
+            input: { json: { [key: string]: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { json: { [x: string]: unknown } }
+            input: { json: { [key: string]: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
@@ -6713,25 +6385,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/org/users': {
       $get:
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: {
+              query: { userUid?: string; userId?: unknown; query?: string; limit?: unknown }
+            }
             output: OrgUserDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: {
+              query: { userUid?: string; userId?: unknown; query?: string; limit?: unknown }
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: {
+              query: { userUid?: string; userId?: unknown; query?: string; limit?: unknown }
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: {
+              query: { userUid?: string; userId?: unknown; query?: string; limit?: unknown }
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -6766,25 +6446,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/org/users/lookup': {
       $get:
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { query?: string; limit?: unknown } }
             output: UserLookupDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { query?: string; limit?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { query?: string; limit?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { query?: string; limit?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -6794,62 +6474,62 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/org/users/:user_id': {
       $delete:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $patch:
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { user_id: unknown } } & { json: UpdateOrgUserCommand }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { user_id: unknown } } & { json: UpdateOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { user_id: unknown } } & { json: UpdateOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { user_id: unknown } } & { json: UpdateOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { user_id: unknown } } & { json: UpdateOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -6859,66 +6539,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orgs': {
       $get:
         | {
-            input: {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-              }
-            }
+            input: { query: { page?: unknown; perpage?: unknown; name?: string; query?: string } }
             output: OrgDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-              }
-            }
+            input: { query: { page?: unknown; perpage?: unknown; name?: string; query?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-              }
-            }
+            input: { query: { page?: unknown; perpage?: unknown; name?: string; query?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-              }
-            }
+            input: { query: { page?: unknown; perpage?: unknown; name?: string; query?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-              }
-            }
+            input: { query: { page?: unknown; perpage?: unknown; name?: string; query?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -6987,93 +6632,93 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orgs/:org_id': {
       $delete:
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $get:
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: OrgDetailsDTO
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgForm }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -7083,31 +6728,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orgs/:org_id/address': {
       $put:
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgAddressForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgAddressForm }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgAddressForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgAddressForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgAddressForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgAddressForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgAddressForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgAddressForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } } & { json: UpdateOrgAddressForm }
+            input: { param: { org_id: unknown } } & { json: UpdateOrgAddressForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -7117,31 +6762,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orgs/:org_id/quotas': {
       $get:
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: QuotaDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -7151,31 +6796,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orgs/:org_id/quotas/:quota_target': {
       $put:
         | {
-            input: { param: { quota_target: string; org_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; org_id: unknown } } & { json: UpdateQuotaCmd }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { quota_target: string; org_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; org_id: unknown } } & { json: UpdateQuotaCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { quota_target: string; org_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; org_id: unknown } } & { json: UpdateQuotaCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { quota_target: string; org_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; org_id: unknown } } & { json: UpdateQuotaCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { quota_target: string; org_id: bigint } } & { json: UpdateQuotaCmd }
+            input: { param: { quota_target: string; org_id: unknown } } & { json: UpdateQuotaCmd }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -7185,50 +6830,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orgs/:org_id/users': {
       $get:
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: OrgUserDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
-            input: { param: { org_id: bigint } } & { json: AddOrgUserCommand }
+            input: { param: { org_id: unknown } } & { json: AddOrgUserCommand }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } } & { json: AddOrgUserCommand }
+            input: { param: { org_id: unknown } } & { json: AddOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } } & { json: AddOrgUserCommand }
+            input: { param: { org_id: unknown } } & { json: AddOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } } & { json: AddOrgUserCommand }
+            input: { param: { org_id: unknown } } & { json: AddOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -7238,25 +6883,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orgs/:org_id/users/search': {
       $get:
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: SearchOrgUsersQueryResult
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -7266,62 +6911,62 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/orgs/:org_id/users/:user_id': {
       $delete:
         | {
-            input: { param: { org_id: bigint; user_id: bigint } }
+            input: { param: { org_id: unknown; user_id: string } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint; user_id: bigint } }
+            input: { param: { org_id: unknown; user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { org_id: bigint; user_id: bigint } }
+            input: { param: { org_id: unknown; user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint; user_id: bigint } }
+            input: { param: { org_id: unknown; user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint; user_id: bigint } }
+            input: { param: { org_id: unknown; user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $patch:
         | {
-            input: { param: { org_id: bigint; user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { org_id: unknown; user_id: string } } & { json: UpdateOrgUserCommand }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint; user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { org_id: unknown; user_id: string } } & { json: UpdateOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { org_id: bigint; user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { org_id: unknown; user_id: string } } & { json: UpdateOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint; user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { org_id: unknown; user_id: string } } & { json: UpdateOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint; user_id: bigint } } & { json: UpdateOrgUserCommand }
+            input: { param: { org_id: unknown; user_id: string } } & { json: UpdateOrgUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -7331,13 +6976,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/playlists': {
       $get:
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { query?: string; limit?: unknown } }
             output: Playlists
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { query?: string | undefined; limit?: bigint | undefined } }
+            input: { query: { query?: string; limit?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -7588,37 +7233,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/public/dashboards/:accessToken/panels/:panelId/query': {
       $post:
         | {
-            input: { param: { accessToken: string; panelId: bigint } }
+            input: { param: { accessToken: string; panelId: unknown } }
             output: QueryDataResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { accessToken: string; panelId: bigint } }
+            input: { param: { accessToken: string; panelId: unknown } }
             output: PublicError2
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { accessToken: string; panelId: bigint } }
+            input: { param: { accessToken: string; panelId: unknown } }
             output: PublicError2
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { accessToken: string; panelId: bigint } }
+            input: { param: { accessToken: string; panelId: unknown } }
             output: PublicError2
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { accessToken: string; panelId: bigint } }
+            input: { param: { accessToken: string; panelId: unknown } }
             output: PublicError2
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { accessToken: string; panelId: bigint } }
+            input: { param: { accessToken: string; panelId: unknown } }
             output: PublicError2
             outputFormat: 'json'
             status: 500
@@ -7630,14 +7275,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                datasourceUid?: string[] | undefined
-                searchString?: string | undefined
-                onlyStarred?: boolean | undefined
-                sort?: 'time-desc' | 'time-asc' | undefined
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                from?: bigint | undefined
-                to?: bigint | undefined
+                datasourceUid?: unknown
+                searchString?: string
+                onlyStarred?: string
+                sort?: 'time-desc' | 'time-asc'
+                page?: unknown
+                limit?: unknown
+                from?: unknown
+                to?: unknown
               }
             }
             output: QueryHistorySearchResponse
@@ -7647,14 +7292,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                datasourceUid?: string[] | undefined
-                searchString?: string | undefined
-                onlyStarred?: boolean | undefined
-                sort?: 'time-desc' | 'time-asc' | undefined
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                from?: bigint | undefined
-                to?: bigint | undefined
+                datasourceUid?: unknown
+                searchString?: string
+                onlyStarred?: string
+                sort?: 'time-desc' | 'time-asc'
+                page?: unknown
+                limit?: unknown
+                from?: unknown
+                to?: unknown
               }
             }
             output: ErrorResponseBody
@@ -7664,14 +7309,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                datasourceUid?: string[] | undefined
-                searchString?: string | undefined
-                onlyStarred?: boolean | undefined
-                sort?: 'time-desc' | 'time-asc' | undefined
-                page?: bigint | undefined
-                limit?: bigint | undefined
-                from?: bigint | undefined
-                to?: bigint | undefined
+                datasourceUid?: unknown
+                searchString?: string
+                onlyStarred?: string
+                sort?: 'time-desc' | 'time-asc'
+                page?: unknown
+                limit?: unknown
+                from?: unknown
+                to?: unknown
               }
             }
             output: ErrorResponseBody
@@ -7967,31 +7612,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/recording-rules/:recordingRuleID': {
       $delete:
         | {
-            input: { param: { recordingRuleID: bigint } }
+            input: { param: { recordingRuleID: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { recordingRuleID: bigint } }
+            input: { param: { recordingRuleID: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { recordingRuleID: bigint } }
+            input: { param: { recordingRuleID: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { recordingRuleID: bigint } }
+            input: { param: { recordingRuleID: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { recordingRuleID: bigint } }
+            input: { param: { recordingRuleID: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -8007,7 +7652,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { json: CreateOrUpdateReport }
-            output: { id?: bigint | undefined; message?: string | undefined }
+            output: { id?: bigint; message?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -8118,31 +7763,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/reports/render/csvs': {
       $get:
         | {
-            input: { query: { dashboards?: string | undefined; title?: string | undefined } }
+            input: { query: { dashboards?: string; title?: string } }
             output: number[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { dashboards?: string | undefined; title?: string | undefined } }
-            output: { [x: string]: unknown }
+            input: { query: { dashboards?: string; title?: string } }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 204
           }
         | {
-            input: { query: { dashboards?: string | undefined; title?: string | undefined } }
+            input: { query: { dashboards?: string; title?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { dashboards?: string | undefined; title?: string | undefined } }
+            input: { query: { dashboards?: string; title?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { dashboards?: string | undefined; title?: string | undefined } }
+            input: { query: { dashboards?: string; title?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -8154,12 +7799,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dashboards?: string | undefined
-                orientation?: string | undefined
-                layout?: string | undefined
-                title?: string | undefined
-                scaleFactor?: string | undefined
-                includeTables?: string | undefined
+                dashboards?: string
+                orientation?: string
+                layout?: string
+                title?: string
+                scaleFactor?: string
+                includeTables?: string
               }
             }
             output: number[]
@@ -8169,12 +7814,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dashboards?: string | undefined
-                orientation?: string | undefined
-                layout?: string | undefined
-                title?: string | undefined
-                scaleFactor?: string | undefined
-                includeTables?: string | undefined
+                dashboards?: string
+                orientation?: string
+                layout?: string
+                title?: string
+                scaleFactor?: string
+                includeTables?: string
               }
             }
             output: ErrorResponseBody
@@ -8184,12 +7829,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dashboards?: string | undefined
-                orientation?: string | undefined
-                layout?: string | undefined
-                title?: string | undefined
-                scaleFactor?: string | undefined
-                includeTables?: string | undefined
+                dashboards?: string
+                orientation?: string
+                layout?: string
+                title?: string
+                scaleFactor?: string
+                includeTables?: string
               }
             }
             output: ErrorResponseBody
@@ -8199,12 +7844,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dashboards?: string | undefined
-                orientation?: string | undefined
-                layout?: string | undefined
-                title?: string | undefined
-                scaleFactor?: string | undefined
-                includeTables?: string | undefined
+                dashboards?: string
+                orientation?: string
+                layout?: string
+                title?: string
+                scaleFactor?: string
+                includeTables?: string
               }
             }
             output: ErrorResponseBody
@@ -8295,106 +7940,106 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/reports/:id': {
       $delete:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $get:
-        | { input: { param: { id: bigint } }; output: Report; outputFormat: 'json'; status: 200 }
+        | { input: { param: { id: unknown } }; output: Report; outputFormat: 'json'; status: 200 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & { json: CreateOrUpdateReport }
+            input: { param: { id: unknown } } & { json: CreateOrUpdateReport }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: CreateOrUpdateReport }
+            input: { param: { id: unknown } } & { json: CreateOrUpdateReport }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: CreateOrUpdateReport }
+            input: { param: { id: unknown } } & { json: CreateOrUpdateReport }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { json: CreateOrUpdateReport }
+            input: { param: { id: unknown } } & { json: CreateOrUpdateReport }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: CreateOrUpdateReport }
+            input: { param: { id: unknown } } & { json: CreateOrUpdateReport }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: CreateOrUpdateReport }
+            input: { param: { id: unknown } } & { json: CreateOrUpdateReport }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -8404,19 +8049,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/saml/acs': {
       $post:
         | {
-            input: { query: { RelayState?: string | undefined } }
+            input: { query: { RelayState?: string } }
             output: {}
             outputFormat: string
             status: 302
           }
         | {
-            input: { query: { RelayState?: string | undefined } }
+            input: { query: { RelayState?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { RelayState?: string | undefined } }
+            input: { query: { RelayState?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -8433,33 +8078,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: ErrorResponseBody; outputFormat: 'json'; status: 500 }
       $post:
         | {
-            input: {
-              query: { SAMLRequest?: string | undefined; SAMLResponse?: string | undefined }
-            }
+            input: { query: { SAMLRequest?: string; SAMLResponse?: string } }
             output: {}
             outputFormat: string
             status: 302
           }
         | {
-            input: {
-              query: { SAMLRequest?: string | undefined; SAMLResponse?: string | undefined }
-            }
+            input: { query: { SAMLRequest?: string; SAMLResponse?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: { SAMLRequest?: string | undefined; SAMLResponse?: string | undefined }
-            }
+            input: { query: { SAMLRequest?: string; SAMLResponse?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: { SAMLRequest?: string | undefined; SAMLResponse?: string | undefined }
-            }
+            input: { query: { SAMLRequest?: string; SAMLResponse?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -8471,19 +8108,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                tag?: string[] | undefined
-                type?: 'dash-folder' | 'dash-db' | undefined
-                dashboardIds?: bigint[] | undefined
-                dashboardUIDs?: string[] | undefined
-                folderIds?: bigint[] | undefined
-                folderUIDs?: string[] | undefined
-                starred?: boolean | undefined
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                permission?: 'Edit' | 'View' | undefined
-                sort?: 'alpha-asc' | 'alpha-desc' | undefined
-                deleted?: boolean | undefined
+                query?: string
+                tag?: unknown
+                type?: 'dash-folder' | 'dash-db'
+                dashboardIds?: unknown
+                dashboardUIDs?: unknown
+                folderIds?: unknown
+                folderUIDs?: unknown
+                starred?: string
+                limit?: unknown
+                page?: unknown
+                permission?: 'Edit' | 'View'
+                sort?: 'alpha-asc' | 'alpha-desc'
+                deleted?: string
               }
             }
             output: HitList
@@ -8493,19 +8130,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                tag?: string[] | undefined
-                type?: 'dash-folder' | 'dash-db' | undefined
-                dashboardIds?: bigint[] | undefined
-                dashboardUIDs?: string[] | undefined
-                folderIds?: bigint[] | undefined
-                folderUIDs?: string[] | undefined
-                starred?: boolean | undefined
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                permission?: 'Edit' | 'View' | undefined
-                sort?: 'alpha-asc' | 'alpha-desc' | undefined
-                deleted?: boolean | undefined
+                query?: string
+                tag?: unknown
+                type?: 'dash-folder' | 'dash-db'
+                dashboardIds?: unknown
+                dashboardUIDs?: unknown
+                folderIds?: unknown
+                folderUIDs?: unknown
+                starred?: string
+                limit?: unknown
+                page?: unknown
+                permission?: 'Edit' | 'View'
+                sort?: 'alpha-asc' | 'alpha-desc'
+                deleted?: string
               }
             }
             output: ErrorResponseBody
@@ -8515,19 +8152,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                tag?: string[] | undefined
-                type?: 'dash-folder' | 'dash-db' | undefined
-                dashboardIds?: bigint[] | undefined
-                dashboardUIDs?: string[] | undefined
-                folderIds?: bigint[] | undefined
-                folderUIDs?: string[] | undefined
-                starred?: boolean | undefined
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                permission?: 'Edit' | 'View' | undefined
-                sort?: 'alpha-asc' | 'alpha-desc' | undefined
-                deleted?: boolean | undefined
+                query?: string
+                tag?: unknown
+                type?: 'dash-folder' | 'dash-db'
+                dashboardIds?: unknown
+                dashboardUIDs?: unknown
+                folderIds?: unknown
+                folderUIDs?: unknown
+                starred?: string
+                limit?: unknown
+                page?: unknown
+                permission?: 'Edit' | 'View'
+                sort?: 'alpha-asc' | 'alpha-desc'
+                deleted?: string
               }
             }
             output: ErrorResponseBody
@@ -8537,19 +8174,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | undefined
-                tag?: string[] | undefined
-                type?: 'dash-folder' | 'dash-db' | undefined
-                dashboardIds?: bigint[] | undefined
-                dashboardUIDs?: string[] | undefined
-                folderIds?: bigint[] | undefined
-                folderUIDs?: string[] | undefined
-                starred?: boolean | undefined
-                limit?: bigint | undefined
-                page?: bigint | undefined
-                permission?: 'Edit' | 'View' | undefined
-                sort?: 'alpha-asc' | 'alpha-desc' | undefined
-                deleted?: boolean | undefined
+                query?: string
+                tag?: unknown
+                type?: 'dash-folder' | 'dash-db'
+                dashboardIds?: unknown
+                dashboardUIDs?: unknown
+                folderIds?: unknown
+                folderUIDs?: unknown
+                starred?: string
+                limit?: unknown
+                page?: unknown
+                permission?: 'Edit' | 'View'
+                sort?: 'alpha-asc' | 'alpha-desc'
+                deleted?: string
               }
             }
             output: ErrorResponseBody
@@ -8562,12 +8199,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {}
-            output: {
-              description?: string | undefined
-              displayName?: string | undefined
-              meta?: string | undefined
-              name?: string | undefined
-            }
+            output: { description?: string; displayName?: string; meta?: string; name?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -8613,11 +8245,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                Disabled?: boolean | undefined
-                expiredTokens?: boolean | undefined
-                query?: string | undefined
-                perpage?: bigint | undefined
-                page?: bigint | undefined
+                Disabled?: string
+                expiredTokens?: string
+                query?: string
+                perpage?: unknown
+                page?: unknown
               }
             }
             output: SearchOrgServiceAccountsResult
@@ -8627,11 +8259,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                Disabled?: boolean | undefined
-                expiredTokens?: boolean | undefined
-                query?: string | undefined
-                perpage?: bigint | undefined
-                page?: bigint | undefined
+                Disabled?: string
+                expiredTokens?: string
+                query?: string
+                perpage?: unknown
+                page?: unknown
               }
             }
             output: ErrorResponseBody
@@ -8641,11 +8273,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                Disabled?: boolean | undefined
-                expiredTokens?: boolean | undefined
-                query?: string | undefined
-                perpage?: bigint | undefined
-                page?: bigint | undefined
+                Disabled?: string
+                expiredTokens?: string
+                query?: string
+                perpage?: unknown
+                page?: unknown
               }
             }
             output: ErrorResponseBody
@@ -8655,11 +8287,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                Disabled?: boolean | undefined
-                expiredTokens?: boolean | undefined
-                query?: string | undefined
-                perpage?: bigint | undefined
-                page?: bigint | undefined
+                Disabled?: string
+                expiredTokens?: string
+                query?: string
+                perpage?: unknown
+                page?: unknown
               }
             }
             output: ErrorResponseBody
@@ -8671,116 +8303,116 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/serviceaccounts/:serviceAccountId': {
       $delete:
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $get:
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ServiceAccountDTO
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $patch:
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: UpdateServiceAccountForm }
+            input: { param: { serviceAccountId: unknown } } & { json: UpdateServiceAccountForm }
             output: {
-              id?: bigint | undefined
-              message?: string | undefined
-              name?: string | undefined
-              serviceaccount?: ServiceAccountProfileDTO | undefined
+              id?: bigint
+              message?: string
+              name?: string
+              serviceaccount?: ServiceAccountProfileDTO
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: UpdateServiceAccountForm }
+            input: { param: { serviceAccountId: unknown } } & { json: UpdateServiceAccountForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: UpdateServiceAccountForm }
+            input: { param: { serviceAccountId: unknown } } & { json: UpdateServiceAccountForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: UpdateServiceAccountForm }
+            input: { param: { serviceAccountId: unknown } } & { json: UpdateServiceAccountForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: UpdateServiceAccountForm }
+            input: { param: { serviceAccountId: unknown } } & { json: UpdateServiceAccountForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: UpdateServiceAccountForm }
+            input: { param: { serviceAccountId: unknown } } & { json: UpdateServiceAccountForm }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -8790,74 +8422,88 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/serviceaccounts/:serviceAccountId/tokens': {
       $get:
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: TokenDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { serviceAccountId: bigint } }
+            input: { param: { serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: AddServiceAccountTokenCommand }
+            input: { param: { serviceAccountId: unknown } } & {
+              json: AddServiceAccountTokenCommand
+            }
             output: NewApiKeyResult
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: AddServiceAccountTokenCommand }
+            input: { param: { serviceAccountId: unknown } } & {
+              json: AddServiceAccountTokenCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: AddServiceAccountTokenCommand }
+            input: { param: { serviceAccountId: unknown } } & {
+              json: AddServiceAccountTokenCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: AddServiceAccountTokenCommand }
+            input: { param: { serviceAccountId: unknown } } & {
+              json: AddServiceAccountTokenCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: AddServiceAccountTokenCommand }
+            input: { param: { serviceAccountId: unknown } } & {
+              json: AddServiceAccountTokenCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: AddServiceAccountTokenCommand }
+            input: { param: { serviceAccountId: unknown } } & {
+              json: AddServiceAccountTokenCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { serviceAccountId: bigint } } & { json: AddServiceAccountTokenCommand }
+            input: { param: { serviceAccountId: unknown } } & {
+              json: AddServiceAccountTokenCommand
+            }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -8867,37 +8513,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/serviceaccounts/:serviceAccountId/tokens/:tokenId': {
       $delete:
         | {
-            input: { param: { tokenId: bigint; serviceAccountId: bigint } }
+            input: { param: { tokenId: unknown; serviceAccountId: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { tokenId: bigint; serviceAccountId: bigint } }
+            input: { param: { tokenId: unknown; serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { tokenId: bigint; serviceAccountId: bigint } }
+            input: { param: { tokenId: unknown; serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { tokenId: bigint; serviceAccountId: bigint } }
+            input: { param: { tokenId: unknown; serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { tokenId: bigint; serviceAccountId: bigint } }
+            input: { param: { tokenId: unknown; serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { tokenId: bigint; serviceAccountId: bigint } }
+            input: { param: { tokenId: unknown; serviceAccountId: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -8906,12 +8552,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/signing-keys/keys': {
       $get:
-        | {
-            input: {}
-            output: { keys?: JSONWebKey[] | undefined }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: {}; output: { keys?: JSONWebKey[] }; outputFormat: 'json'; status: 200 }
         | { input: {}; output: ErrorResponseBody; outputFormat: 'json'; status: 500 }
     }
   } & {
@@ -8920,9 +8561,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              externalEnabled?: boolean | undefined
-              externalSnapshotName?: string | undefined
-              externalSnapshotURL?: string | undefined
+              externalEnabled?: boolean
+              externalSnapshotName?: string
+              externalSnapshotURL?: string
             }
             outputFormat: 'json'
             status: 200
@@ -8935,11 +8576,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { json: CreateDashboardSnapshotCommand }
             output: {
-              deleteKey?: string | undefined
-              deleteUrl?: string | undefined
-              id?: bigint | undefined
-              key?: string | undefined
-              url?: string | undefined
+              deleteKey?: string
+              deleteUrl?: string
+              id?: bigint
+              key?: string
+              url?: string
             }
             outputFormat: 'json'
             status: 200
@@ -9055,11 +8696,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { json: CreateTeamCommand }
-            output: {
-              message?: string | undefined
-              teamId?: bigint | undefined
-              uid?: string | undefined
-            }
+            output: { message?: string; teamId?: bigint; uid?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -9094,12 +8731,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-                accesscontrol?: boolean | undefined
-                sort?: string | undefined
+                page?: unknown
+                perpage?: unknown
+                name?: string
+                query?: string
+                accesscontrol?: string
+                sort?: string
               }
             }
             output: SearchTeamQueryResult
@@ -9109,12 +8746,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-                accesscontrol?: boolean | undefined
-                sort?: string | undefined
+                page?: unknown
+                perpage?: unknown
+                name?: string
+                query?: string
+                accesscontrol?: string
+                sort?: string
               }
             }
             output: ErrorResponseBody
@@ -9124,12 +8761,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-                accesscontrol?: boolean | undefined
-                sort?: string | undefined
+                page?: unknown
+                perpage?: unknown
+                name?: string
+                query?: string
+                accesscontrol?: string
+                sort?: string
               }
             }
             output: ErrorResponseBody
@@ -9139,12 +8776,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                name?: string | undefined
-                query?: string | undefined
-                accesscontrol?: boolean | undefined
-                sort?: string | undefined
+                page?: unknown
+                perpage?: unknown
+                name?: string
+                query?: string
+                accesscontrol?: string
+                sort?: string
               }
             }
             output: ErrorResponseBody
@@ -9156,37 +8793,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/teams/:teamId/groups': {
       $delete:
         | {
-            input: { param: { teamId: string } } & { query: { groupId?: string | undefined } }
+            input: { param: { teamId: string } } & { query: { groupId?: string } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { teamId: string } } & { query: { groupId?: string | undefined } }
+            input: { param: { teamId: string } } & { query: { groupId?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { teamId: string } } & { query: { groupId?: string | undefined } }
+            input: { param: { teamId: string } } & { query: { groupId?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { teamId: string } } & { query: { groupId?: string | undefined } }
+            input: { param: { teamId: string } } & { query: { groupId?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { teamId: string } } & { query: { groupId?: string | undefined } }
+            input: { param: { teamId: string } } & { query: { groupId?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { teamId: string } } & { query: { groupId?: string | undefined } }
+            input: { param: { teamId: string } } & { query: { groupId?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -9270,65 +8907,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/teams/:teamId/groups/search': {
       $get:
         | {
-            input: { param: { teamId: bigint } } & {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                query?: string | undefined
-                name?: string | undefined
-              }
+            input: { param: { teamId: unknown } } & {
+              query: { page?: unknown; perpage?: unknown; query?: string; name?: string }
             }
             output: SearchTeamGroupsQueryResult[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { teamId: bigint } } & {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                query?: string | undefined
-                name?: string | undefined
-              }
+            input: { param: { teamId: unknown } } & {
+              query: { page?: unknown; perpage?: unknown; query?: string; name?: string }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { teamId: bigint } } & {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                query?: string | undefined
-                name?: string | undefined
-              }
+            input: { param: { teamId: unknown } } & {
+              query: { page?: unknown; perpage?: unknown; query?: string; name?: string }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { teamId: bigint } } & {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                query?: string | undefined
-                name?: string | undefined
-              }
+            input: { param: { teamId: unknown } } & {
+              query: { page?: unknown; perpage?: unknown; query?: string; name?: string }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { teamId: bigint } } & {
-              query: {
-                page?: bigint | undefined
-                perpage?: bigint | undefined
-                query?: string | undefined
-                name?: string | undefined
-              }
+            input: { param: { teamId: unknown } } & {
+              query: { page?: unknown; perpage?: unknown; query?: string; name?: string }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -9376,41 +8988,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { team_id: string } } & {
-              query: { accesscontrol?: boolean | undefined }
-            }
+            input: { param: { team_id: string } } & { query: { accesscontrol?: string } }
             output: TeamDTO
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { team_id: string } } & {
-              query: { accesscontrol?: boolean | undefined }
-            }
+            input: { param: { team_id: string } } & { query: { accesscontrol?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { team_id: string } } & {
-              query: { accesscontrol?: boolean | undefined }
-            }
+            input: { param: { team_id: string } } & { query: { accesscontrol?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { team_id: string } } & {
-              query: { accesscontrol?: boolean | undefined }
-            }
+            input: { param: { team_id: string } } & { query: { accesscontrol?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { team_id: string } } & {
-              query: { accesscontrol?: boolean | undefined }
-            }
+            input: { param: { team_id: string } } & { query: { accesscontrol?: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -9553,38 +9155,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/teams/:team_id/members/:user_id': {
       $delete:
         | {
-            input: { param: { team_id: string; user_id: bigint } }
+            input: { param: { team_id: string; user_id: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { team_id: string; user_id: bigint } }
+            input: { param: { team_id: string; user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { team_id: string; user_id: bigint } }
+            input: { param: { team_id: string; user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { team_id: string; user_id: bigint } }
+            input: { param: { team_id: string; user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { team_id: string; user_id: bigint } }
+            input: { param: { team_id: string; user_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { team_id: string; user_id: bigint } } & {
+            input: { param: { team_id: string; user_id: unknown } } & {
               json: UpdateTeamMemberCommand
             }
             output: SuccessResponseBody
@@ -9592,7 +9194,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { team_id: string; user_id: bigint } } & {
+            input: { param: { team_id: string; user_id: unknown } } & {
               json: UpdateTeamMemberCommand
             }
             output: ErrorResponseBody
@@ -9600,7 +9202,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { team_id: string; user_id: bigint } } & {
+            input: { param: { team_id: string; user_id: unknown } } & {
               json: UpdateTeamMemberCommand
             }
             output: ErrorResponseBody
@@ -9608,7 +9210,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { team_id: string; user_id: bigint } } & {
+            input: { param: { team_id: string; user_id: unknown } } & {
               json: UpdateTeamMemberCommand
             }
             output: ErrorResponseBody
@@ -9616,7 +9218,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { team_id: string; user_id: bigint } } & {
+            input: { param: { team_id: string; user_id: unknown } } & {
               json: UpdateTeamMemberCommand
             }
             output: ErrorResponseBody
@@ -9942,31 +9544,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/user/using/:org_id': {
       $post:
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { org_id: bigint } }
+            input: { param: { org_id: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -9976,25 +9578,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/users': {
       $get:
         | {
-            input: { query: { perpage?: bigint | undefined; page?: bigint | undefined } }
+            input: { query: { perpage?: unknown; page?: unknown } }
             output: UserSearchHitDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { perpage?: bigint | undefined; page?: bigint | undefined } }
+            input: { query: { perpage?: unknown; page?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { perpage?: bigint | undefined; page?: bigint | undefined } }
+            input: { query: { perpage?: unknown; page?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { perpage?: bigint | undefined; page?: bigint | undefined } }
+            input: { query: { perpage?: unknown; page?: unknown } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -10047,68 +9649,68 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/users/:user_id': {
       $get:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: UserProfileDTO
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateUserCommand }
+            input: { param: { user_id: string } } & { json: UpdateUserCommand }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateUserCommand }
+            input: { param: { user_id: string } } & { json: UpdateUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateUserCommand }
+            input: { param: { user_id: string } } & { json: UpdateUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateUserCommand }
+            input: { param: { user_id: string } } & { json: UpdateUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateUserCommand }
+            input: { param: { user_id: string } } & { json: UpdateUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { user_id: bigint } } & { json: UpdateUserCommand }
+            input: { param: { user_id: string } } & { json: UpdateUserCommand }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -10118,31 +9720,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/users/:user_id/orgs': {
       $get:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: UserOrgDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -10152,31 +9754,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/users/:user_id/teams': {
       $get:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: TeamDTO[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: string } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -10189,25 +9791,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: ForbiddenError; outputFormat: 'json'; status: 403 }
       $post:
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: ProvisionedAlertRule
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: ProvisionedAlertRule }
             output: ProvisionedAlertRule
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: ProvisionedAlertRule
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: ProvisionedAlertRule }
             output: ValidationError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: ProvisionedAlertRule
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: ProvisionedAlertRule }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -10219,11 +9815,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                folderUid?: unknown
+                group?: string
+                ruleUid?: string
               }
             }
             output: AlertingFileExport
@@ -10233,67 +9829,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                folderUid?: unknown
+                group?: string
+                ruleUid?: string
               }
             }
-            output: AlertingFileExport
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                folderUid?: unknown
+                group?: string
+                ruleUid?: string
               }
             }
             output: ForbiddenError
@@ -10303,67 +9857,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                folderUid?: unknown
+                group?: string
+                ruleUid?: string
               }
             }
-            output: ForbiddenError
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                folderUid?: string[] | undefined
-                group?: string | undefined
-                ruleUid?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                folderUid?: unknown
+                group?: string
+                ruleUid?: string
               }
             }
             output: {}
@@ -10375,17 +9887,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/provisioning/alert-rules/:UID': {
       $delete:
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -10406,25 +9914,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { UID: string } }; output: {}; outputFormat: string; status: 404 }
       $put:
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: ProvisionedAlertRule }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: ProvisionedAlertRule
+            }
             output: ProvisionedAlertRule
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: ProvisionedAlertRule }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: ProvisionedAlertRule
+            }
             output: ValidationError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: ProvisionedAlertRule }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: ProvisionedAlertRule
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
@@ -10435,10 +9943,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
             output: AlertingFileExport
             outputFormat: 'json'
@@ -10446,54 +9951,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
-            output: AlertingFileExport
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
             output: ForbiddenError
             outputFormat: 'json'
@@ -10501,54 +9967,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
-            output: ForbiddenError
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
             input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { UID: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
             output: {}
             outputFormat: string
@@ -10559,46 +9986,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/provisioning/contact-points': {
       $get:
         | {
-            input: { query: { name?: string | undefined } }
+            input: { query: { name?: string } }
             output: ContactPoints
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { name?: string | undefined } }
+            input: { query: { name?: string } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
       $post:
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: EmbeddedContactPoint
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: EmbeddedContactPoint }
             output: EmbeddedContactPoint
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: EmbeddedContactPoint
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: EmbeddedContactPoint }
             output: ValidationError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: EmbeddedContactPoint
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: EmbeddedContactPoint }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: EmbeddedContactPoint
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: EmbeddedContactPoint }
             output: PublicError
             outputFormat: 'json'
             status: 409
@@ -10610,10 +10029,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                decrypt?: string
+                name?: string
               }
             }
             output: AlertingFileExport
@@ -10623,62 +10042,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                decrypt?: string
+                name?: string
               }
             }
-            output: AlertingFileExport
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                decrypt?: string
+                name?: string
               }
             }
             output: PermissionDenied
@@ -10688,53 +10068,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
+                download?: string
+                format?: 'yaml' | 'json' | 'hcl'
+                decrypt?: string
+                name?: string
               }
             }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-                decrypt?: boolean | undefined
-                name?: string | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
     }
@@ -10756,33 +10097,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: EmbeddedContactPoint }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: EmbeddedContactPoint
+            }
             output: Ack
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: EmbeddedContactPoint }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: EmbeddedContactPoint
+            }
             output: ValidationError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: EmbeddedContactPoint }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: EmbeddedContactPoint
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { UID: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: EmbeddedContactPoint }
+            input: { param: { UID: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: EmbeddedContactPoint
+            }
             output: PublicError
             outputFormat: 'json'
             status: 409
@@ -10831,7 +10172,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { FolderUID: string; Group: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
+              header: { 'X-Disable-Provenance'?: string }
             } & { json: AlertRuleGroup }
             output: AlertRuleGroup
             outputFormat: 'json'
@@ -10839,7 +10180,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { FolderUID: string; Group: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
+              header: { 'X-Disable-Provenance'?: string }
             } & { json: AlertRuleGroup }
             output: ValidationError
             outputFormat: 'json'
@@ -10847,7 +10188,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { FolderUID: string; Group: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
+              header: { 'X-Disable-Provenance'?: string }
             } & { json: AlertRuleGroup }
             output: ForbiddenError
             outputFormat: 'json'
@@ -10859,10 +10200,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
             output: AlertingFileExport
             outputFormat: 'json'
@@ -10870,54 +10208,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
-            output: AlertingFileExport
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
             output: ForbiddenError
             outputFormat: 'json'
@@ -10925,54 +10224,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
-            output: ForbiddenError
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
         | {
             input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: ForbiddenError
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { FolderUID: string; Group: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
             output: {}
             outputFormat: string
@@ -10986,33 +10246,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: ForbiddenError; outputFormat: 'json'; status: 403 }
       $post:
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: MuteTimeInterval
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: MuteTimeInterval }
             output: MuteTimeInterval
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: MuteTimeInterval
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: MuteTimeInterval }
             output: ValidationError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: MuteTimeInterval
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: MuteTimeInterval }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & {
-              json: MuteTimeInterval
-            }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: MuteTimeInterval }
             output: PublicError
             outputFormat: 'json'
             status: 409
@@ -11022,113 +10274,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/provisioning/mute-timings/export': {
       $get:
         | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
+            input: { query: { download?: string; format?: 'yaml' | 'json' | 'hcl' } }
             output: AlertingFileExport
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
+            input: { query: { download?: string; format?: 'yaml' | 'json' | 'hcl' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
+            input: { query: { download?: string; format?: 'yaml' | 'json' | 'hcl' } }
             output: PermissionDenied
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
+            input: { query: { download?: string; format?: 'yaml' | 'json' | 'hcl' } }
+            output: {}
+            outputFormat: string
             status: 403
           }
     }
@@ -11136,24 +10302,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/provisioning/mute-timings/:name': {
       $delete:
         | {
-            input: { param: { name: string } } & { query: { version?: string | undefined } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
+            input: { param: { name: string } } & { query: { version?: string } } & {
+              header: { 'X-Disable-Provenance'?: string }
             }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { name: string } } & { query: { version?: string | undefined } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
+            input: { param: { name: string } } & { query: { version?: string } } & {
+              header: { 'X-Disable-Provenance'?: string }
             }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { name: string } } & { query: { version?: string | undefined } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
+            input: { param: { name: string } } & { query: { version?: string } } & {
+              header: { 'X-Disable-Provenance'?: string }
             }
             output: PublicError
             outputFormat: 'json'
@@ -11175,33 +10341,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { name: string } }; output: {}; outputFormat: string; status: 404 }
       $put:
         | {
-            input: { param: { name: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: MuteTimeInterval }
+            input: { param: { name: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: MuteTimeInterval
+            }
             output: MuteTimeInterval
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { param: { name: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: MuteTimeInterval }
+            input: { param: { name: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: MuteTimeInterval
+            }
             output: ValidationError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { name: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: MuteTimeInterval }
+            input: { param: { name: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: MuteTimeInterval
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { name: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: MuteTimeInterval }
+            input: { param: { name: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: MuteTimeInterval
+            }
             output: PublicError
             outputFormat: 'json'
             status: 409
@@ -11212,10 +10378,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
             output: AlertingFileExport
             outputFormat: 'json'
@@ -11223,54 +10386,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
-            output: AlertingFileExport
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: AlertingFileExport
-            outputFormat: 'text'
-            status: 200
-          }
-        | {
-            input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
             output: PermissionDenied
             outputFormat: 'json'
@@ -11278,46 +10402,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
+              query: { download?: string; format?: 'yaml' | 'json' | 'hcl' }
             }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
-            status: 403
-          }
-        | {
-            input: { param: { name: string } } & {
-              query: {
-                download?: boolean | undefined
-                format?: 'yaml' | 'json' | 'hcl' | undefined
-              }
-            }
-            output: PermissionDenied
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 403
           }
     }
@@ -11332,25 +10420,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: ForbiddenError; outputFormat: 'json'; status: 403 }
       $put:
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & { json: Route }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: Route }
             output: Ack
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & { json: Route }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: Route }
             output: ValidationError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & { json: Route }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: Route }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'X-Disable-Provenance'?: string | undefined } } & { json: Route }
+            input: { header: { 'X-Disable-Provenance'?: string } } & { json: Route }
             output: PublicError
             outputFormat: 'json'
             status: 409
@@ -11360,20 +10448,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/provisioning/policies/export': {
       $get:
         | { input: {}; output: AlertingFileExport; outputFormat: 'json'; status: 200 }
-        | { input: {}; output: AlertingFileExport; outputFormat: 'text'; status: 200 }
-        | { input: {}; output: AlertingFileExport; outputFormat: 'text'; status: 200 }
-        | { input: {}; output: AlertingFileExport; outputFormat: 'text'; status: 200 }
-        | { input: {}; output: AlertingFileExport; outputFormat: 'text'; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
         | { input: {}; output: ForbiddenError; outputFormat: 'json'; status: 403 }
-        | { input: {}; output: ForbiddenError; outputFormat: 'text'; status: 403 }
-        | { input: {}; output: ForbiddenError; outputFormat: 'text'; status: 403 }
-        | { input: {}; output: ForbiddenError; outputFormat: 'text'; status: 403 }
-        | { input: {}; output: ForbiddenError; outputFormat: 'text'; status: 403 }
+        | { input: {}; output: {}; outputFormat: string; status: 403 }
         | { input: {}; output: NotFound; outputFormat: 'json'; status: 404 }
-        | { input: {}; output: NotFound; outputFormat: 'text'; status: 404 }
-        | { input: {}; output: NotFound; outputFormat: 'text'; status: 404 }
-        | { input: {}; output: NotFound; outputFormat: 'text'; status: 404 }
-        | { input: {}; output: NotFound; outputFormat: 'text'; status: 404 }
+        | { input: {}; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/v1/provisioning/templates': {
@@ -11385,19 +10464,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/provisioning/templates/:name': {
       $delete:
         | {
-            input: { param: { name: string } } & { query: { version?: string | undefined } }
+            input: { param: { name: string } } & { query: { version?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { name: string } } & { query: { version?: string | undefined } }
+            input: { param: { name: string } } & { query: { version?: string } }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { name: string } } & { query: { version?: string | undefined } }
+            input: { param: { name: string } } & { query: { version?: string } }
             output: PublicError
             outputFormat: 'json'
             status: 409
@@ -11423,33 +10502,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $put:
         | {
-            input: { param: { name: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: NotificationTemplateContent }
+            input: { param: { name: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: NotificationTemplateContent
+            }
             output: NotificationTemplate
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { param: { name: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: NotificationTemplateContent }
+            input: { param: { name: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: NotificationTemplateContent
+            }
             output: PublicError
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { name: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: NotificationTemplateContent }
+            input: { param: { name: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: NotificationTemplateContent
+            }
             output: ForbiddenError
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { name: string } } & {
-              header: { 'X-Disable-Provenance'?: string | undefined }
-            } & { json: NotificationTemplateContent }
+            input: { param: { name: string } } & { header: { 'X-Disable-Provenance'?: string } } & {
+              json: NotificationTemplateContent
+            }
             output: PublicError
             outputFormat: 'json'
             status: 409
@@ -11461,10 +10540,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              id?: string | undefined
-              provider?: string | undefined
-              settings?: { [x: string]: { [x: string]: unknown } } | undefined
-              source?: string | undefined
+              id?: string
+              provider?: string
+              settings?: { [key: string]: any }
+              source?: string
             }[]
             outputFormat: 'json'
             status: 200
@@ -11516,10 +10595,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { key: string } }
             output: {
-              id?: string | undefined
-              provider?: string | undefined
-              settings?: { [x: string]: { [x: string]: unknown } } | undefined
-              source?: string | undefined
+              id?: string
+              provider?: string
+              settings?: { [key: string]: any }
+              source?: string
             }
             outputFormat: 'json'
             status: 200
@@ -11550,41 +10629,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $patch:
         | {
-            input: { param: { key: string } } & {
-              json: { settings?: { [x: string]: { [x: string]: unknown } } | undefined }
-            }
+            input: { param: { key: string } } & { json: { settings?: { [key: string]: any } } }
             output: SuccessResponseBody
             outputFormat: 'json'
             status: 204
           }
         | {
-            input: { param: { key: string } } & {
-              json: { settings?: { [x: string]: { [x: string]: unknown } } | undefined }
-            }
+            input: { param: { key: string } } & { json: { settings?: { [key: string]: any } } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { key: string } } & {
-              json: { settings?: { [x: string]: { [x: string]: unknown } } | undefined }
-            }
+            input: { param: { key: string } } & { json: { settings?: { [key: string]: any } } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { key: string } } & {
-              json: { settings?: { [x: string]: { [x: string]: unknown } } | undefined }
-            }
+            input: { param: { key: string } } & { json: { settings?: { [key: string]: any } } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { key: string } } & {
-              json: { settings?: { [x: string]: { [x: string]: unknown } } | undefined }
-            }
+            input: { param: { key: string } } & { json: { settings?: { [key: string]: any } } }
             output: ErrorResponseBody
             outputFormat: 'json'
             status: 500
@@ -11592,11 +10661,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { key: string } } & {
-              json: {
-                id?: string | undefined
-                provider?: string | undefined
-                settings?: { [x: string]: { [x: string]: unknown } } | undefined
-              }
+              json: { id?: string; provider?: string; settings?: { [key: string]: any } }
             }
             output: SuccessResponseBody
             outputFormat: 'json'
@@ -11604,11 +10669,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { key: string } } & {
-              json: {
-                id?: string | undefined
-                provider?: string | undefined
-                settings?: { [x: string]: { [x: string]: unknown } } | undefined
-              }
+              json: { id?: string; provider?: string; settings?: { [key: string]: any } }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -11616,11 +10677,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { key: string } } & {
-              json: {
-                id?: string | undefined
-                provider?: string | undefined
-                settings?: { [x: string]: { [x: string]: unknown } } | undefined
-              }
+              json: { id?: string; provider?: string; settings?: { [key: string]: any } }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -11628,11 +10685,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { key: string } } & {
-              json: {
-                id?: string | undefined
-                provider?: string | undefined
-                settings?: { [x: string]: { [x: string]: unknown } } | undefined
-              }
+              json: { id?: string; provider?: string; settings?: { [key: string]: any } }
             }
             output: ErrorResponseBody
             outputFormat: 'json'
@@ -11640,11 +10693,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { key: string } } & {
-              json: {
-                id?: string | undefined
-                provider?: string | undefined
-                settings?: { [x: string]: { [x: string]: unknown } } | undefined
-              }
+              json: { id?: string; provider?: string; settings?: { [key: string]: any } }
             }
             output: ErrorResponseBody
             outputFormat: 'json'

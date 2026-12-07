@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteGo2rtcStreamsStreamNameRoute,
   getGo2rtcStreamsRoute,
-  getGo2rtcStreamsStreamNameBitrateRoute,
   getGo2rtcStreamsStreamNameRoute,
   putGo2rtcStreamsStreamNameRoute,
+  deleteGo2rtcStreamsStreamNameRoute,
+  getGo2rtcStreamsStreamNameBitrateRoute,
 } from '../routes'
 
 export const getGo2rtcStreamsRouteHandler: RouteHandler<typeof getGo2rtcStreamsRoute> = async (

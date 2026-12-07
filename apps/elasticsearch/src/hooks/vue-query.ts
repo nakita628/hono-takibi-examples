@@ -29536,7 +29536,7 @@ export function getQueryOptions(options?: ClientRequestOptions) {
   }
 }
 
-export function use<
+export function useGet<
   TData = Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.index.$get>>>>>,
   TError = DefaultError,
 >(
@@ -44369,6 +44369,2337 @@ export function usePostIndexPit<TError = DefaultError, TOnMutateResult = unknown
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults = getPostIndexPitMutationOptions<TError, TOnMutateResult>(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusApiV1LabelNameValuesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>
+  >,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/label/:name/values', toValue(args)] as const
+}
+
+export function getPrometheusApiV1LabelNameValuesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusApiV1LabelNameValuesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus.api.v1.label[':name'].values.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusApiV1LabelNameValues<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusApiV1LabelNameValuesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusApiV1LabelNameValuesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusApiV1LabelNameValuesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus.api.v1.label[':name'].values.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusIndexApiV1LabelNameValuesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+    >
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/label/:name/values', toValue(args)] as const
+}
+
+export function getPrometheusIndexApiV1LabelNameValuesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusIndexApiV1LabelNameValuesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus[':index'].api.v1.label[':name'].values.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusIndexApiV1LabelNameValues<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusIndexApiV1LabelNameValuesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusIndexApiV1LabelNameValuesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusIndexApiV1LabelNameValuesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus[':index'].api.v1.label[':name'].values.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusApiV1LabelsQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.labels.$get>>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/labels', toValue(args)] as const
+}
+
+export function getPrometheusApiV1LabelsQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.labels.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusApiV1LabelsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus.api.v1.labels.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusApiV1Labels<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.labels.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$get>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$get>>
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusApiV1LabelsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusApiV1LabelsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusApiV1LabelsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus.api.v1.labels.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusApiV1LabelsMutationKey() {
+  return ['_prometheus', '/_prometheus/api/v1/labels', 'POST'] as const
+}
+
+export function getPostPrometheusApiV1LabelsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client._prometheus.api.v1.labels.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusApiV1LabelsMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client._prometheus.api.v1.labels.$post>) {
+      return parseResponse(client._prometheus.api.v1.labels.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusApiV1Labels<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client._prometheus.api.v1.labels.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusApiV1LabelsMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusIndexApiV1LabelsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/labels', toValue(args)] as const
+}
+
+export function getPrometheusIndexApiV1LabelsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusIndexApiV1LabelsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus[':index'].api.v1.labels.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusIndexApiV1Labels<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusIndexApiV1LabelsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusIndexApiV1LabelsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusIndexApiV1LabelsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus[':index'].api.v1.labels.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusIndexApiV1LabelsMutationKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/labels', 'POST'] as const
+}
+
+export function getPostPrometheusIndexApiV1LabelsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusIndexApiV1LabelsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$post']>,
+    ) {
+      return parseResponse(client._prometheus[':index'].api.v1.labels.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusIndexApiV1Labels<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusIndexApiV1LabelsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusApiV1MetadataQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.metadata.$get>>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/metadata', toValue(args)] as const
+}
+
+export function getPrometheusApiV1MetadataQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.metadata.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusApiV1MetadataQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus.api.v1.metadata.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusApiV1Metadata<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.metadata.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.metadata.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.metadata.$get>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.metadata.$get>>
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusApiV1MetadataQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.metadata.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusApiV1MetadataQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusApiV1MetadataQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus.api.v1.metadata.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusIndexApiV1MetadataQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/metadata', toValue(args)] as const
+}
+
+export function getPrometheusIndexApiV1MetadataQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusIndexApiV1MetadataQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus[':index'].api.v1.metadata.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusIndexApiV1Metadata<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusIndexApiV1MetadataQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusIndexApiV1MetadataQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusIndexApiV1MetadataQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus[':index'].api.v1.metadata.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusApiV1QueryQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query.$get>>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/query', toValue(args)] as const
+}
+
+export function getPrometheusApiV1QueryQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusApiV1QueryQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus.api.v1.query.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusApiV1Query<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$get>>>
+            >
+          >,
+          ReturnType<typeof getPrometheusApiV1QueryQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusApiV1QueryQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusApiV1QueryQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus.api.v1.query.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusApiV1QueryMutationKey() {
+  return ['_prometheus', '/_prometheus/api/v1/query', 'POST'] as const
+}
+
+export function getPostPrometheusApiV1QueryMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client._prometheus.api.v1.query.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusApiV1QueryMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client._prometheus.api.v1.query.$post>) {
+      return parseResponse(client._prometheus.api.v1.query.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusApiV1Query<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.query.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client._prometheus.api.v1.query.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusApiV1QueryMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusIndexApiV1QueryQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query', toValue(args)] as const
+}
+
+export function getPrometheusIndexApiV1QueryQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusIndexApiV1QueryQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus[':index'].api.v1.query.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusIndexApiV1Query<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusIndexApiV1QueryQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusIndexApiV1QueryQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusIndexApiV1QueryQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus[':index'].api.v1.query.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusIndexApiV1QueryMutationKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query', 'POST'] as const
+}
+
+export function getPostPrometheusIndexApiV1QueryMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusIndexApiV1QueryMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$post']>,
+    ) {
+      return parseResponse(client._prometheus[':index'].api.v1.query.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusIndexApiV1Query<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusIndexApiV1QueryMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusApiV1QueryExemplarsQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$get>>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/query_exemplars', toValue(args)] as const
+}
+
+export function getPrometheusApiV1QueryExemplarsQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusApiV1QueryExemplarsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus.api.v1.query_exemplars.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusApiV1QueryExemplars<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$get>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$get>>
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusApiV1QueryExemplarsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$get>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusApiV1QueryExemplarsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusApiV1QueryExemplarsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus.api.v1.query_exemplars.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusApiV1QueryExemplarsMutationKey() {
+  return ['_prometheus', '/_prometheus/api/v1/query_exemplars', 'POST'] as const
+}
+
+export function getPostPrometheusApiV1QueryExemplarsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusApiV1QueryExemplarsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$post>,
+    ) {
+      return parseResponse(client._prometheus.api.v1.query_exemplars.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusApiV1QueryExemplars<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusApiV1QueryExemplarsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusIndexApiV1QueryExemplarsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']>
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query_exemplars', toValue(args)] as const
+}
+
+export function getPrometheusIndexApiV1QueryExemplarsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusIndexApiV1QueryExemplarsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus[':index'].api.v1.query_exemplars.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusIndexApiV1QueryExemplars<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusIndexApiV1QueryExemplarsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusIndexApiV1QueryExemplarsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusIndexApiV1QueryExemplarsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus[':index'].api.v1.query_exemplars.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusIndexApiV1QueryExemplarsMutationKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query_exemplars', 'POST'] as const
+}
+
+export function getPostPrometheusIndexApiV1QueryExemplarsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusIndexApiV1QueryExemplarsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']
+      >,
+    ) {
+      return parseResponse(client._prometheus[':index'].api.v1.query_exemplars.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusIndexApiV1QueryExemplars<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusIndexApiV1QueryExemplarsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusApiV1QueryRangeQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query_range.$get>>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/query_range', toValue(args)] as const
+}
+
+export function getPrometheusApiV1QueryRangeQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query_range.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusApiV1QueryRangeQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus.api.v1.query_range.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusApiV1QueryRange<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.query_range.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$get>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$get>>
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusApiV1QueryRangeQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusApiV1QueryRangeQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusApiV1QueryRangeQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus.api.v1.query_range.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusApiV1QueryRangeMutationKey() {
+  return ['_prometheus', '/_prometheus/api/v1/query_range', 'POST'] as const
+}
+
+export function getPostPrometheusApiV1QueryRangeMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client._prometheus.api.v1.query_range.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusApiV1QueryRangeMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client._prometheus.api.v1.query_range.$post>) {
+      return parseResponse(client._prometheus.api.v1.query_range.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusApiV1QueryRange<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client._prometheus.api.v1.query_range.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusApiV1QueryRangeMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusIndexApiV1QueryRangeQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query_range', toValue(args)] as const
+}
+
+export function getPrometheusIndexApiV1QueryRangeQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusIndexApiV1QueryRangeQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus[':index'].api.v1.query_range.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusIndexApiV1QueryRange<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusIndexApiV1QueryRangeQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusIndexApiV1QueryRangeQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusIndexApiV1QueryRangeQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus[':index'].api.v1.query_range.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusIndexApiV1QueryRangeMutationKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query_range', 'POST'] as const
+}
+
+export function getPostPrometheusIndexApiV1QueryRangeMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusIndexApiV1QueryRangeMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']
+      >,
+    ) {
+      return parseResponse(client._prometheus[':index'].api.v1.query_range.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusIndexApiV1QueryRange<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusIndexApiV1QueryRangeMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusApiV1WriteMutationKey() {
+  return ['_prometheus', '/_prometheus/api/v1/write', 'POST'] as const
+}
+
+export function getPostPrometheusApiV1WriteMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.write.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client._prometheus.api.v1.write.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusApiV1WriteMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client._prometheus.api.v1.write.$post>) {
+      return parseResponse(client._prometheus.api.v1.write.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusApiV1Write<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.write.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client._prometheus.api.v1.write.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusApiV1WriteMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusMetricsDatasetApiV1WriteMutationKey() {
+  return ['_prometheus', '/_prometheus/metrics/:dataset/api/v1/write', 'POST'] as const
+}
+
+export function getPostPrometheusMetricsDatasetApiV1WriteMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusMetricsDatasetApiV1WriteMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']
+      >,
+    ) {
+      return parseResponse(client._prometheus.metrics[':dataset'].api.v1.write.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusMetricsDatasetApiV1Write<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusMetricsDatasetApiV1WriteMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusMetricsDatasetNamespaceApiV1WriteMutationKey() {
+  return ['_prometheus', '/_prometheus/metrics/:dataset/:namespace/api/v1/write', 'POST'] as const
+}
+
+export function getPostPrometheusMetricsDatasetNamespaceApiV1WriteMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusMetricsDatasetNamespaceApiV1WriteMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client._prometheus.metrics[':dataset'][':namespace'].api.v1.write.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostPrometheusMetricsDatasetNamespaceApiV1Write<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusMetricsDatasetNamespaceApiV1WriteMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusApiV1SeriesQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.series.$get>>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/series', toValue(args)] as const
+}
+
+export function getPrometheusApiV1SeriesQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.series.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusApiV1SeriesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus.api.v1.series.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusApiV1Series<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.series.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client._prometheus.api.v1.series.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.series.$get>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.series.$get>>
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusApiV1SeriesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.series.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusApiV1SeriesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusApiV1SeriesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus.api.v1.series.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusApiV1SeriesMutationKey() {
+  return ['_prometheus', '/_prometheus/api/v1/series', 'POST'] as const
+}
+
+export function getPostPrometheusApiV1SeriesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.series.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client._prometheus.api.v1.series.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusApiV1SeriesMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client._prometheus.api.v1.series.$post>) {
+      return parseResponse(client._prometheus.api.v1.series.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusApiV1Series<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client._prometheus.api.v1.series.$post>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<typeof client._prometheus.api.v1.series.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusApiV1SeriesMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPrometheusIndexApiV1SeriesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/series', toValue(args)] as const
+}
+
+export function getPrometheusIndexApiV1SeriesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getPrometheusIndexApiV1SeriesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client._prometheus[':index'].api.v1.series.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function usePrometheusIndexApiV1Series<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getPrometheusIndexApiV1SeriesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getPrometheusIndexApiV1SeriesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getPrometheusIndexApiV1SeriesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client._prometheus[':index'].api.v1.series.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostPrometheusIndexApiV1SeriesMutationKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/series', 'POST'] as const
+}
+
+export function getPostPrometheusIndexApiV1SeriesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostPrometheusIndexApiV1SeriesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$post']>,
+    ) {
+      return parseResponse(client._prometheus[':index'].api.v1.series.$post(args, options))
+    },
+  })
+}
+
+export function usePostPrometheusIndexApiV1Series<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostPrometheusIndexApiV1SeriesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
   return useMutation(
     {
       ...mutationOptions,

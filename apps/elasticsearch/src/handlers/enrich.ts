@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteEnrichPolicyNameRoute,
   getEnrichPolicyNameRoute,
+  putEnrichPolicyNameRoute,
+  deleteEnrichPolicyNameRoute,
+  putEnrichPolicyNameExecuteRoute,
   getEnrichPolicyRoute,
   getEnrichStatsRoute,
-  putEnrichPolicyNameExecuteRoute,
-  putEnrichPolicyNameRoute,
 } from '../routes'
 
 export const getEnrichPolicyNameRouteHandler: RouteHandler<

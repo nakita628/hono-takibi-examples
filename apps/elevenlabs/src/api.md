@@ -6831,6 +6831,82 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
+## Update Billing Group Usage Limit
+
+<a id="opIdupdate_workspace_group_usage_limit"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/workspace/groups/string/usage-limit \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "usage_limit": 0
+  }'
+```
+
+`PUT /v1/workspace/groups/{group_id}/usage-limit`
+
+Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+
+> Body parameter
+
+```json
+{
+  "usage_limit": 0
+}
+```
+
+<h3 id="update-billing-group-usage-limit-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|group_id|path|string|true|The ID of the target group.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[UpdateWorkspaceGroupUsageLimitRequestModel](#schemaupdateworkspacegroupusagelimitrequestmodel)|true|none|
+|» usage_limit|body|integer \| string|true|Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.|
+|» » *anyOf*|body|integer|false|none|
+|» » *anyOf*|body|string|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "status": "ok"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="update-billing-group-usage-limit-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[UpdateWorkspaceGroupUsageLimitResponseModel](#schemaupdateworkspacegroupusagelimitresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 ## Delete Member From User Group
 
 <a id="opIdremove_member"></a>
@@ -7436,6 +7512,65 @@ Updates attributes of a workspace member. Apart from the email identifier, all p
 This operation does not require authentication
 </aside>
 
+## Get Member Usage Limit
+
+<a id="opIdget_workspace_member_usage_limit"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/workspace/members/string/usage-limit \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/workspace/members/{user_id}/usage-limit`
+
+Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+
+<h3 id="get-member-usage-limit-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|user_id|path|string|true|User ID of the target user.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "usage_limit": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get-member-usage-limit-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[GetMemberUsageLimitResponseModel](#schemagetmemberusagelimitresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 ## Update Member Usage Limit
 
 <a id="opIdupdate_workspace_member_usage_limit"></a>
@@ -7454,7 +7589,7 @@ curl https://api.elevenlabs.io/v1/workspace/members/string/usage-limit \
 
 `PUT /v1/workspace/members/{user_id}/usage-limit`
 
-Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 
 > Body parameter
 
@@ -22250,6 +22385,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/create \
             "transcript"
           ],
           "transcript_format": "json",
+          "include_envelope": true,
           "exclude_transcript": false,
           "send_audio": true
         }
@@ -22379,6 +22515,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/create \
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": false
               }
             ]
@@ -22836,6 +22973,7 @@ Create an agent from a config object
           "transcript"
         ],
         "transcript_format": "json",
+        "include_envelope": true,
         "exclude_transcript": false,
         "send_audio": true
       }
@@ -22965,6 +23103,7 @@ Create an agent from a config object
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": false
             }
           ]
@@ -33743,6 +33882,7 @@ Retrieve Convai settings for the workspace
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": false,
     "send_audio": true
   },
@@ -33807,6 +33947,7 @@ curl https://api.elevenlabs.io/v1/convai/settings \
         "transcript"
       ],
       "transcript_format": "json",
+      "include_envelope": true,
       "exclude_transcript": false,
       "send_audio": true
     },
@@ -33840,6 +33981,7 @@ Update Convai settings for the workspace
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": false,
     "send_audio": true
   },
@@ -33896,6 +34038,7 @@ Update Convai settings for the workspace
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": false,
     "send_audio": true
   },
@@ -35602,7 +35745,8 @@ curl https://api.elevenlabs.io/v1/convai/sip-trunk/outbound-call \
           }
         ]
       }
-    }
+    },
+    "async": false
   }'
 ```
 
@@ -35683,7 +35827,8 @@ Handle an outbound call via SIP trunk
         }
       ]
     }
-  }
+  },
+  "async": false
 }
 ```
 
@@ -35700,6 +35845,7 @@ Handle an outbound call via SIP trunk
 |» » *anyOf*|body|[ConversationInitiationClientDataRequest-Input](#schemaconversationinitiationclientdatarequest-input)|false|none|
 |» » *anyOf*|body|null|false|none|
 |» telephony_call_config|body|[TelephonyCallConfig-Input](#schematelephonycallconfig-input)|false|none|
+|» async|body|boolean|false|Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.|
 
 > Example responses
 
@@ -41036,6 +41182,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
     "requested_reviewer_user_ids": [
       "string"
     ],
+    "issue_id": "string",
     "triage_ticket_id": "string"
   }'
 ```
@@ -41055,6 +41202,7 @@ Create a request to merge a source branch into a target branch. Callers with onl
   "requested_reviewer_user_ids": [
     "string"
   ],
+  "issue_id": "string",
   "triage_ticket_id": "string"
 }
 ```
@@ -41073,7 +41221,10 @@ Create a request to merge a source branch into a target branch. Callers with onl
 |» requested_reviewer_user_ids|body|[string] \| null|false|User IDs to request a review from.|
 |» » *anyOf*|body|[string]|false|none|
 |» » *anyOf*|body|null|false|none|
-|» triage_ticket_id|body|string \| null|false|Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.|
+|» issue_id|body|string \| null|false|Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» triage_ticket_id|body|string \| null|false|**Deprecated.** Deprecated: use `issue_id`.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
 
@@ -48325,6 +48476,7 @@ Gets information about the user
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|include_picture|query|boolean|false|Whether to include `picture`, the photo from the user's sign-in provider.|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 
 > Example responses
@@ -48335,6 +48487,7 @@ Gets information about the user
 {
   "can_use_delayed_payment_methods": false,
   "created_at": 1753999199,
+  "email": "john@example.com",
   "first_name": "John",
   "is_api_key_hashed": false,
   "is_new_user": false,
@@ -48539,7 +48692,7 @@ curl 'https://api.elevenlabs.io/v1/usage/character-stats?start_unix=1685574000&e
 This operation is deprecated
 </aside>
 
-(Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
+(Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
 
 <h3 id="get-characters-usage-metrics-deprecated-parameters">Parameters</h3>
 
@@ -50796,6 +50949,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
               "transcript"
             ],
             "transcript_format": "json",
+            "include_envelope": true,
             "exclude_transcript": false,
             "send_audio": true
           }
@@ -50925,6 +51079,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/agent_3701k3ttaq12ewp8b7qv5rfysz
                   "trigger_action": {
                     "type": "end_call"
                   },
+                  "include_rationale": true,
                   "evaluate_full_response_only": false
                 }
               ]
@@ -51389,6 +51544,7 @@ Run selected tests on the agent with provided configuration. If the agent config
             "transcript"
           ],
           "transcript_format": "json",
+          "include_envelope": true,
           "exclude_transcript": false,
           "send_audio": true
         }
@@ -51518,6 +51674,7 @@ Run selected tests on the agent with provided configuration. If the agent config
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": false
               }
             ]
@@ -54143,6 +54300,7 @@ curl https://api.elevenlabs.io/v1/convai/test-invocations/string/resubmit \
               "transcript"
             ],
             "transcript_format": "json",
+            "include_envelope": true,
             "exclude_transcript": false,
             "send_audio": true
           }
@@ -54272,6 +54430,7 @@ curl https://api.elevenlabs.io/v1/convai/test-invocations/string/resubmit \
                   "trigger_action": {
                     "type": "end_call"
                   },
+                  "include_rationale": true,
                   "evaluate_full_response_only": false
                 }
               ]
@@ -54730,6 +54889,7 @@ Resubmits specific test runs from a test invocation.
             "transcript"
           ],
           "transcript_format": "json",
+          "include_envelope": true,
           "exclude_transcript": false,
           "send_audio": true
         }
@@ -54859,6 +55019,7 @@ Resubmits specific test runs from a test invocation.
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": false
               }
             ]
@@ -55125,36 +55286,37 @@ null
 This operation does not require authentication
 </aside>
 
-## List Agent Conversation Tickets
+## List Agent Issues
 
-<a id="opIdlist_agent_conversation_tickets_route"></a>
+<a id="opIdlist_agent_issues_route"></a>
 
 > Code samples
 
 ```bash
-curl https://api.elevenlabs.io/v1/convai/agents/string/triage-tickets \
+curl https://api.elevenlabs.io/v1/convai/agents/string/issues \
   -H 'Accept: application/json'
 ```
 
-`GET /v1/convai/agents/{agent_id}/triage-tickets`
+`GET /v1/convai/agents/{agent_id}/issues`
 
-List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 
-<h3 id="list-agent-conversation-tickets-parameters">Parameters</h3>
+<h3 id="list-agent-issues-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |agent_id|path|string|true|none|
 |page_size|query|integer|false|How many agent issues to return. Can not exceed 100.|
 |conversation_id|query|string \| null|false|Filter agent issues by conversation id.|
-|status|query|[AgentConversationTicketStatus](#schemaagentconversationticketstatus) \| null|false|Filter agent issues by status.|
-|sources|query|[[AgentConversationTicketSource](#schemaagentconversationticketsource)] \| null|false|Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.|
-|priorities|query|[[AgentConversationTicketPriority](#schemaagentconversationticketpriority)] \| null|false|Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.|
-|sort_by|query|[AgentConversationTicketSortBy](#schemaagentconversationticketsortby)|false|Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).|
+|status|query|[AgentIssueStatus](#schemaagentissuestatus) \| null|false|Filter agent issues by status.|
+|sources|query|[[AgentIssueSource](#schemaagentissuesource)] \| null|false|Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.|
+|priorities|query|[[AgentIssuePriority](#schemaagentissuepriority)] \| null|false|Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.|
+|sort_by|query|[AgentIssueSortBy](#schemaagentissuesortby)|false|Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).|
 |owner_user_id|query|string \| null|false|Filter agent issues by creator. Use 'agent' for agent-raised issues.|
 |assignee_user_id|query|string \| null|false|Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.|
 |label|query|string \| null|false|Filter agent issues by an exact label.|
-|merged_into_ticket_id|query|string \| null|false|Filter agent issues merged into this issue.|
+|merged_into_issue_id|query|string \| null|false|Filter agent issues merged into this issue.|
+|merged_into_ticket_id|query|string \| null|false|**Deprecated.** Deprecated: use `merged_into_issue_id`.|
 |search|query|string \| null|false|Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.|
 |cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
@@ -55173,8 +55335,9 @@ List an agent's issues, ordered by most recently created first unless sorted by 
 
 ```json
 {
-  "agent_conversation_tickets": [
+  "issues": [
     {
+      "issue_id": "string",
       "agentqa_ticket_id": "string",
       "workspace_id": "string",
       "owner_user_id": "string",
@@ -55191,6 +55354,13 @@ List an agent's issues, ordered by most recently created first unless sorted by 
       "first_seen_unix_secs": 0,
       "last_seen_unix_secs": 0,
       "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
       "ticket_comments": [
         {
           "comment": "string",
@@ -55222,6 +55392,79 @@ List an agent's issues, ordered by most recently created first unless sorted by 
           "changed_at_unix_secs": 0
         }
       ],
+      "merged_into_issue_id": "string",
+      "merged_into_ticket_id": "string",
+      "source": "qa",
+      "assignee_user_id": "string",
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0,
+      "search_match": {
+        "field": "title",
+        "snippet": "string",
+        "highlight_start": 0,
+        "highlight_end": 0,
+        "turn_index": 0
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "string",
+      "agentqa_ticket_id": "string",
+      "workspace_id": "string",
+      "owner_user_id": "string",
+      "agent_id": "string",
+      "needs_clustering": true,
+      "title": "string",
+      "issue_type": null,
+      "labels": [
+        "string"
+      ],
+      "conversation_ids": [
+        "string"
+      ],
+      "first_seen_unix_secs": 0,
+      "last_seen_unix_secs": 0,
+      "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 0,
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "merged_into_issue_id": "string",
       "merged_into_ticket_id": "string",
       "source": "qa",
       "assignee_user_id": "string",
@@ -55257,25 +55500,25 @@ List an agent's issues, ordered by most recently created first unless sorted by 
 }
 ```
 
-<h3 id="list-agent-conversation-tickets-responses">Responses</h3>
+<h3 id="list-agent-issues-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[GetAgentConversationTicketsPageResponseModel](#schemagetagentconversationticketspageresponsemodel)|
+|200|OK|Successful Response|[GetAgentIssuesPageResponseModel](#schemagetagentissuespageresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## Create Manual Agent Ticket
+## Create Manual Agent Issue
 
-<a id="opIdcreate_manual_agent_ticket_route"></a>
+<a id="opIdcreate_manual_agent_issue_route"></a>
 
 > Code samples
 
 ```bash
-curl https://api.elevenlabs.io/v1/convai/agents/string/triage-tickets \
+curl https://api.elevenlabs.io/v1/convai/agents/string/issues \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -55286,7 +55529,7 @@ curl https://api.elevenlabs.io/v1/convai/agents/string/triage-tickets \
   }'
 ```
 
-`POST /v1/convai/agents/{agent_id}/triage-tickets`
+`POST /v1/convai/agents/{agent_id}/issues`
 
 Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 
@@ -55300,19 +55543,19 @@ Manually raise a follow-up issue against an agent, not tied to any conversation 
 }
 ```
 
-<h3 id="create-manual-agent-ticket-parameters">Parameters</h3>
+<h3 id="create-manual-agent-issue-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |agent_id|path|string|true|none|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
-|body|body|[CreateManualTicketRequestModel](#schemacreatemanualticketrequestmodel)|true|none|
+|body|body|[CreateManualIssueRequestModel](#schemacreatemanualissuerequestmodel)|true|none|
 |» title|body|string \| null|false|One-line headline shown in the issues list. Defaults to one derived from qa_comment.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
 |» qa_comment|body|string|true|What the agent issue is about, e.g. a follow-up task for the agent.|
-|» priority|body|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|false|How urgently the agent issue needs attention.|
-|» » *anyOf*|body|[AgentConversationTicketPriority](#schemaagentconversationticketpriority)|false|none|
+|» priority|body|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|How urgently the agent issue needs attention.|
+|» » *anyOf*|body|[AgentIssuePriority](#schemaagentissuepriority)|false|none|
 |» » *anyOf*|body|null|false|none|
 
 #### Enumerated Values
@@ -55330,6 +55573,7 @@ Manually raise a follow-up issue against an agent, not tied to any conversation 
 
 ```json
 {
+  "issue_id": "string",
   "agentqa_ticket_id": "string",
   "workspace_id": "string",
   "owner_user_id": "string",
@@ -55346,6 +55590,13 @@ Manually raise a follow-up issue against an agent, not tied to any conversation 
   "first_seen_unix_secs": 0,
   "last_seen_unix_secs": 0,
   "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "string",
@@ -55377,6 +55628,7 @@ Manually raise a follow-up issue against an agent, not tied to any conversation 
       "changed_at_unix_secs": 0
     }
   ],
+  "merged_into_issue_id": "string",
   "merged_into_ticket_id": "string",
   "source": "qa",
   "assignee_user_id": "string",
@@ -55408,46 +55660,48 @@ Manually raise a follow-up issue against an agent, not tied to any conversation 
 }
 ```
 
-<h3 id="create-manual-agent-ticket-responses">Responses</h3>
+<h3 id="create-manual-agent-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[AgentConversationTicketResponseModel](#schemaagentconversationticketresponsemodel)|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## List Workspace Conversation Tickets
+## List Workspace Agent Issues
 
-<a id="opIdlist_workspace_conversation_tickets_route"></a>
+<a id="opIdlist_workspace_agent_issues_route"></a>
 
 > Code samples
 
 ```bash
-curl https://api.elevenlabs.io/v1/convai/triage-tickets \
+curl https://api.elevenlabs.io/v1/convai/issues \
   -H 'Accept: application/json'
 ```
 
-`GET /v1/convai/triage-tickets`
+`GET /v1/convai/issues`
 
 List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 
-<h3 id="list-workspace-conversation-tickets-parameters">Parameters</h3>
+<h3 id="list-workspace-agent-issues-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |page_size|query|integer|false|How many agent issues to return. Can not exceed 100.|
 |agent_id|query|string \| null|false|Only issues for this agent.|
-|status|query|[AgentConversationTicketStatus](#schemaagentconversationticketstatus) \| null|false|Filter agent issues by status.|
-|sources|query|[[AgentConversationTicketSource](#schemaagentconversationticketsource)] \| null|false|Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.|
-|priorities|query|[[AgentConversationTicketPriority](#schemaagentconversationticketpriority)] \| null|false|Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.|
-|sort_by|query|[AgentConversationTicketSortBy](#schemaagentconversationticketsortby)|false|Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).|
+|conversation_id|query|string \| null|false|Filter agent issues by conversation id.|
+|status|query|[AgentIssueStatus](#schemaagentissuestatus) \| null|false|Filter agent issues by status.|
+|sources|query|[[AgentIssueSource](#schemaagentissuesource)] \| null|false|Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.|
+|priorities|query|[[AgentIssuePriority](#schemaagentissuepriority)] \| null|false|Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.|
+|sort_by|query|[AgentIssueSortBy](#schemaagentissuesortby)|false|Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).|
 |owner_user_id|query|string \| null|false|Filter agent issues by creator. Use 'agent' for agent-raised issues.|
 |assignee_user_id|query|string \| null|false|Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.|
 |label|query|string \| null|false|Filter agent issues by an exact label.|
-|merged_into_ticket_id|query|string \| null|false|Filter agent issues merged into this issue.|
+|merged_into_issue_id|query|string \| null|false|Filter agent issues merged into this issue.|
+|merged_into_ticket_id|query|string \| null|false|**Deprecated.** Deprecated: use `merged_into_issue_id`.|
 |search|query|string \| null|false|Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.|
 |cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
@@ -55466,8 +55720,9 @@ List agent issues across every agent in the workspace, ordered by most recently 
 
 ```json
 {
-  "agent_conversation_tickets": [
+  "issues": [
     {
+      "issue_id": "string",
       "agentqa_ticket_id": "string",
       "workspace_id": "string",
       "owner_user_id": "string",
@@ -55484,6 +55739,13 @@ List agent issues across every agent in the workspace, ordered by most recently 
       "first_seen_unix_secs": 0,
       "last_seen_unix_secs": 0,
       "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
       "ticket_comments": [
         {
           "comment": "string",
@@ -55515,6 +55777,79 @@ List agent issues across every agent in the workspace, ordered by most recently 
           "changed_at_unix_secs": 0
         }
       ],
+      "merged_into_issue_id": "string",
+      "merged_into_ticket_id": "string",
+      "source": "qa",
+      "assignee_user_id": "string",
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0,
+      "search_match": {
+        "field": "title",
+        "snippet": "string",
+        "highlight_start": 0,
+        "highlight_end": 0,
+        "turn_index": 0
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "string",
+      "agentqa_ticket_id": "string",
+      "workspace_id": "string",
+      "owner_user_id": "string",
+      "agent_id": "string",
+      "needs_clustering": true,
+      "title": "string",
+      "issue_type": null,
+      "labels": [
+        "string"
+      ],
+      "conversation_ids": [
+        "string"
+      ],
+      "first_seen_unix_secs": 0,
+      "last_seen_unix_secs": 0,
+      "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 0,
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "merged_into_issue_id": "string",
       "merged_into_ticket_id": "string",
       "source": "qa",
       "assignee_user_id": "string",
@@ -55550,25 +55885,25 @@ List agent issues across every agent in the workspace, ordered by most recently 
 }
 ```
 
-<h3 id="list-workspace-conversation-tickets-responses">Responses</h3>
+<h3 id="list-workspace-agent-issues-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[GetAgentConversationTicketsPageResponseModel](#schemagetagentconversationticketspageresponsemodel)|
+|200|OK|Successful Response|[GetAgentIssuesPageResponseModel](#schemagetagentissuespageresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## Create Agent Conversation Ticket
+## Create Agent Issue
 
-<a id="opIdcreate_agent_conversation_ticket_route"></a>
+<a id="opIdcreate_agent_issue_route"></a>
 
 > Code samples
 
 ```bash
-curl https://api.elevenlabs.io/v1/convai/triage-tickets \
+curl https://api.elevenlabs.io/v1/convai/issues \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -55586,7 +55921,7 @@ curl https://api.elevenlabs.io/v1/convai/triage-tickets \
   }'
 ```
 
-`POST /v1/convai/triage-tickets`
+`POST /v1/convai/issues`
 
 Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 
@@ -55607,12 +55942,12 @@ Raise an issue about an agent's performance on a conversation, to work on with A
 }
 ```
 
-<h3 id="create-agent-conversation-ticket-parameters">Parameters</h3>
+<h3 id="create-agent-issue-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
-|body|body|[CreateAgentConversationTicketRequestModel](#schemacreateagentconversationticketrequestmodel)|true|none|
+|body|body|[CreateAgentIssueRequestModel](#schemacreateagentissuerequestmodel)|true|none|
 |» conversation_id|body|string|true|Conversation this agent issue is about.|
 |» title|body|string \| null|false|One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.|
 |» » *anyOf*|body|string|false|none|
@@ -55621,8 +55956,8 @@ Raise an issue about an agent's performance on a conversation, to work on with A
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
 |» turn_comments|body|[[TurnCommentRequestModel](#schematurncommentrequestmodel)]|false|Optional turn-level comments on what went wrong.|
-|» priority|body|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|false|How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.|
-|» » *anyOf*|body|[AgentConversationTicketPriority](#schemaagentconversationticketpriority)|false|none|
+|» priority|body|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.|
+|» » *anyOf*|body|[AgentIssuePriority](#schemaagentissuepriority)|false|none|
 |» » *anyOf*|body|null|false|none|
 
 #### Enumerated Values
@@ -55640,6 +55975,7 @@ Raise an issue about an agent's performance on a conversation, to work on with A
 
 ```json
 {
+  "issue_id": "string",
   "agentqa_ticket_id": "string",
   "workspace_id": "string",
   "owner_user_id": "string",
@@ -55656,6 +55992,13 @@ Raise an issue about an agent's performance on a conversation, to work on with A
   "first_seen_unix_secs": 0,
   "last_seen_unix_secs": 0,
   "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "string",
@@ -55687,6 +56030,7 @@ Raise an issue about an agent's performance on a conversation, to work on with A
       "changed_at_unix_secs": 0
     }
   ],
+  "merged_into_issue_id": "string",
   "merged_into_ticket_id": "string",
   "source": "qa",
   "assignee_user_id": "string",
@@ -55718,33 +56062,33 @@ Raise an issue about an agent's performance on a conversation, to work on with A
 }
 ```
 
-<h3 id="create-agent-conversation-ticket-responses">Responses</h3>
+<h3 id="create-agent-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[AgentConversationTicketResponseModel](#schemaagentconversationticketresponsemodel)|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## Get Agent Conversation Ticket Assignable Users
+## Get Agent Issue Assignable Users
 
-<a id="opIdget_assignable_users_route"></a>
+<a id="opIdget_agent_issue_assignable_users_route"></a>
 
 > Code samples
 
 ```bash
-curl https://api.elevenlabs.io/v1/convai/agents/string/triage-tickets/assignable-users \
+curl https://api.elevenlabs.io/v1/convai/agents/string/issues/assignable-users \
   -H 'Accept: application/json'
 ```
 
-`GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users`
+`GET /v1/convai/agents/{agent_id}/issues/assignable-users`
 
 All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
 
-<h3 id="get-agent-conversation-ticket-assignable-users-parameters">Parameters</h3>
+<h3 id="get-agent-issue-assignable-users-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -55783,14 +56127,14 @@ All non-service-account workspace members, each flagged with whether they curren
 }
 ```
 
-<h3 id="get-agent-conversation-ticket-assignable-users-responses">Responses</h3>
+<h3 id="get-agent-issue-assignable-users-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful Response|Inline|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="get-agent-conversation-ticket-assignable-users-responseschema">Response Schema</h3>
+<h3 id="get-agent-issue-assignable-users-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -55802,26 +56146,26 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Get Agent Conversation Ticket
+## Get Agent Issue
 
-<a id="opIdget_agent_conversation_ticket_route"></a>
+<a id="opIdget_agent_issue_route"></a>
 
 > Code samples
 
 ```bash
-curl https://api.elevenlabs.io/v1/convai/triage-tickets/string \
+curl https://api.elevenlabs.io/v1/convai/issues/string \
   -H 'Accept: application/json'
 ```
 
-`GET /v1/convai/triage-tickets/{agentqa_ticket_id}`
+`GET /v1/convai/issues/{issue_id}`
 
 Get an agent issue by ID.
 
-<h3 id="get-agent-conversation-ticket-parameters">Parameters</h3>
+<h3 id="get-agent-issue-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|agentqa_ticket_id|path|string|true|none|
+|issue_id|path|string|true|none|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 
 > Example responses
@@ -55830,6 +56174,7 @@ Get an agent issue by ID.
 
 ```json
 {
+  "issue_id": "string",
   "agentqa_ticket_id": "string",
   "workspace_id": "string",
   "owner_user_id": "string",
@@ -55846,6 +56191,13 @@ Get an agent issue by ID.
   "first_seen_unix_secs": 0,
   "last_seen_unix_secs": 0,
   "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "string",
@@ -55877,6 +56229,7 @@ Get an agent issue by ID.
       "changed_at_unix_secs": 0
     }
   ],
+  "merged_into_issue_id": "string",
   "merged_into_ticket_id": "string",
   "source": "qa",
   "assignee_user_id": "string",
@@ -55908,38 +56261,38 @@ Get an agent issue by ID.
 }
 ```
 
-<h3 id="get-agent-conversation-ticket-responses">Responses</h3>
+<h3 id="get-agent-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[AgentConversationTicketResponseModel](#schemaagentconversationticketresponsemodel)|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## Delete Agent Conversation Ticket
+## Delete Agent Issue
 
-<a id="opIddelete_agent_conversation_ticket_route"></a>
+<a id="opIddelete_agent_issue_route"></a>
 
 > Code samples
 
 ```bash
-curl https://api.elevenlabs.io/v1/convai/triage-tickets/string \
+curl https://api.elevenlabs.io/v1/convai/issues/string \
   -X DELETE \
   -H 'Accept: application/json'
 ```
 
-`DELETE /v1/convai/triage-tickets/{agentqa_ticket_id}`
+`DELETE /v1/convai/issues/{issue_id}`
 
 Delete an agent issue. Restricted to the issue creator or a workspace admin.
 
-<h3 id="delete-agent-conversation-ticket-parameters">Parameters</h3>
+<h3 id="delete-agent-issue-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|agentqa_ticket_id|path|string|true|none|
+|issue_id|path|string|true|none|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 
 > Example responses
@@ -55960,7 +56313,7 @@ Delete an agent issue. Restricted to the issue creator or a workspace admin.
 }
 ```
 
-<h3 id="delete-agent-conversation-ticket-responses">Responses</h3>
+<h3 id="delete-agent-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -55971,14 +56324,14 @@ Delete an agent issue. Restricted to the issue creator or a workspace admin.
 This operation does not require authentication
 </aside>
 
-## Update Agent Conversation Ticket
+## Update Agent Issue
 
-<a id="opIdupdate_agent_conversation_ticket_route"></a>
+<a id="opIdupdate_agent_issue_route"></a>
 
 > Code samples
 
 ```bash
-curl https://api.elevenlabs.io/v1/convai/triage-tickets/string \
+curl https://api.elevenlabs.io/v1/convai/issues/string \
   -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -55991,7 +56344,7 @@ curl https://api.elevenlabs.io/v1/convai/triage-tickets/string \
   }'
 ```
 
-`PATCH /v1/convai/triage-tickets/{agentqa_ticket_id}`
+`PATCH /v1/convai/issues/{issue_id}`
 
 Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 
@@ -56007,27 +56360,27 @@ Update an agent issue's title, comment, status, priority, and/or assignee. Requi
 }
 ```
 
-<h3 id="update-agent-conversation-ticket-parameters">Parameters</h3>
+<h3 id="update-agent-issue-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|agentqa_ticket_id|path|string|true|none|
+|issue_id|path|string|true|none|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
-|body|body|[PatchAgentConversationTicketRequestModel](#schemapatchagentconversationticketrequestmodel)|true|none|
+|body|body|[PatchAgentIssueRequestModel](#schemapatchagentissuerequestmodel)|true|none|
 |» title|body|string \| null|false|If provided, updates the agent issue's title. Omit to leave unchanged.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
 |» qa_comment|body|string \| null|false|If provided, updates the agent issue's description. Omit to leave unchanged.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
-|» status|body|[AgentConversationTicketStatus](#schemaagentconversationticketstatus) \| null|false|If provided, updates the agent issue's status. Omit to leave unchanged.|
-|» » *anyOf*|body|[AgentConversationTicketStatus](#schemaagentconversationticketstatus)|false|none|
+|» status|body|[AgentIssueStatus](#schemaagentissuestatus) \| null|false|If provided, updates the agent issue's status. Omit to leave unchanged.|
+|» » *anyOf*|body|[AgentIssueStatus](#schemaagentissuestatus)|false|none|
 |» » *anyOf*|body|null|false|none|
 |» assignee_user_id|body|string \| null|false|If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.|
 |» » *anyOf*|body|string|false|none|
 |» » *anyOf*|body|null|false|none|
-|» priority|body|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|false|If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.|
-|» » *anyOf*|body|[AgentConversationTicketPriority](#schemaagentconversationticketpriority)|false|none|
+|» priority|body|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.|
+|» » *anyOf*|body|[AgentIssuePriority](#schemaagentissuepriority)|false|none|
 |» » *anyOf*|body|null|false|none|
 
 #### Enumerated Values
@@ -56050,6 +56403,7 @@ Update an agent issue's title, comment, status, priority, and/or assignee. Requi
 
 ```json
 {
+  "issue_id": "string",
   "agentqa_ticket_id": "string",
   "workspace_id": "string",
   "owner_user_id": "string",
@@ -56066,6 +56420,13 @@ Update an agent issue's title, comment, status, priority, and/or assignee. Requi
   "first_seen_unix_secs": 0,
   "last_seen_unix_secs": 0,
   "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "string",
@@ -56097,6 +56458,7 @@ Update an agent issue's title, comment, status, priority, and/or assignee. Requi
       "changed_at_unix_secs": 0
     }
   ],
+  "merged_into_issue_id": "string",
   "merged_into_ticket_id": "string",
   "source": "qa",
   "assignee_user_id": "string",
@@ -56128,18 +56490,1704 @@ Update an agent issue's title, comment, status, priority, and/or assignee. Requi
 }
 ```
 
-<h3 id="update-agent-conversation-ticket-responses">Responses</h3>
+<h3 id="update-agent-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[AgentConversationTicketResponseModel](#schemaagentconversationticketresponsemodel)|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## Add Comment To Agent Conversation Ticket
+## Add Comment To Agent Issue
+
+<a id="opIdadd_agent_issue_comment_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/issues/string/comments \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "comment": "string"
+  }'
+```
+
+`POST /v1/convai/issues/{issue_id}/comments`
+
+Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+
+> Body parameter
+
+```json
+{
+  "comment": "string"
+}
+```
+
+<h3 id="add-comment-to-agent-issue-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|issue_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[AddIssueCommentRequestModel](#schemaaddissuecommentrequestmodel)|true|none|
+|» comment|body|string|true|A comment discussing how to resolve the agent issue.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issue_id": "string",
+  "agentqa_ticket_id": "string",
+  "workspace_id": "string",
+  "owner_user_id": "string",
+  "agent_id": "string",
+  "needs_clustering": true,
+  "title": "string",
+  "issue_type": null,
+  "labels": [
+    "string"
+  ],
+  "conversation_ids": [
+    "string"
+  ],
+  "first_seen_unix_secs": 0,
+  "last_seen_unix_secs": 0,
+  "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "ticket_comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "status": "open",
+  "priority": "low",
+  "priority_changes": [
+    {
+      "priority": "low",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "status": "open",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "merged_into_issue_id": "string",
+  "merged_into_ticket_id": "string",
+  "source": "qa",
+  "assignee_user_id": "string",
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "search_match": {
+    "field": "title",
+    "snippet": "string",
+    "highlight_start": 0,
+    "highlight_end": 0,
+    "turn_index": 0
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="add-comment-to-agent-issue-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Merge Agent Issues
+
+<a id="opIdmerge_agent_issues_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/issues/string/merge \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "source_issue_ids": [
+      "string"
+    ],
+    "source_ticket_ids": [
+      "string"
+    ]
+  }'
+```
+
+`POST /v1/convai/issues/{issue_id}/merge`
+
+Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+
+> Body parameter
+
+```json
+{
+  "source_issue_ids": [
+    "string"
+  ],
+  "source_ticket_ids": [
+    "string"
+  ]
+}
+```
+
+<h3 id="merge-agent-issues-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|issue_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[MergeAgentIssuesRequestModel](#schemamergeagentissuesrequestmodel)|true|none|
+|» source_issue_ids|body|[string]|true|Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.|
+|» source_ticket_ids|body|[string] \| null|false|**Deprecated.** Deprecated: use `source_issue_ids`.|
+|» » *anyOf*|body|[string]|false|none|
+|» » *anyOf*|body|null|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issue_id": "string",
+  "agentqa_ticket_id": "string",
+  "workspace_id": "string",
+  "owner_user_id": "string",
+  "agent_id": "string",
+  "needs_clustering": true,
+  "title": "string",
+  "issue_type": null,
+  "labels": [
+    "string"
+  ],
+  "conversation_ids": [
+    "string"
+  ],
+  "first_seen_unix_secs": 0,
+  "last_seen_unix_secs": 0,
+  "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "ticket_comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "status": "open",
+  "priority": "low",
+  "priority_changes": [
+    {
+      "priority": "low",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "status": "open",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "merged_into_issue_id": "string",
+  "merged_into_ticket_id": "string",
+  "source": "qa",
+  "assignee_user_id": "string",
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "search_match": {
+    "field": "title",
+    "snippet": "string",
+    "highlight_start": 0,
+    "highlight_end": 0,
+    "turn_index": 0
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="merge-agent-issues-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Add Turn Comment To Agent Issue
+
+<a id="opIdadd_agent_issue_turn_comment_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/issues/string/turn-comments \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "turn_index": 0,
+    "comment": "string"
+  }'
+```
+
+`POST /v1/convai/issues/{issue_id}/turn-comments`
+
+Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+
+> Body parameter
+
+```json
+{
+  "turn_index": 0,
+  "comment": "string"
+}
+```
+
+<h3 id="add-turn-comment-to-agent-issue-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|issue_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[AddTurnCommentRequestModel](#schemaaddturncommentrequestmodel)|true|none|
+|» turn_index|body|integer|true|Zero-based index of the transcript turn this comment refers to.|
+|» comment|body|string|true|What went wrong at this turn.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issue_id": "string",
+  "agentqa_ticket_id": "string",
+  "workspace_id": "string",
+  "owner_user_id": "string",
+  "agent_id": "string",
+  "needs_clustering": true,
+  "title": "string",
+  "issue_type": null,
+  "labels": [
+    "string"
+  ],
+  "conversation_ids": [
+    "string"
+  ],
+  "first_seen_unix_secs": 0,
+  "last_seen_unix_secs": 0,
+  "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "ticket_comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "status": "open",
+  "priority": "low",
+  "priority_changes": [
+    {
+      "priority": "low",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "status": "open",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "merged_into_issue_id": "string",
+  "merged_into_ticket_id": "string",
+  "source": "qa",
+  "assignee_user_id": "string",
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "search_match": {
+    "field": "title",
+    "snippet": "string",
+    "highlight_start": 0,
+    "highlight_end": 0,
+    "turn_index": 0
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="add-turn-comment-to-agent-issue-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## List Agent Issues (Deprecated)
+
+<a id="opIdlist_agent_conversation_tickets_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/agents/string/triage-tickets \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/convai/agents/{agent_id}/triage-tickets`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+
+<h3 id="list-agent-issues-deprecated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agent_id|path|string|true|none|
+|page_size|query|integer|false|How many agent issues to return. Can not exceed 100.|
+|conversation_id|query|string \| null|false|Filter agent issues by conversation id.|
+|status|query|[AgentIssueStatus](#schemaagentissuestatus) \| null|false|Filter agent issues by status.|
+|sources|query|[[AgentIssueSource](#schemaagentissuesource)] \| null|false|Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.|
+|priorities|query|[[AgentIssuePriority](#schemaagentissuepriority)] \| null|false|Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.|
+|sort_by|query|[AgentIssueSortBy](#schemaagentissuesortby)|false|Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).|
+|owner_user_id|query|string \| null|false|Filter agent issues by creator. Use 'agent' for agent-raised issues.|
+|assignee_user_id|query|string \| null|false|Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.|
+|label|query|string \| null|false|Filter agent issues by an exact label.|
+|merged_into_issue_id|query|string \| null|false|Filter agent issues merged into this issue.|
+|merged_into_ticket_id|query|string \| null|false|**Deprecated.** Deprecated: use `merged_into_issue_id`.|
+|search|query|string \| null|false|Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.|
+|cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|sort_by|created_at|
+|sort_by|priority|
+|sort_by|last_reported|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issues": [
+    {
+      "issue_id": "string",
+      "agentqa_ticket_id": "string",
+      "workspace_id": "string",
+      "owner_user_id": "string",
+      "agent_id": "string",
+      "needs_clustering": true,
+      "title": "string",
+      "issue_type": null,
+      "labels": [
+        "string"
+      ],
+      "conversation_ids": [
+        "string"
+      ],
+      "first_seen_unix_secs": 0,
+      "last_seen_unix_secs": 0,
+      "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 0,
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "merged_into_issue_id": "string",
+      "merged_into_ticket_id": "string",
+      "source": "qa",
+      "assignee_user_id": "string",
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0,
+      "search_match": {
+        "field": "title",
+        "snippet": "string",
+        "highlight_start": 0,
+        "highlight_end": 0,
+        "turn_index": 0
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "string",
+      "agentqa_ticket_id": "string",
+      "workspace_id": "string",
+      "owner_user_id": "string",
+      "agent_id": "string",
+      "needs_clustering": true,
+      "title": "string",
+      "issue_type": null,
+      "labels": [
+        "string"
+      ],
+      "conversation_ids": [
+        "string"
+      ],
+      "first_seen_unix_secs": 0,
+      "last_seen_unix_secs": 0,
+      "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 0,
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "merged_into_issue_id": "string",
+      "merged_into_ticket_id": "string",
+      "source": "qa",
+      "assignee_user_id": "string",
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0,
+      "search_match": {
+        "field": "title",
+        "snippet": "string",
+        "highlight_start": 0,
+        "highlight_end": 0,
+        "turn_index": 0
+      }
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="list-agent-issues-deprecated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[GetAgentIssuesPageResponseModel](#schemagetagentissuespageresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Create Manual Agent Issue (Deprecated)
+
+<a id="opIdcreate_manual_agent_ticket_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/agents/string/triage-tickets \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "title": "string",
+    "qa_comment": "string",
+    "priority": "low"
+  }'
+```
+
+`POST /v1/convai/agents/{agent_id}/triage-tickets`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+
+> Body parameter
+
+```json
+{
+  "title": "string",
+  "qa_comment": "string",
+  "priority": "low"
+}
+```
+
+<h3 id="create-manual-agent-issue-deprecated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agent_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[CreateManualIssueRequestModel](#schemacreatemanualissuerequestmodel)|true|none|
+|» title|body|string \| null|false|One-line headline shown in the issues list. Defaults to one derived from qa_comment.|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» qa_comment|body|string|true|What the agent issue is about, e.g. a follow-up task for the agent.|
+|» priority|body|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|How urgently the agent issue needs attention.|
+|» » *anyOf*|body|[AgentIssuePriority](#schemaagentissuepriority)|false|none|
+|» » *anyOf*|body|null|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » *anyOf*|low|
+|» » *anyOf*|medium|
+|» » *anyOf*|high|
+|» » *anyOf*|urgent|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issue_id": "string",
+  "agentqa_ticket_id": "string",
+  "workspace_id": "string",
+  "owner_user_id": "string",
+  "agent_id": "string",
+  "needs_clustering": true,
+  "title": "string",
+  "issue_type": null,
+  "labels": [
+    "string"
+  ],
+  "conversation_ids": [
+    "string"
+  ],
+  "first_seen_unix_secs": 0,
+  "last_seen_unix_secs": 0,
+  "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "ticket_comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "status": "open",
+  "priority": "low",
+  "priority_changes": [
+    {
+      "priority": "low",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "status": "open",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "merged_into_issue_id": "string",
+  "merged_into_ticket_id": "string",
+  "source": "qa",
+  "assignee_user_id": "string",
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "search_match": {
+    "field": "title",
+    "snippet": "string",
+    "highlight_start": 0,
+    "highlight_end": 0,
+    "turn_index": 0
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="create-manual-agent-issue-deprecated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## List Workspace Agent Issues (Deprecated)
+
+<a id="opIdlist_workspace_conversation_tickets_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/triage-tickets \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/convai/triage-tickets`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+
+<h3 id="list-workspace-agent-issues-deprecated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page_size|query|integer|false|How many agent issues to return. Can not exceed 100.|
+|agent_id|query|string \| null|false|Only issues for this agent.|
+|conversation_id|query|string \| null|false|Filter agent issues by conversation id.|
+|status|query|[AgentIssueStatus](#schemaagentissuestatus) \| null|false|Filter agent issues by status.|
+|sources|query|[[AgentIssueSource](#schemaagentissuesource)] \| null|false|Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.|
+|priorities|query|[[AgentIssuePriority](#schemaagentissuepriority)] \| null|false|Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.|
+|sort_by|query|[AgentIssueSortBy](#schemaagentissuesortby)|false|Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).|
+|owner_user_id|query|string \| null|false|Filter agent issues by creator. Use 'agent' for agent-raised issues.|
+|assignee_user_id|query|string \| null|false|Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.|
+|label|query|string \| null|false|Filter agent issues by an exact label.|
+|merged_into_issue_id|query|string \| null|false|Filter agent issues merged into this issue.|
+|merged_into_ticket_id|query|string \| null|false|**Deprecated.** Deprecated: use `merged_into_issue_id`.|
+|search|query|string \| null|false|Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.|
+|cursor|query|string \| null|false|Used for fetching next page. Cursor is returned in the response.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|sort_by|created_at|
+|sort_by|priority|
+|sort_by|last_reported|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issues": [
+    {
+      "issue_id": "string",
+      "agentqa_ticket_id": "string",
+      "workspace_id": "string",
+      "owner_user_id": "string",
+      "agent_id": "string",
+      "needs_clustering": true,
+      "title": "string",
+      "issue_type": null,
+      "labels": [
+        "string"
+      ],
+      "conversation_ids": [
+        "string"
+      ],
+      "first_seen_unix_secs": 0,
+      "last_seen_unix_secs": 0,
+      "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 0,
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "merged_into_issue_id": "string",
+      "merged_into_ticket_id": "string",
+      "source": "qa",
+      "assignee_user_id": "string",
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0,
+      "search_match": {
+        "field": "title",
+        "snippet": "string",
+        "highlight_start": 0,
+        "highlight_end": 0,
+        "turn_index": 0
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "string",
+      "agentqa_ticket_id": "string",
+      "workspace_id": "string",
+      "owner_user_id": "string",
+      "agent_id": "string",
+      "needs_clustering": true,
+      "title": "string",
+      "issue_type": null,
+      "labels": [
+        "string"
+      ],
+      "conversation_ids": [
+        "string"
+      ],
+      "first_seen_unix_secs": 0,
+      "last_seen_unix_secs": 0,
+      "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 0,
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "merged_into_issue_id": "string",
+      "merged_into_ticket_id": "string",
+      "source": "qa",
+      "assignee_user_id": "string",
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0,
+      "search_match": {
+        "field": "title",
+        "snippet": "string",
+        "highlight_start": 0,
+        "highlight_end": 0,
+        "turn_index": 0
+      }
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="list-workspace-agent-issues-deprecated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[GetAgentIssuesPageResponseModel](#schemagetagentissuespageresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Create Agent Issue (Deprecated)
+
+<a id="opIdcreate_agent_conversation_ticket_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/triage-tickets \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "conversation_id": "string",
+    "title": "string",
+    "qa_comment": "string",
+    "turn_comments": [
+      {
+        "turn_index": 0,
+        "comment": "string"
+      }
+    ],
+    "priority": "low"
+  }'
+```
+
+`POST /v1/convai/triage-tickets`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+
+> Body parameter
+
+```json
+{
+  "conversation_id": "string",
+  "title": "string",
+  "qa_comment": "string",
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string"
+    }
+  ],
+  "priority": "low"
+}
+```
+
+<h3 id="create-agent-issue-deprecated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[CreateAgentIssueRequestModel](#schemacreateagentissuerequestmodel)|true|none|
+|» conversation_id|body|string|true|Conversation this agent issue is about.|
+|» title|body|string \| null|false|One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» qa_comment|body|string \| null|false|The problem this agent issue is about, covering the whole conversation rather than a single turn.|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» turn_comments|body|[[TurnCommentRequestModel](#schematurncommentrequestmodel)]|false|Optional turn-level comments on what went wrong.|
+|» priority|body|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.|
+|» » *anyOf*|body|[AgentIssuePriority](#schemaagentissuepriority)|false|none|
+|» » *anyOf*|body|null|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » *anyOf*|low|
+|» » *anyOf*|medium|
+|» » *anyOf*|high|
+|» » *anyOf*|urgent|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issue_id": "string",
+  "agentqa_ticket_id": "string",
+  "workspace_id": "string",
+  "owner_user_id": "string",
+  "agent_id": "string",
+  "needs_clustering": true,
+  "title": "string",
+  "issue_type": null,
+  "labels": [
+    "string"
+  ],
+  "conversation_ids": [
+    "string"
+  ],
+  "first_seen_unix_secs": 0,
+  "last_seen_unix_secs": 0,
+  "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "ticket_comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "status": "open",
+  "priority": "low",
+  "priority_changes": [
+    {
+      "priority": "low",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "status": "open",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "merged_into_issue_id": "string",
+  "merged_into_ticket_id": "string",
+  "source": "qa",
+  "assignee_user_id": "string",
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "search_match": {
+    "field": "title",
+    "snippet": "string",
+    "highlight_start": 0,
+    "highlight_end": 0,
+    "turn_index": 0
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="create-agent-issue-deprecated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Agent Issue Assignable Users (Deprecated)
+
+<a id="opIdget_assignable_users_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/agents/string/triage-tickets/assignable-users \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+
+<h3 id="get-agent-issue-assignable-users-deprecated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agent_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "user_id": "string",
+    "email": "string",
+    "first_name": "string",
+    "is_service_account": true,
+    "has_access": true
+  }
+]
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get-agent-issue-assignable-users-deprecated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|Inline|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<h3 id="get-agent-issue-assignable-users-deprecated-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[AssignableUserResponseModel](#schemaassignableuserresponsemodel)]|false|none|none|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Agent Issue (Deprecated)
+
+<a id="opIdget_agent_conversation_ticket_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/triage-tickets/string \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/convai/triage-tickets/{agentqa_ticket_id}`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+Get an agent issue by ID.
+
+<h3 id="get-agent-issue-deprecated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agentqa_ticket_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issue_id": "string",
+  "agentqa_ticket_id": "string",
+  "workspace_id": "string",
+  "owner_user_id": "string",
+  "agent_id": "string",
+  "needs_clustering": true,
+  "title": "string",
+  "issue_type": null,
+  "labels": [
+    "string"
+  ],
+  "conversation_ids": [
+    "string"
+  ],
+  "first_seen_unix_secs": 0,
+  "last_seen_unix_secs": 0,
+  "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "ticket_comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "status": "open",
+  "priority": "low",
+  "priority_changes": [
+    {
+      "priority": "low",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "status": "open",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "merged_into_issue_id": "string",
+  "merged_into_ticket_id": "string",
+  "source": "qa",
+  "assignee_user_id": "string",
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "search_match": {
+    "field": "title",
+    "snippet": "string",
+    "highlight_start": 0,
+    "highlight_end": 0,
+    "turn_index": 0
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get-agent-issue-deprecated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Delete Agent Issue (Deprecated)
+
+<a id="opIddelete_agent_conversation_ticket_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/triage-tickets/string \
+  -X DELETE \
+  -H 'Accept: application/json'
+```
+
+`DELETE /v1/convai/triage-tickets/{agentqa_ticket_id}`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+Delete an agent issue. Restricted to the issue creator or a workspace admin.
+
+<h3 id="delete-agent-issue-deprecated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agentqa_ticket_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="delete-agent-issue-deprecated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Successful Response|None|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Update Agent Issue (Deprecated)
+
+<a id="opIdupdate_agent_conversation_ticket_route"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/convai/triage-tickets/string \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "title": "string",
+    "qa_comment": "string",
+    "status": "open",
+    "assignee_user_id": "string",
+    "priority": "low"
+  }'
+```
+
+`PATCH /v1/convai/triage-tickets/{agentqa_ticket_id}`
+
+<aside class="warning">
+This operation is deprecated
+</aside>
+
+Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+
+> Body parameter
+
+```json
+{
+  "title": "string",
+  "qa_comment": "string",
+  "status": "open",
+  "assignee_user_id": "string",
+  "priority": "low"
+}
+```
+
+<h3 id="update-agent-issue-deprecated-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|agentqa_ticket_id|path|string|true|none|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[PatchAgentIssueRequestModel](#schemapatchagentissuerequestmodel)|true|none|
+|» title|body|string \| null|false|If provided, updates the agent issue's title. Omit to leave unchanged.|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» qa_comment|body|string \| null|false|If provided, updates the agent issue's description. Omit to leave unchanged.|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» status|body|[AgentIssueStatus](#schemaagentissuestatus) \| null|false|If provided, updates the agent issue's status. Omit to leave unchanged.|
+|» » *anyOf*|body|[AgentIssueStatus](#schemaagentissuestatus)|false|none|
+|» » *anyOf*|body|null|false|none|
+|» assignee_user_id|body|string \| null|false|If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» priority|body|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.|
+|» » *anyOf*|body|[AgentIssuePriority](#schemaagentissuepriority)|false|none|
+|» » *anyOf*|body|null|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » *anyOf*|open|
+|» » *anyOf*|in_progress|
+|» » *anyOf*|resolved|
+|» » *anyOf*|cancelled|
+|» » *anyOf*|merged|
+|» » *anyOf*|low|
+|» » *anyOf*|medium|
+|» » *anyOf*|high|
+|» » *anyOf*|urgent|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "issue_id": "string",
+  "agentqa_ticket_id": "string",
+  "workspace_id": "string",
+  "owner_user_id": "string",
+  "agent_id": "string",
+  "needs_clustering": true,
+  "title": "string",
+  "issue_type": null,
+  "labels": [
+    "string"
+  ],
+  "conversation_ids": [
+    "string"
+  ],
+  "first_seen_unix_secs": 0,
+  "last_seen_unix_secs": 0,
+  "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "ticket_comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "status": "open",
+  "priority": "low",
+  "priority_changes": [
+    {
+      "priority": "low",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "status": "open",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "merged_into_issue_id": "string",
+  "merged_into_ticket_id": "string",
+  "source": "qa",
+  "assignee_user_id": "string",
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "search_match": {
+    "field": "title",
+    "snippet": "string",
+    "highlight_start": 0,
+    "highlight_end": 0,
+    "turn_index": 0
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="update-agent-issue-deprecated-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Add Comment To Agent Issue (Deprecated)
 
 <a id="opIdadd_ticket_comment_route"></a>
 
@@ -56157,6 +58205,10 @@ curl https://api.elevenlabs.io/v1/convai/triage-tickets/string/comments \
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments`
 
+<aside class="warning">
+This operation is deprecated
+</aside>
+
 Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 
 > Body parameter
@@ -56167,13 +58219,13 @@ Append a comment discussing how to resolve the agent issue. Requires viewer acce
 }
 ```
 
-<h3 id="add-comment-to-agent-conversation-ticket-parameters">Parameters</h3>
+<h3 id="add-comment-to-agent-issue-deprecated-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |agentqa_ticket_id|path|string|true|none|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
-|body|body|[AddTicketCommentRequestModel](#schemaaddticketcommentrequestmodel)|true|none|
+|body|body|[AddIssueCommentRequestModel](#schemaaddissuecommentrequestmodel)|true|none|
 |» comment|body|string|true|A comment discussing how to resolve the agent issue.|
 
 > Example responses
@@ -56182,6 +58234,7 @@ Append a comment discussing how to resolve the agent issue. Requires viewer acce
 
 ```json
 {
+  "issue_id": "string",
   "agentqa_ticket_id": "string",
   "workspace_id": "string",
   "owner_user_id": "string",
@@ -56198,6 +58251,13 @@ Append a comment discussing how to resolve the agent issue. Requires viewer acce
   "first_seen_unix_secs": 0,
   "last_seen_unix_secs": 0,
   "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "string",
@@ -56229,6 +58289,7 @@ Append a comment discussing how to resolve the agent issue. Requires viewer acce
       "changed_at_unix_secs": 0
     }
   ],
+  "merged_into_issue_id": "string",
   "merged_into_ticket_id": "string",
   "source": "qa",
   "assignee_user_id": "string",
@@ -56260,18 +58321,18 @@ Append a comment discussing how to resolve the agent issue. Requires viewer acce
 }
 ```
 
-<h3 id="add-comment-to-agent-conversation-ticket-responses">Responses</h3>
+<h3 id="add-comment-to-agent-issue-deprecated-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[AgentConversationTicketResponseModel](#schemaagentconversationticketresponsemodel)|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## Merge Agent Conversation Tickets
+## Merge Agent Issues (Deprecated)
 
 <a id="opIdmerge_agent_conversation_tickets_route"></a>
 
@@ -56283,6 +58344,9 @@ curl https://api.elevenlabs.io/v1/convai/triage-tickets/string/merge \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
   -d '{
+    "source_issue_ids": [
+      "string"
+    ],
     "source_ticket_ids": [
       "string"
     ]
@@ -56291,26 +58355,36 @@ curl https://api.elevenlabs.io/v1/convai/triage-tickets/string/merge \
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge`
 
+<aside class="warning">
+This operation is deprecated
+</aside>
+
 Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 
 > Body parameter
 
 ```json
 {
+  "source_issue_ids": [
+    "string"
+  ],
   "source_ticket_ids": [
     "string"
   ]
 }
 ```
 
-<h3 id="merge-agent-conversation-tickets-parameters">Parameters</h3>
+<h3 id="merge-agent-issues-deprecated-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |agentqa_ticket_id|path|string|true|none|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
-|body|body|[MergeAgentConversationTicketsRequestModel](#schemamergeagentconversationticketsrequestmodel)|true|none|
-|» source_ticket_ids|body|[string]|true|Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.|
+|body|body|[MergeAgentIssuesRequestModel](#schemamergeagentissuesrequestmodel)|true|none|
+|» source_issue_ids|body|[string]|true|Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.|
+|» source_ticket_ids|body|[string] \| null|false|**Deprecated.** Deprecated: use `source_issue_ids`.|
+|» » *anyOf*|body|[string]|false|none|
+|» » *anyOf*|body|null|false|none|
 
 > Example responses
 
@@ -56318,6 +58392,7 @@ Merge other open issues of the same agent into this pending, in-progress, or res
 
 ```json
 {
+  "issue_id": "string",
   "agentqa_ticket_id": "string",
   "workspace_id": "string",
   "owner_user_id": "string",
@@ -56334,6 +58409,13 @@ Merge other open issues of the same agent into this pending, in-progress, or res
   "first_seen_unix_secs": 0,
   "last_seen_unix_secs": 0,
   "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "string",
@@ -56365,6 +58447,7 @@ Merge other open issues of the same agent into this pending, in-progress, or res
       "changed_at_unix_secs": 0
     }
   ],
+  "merged_into_issue_id": "string",
   "merged_into_ticket_id": "string",
   "source": "qa",
   "assignee_user_id": "string",
@@ -56396,18 +58479,18 @@ Merge other open issues of the same agent into this pending, in-progress, or res
 }
 ```
 
-<h3 id="merge-agent-conversation-tickets-responses">Responses</h3>
+<h3 id="merge-agent-issues-deprecated-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[AgentConversationTicketResponseModel](#schemaagentconversationticketresponsemodel)|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## Add Turn Comment To Agent Conversation Ticket
+## Add Turn Comment To Agent Issue (Deprecated)
 
 <a id="opIdadd_turn_comment_route"></a>
 
@@ -56426,6 +58509,10 @@ curl https://api.elevenlabs.io/v1/convai/triage-tickets/string/turn-comments \
 
 `POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments`
 
+<aside class="warning">
+This operation is deprecated
+</aside>
+
 Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 
 > Body parameter
@@ -56437,7 +58524,7 @@ Append a turn-level comment to an agent issue. Requires viewer access to the iss
 }
 ```
 
-<h3 id="add-turn-comment-to-agent-conversation-ticket-parameters">Parameters</h3>
+<h3 id="add-turn-comment-to-agent-issue-deprecated-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -56453,6 +58540,7 @@ Append a turn-level comment to an agent issue. Requires viewer access to the iss
 
 ```json
 {
+  "issue_id": "string",
   "agentqa_ticket_id": "string",
   "workspace_id": "string",
   "owner_user_id": "string",
@@ -56469,6 +58557,13 @@ Append a turn-level comment to an agent issue. Requires viewer access to the iss
   "first_seen_unix_secs": 0,
   "last_seen_unix_secs": 0,
   "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
   "ticket_comments": [
     {
       "comment": "string",
@@ -56500,6 +58595,7 @@ Append a turn-level comment to an agent issue. Requires viewer access to the iss
       "changed_at_unix_secs": 0
     }
   ],
+  "merged_into_issue_id": "string",
   "merged_into_ticket_id": "string",
   "source": "qa",
   "assignee_user_id": "string",
@@ -56531,11 +58627,11 @@ Append a turn-level comment to an agent issue. Requires viewer access to the iss
 }
 ```
 
-<h3 id="add-turn-comment-to-agent-conversation-ticket-responses">Responses</h3>
+<h3 id="add-turn-comment-to-agent-issue-deprecated-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful Response|[AgentConversationTicketResponseModel](#schemaagentconversationticketresponsemodel)|
+|200|OK|Successful Response|[AgentIssueResponseModel](#schemaagentissueresponsemodel)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
@@ -58214,12 +60310,20 @@ This operation does not require authentication
 ```bash
 curl https://api.elevenlabs.io/v1/dubbing/project/string/language/string/transcript/regenerate \
   -X POST \
-  -H 'Accept: application/json'
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{}'
 ```
 
 `POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate`
 
 Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+
+> Body parameter
+
+```json
+{}
+```
 
 <h3 id="regenerate-dubbing-target-parameters">Parameters</h3>
 
@@ -58228,6 +60332,7 @@ Enterprise only. Re-dub a target from its edited transcript, re-synthesizing onl
 |project_id|path|string|true|Identifier of the dubbing project.|
 |language_id|path|string|true|Identifier of the language target.|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post](#schemabody_regenerate_dubbing_target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post)|false|none|
 
 > Example responses
 
@@ -61032,11 +63137,13 @@ Start an image generation with the selected model.
 |---|---|---|---|---|
 |xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
 |body|body|[ImageGenerationRequest](#schemaimagegenerationrequest)|true|none|
-|» *oneOf*|body|[GPTImage1Request](#schemagptimage1request)|false|Request body for the OpenAI GPT Image 1 model.|
-|» *oneOf*|body|[GPTImage1_5Request](#schemagptimage1_5request)|false|Request body for the OpenAI GPT Image 1.5 model.|
+|» *oneOf*|body|[GPTImage1Request](#schemagptimage1request)|false|**Deprecated.** Request body for the OpenAI GPT Image 1 model. This model was retired on<br>October 23, 2026, and requests that name it are refused. Use<br>`gpt-image-2.5-sunburst` instead.|
+|» *oneOf*|body|[GPTImage1_5Request](#schemagptimage1_5request)|false|**Deprecated.** Request body for the OpenAI GPT Image 1.5 model. This model was retired on<br>December 1, 2026, and requests that name it fail with a `410`<br>`model_retired` error. Use `gpt-image-2.5-sunburst` instead.|
 |» *oneOf*|body|[GPTImage2Request](#schemagptimage2request)|false|Request body for the OpenAI GPT Image 2 model.|
 |» *oneOf*|body|[GPTImage25SunburstRequest](#schemagptimage25sunburstrequest)|false|Request body for the OpenAI GPT Image 2.5 Sunburst model.|
 |» *oneOf*|body|[GPTImage25FlareRequest](#schemagptimage25flarerequest)|false|Request body for the OpenAI GPT Image 2.5 Flare model.|
+|» *oneOf*|body|[GPTImage26SunburstRequest](#schemagptimage26sunburstrequest)|false|Request body for the OpenAI GPT Image 2.6 Sunburst model.|
+|» *oneOf*|body|[GPTImage26FlareRequest](#schemagptimage26flarerequest)|false|Request body for the OpenAI GPT Image 2.6 Flare model.|
 |» *oneOf*|body|[Gemini25FlashImageRequest](#schemagemini25flashimagerequest)|false|Request body for the Google Gemini 2.5 Flash image model.|
 |» *oneOf*|body|[Gemini3ProImageRequest](#schemagemini3proimagerequest)|false|Request body for the Google Gemini 3 Pro image model.|
 |» *oneOf*|body|[Gemini31FlashImageRequest](#schemagemini31flashimagerequest)|false|Request body for the Google Gemini 3.1 Flash image model.|
@@ -69703,6 +71810,7 @@ List workspaces attributed to the caller's reseller, with cursor-based paginatio
         "pending_downgrade_at_unix": 0
       },
       "charge_customer": false,
+      "can_delete": false,
       "has_payment_issue": false,
       "owner_email": "string",
       "onboarding_completed_at_unix": 0,
@@ -69860,6 +71968,7 @@ Create a workspace for one of your customers, optionally with a tier, a phone nu
     "pending_downgrade_at_unix": 0
   },
   "charge_customer": false,
+  "can_delete": false,
   "has_payment_issue": false,
   "owner_email": "string",
   "onboarding_completed_at_unix": 0,
@@ -69961,6 +72070,7 @@ Update a customer workspace. Only the fields sent are changed.
     "pending_downgrade_at_unix": 0
   },
   "charge_customer": false,
+  "can_delete": false,
   "has_payment_issue": false,
   "owner_email": "string",
   "onboarding_completed_at_unix": 0,
@@ -70050,6 +72160,458 @@ Finish setting up the workspace: create its receptionist and assistant from the 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful Response|[ResellerWorkspaceOnboardingResponse](#schemaresellerworkspaceonboardingresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Reseller Workspace Team
+
+<a id="opIdsmb_reseller_get_workspace_team"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/workspaces/3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93/team \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/reception/reseller/workspaces/{workspace_id}/team`
+
+The workspace's members, pending invites and team cap.
+
+<h3 id="get-reseller-workspace-team-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace_id|path|string|true|ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "members": [
+    {
+      "user_id": "Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2",
+      "email": "jane@example.com",
+      "first_name": "Jane",
+      "is_owner": true,
+      "is_admin": true,
+      "picture_url": "https://example.com/jane.png",
+      "is_suspended": false
+    }
+  ],
+  "invites": [
+    {
+      "email": "sam@example.com",
+      "seat_type": "workspace_admin",
+      "inviting_user_email": "jane@example.com",
+      "created_at_unix": 1767225600
+    }
+  ],
+  "max_team_members": 0,
+  "seats_used": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get-reseller-workspace-team-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ReceptionResellerWorkspaceTeamResponse](#schemareceptionresellerworkspaceteamresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Invite Reseller Workspace Member
+
+<a id="opIdsmb_reseller_invite_workspace_member"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/workspaces/3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93/team/invites \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "email": "sam@example.com",
+    "role": "workspace_member"
+  }'
+```
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites`
+
+Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+
+> Body parameter
+
+```json
+{
+  "email": "sam@example.com",
+  "role": "workspace_member"
+}
+```
+
+<h3 id="invite-reseller-workspace-member-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace_id|path|string|true|ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[CreateTeamInviteRequest](#schemacreateteaminviterequest)|true|none|
+|» email|body|string|true|The email address to invite.|
+|» role|body|string|false|The role the invitee joins with: 'workspace_admin' or 'workspace_member'.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» role|workspace_admin|
+|» role|workspace_member|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "members": [
+    {
+      "user_id": "Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2",
+      "email": "jane@example.com",
+      "first_name": "Jane",
+      "is_owner": true,
+      "is_admin": true,
+      "picture_url": "https://example.com/jane.png",
+      "is_suspended": false
+    }
+  ],
+  "invites": [
+    {
+      "email": "sam@example.com",
+      "seat_type": "workspace_admin",
+      "inviting_user_email": "jane@example.com",
+      "created_at_unix": 1767225600
+    }
+  ],
+  "max_team_members": 0,
+  "seats_used": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="invite-reseller-workspace-member-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ReceptionResellerWorkspaceTeamResponse](#schemareceptionresellerworkspaceteamresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Resend Reseller Workspace Invite
+
+<a id="opIdsmb_reseller_resend_workspace_invite"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/workspaces/3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93/team/invites/resend \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "email": "string"
+  }'
+```
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend`
+
+Email a pending invite again. Returns the updated team.
+
+> Body parameter
+
+```json
+{
+  "email": "string"
+}
+```
+
+<h3 id="resend-reseller-workspace-invite-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace_id|path|string|true|ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[Body_smb_reseller_resend_workspace_invite](#schemabody_smb_reseller_resend_workspace_invite)|true|none|
+|» email|body|string|true|Email address the invite was sent to.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "members": [
+    {
+      "user_id": "Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2",
+      "email": "jane@example.com",
+      "first_name": "Jane",
+      "is_owner": true,
+      "is_admin": true,
+      "picture_url": "https://example.com/jane.png",
+      "is_suspended": false
+    }
+  ],
+  "invites": [
+    {
+      "email": "sam@example.com",
+      "seat_type": "workspace_admin",
+      "inviting_user_email": "jane@example.com",
+      "created_at_unix": 1767225600
+    }
+  ],
+  "max_team_members": 0,
+  "seats_used": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="resend-reseller-workspace-invite-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ReceptionResellerWorkspaceTeamResponse](#schemareceptionresellerworkspaceteamresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Revoke Reseller Workspace Invite
+
+<a id="opIdsmb_reseller_revoke_workspace_invite"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/workspaces/3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93/team/invites/revoke \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "email": "string"
+  }'
+```
+
+`POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke`
+
+Cancel a pending invite, freeing its seat. Returns the updated team.
+
+> Body parameter
+
+```json
+{
+  "email": "string"
+}
+```
+
+<h3 id="revoke-reseller-workspace-invite-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace_id|path|string|true|ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[Body_smb_reseller_revoke_workspace_invite](#schemabody_smb_reseller_revoke_workspace_invite)|true|none|
+|» email|body|string|true|Email address the invite was sent to.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "members": [
+    {
+      "user_id": "Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2",
+      "email": "jane@example.com",
+      "first_name": "Jane",
+      "is_owner": true,
+      "is_admin": true,
+      "picture_url": "https://example.com/jane.png",
+      "is_suspended": false
+    }
+  ],
+  "invites": [
+    {
+      "email": "sam@example.com",
+      "seat_type": "workspace_admin",
+      "inviting_user_email": "jane@example.com",
+      "created_at_unix": 1767225600
+    }
+  ],
+  "max_team_members": 0,
+  "seats_used": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="revoke-reseller-workspace-invite-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ReceptionResellerWorkspaceTeamResponse](#schemareceptionresellerworkspaceteamresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Remove Reseller Workspace Member
+
+<a id="opIdsmb_reseller_remove_workspace_member"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/workspaces/3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93/team/members/string \
+  -X DELETE \
+  -H 'Accept: application/json'
+```
+
+`DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id}`
+
+Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+
+<h3 id="remove-reseller-workspace-member-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace_id|path|string|true|ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.|
+|user_id|path|string|true|User ID of the member to remove|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "members": [
+    {
+      "user_id": "Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2",
+      "email": "jane@example.com",
+      "first_name": "Jane",
+      "is_owner": true,
+      "is_admin": true,
+      "picture_url": "https://example.com/jane.png",
+      "is_suspended": false
+    }
+  ],
+  "invites": [
+    {
+      "email": "sam@example.com",
+      "seat_type": "workspace_admin",
+      "inviting_user_email": "jane@example.com",
+      "created_at_unix": 1767225600
+    }
+  ],
+  "max_team_members": 0,
+  "seats_used": 0
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="remove-reseller-workspace-member-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[ReceptionResellerWorkspaceTeamResponse](#schemareceptionresellerworkspaceteamresponse)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
@@ -70762,6 +73324,283 @@ List the next workspace renewals the reseller's card will be charged for, soones
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful Response|[ResellerUpcomingPaymentsResponse](#schemaresellerupcomingpaymentsresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## List Reseller Bulk Operations
+
+<a id="opIdsmb_reseller_list_bulk_operations"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/bulk-operations \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/reception/reseller/bulk-operations`
+
+The reseller's bulk operations, newest first, without their rows.
+
+<h3 id="list-reseller-bulk-operations-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|cursor|query|string \| null|false|Pagination cursor from previous response|
+|page_size|query|integer|false|Number of bulk operations per page|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "bulk_operations": [
+    {
+      "batch_id": "string",
+      "operation": "string",
+      "status": "pending",
+      "error": {
+        "code": "string",
+        "message": "string"
+      },
+      "counts": {
+        "total": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "pending": 0
+      },
+      "created_at_unix": 0,
+      "updated_at_unix": 0,
+      "completed_at_unix": 0
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": false
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="list-reseller-bulk-operations-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[BulkOperationsResponse](#schemabulkoperationsresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Create Reseller Bulk Operation
+
+<a id="opIdsmb_reseller_create_bulk_operation"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/bulk-operations \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "operation": "string",
+    "idempotency_key": "string",
+    "rows": [
+      {}
+    ]
+  }'
+```
+
+`POST /v1/reception/reseller/bulk-operations`
+
+Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+
+> Body parameter
+
+```json
+{
+  "operation": "string",
+  "idempotency_key": "string",
+  "rows": [
+    {}
+  ]
+}
+```
+
+<h3 id="create-reseller-bulk-operation-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+|body|body|[CreateBulkOperationRequest](#schemacreatebulkoperationrequest)|true|none|
+|» operation|body|string|true|Which bulk operation each row runs.|
+|» idempotency_key|body|string|true|Client-generated key for this batch. Submitting the same key and rows again returns the batch already started; the same key with other rows gets 400 `idempotency_key_reused`.|
+|» rows|body|[object]|true|Every row is checked before any runs: one invalid row refuses the batch with a 400 listing each row's problem.|
+
+> Example responses
+
+> 202 Response
+
+```json
+{
+  "batch_id": "string",
+  "operation": "string",
+  "status": "pending",
+  "error": {
+    "code": "string",
+    "message": "string"
+  },
+  "counts": {
+    "total": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "pending": 0
+  },
+  "created_at_unix": 0,
+  "updated_at_unix": 0,
+  "completed_at_unix": 0,
+  "rows": [
+    {
+      "row": 0,
+      "status": "pending",
+      "workspace_id": "string",
+      "error": {
+        "code": "string",
+        "message": "string"
+      },
+      "result": {}
+    }
+  ]
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="create-reseller-bulk-operation-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|Successful Response|[BulkOperationResponse](#schemabulkoperationresponse)|
+|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Reseller Bulk Operation
+
+<a id="opIdsmb_reseller_get_bulk_operation"></a>
+
+> Code samples
+
+```bash
+curl https://api.elevenlabs.io/v1/reception/reseller/bulk-operations/string \
+  -H 'Accept: application/json'
+```
+
+`GET /v1/reception/reseller/bulk-operations/{batch_id}`
+
+A bulk operation's status and every row's outcome.
+
+<h3 id="get-reseller-bulk-operation-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|batch_id|path|string|true|ID of the bulk operation.|
+|xi-api-key|header|string \| null|false|Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "batch_id": "string",
+  "operation": "string",
+  "status": "pending",
+  "error": {
+    "code": "string",
+    "message": "string"
+  },
+  "counts": {
+    "total": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "pending": 0
+  },
+  "created_at_unix": 0,
+  "updated_at_unix": 0,
+  "completed_at_unix": 0,
+  "rows": [
+    {
+      "row": 0,
+      "status": "pending",
+      "workspace_id": "string",
+      "error": {
+        "code": "string",
+        "message": "string"
+      },
+      "result": {}
+    }
+  ]
+}
+```
+
+> 422 Response
+
+```json
+{
+  "detail": [
+    {
+      "loc": [
+        "string"
+      ],
+      "msg": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="get-reseller-bulk-operation-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful Response|[BulkOperationResponse](#schemabulkoperationresponse)|
 |422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
@@ -72605,6 +75444,25 @@ Spec: https://schema.ocsf.io/1.6.0/objects/actor
 |---|---|---|---|---|
 |chapter|[ChapterWithContentResponseModel](#schemachapterwithcontentresponsemodel)|true|none|none|
 
+<h2 id="tocS_AddIssueCommentRequestModel">AddIssueCommentRequestModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaaddissuecommentrequestmodel"></a>
+<a id="schema_AddIssueCommentRequestModel"></a>
+<a id="tocSaddissuecommentrequestmodel"></a>
+<a id="tocsaddissuecommentrequestmodel"></a>
+
+```json
+{
+  "comment": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|comment|string|true|none|A comment discussing how to resolve the agent issue.|
+
 <h2 id="tocS_AddKnowledgeBaseResponseModel">AddKnowledgeBaseResponseModel</h2>
 <!-- backwards compatibility -->
 <a id="schemaaddknowledgebaseresponsemodel"></a>
@@ -72925,25 +75783,6 @@ Spec: https://schema.ocsf.io/1.6.0/objects/actor
 |version_rules_num|integer|true|none|The number of rules in the version of the pronunciation dictionary.|
 |description|string \| null|false|none|The description of the pronunciation dictionary.|
 |permission_on_resource|string \| null|true|none|The permission on the resource of the pronunciation dictionary.|
-
-<h2 id="tocS_AddTicketCommentRequestModel">AddTicketCommentRequestModel</h2>
-<!-- backwards compatibility -->
-<a id="schemaaddticketcommentrequestmodel"></a>
-<a id="schema_AddTicketCommentRequestModel"></a>
-<a id="tocSaddticketcommentrequestmodel"></a>
-<a id="tocsaddticketcommentrequestmodel"></a>
-
-```json
-{
-  "comment": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|comment|string|true|none|A comment discussing how to resolve the agent issue.|
 
 <h2 id="tocS_AddTurnCommentRequestModel">AddTurnCommentRequestModel</h2>
 <!-- backwards compatibility -->
@@ -73376,6 +76215,7 @@ A web page or site to learn from.
           "transcript"
         ],
         "transcript_format": "json",
+        "include_envelope": true,
         "exclude_transcript": false,
         "send_audio": true
       }
@@ -73505,6 +76345,7 @@ A web page or site to learn from.
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": false
             }
           ]
@@ -74365,163 +77206,6 @@ A web page or site to learn from.
 |max_conversation_duration_message|boolean|false|none|Whether to allow overriding the max_conversation_duration_message field.|
 |prompt|[PromptAgentAPIModelOverrideConfig](#schemapromptagentapimodeloverrideconfig)|false|none|Configures overrides for nested fields.|
 
-<h2 id="tocS_AgentConversationTicketPriority">AgentConversationTicketPriority</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentconversationticketpriority"></a>
-<a id="schema_AgentConversationTicketPriority"></a>
-<a id="tocSagentconversationticketpriority"></a>
-<a id="tocsagentconversationticketpriority"></a>
-
-```json
-"low"
-```
-
-<h2 id="tocS_AgentConversationTicketResponseModel">AgentConversationTicketResponseModel</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentconversationticketresponsemodel"></a>
-<a id="schema_AgentConversationTicketResponseModel"></a>
-<a id="tocSagentconversationticketresponsemodel"></a>
-<a id="tocsagentconversationticketresponsemodel"></a>
-
-```json
-{
-  "agentqa_ticket_id": "string",
-  "workspace_id": "string",
-  "owner_user_id": "string",
-  "agent_id": "string",
-  "needs_clustering": true,
-  "title": "string",
-  "issue_type": null,
-  "labels": [
-    "string"
-  ],
-  "conversation_ids": [
-    "string"
-  ],
-  "first_seen_unix_secs": 0,
-  "last_seen_unix_secs": 0,
-  "qa_comment": "string",
-  "ticket_comments": [
-    {
-      "comment": "string",
-      "created_at_unix_secs": 0,
-      "owner_user_id": "string"
-    }
-  ],
-  "turn_comments": [
-    {
-      "turn_index": 0,
-      "comment": "string",
-      "created_at_unix_secs": 0,
-      "owner_user_id": "string"
-    }
-  ],
-  "status": "open",
-  "priority": "low",
-  "priority_changes": [
-    {
-      "priority": "low",
-      "changed_by_user_id": "string",
-      "changed_at_unix_secs": 0
-    }
-  ],
-  "status_changes": [
-    {
-      "status": "open",
-      "changed_by_user_id": "string",
-      "changed_at_unix_secs": 0
-    }
-  ],
-  "merged_into_ticket_id": "string",
-  "source": "qa",
-  "assignee_user_id": "string",
-  "created_at_unix_secs": 0,
-  "updated_at_unix_secs": 0,
-  "search_match": {
-    "field": "title",
-    "snippet": "string",
-    "highlight_start": 0,
-    "highlight_end": 0,
-    "turn_index": 0
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|agentqa_ticket_id|string|true|none|none|
-|workspace_id|string|true|none|none|
-|owner_user_id|string|true|none|none|
-|agent_id|string|true|none|none|
-|needs_clustering|boolean|true|none|none|
-|title|string \| null|true|none|One-line headline for the agent issue. None only on issues created before titles existed.|
-|issue_type|null|false|none|**Deprecated.** Always null. Issue types are labels, written as `issue_type:<value>`.|
-|labels|[string]|true|none|none|
-|conversation_ids|[string]|true|none|none|
-|first_seen_unix_secs|integer \| null|true|none|none|
-|last_seen_unix_secs|integer \| null|true|none|none|
-|qa_comment|string \| null|true|none|none|
-|ticket_comments|[[TicketCommentResponseModel](#schematicketcommentresponsemodel)]|true|none|none|
-|turn_comments|[[TurnCommentResponseModel](#schematurncommentresponsemodel)]|true|none|none|
-|status|[AgentConversationTicketStatus](#schemaagentconversationticketstatus)|true|none|none|
-|priority|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|true|none|none|
-|priority_changes|[[TicketPriorityChangeResponseModel](#schematicketprioritychangeresponsemodel)]|true|none|none|
-|status_changes|[[TicketStatusChangeResponseModel](#schematicketstatuschangeresponsemodel)]|true|none|none|
-|merged_into_ticket_id|string \| null|false|none|The agent issue this one was merged into, set while its status is 'merged'.|
-|source|[AgentConversationTicketSource](#schemaagentconversationticketsource)|true|none|none|
-|assignee_user_id|string \| null|true|none|none|
-|created_at_unix_secs|integer|true|none|none|
-|updated_at_unix_secs|integer|true|none|none|
-|search_match|[TicketSearchMatchResponseModel](#schematicketsearchmatchresponsemodel) \| null|false|none|Where the list's `search` query matched. Set only on searched lists.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|status|open|
-|status|in_progress|
-|status|resolved|
-|status|cancelled|
-|status|merged|
-|source|qa|
-|source|agent|
-|source|manual|
-
-<h2 id="tocS_AgentConversationTicketSortBy">AgentConversationTicketSortBy</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentconversationticketsortby"></a>
-<a id="schema_AgentConversationTicketSortBy"></a>
-<a id="tocSagentconversationticketsortby"></a>
-<a id="tocsagentconversationticketsortby"></a>
-
-```json
-"created_at"
-```
-
-<h2 id="tocS_AgentConversationTicketSource">AgentConversationTicketSource</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentconversationticketsource"></a>
-<a id="schema_AgentConversationTicketSource"></a>
-<a id="tocSagentconversationticketsource"></a>
-<a id="tocsagentconversationticketsource"></a>
-
-```json
-"qa"
-```
-
-<h2 id="tocS_AgentConversationTicketStatus">AgentConversationTicketStatus</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentconversationticketstatus"></a>
-<a id="schema_AgentConversationTicketStatus"></a>
-<a id="tocSagentconversationticketstatus"></a>
-<a id="tocsagentconversationticketstatus"></a>
-
-```json
-"open"
-```
-
 <h2 id="tocS_AgentDefinitionSource">AgentDefinitionSource</h2>
 <!-- backwards compatibility -->
 <a id="schemaagentdefinitionsource"></a>
@@ -74726,6 +77410,175 @@ agent create or update requests are ignored.
 |original_filename|string|true|none|Filename of the uploaded clip as provided by the user|
 |duration_secs|number|true|none|Duration of the uploaded clip in seconds|
 |size_bytes|integer|true|none|Size of the uploaded clip in bytes|
+
+<h2 id="tocS_AgentIssuePriority">AgentIssuePriority</h2>
+<!-- backwards compatibility -->
+<a id="schemaagentissuepriority"></a>
+<a id="schema_AgentIssuePriority"></a>
+<a id="tocSagentissuepriority"></a>
+<a id="tocsagentissuepriority"></a>
+
+```json
+"low"
+```
+
+<h2 id="tocS_AgentIssueResponseModel">AgentIssueResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaagentissueresponsemodel"></a>
+<a id="schema_AgentIssueResponseModel"></a>
+<a id="tocSagentissueresponsemodel"></a>
+<a id="tocsagentissueresponsemodel"></a>
+
+```json
+{
+  "issue_id": "string",
+  "agentqa_ticket_id": "string",
+  "workspace_id": "string",
+  "owner_user_id": "string",
+  "agent_id": "string",
+  "needs_clustering": true,
+  "title": "string",
+  "issue_type": null,
+  "labels": [
+    "string"
+  ],
+  "conversation_ids": [
+    "string"
+  ],
+  "first_seen_unix_secs": 0,
+  "last_seen_unix_secs": 0,
+  "qa_comment": "string",
+  "comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "ticket_comments": [
+    {
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "turn_comments": [
+    {
+      "turn_index": 0,
+      "comment": "string",
+      "created_at_unix_secs": 0,
+      "owner_user_id": "string"
+    }
+  ],
+  "status": "open",
+  "priority": "low",
+  "priority_changes": [
+    {
+      "priority": "low",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "status_changes": [
+    {
+      "status": "open",
+      "changed_by_user_id": "string",
+      "changed_at_unix_secs": 0
+    }
+  ],
+  "merged_into_issue_id": "string",
+  "merged_into_ticket_id": "string",
+  "source": "qa",
+  "assignee_user_id": "string",
+  "created_at_unix_secs": 0,
+  "updated_at_unix_secs": 0,
+  "search_match": {
+    "field": "title",
+    "snippet": "string",
+    "highlight_start": 0,
+    "highlight_end": 0,
+    "turn_index": 0
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|issue_id|string|true|none|none|
+|agentqa_ticket_id|string|true|none|**Deprecated.** Deprecated: use `issue_id`.|
+|workspace_id|string|true|none|none|
+|owner_user_id|string|true|none|none|
+|agent_id|string|true|none|none|
+|needs_clustering|boolean|true|none|none|
+|title|string \| null|true|none|One-line headline for the agent issue. None only on issues created before titles existed.|
+|issue_type|null|false|none|**Deprecated.** Always null. Issue types are labels, written as `issue_type:<value>`.|
+|labels|[string]|true|none|none|
+|conversation_ids|[string]|true|none|none|
+|first_seen_unix_secs|integer \| null|true|none|none|
+|last_seen_unix_secs|integer \| null|true|none|none|
+|qa_comment|string \| null|true|none|none|
+|comments|[[IssueCommentResponseModel](#schemaissuecommentresponsemodel)]|true|none|Discussion of how to resolve the agent issue, oldest first.|
+|ticket_comments|[[IssueCommentResponseModel](#schemaissuecommentresponsemodel)]|true|none|**Deprecated.** Deprecated: use `comments`.|
+|turn_comments|[[TurnCommentResponseModel](#schematurncommentresponsemodel)]|true|none|none|
+|status|[AgentIssueStatus](#schemaagentissuestatus)|true|none|none|
+|priority|[AgentIssuePriority](#schemaagentissuepriority) \| null|true|none|none|
+|priority_changes|[[IssuePriorityChangeResponseModel](#schemaissueprioritychangeresponsemodel)]|true|none|none|
+|status_changes|[[IssueStatusChangeResponseModel](#schemaissuestatuschangeresponsemodel)]|true|none|none|
+|merged_into_issue_id|string \| null|false|none|The agent issue this one was merged into, set while its status is 'merged'.|
+|merged_into_ticket_id|string \| null|false|none|**Deprecated.** Deprecated: use `merged_into_issue_id`.|
+|source|[AgentIssueSource](#schemaagentissuesource)|true|none|none|
+|assignee_user_id|string \| null|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|updated_at_unix_secs|integer|true|none|none|
+|search_match|[IssueSearchMatchResponseModel](#schemaissuesearchmatchresponsemodel) \| null|false|none|Where the list's `search` query matched. Set only on searched lists.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|open|
+|status|in_progress|
+|status|resolved|
+|status|cancelled|
+|status|merged|
+|source|qa|
+|source|agent|
+|source|manual|
+
+<h2 id="tocS_AgentIssueSortBy">AgentIssueSortBy</h2>
+<!-- backwards compatibility -->
+<a id="schemaagentissuesortby"></a>
+<a id="schema_AgentIssueSortBy"></a>
+<a id="tocSagentissuesortby"></a>
+<a id="tocsagentissuesortby"></a>
+
+```json
+"created_at"
+```
+
+<h2 id="tocS_AgentIssueSource">AgentIssueSource</h2>
+<!-- backwards compatibility -->
+<a id="schemaagentissuesource"></a>
+<a id="schema_AgentIssueSource"></a>
+<a id="tocSagentissuesource"></a>
+<a id="tocsagentissuesource"></a>
+
+```json
+"qa"
+```
+
+<h2 id="tocS_AgentIssueStatus">AgentIssueStatus</h2>
+<!-- backwards compatibility -->
+<a id="schemaagentissuestatus"></a>
+<a id="schema_AgentIssueStatus"></a>
+<a id="tocSagentissuestatus"></a>
+<a id="tocsagentissuestatus"></a>
+
+```json
+"open"
+```
 
 <h2 id="tocS_AgentKnowledgeBaseRagChunkResponseModel">AgentKnowledgeBaseRagChunkResponseModel</h2>
 <!-- backwards compatibility -->
@@ -75314,6 +78167,7 @@ agent create or update requests are ignored.
         "transcript"
       ],
       "transcript_format": "json",
+      "include_envelope": true,
       "exclude_transcript": false,
       "send_audio": true
     }
@@ -75443,6 +78297,7 @@ agent create or update requests are ignored.
             "trigger_action": {
               "type": "end_call"
             },
+            "include_rationale": true,
             "evaluate_full_response_only": false
           }
         ]
@@ -75762,6 +78617,7 @@ agent create or update requests are ignored.
         "transcript"
       ],
       "transcript_format": "json",
+      "include_envelope": true,
       "exclude_transcript": false,
       "send_audio": true
     }
@@ -75891,6 +78747,7 @@ agent create or update requests are ignored.
             "trigger_action": {
               "type": "end_call"
             },
+            "include_rationale": true,
             "evaluate_full_response_only": false
           }
         ]
@@ -76470,6 +79327,51 @@ Each section set here replaces the whole matching section of the policy.
 |---|---|
 |response_type|text|
 |response_type|voice|
+
+<h2 id="tocS_AgentResponseMetadataClientEventData">AgentResponseMetadataClientEventData</h2>
+<!-- backwards compatibility -->
+<a id="schemaagentresponsemetadataclienteventdata"></a>
+<a id="schema_AgentResponseMetadataClientEventData"></a>
+<a id="tocSagentresponsemetadataclienteventdata"></a>
+<a id="tocsagentresponsemetadataclienteventdata"></a>
+
+```json
+{
+  "metadata": {},
+  "event_id": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|metadata|object|true|none|none|
+|event_id|integer|true|none|none|
+
+<h2 id="tocS_AgentResponseMetadataStreamedEvent">AgentResponseMetadataStreamedEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemaagentresponsemetadatastreamedevent"></a>
+<a id="schema_AgentResponseMetadataStreamedEvent"></a>
+<a id="tocSagentresponsemetadatastreamedevent"></a>
+<a id="tocsagentresponsemetadatastreamedevent"></a>
+
+```json
+{
+  "agent_response_metadata_event": {
+    "metadata": {},
+    "event_id": 0
+  },
+  "type": "agent_response_metadata"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|agent_response_metadata_event|[AgentResponseMetadataClientEventData](#schemaagentresponsemetadataclienteventdata)|true|none|none|
+|type|string|false|none|none|
 
 <h2 id="tocS_AgentResponseType">AgentResponseType</h2>
 <!-- backwards compatibility -->
@@ -77178,6 +80080,84 @@ Settings for agent testing configuration.
 |status|error|
 |status|blocked|
 |status|skipped|
+
+<h2 id="tocS_AgentToolResponseFullPayloadClientEventData">AgentToolResponseFullPayloadClientEventData</h2>
+<!-- backwards compatibility -->
+<a id="schemaagenttoolresponsefullpayloadclienteventdata"></a>
+<a id="schema_AgentToolResponseFullPayloadClientEventData"></a>
+<a id="tocSagenttoolresponsefullpayloadclienteventdata"></a>
+<a id="tocsagenttoolresponsefullpayloadclienteventdata"></a>
+
+```json
+{
+  "tool_name": "string",
+  "tool_call_id": "string",
+  "tool_type": "string",
+  "is_error": true,
+  "is_blocked": false,
+  "event_id": 0,
+  "is_called": true,
+  "full_tool_result": "string",
+  "truncated": false,
+  "status": "success"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|tool_name|string|true|none|none|
+|tool_call_id|string|true|none|none|
+|tool_type|string|true|none|none|
+|is_error|boolean|true|none|none|
+|is_blocked|boolean|false|none|none|
+|event_id|integer|true|none|none|
+|is_called|boolean|true|none|none|
+|full_tool_result|string|true|none|none|
+|truncated|boolean|false|none|none|
+|status|[AgentToolResponseStatus](#schemaagenttoolresponsestatus)|true|none|Tool call status derived from execution flags.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|success|
+|status|error|
+|status|blocked|
+|status|skipped|
+
+<h2 id="tocS_AgentToolResponseFullPayloadStreamedEvent">AgentToolResponseFullPayloadStreamedEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemaagenttoolresponsefullpayloadstreamedevent"></a>
+<a id="schema_AgentToolResponseFullPayloadStreamedEvent"></a>
+<a id="tocSagenttoolresponsefullpayloadstreamedevent"></a>
+<a id="tocsagenttoolresponsefullpayloadstreamedevent"></a>
+
+```json
+{
+  "agent_tool_response_full_payload": {
+    "tool_name": "string",
+    "tool_call_id": "string",
+    "tool_type": "string",
+    "is_error": true,
+    "is_blocked": false,
+    "event_id": 0,
+    "is_called": true,
+    "full_tool_result": "string",
+    "truncated": false,
+    "status": "success"
+  },
+  "type": "agent_tool_response_full_payload"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|agent_tool_response_full_payload|[AgentToolResponseFullPayloadClientEventData](#schemaagenttoolresponsefullpayloadclienteventdata)|true|none|none|
+|type|string|false|none|none|
 
 <h2 id="tocS_AgentToolResponseStatus">AgentToolResponseStatus</h2>
 <!-- backwards compatibility -->
@@ -77891,6 +80871,7 @@ HIGH: serves the owner (e.g. personal assistant) — full tool access is appropr
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": false,
     "send_audio": true
   }
@@ -77925,6 +80906,7 @@ HIGH: serves the owner (e.g. personal assistant) — full tool access is appropr
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": false,
     "send_audio": true
   }
@@ -78739,6 +81721,33 @@ Cumulative LLM cost of running post-call analysis on this conversation.
 ```json
 "evaluation_criteria"
 ```
+
+<h2 id="tocS_Annotations">Annotations</h2>
+<!-- backwards compatibility -->
+<a id="schemaannotations"></a>
+<a id="schema_Annotations"></a>
+<a id="tocSannotations"></a>
+<a id="tocsannotations"></a>
+
+```json
+{
+  "audience": [
+    "user"
+  ],
+  "priority": 0,
+  "lastModified": "string"
+}
+```
+
+Optional annotations the client can use to inform how objects are used or displayed.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|audience|[string] \| null|false|none|none|
+|priority|number \| null|false|none|none|
+|lastModified|string \| null|false|none|none|
 
 <h2 id="tocS_AnyOfJsonSchemaProperty-Input">AnyOfJsonSchemaProperty-Input</h2>
 <!-- backwards compatibility -->
@@ -80099,6 +83108,41 @@ Metadata for async conversation delivery (Zendesk, Slack, etc.).
 |overall_pacing|string \| null|false|none|none|
 |segments|[[AudioSegment](#schemaaudiosegment)]|false|none|none|
 |key_moments|[[AudioKeyMoment](#schemaaudiokeymoment)]|false|none|none|
+
+<h2 id="tocS_AudioContent">AudioContent</h2>
+<!-- backwards compatibility -->
+<a id="schemaaudiocontent"></a>
+<a id="schema_AudioContent"></a>
+<a id="tocSaudiocontent"></a>
+<a id="tocsaudiocontent"></a>
+
+```json
+{
+  "type": "audio",
+  "data": "string",
+  "mimeType": "string",
+  "annotations": {
+    "audience": [
+      "user"
+    ],
+    "priority": 0,
+    "lastModified": "string"
+  },
+  "_meta": {}
+}
+```
+
+Audio provided to or from an LLM.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|data|string|true|none|none|
+|mimeType|string|true|none|none|
+|annotations|[Annotations](#schemaannotations) \| null|false|none|none|
+|_meta|object \| null|false|none|none|
 
 <h2 id="tocS_AudioEffectsBackgroundNoiseResponseModel">AudioEffectsBackgroundNoiseResponseModel</h2>
 <!-- backwards compatibility -->
@@ -81805,6 +84849,33 @@ Response model for bearer auth
 |---|---|---|---|---|
 |mode|string|false|none|none|
 
+<h2 id="tocS_BlobResourceContents">BlobResourceContents</h2>
+<!-- backwards compatibility -->
+<a id="schemablobresourcecontents"></a>
+<a id="schema_BlobResourceContents"></a>
+<a id="tocSblobresourcecontents"></a>
+<a id="tocsblobresourcecontents"></a>
+
+```json
+{
+  "uri": "string",
+  "mimeType": "string",
+  "_meta": {},
+  "blob": "string"
+}
+```
+
+Binary contents of a resource.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|uri|string|true|none|none|
+|mimeType|string \| null|false|none|none|
+|_meta|object \| null|false|none|none|
+|blob|string|true|none|none|
+
 <h2 id="tocS_Body_Add_a_language_to_the_resource_v1_dubbing_resource__dubbing_id__language_post">Body_Add_a_language_to_the_resource_v1_dubbing_resource__dubbing_id__language_post</h2>
 <!-- backwards compatibility -->
 <a id="schemabody_add_a_language_to_the_resource_v1_dubbing_resource__dubbing_id__language_post"></a>
@@ -82666,6 +85737,7 @@ Response model for bearer auth
           "transcript"
         ],
         "transcript_format": "json",
+        "include_envelope": true,
         "exclude_transcript": false,
         "send_audio": true
       }
@@ -82795,6 +85867,7 @@ Response model for bearer auth
               "trigger_action": {
                 "type": "end_call"
               },
+              "include_rationale": true,
               "evaluate_full_response_only": false
             }
           ]
@@ -83311,6 +86384,7 @@ Response model for bearer auth
   "requested_reviewer_user_ids": [
     "string"
   ],
+  "issue_id": "string",
   "triage_ticket_id": "string"
 }
 ```
@@ -83324,7 +86398,8 @@ Response model for bearer auth
 |title|string|true|none|Short title for the merge_proposal.|
 |description|string|false|none|Optional longer description for reviewers.|
 |requested_reviewer_user_ids|[string] \| null|false|none|User IDs to request a review from.|
-|triage_ticket_id|string \| null|false|none|Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.|
+|issue_id|string \| null|false|none|Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.|
+|triage_ticket_id|string \| null|false|none|**Deprecated.** Deprecated: use `issue_id`.|
 
 <h2 id="tocS_Body_Create_a_new_branch_v1_convai_agents__agent_id__branches_post">Body_Create_a_new_branch_v1_convai_agents__agent_id__branches_post</h2>
 <!-- backwards compatibility -->
@@ -84661,7 +87736,8 @@ Response model for bearer auth
         }
       ]
     }
-  }
+  },
+  "async": false
 }
 ```
 
@@ -84674,6 +87750,7 @@ Response model for bearer auth
 |to_number|string|true|none|none|
 |conversation_initiation_client_data|[ConversationInitiationClientDataRequest-Input](#schemaconversationinitiationclientdatarequest-input) \| null|false|none|none|
 |telephony_call_config|[TelephonyCallConfig-Input](#schematelephonycallconfig-input)|false|none|none|
+|async|boolean|false|none|Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.|
 
 <h2 id="tocS_Body_Handle_an_outbound_call_via_Twilio_v1_convai_twilio_outbound_call_post">Body_Handle_an_outbound_call_via_Twilio_v1_convai_twilio_outbound_call_post</h2>
 <!-- backwards compatibility -->
@@ -85282,6 +88359,17 @@ Response model for bearer auth
 |conflict_resolutions|[[ConflictResolution](#schemaconflictresolution)] \| null|false|none|Side to keep, or custom text where the conflict accepts it, for each conflict the preview reported. A merge or rebase with conflicts is rejected unless there is one for every conflict, sent with both tip ids. On a merge it can't be combined with `force`, which lets the source win every conflict instead.|
 |branch_tip_id|string \| null|false|none|Tip version of the branch being rebased (`source_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.|
 |source_tip_id|string \| null|false|none|Tip version of the branch the changes are pulled from (`source_branch_id`, the main branch by default; `target_tip_version_id` of the rebase preview) the conflicts were resolved against. The request fails with 409 if it moved since.|
+
+<h2 id="tocS_Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post">Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post</h2>
+<!-- backwards compatibility -->
+<a id="schemabody_regenerate_dubbing_target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post"></a>
+<a id="schema_Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post"></a>
+<a id="tocSbody_regenerate_dubbing_target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post"></a>
+<a id="tocsbody_regenerate_dubbing_target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post"></a>
+
+```json
+{}
+```
 
 <h2 id="tocS_Body_Register_a_Twilio_call_and_return_TwiML_v1_convai_twilio_register_call_post">Body_Register_a_Twilio_call_and_return_TwiML_v1_convai_twilio_register_call_post</h2>
 <!-- backwards compatibility -->
@@ -87859,6 +90947,44 @@ Response model for bearer auth
 |---|---|---|---|---|
 |email|string|true|none|Email address the pending invite was sent to.|
 
+<h2 id="tocS_Body_smb_reseller_resend_workspace_invite">Body_smb_reseller_resend_workspace_invite</h2>
+<!-- backwards compatibility -->
+<a id="schemabody_smb_reseller_resend_workspace_invite"></a>
+<a id="schema_Body_smb_reseller_resend_workspace_invite"></a>
+<a id="tocSbody_smb_reseller_resend_workspace_invite"></a>
+<a id="tocsbody_smb_reseller_resend_workspace_invite"></a>
+
+```json
+{
+  "email": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|email|string|true|none|Email address the invite was sent to.|
+
+<h2 id="tocS_Body_smb_reseller_revoke_workspace_invite">Body_smb_reseller_revoke_workspace_invite</h2>
+<!-- backwards compatibility -->
+<a id="schemabody_smb_reseller_revoke_workspace_invite"></a>
+<a id="schema_Body_smb_reseller_revoke_workspace_invite"></a>
+<a id="tocSbody_smb_reseller_revoke_workspace_invite"></a>
+<a id="tocsbody_smb_reseller_revoke_workspace_invite"></a>
+
+```json
+{
+  "email": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|email|string|true|none|Email address the invite was sent to.|
+
 <h2 id="tocS_Body_smb_update_team_member_role">Body_smb_update_team_member_role</h2>
 <!-- backwards compatibility -->
 <a id="schemabody_smb_update_team_member_role"></a>
@@ -88475,6 +91601,14 @@ How to break down the information. Cannot be "user" or "api_key" if include_work
     },
     "type": "system"
   },
+  "update_state": {
+    "description": "",
+    "name": "end_call",
+    "params": {
+      "system_tool_type": "end_call"
+    },
+    "type": "system"
+  },
   "end_call": {
     "description": "",
     "name": "end_call",
@@ -88536,6 +91670,7 @@ BuiltInToolsOutput are part of the public API spec and the generated SDKs.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |transfer_to_agent|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The transfer to agent tool|
+|update_state|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The update state tool|
 |end_call|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The end call tool|
 |language_detection|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The language detection tool|
 |transfer_to_number|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The transfer to number tool|
@@ -88560,6 +91695,14 @@ BuiltInToolsOutput are part of the public API spec and the generated SDKs.
     },
     "type": "system"
   },
+  "update_state": {
+    "description": "",
+    "name": "end_call",
+    "params": {
+      "system_tool_type": "end_call"
+    },
+    "type": "system"
+  },
   "end_call": {
     "description": "",
     "name": "end_call",
@@ -88621,6 +91764,7 @@ BuiltInToolsOutput are part of the public API spec and the generated SDKs.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |transfer_to_agent|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The transfer to agent tool|
+|update_state|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The update state tool|
 |end_call|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The end call tool|
 |language_detection|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The language detection tool|
 |transfer_to_number|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The transfer to number tool|
@@ -88638,6 +91782,14 @@ BuiltInToolsOutput are part of the public API spec and the generated SDKs.
 ```json
 {
   "transfer_to_agent": {
+    "description": "",
+    "name": "end_call",
+    "params": {
+      "system_tool_type": "end_call"
+    },
+    "type": "system"
+  },
+  "update_state": {
     "description": "",
     "name": "end_call",
     "params": {
@@ -88701,6 +91853,7 @@ BuiltInToolsOutput are part of the public API spec and the generated SDKs.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |transfer_to_agent|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The transfer to agent tool|
+|update_state|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The update state tool|
 |end_call|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The end call tool|
 |language_detection|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The language detection tool|
 |transfer_to_number|[SystemToolConfig-Input](#schemasystemtoolconfig-input) \| null|false|none|The transfer to number tool|
@@ -88718,6 +91871,14 @@ BuiltInToolsOutput are part of the public API spec and the generated SDKs.
 ```json
 {
   "transfer_to_agent": {
+    "description": "",
+    "name": "end_call",
+    "params": {
+      "system_tool_type": "end_call"
+    },
+    "type": "system"
+  },
+  "update_state": {
     "description": "",
     "name": "end_call",
     "params": {
@@ -88781,12 +91942,277 @@ BuiltInToolsOutput are part of the public API spec and the generated SDKs.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |transfer_to_agent|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The transfer to agent tool|
+|update_state|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The update state tool|
 |end_call|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The end call tool|
 |language_detection|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The language detection tool|
 |transfer_to_number|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The transfer to number tool|
 |skip_turn|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The skip turn tool|
 |play_keypad_touch_tone|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The play DTMF tool|
 |voicemail_detection|[SystemToolConfig-Output](#schemasystemtoolconfig-output) \| null|false|none|The voicemail detection tool|
+
+<h2 id="tocS_BulkOperationCounts">BulkOperationCounts</h2>
+<!-- backwards compatibility -->
+<a id="schemabulkoperationcounts"></a>
+<a id="schema_BulkOperationCounts"></a>
+<a id="tocSbulkoperationcounts"></a>
+<a id="tocsbulkoperationcounts"></a>
+
+```json
+{
+  "total": 0,
+  "succeeded": 0,
+  "failed": 0,
+  "pending": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|total|integer|true|none|none|
+|succeeded|integer|true|none|none|
+|failed|integer|true|none|none|
+|pending|integer|true|none|none|
+
+<h2 id="tocS_BulkOperationError">BulkOperationError</h2>
+<!-- backwards compatibility -->
+<a id="schemabulkoperationerror"></a>
+<a id="schema_BulkOperationError"></a>
+<a id="tocSbulkoperationerror"></a>
+<a id="tocsbulkoperationerror"></a>
+
+```json
+{
+  "code": "string",
+  "message": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|string|true|none|none|
+|message|string|true|none|none|
+
+<h2 id="tocS_BulkOperationResponse">BulkOperationResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabulkoperationresponse"></a>
+<a id="schema_BulkOperationResponse"></a>
+<a id="tocSbulkoperationresponse"></a>
+<a id="tocsbulkoperationresponse"></a>
+
+```json
+{
+  "batch_id": "string",
+  "operation": "string",
+  "status": "pending",
+  "error": {
+    "code": "string",
+    "message": "string"
+  },
+  "counts": {
+    "total": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "pending": 0
+  },
+  "created_at_unix": 0,
+  "updated_at_unix": 0,
+  "completed_at_unix": 0,
+  "rows": [
+    {
+      "row": 0,
+      "status": "pending",
+      "workspace_id": "string",
+      "error": {
+        "code": "string",
+        "message": "string"
+      },
+      "result": {}
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|batch_id|string|true|none|none|
+|operation|string|true|none|none|
+|status|[BulkOperationStatus](#schemabulkoperationstatus)|true|none|none|
+|error|[BulkOperationError](#schemabulkoperationerror) \| null|false|none|Why the whole batch failed, if it did.|
+|counts|[BulkOperationCounts](#schemabulkoperationcounts)|true|none|none|
+|created_at_unix|integer|true|none|none|
+|updated_at_unix|integer|true|none|none|
+|completed_at_unix|integer \| null|false|none|none|
+|rows|[[BulkOperationRowResponse](#schemabulkoperationrowresponse)]|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|pending|
+|status|running|
+|status|completed|
+|status|completed_with_errors|
+|status|failed|
+
+<h2 id="tocS_BulkOperationRowResponse">BulkOperationRowResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabulkoperationrowresponse"></a>
+<a id="schema_BulkOperationRowResponse"></a>
+<a id="tocSbulkoperationrowresponse"></a>
+<a id="tocsbulkoperationrowresponse"></a>
+
+```json
+{
+  "row": 0,
+  "status": "pending",
+  "workspace_id": "string",
+  "error": {
+    "code": "string",
+    "message": "string"
+  },
+  "result": {}
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|row|integer|true|none|none|
+|status|[BulkRowStatus](#schemabulkrowstatus)|true|none|none|
+|workspace_id|string \| null|false|none|none|
+|error|[BulkOperationError](#schemabulkoperationerror) \| null|false|none|none|
+|result|object \| null|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|pending|
+|status|running|
+|status|succeeded|
+|status|failed|
+
+<h2 id="tocS_BulkOperationStatus">BulkOperationStatus</h2>
+<!-- backwards compatibility -->
+<a id="schemabulkoperationstatus"></a>
+<a id="schema_BulkOperationStatus"></a>
+<a id="tocSbulkoperationstatus"></a>
+<a id="tocsbulkoperationstatus"></a>
+
+```json
+"pending"
+```
+
+<h2 id="tocS_BulkOperationSummary">BulkOperationSummary</h2>
+<!-- backwards compatibility -->
+<a id="schemabulkoperationsummary"></a>
+<a id="schema_BulkOperationSummary"></a>
+<a id="tocSbulkoperationsummary"></a>
+<a id="tocsbulkoperationsummary"></a>
+
+```json
+{
+  "batch_id": "string",
+  "operation": "string",
+  "status": "pending",
+  "error": {
+    "code": "string",
+    "message": "string"
+  },
+  "counts": {
+    "total": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "pending": 0
+  },
+  "created_at_unix": 0,
+  "updated_at_unix": 0,
+  "completed_at_unix": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|batch_id|string|true|none|none|
+|operation|string|true|none|none|
+|status|[BulkOperationStatus](#schemabulkoperationstatus)|true|none|none|
+|error|[BulkOperationError](#schemabulkoperationerror) \| null|false|none|Why the whole batch failed, if it did.|
+|counts|[BulkOperationCounts](#schemabulkoperationcounts)|true|none|none|
+|created_at_unix|integer|true|none|none|
+|updated_at_unix|integer|true|none|none|
+|completed_at_unix|integer \| null|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|pending|
+|status|running|
+|status|completed|
+|status|completed_with_errors|
+|status|failed|
+
+<h2 id="tocS_BulkOperationsResponse">BulkOperationsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabulkoperationsresponse"></a>
+<a id="schema_BulkOperationsResponse"></a>
+<a id="tocSbulkoperationsresponse"></a>
+<a id="tocsbulkoperationsresponse"></a>
+
+```json
+{
+  "bulk_operations": [
+    {
+      "batch_id": "string",
+      "operation": "string",
+      "status": "pending",
+      "error": {
+        "code": "string",
+        "message": "string"
+      },
+      "counts": {
+        "total": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "pending": 0
+      },
+      "created_at_unix": 0,
+      "updated_at_unix": 0,
+      "completed_at_unix": 0
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": false
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|bulk_operations|[[BulkOperationSummary](#schemabulkoperationsummary)]|true|none|none|
+|next_cursor|string \| null|false|none|none|
+|has_more|boolean|false|none|none|
+
+<h2 id="tocS_BulkRowStatus">BulkRowStatus</h2>
+<!-- backwards compatibility -->
+<a id="schemabulkrowstatus"></a>
+<a id="schema_BulkRowStatus"></a>
+<a id="tocSbulkrowstatus"></a>
+<a id="tocsbulkrowstatus"></a>
+
+```json
+"pending"
+```
 
 <h2 id="tocS_BytedanceSeedance25Request">BytedanceSeedance25Request</h2>
 <!-- backwards compatibility -->
@@ -91848,7 +95274,18 @@ A client tool is one that sends an event to the user's client to trigger somethi
   "tool_call_id": "string",
   "result": "string",
   "is_error": true,
-  "error_type": "user_rejected"
+  "error_type": "user_rejected",
+  "files": [
+    {
+      "type": "file",
+      "source": {
+        "type": "base64",
+        "filename": "string",
+        "media_type": "image/png",
+        "data": "string"
+      }
+    }
+  ]
 }
 ```
 
@@ -91863,6 +95300,7 @@ A `client_tool_result` whose `type` is required, so that it can share `input` wi
 |result|string|true|none|none|
 |is_error|boolean|true|none|none|
 |error_type|string \| null|false|none|Optional category for the failure reason. When set, `is_error` is treated as true. `user_rejected` is special-cased to mark the tool as not having been called.|
+|files|[[FileContentPart](#schemafilecontentpart)]|false|none|Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit.|
 
 <h2 id="tocS_ClipAnimation">ClipAnimation</h2>
 <!-- backwards compatibility -->
@@ -92495,6 +95933,57 @@ interpreted as HTML.
 |is_enabled|boolean|false|none|none|
 |threshold|number \| string|false|none|none|
 
+<h2 id="tocS_ContextUsageClientEvent">ContextUsageClientEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemacontextusageclientevent"></a>
+<a id="schema_ContextUsageClientEvent"></a>
+<a id="tocScontextusageclientevent"></a>
+<a id="tocscontextusageclientevent"></a>
+
+```json
+{
+  "context_usage_event": {
+    "event_id": 0,
+    "model": "string",
+    "context_tokens": 0,
+    "context_limit_tokens": 0
+  },
+  "type": "context_usage"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|context_usage_event|[ContextUsageClientEventData](#schemacontextusageclienteventdata)|true|none|none|
+|type|string|false|none|none|
+
+<h2 id="tocS_ContextUsageClientEventData">ContextUsageClientEventData</h2>
+<!-- backwards compatibility -->
+<a id="schemacontextusageclienteventdata"></a>
+<a id="schema_ContextUsageClientEventData"></a>
+<a id="tocScontextusageclienteventdata"></a>
+<a id="tocscontextusageclienteventdata"></a>
+
+```json
+{
+  "event_id": 0,
+  "model": "string",
+  "context_tokens": 0,
+  "context_limit_tokens": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|event_id|integer|true|none|none|
+|model|string|true|none|Identifier of the LLM whose context window is reported.|
+|context_tokens|integer|true|none|Prompt size of the turn's last LLM generation in provider tokens (uncached input plus cache reads and writes).|
+|context_limit_tokens|integer|true|none|The model's maximum context window size in tokens.|
+
 <h2 id="tocS_ContextualUpdateInfo">ContextualUpdateInfo</h2>
 <!-- backwards compatibility -->
 <a id="schemacontextualupdateinfo"></a>
@@ -92784,6 +96273,7 @@ User-specific secret model that are not shared with other users in a workspace.
     "transcript"
   ],
   "transcript_format": "json",
+  "include_envelope": true,
   "exclude_transcript": false,
   "send_audio": true
 }
@@ -92796,6 +96286,7 @@ User-specific secret model that are not shared with other users in a workspace.
 |post_call_webhook_id|string \| null|false|none|none|
 |events|[[WebhookEventType](#schemawebhookeventtype)]|false|none|List of event types to send via webhook. Options: transcript, audio, call_initiation_failure, answering_machine_detection, unredacted_transcript, unredacted_audio.|
 |transcript_format|[WebhookTranscriptFormat](#schemawebhooktranscriptformat)|false|none|Format for transcript webhooks.|
+|include_envelope|boolean|false|none|When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.|
 |exclude_transcript|boolean|false|none|When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.|
 |send_audio|boolean \| null|false|none|**Deprecated.** DEPRECATED: Use 'events' field instead. Whether to send audio data with post-call webhooks for ConvAI conversations|
 
@@ -94458,6 +97949,12 @@ Stored in conversation history. Never exposed to customers directly.
 |conversation_initiation_source|react_sdk|
 |conversation_initiation_source|js_sdk|
 |conversation_initiation_source|python_sdk|
+|conversation_initiation_source|dotnet_sdk|
+|conversation_initiation_source|go_sdk|
+|conversation_initiation_source|java_sdk|
+|conversation_initiation_source|php_sdk|
+|conversation_initiation_source|ruby_sdk|
+|conversation_initiation_source|rust_sdk|
 |conversation_initiation_source|widget|
 |conversation_initiation_source|sip_trunk|
 |conversation_initiation_source|twilio|
@@ -95666,7 +99163,7 @@ Represents a single voice part of a multi-voice message.
 |raw_error_message|string|false|none|none|
 |dynamic_variable_updates|[[DynamicVariableUpdateCommonModel](#schemadynamicvariableupdatecommonmodel)]|false|none|none|
 |type|string|true|none|none|
-|result|[EndCallToolResultModel](#schemaendcalltoolresultmodel) \| [LanguageDetectionToolResultModel](#schemalanguagedetectiontoolresultmodel) \| [TransferToAgentToolResultSuccessModel-Input](#schematransfertoagenttoolresultsuccessmodel-input) \| [TransferToAgentToolResultErrorModel](#schematransfertoagenttoolresulterrormodel) \| [TransferToNumberResultTwilioSuccessModel](#schematransfertonumberresulttwiliosuccessmodel) \| [TransferToNumberResultSipSuccessModel](#schematransfertonumberresultsipsuccessmodel) \| [TransferToNumberResultExotelSuccessModel](#schematransfertonumberresultexotelsuccessmodel) \| [TransferToNumberResultAmazonConnectSuccessModel](#schematransfertonumberresultamazonconnectsuccessmodel) \| [TransferToNumberResultErrorModel](#schematransfertonumberresulterrormodel) \| [SkipTurnToolResponseModel](#schemaskipturntoolresponsemodel) \| [PlayDTMFResultSuccessModel](#schemaplaydtmfresultsuccessmodel) \| [PlayDTMFResultErrorModel](#schemaplaydtmfresulterrormodel) \| [VoiceMailDetectionResultSuccessModel](#schemavoicemaildetectionresultsuccessmodel) \| [TestToolResultModel](#schematesttoolresultmodel) \| [KnowledgeBaseRagToolResultModel](#schemaknowledgebaseragtoolresultmodel) \| [KnowledgeBaseToolResultModel](#schemaknowledgebasetoolresultmodel) \| [StartProcedureToolResultSuccessModel](#schemastartproceduretoolresultsuccessmodel) \| [StartProcedureToolResultErrorModel](#schemastartproceduretoolresulterrormodel) \| [EndProcedureToolResultSuccessModel](#schemaendproceduretoolresultsuccessmodel) \| [EndProcedureToolResultErrorModel](#schemaendproceduretoolresulterrormodel) \| [DummyToolResultModel](#schemadummytoolresultmodel) \| null|false|none|none|
+|result|[EndCallToolResultModel](#schemaendcalltoolresultmodel) \| [LanguageDetectionToolResultModel](#schemalanguagedetectiontoolresultmodel) \| [TransferToAgentToolResultSuccessModel-Input](#schematransfertoagenttoolresultsuccessmodel-input) \| [TransferToAgentToolResultErrorModel](#schematransfertoagenttoolresulterrormodel) \| [TransferToNumberResultTwilioSuccessModel](#schematransfertonumberresulttwiliosuccessmodel) \| [TransferToNumberResultSipSuccessModel](#schematransfertonumberresultsipsuccessmodel) \| [TransferToNumberResultExotelSuccessModel](#schematransfertonumberresultexotelsuccessmodel) \| [TransferToNumberResultAmazonConnectSuccessModel](#schematransfertonumberresultamazonconnectsuccessmodel) \| [TransferToNumberResultErrorModel](#schematransfertonumberresulterrormodel) \| [SkipTurnToolResponseModel](#schemaskipturntoolresponsemodel) \| [PlayDTMFResultSuccessModel](#schemaplaydtmfresultsuccessmodel) \| [PlayDTMFResultErrorModel](#schemaplaydtmfresulterrormodel) \| [VoiceMailDetectionResultSuccessModel](#schemavoicemaildetectionresultsuccessmodel) \| [TestToolResultModel](#schematesttoolresultmodel) \| [UpdateStateToolSuccessModel-Input](#schemaupdatestatetoolsuccessmodel-input) \| [UpdateStateToolErrorModel-Input](#schemaupdatestatetoolerrormodel-input) \| [KnowledgeBaseRagToolResultModel](#schemaknowledgebaseragtoolresultmodel) \| [KnowledgeBaseToolResultModel](#schemaknowledgebasetoolresultmodel) \| [StartProcedureToolResultSuccessModel](#schemastartproceduretoolresultsuccessmodel) \| [StartProcedureToolResultErrorModel](#schemastartproceduretoolresulterrormodel) \| [EndProcedureToolResultSuccessModel](#schemaendproceduretoolresultsuccessmodel) \| [EndProcedureToolResultErrorModel](#schemaendproceduretoolresulterrormodel) \| [DummyToolResultModel](#schemadummytoolresultmodel) \| null|false|none|none|
 
 <h2 id="tocS_ConversationHistoryTranscriptSystemToolResultCommonModel-Output">ConversationHistoryTranscriptSystemToolResultCommonModel-Output</h2>
 <!-- backwards compatibility -->
@@ -95723,7 +99220,7 @@ Represents a single voice part of a multi-voice message.
 |raw_error_message|string|false|none|none|
 |dynamic_variable_updates|[[DynamicVariableUpdateCommonModel](#schemadynamicvariableupdatecommonmodel)]|false|none|none|
 |type|string|true|none|none|
-|result|[EndCallToolResultModel](#schemaendcalltoolresultmodel) \| [LanguageDetectionToolResultModel](#schemalanguagedetectiontoolresultmodel) \| [TransferToAgentToolResultSuccessModel-Output](#schematransfertoagenttoolresultsuccessmodel-output) \| [TransferToAgentToolResultErrorModel](#schematransfertoagenttoolresulterrormodel) \| [TransferToNumberResultTwilioSuccessModel](#schematransfertonumberresulttwiliosuccessmodel) \| [TransferToNumberResultSipSuccessModel](#schematransfertonumberresultsipsuccessmodel) \| [TransferToNumberResultExotelSuccessModel](#schematransfertonumberresultexotelsuccessmodel) \| [TransferToNumberResultAmazonConnectSuccessModel](#schematransfertonumberresultamazonconnectsuccessmodel) \| [TransferToNumberResultErrorModel](#schematransfertonumberresulterrormodel) \| [SkipTurnToolResponseModel](#schemaskipturntoolresponsemodel) \| [PlayDTMFResultSuccessModel](#schemaplaydtmfresultsuccessmodel) \| [PlayDTMFResultErrorModel](#schemaplaydtmfresulterrormodel) \| [VoiceMailDetectionResultSuccessModel](#schemavoicemaildetectionresultsuccessmodel) \| [TestToolResultModel](#schematesttoolresultmodel) \| [KnowledgeBaseRagToolResultModel](#schemaknowledgebaseragtoolresultmodel) \| [KnowledgeBaseToolResultModel](#schemaknowledgebasetoolresultmodel) \| [StartProcedureToolResultSuccessModel](#schemastartproceduretoolresultsuccessmodel) \| [StartProcedureToolResultErrorModel](#schemastartproceduretoolresulterrormodel) \| [EndProcedureToolResultSuccessModel](#schemaendproceduretoolresultsuccessmodel) \| [EndProcedureToolResultErrorModel](#schemaendproceduretoolresulterrormodel) \| [DummyToolResultModel](#schemadummytoolresultmodel) \| null|false|none|none|
+|result|[EndCallToolResultModel](#schemaendcalltoolresultmodel) \| [LanguageDetectionToolResultModel](#schemalanguagedetectiontoolresultmodel) \| [TransferToAgentToolResultSuccessModel-Output](#schematransfertoagenttoolresultsuccessmodel-output) \| [TransferToAgentToolResultErrorModel](#schematransfertoagenttoolresulterrormodel) \| [TransferToNumberResultTwilioSuccessModel](#schematransfertonumberresulttwiliosuccessmodel) \| [TransferToNumberResultSipSuccessModel](#schematransfertonumberresultsipsuccessmodel) \| [TransferToNumberResultExotelSuccessModel](#schematransfertonumberresultexotelsuccessmodel) \| [TransferToNumberResultAmazonConnectSuccessModel](#schematransfertonumberresultamazonconnectsuccessmodel) \| [TransferToNumberResultErrorModel](#schematransfertonumberresulterrormodel) \| [SkipTurnToolResponseModel](#schemaskipturntoolresponsemodel) \| [PlayDTMFResultSuccessModel](#schemaplaydtmfresultsuccessmodel) \| [PlayDTMFResultErrorModel](#schemaplaydtmfresulterrormodel) \| [VoiceMailDetectionResultSuccessModel](#schemavoicemaildetectionresultsuccessmodel) \| [TestToolResultModel](#schematesttoolresultmodel) \| [UpdateStateToolSuccessModel-Output](#schemaupdatestatetoolsuccessmodel-output) \| [UpdateStateToolErrorModel-Output](#schemaupdatestatetoolerrormodel-output) \| [KnowledgeBaseRagToolResultModel](#schemaknowledgebaseragtoolresultmodel) \| [KnowledgeBaseToolResultModel](#schemaknowledgebasetoolresultmodel) \| [StartProcedureToolResultSuccessModel](#schemastartproceduretoolresultsuccessmodel) \| [StartProcedureToolResultErrorModel](#schemastartproceduretoolresulterrormodel) \| [EndProcedureToolResultSuccessModel](#schemaendproceduretoolresultsuccessmodel) \| [EndProcedureToolResultErrorModel](#schemaendproceduretoolresulterrormodel) \| [DummyToolResultModel](#schemadummytoolresultmodel) \| null|false|none|none|
 
 <h2 id="tocS_ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetails-Input">ConversationHistoryTranscriptToolCallApiIntegrationWebhookDetails-Input</h2>
 <!-- backwards compatibility -->
@@ -98060,12 +101557,12 @@ Aggregated TTS usage for a conversation (analytics-only, not billing).
 |---|---|---|---|---|
 |conversation_id|string|true|none|none|
 
-<h2 id="tocS_CreateAgentConversationTicketRequestModel">CreateAgentConversationTicketRequestModel</h2>
+<h2 id="tocS_CreateAgentIssueRequestModel">CreateAgentIssueRequestModel</h2>
 <!-- backwards compatibility -->
-<a id="schemacreateagentconversationticketrequestmodel"></a>
-<a id="schema_CreateAgentConversationTicketRequestModel"></a>
-<a id="tocScreateagentconversationticketrequestmodel"></a>
-<a id="tocscreateagentconversationticketrequestmodel"></a>
+<a id="schemacreateagentissuerequestmodel"></a>
+<a id="schema_CreateAgentIssueRequestModel"></a>
+<a id="tocScreateagentissuerequestmodel"></a>
+<a id="tocscreateagentissuerequestmodel"></a>
 
 ```json
 {
@@ -98090,7 +101587,7 @@ Aggregated TTS usage for a conversation (analytics-only, not billing).
 |title|string \| null|false|none|One-line headline shown in the issues list. Defaults to one derived from the comments, falling back to the conversation's summary title. Ignored when the comment is added to the conversation's open issue.|
 |qa_comment|string \| null|false|none|The problem this agent issue is about, covering the whole conversation rather than a single turn.|
 |turn_comments|[[TurnCommentRequestModel](#schematurncommentrequestmodel)]|false|none|Optional turn-level comments on what went wrong.|
-|priority|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|false|none|How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.|
+|priority|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|none|How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.|
 
 <h2 id="tocS_CreateAgentMergeProposalResponseModel">CreateAgentMergeProposalResponseModel</h2>
 <!-- backwards compatibility -->
@@ -98314,6 +101811,31 @@ Request model for creating Bearer Auth connections - inherits common settings an
 |auth_type|string|false|none|none|
 |provider|string|true|none|none|
 |token|string|true|none|none|
+
+<h2 id="tocS_CreateBulkOperationRequest">CreateBulkOperationRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreatebulkoperationrequest"></a>
+<a id="schema_CreateBulkOperationRequest"></a>
+<a id="tocScreatebulkoperationrequest"></a>
+<a id="tocscreatebulkoperationrequest"></a>
+
+```json
+{
+  "operation": "string",
+  "idempotency_key": "string",
+  "rows": [
+    {}
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|operation|string|true|none|Which bulk operation each row runs.|
+|idempotency_key|string|true|none|Client-generated key for this batch. Submitting the same key and rows again returns the batch already started; the same key with other rows gets 400 `idempotency_key_reused`.|
+|rows|[object]|true|none|Every row is checked before any runs: one invalid row refuses the batch with a 400 listing each row's problem.|
 
 <h2 id="tocS_CreateClientAppointmentParams">CreateClientAppointmentParams</h2>
 <!-- backwards compatibility -->
@@ -98676,12 +102198,12 @@ Request model for creating mTLS auth connections.
 |ca_certificate|string \| null|false|none|none|
 |key_passphrase|string \| null|false|none|none|
 
-<h2 id="tocS_CreateManualTicketRequestModel">CreateManualTicketRequestModel</h2>
+<h2 id="tocS_CreateManualIssueRequestModel">CreateManualIssueRequestModel</h2>
 <!-- backwards compatibility -->
-<a id="schemacreatemanualticketrequestmodel"></a>
-<a id="schema_CreateManualTicketRequestModel"></a>
-<a id="tocScreatemanualticketrequestmodel"></a>
-<a id="tocscreatemanualticketrequestmodel"></a>
+<a id="schemacreatemanualissuerequestmodel"></a>
+<a id="schema_CreateManualIssueRequestModel"></a>
+<a id="tocScreatemanualissuerequestmodel"></a>
+<a id="tocscreatemanualissuerequestmodel"></a>
 
 ```json
 {
@@ -98697,7 +102219,7 @@ Request model for creating mTLS auth connections.
 |---|---|---|---|---|
 |title|string \| null|false|none|One-line headline shown in the issues list. Defaults to one derived from qa_comment.|
 |qa_comment|string|true|none|What the agent issue is about, e.g. a follow-up task for the agent.|
-|priority|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|false|none|How urgently the agent issue needs attention.|
+|priority|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|none|How urgently the agent issue needs attention.|
 
 <h2 id="tocS_CreateOAuth2ClientCredsRequest">CreateOAuth2ClientCredsRequest</h2>
 <!-- backwards compatibility -->
@@ -100625,6 +104147,7 @@ Request body for the Creatify Aurora lipsync video model.
         "trigger_action": {
           "type": "end_call"
         },
+        "include_rationale": true,
         "evaluate_full_response_only": false
       }
     ]
@@ -100663,6 +104186,7 @@ Container for custom guardrails, matching ModerationGuardrail pattern
         "trigger_action": {
           "type": "end_call"
         },
+        "include_rationale": true,
         "evaluate_full_response_only": false
       }
     ]
@@ -100698,6 +104222,7 @@ Container for custom guardrails, matching ModerationGuardrail pattern
   "trigger_action": {
     "type": "end_call"
   },
+  "include_rationale": true,
   "evaluate_full_response_only": false
 }
 ```
@@ -100717,6 +104242,7 @@ Single custom guardrail configuration
 |history_message_count|integer|false|none|How much recent history the guardrail sees before the reply it evaluates, counted in user messages (the agent replies between them are included too). The guardrail always gets a single <conversation_history> transcript ending in the evaluated reply, marked 'AGENT [current reply]:'. 0 (default) adds no prior history (just that line); 1 adds the latest user message onward.|
 |history_include_tool_calls|boolean|false|none|When enabled, the history also renders the agent's tool calls, their input arguments, and the tool results, interleaved with the text, so an action between two agent messages is visible. Off by default: history shows only user and agent text. Tool payloads can be large and can mislead smaller evaluator models, so enabling this raises token cost.|
 |trigger_action|[EndCallTriggerAction](#schemaendcalltriggeraction) \| [RetryTriggerAction](#schemaretrytriggeraction)|false|none|none|
+|include_rationale|boolean|false|none|Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.|
 |evaluate_full_response_only|boolean|false|none|Evaluate once against the complete non-TTS response instead of cumulative partials. Requires blocking mode.|
 
 #### Enumerated Values
@@ -100758,6 +104284,7 @@ Single custom guardrail configuration
       "trigger_action": {
         "type": "end_call"
       },
+      "include_rationale": true,
       "evaluate_full_response_only": false
     }
   ]
@@ -100794,6 +104321,7 @@ Config container for custom guardrails list
       "trigger_action": {
         "type": "end_call"
       },
+      "include_rationale": true,
       "evaluate_full_response_only": false
     }
   ]
@@ -102915,8 +106443,8 @@ Signed, time-limited download URLs for a language target's outputs.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|lossless_audio|string \| null|false|none|Signed URL for the dubbed lossless audio track, in FLAC. The link expires one hour after it is issued; re-read the language target for a fresh one.|
-|subtitles|string \| null|false|none|Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link expires one hour after it is issued.|
+|lossless_audio|string \| null|false|none|Signed URL for the dubbed lossless audio track, in FLAC. The link is valid for at least one hour after it is issued; re-read the language target for a fresh one.|
+|subtitles|string \| null|false|none|Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link is valid for at least one hour after it is issued.|
 
 <h2 id="tocS_DubbingLanguageResponse">DubbingLanguageResponse</h2>
 <!-- backwards compatibility -->
@@ -104760,6 +108288,47 @@ Overrides for the voice's saved settings, applied to one generation.
 ```json
 "full"
 ```
+
+<h2 id="tocS_EmbeddedResource">EmbeddedResource</h2>
+<!-- backwards compatibility -->
+<a id="schemaembeddedresource"></a>
+<a id="schema_EmbeddedResource"></a>
+<a id="tocSembeddedresource"></a>
+<a id="tocsembeddedresource"></a>
+
+```json
+{
+  "type": "resource",
+  "resource": {
+    "uri": "string",
+    "mimeType": "string",
+    "_meta": {},
+    "text": "string"
+  },
+  "annotations": {
+    "audience": [
+      "user"
+    ],
+    "priority": 0,
+    "lastModified": "string"
+  },
+  "_meta": {}
+}
+```
+
+The contents of a resource, embedded into a prompt or tool call result.
+
+It is up to the client how best to render embedded resources for the benefit
+of the LLM and/or the user.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|resource|[TextResourceContents](#schematextresourcecontents) \| [BlobResourceContents](#schemablobresourcecontents)|true|none|none|
+|annotations|[Annotations](#schemaannotations) \| null|false|none|none|
+|_meta|object \| null|false|none|none|
 
 <h2 id="tocS_EmbeddingModelEnum">EmbeddingModelEnum</h2>
 <!-- backwards compatibility -->
@@ -106645,7 +110214,9 @@ Model representing a single word with its timing information from the aligner.
 }
 ```
 
-Request body for the OpenAI GPT Image 1 model.
+Request body for the OpenAI GPT Image 1 model. This model was retired on
+October 23, 2026, and requests that name it are refused. Use
+`gpt-image-2.5-sunburst` instead.
 
 ### Properties
 
@@ -106704,7 +110275,9 @@ Request body for the OpenAI GPT Image 1 model.
 }
 ```
 
-Request body for the OpenAI GPT Image 1.5 model.
+Request body for the OpenAI GPT Image 1.5 model. This model was retired on
+December 1, 2026, and requests that name it fail with a `410`
+`model_retired` error. Use `gpt-image-2.5-sunburst` instead.
 
 ### Properties
 
@@ -106843,6 +110416,162 @@ Request body for the OpenAI GPT Image 2.5 Flare model.
 ```
 
 Request body for the OpenAI GPT Image 2.5 Sunburst model.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|webhook|[WebhookTarget](#schemawebhooktarget) \| null|false|none|Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.|
+|prompt|string|true|none|A text description of the image to generate.|
+|images|[[ImageReference](#schemaimagereference)]|false|none|Up to 10 reference images to edit or draw from.|
+|mask|[ImageReference](#schemaimagereference) \| null|false|none|An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.|
+|quality|string|false|none|The quality of the output image.|
+|aspect_ratio|string|false|none|The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.|
+|resolution|string|false|none|The resolution of the output image.|
+|background|string|false|none|The background of the output image. With `auto`, the model picks the background that suits the image.|
+|model_id|string|true|none|The model to use for the generation.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|quality|low|
+|quality|medium|
+|quality|high|
+|quality|xhigh|
+|quality|max|
+|aspect_ratio|auto|
+|aspect_ratio|1:1|
+|aspect_ratio|4:5|
+|aspect_ratio|5:4|
+|aspect_ratio|3:4|
+|aspect_ratio|4:3|
+|aspect_ratio|2:3|
+|aspect_ratio|3:2|
+|aspect_ratio|1:2|
+|aspect_ratio|2:1|
+|aspect_ratio|9:16|
+|aspect_ratio|16:9|
+|aspect_ratio|21:9|
+|aspect_ratio|1:3|
+|aspect_ratio|3:1|
+|resolution|1K|
+|resolution|2K|
+|resolution|4K|
+|background|transparent|
+|background|opaque|
+|background|auto|
+
+<h2 id="tocS_GPTImage26FlareRequest">GPTImage26FlareRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemagptimage26flarerequest"></a>
+<a id="schema_GPTImage26FlareRequest"></a>
+<a id="tocSgptimage26flarerequest"></a>
+<a id="tocsgptimage26flarerequest"></a>
+
+```json
+{
+  "webhook": {
+    "type": "all"
+  },
+  "prompt": "A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic",
+  "images": [
+    {
+      "type": "generation",
+      "generation_id": "JWr5N6X9ZTqf8jD2LmQb"
+    }
+  ],
+  "mask": {
+    "type": "generation",
+    "generation_id": "JWr5N6X9ZTqf8jD2LmQb"
+  },
+  "quality": "high",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "background": "auto",
+  "model_id": "gpt-image-2.6-flare"
+}
+```
+
+Request body for the OpenAI GPT Image 2.6 Flare model.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|webhook|[WebhookTarget](#schemawebhooktarget) \| null|false|none|Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.|
+|prompt|string|true|none|A text description of the image to generate.|
+|images|[[ImageReference](#schemaimagereference)]|false|none|Up to 10 reference images to edit or draw from.|
+|mask|[ImageReference](#schemaimagereference) \| null|false|none|An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.|
+|quality|string|false|none|The quality of the output image.|
+|aspect_ratio|string|false|none|The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.|
+|resolution|string|false|none|The resolution of the output image.|
+|background|string|false|none|The background of the output image. With `auto`, the model picks the background that suits the image.|
+|model_id|string|true|none|The model to use for the generation.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|quality|low|
+|quality|medium|
+|quality|high|
+|quality|xhigh|
+|quality|max|
+|aspect_ratio|auto|
+|aspect_ratio|1:1|
+|aspect_ratio|4:5|
+|aspect_ratio|5:4|
+|aspect_ratio|3:4|
+|aspect_ratio|4:3|
+|aspect_ratio|2:3|
+|aspect_ratio|3:2|
+|aspect_ratio|1:2|
+|aspect_ratio|2:1|
+|aspect_ratio|9:16|
+|aspect_ratio|16:9|
+|aspect_ratio|21:9|
+|aspect_ratio|1:3|
+|aspect_ratio|3:1|
+|resolution|1K|
+|resolution|2K|
+|resolution|4K|
+|background|transparent|
+|background|opaque|
+|background|auto|
+
+<h2 id="tocS_GPTImage26SunburstRequest">GPTImage26SunburstRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemagptimage26sunburstrequest"></a>
+<a id="schema_GPTImage26SunburstRequest"></a>
+<a id="tocSgptimage26sunburstrequest"></a>
+<a id="tocsgptimage26sunburstrequest"></a>
+
+```json
+{
+  "webhook": {
+    "type": "all"
+  },
+  "prompt": "A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic",
+  "images": [
+    {
+      "type": "generation",
+      "generation_id": "JWr5N6X9ZTqf8jD2LmQb"
+    }
+  ],
+  "mask": {
+    "type": "generation",
+    "generation_id": "JWr5N6X9ZTqf8jD2LmQb"
+  },
+  "quality": "high",
+  "aspect_ratio": "16:9",
+  "resolution": "1K",
+  "background": "auto",
+  "model_id": "gpt-image-2.6-sunburst"
+}
+```
+
+Request body for the OpenAI GPT Image 2.6 Sunburst model.
 
 ### Properties
 
@@ -107392,91 +111121,6 @@ the owner says calls are not reaching the staff phone.
 |---|---|---|---|---|
 |smb_tool_type|string|false|none|none|
 
-<h2 id="tocS_GetAgentConversationTicketsPageResponseModel">GetAgentConversationTicketsPageResponseModel</h2>
-<!-- backwards compatibility -->
-<a id="schemagetagentconversationticketspageresponsemodel"></a>
-<a id="schema_GetAgentConversationTicketsPageResponseModel"></a>
-<a id="tocSgetagentconversationticketspageresponsemodel"></a>
-<a id="tocsgetagentconversationticketspageresponsemodel"></a>
-
-```json
-{
-  "agent_conversation_tickets": [
-    {
-      "agentqa_ticket_id": "string",
-      "workspace_id": "string",
-      "owner_user_id": "string",
-      "agent_id": "string",
-      "needs_clustering": true,
-      "title": "string",
-      "issue_type": null,
-      "labels": [
-        "string"
-      ],
-      "conversation_ids": [
-        "string"
-      ],
-      "first_seen_unix_secs": 0,
-      "last_seen_unix_secs": 0,
-      "qa_comment": "string",
-      "ticket_comments": [
-        {
-          "comment": "string",
-          "created_at_unix_secs": 0,
-          "owner_user_id": "string"
-        }
-      ],
-      "turn_comments": [
-        {
-          "turn_index": 0,
-          "comment": "string",
-          "created_at_unix_secs": 0,
-          "owner_user_id": "string"
-        }
-      ],
-      "status": "open",
-      "priority": "low",
-      "priority_changes": [
-        {
-          "priority": "low",
-          "changed_by_user_id": "string",
-          "changed_at_unix_secs": 0
-        }
-      ],
-      "status_changes": [
-        {
-          "status": "open",
-          "changed_by_user_id": "string",
-          "changed_at_unix_secs": 0
-        }
-      ],
-      "merged_into_ticket_id": "string",
-      "source": "qa",
-      "assignee_user_id": "string",
-      "created_at_unix_secs": 0,
-      "updated_at_unix_secs": 0,
-      "search_match": {
-        "field": "title",
-        "snippet": "string",
-        "highlight_start": 0,
-        "highlight_end": 0,
-        "turn_index": 0
-      }
-    }
-  ],
-  "next_cursor": "string",
-  "has_more": true
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|agent_conversation_tickets|[[AgentConversationTicketResponseModel](#schemaagentconversationticketresponsemodel)]|true|none|none|
-|next_cursor|string \| null|false|none|none|
-|has_more|boolean|true|none|none|
-
 <h2 id="tocS_GetAgentEmbedResponseModel">GetAgentEmbedResponseModel</h2>
 <!-- backwards compatibility -->
 <a id="schemagetagentembedresponsemodel"></a>
@@ -107513,6 +111157,173 @@ the owner says calls are not reaching the staff phone.
 |---|---|---|---|---|
 |agent_id|string|true|none|none|
 |widget_config|[WidgetConfigResponseModel](#schemawidgetconfigresponsemodel)|true|none|none|
+
+<h2 id="tocS_GetAgentIssuesPageResponseModel">GetAgentIssuesPageResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemagetagentissuespageresponsemodel"></a>
+<a id="schema_GetAgentIssuesPageResponseModel"></a>
+<a id="tocSgetagentissuespageresponsemodel"></a>
+<a id="tocsgetagentissuespageresponsemodel"></a>
+
+```json
+{
+  "issues": [
+    {
+      "issue_id": "string",
+      "agentqa_ticket_id": "string",
+      "workspace_id": "string",
+      "owner_user_id": "string",
+      "agent_id": "string",
+      "needs_clustering": true,
+      "title": "string",
+      "issue_type": null,
+      "labels": [
+        "string"
+      ],
+      "conversation_ids": [
+        "string"
+      ],
+      "first_seen_unix_secs": 0,
+      "last_seen_unix_secs": 0,
+      "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 0,
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "merged_into_issue_id": "string",
+      "merged_into_ticket_id": "string",
+      "source": "qa",
+      "assignee_user_id": "string",
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0,
+      "search_match": {
+        "field": "title",
+        "snippet": "string",
+        "highlight_start": 0,
+        "highlight_end": 0,
+        "turn_index": 0
+      }
+    }
+  ],
+  "agent_conversation_tickets": [
+    {
+      "issue_id": "string",
+      "agentqa_ticket_id": "string",
+      "workspace_id": "string",
+      "owner_user_id": "string",
+      "agent_id": "string",
+      "needs_clustering": true,
+      "title": "string",
+      "issue_type": null,
+      "labels": [
+        "string"
+      ],
+      "conversation_ids": [
+        "string"
+      ],
+      "first_seen_unix_secs": 0,
+      "last_seen_unix_secs": 0,
+      "qa_comment": "string",
+      "comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "ticket_comments": [
+        {
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "turn_comments": [
+        {
+          "turn_index": 0,
+          "comment": "string",
+          "created_at_unix_secs": 0,
+          "owner_user_id": "string"
+        }
+      ],
+      "status": "open",
+      "priority": "low",
+      "priority_changes": [
+        {
+          "priority": "low",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "status_changes": [
+        {
+          "status": "open",
+          "changed_by_user_id": "string",
+          "changed_at_unix_secs": 0
+        }
+      ],
+      "merged_into_issue_id": "string",
+      "merged_into_ticket_id": "string",
+      "source": "qa",
+      "assignee_user_id": "string",
+      "created_at_unix_secs": 0,
+      "updated_at_unix_secs": 0,
+      "search_match": {
+        "field": "title",
+        "snippet": "string",
+        "highlight_start": 0,
+        "highlight_end": 0,
+        "turn_index": 0
+      }
+    }
+  ],
+  "next_cursor": "string",
+  "has_more": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|issues|[[AgentIssueResponseModel](#schemaagentissueresponsemodel)]|true|none|none|
+|agent_conversation_tickets|[[AgentIssueResponseModel](#schemaagentissueresponsemodel)]|true|none|**Deprecated.** Deprecated: use `issues`.|
+|next_cursor|string \| null|false|none|none|
+|has_more|boolean|true|none|none|
 
 <h2 id="tocS_GetAgentKnowledgebaseSizeResponseModel">GetAgentKnowledgebaseSizeResponseModel</h2>
 <!-- backwards compatibility -->
@@ -108371,6 +112182,7 @@ Look up a client by their exact phone number.
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": false,
     "send_audio": true
   },
@@ -108402,6 +112214,25 @@ Look up a client by their exact phone number.
 |---|---|
 |default_livekit_stack|standard|
 |default_livekit_stack|static|
+
+<h2 id="tocS_GetConversationDetailsParams">GetConversationDetailsParams</h2>
+<!-- backwards compatibility -->
+<a id="schemagetconversationdetailsparams"></a>
+<a id="schema_GetConversationDetailsParams"></a>
+<a id="tocSgetconversationdetailsparams"></a>
+<a id="tocsgetconversationdetailsparams"></a>
+
+```json
+{
+  "smb_tool_type": "get_conversation_details"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|smb_tool_type|string|false|none|none|
 
 <h2 id="tocS_GetConversationResponseModel">GetConversationResponseModel</h2>
 <!-- backwards compatibility -->
@@ -109713,6 +113544,25 @@ Look up a client by their exact phone number.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |count|integer|true|none|The number of active ongoing conversations.|
+
+<h2 id="tocS_GetMemberUsageLimitResponseModel">GetMemberUsageLimitResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemagetmemberusagelimitresponsemodel"></a>
+<a id="schema_GetMemberUsageLimitResponseModel"></a>
+<a id="tocSgetmemberusagelimitresponsemodel"></a>
+<a id="tocsgetmemberusagelimitresponsemodel"></a>
+
+```json
+{
+  "usage_limit": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|usage_limit|integer \| null|true|none|Monthly credit usage limit of the member or service account. Null when no limit is set.|
 
 <h2 id="tocS_GetOrCreateRAGIndexRequestModel">GetOrCreateRAGIndexRequestModel</h2>
 <!-- backwards compatibility -->
@@ -112912,6 +116762,7 @@ Spec: https://schema.ocsf.io/1.6.0/classes/group_management
           "trigger_action": {
             "type": "end_call"
           },
+          "include_rationale": true,
           "evaluate_full_response_only": false
         }
       ]
@@ -113047,6 +116898,7 @@ Spec: https://schema.ocsf.io/1.6.0/classes/group_management
           "trigger_action": {
             "type": "end_call"
           },
+          "include_rationale": true,
           "evaluate_full_response_only": false
         }
       ]
@@ -113548,6 +117400,41 @@ anything, so a stored rule keeps its meaning.
 |type|string|false|none|The type of the avatar|
 |url|string|false|none|The URL of the avatar|
 
+<h2 id="tocS_ImageContent">ImageContent</h2>
+<!-- backwards compatibility -->
+<a id="schemaimagecontent"></a>
+<a id="schema_ImageContent"></a>
+<a id="tocSimagecontent"></a>
+<a id="tocsimagecontent"></a>
+
+```json
+{
+  "type": "image",
+  "data": "string",
+  "mimeType": "string",
+  "annotations": {
+    "audience": [
+      "user"
+    ],
+    "priority": 0,
+    "lastModified": "string"
+  },
+  "_meta": {}
+}
+```
+
+An image provided to or from an LLM.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|data|string|true|none|none|
+|mimeType|string|true|none|none|
+|annotations|[Annotations](#schemaannotations) \| null|false|none|none|
+|_meta|object \| null|false|none|none|
+
 <h2 id="tocS_ImageGenerationRequest">ImageGenerationRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemaimagegenerationrequest"></a>
@@ -113582,11 +117469,13 @@ anything, so a stored rule keeps its meaning.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*oneOf*|[GPTImage1Request](#schemagptimage1request)|false|none|Request body for the OpenAI GPT Image 1 model.|
-|*oneOf*|[GPTImage1_5Request](#schemagptimage1_5request)|false|none|Request body for the OpenAI GPT Image 1.5 model.|
+|*oneOf*|[GPTImage1Request](#schemagptimage1request)|false|none|**Deprecated.** Request body for the OpenAI GPT Image 1 model. This model was retired on<br>October 23, 2026, and requests that name it are refused. Use<br>`gpt-image-2.5-sunburst` instead.|
+|*oneOf*|[GPTImage1_5Request](#schemagptimage1_5request)|false|none|**Deprecated.** Request body for the OpenAI GPT Image 1.5 model. This model was retired on<br>December 1, 2026, and requests that name it fail with a `410`<br>`model_retired` error. Use `gpt-image-2.5-sunburst` instead.|
 |*oneOf*|[GPTImage2Request](#schemagptimage2request)|false|none|Request body for the OpenAI GPT Image 2 model.|
 |*oneOf*|[GPTImage25SunburstRequest](#schemagptimage25sunburstrequest)|false|none|Request body for the OpenAI GPT Image 2.5 Sunburst model.|
 |*oneOf*|[GPTImage25FlareRequest](#schemagptimage25flarerequest)|false|none|Request body for the OpenAI GPT Image 2.5 Flare model.|
+|*oneOf*|[GPTImage26SunburstRequest](#schemagptimage26sunburstrequest)|false|none|Request body for the OpenAI GPT Image 2.6 Sunburst model.|
+|*oneOf*|[GPTImage26FlareRequest](#schemagptimage26flarerequest)|false|none|Request body for the OpenAI GPT Image 2.6 Flare model.|
 |*oneOf*|[Gemini25FlashImageRequest](#schemagemini25flashimagerequest)|false|none|Request body for the Google Gemini 2.5 Flash image model.|
 |*oneOf*|[Gemini3ProImageRequest](#schemagemini3proimagerequest)|false|none|Request body for the Google Gemini 3 Pro image model.|
 |*oneOf*|[Gemini31FlashImageRequest](#schemagemini31flashimagerequest)|false|none|Request body for the Google Gemini 3.1 Flash image model.|
@@ -114019,6 +117908,132 @@ Answer shape for a per-item intake question.
 |payment_intent_statusses|requires_confirmation|
 |payment_intent_statusses|requires_payment_method|
 |payment_intent_statusses|succeeded|
+
+<h2 id="tocS_IssueCommentResponseModel">IssueCommentResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuecommentresponsemodel"></a>
+<a id="schema_IssueCommentResponseModel"></a>
+<a id="tocSissuecommentresponsemodel"></a>
+<a id="tocsissuecommentresponsemodel"></a>
+
+```json
+{
+  "comment": "string",
+  "created_at_unix_secs": 0,
+  "owner_user_id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|comment|string|true|none|none|
+|created_at_unix_secs|integer|true|none|none|
+|owner_user_id|string \| null|true|none|none|
+
+<h2 id="tocS_IssuePriorityChangeResponseModel">IssuePriorityChangeResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaissueprioritychangeresponsemodel"></a>
+<a id="schema_IssuePriorityChangeResponseModel"></a>
+<a id="tocSissueprioritychangeresponsemodel"></a>
+<a id="tocsissueprioritychangeresponsemodel"></a>
+
+```json
+{
+  "priority": "low",
+  "changed_by_user_id": "string",
+  "changed_at_unix_secs": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|priority|[AgentIssuePriority](#schemaagentissuepriority) \| null|true|none|none|
+|changed_by_user_id|string|true|none|none|
+|changed_at_unix_secs|integer|true|none|none|
+
+<h2 id="tocS_IssueSearchMatchField">IssueSearchMatchField</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuesearchmatchfield"></a>
+<a id="schema_IssueSearchMatchField"></a>
+<a id="tocSissuesearchmatchfield"></a>
+<a id="tocsissuesearchmatchfield"></a>
+
+```json
+"title"
+```
+
+<h2 id="tocS_IssueSearchMatchResponseModel">IssueSearchMatchResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuesearchmatchresponsemodel"></a>
+<a id="schema_IssueSearchMatchResponseModel"></a>
+<a id="tocSissuesearchmatchresponsemodel"></a>
+<a id="tocsissuesearchmatchresponsemodel"></a>
+
+```json
+{
+  "field": "title",
+  "snippet": "string",
+  "highlight_start": 0,
+  "highlight_end": 0,
+  "turn_index": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|field|[IssueSearchMatchField](#schemaissuesearchmatchfield)|true|none|Which of the agent issue's texts matched.|
+|snippet|string|true|none|Whitespace-collapsed excerpt around the match, with an ellipsis where it was cut.|
+|highlight_start|integer|true|none|Offset of the match in `snippet`.|
+|highlight_end|integer|true|none|Exclusive end offset of the match in `snippet`.|
+|turn_index|integer \| null|false|none|The commented turn, set when `field` is 'turn_comment'.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|field|title|
+|field|description|
+|field|comment|
+|field|turn_comment|
+
+<h2 id="tocS_IssueStatusChangeResponseModel">IssueStatusChangeResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuestatuschangeresponsemodel"></a>
+<a id="schema_IssueStatusChangeResponseModel"></a>
+<a id="tocSissuestatuschangeresponsemodel"></a>
+<a id="tocsissuestatuschangeresponsemodel"></a>
+
+```json
+{
+  "status": "open",
+  "changed_by_user_id": "string",
+  "changed_at_unix_secs": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|[AgentIssueStatus](#schemaagentissuestatus)|true|none|none|
+|changed_by_user_id|string \| null|true|none|none|
+|changed_at_unix_secs|integer|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|open|
+|status|in_progress|
+|status|resolved|
+|status|cancelled|
+|status|merged|
 
 <h2 id="tocS_ItemId">ItemId</h2>
 <!-- backwards compatibility -->
@@ -118256,6 +122271,167 @@ Derived approval state for a currently discovered MCP tool.
 |state|needs_review|
 |state|not_approved|
 
+<h2 id="tocS_MCPToolCallClientEvent">MCPToolCallClientEvent</h2>
+<!-- backwards compatibility -->
+<a id="schemamcptoolcallclientevent"></a>
+<a id="schema_MCPToolCallClientEvent"></a>
+<a id="tocSmcptoolcallclientevent"></a>
+<a id="tocsmcptoolcallclientevent"></a>
+
+```json
+{
+  "mcp_tool_call": {
+    "service_id": "string",
+    "tool_call_id": "string",
+    "tool_name": "string",
+    "tool_description": "string",
+    "parameters": {},
+    "timestamp": "string",
+    "state": "loading"
+  },
+  "type": "mcp_tool_call"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|mcp_tool_call|[MCPToolCallClientEventLoadingData](#schemamcptoolcallclienteventloadingdata) \| [MCPToolCallClientEventAwaitingApprovalData](#schemamcptoolcallclienteventawaitingapprovaldata) \| [MCPToolCallClientEventSuccessData](#schemamcptoolcallclienteventsuccessdata) \| [MCPToolCallClientEventFailureData](#schemamcptoolcallclienteventfailuredata)|true|none|none|
+|type|string|false|none|none|
+
+<h2 id="tocS_MCPToolCallClientEventAwaitingApprovalData">MCPToolCallClientEventAwaitingApprovalData</h2>
+<!-- backwards compatibility -->
+<a id="schemamcptoolcallclienteventawaitingapprovaldata"></a>
+<a id="schema_MCPToolCallClientEventAwaitingApprovalData"></a>
+<a id="tocSmcptoolcallclienteventawaitingapprovaldata"></a>
+<a id="tocsmcptoolcallclienteventawaitingapprovaldata"></a>
+
+```json
+{
+  "service_id": "string",
+  "tool_call_id": "string",
+  "tool_name": "string",
+  "tool_description": "string",
+  "parameters": {},
+  "timestamp": "string",
+  "state": "awaiting_approval",
+  "approval_timeout_secs": 300
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|service_id|string|true|none|none|
+|tool_call_id|string|true|none|none|
+|tool_name|string|true|none|none|
+|tool_description|string \| null|false|none|none|
+|parameters|object|true|none|none|
+|timestamp|string|false|none|none|
+|state|string|true|none|none|
+|approval_timeout_secs|integer|false|none|Timeout in seconds for user approval|
+
+<h2 id="tocS_MCPToolCallClientEventFailureData">MCPToolCallClientEventFailureData</h2>
+<!-- backwards compatibility -->
+<a id="schemamcptoolcallclienteventfailuredata"></a>
+<a id="schema_MCPToolCallClientEventFailureData"></a>
+<a id="tocSmcptoolcallclienteventfailuredata"></a>
+<a id="tocsmcptoolcallclienteventfailuredata"></a>
+
+```json
+{
+  "service_id": "string",
+  "tool_call_id": "string",
+  "tool_name": "string",
+  "tool_description": "string",
+  "parameters": {},
+  "timestamp": "string",
+  "state": "failure",
+  "error_message": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|service_id|string|true|none|none|
+|tool_call_id|string|true|none|none|
+|tool_name|string|true|none|none|
+|tool_description|string \| null|false|none|none|
+|parameters|object|true|none|none|
+|timestamp|string|false|none|none|
+|state|string|true|none|none|
+|error_message|string|true|none|none|
+
+<h2 id="tocS_MCPToolCallClientEventLoadingData">MCPToolCallClientEventLoadingData</h2>
+<!-- backwards compatibility -->
+<a id="schemamcptoolcallclienteventloadingdata"></a>
+<a id="schema_MCPToolCallClientEventLoadingData"></a>
+<a id="tocSmcptoolcallclienteventloadingdata"></a>
+<a id="tocsmcptoolcallclienteventloadingdata"></a>
+
+```json
+{
+  "service_id": "string",
+  "tool_call_id": "string",
+  "tool_name": "string",
+  "tool_description": "string",
+  "parameters": {},
+  "timestamp": "string",
+  "state": "loading"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|service_id|string|true|none|none|
+|tool_call_id|string|true|none|none|
+|tool_name|string|true|none|none|
+|tool_description|string \| null|false|none|none|
+|parameters|object|true|none|none|
+|timestamp|string|false|none|none|
+|state|string|true|none|none|
+
+<h2 id="tocS_MCPToolCallClientEventSuccessData">MCPToolCallClientEventSuccessData</h2>
+<!-- backwards compatibility -->
+<a id="schemamcptoolcallclienteventsuccessdata"></a>
+<a id="schema_MCPToolCallClientEventSuccessData"></a>
+<a id="tocSmcptoolcallclienteventsuccessdata"></a>
+<a id="tocsmcptoolcallclienteventsuccessdata"></a>
+
+```json
+{
+  "service_id": "string",
+  "tool_call_id": "string",
+  "tool_name": "string",
+  "tool_description": "string",
+  "parameters": {},
+  "timestamp": "string",
+  "state": "success",
+  "result": [
+    {}
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|service_id|string|true|none|none|
+|tool_call_id|string|true|none|none|
+|tool_name|string|true|none|none|
+|tool_description|string \| null|false|none|none|
+|parameters|object|true|none|none|
+|timestamp|string|false|none|none|
+|state|string|true|none|none|
+|result|[object]|true|none|none|
+
 <h2 id="tocS_MCPToolConfig-Input">MCPToolConfig-Input</h2>
 <!-- backwards compatibility -->
 <a id="schemamcptoolconfig-input"></a>
@@ -119155,15 +123331,18 @@ One page of the caller's generations, newest first.
 "string"
 ```
 
-<h2 id="tocS_MergeAgentConversationTicketsRequestModel">MergeAgentConversationTicketsRequestModel</h2>
+<h2 id="tocS_MergeAgentIssuesRequestModel">MergeAgentIssuesRequestModel</h2>
 <!-- backwards compatibility -->
-<a id="schemamergeagentconversationticketsrequestmodel"></a>
-<a id="schema_MergeAgentConversationTicketsRequestModel"></a>
-<a id="tocSmergeagentconversationticketsrequestmodel"></a>
-<a id="tocsmergeagentconversationticketsrequestmodel"></a>
+<a id="schemamergeagentissuesrequestmodel"></a>
+<a id="schema_MergeAgentIssuesRequestModel"></a>
+<a id="tocSmergeagentissuesrequestmodel"></a>
+<a id="tocsmergeagentissuesrequestmodel"></a>
 
 ```json
 {
+  "source_issue_ids": [
+    "string"
+  ],
   "source_ticket_ids": [
     "string"
   ]
@@ -119174,7 +123353,8 @@ One page of the caller's generations, newest first.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|source_ticket_ids|[string]|true|none|Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.|
+|source_issue_ids|[string]|true|none|Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.|
+|source_ticket_ids|[string] \| null|false|none|**Deprecated.** Deprecated: use `source_issue_ids`.|
 
 <h2 id="tocS_MergePreviewResponseModel">MergePreviewResponseModel</h2>
 <!-- backwards compatibility -->
@@ -123172,12 +127352,12 @@ Every owner-editable field, working hours included.
 |kind|string|false|none|Indicates this response contains source-to-destination language pairs.|
 |language_pairs|[[LanguagePairInfo](#schemalanguagepairinfo)]|true|none|The list of available source-to-destination language mappings.|
 
-<h2 id="tocS_PatchAgentConversationTicketRequestModel">PatchAgentConversationTicketRequestModel</h2>
+<h2 id="tocS_PatchAgentIssueRequestModel">PatchAgentIssueRequestModel</h2>
 <!-- backwards compatibility -->
-<a id="schemapatchagentconversationticketrequestmodel"></a>
-<a id="schema_PatchAgentConversationTicketRequestModel"></a>
-<a id="tocSpatchagentconversationticketrequestmodel"></a>
-<a id="tocspatchagentconversationticketrequestmodel"></a>
+<a id="schemapatchagentissuerequestmodel"></a>
+<a id="schema_PatchAgentIssueRequestModel"></a>
+<a id="tocSpatchagentissuerequestmodel"></a>
+<a id="tocspatchagentissuerequestmodel"></a>
 
 ```json
 {
@@ -123195,9 +127375,9 @@ Every owner-editable field, working hours included.
 |---|---|---|---|---|
 |title|string \| null|false|none|If provided, updates the agent issue's title. Omit to leave unchanged.|
 |qa_comment|string \| null|false|none|If provided, updates the agent issue's description. Omit to leave unchanged.|
-|status|[AgentConversationTicketStatus](#schemaagentconversationticketstatus) \| null|false|none|If provided, updates the agent issue's status. Omit to leave unchanged.|
+|status|[AgentIssueStatus](#schemaagentissuestatus) \| null|false|none|If provided, updates the agent issue's status. Omit to leave unchanged.|
 |assignee_user_id|string \| null|false|none|If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.|
-|priority|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|false|none|If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.|
+|priority|[AgentIssuePriority](#schemaagentissuepriority) \| null|false|none|If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.|
 
 <h2 id="tocS_PatchConvAIDashboardSettingsRequest">PatchConvAIDashboardSettingsRequest</h2>
 <!-- backwards compatibility -->
@@ -123244,6 +127424,7 @@ Every owner-editable field, working hours included.
       "transcript"
     ],
     "transcript_format": "json",
+    "include_envelope": true,
     "exclude_transcript": false,
     "send_audio": true
   },
@@ -127047,6 +131228,7 @@ A pronunciation dictionary to apply during speech synthesis.
     "pending_downgrade_at_unix": 0
   },
   "charge_customer": false,
+  "can_delete": false,
   "has_payment_issue": false,
   "owner_email": "string",
   "onboarding_completed_at_unix": 0,
@@ -127067,6 +131249,7 @@ A pronunciation dictionary to apply during speech synthesis.
 |created_at_unix|integer|true|none|none|
 |subscription|[ResellerWorkspaceSubscription](#schemaresellerworkspacesubscription) \| null|false|none|The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer).|
 |charge_customer|boolean|false|none|The workspace pays for its own subscription, so its tier can't be assigned or changed here.|
+|can_delete|boolean|false|none|Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.|
 |has_payment_issue|boolean|false|none|A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.|
 |owner_email|string \| null|false|none|The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.|
 |onboarding_completed_at_unix|integer \| null|false|none|When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.|
@@ -129763,6 +133946,48 @@ The workspace's pronunciation rules, shared by every receptionist and the assist
 |metadata|object|false|none|Your own key-value pairs for the workspace, such as your customer or contract id. Up to 20 keys of up to 40 characters, without `.` or `$`, and values of up to 500 characters. Not shown to the workspace's members.|
 |idempotency_key|string \| null|false|none|Client-generated key that makes a retry safe. The same key and body within 24 hours returns the first result without running again. While that first request is still running, a retry gets 409 `idempotency_key_in_progress`; a different body with the same key gets 400 `idempotency_key_reused`. A request that fails is not saved, so it can be retried with the same key.|
 
+<h2 id="tocS_ReceptionResellerWorkspaceTeamResponse">ReceptionResellerWorkspaceTeamResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemareceptionresellerworkspaceteamresponse"></a>
+<a id="schema_ReceptionResellerWorkspaceTeamResponse"></a>
+<a id="tocSreceptionresellerworkspaceteamresponse"></a>
+<a id="tocsreceptionresellerworkspaceteamresponse"></a>
+
+```json
+{
+  "members": [
+    {
+      "user_id": "Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2",
+      "email": "jane@example.com",
+      "first_name": "Jane",
+      "is_owner": true,
+      "is_admin": true,
+      "picture_url": "https://example.com/jane.png",
+      "is_suspended": false
+    }
+  ],
+  "invites": [
+    {
+      "email": "sam@example.com",
+      "seat_type": "workspace_admin",
+      "inviting_user_email": "jane@example.com",
+      "created_at_unix": 1767225600
+    }
+  ],
+  "max_team_members": 0,
+  "seats_used": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|members|[[ReceptionTeamMemberResponse](#schemareceptionteammemberresponse)]|true|none|none|
+|invites|[[ReceptionTeamInviteResponse](#schemareceptionteaminviteresponse)]|true|none|none|
+|max_team_members|integer|true|none|none|
+|seats_used|integer|true|none|Members plus pending invites, as the invite check counts them.|
+
 <h2 id="tocS_ReceptionService">ReceptionService</h2>
 <!-- backwards compatibility -->
 <a id="schemareceptionservice"></a>
@@ -132403,6 +136628,7 @@ instead.
     "pending_downgrade_at_unix": 0
   },
   "charge_customer": false,
+  "can_delete": false,
   "has_payment_issue": false,
   "owner_email": "string",
   "onboarding_completed_at_unix": 0,
@@ -132422,6 +136648,7 @@ instead.
 |created_at_unix|integer|true|none|none|
 |subscription|[ResellerWorkspaceSubscription](#schemaresellerworkspacesubscription) \| null|false|none|The reseller-managed subscription, when this workspace has one. None means the reseller sells nothing here: no tier is assigned yet, or the workspace pays for its own subscription (see charge_customer).|
 |charge_customer|boolean|false|none|The workspace pays for its own subscription, so its tier can't be assigned or changed here.|
+|can_delete|boolean|false|none|Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.|
 |has_payment_issue|boolean|false|none|A charge for this workspace is unpaid. Assigning or changing a tier is refused until it clears, so surface it rather than letting it fail.|
 |owner_email|string \| null|false|none|The customer's main contact: the email of the workspace's earliest admin that is a person. None until someone invited as admin joins.|
 |onboarding_completed_at_unix|integer \| null|false|none|When onboarding finished. Until then the onboarding wizard may replace or remove the workspace's business data.|
@@ -132454,6 +136681,7 @@ instead.
         "pending_downgrade_at_unix": 0
       },
       "charge_customer": false,
+      "can_delete": false,
       "has_payment_issue": false,
       "owner_email": "string",
       "onboarding_completed_at_unix": 0,
@@ -132511,6 +136739,62 @@ instead.
 |role|editor|
 |role|commenter|
 |role|viewer|
+
+<h2 id="tocS_ResourceLink">ResourceLink</h2>
+<!-- backwards compatibility -->
+<a id="schemaresourcelink"></a>
+<a id="schema_ResourceLink"></a>
+<a id="tocSresourcelink"></a>
+<a id="tocsresourcelink"></a>
+
+```json
+{
+  "name": "string",
+  "title": "string",
+  "uri": "string",
+  "description": "string",
+  "mimeType": "string",
+  "size": 0,
+  "icons": [
+    {
+      "src": "string",
+      "mimeType": "string",
+      "sizes": [
+        "string"
+      ],
+      "theme": "light"
+    }
+  ],
+  "annotations": {
+    "audience": [
+      "user"
+    ],
+    "priority": 0,
+    "lastModified": "string"
+  },
+  "_meta": {},
+  "type": "resource_link"
+}
+```
+
+A resource that the server is capable of reading, included in a prompt or tool call result.
+
+Note: resource links returned by tools are not guaranteed to appear in the results of `resources/list` requests.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|none|
+|title|string \| null|false|none|none|
+|uri|string|true|none|none|
+|description|string \| null|false|none|none|
+|mimeType|string \| null|false|none|none|
+|size|integer \| null|false|none|none|
+|icons|[[Icon](#schemaicon)] \| null|false|none|none|
+|annotations|[Annotations](#schemaannotations) \| null|false|none|none|
+|_meta|object \| null|false|none|none|
+|type|string|false|none|none|
 
 <h2 id="tocS_ResourceMetadataResponseModel">ResourceMetadataResponseModel</h2>
 <!-- backwards compatibility -->
@@ -133175,6 +137459,7 @@ Controls how tool responses are filtered before being visible to the agent.
             "transcript"
           ],
           "transcript_format": "json",
+          "include_envelope": true,
           "exclude_transcript": false,
           "send_audio": true
         }
@@ -133304,6 +137589,7 @@ Controls how tool responses are filtered before being visible to the agent.
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": false
               }
             ]
@@ -133904,6 +138190,7 @@ How strictly the receptionist follows a rule.
             "transcript"
           ],
           "transcript_format": "json",
+          "include_envelope": true,
           "exclude_transcript": false,
           "send_audio": true
         }
@@ -134033,6 +138320,7 @@ How strictly the receptionist follows a rule.
                 "trigger_action": {
                   "type": "end_call"
                 },
+                "include_rationale": true,
                 "evaluate_full_response_only": false
               }
             ]
@@ -134771,7 +139059,7 @@ SMB tool configuration that wraps SMB tool parameters.
 |tool_error_handling_mode|[ToolErrorHandlingMode](#schematoolerrorhandlingmode)|false|none|Controls how tool errors are processed before being shared with the agent. 'auto' determines handling based on tool type (summarized for native integrations, hide for others), 'summarized' sends an LLM-generated summary, 'passthrough' sends the raw error, 'hide' does not share the error with the agent.|
 |human_description|string|false|none|User-facing tooltip for the procedure reference picker. Not sent to the LLM.|
 |enabled|boolean|false|none|Whether this tool is enabled for the agent|
-|params|[SearchClientsParams](#schemasearchclientsparams) \| [SendCustomEmailParams](#schemasendcustomemailparams) \| [ListClientsParams](#schemalistclientsparams) \| [GetClientByPhoneParams](#schemagetclientbyphoneparams) \| [CreateClientParams](#schemacreateclientparams) \| [UpdateClientParams](#schemaupdateclientparams) \| [DeleteClientParams](#schemadeleteclientparams) \| [ListStaffParams](#schemaliststaffparams) \| [CreateStaffParams](#schemacreatestaffparams) \| [UpdateStaffParams](#schemaupdatestaffparams) \| [DeleteStaffParams](#schemadeletestaffparams) \| [ListAssetsParams](#schemalistassetsparams) \| [CreateAssetParams](#schemacreateassetparams) \| [UpdateAssetParams](#schemaupdateassetparams) \| [DeleteAssetParams](#schemadeleteassetparams) \| [ListServicesParams](#schemalistservicesparams) \| [CreateServiceParams](#schemacreateserviceparams) \| [UpdateServiceParams](#schemaupdateserviceparams) \| [DeleteServiceParams](#schemadeleteserviceparams) \| [ListProductsParams](#schemalistproductsparams) \| [CreateProductParams](#schemacreateproductparams) \| [UpdateProductParams](#schemaupdateproductparams) \| [DeleteProductParams](#schemadeleteproductparams) \| [CheckServiceAvailabilityParams](#schemacheckserviceavailabilityparams) \| [CreateClientAppointmentParams](#schemacreateclientappointmentparams) \| [GetClientAppointmentsParams](#schemagetclientappointmentsparams) \| [GetAppointmentByConfirmationNumberParams](#schemagetappointmentbyconfirmationnumberparams) \| [CreateOrderParams](#schemacreateorderparams) \| [GetOrderByConfirmationNumberParams](#schemagetorderbyconfirmationnumberparams) \| [GetClientOrdersParams](#schemagetclientordersparams) \| [UpdateOrderParams](#schemaupdateorderparams) \| [CancelOrderParams](#schemacancelorderparams) \| [ListGroupSessionsParams](#schemalistgroupsessionsparams) \| [ScheduleGroupSessionParams](#schemaschedulegroupsessionparams) \| [RegisterForGroupSessionParams](#schemaregisterforgroupsessionparams) \| [CancelGroupSessionRegistrationParams](#schemacancelgroupsessionregistrationparams) \| [UpdateGroupSessionSeatsParams](#schemaupdategroupsessionseatsparams) \| [CancelGroupSessionForAllParams](#schemacancelgroupsessionforallparams) \| [DeleteGroupSessionParams](#schemadeletegroupsessionparams) \| [ListCalendarEventsParams](#schemalistcalendareventsparams) \| [UpdateCalendarEventParams](#schemaupdatecalendareventparams) \| [CancelCalendarEventParams](#schemacancelcalendareventparams) \| [RestoreCalendarEventParams](#schemarestorecalendareventparams) \| [DeleteCalendarEventParams](#schemadeletecalendareventparams) \| [ListCustomerFacingAgentsParams](#schemalistcustomerfacingagentsparams) \| [GetAgentConfigParams](#schemagetagentconfigparams) \| [ListAgentRulesParams](#schemalistagentrulesparams) \| [CreateAgentRuleParams](#schemacreateagentruleparams) \| [UpdateAgentRuleParams](#schemaupdateagentruleparams) \| [DeleteAgentRuleParams](#schemadeleteagentruleparams) \| [ListTransferRulesParams](#schemalisttransferrulesparams) \| [CreateTransferRuleParams](#schemacreatetransferruleparams) \| [UpdateTransferRuleParams](#schemaupdatetransferruleparams) \| [DeleteTransferRuleParams](#schemadeletetransferruleparams) \| [ListAgentProceduresParams](#schemalistagentproceduresparams) \| [ListAgentReferencesParams](#schemalistagentreferencesparams) \| [CreateAgentProcedureParams](#schemacreateagentprocedureparams) \| [UpdateAgentProcedureParams](#schemaupdateagentprocedureparams) \| [DeleteAgentProcedureParams](#schemadeleteagentprocedureparams) \| [ListHolidaysParams](#schemalistholidaysparams) \| [CreateHolidayParams](#schemacreateholidayparams) \| [UpdateHolidayParams](#schemaupdateholidayparams) \| [DeleteHolidayParams](#schemadeleteholidayparams) \| [GetScheduleParams](#schemagetscheduleparams) \| [SubmitBusinessInfoParams](#schemasubmitbusinessinfoparams) \| [UpdateBusinessInfoParams](#schemaupdatebusinessinfoparams) \| [UpdateAgentConfigParams](#schemaupdateagentconfigparams) \| [GetAnalyticsSummaryParams](#schemagetanalyticssummaryparams) \| [GetWorkspacePlanParams](#schemagetworkspaceplanparams) \| [GetBookingPageSettingsParams](#schemagetbookingpagesettingsparams) \| [UpdateBookingPageSettingsParams](#schemaupdatebookingpagesettingsparams) \| [UpdateBookingPageAppearanceParams](#schemaupdatebookingpageappearanceparams) \| [GetBookingSlugStatusParams](#schemagetbookingslugstatusparams) \| [ConfirmChangeParams](#schemaconfirmchangeparams) \| [SetBookingSlugParams](#schemasetbookingslugparams) \| [ListClientInteractionsParams](#schemalistclientinteractionsparams) \| [CreateClientInteractionParams](#schemacreateclientinteractionparams) \| [DeleteClientInteractionParams](#schemadeleteclientinteractionparams) \| [ListLocationsParams](#schemalistlocationsparams) \| [CreateLocationParams](#schemacreatelocationparams) \| [UpdateLocationParams](#schemaupdatelocationparams) \| [DeleteLocationParams](#schemadeletelocationparams) \| [LeaveMessageParams](#schemaleavemessageparams) \| [CreateServiceQuoteRequestParams](#schemacreateservicequoterequestparams) \| [CreateProductQuoteRequestParams](#schemacreateproductquoterequestparams) \| [ReportKnowledgeGapParams](#schemareportknowledgegapparams) \| [OptInSmsReminderParams](#schemaoptinsmsreminderparams) \| [OptOutSmsReminderParams](#schemaoptoutsmsreminderparams) \| [TriggerUserVerificationParams](#schematriggeruserverificationparams) \| [ValidateUserVerificationCodeParams](#schemavalidateuserverificationcodeparams) \| [OwnerListStaffParams](#schemaownerliststaffparams) \| [OwnerListAssetsParams](#schemaownerlistassetsparams) \| [OwnerListLocationsParams](#schemaownerlistlocationsparams) \| [OwnerListServicesParams](#schemaownerlistservicesparams) \| [OwnerListProductsParams](#schemaownerlistproductsparams) \| [OwnerGetClientAppointmentsParams](#schemaownergetclientappointmentsparams)|true|none|none|
+|params|[SearchClientsParams](#schemasearchclientsparams) \| [SendCustomEmailParams](#schemasendcustomemailparams) \| [ListClientsParams](#schemalistclientsparams) \| [GetClientByPhoneParams](#schemagetclientbyphoneparams) \| [CreateClientParams](#schemacreateclientparams) \| [UpdateClientParams](#schemaupdateclientparams) \| [DeleteClientParams](#schemadeleteclientparams) \| [ListStaffParams](#schemaliststaffparams) \| [CreateStaffParams](#schemacreatestaffparams) \| [UpdateStaffParams](#schemaupdatestaffparams) \| [DeleteStaffParams](#schemadeletestaffparams) \| [ListAssetsParams](#schemalistassetsparams) \| [CreateAssetParams](#schemacreateassetparams) \| [UpdateAssetParams](#schemaupdateassetparams) \| [DeleteAssetParams](#schemadeleteassetparams) \| [ListServicesParams](#schemalistservicesparams) \| [CreateServiceParams](#schemacreateserviceparams) \| [UpdateServiceParams](#schemaupdateserviceparams) \| [DeleteServiceParams](#schemadeleteserviceparams) \| [ListProductsParams](#schemalistproductsparams) \| [CreateProductParams](#schemacreateproductparams) \| [UpdateProductParams](#schemaupdateproductparams) \| [DeleteProductParams](#schemadeleteproductparams) \| [CheckServiceAvailabilityParams](#schemacheckserviceavailabilityparams) \| [CreateClientAppointmentParams](#schemacreateclientappointmentparams) \| [GetClientAppointmentsParams](#schemagetclientappointmentsparams) \| [GetAppointmentByConfirmationNumberParams](#schemagetappointmentbyconfirmationnumberparams) \| [CreateOrderParams](#schemacreateorderparams) \| [GetOrderByConfirmationNumberParams](#schemagetorderbyconfirmationnumberparams) \| [GetClientOrdersParams](#schemagetclientordersparams) \| [UpdateOrderParams](#schemaupdateorderparams) \| [CancelOrderParams](#schemacancelorderparams) \| [ListGroupSessionsParams](#schemalistgroupsessionsparams) \| [ScheduleGroupSessionParams](#schemaschedulegroupsessionparams) \| [RegisterForGroupSessionParams](#schemaregisterforgroupsessionparams) \| [CancelGroupSessionRegistrationParams](#schemacancelgroupsessionregistrationparams) \| [UpdateGroupSessionSeatsParams](#schemaupdategroupsessionseatsparams) \| [CancelGroupSessionForAllParams](#schemacancelgroupsessionforallparams) \| [DeleteGroupSessionParams](#schemadeletegroupsessionparams) \| [ListCalendarEventsParams](#schemalistcalendareventsparams) \| [UpdateCalendarEventParams](#schemaupdatecalendareventparams) \| [CancelCalendarEventParams](#schemacancelcalendareventparams) \| [RestoreCalendarEventParams](#schemarestorecalendareventparams) \| [DeleteCalendarEventParams](#schemadeletecalendareventparams) \| [ListCustomerFacingAgentsParams](#schemalistcustomerfacingagentsparams) \| [GetAgentConfigParams](#schemagetagentconfigparams) \| [ListAgentRulesParams](#schemalistagentrulesparams) \| [CreateAgentRuleParams](#schemacreateagentruleparams) \| [UpdateAgentRuleParams](#schemaupdateagentruleparams) \| [DeleteAgentRuleParams](#schemadeleteagentruleparams) \| [ListTransferRulesParams](#schemalisttransferrulesparams) \| [CreateTransferRuleParams](#schemacreatetransferruleparams) \| [UpdateTransferRuleParams](#schemaupdatetransferruleparams) \| [DeleteTransferRuleParams](#schemadeletetransferruleparams) \| [ListAgentProceduresParams](#schemalistagentproceduresparams) \| [ListAgentReferencesParams](#schemalistagentreferencesparams) \| [GetConversationDetailsParams](#schemagetconversationdetailsparams) \| [CreateAgentProcedureParams](#schemacreateagentprocedureparams) \| [UpdateAgentProcedureParams](#schemaupdateagentprocedureparams) \| [DeleteAgentProcedureParams](#schemadeleteagentprocedureparams) \| [ListHolidaysParams](#schemalistholidaysparams) \| [CreateHolidayParams](#schemacreateholidayparams) \| [UpdateHolidayParams](#schemaupdateholidayparams) \| [DeleteHolidayParams](#schemadeleteholidayparams) \| [GetScheduleParams](#schemagetscheduleparams) \| [SubmitBusinessInfoParams](#schemasubmitbusinessinfoparams) \| [UpdateBusinessInfoParams](#schemaupdatebusinessinfoparams) \| [UpdateAgentConfigParams](#schemaupdateagentconfigparams) \| [GetAnalyticsSummaryParams](#schemagetanalyticssummaryparams) \| [GetWorkspacePlanParams](#schemagetworkspaceplanparams) \| [GetBookingPageSettingsParams](#schemagetbookingpagesettingsparams) \| [UpdateBookingPageSettingsParams](#schemaupdatebookingpagesettingsparams) \| [UpdateBookingPageAppearanceParams](#schemaupdatebookingpageappearanceparams) \| [GetBookingSlugStatusParams](#schemagetbookingslugstatusparams) \| [ConfirmChangeParams](#schemaconfirmchangeparams) \| [SetBookingSlugParams](#schemasetbookingslugparams) \| [ListClientInteractionsParams](#schemalistclientinteractionsparams) \| [CreateClientInteractionParams](#schemacreateclientinteractionparams) \| [DeleteClientInteractionParams](#schemadeleteclientinteractionparams) \| [ListLocationsParams](#schemalistlocationsparams) \| [CreateLocationParams](#schemacreatelocationparams) \| [UpdateLocationParams](#schemaupdatelocationparams) \| [DeleteLocationParams](#schemadeletelocationparams) \| [LeaveMessageParams](#schemaleavemessageparams) \| [CreateServiceQuoteRequestParams](#schemacreateservicequoterequestparams) \| [CreateProductQuoteRequestParams](#schemacreateproductquoterequestparams) \| [ReportKnowledgeGapParams](#schemareportknowledgegapparams) \| [OptInSmsReminderParams](#schemaoptinsmsreminderparams) \| [OptOutSmsReminderParams](#schemaoptoutsmsreminderparams) \| [TriggerUserVerificationParams](#schematriggeruserverificationparams) \| [ValidateUserVerificationCodeParams](#schemavalidateuserverificationcodeparams) \| [OwnerListStaffParams](#schemaownerliststaffparams) \| [OwnerListAssetsParams](#schemaownerlistassetsparams) \| [OwnerListLocationsParams](#schemaownerlistlocationsparams) \| [OwnerListServicesParams](#schemaownerlistservicesparams) \| [OwnerListProductsParams](#schemaownerlistproductsparams) \| [OwnerGetClientAppointmentsParams](#schemaownergetclientappointmentsparams)|true|none|none|
 
 #### Enumerated Values
 
@@ -137949,7 +142237,7 @@ Platform limit with usage stored in Firestore. Example: credit usage tracked in 
 |conversation_id|string|true|none|none|
 |turn_id|string|true|none|none|
 |created_at_unix_ms|integer|true|none|none|
-|event|[StreamEndedEvent](#schemastreamendedevent) \| [AgentChatResponsePartClientEvent](#schemaagentchatresponsepartclientevent) \| [AgentReasoningResponsePartClientEvent](#schemaagentreasoningresponsepartclientevent) \| [AgentResponseClientEvent](#schemaagentresponseclientevent) \| [AgentToolRequestStreamedEvent](#schemaagenttoolrequeststreamedevent) \| [AgentToolResponseStreamedEvent](#schemaagenttoolresponsestreamedevent) \| [ClientToolCallEvent](#schemaclienttoolcallevent)|true|none|none|
+|event|[StreamEndedEvent](#schemastreamendedevent) \| [AgentChatResponsePartClientEvent](#schemaagentchatresponsepartclientevent) \| [AgentReasoningResponsePartClientEvent](#schemaagentreasoningresponsepartclientevent) \| [AgentResponseClientEvent](#schemaagentresponseclientevent) \| [AgentToolRequestStreamedEvent](#schemaagenttoolrequeststreamedevent) \| [AgentToolResponseStreamedEvent](#schemaagenttoolresponsestreamedevent) \| [ClientToolCallEvent](#schemaclienttoolcallevent) \| [ContextUsageClientEvent](#schemacontextusageclientevent) \| [MCPToolCallClientEvent](#schemamcptoolcallclientevent) \| [AgentToolResponseFullPayloadStreamedEvent](#schemaagenttoolresponsefullpayloadstreamedevent) \| [AgentResponseMetadataStreamedEvent](#schemaagentresponsemetadatastreamedevent)|true|none|none|
 
 <h2 id="tocS_StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel">StreamingAudioChunkWithTimestampsAndVoiceSegmentsResponseModel</h2>
 <!-- backwards compatibility -->
@@ -139469,7 +143757,7 @@ A system tool is a tool that is used to call a system method in the server
 |tool_call_sound|[ToolCallSoundType](#schematoolcallsoundtype) \| null|false|none|Predefined tool call sound type to play during tool execution. If not specified, no tool call sound will be played.|
 |tool_call_sound_behavior|[ToolCallSoundBehavior](#schematoolcallsoundbehavior)|false|none|Determines when the tool call sound should play. 'auto' only plays when there's pre-tool speech, 'always' plays for every tool call.|
 |tool_error_handling_mode|[ToolErrorHandlingMode](#schematoolerrorhandlingmode)|false|none|Controls how tool errors are processed before being shared with the agent. 'auto' determines handling based on tool type (summarized for native integrations, hide for others), 'summarized' sends an LLM-generated summary, 'passthrough' sends the raw error, 'hide' does not share the error with the agent.|
-|params|[EndCallToolConfig](#schemaendcalltoolconfig) \| [LanguageDetectionToolConfig](#schemalanguagedetectiontoolconfig) \| [TransferToAgentToolConfig-Input](#schematransfertoagenttoolconfig-input) \| [TransferToNumberToolConfig-Input](#schematransfertonumbertoolconfig-input) \| [SkipTurnToolConfig](#schemaskipturntoolconfig) \| [PlayDTMFToolConfig](#schemaplaydtmftoolconfig) \| [VoicemailDetectionToolConfig](#schemavoicemaildetectiontoolconfig) \| [KnowledgeBaseRagToolConfig](#schemaknowledgebaseragtoolconfig) \| [KnowledgeBaseToolConfig](#schemaknowledgebasetoolconfig) \| [StartProcedureToolConfig](#schemastartproceduretoolconfig) \| [EndProcedureToolConfig](#schemaendproceduretoolconfig)|true|none|none|
+|params|[EndCallToolConfig](#schemaendcalltoolconfig) \| [LanguageDetectionToolConfig](#schemalanguagedetectiontoolconfig) \| [TransferToAgentToolConfig-Input](#schematransfertoagenttoolconfig-input) \| [TransferToNumberToolConfig-Input](#schematransfertonumbertoolconfig-input) \| [SkipTurnToolConfig](#schemaskipturntoolconfig) \| [PlayDTMFToolConfig](#schemaplaydtmftoolconfig) \| [VoicemailDetectionToolConfig](#schemavoicemaildetectiontoolconfig) \| [UpdateStateToolConfig-Input](#schemaupdatestatetoolconfig-input) \| [KnowledgeBaseRagToolConfig](#schemaknowledgebaseragtoolconfig) \| [KnowledgeBaseToolConfig](#schemaknowledgebasetoolconfig) \| [StartProcedureToolConfig](#schemastartproceduretoolconfig) \| [EndProcedureToolConfig](#schemaendproceduretoolconfig)|true|none|none|
 
 #### Enumerated Values
 
@@ -139524,7 +143812,7 @@ A system tool is a tool that is used to call a system method in the server
 |tool_call_sound|[ToolCallSoundType](#schematoolcallsoundtype) \| null|false|none|Predefined tool call sound type to play during tool execution. If not specified, no tool call sound will be played.|
 |tool_call_sound_behavior|[ToolCallSoundBehavior](#schematoolcallsoundbehavior)|false|none|Determines when the tool call sound should play. 'auto' only plays when there's pre-tool speech, 'always' plays for every tool call.|
 |tool_error_handling_mode|[ToolErrorHandlingMode](#schematoolerrorhandlingmode)|false|none|Controls how tool errors are processed before being shared with the agent. 'auto' determines handling based on tool type (summarized for native integrations, hide for others), 'summarized' sends an LLM-generated summary, 'passthrough' sends the raw error, 'hide' does not share the error with the agent.|
-|params|[EndCallToolConfig](#schemaendcalltoolconfig) \| [LanguageDetectionToolConfig](#schemalanguagedetectiontoolconfig) \| [TransferToAgentToolConfig-Output](#schematransfertoagenttoolconfig-output) \| [TransferToNumberToolConfig-Output](#schematransfertonumbertoolconfig-output) \| [SkipTurnToolConfig](#schemaskipturntoolconfig) \| [PlayDTMFToolConfig](#schemaplaydtmftoolconfig) \| [VoicemailDetectionToolConfig](#schemavoicemaildetectiontoolconfig) \| [KnowledgeBaseRagToolConfig](#schemaknowledgebaseragtoolconfig) \| [KnowledgeBaseToolConfig](#schemaknowledgebasetoolconfig) \| [StartProcedureToolConfig](#schemastartproceduretoolconfig) \| [EndProcedureToolConfig](#schemaendproceduretoolconfig)|true|none|none|
+|params|[EndCallToolConfig](#schemaendcalltoolconfig) \| [LanguageDetectionToolConfig](#schemalanguagedetectiontoolconfig) \| [TransferToAgentToolConfig-Output](#schematransfertoagenttoolconfig-output) \| [TransferToNumberToolConfig-Output](#schematransfertonumbertoolconfig-output) \| [SkipTurnToolConfig](#schemaskipturntoolconfig) \| [PlayDTMFToolConfig](#schemaplaydtmftoolconfig) \| [VoicemailDetectionToolConfig](#schemavoicemaildetectiontoolconfig) \| [UpdateStateToolConfig-Output](#schemaupdatestatetoolconfig-output) \| [KnowledgeBaseRagToolConfig](#schemaknowledgebaseragtoolconfig) \| [KnowledgeBaseToolConfig](#schemaknowledgebasetoolconfig) \| [StartProcedureToolConfig](#schemastartproceduretoolconfig) \| [EndProcedureToolConfig](#schemaendproceduretoolconfig)|true|none|none|
 
 #### Enumerated Values
 
@@ -140052,8 +144340,9 @@ A system tool is a tool that is used to call a system method in the server
 }
 ```
 
-An `array` output, delivered as `content` once completed: one output per
-element, each an output in its own right with its own `status`. A list can
+An `array` output, delivered as `content` once the list exists: one output
+per element, each an output in its own right with its own `status`, and
+the array's `status` the roll-up of theirs. A list can
 be arbitrarily long, so `content` is its first page; when `has_more` is
 true, `next_cursor` leads to the rest.
 
@@ -140066,8 +144355,8 @@ true, `next_cursor` leads to the rest.
 |failure_reason|string \| null|false|none|The category of failure. Present only when `status` is `failed`.|
 |error_message|string \| null|false|none|A human-readable description of the failure. Present only when `status` is `failed`. Failed generations are not charged.|
 |type|string|true|none|The kind of output: the `type` of the port's `content_schema`.|
-|content|[[TemplateOutput](#schematemplateoutput)] \| null|false|none|The first elements of the list, in order, each following the shape of the schema's `items`. Present only when `status` is `completed`. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.|
-|next_cursor|string \| null|false|none|Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the output completes. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.|
+|content|[[TemplateOutput](#schematemplateoutput)] \| null|false|none|The first elements of the list, in order, each following the shape of the schema's `items`. Present once the list exists, possibly before `status` is `completed`; its length and element ids never change after. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.|
+|next_cursor|string \| null|false|none|Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the list exists. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.|
 |has_more|boolean|true|read-only|Whether the list has elements beyond `content`.|
 
 #### Enumerated Values
@@ -140465,7 +144754,7 @@ port's `content_schema`. Check `status` for where it is in its lifecycle.
 |*oneOf*|[TemplateIntegerOutput](#schematemplateintegeroutput)|false|none|An `integer` output, delivered as `content` once completed.|
 |*oneOf*|[TemplateNumberOutput](#schematemplatenumberoutput)|false|none|A `number` output, delivered as `content` once completed.|
 |*oneOf*|[TemplateBooleanOutput](#schematemplatebooleanoutput)|false|none|A `boolean` output, delivered as `content` once completed.|
-|*oneOf*|[TemplateArrayOutput](#schematemplatearrayoutput)|false|none|An `array` output, delivered as `content` once completed: one output per<br>element, each an output in its own right with its own `status`. A list can<br>be arbitrarily long, so `content` is its first page; when `has_more` is<br>true, `next_cursor` leads to the rest.|
+|*oneOf*|[TemplateArrayOutput](#schematemplatearrayoutput)|false|none|An `array` output, delivered as `content` once the list exists: one output<br>per element, each an output in its own right with its own `status`, and<br>the array's `status` the roll-up of theirs. A list can<br>be arbitrarily long, so `content` is its first page; when `has_more` is<br>true, `next_cursor` leads to the rest.|
 |*oneOf*|[TemplateObjectOutput](#schematemplateobjectoutput)|false|none|An `object` output, delivered as `content` once completed: one output per<br>field of the schema's `properties`, each an output in its own right with<br>its own `status`. There are no dynamic fields.|
 
 <h2 id="tocS_TemplatePort">TemplatePort</h2>
@@ -141259,6 +145548,39 @@ Structured rationale for test condition results containing individual failure/su
 |tests_ran_after_last_modification|boolean|false|none|none|
 |tests_ran_in_last_7_days|boolean|false|none|none|
 
+<h2 id="tocS_TextContent">TextContent</h2>
+<!-- backwards compatibility -->
+<a id="schematextcontent"></a>
+<a id="schema_TextContent"></a>
+<a id="tocStextcontent"></a>
+<a id="tocstextcontent"></a>
+
+```json
+{
+  "type": "text",
+  "text": "string",
+  "annotations": {
+    "audience": [
+      "user"
+    ],
+    "priority": 0,
+    "lastModified": "string"
+  },
+  "_meta": {}
+}
+```
+
+Text provided to or from an LLM.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|false|none|none|
+|text|string|true|none|none|
+|annotations|[Annotations](#schemaannotations) \| null|false|none|none|
+|_meta|object \| null|false|none|none|
+
 <h2 id="tocS_TextContentPart">TextContentPart</h2>
 <!-- backwards compatibility -->
 <a id="schematextcontentpart"></a>
@@ -141319,6 +145641,33 @@ Method for converting numbers to words before sending to TTS
 |id|string \| null|false|none|none|
 |text|string|true|none|none|
 |created_at_unix_ms|integer \| null|false|none|none|
+
+<h2 id="tocS_TextResourceContents">TextResourceContents</h2>
+<!-- backwards compatibility -->
+<a id="schematextresourcecontents"></a>
+<a id="schema_TextResourceContents"></a>
+<a id="tocStextresourcecontents"></a>
+<a id="tocstextresourcecontents"></a>
+
+```json
+{
+  "uri": "string",
+  "mimeType": "string",
+  "_meta": {},
+  "text": "string"
+}
+```
+
+Text contents of a resource.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|uri|string|true|none|none|
+|mimeType|string \| null|false|none|none|
+|_meta|object \| null|false|none|none|
+|text|string|true|none|none|
 
 <h2 id="tocS_TextToSpeechGenerationRequest">TextToSpeechGenerationRequest</h2>
 <!-- backwards compatibility -->
@@ -141476,29 +145825,6 @@ Method for converting numbers to words before sending to TTS
 |---|---|
 |visibility|public|
 |visibility|internal|
-
-<h2 id="tocS_TicketCommentResponseModel">TicketCommentResponseModel</h2>
-<!-- backwards compatibility -->
-<a id="schematicketcommentresponsemodel"></a>
-<a id="schema_TicketCommentResponseModel"></a>
-<a id="tocSticketcommentresponsemodel"></a>
-<a id="tocsticketcommentresponsemodel"></a>
-
-```json
-{
-  "comment": "string",
-  "created_at_unix_secs": 0,
-  "owner_user_id": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|comment|string|true|none|none|
-|created_at_unix_secs|integer|true|none|none|
-|owner_user_id|string \| null|true|none|none|
 
 <h2 id="tocS_TicketCreatedEventResponse">TicketCreatedEventResponse</h2>
 <!-- backwards compatibility -->
@@ -141927,29 +146253,6 @@ Method for converting numbers to words before sending to TTS
 "low"
 ```
 
-<h2 id="tocS_TicketPriorityChangeResponseModel">TicketPriorityChangeResponseModel</h2>
-<!-- backwards compatibility -->
-<a id="schematicketprioritychangeresponsemodel"></a>
-<a id="schema_TicketPriorityChangeResponseModel"></a>
-<a id="tocSticketprioritychangeresponsemodel"></a>
-<a id="tocsticketprioritychangeresponsemodel"></a>
-
-```json
-{
-  "priority": "low",
-  "changed_by_user_id": "string",
-  "changed_at_unix_secs": 0
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|priority|[AgentConversationTicketPriority](#schemaagentconversationticketpriority) \| null|true|none|none|
-|changed_by_user_id|string|true|none|none|
-|changed_at_unix_secs|integer|true|none|none|
-
 <h2 id="tocS_TicketPriorityChangedEventResponse">TicketPriorityChangedEventResponse</h2>
 <!-- backwards compatibility -->
 <a id="schematicketprioritychangedeventresponse"></a>
@@ -142253,53 +146556,6 @@ Method for converting numbers to words before sending to TTS
 |metric|resolution|
 |metric|next_response|
 
-<h2 id="tocS_TicketSearchMatchField">TicketSearchMatchField</h2>
-<!-- backwards compatibility -->
-<a id="schematicketsearchmatchfield"></a>
-<a id="schema_TicketSearchMatchField"></a>
-<a id="tocSticketsearchmatchfield"></a>
-<a id="tocsticketsearchmatchfield"></a>
-
-```json
-"title"
-```
-
-<h2 id="tocS_TicketSearchMatchResponseModel">TicketSearchMatchResponseModel</h2>
-<!-- backwards compatibility -->
-<a id="schematicketsearchmatchresponsemodel"></a>
-<a id="schema_TicketSearchMatchResponseModel"></a>
-<a id="tocSticketsearchmatchresponsemodel"></a>
-<a id="tocsticketsearchmatchresponsemodel"></a>
-
-```json
-{
-  "field": "title",
-  "snippet": "string",
-  "highlight_start": 0,
-  "highlight_end": 0,
-  "turn_index": 0
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|field|[TicketSearchMatchField](#schematicketsearchmatchfield)|true|none|Which of the agent issue's texts matched.|
-|snippet|string|true|none|Whitespace-collapsed excerpt around the match, with an ellipsis where it was cut.|
-|highlight_start|integer|true|none|Offset of the match in `snippet`.|
-|highlight_end|integer|true|none|Exclusive end offset of the match in `snippet`.|
-|turn_index|integer \| null|false|none|The commented turn, set when `field` is 'turn_comment'.|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|field|title|
-|field|description|
-|field|comment|
-|field|turn_comment|
-
 <h2 id="tocS_TicketSecondaryAssigneeChangedEventResponse">TicketSecondaryAssigneeChangedEventResponse</h2>
 <!-- backwards compatibility -->
 <a id="schematicketsecondaryassigneechangedeventresponse"></a>
@@ -142374,39 +146630,6 @@ Method for converting numbers to words before sending to TTS
 ```json
 "open"
 ```
-
-<h2 id="tocS_TicketStatusChangeResponseModel">TicketStatusChangeResponseModel</h2>
-<!-- backwards compatibility -->
-<a id="schematicketstatuschangeresponsemodel"></a>
-<a id="schema_TicketStatusChangeResponseModel"></a>
-<a id="tocSticketstatuschangeresponsemodel"></a>
-<a id="tocsticketstatuschangeresponsemodel"></a>
-
-```json
-{
-  "status": "open",
-  "changed_by_user_id": "string",
-  "changed_at_unix_secs": 0
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|status|[AgentConversationTicketStatus](#schemaagentconversationticketstatus)|true|none|none|
-|changed_by_user_id|string \| null|true|none|none|
-|changed_at_unix_secs|integer|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|status|open|
-|status|in_progress|
-|status|resolved|
-|status|cancelled|
-|status|merged|
 
 <h2 id="tocS_TicketStatusChangedEventResponse">TicketStatusChangedEventResponse</h2>
 <!-- backwards compatibility -->
@@ -147568,6 +151791,166 @@ Update an existing staff member's information.
 |smb_tool_type|string|false|none|none|
 |per_resource_timezones|boolean|false|none|Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.|
 
+<h2 id="tocS_UpdateStateToolConfig-Input">UpdateStateToolConfig-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatestatetoolconfig-input"></a>
+<a id="schema_UpdateStateToolConfig-Input"></a>
+<a id="tocSupdatestatetoolconfig-input"></a>
+<a id="tocsupdatestatetoolconfig-input"></a>
+
+```json
+{
+  "system_tool_type": "update_state",
+  "updates": [
+    {
+      "type": "dynamic_variable",
+      "variable_name": "string",
+      "expression": {
+        "type": "string_literal",
+        "value": "string"
+      },
+      "required": true
+    }
+  ]
+}
+```
+
+Allows the agent to update the conversation state (e.g. dynamic variables)
+using user-defined expressions.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|system_tool_type|string|false|none|none|
+|updates|[[StateUpdate-Input](#schemastateupdate-input)]|true|none|List of state updates to apply.|
+
+<h2 id="tocS_UpdateStateToolConfig-Output">UpdateStateToolConfig-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatestatetoolconfig-output"></a>
+<a id="schema_UpdateStateToolConfig-Output"></a>
+<a id="tocSupdatestatetoolconfig-output"></a>
+<a id="tocsupdatestatetoolconfig-output"></a>
+
+```json
+{
+  "system_tool_type": "update_state",
+  "updates": [
+    {
+      "type": "dynamic_variable",
+      "variable_name": "string",
+      "expression": {
+        "type": "string_literal",
+        "value": "string"
+      },
+      "required": true
+    }
+  ]
+}
+```
+
+Allows the agent to update the conversation state (e.g. dynamic variables)
+using user-defined expressions.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|system_tool_type|string|true|none|none|
+|updates|[[StateUpdate-Output](#schemastateupdate-output)]|true|none|List of state updates to apply.|
+
+<h2 id="tocS_UpdateStateToolErrorModel-Input">UpdateStateToolErrorModel-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatestatetoolerrormodel-input"></a>
+<a id="schema_UpdateStateToolErrorModel-Input"></a>
+<a id="tocSupdatestatetoolerrormodel-input"></a>
+<a id="tocsupdatestatetoolerrormodel-input"></a>
+
+```json
+{
+  "result_type": "update_state_error",
+  "status": "error",
+  "error": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result_type|string|false|none|none|
+|status|string|false|none|none|
+|error|string|true|none|none|
+
+<h2 id="tocS_UpdateStateToolErrorModel-Output">UpdateStateToolErrorModel-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatestatetoolerrormodel-output"></a>
+<a id="schema_UpdateStateToolErrorModel-Output"></a>
+<a id="tocSupdatestatetoolerrormodel-output"></a>
+<a id="tocsupdatestatetoolerrormodel-output"></a>
+
+```json
+{
+  "result_type": "update_state_error",
+  "status": "error",
+  "error": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result_type|string|true|none|none|
+|status|string|true|none|none|
+|error|string|true|none|none|
+
+<h2 id="tocS_UpdateStateToolSuccessModel-Input">UpdateStateToolSuccessModel-Input</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatestatetoolsuccessmodel-input"></a>
+<a id="schema_UpdateStateToolSuccessModel-Input"></a>
+<a id="tocSupdatestatetoolsuccessmodel-input"></a>
+<a id="tocsupdatestatetoolsuccessmodel-input"></a>
+
+```json
+{
+  "result_type": "update_state_success",
+  "status": "success",
+  "updates": {}
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result_type|string|false|none|none|
+|status|string|false|none|none|
+|updates|object|false|none|none|
+
+<h2 id="tocS_UpdateStateToolSuccessModel-Output">UpdateStateToolSuccessModel-Output</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatestatetoolsuccessmodel-output"></a>
+<a id="schema_UpdateStateToolSuccessModel-Output"></a>
+<a id="tocSupdatestatetoolsuccessmodel-output"></a>
+<a id="tocsupdatestatetoolsuccessmodel-output"></a>
+
+```json
+{
+  "result_type": "update_state_success",
+  "status": "success",
+  "updates": {}
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result_type|string|true|none|none|
+|status|string|true|none|none|
+|updates|object|true|none|none|
+
 <h2 id="tocS_UpdateTestSuiteInvocationRequestModel">UpdateTestSuiteInvocationRequestModel</h2>
 <!-- backwards compatibility -->
 <a id="schemaupdatetestsuiteinvocationrequestmodel"></a>
@@ -147982,6 +152365,44 @@ Update an existing staff member's information.
 |enable_messaging|boolean \| null|false|none|none|
 |enable_audio_message_response|boolean \| null|false|none|none|
 |enable_typing_indicator|boolean \| null|false|none|none|
+
+<h2 id="tocS_UpdateWorkspaceGroupUsageLimitRequestModel">UpdateWorkspaceGroupUsageLimitRequestModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateworkspacegroupusagelimitrequestmodel"></a>
+<a id="schema_UpdateWorkspaceGroupUsageLimitRequestModel"></a>
+<a id="tocSupdateworkspacegroupusagelimitrequestmodel"></a>
+<a id="tocsupdateworkspacegroupusagelimitrequestmodel"></a>
+
+```json
+{
+  "usage_limit": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|usage_limit|integer \| string|true|none|Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.|
+
+<h2 id="tocS_UpdateWorkspaceGroupUsageLimitResponseModel">UpdateWorkspaceGroupUsageLimitResponseModel</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdateworkspacegroupusagelimitresponsemodel"></a>
+<a id="schema_UpdateWorkspaceGroupUsageLimitResponseModel"></a>
+<a id="tocSupdateworkspacegroupusagelimitresponsemodel"></a>
+<a id="tocsupdateworkspacegroupusagelimitresponsemodel"></a>
+
+```json
+{
+  "status": "ok"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the workspace group usage limit update request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.|
 
 <h2 id="tocS_UpdateWorkspaceMemberResponseModel">UpdateWorkspaceMemberResponseModel</h2>
 <!-- backwards compatibility -->
@@ -148500,6 +152921,7 @@ Spec: https://schema.ocsf.io/1.6.0/objects/user
 {
   "can_use_delayed_payment_methods": false,
   "created_at": 1753999199,
+  "email": "john@example.com",
   "first_name": "John",
   "is_api_key_hashed": false,
   "is_new_user": false,
@@ -148553,6 +152975,8 @@ Spec: https://schema.ocsf.io/1.6.0/objects/user
 |is_onboarding_checklist_completed|boolean|true|none|Whether the user's onboarding checklist is completed.|
 |show_compliance_terms|boolean|false|none|Whether to show compliance terms (ToS, Privacy Policy, biometric consent) during onboarding. Set for users signing up from the marketing site.|
 |first_name|string \| null|false|none|First name of the user.|
+|email|string|true|none|Email address of the user.|
+|picture|string \| null|false|none|URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.|
 |is_api_key_hashed|boolean|false|none|Whether the user's API key is hashed.|
 |xi_api_key_preview|string \| null|false|none|The preview of the user's API key.|
 |referral_link_code|string \| null|false|none|The referral link code of the user.|
@@ -151479,6 +155903,7 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |default_expanded|boolean|false|none|Whether the widget should be expanded by default|
 |always_expanded|boolean|false|none|Whether the widget should always be expanded|
 |dismissible|boolean|false|none|Whether the widget can be dismissed by the user|
+|start_collapsed|[WidgetStartCollapsed](#schemawidgetstartcollapsed)|false|none|Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always|
 |show_agent_status|boolean|false|none|Whether to show agent working/done/error status during tool use|
 |show_conversation_id|boolean|false|none|Whether to show the conversation ID after disconnection.|
 |strip_audio_tags|boolean|false|none|Whether to strip audio markup from messages.|
@@ -151516,6 +155941,9 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |feedback_mode|none|
 |feedback_mode|during|
 |feedback_mode|end|
+|start_collapsed|never|
+|start_collapsed|mobile|
+|start_collapsed|always|
 |layout|default|
 |layout|side-panel|
 
@@ -151575,6 +156003,7 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |default_expanded|boolean|false|none|Whether the widget should be expanded by default|
 |always_expanded|boolean|false|none|Whether the widget should always be expanded|
 |dismissible|boolean|false|none|Whether the widget can be dismissed by the user|
+|start_collapsed|[WidgetStartCollapsed](#schemawidgetstartcollapsed)|false|none|Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always|
 |show_agent_status|boolean|false|none|Whether to show agent working/done/error status during tool use|
 |show_conversation_id|boolean|false|none|Whether to show the conversation ID after disconnection.|
 |strip_audio_tags|boolean|false|none|Whether to strip audio markup from messages.|
@@ -151612,6 +156041,9 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |feedback_mode|none|
 |feedback_mode|during|
 |feedback_mode|end|
+|start_collapsed|never|
+|start_collapsed|mobile|
+|start_collapsed|always|
 |layout|default|
 |layout|side-panel|
 
@@ -151684,6 +156116,7 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |default_expanded|boolean|false|none|Whether the widget should be expanded by default|
 |always_expanded|boolean|false|none|Whether the widget should always be expanded|
 |dismissible|boolean|false|none|Whether the widget can be dismissed by the user|
+|start_collapsed|[WidgetStartCollapsed](#schemawidgetstartcollapsed)|false|none|Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always|
 |show_agent_status|boolean|false|none|Whether to show agent working/done/error status during tool use|
 |show_conversation_id|boolean|false|none|Whether to show the conversation ID after disconnection.|
 |strip_audio_tags|boolean|false|none|Whether to strip audio markup from messages.|
@@ -151725,6 +156158,9 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |feedback_mode|none|
 |feedback_mode|during|
 |feedback_mode|end|
+|start_collapsed|never|
+|start_collapsed|mobile|
+|start_collapsed|always|
 |layout|default|
 |layout|side-panel|
 
@@ -152026,6 +156462,17 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 "bottom-right"
 ```
 
+<h2 id="tocS_WidgetStartCollapsed">WidgetStartCollapsed</h2>
+<!-- backwards compatibility -->
+<a id="schemawidgetstartcollapsed"></a>
+<a id="schema_WidgetStartCollapsed"></a>
+<a id="tocSwidgetstartcollapsed"></a>
+<a id="tocswidgetstartcollapsed"></a>
+
+```json
+"never"
+```
+
 <h2 id="tocS_WidgetStyles">WidgetStyles</h2>
 <!-- backwards compatibility -->
 <a id="schemawidgetstyles"></a>
@@ -152048,6 +156495,12 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
   "accent_border": "string",
   "accent_subtle": "string",
   "accent_primary": "string",
+  "launcher_base": "string",
+  "launcher_base_hover": "string",
+  "launcher_base_active": "string",
+  "launcher_base_border": "string",
+  "launcher_base_subtle": "string",
+  "launcher_base_primary": "string",
   "overlay_padding": 0,
   "button_radius": 0,
   "input_radius": 0,
@@ -152075,6 +156528,12 @@ A WhatsApp user by phone number and/or BSUID; the phone wins where one is needed
 |accent_border|string \| null|false|none|The color of the border against the accent background.|
 |accent_subtle|string \| null|false|none|The color of subtle text against the accent background.|
 |accent_primary|string \| null|false|none|The color of primary text against the accent background.|
+|launcher_base|string \| null|false|none|The launcher background color. Defaults to base.|
+|launcher_base_hover|string \| null|false|none|The color of the launcher background when hovered. Defaults to base_hover.|
+|launcher_base_active|string \| null|false|none|The color of the launcher background when active (clicked). Defaults to base_active.|
+|launcher_base_border|string \| null|false|none|The color of the border against the launcher background. Defaults to base_border.|
+|launcher_base_subtle|string \| null|false|none|The color of subtle text against the launcher background. Defaults to base_subtle.|
+|launcher_base_primary|string \| null|false|none|The color of primary text against the launcher background. Defaults to base_primary.|
 |overlay_padding|number \| null|false|none|The padding around the edges of the viewport.|
 |button_radius|number \| null|false|none|The radius of the buttons.|
 |input_radius|number \| null|false|none|The radius of the input fields.|

@@ -387,6 +387,18 @@ import type {
   getV2InsightsDashboardsUuidRoute,
   putV2InsightsDashboardsUuidRoute,
   deleteV2InsightsDashboardsUuidRoute,
+  getV2InsightsLogExportDestinationsRoute,
+  postV2InsightsLogExportDestinationsRoute,
+  postV2InsightsLogExportDestinationsTestRoute,
+  getV2InsightsLogExportDestinationsUuidRoute,
+  putV2InsightsLogExportDestinationsUuidRoute,
+  deleteV2InsightsLogExportDestinationsUuidRoute,
+  postV2InsightsLogExportDestinationsUuidTestRoute,
+  getV2InsightsLogExportPoliciesRoute,
+  postV2InsightsLogExportPoliciesRoute,
+  getV2InsightsLogExportPoliciesUuidRoute,
+  putV2InsightsLogExportPoliciesUuidRoute,
+  deleteV2InsightsLogExportPoliciesUuidRoute,
   getV2InsightsNotificationChannelsRoute,
   postV2InsightsNotificationChannelsRoute,
   getV2InsightsNotificationChannelsIdRoute,
@@ -635,6 +647,10 @@ import type {
   getV2ByoipPrefixesByoipPrefixUuidIpsRoute,
   getV2SandboxesRoute,
   postV2SandboxesRoute,
+  getV2SandboxesWorkspacesRoute,
+  postV2SandboxesWorkspacesRoute,
+  getV2SandboxesWorkspacesWorkspaceIdRoute,
+  deleteV2SandboxesWorkspacesWorkspaceIdRoute,
   getV2SandboxesTemplatesRoute,
   postV2SandboxesTemplatesRoute,
   getV2SandboxesTemplatesTemplateIdRoute,
@@ -642,15 +658,32 @@ import type {
   deleteV2SandboxesTemplatesTemplateIdRoute,
   getV2SandboxesTemplatesTemplateIdBuildsRoute,
   getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute,
+  getV2SandboxesSnapshotsRoute,
+  getV2SandboxesSnapshotsSnapshotIdRoute,
+  deleteV2SandboxesSnapshotsSnapshotIdRoute,
   getV2SandboxesSandboxIdRoute,
   deleteV2SandboxesSandboxIdRoute,
   postV2SandboxesSandboxIdPauseRoute,
   postV2SandboxesSandboxIdResumeRoute,
+  postV2SandboxesSandboxIdForkRoute,
+  postV2SandboxesSandboxIdRollbackRoute,
+  postV2SandboxesSandboxIdSnapshotsRoute,
   getV2SandboxesSandboxIdCommandsRoute,
   postV2SandboxesSandboxIdCommandsRoute,
   postV2SandboxesSandboxIdCommandsPidSignalRoute,
   postV2SandboxesSandboxIdCommandsPidStdinRoute,
   getV2SandboxesSandboxIdCommandsPidStreamRoute,
+  postV2SandboxesSandboxIdExecRoute,
+  postV2SandboxesSandboxIdExecExecIdResizeRoute,
+  postV2SandboxesSandboxIdExecExecIdStdinRoute,
+  getV2SandboxesSandboxIdFilesDownloadRoute,
+  getV2SandboxesSandboxIdFilesExistsRoute,
+  getV2SandboxesSandboxIdFilesInfoRoute,
+  getV2SandboxesSandboxIdFilesListRoute,
+  postV2SandboxesSandboxIdFilesMakeDirectoryRoute,
+  postV2SandboxesSandboxIdFilesMoveRoute,
+  postV2SandboxesSandboxIdFilesRemoveRoute,
+  postV2SandboxesSandboxIdFilesUploadRoute,
   getV2SecurityScansRoute,
   postV2SecurityScansRoute,
   getV2SecurityScansScanIdRoute,
@@ -3179,6 +3212,78 @@ export const deleteV2InsightsDashboardsUuidRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
+export const getV2InsightsLogExportDestinationsRouteHandler: RouteHandler<
+  typeof getV2InsightsLogExportDestinationsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2InsightsLogExportDestinationsRouteHandler: RouteHandler<
+  typeof postV2InsightsLogExportDestinationsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2InsightsLogExportDestinationsTestRouteHandler: RouteHandler<
+  typeof postV2InsightsLogExportDestinationsTestRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2InsightsLogExportDestinationsUuidRouteHandler: RouteHandler<
+  typeof getV2InsightsLogExportDestinationsUuidRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putV2InsightsLogExportDestinationsUuidRouteHandler: RouteHandler<
+  typeof putV2InsightsLogExportDestinationsUuidRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2InsightsLogExportDestinationsUuidRouteHandler: RouteHandler<
+  typeof deleteV2InsightsLogExportDestinationsUuidRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2InsightsLogExportDestinationsUuidTestRouteHandler: RouteHandler<
+  typeof postV2InsightsLogExportDestinationsUuidTestRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2InsightsLogExportPoliciesRouteHandler: RouteHandler<
+  typeof getV2InsightsLogExportPoliciesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2InsightsLogExportPoliciesRouteHandler: RouteHandler<
+  typeof postV2InsightsLogExportPoliciesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2InsightsLogExportPoliciesUuidRouteHandler: RouteHandler<
+  typeof getV2InsightsLogExportPoliciesUuidRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putV2InsightsLogExportPoliciesUuidRouteHandler: RouteHandler<
+  typeof putV2InsightsLogExportPoliciesUuidRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2InsightsLogExportPoliciesUuidRouteHandler: RouteHandler<
+  typeof deleteV2InsightsLogExportPoliciesUuidRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const getV2InsightsNotificationChannelsRouteHandler: RouteHandler<
   typeof getV2InsightsNotificationChannelsRoute
 > = async (c) => {
@@ -4641,6 +4746,30 @@ export const postV2SandboxesRouteHandler: RouteHandler<typeof postV2SandboxesRou
   throw new Error('Not implemented')
 }
 
+export const getV2SandboxesWorkspacesRouteHandler: RouteHandler<
+  typeof getV2SandboxesWorkspacesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesWorkspacesRouteHandler: RouteHandler<
+  typeof postV2SandboxesWorkspacesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesWorkspacesWorkspaceIdRouteHandler: RouteHandler<
+  typeof getV2SandboxesWorkspacesWorkspaceIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2SandboxesWorkspacesWorkspaceIdRouteHandler: RouteHandler<
+  typeof deleteV2SandboxesWorkspacesWorkspaceIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const getV2SandboxesTemplatesRouteHandler: RouteHandler<
   typeof getV2SandboxesTemplatesRoute
 > = async (c) => {
@@ -4683,6 +4812,24 @@ export const getV2SandboxesTemplatesTemplateIdBuildsBuildIdRouteHandler: RouteHa
   throw new Error('Not implemented')
 }
 
+export const getV2SandboxesSnapshotsRouteHandler: RouteHandler<
+  typeof getV2SandboxesSnapshotsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesSnapshotsSnapshotIdRouteHandler: RouteHandler<
+  typeof getV2SandboxesSnapshotsSnapshotIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2SandboxesSnapshotsSnapshotIdRouteHandler: RouteHandler<
+  typeof deleteV2SandboxesSnapshotsSnapshotIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const getV2SandboxesSandboxIdRouteHandler: RouteHandler<
   typeof getV2SandboxesSandboxIdRoute
 > = async (c) => {
@@ -4703,6 +4850,24 @@ export const postV2SandboxesSandboxIdPauseRouteHandler: RouteHandler<
 
 export const postV2SandboxesSandboxIdResumeRouteHandler: RouteHandler<
   typeof postV2SandboxesSandboxIdResumeRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdForkRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdForkRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdRollbackRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdRollbackRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdSnapshotsRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdSnapshotsRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -4733,6 +4898,72 @@ export const postV2SandboxesSandboxIdCommandsPidStdinRouteHandler: RouteHandler<
 
 export const getV2SandboxesSandboxIdCommandsPidStreamRouteHandler: RouteHandler<
   typeof getV2SandboxesSandboxIdCommandsPidStreamRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdExecRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdExecRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdExecExecIdResizeRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdExecExecIdResizeRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdExecExecIdStdinRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdExecExecIdStdinRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesSandboxIdFilesDownloadRouteHandler: RouteHandler<
+  typeof getV2SandboxesSandboxIdFilesDownloadRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesSandboxIdFilesExistsRouteHandler: RouteHandler<
+  typeof getV2SandboxesSandboxIdFilesExistsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesSandboxIdFilesInfoRouteHandler: RouteHandler<
+  typeof getV2SandboxesSandboxIdFilesInfoRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2SandboxesSandboxIdFilesListRouteHandler: RouteHandler<
+  typeof getV2SandboxesSandboxIdFilesListRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdFilesMakeDirectoryRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdFilesMakeDirectoryRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdFilesMoveRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdFilesMoveRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdFilesRemoveRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdFilesRemoveRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2SandboxesSandboxIdFilesUploadRouteHandler: RouteHandler<
+  typeof postV2SandboxesSandboxIdFilesUploadRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

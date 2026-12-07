@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteUsersUsernameTokensTokenRoute,
   getUsersSearchRoute,
+  getUsersUsernameRoute,
   getUsersUsernameActivitiesFeedsRoute,
   getUsersUsernameFollowersRoute,
   getUsersUsernameFollowingRoute,
@@ -9,15 +9,15 @@ import type {
   getUsersUsernameGpgKeysRoute,
   getUsersUsernameHeatmapRoute,
   getUsersUsernameKeysRoute,
-  getUsersUsernameOrgsOrgPermissionsRoute,
   getUsersUsernameOrgsRoute,
+  getUsersUsernameOrgsOrgPermissionsRoute,
   getUsersUsernameProjectsRoute,
   getUsersUsernameReposRoute,
-  getUsersUsernameRoute,
   getUsersUsernameStarredRoute,
   getUsersUsernameSubscriptionsRoute,
   getUsersUsernameTokensRoute,
   postUsersUsernameTokensRoute,
+  deleteUsersUsernameTokensTokenRoute,
 } from '../routes'
 
 export const getUsersSearchRouteHandler: RouteHandler<typeof getUsersSearchRoute> = async (c) => {

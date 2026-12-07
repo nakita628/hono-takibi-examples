@@ -896,7 +896,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
           }
         }
-        output: { success: string }
+        output: {
+          success: string
+          flair_url: string | null
+          flair_type: 'icon' | 'image' | null
+          flair_icon: string | null
+          flair_upload_id: number | null
+          flair_bg_color: string | null
+          flair_color: string | null
+        }
         outputFormat: 'json'
         status: 200
       }
@@ -1150,7 +1158,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               username?: string
             }
           }[]
-          total_rows_notifications?: number
           seen_notification_id?: number
           load_more_notifications?: string
         }

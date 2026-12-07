@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getSentinelonePostureProvidersRoute,
   deleteSentinelonePostureProvidersIdRoute,
   getSentinelonePostureProvidersIdRoute,
-  getSentinelonePostureProvidersRoute,
   patchSentinelonePostureProvidersIdRoute,
   putSentinelonePostureProvidersIdRoute,
 } from '../routes'

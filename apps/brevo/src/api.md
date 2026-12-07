@@ -447,6 +447,569 @@ To perform this operation, you must be authenticated by means of one of the foll
 api-key, partner-key
 </aside>
 
+<h1 id="brevo-api-branding">Branding</h1>
+
+## Set the website of the brand kit
+
+<a id="opIdupdateBrandWebsite"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/branding/account/website \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "website": "acme.com"
+  }'
+```
+
+`PUT /branding/account/website`
+
+Save the website the account's brand kit belongs to. This only stores the website on the brand kit; it does not change the organization's own website and does not look anything up. To get a brand kit suggestion from a website, use `POST /branding/brand-fetch`.
+
+> Body parameter
+
+```json
+{
+  "website": "acme.com"
+}
+```
+
+<h3 id="set-the-website-of-the-brand-kit-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|Website of the brand kit|
+|» website|body|string|true|Website the brand kit belongs to, for example `acme.com` or `https://www.acme.com`. It is reduced to a host name and must end in a real top-level domain. An empty string clears the website.<br>|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "message": "Website updated successfully"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="set-the-website-of-the-brand-kit-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Website saved|Inline|
+|400|Bad Request|The website is not a valid domain|[errorModel](#schemaerrormodel)|
+
+<h3 id="set-the-website-of-the-brand-kit-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Get the brand kit
+
+<a id="opIdgetBrand"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/branding/brand \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /branding/brand`
+
+Get the account's brand kit (logo, colors, fonts and social links) and its website. Read it before building an email so the email uses the account's real logo, colors and fonts, and before changing the kit with `POST /branding/brand`.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "website": "acme.com",
+  "branding": {
+    "name": "Acme",
+    "domain": "acme.com",
+    "description": "Outdoor gear for everyone",
+    "logo": "https://img.mailinblue.com/1234/images/logo.png",
+    "colors": [
+      "#0B1F33",
+      "#FF6A00"
+    ],
+    "fonts": [
+      {
+        "name": "Georgia",
+        "role": "headings",
+        "type": "standard"
+      },
+      {
+        "name": "Arial",
+        "role": "paragraph",
+        "type": "standard"
+      }
+    ],
+    "socialMediaLinks": [
+      {
+        "name": "instagram",
+        "url": "https://instagram.com/acme"
+      }
+    ]
+  }
+}
+```
+
+<h3 id="get-the-brand-kit-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The brand kit|Inline|
+
+<h3 id="get-the-brand-kit-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|website|string|false|none|Website of the brand kit|
+|branding|object|false|none|The brand kit|
+|» name|string|false|none|none|
+|» domain|string|false|none|none|
+|» description|string|false|none|none|
+|» logo|string|false|none|URL of the logo|
+|» colors|[string]|false|none|Brand colors, as `#RRGGBB`|
+|» fonts|[object]|false|none|none|
+|» » name|string|false|none|none|
+|» » role|string|false|none|none|
+|» » type|string|false|none|none|
+|» » fallback|string|false|none|none|
+|» » id|string|false|none|none|
+|» socialMediaLinks|[object]|false|none|none|
+|» » id|string|false|none|none|
+|» » name|string|false|none|none|
+|» » url|string|false|none|none|
+|» » title|string|false|none|none|
+|» » thumbnailUrl|string|false|none|none|
+|» socialMediaIcons|[object]|false|none|none|
+|» » id|string|false|none|none|
+|» » title|string|false|none|none|
+|» » thumbnailUrl|string|false|none|none|
+|» fetched|boolean|false|none|The kit was filled from a website lookup|
+|» updatedAt|string(date-time)|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» » role|paragraph|
+|» » role|headings|
+|» » type|standard|
+|» » type|webfont|
+|» » type|custom|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Update the brand kit
+
+<a id="opIdupdateBrand"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/branding/brand \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "partialUpdateField": "logo",
+    "logo": "https://img.mailinblue.com/1234/images/logo.png",
+    "colors": [
+      "#0B1F33",
+      "#FF6A00"
+    ],
+    "fonts": [
+      {
+        "name": "Georgia",
+        "role": "headings",
+        "type": "standard"
+      },
+      {
+        "name": "Arial",
+        "role": "paragraph",
+        "type": "standard"
+      }
+    ],
+    "socialMediaLinks": [
+      {
+        "name": "instagram",
+        "url": "https://instagram.com/acme"
+      }
+    ]
+  }'
+```
+
+`POST /branding/brand`
+
+Save the account's brand kit. This overwrites what is stored and refreshes the thumbnails of branded templates. Read the current kit first with `GET /branding/brand`. To change one part (for example only the colors), send that part with `partialUpdateField`. Never send a partial kit without `partialUpdateField`: everything left out would be erased.
+
+
+> Body parameter
+
+```json
+{
+  "partialUpdateField": "logo",
+  "logo": "https://img.mailinblue.com/1234/images/logo.png",
+  "colors": [
+    "#0B1F33",
+    "#FF6A00"
+  ],
+  "fonts": [
+    {
+      "name": "Georgia",
+      "role": "headings",
+      "type": "standard"
+    },
+    {
+      "name": "Arial",
+      "role": "paragraph",
+      "type": "standard"
+    }
+  ],
+  "socialMediaLinks": [
+    {
+      "name": "instagram",
+      "url": "https://instagram.com/acme"
+    }
+  ]
+}
+```
+
+<h3 id="update-the-brand-kit-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|The brand kit, or the one part of it to change|
+|» partialUpdateField|body|string|false|The one part of the kit to change: `logo`, `colors`, `socialMediaLinks` or `fonts`. Only that field is saved and the rest of the kit is kept. Set it whenever only one part changes. Leave it out only to replace the whole kit,: logo, colors and fonts that are not sent are emptied, and social links are removed.<br>|
+|» logo|body|string|false|URL of the logo image, or an empty string for no logo|
+|» colors|body|[string]|false|Brand colors. Each one exactly `#RRGGBB` (six hex digits, for example `#FF6A00`); `#FFF` or `rgb(...)` is refused.<br>|
+|» fonts|body|[object]|false|Brand fonts. Each item is `{name, role, type, fallback?, id?}`. `role` is `paragraph` or `headings`. `type` is `standard`, `webfont` or `custom`. A `standard` font's `name` must be one of Arial, Arial Black, Comic Sans MS, Courier New, Georgia, Impact, Lucida Sans Unicode, Palatino, Tahoma, Times New Roman, Trebuchet MS, Verdana. A `webfont` must be in Brevo's web font list. `webfont` and `custom` fonts need a `fallback` from the standard list; a `custom` font needs the `id` of a font uploaded to the account.<br>|
+|» » name|body|string|true|none|
+|» » role|body|string|true|none|
+|» » type|body|string|true|none|
+|» » fallback|body|string|false|none|
+|» » id|body|string|false|none|
+|» socialMediaLinks|body|[object]|false|Social links. Each item is `{name, url, id?}`. `name` is one of facebook, twitter, youtube, instagram, linkedin, gplus, flickr, pinterest, vimeo, website, xing, archello, apple-music, bandcamp, deezer, discord, github, goodreads, houzz, line, medium, messenger, mixcloud, reddit, rss, skype, snapchat, soundcloud, spotify, telegram, tiktok, tripadvisor, whatsapp, link, wordpress, twitch, or `custom-icon` (which needs the `id` of an existing custom icon, see `GET /branding/social-icons`). `url` is an `http(s)://` link, a `mailto:` address or a `tel:` number.<br>|
+|» » id|body|string|false|none|
+|» » name|body|string|true|none|
+|» » url|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» partialUpdateField|logo|
+|» partialUpdateField|colors|
+|» partialUpdateField|socialMediaLinks|
+|» partialUpdateField|fonts|
+|» » role|paragraph|
+|» » role|headings|
+|» » type|standard|
+|» » type|webfont|
+|» » type|custom|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "message": "Data stored successfully"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="update-the-brand-kit-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Brand kit saved|Inline|
+|400|Bad Request|Bad request. Possible causes include a color that is not `#RRGGBB`, an invalid logo URL, an unknown font, font role or fallback, an unknown social network or an invalid social link, or an unknown `partialUpdateField`.|[errorModel](#schemaerrormodel)|
+
+<h3 id="update-the-brand-kit-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Suggest a brand kit from a website
+
+<a id="opIdfetchBrandFromWebsite"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/branding/brand-fetch \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "website": "acme.com"
+  }'
+```
+
+`POST /branding/brand-fetch`
+
+Look up a website and suggest a brand kit (logo, colors, fonts, social links). Nothing is saved: save the suggestion you want to keep with `POST /branding/brand`. Each new domain uses one of the account's limited lookups (about 5 per 7 days), so do not retry or try variants of the domain.
+
+
+> Body parameter
+
+```json
+{
+  "website": "acme.com"
+}
+```
+
+<h3 id="suggest-a-brand-kit-from-a-website-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|Website to look up|
+|» website|body|string|true|Website to look up, for example `acme.com`. It is reduced to a host name and must end in a real top-level domain.<br>|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "domain": "acme.com",
+  "branding": {
+    "name": "Acme",
+    "logo": "https://asset.brandfetch.io/acme/logo.png",
+    "colors": [
+      "#0B1F33",
+      "#FF6A00"
+    ],
+    "fonts": [
+      {
+        "name": "Arial",
+        "role": "paragraph",
+        "type": "standard"
+      }
+    ]
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="suggest-a-brand-kit-from-a-website-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Suggested brand kit|Inline|
+|400|Bad Request|The website is not a valid domain, the domain is unknown, or the account has used up its lookups (`exceed_fetch_count`, at most 5 new lookups per 7 days)|[errorModel](#schemaerrormodel)|
+
+<h3 id="suggest-a-brand-kit-from-a-website-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|domain|string|false|none|Domain that was looked up|
+|branding|object|false|none|Suggested brand kit, in the same shape as `GET /branding/brand` returns. Not saved.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## List custom social icons
+
+<a id="opIdgetSocialIcons"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/branding/social-icons \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}"
+```
+
+`GET /branding/social-icons`
+
+List the account's custom social icons. Their `id` is what a `custom-icon` social link in the brand kit refers to.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "socialMediaIcons": [
+    {
+      "id": "5f2c1a",
+      "title": "Community forum",
+      "thumbnailUrl": "https://img.mailinblue.com/1234/images/forum.png"
+    }
+  ]
+}
+```
+
+<h3 id="list-custom-social-icons-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Custom social icons of the account|Inline|
+
+<h3 id="list-custom-social-icons-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|socialMediaIcons|[object]|false|none|none|
+|» id|string|false|none|none|
+|» title|string|false|none|none|
+|» thumbnailUrl|string|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Add or update a custom social icon
+
+<a id="opIdupsertSocialIcon"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/branding/social-icons \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "id": "string",
+    "title": "Community forum",
+    "thumbnailUrl": "https://img.mailinblue.com/1234/images/forum.png"
+  }'
+```
+
+`POST /branding/social-icons`
+
+Add a custom social icon to the account, or update one when `id` is given. To show it in emails, add a `custom-icon` social link with its `id` through `POST /branding/brand`.
+
+> Body parameter
+
+```json
+{
+  "id": "string",
+  "title": "Community forum",
+  "thumbnailUrl": "https://img.mailinblue.com/1234/images/forum.png"
+}
+```
+
+<h3 id="add-or-update-a-custom-social-icon-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|The custom icon|
+|» id|body|string|false|ID of an existing custom icon to update. Leave it out to add a new icon.|
+|» title|body|string|true|Name of the icon. 1 to 50 letters, digits, spaces, `_` or `-`, starting with a letter or digit.|
+|» thumbnailUrl|body|string|true|URL of the icon image. It is shown in the account's emails.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": "5f2c1a",
+  "title": "Community forum",
+  "thumbnailUrl": "https://img.mailinblue.com/1234/images/forum.png"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="add-or-update-a-custom-social-icon-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The saved icon, with its ID|Inline|
+|400|Bad Request|The title or the image URL is invalid|[errorModel](#schemaerrormodel)|
+
+<h3 id="add-or-update-a-custom-social-icon-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|false|none|none|
+|title|string|false|none|none|
+|thumbnailUrl|string|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
 <h1 id="brevo-api-master-account">Master account</h1>
 
 ## Create a new group of sub-accounts
@@ -34479,7 +35042,7 @@ curl https://api.brevo.com/v3/emailCampaigns/0/sendTest \
 
 `POST /emailCampaigns/{campaignId}/sendTest`
 
-Send a test version of an email campaign to specified email addresses or your entire test list. If the emailTo array is left empty, the test mail will be sent to all addresses in your test list. You can send a maximum of 50 test emails per day.
+Send a test version of an email campaign to specified email addresses or your entire test list. If the emailTo array is left empty, the test mail will be sent to all addresses in your test list. You can pass up to 50 addresses in emailTo per request (100 for Enterprise accounts). A daily limit on the total number of test emails also applies.
 
 > Body parameter
 
@@ -34497,7 +35060,7 @@ Send a test version of an email campaign to specified email addresses or your en
 |---|---|---|---|---|
 |campaignId|path|integer(int64)|true|Id of the campaign|
 |body|body|[sendTestEmail](#schemasendtestemail)|true|none|
-|» emailTo|body|[string(email)]|false|List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. You can not send more than 50 test emails per day_.<br>|
+|» emailTo|body|[string(email)]|false|List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. Per-request and daily limits apply, see the endpoint description_.<br>|
 
 > Example responses
 
@@ -46330,7 +46893,7 @@ Send a test email of the specified transactional template to one or more recipie
 |---|---|---|---|---|
 |templateId|path|integer(int64)|true|Id of the template|
 |body|body|[sendTestEmail](#schemasendtestemail)|true|none|
-|» emailTo|body|[string(email)]|false|List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. You can not send more than 50 test emails per day_.<br>|
+|» emailTo|body|[string(email)]|false|List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. Per-request and daily limits apply, see the endpoint description_.<br>|
 
 > Example responses
 
@@ -46368,6 +46931,573 @@ Send a test email of the specified transactional template to one or more recipie
 |204|No Content|Test email has been sent successfully to all recipients|None|
 |400|Bad Request|Test email could not be sent to the following email addresses|[postSendFailed](#schemapostsendfailed)|
 |404|Not Found|Template ID not found|[errorModel](#schemaerrormodel)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+<h1 id="brevo-api-email-editor">Email editor</h1>
+
+## Convert HTML into a drag-and-drop design
+
+<a id="opIdconvertHtml"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/smtp/template/convert-html \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "html": "<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>",
+    "normalize": true,
+    "format": "json",
+    "subject": "Welcome to Acme",
+    "name": "Welcome email"
+  }'
+```
+
+`POST /smtp/template/convert-html`
+
+Convert email HTML into a design for Brevo's drag-and-drop editor, to preview or inspect the design or the normalizer report before saving. Nothing is saved. To save email HTML as an editable template, prefer sending the HTML directly as `html` to `POST /smtp/template/user-templates` or `PUT /smtp/template/user-templates/{templateId}`; it is converted the same way in that one call, and the large design does not have to be copied back. If you do save the result of this endpoint, pass `design` unmodified as `newsletterContent`. By default the HTML is first rewritten into shapes the converter understands; `normalizer` lists the changes and `notKept` lists what the editor cannot hold. Check the reply before saving: an unclosed brace named in `notKept.styleRules.warning` or an image dropped from a button (`normalizer.dropped`, move it to its own row) are worth fixing in the HTML before converting again; when saving, set `notKept.hidden` text as `previewText`. Mobile or dark-mode styles are not supported yet, and Outlook-only content is not kept. Hover effects and font imports are expected to be dropped.
+
+> Body parameter
+
+```json
+{
+  "html": "<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>",
+  "normalize": true,
+  "format": "json",
+  "subject": "Welcome to Acme",
+  "name": "Welcome email"
+}
+```
+
+<h3 id="convert-html-into-a-drag-and-drop-design-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|HTML to convert|
+|» html|body|string|true|The email HTML to convert. Must not be blank; at most 2 MiB. The whole request body is limited to 5 MiB.|
+|» normalize|body|boolean|false|Rewrite the HTML into shapes the converter understands before converting it. Defaults to `true`; leave it on unless the HTML must be converted as written. HTML larger than 128 KiB is never normalized; `normalizer.warning` then says so.<br>|
+|» format|body|string|false|Shape of `design` in the response. `json` (default) returns an object that can be passed unmodified as `newsletterContent` to `POST /smtp/template/user-templates` or `PUT /smtp/template/user-templates/{templateId}`. `yaml` returns the same design as a YAML string, easier to read but not accepted by those endpoints. To save HTML as a template, send it as `html` to those endpoints instead of copying `design`.<br>|
+|» subject|body|string|false|Email subject stored on the design|
+|» name|body|string|false|Template name stored on the design|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» format|json|
+|» format|yaml|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "format": "json",
+  "design": {
+    "author": "AI Content Generation",
+    "body": {
+      "content": []
+    }
+  },
+  "normalizer": {
+    "applied": true,
+    "changes": [
+      {
+        "rule": "buttons",
+        "where": "body > table > tbody > tr > td > a",
+        "what": "rebuilt a styled link as a button"
+      }
+    ],
+    "dropped": [],
+    "remaining": []
+  },
+  "notKept": {
+    "styleRules": {
+      "notCopied": [
+        {
+          "reason": "mobile",
+          "count": 1,
+          "examples": [
+            "@media (max-width:600px)"
+          ]
+        }
+      ]
+    },
+    "hidden": [
+      "Preview: your order shipped"
+    ],
+    "outlookOnly": []
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 413 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="convert-html-into-a-drag-and-drop-design-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The converted design, the normalizer report when normalizing was on, and what the editor cannot hold (`notKept`)|Inline|
+|400|Bad Request|Bad request. The body is not valid JSON, `html` is missing or blank, or `format` is not `json` or `yaml`.|[errorModel](#schemaerrormodel)|
+|413|Payload Too Large|Too large. The HTML is larger than 2 MiB, or the request body is larger than 5 MiB.|[errorModel](#schemaerrormodel)|
+|422|Unprocessable Entity|The HTML could not be converted to a drag-and-drop design|[errorModel](#schemaerrormodel)|
+
+<h3 id="convert-html-into-a-drag-and-drop-design-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|format|string|false|none|Format of `design`, as requested|
+|design|object|false|none|The drag-and-drop design. An object when `format` is `json`; a YAML string when `format` is `yaml`.|
+|normalizer|object|false|none|What the normalizer did. Left out when `normalize` is `false`.|
+|» applied|boolean|false|none|The HTML was rewritten|
+|» changes|[object]|false|none|Every rewrite, in order|
+|» » rule|string|false|none|none|
+|» » where|string|false|none|Path to the element in the HTML|
+|» » what|string|false|none|none|
+|» » dropped|boolean|false|none|Present and true when the rewrite removed content|
+|» dropped|[object]|false|none|Content the normalizer removed while rewriting the HTML, such as an image or a second link inside a button. Only present when `normalize` is `true`. Change that part of the HTML, for example put the image in its own row next to the button, and convert again. What the editor cannot hold at all is in `notKept`.|
+|» » rule|string|false|none|none|
+|» » where|string|false|none|none|
+|» » what|string|false|none|none|
+|» remaining|[object]|false|none|Problems still found after rewriting|
+|» » rule|string|false|none|none|
+|» » where|string|false|none|none|
+|» » problem|string|false|none|none|
+|» warning|string|false|none|Why the original HTML was used (larger than 128 KiB, or the normalizer failed)|
+|notKept|object|false|none|What the drag-and-drop editor cannot hold, so the design leaves it out on purpose. Always returned, even when `normalize` is `false`. Content the normalizer removed while rewriting is in `normalizer.dropped`; anything missing from a saved template is in `conversion.lost` of the create or update template response. Each list is empty when there is nothing to report and holds at most 20 items, without duplicates, in the order they appear in the HTML.|
+|» styleRules|object|true|none|`<style>` rules that could not be copied onto the elements, when the reader can notice it. The converter reads only `style` attributes, so the rules of a `<style>` block are first copied onto the elements they match. Rules whose loss is not visible are never listed: resets (`*`), `:link`, `:visited` and `:root` rules, email client workarounds, and rules that style no element.|
+|» » notCopied|[object]|true|none|One group per reason, in the order of `reason`. A reason with no rule is left out.|
+|» » » reason|string|true|none|- `mobile`: an `@media` rule for a screen size or device (`max-width`, `orientation`, ...). Not supported yet: the mobile layout is not kept.<br>- `dark-mode`: an `@media (prefers-color-scheme: dark)` rule, or an Outlook.com dark mode selector (`[data-ogsc]`, `[data-ogsb]`). Not supported yet: the dark mode colours are not kept.<br>- `pseudo-class`: a rule for a state or a part of an element (`:hover`, `:focus`, `::before`, ...). Usually nothing to do.<br>- `font`: an `@font-face` or `@import` rule. Usually nothing to do: the design uses the editor's fonts.<br>- `other-at-rule`: any other `@` rule (`@keyframes`, `@supports`, `@page`, an `@media` for print or every screen).<br>|
+|» » » count|integer|true|none|Number of distinct rules. An at-rule counts once for all the rules inside it; each selector of a list counts on its own.|
+|» » » examples|[string]|true|none|The first two rules seen, a selector (`.btn:hover`) or an at-rule with its condition (`@media (max-width:600px)`). An example longer than 80 characters is cut and ends with `…`.|
+|» » warning|string|false|none|Why no rule at all was copied, a fixed sentence; absent when rules were copied. "A <style> block has an unclosed brace, so its rules were not copied onto the elements." (`notCopied` is then empty): close the brace and send the HTML again. The other values say the HTML is larger than 128 KiB, or that the rules could not be copied.|
+|» hidden|[string]|true|none|Hidden text, usually the inbox preview line (preheader); the converter removes elements hidden with `display:none`. Set it as the template's `previewText` instead. Whitespace is collapsed and template tags are kept as written. Elements without text, such as a tracking pixel, are not listed.|
+|» outlookOnly|[string]|true|none|Content shown only in Outlook, in conditional comments such as `<!--[if mso]>...<![endif]-->`; the converter removes every comment. If it matters, move it into the normal HTML and send it again. Content shown to other clients (`<!--[if !mso]><!-->...<!--<![endif]-->`) is kept. Blocks that hold only layout or repeat kept content (the VML copy of a button) are not listed; a block with images but no text is listed as `Outlook-only image: <src>`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|format|json|
+|format|yaml|
+|» » » reason|mobile|
+|» » » reason|dark-mode|
+|» » » reason|pseudo-class|
+|» » » reason|font|
+|» » » reason|other-at-rule|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Create a drag-and-drop email template
+
+<a id="opIdcreateTemplate"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/smtp/template/user-templates \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "name": "Welcome email",
+    "type": "template",
+    "subject": "Welcome to Acme",
+    "previewText": "Your account is ready",
+    "senderId": 3,
+    "senderName": "Acme",
+    "locale": "en",
+    "newsletterContent": {},
+    "html": "<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>",
+    "normalize": true
+  }'
+```
+
+`POST /smtp/template/user-templates`
+
+Create an email template in Brevo's drag-and-drop editor. To save email HTML as an editable template, send the HTML in `html`; it is converted to a drag-and-drop design in the same call, exactly like `POST /smtp/template/convert-html`. There is no need to convert it first and copy the design back, which can cut off or alter a long design. Alternatively, send a design returned by the HTML conversion, unmodified, in `newsletterContent`. Send `html` or `newsletterContent`, not both; with neither, an empty template is created. Returns the ID of the new template, which can be opened and edited at `https://app.brevo.com/templates/email/edit/{id}`. When `html` was sent, the reply has `conversion` (`lost`, `normalizer`, `notKept`). Check it before relying on the template: simplify any part listed in `lost` (a URL that only gained `https://` is fine), close an unclosed brace named in `notKept.styleRules.warning`, move an image dropped from a button (`normalizer.dropped`) to its own row, and set `notKept.hidden` text as `previewText`, then update the template with `PUT /smtp/template/user-templates/{templateId}`. Mobile or dark-mode styles are not supported yet, and Outlook-only content is not kept. Hover effects and font imports are expected to be dropped. For a code-only template that keeps the HTML as written, use `POST /smtp/templates` instead.
+
+> Body parameter
+
+```json
+{
+  "name": "Welcome email",
+  "type": "template",
+  "subject": "Welcome to Acme",
+  "previewText": "Your account is ready",
+  "senderId": 3,
+  "senderName": "Acme",
+  "locale": "en",
+  "newsletterContent": {},
+  "html": "<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>",
+  "normalize": true
+}
+```
+
+<h3 id="create-a-drag-and-drop-email-template-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|Values to create the template|
+|» name|body|string|true|Name of the template, as shown in the templates list. Up to 100 characters, no HTML.|
+|» type|body|string|false|Kind of template to create. `template` for a campaign template, `automation_template` for an automation template. Defaults to `automation_template` when omitted.<br>|
+|» subject|body|string|false|Subject line of the template|
+|» previewText|body|string|false|Preview text (pre-header) shown next to the subject in the inbox|
+|» senderId|body|integer(int64)|false|ID of a sender of the account (see `GET /senders`). When omitted, the sender is set later in the editor; a template needs a sender before it can be sent.<br>|
+|» senderName|body|string|false|Name shown as the sender. Defaults to the account's default sender name.|
+|» locale|body|string|false|Locale of the editor for this template. Defaults to `en`.|
+|» newsletterContent|body|object|false|Design of the template in the drag-and-drop editor format, as returned by the HTML conversion. Pass it unmodified: the design is not validated or repaired. Cannot be sent with `html`; to save email HTML, send it in `html` instead. When both are omitted, an empty drag-and-drop template is created.<br>|
+|» html|body|string|false|Email HTML to save as the template design. It is converted to a drag-and-drop design exactly like the HTML conversion (`POST /smtp/template/convert-html`), then saved as if that design had been sent in `newsletterContent`. At most 2 MiB, and not only whitespace. Cannot be sent with `newsletterContent`. The reply then has `conversion`.<br>|
+|» normalize|body|boolean|false|Only used with `html`. Rewrite the HTML into shapes the converter understands before converting it, as the HTML conversion does. Defaults to `true`; leave it on unless the HTML must be converted as written.<br>|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|template|
+|» type|automation_template|
+|» locale|en|
+|» locale|fr|
+|» locale|de|
+|» locale|it|
+|» locale|pt|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": 42,
+  "thumbnailUrl": "https://img.mailinblue.com/automation-templates/42/thumbnail.png"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 413 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="create-a-drag-and-drop-email-template-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Template created|Inline|
+|400|Bad Request|Bad request. Possible causes include a missing or invalid name, an unknown type or locale, HTML in a text field, a senderId that doesn't belong to the account, both `html` and `newsletterContent` sent, or `html` that is only whitespace.|[errorModel](#schemaerrormodel)|
+|413|Payload Too Large|Too large. `html` is larger than 2 MiB.|[errorModel](#schemaerrormodel)|
+|422|Unprocessable Entity|`html` could not be converted to a drag-and-drop design, for example when none of its content would be kept|[errorModel](#schemaerrormodel)|
+
+<h3 id="create-a-drag-and-drop-email-template-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer|true|none|ID of the created template. It opens in the editor at `https://app.brevo.com/templates/email/edit/{id}`|
+|thumbnailUrl|string|false|none|URL of the template thumbnail. Only returned for `automation_template`.|
+|sender|object|false|none|Sender stored on the template. Only returned when the template has a sender.|
+|» id|integer|false|none|ID of the sender|
+|» name|string|false|none|Name shown as the sender, as stored on the template|
+|» email|string|false|none|Email address of the sender|
+|conversion|object|false|none|How `html` was converted. Only returned when `html` was sent. `normalizer.dropped` and `notKept` explain most of what was left out; `lost` is the safety net that catches anything else.|
+|» normalizer|object \| null|false|none|What the normalizer did, as in the HTML conversion. Null when `normalize` was `false`.|
+|» » applied|boolean|false|none|The HTML was rewritten|
+|» » changes|[object]|false|none|Every rewrite, in order|
+|» » » rule|string|false|none|none|
+|» » » where|string|false|none|Path to the element in the HTML|
+|» » » what|string|false|none|none|
+|» » » dropped|boolean|false|none|Present and true when the rewrite removed content|
+|» » dropped|[object]|false|none|Content the normalizer removed while rewriting the HTML, such as an image or a second link inside a button. Only present when `normalize` is `true`. Change that part of the HTML, for example put the image in its own row next to the button, and update the template with `html` again. What the editor cannot hold at all is in `notKept`; anything missing from the saved template is in `lost`.|
+|» » » rule|string|false|none|none|
+|» » » where|string|false|none|none|
+|» » » what|string|false|none|none|
+|» » remaining|[object]|false|none|Problems still found after rewriting|
+|» » » rule|string|false|none|none|
+|» » » where|string|false|none|none|
+|» » » problem|string|false|none|none|
+|» » warning|string|false|none|Why the original HTML was used (larger than 128 KiB, or the normalizer failed)|
+|» lost|object|false|none|Safety net: what the HTML sent has and the HTML saved does not, found by comparing the two. Fix that part of the HTML and update the template with `html`. A rewritten URL (`www.x.com` saved as `https://www.x.com`) can be a false alarm. Content the editor adds, such as the unsubscribe link, is never listed. Losses explained elsewhere are usually also in `notKept` or `normalizer.dropped`. Each list holds at most 20 items and is empty when nothing was lost.|
+|» » texts|[string]|false|none|Visible text, with whitespace collapsed. Text of one character or only punctuation is not checked.|
+|» » links|[string]|false|none|Link addresses (`href`)|
+|» » images|[string]|false|none|Image addresses (`src`)|
+|» » tags|[string]|false|none|Template tags such as `{{ params.NAME }}` or `{% if ... %}`, with inner whitespace collapsed|
+|» notKept|object|false|none|What the drag-and-drop editor cannot hold, so the design leaves it out on purpose. Always returned, even when `normalize` is `false`. Content the normalizer removed while rewriting is in `normalizer.dropped`; anything missing from the saved template is in `lost`. Each list is empty when there is nothing to report and holds at most 20 items, without duplicates, in the order they appear in the HTML.|
+|» » styleRules|object|true|none|`<style>` rules that could not be copied onto the elements, when the reader can notice it. The converter reads only `style` attributes, so the rules of a `<style>` block are first copied onto the elements they match. Rules whose loss is not visible are never listed: resets (`*`), `:link`, `:visited` and `:root` rules, email client workarounds, and rules that style no element.|
+|» » » notCopied|[object]|true|none|One group per reason, in the order of `reason`. A reason with no rule is left out.|
+|» » » » reason|string|true|none|- `mobile`: an `@media` rule for a screen size or device (`max-width`, `orientation`, ...). Not supported yet: the mobile layout is not kept.<br>- `dark-mode`: an `@media (prefers-color-scheme: dark)` rule, or an Outlook.com dark mode selector (`[data-ogsc]`, `[data-ogsb]`). Not supported yet: the dark mode colours are not kept.<br>- `pseudo-class`: a rule for a state or a part of an element (`:hover`, `:focus`, `::before`, ...). Usually nothing to do.<br>- `font`: an `@font-face` or `@import` rule. Usually nothing to do: the design uses the editor's fonts.<br>- `other-at-rule`: any other `@` rule (`@keyframes`, `@supports`, `@page`, an `@media` for print or every screen).<br>|
+|» » » » count|integer|true|none|Number of distinct rules. An at-rule counts once for all the rules inside it; each selector of a list counts on its own.|
+|» » » » examples|[string]|true|none|The first two rules seen, a selector (`.btn:hover`) or an at-rule with its condition (`@media (max-width:600px)`). An example longer than 80 characters is cut and ends with `…`.|
+|» » » warning|string|false|none|Why no rule at all was copied, a fixed sentence; absent when rules were copied. "A <style> block has an unclosed brace, so its rules were not copied onto the elements." (`notCopied` is then empty): close the brace and send the HTML again. The other values say the HTML is larger than 128 KiB, or that the rules could not be copied.|
+|» » hidden|[string]|true|none|Hidden text, usually the inbox preview line (preheader); the converter removes elements hidden with `display:none`. Set it as the template's `previewText` instead. Whitespace is collapsed and template tags are kept as written. Elements without text, such as a tracking pixel, are not listed.|
+|» » outlookOnly|[string]|true|none|Content shown only in Outlook, in conditional comments such as `<!--[if mso]>...<![endif]-->`; the converter removes every comment. If it matters, move it into the normal HTML and send it again. Content shown to other clients (`<!--[if !mso]><!-->...<!--<![endif]-->`) is kept. Blocks that hold only layout or repeat kept content (the VML copy of a button) are not listed; a block with images but no text is listed as `Outlook-only image: <src>`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» » » » reason|mobile|
+|» » » » reason|dark-mode|
+|» » » » reason|pseudo-class|
+|» » » » reason|font|
+|» » » » reason|other-at-rule|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+api-key, partner-key
+</aside>
+
+## Update a drag-and-drop email template
+
+<a id="opIdupdateTemplate"></a>
+
+> Code samples
+
+```bash
+curl https://api.brevo.com/v3/smtp/template/user-templates/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "api-key: ${API_KEY}" \
+  -d '{
+    "name": "Welcome email v2",
+    "subject": "Welcome to Acme",
+    "previewText": "Your account is ready",
+    "senderId": 3,
+    "senderName": "Acme",
+    "locale": "en",
+    "newsletterContent": {},
+    "html": "<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>",
+    "normalize": true
+  }'
+```
+
+`PUT /smtp/template/user-templates/{templateId}`
+
+Update an existing drag-and-drop email template, for example one created with `POST /smtp/template/user-templates`. Only the fields sent are changed. To replace the design with email HTML, send the HTML in `html`; it is converted to a drag-and-drop design in the same call, exactly like `POST /smtp/template/convert-html`. There is no need to convert it first and copy the design back, which can cut off or alter a long design. Alternatively, send a design returned by the HTML conversion, unmodified, in `newsletterContent`. Send `html` or `newsletterContent`, not both. Either one replaces the whole design, the HTML is rebuilt from it, and it only works for drag-and-drop templates without an A/B test or multiple languages. When `html` was sent, the reply has `conversion` (`lost`, `normalizer`, `notKept`). Check it before relying on the template: simplify any part listed in `lost` (a URL that only gained `https://` is fine), close an unclosed brace named in `notKept.styleRules.warning`, move an image dropped from a button (`normalizer.dropped`) to its own row, and set `notKept.hidden` text as `previewText`, then update the template again with `html`. Mobile or dark-mode styles are not supported yet, and Outlook-only content is not kept. Hover effects and font imports are expected to be dropped. Use this to fix or iterate on a saved template instead of creating a new one each time; for a code-only template made with `POST /smtp/templates`, use `PUT /smtp/templates/{templateId}` instead.
+
+> Body parameter
+
+```json
+{
+  "name": "Welcome email v2",
+  "subject": "Welcome to Acme",
+  "previewText": "Your account is ready",
+  "senderId": 3,
+  "senderName": "Acme",
+  "locale": "en",
+  "newsletterContent": {},
+  "html": "<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>",
+  "normalize": true
+}
+```
+
+<h3 id="update-a-drag-and-drop-email-template-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|templateId|path|integer(int64)|true|ID of the drag-and-drop template to update, as returned by `POST /smtp/template/user-templates`|
+|body|body|object|true|Values to update in the template|
+|» name|body|string|false|New name of the template, as shown in the templates list. Up to 100 characters, no HTML. Cannot be empty.|
+|» subject|body|string|false|New subject line of the template|
+|» previewText|body|string|false|New preview text (pre-header) shown next to the subject in the inbox|
+|» senderId|body|integer(int64)|false|ID of a sender of the account (see `GET /senders`)|
+|» senderName|body|string|false|New name shown as the sender. An empty value resets it to the account's default sender name.|
+|» locale|body|string|false|Locale of the editor for this template|
+|» newsletterContent|body|object|false|New design of the template in the drag-and-drop editor format, as returned by the HTML conversion. It replaces the whole design, so send the complete design, not only the changed blocks. Pass it unmodified: the design is not validated or repaired. Only for drag-and-drop templates without an A/B test or multiple languages. Cannot be sent with `html`; to save email HTML, send it in `html` instead.<br>|
+|» html|body|string|false|Email HTML to save as the template design. It is converted to a drag-and-drop design exactly like the HTML conversion (`POST /smtp/template/convert-html`), and that design replaces the whole design exactly like `newsletterContent`, with the same restrictions. At most 2 MiB, and not only whitespace. Cannot be sent with `newsletterContent`. The reply then has `conversion`.<br>|
+|» normalize|body|boolean|false|Only used with `html`. Rewrite the HTML into shapes the converter understands before converting it, as the HTML conversion does. Defaults to `true`; leave it on unless the HTML must be converted as written.<br>|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» locale|en|
+|» locale|fr|
+|» locale|de|
+|» locale|it|
+|» locale|pt|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": 42,
+  "thumbnailUrl": "https://img.mailinblue.com/automation-templates/42/thumbnail.png"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 413 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "code": "method_not_allowed",
+  "message": "POST Method is not allowed on this path"
+}
+```
+
+<h3 id="update-a-drag-and-drop-email-template-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Template updated|Inline|
+|400|Bad Request|Bad request. Possible causes include no field to update, an empty or invalid name, an unknown locale, HTML in a text field, a senderId that doesn't belong to the account, a design or `html` sent for a template that was not built in the drag-and-drop editor, both `html` and `newsletterContent` sent, or `html` that is only whitespace.|[errorModel](#schemaerrormodel)|
+|403|Forbidden|The template is a campaign that is being sent or was already sent, so it cannot be changed.|[errorModel](#schemaerrormodel)|
+|404|Not Found|No template with this ID in the account|[errorModel](#schemaerrormodel)|
+|413|Payload Too Large|Too large. `html` is larger than 2 MiB.|[errorModel](#schemaerrormodel)|
+|422|Unprocessable Entity|`html` could not be converted to a drag-and-drop design, for example when none of its content would be kept|[errorModel](#schemaerrormodel)|
+
+<h3 id="update-a-drag-and-drop-email-template-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer|true|none|ID of the updated template. It opens in the editor at `https://app.brevo.com/templates/email/edit/{id}`|
+|thumbnailUrl|string|false|none|URL of the template thumbnail. Only returned for `automation_template`. When the design changed, the new thumbnail can take a minute to appear.|
+|sender|object|false|none|Sender stored on the template. Only returned when the template has a sender.|
+|» id|integer|false|none|ID of the sender|
+|» name|string|false|none|Name shown as the sender, as stored on the template|
+|» email|string|false|none|Email address of the sender|
+|conversion|object|false|none|How `html` was converted. Only returned when `html` was sent. `normalizer.dropped` and `notKept` explain most of what was left out; `lost` is the safety net that catches anything else.|
+|» normalizer|object \| null|false|none|What the normalizer did, as in the HTML conversion. Null when `normalize` was `false`.|
+|» » applied|boolean|false|none|The HTML was rewritten|
+|» » changes|[object]|false|none|Every rewrite, in order|
+|» » » rule|string|false|none|none|
+|» » » where|string|false|none|Path to the element in the HTML|
+|» » » what|string|false|none|none|
+|» » » dropped|boolean|false|none|Present and true when the rewrite removed content|
+|» » dropped|[object]|false|none|Content the normalizer removed while rewriting the HTML, such as an image or a second link inside a button. Only present when `normalize` is `true`. Change that part of the HTML, for example put the image in its own row next to the button, and update the template with `html` again. What the editor cannot hold at all is in `notKept`; anything missing from the saved template is in `lost`.|
+|» » » rule|string|false|none|none|
+|» » » where|string|false|none|none|
+|» » » what|string|false|none|none|
+|» » remaining|[object]|false|none|Problems still found after rewriting|
+|» » » rule|string|false|none|none|
+|» » » where|string|false|none|none|
+|» » » problem|string|false|none|none|
+|» » warning|string|false|none|Why the original HTML was used (larger than 128 KiB, or the normalizer failed)|
+|» lost|object|false|none|Safety net: what the HTML sent has and the HTML saved does not, found by comparing the two. Fix that part of the HTML and update the template with `html`. A rewritten URL (`www.x.com` saved as `https://www.x.com`) can be a false alarm. Content the editor adds, such as the unsubscribe link, is never listed. Losses explained elsewhere are usually also in `notKept` or `normalizer.dropped`. Each list holds at most 20 items and is empty when nothing was lost.|
+|» » texts|[string]|false|none|Visible text, with whitespace collapsed. Text of one character or only punctuation is not checked.|
+|» » links|[string]|false|none|Link addresses (`href`)|
+|» » images|[string]|false|none|Image addresses (`src`)|
+|» » tags|[string]|false|none|Template tags such as `{{ params.NAME }}` or `{% if ... %}`, with inner whitespace collapsed|
+|» notKept|object|false|none|What the drag-and-drop editor cannot hold, so the design leaves it out on purpose. Always returned, even when `normalize` is `false`. Content the normalizer removed while rewriting is in `normalizer.dropped`; anything missing from the saved template is in `lost`. Each list is empty when there is nothing to report and holds at most 20 items, without duplicates, in the order they appear in the HTML.|
+|» » styleRules|object|true|none|`<style>` rules that could not be copied onto the elements, when the reader can notice it. The converter reads only `style` attributes, so the rules of a `<style>` block are first copied onto the elements they match. Rules whose loss is not visible are never listed: resets (`*`), `:link`, `:visited` and `:root` rules, email client workarounds, and rules that style no element.|
+|» » » notCopied|[object]|true|none|One group per reason, in the order of `reason`. A reason with no rule is left out.|
+|» » » » reason|string|true|none|- `mobile`: an `@media` rule for a screen size or device (`max-width`, `orientation`, ...). Not supported yet: the mobile layout is not kept.<br>- `dark-mode`: an `@media (prefers-color-scheme: dark)` rule, or an Outlook.com dark mode selector (`[data-ogsc]`, `[data-ogsb]`). Not supported yet: the dark mode colours are not kept.<br>- `pseudo-class`: a rule for a state or a part of an element (`:hover`, `:focus`, `::before`, ...). Usually nothing to do.<br>- `font`: an `@font-face` or `@import` rule. Usually nothing to do: the design uses the editor's fonts.<br>- `other-at-rule`: any other `@` rule (`@keyframes`, `@supports`, `@page`, an `@media` for print or every screen).<br>|
+|» » » » count|integer|true|none|Number of distinct rules. An at-rule counts once for all the rules inside it; each selector of a list counts on its own.|
+|» » » » examples|[string]|true|none|The first two rules seen, a selector (`.btn:hover`) or an at-rule with its condition (`@media (max-width:600px)`). An example longer than 80 characters is cut and ends with `…`.|
+|» » » warning|string|false|none|Why no rule at all was copied, a fixed sentence; absent when rules were copied. "A <style> block has an unclosed brace, so its rules were not copied onto the elements." (`notCopied` is then empty): close the brace and send the HTML again. The other values say the HTML is larger than 128 KiB, or that the rules could not be copied.|
+|» » hidden|[string]|true|none|Hidden text, usually the inbox preview line (preheader); the converter removes elements hidden with `display:none`. Set it as the template's `previewText` instead. Whitespace is collapsed and template tags are kept as written. Elements without text, such as a tracking pixel, are not listed.|
+|» » outlookOnly|[string]|true|none|Content shown only in Outlook, in conditional comments such as `<!--[if mso]>...<![endif]-->`; the converter removes every comment. If it matters, move it into the normal HTML and send it again. Content shown to other clients (`<!--[if !mso]><!-->...<!--<![endif]-->`) is kept. Blocks that hold only layout or repeat kept content (the VML copy of a button) are not listed; a block with images but no text is listed as `Outlook-only image: <src>`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» » » » reason|mobile|
+|» » » » reason|dark-mode|
+|» » » » reason|pseudo-class|
+|» » » » reason|font|
+|» » » » reason|other-at-rule|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50039,7 +51169,7 @@ Percentage of a particular event for both versions
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|emailTo|[string(email)]|false|none|List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. You can not send more than 50 test emails per day_.<br>|
+|emailTo|[string(email)]|false|none|List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. Per-request and daily limits apply, see the endpoint description_.<br>|
 
 <h2 id="tocS_postSendFailed">postSendFailed</h2>
 <!-- backwards compatibility -->

@@ -4752,6 +4752,7 @@ Retrieves the settings for OAuth applications for the instance (dynamic client r
   "aud_claim_enabled": true,
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
+  "refresh_token_rotation_grace_period": 0,
   "revoke_oauth_grants_on_session_end": true,
   "revoke_oauth_grants_on_password_change": true,
   "client_id_metadata_documents_advertised": true,
@@ -4795,6 +4796,7 @@ curl https://api.clerk.com/v1/instance/oauth_application_settings \
     "aud_claim_enabled": true,
     "aud_claim_refresh_backfill_enabled": true,
     "pkce_required": true,
+    "refresh_token_rotation_grace_period": 0,
     "revoke_oauth_grants_on_session_end": true,
     "revoke_oauth_grants_on_password_change": true,
     "client_id_metadata_documents_advertised": true,
@@ -4822,6 +4824,7 @@ Updates the OAuth application settings for the instance.
   "aud_claim_enabled": true,
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
+  "refresh_token_rotation_grace_period": 0,
   "revoke_oauth_grants_on_session_end": true,
   "revoke_oauth_grants_on_password_change": true,
   "client_id_metadata_documents_advertised": true,
@@ -4842,6 +4845,7 @@ Updates the OAuth application settings for the instance.
 |» aud_claim_enabled|body|boolean \| null|false|Whether OAuth access tokens can include an aud claim derived from the RFC 8707 resource parameter.|
 |» aud_claim_refresh_backfill_enabled|body|boolean \| null|false|Whether refresh grants without a resource can adopt the requested resource when audience claims are enabled.|
 |» pkce_required|body|boolean \| null|false|Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.|
+|» refresh_token_rotation_grace_period|body|integer|false|Seconds after a refresh during which the refresh token it replaced can be redeemed once more, for a client that never received the response. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 makes refresh tokens strictly single use. Omit this field to leave the setting unchanged.|
 |» revoke_oauth_grants_on_session_end|body|boolean \| null|false|Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider.|
 |» revoke_oauth_grants_on_password_change|body|boolean \| null|false|Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected.|
 |» client_id_metadata_documents_advertised|body|boolean \| null|false|Whether the instance advertises support for Client ID Metadata Documents in its OAuth authorization server metadata.|
@@ -4866,6 +4870,7 @@ Updates the OAuth application settings for the instance.
   "aud_claim_enabled": true,
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
+  "refresh_token_rotation_grace_period": 0,
   "revoke_oauth_grants_on_session_end": true,
   "revoke_oauth_grants_on_password_change": true,
   "client_id_metadata_documents_advertised": true,
@@ -24199,6 +24204,7 @@ times out. Cursor pagination requires the `created_at` ordering, which is the de
 |provider|query|string|false|Returns users with external accounts for the specified OAuth provider.<br>Must be used in combination with the `provider_user_id` parameter.<br>For example, use `provider=oauth_google&provider_user_id=12345` to retrieve a user with Google provider user ID 12345.|
 |provider_user_id|query|[string]|false|Returns users with the specified provider user IDs for a specific provider.<br>Must be used in combination with the `provider` parameter.<br>For example, use `provider=oauth_google&provider_user_id=12345` to retrieve a user with Google provider user ID 12345.<br>Accepts up to 100 provider user IDs.<br>Any provider user IDs not found are ignored.|
 |metadata|query|[string]|false|Returns users matching every one of the given metadata filters. Repeat it once per filter; each value<br>is a JSON object with these fields:<br><br>- `scope` (required): `public`, `private` or `unsafe`, the metadata to match against.<br>- `key` (required): a dot-separated path into the metadata, e.g. `settings.theme`. Escape a<br>  literal dot in a key as `\.`.<br>- `match` (required): `exists` matches users holding the key, whether it holds a value or nested<br>  keys. `equals` matches the whole value, case-insensitively.<br>- `value`: required for `equals`; not allowed for `exists`.<br>- `negate`: `true` inverts the filter. With `exists` it returns the users who do not hold the<br>  key. With `equals` it returns the users who hold the key with a different value.<br><br>Other fields are rejected.<br><br>With `metadata`, `offset` plus `limit` cannot exceed 1000, and `starting_after` is not accepted.<br>`GET /v1/users/count` does not accept `metadata`.<br><br>Results are eventually consistent. A user created, updated or deleted a short time ago may not<br>yet be reflected in which users are returned or in their order. To read a user right after<br>writing it, fetch it by ID.|
+|include_directory_data|query|boolean|false|When `true`, each user includes `directories`, their Directory Sync links and the groups they<br>belong to in each directory.|
 |limit|query|integer|false|Applies a limit to the number of results returned.<br>Can be used for paginating the results together with `offset`.|
 |offset|query|integer|false|Skip the first `offset` results when paginating.<br>Needs to be an integer greater or equal to zero.<br>To be used in conjunction with `limit`.|
 |starting_after|query|string|false|A cursor for pagination: the `id` of the last user on the previous page. Returns the users that follow it.<br><br>**Requires ordering by `created_at`** — that is, `order_by` omitted, or set to `created_at`, `+created_at`<br>or `-created_at`. Any other `order_by` value is rejected with a 422: the other orderings sort by a value<br>that is neither unique per user nor immutable, so a cursor over them would skip or repeat users.<br><br>Cannot be combined with a non-zero `offset`, which is also a 422. Keep every other parameter identical<br>across requests, and stop when a page returns fewer than `limit` users.|
@@ -24529,6 +24535,7 @@ times out. Cursor pagination requires the `created_at` ordering, which is the de
     "last_active_at": 1700690400000,
     "legal_accepted_at": 1700690400000,
     "bypass_client_trust": false,
+    "app_review_account": false,
     "directories": [
       {
         "id": "string",
@@ -24746,6 +24753,7 @@ curl https://api.clerk.com/v1/users \
     "create_organizations_limit": 0,
     "created_at": "string",
     "bypass_client_trust": true,
+    "app_review_account": true,
     "banned": true,
     "locked": true
   }'
@@ -24807,6 +24815,7 @@ The following rate limit rules apply to this endpoint: 1000 requests per 10 seco
   "create_organizations_limit": 0,
   "created_at": "string",
   "bypass_client_trust": true,
+  "app_review_account": true,
   "banned": true,
   "locked": true
 }
@@ -24847,6 +24856,7 @@ The following rate limit rules apply to this endpoint: 1000 requests per 10 seco
 |» create_organizations_limit|body|integer \| null|false|The maximum number of organizations the user can create. 0 means unlimited.<br>|
 |» created_at|body|string \| null|false|A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).|
 |» bypass_client_trust|body|boolean \| null|false|When set to `true`, the user will bypass Device Trust checks during sign-in.|
+|» app_review_account|body|boolean \| null|false|When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. Use it for the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a password, and an instance that does not require multi-factor authentication.|
 |» banned|body|boolean \| null|false|When set to `true`, the user is created already banned and cannot sign in.<br>Requires the same plan support as the ban user endpoint.|
 |» locked|body|boolean \| null|false|When set to `true`, the user is created already locked.<br>Requires the user lockout feature to be enabled on the instance.|
 
@@ -25169,6 +25179,7 @@ The following rate limit rules apply to this endpoint: 1000 requests per 10 seco
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -25424,6 +25435,7 @@ Retrieve the details of a user
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |user_id|path|string|true|The ID of the user to retrieve|
+|include_directory_data|query|boolean|false|When `true`, the user includes `directories`, their Directory Sync links and the groups they<br>belong to in each directory.|
 
 > Example responses
 
@@ -25735,6 +25747,7 @@ Retrieve the details of a user
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -25836,6 +25849,23 @@ Retrieve the details of a user
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "errors": [
+    {
+      "message": "string",
+      "long_message": "string",
+      "code": "string",
+      "meta": {}
+    }
+  ],
+  "meta": {},
+  "clerk_trace_id": "string"
+}
+```
+
 <h3 id="retrieve-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -25844,6 +25874,7 @@ Retrieve the details of a user
 |400|Bad Request|Request was not successful|[ClerkErrors](#schemaclerkerrors)|
 |401|Unauthorized|Authentication invalid|[ClerkErrors](#schemaclerkerrors)|
 |404|Not Found|Resource not found|[ClerkErrors](#schemaclerkerrors)|
+|422|Unprocessable Entity|Invalid request parameters|[ClerkErrors](#schemaclerkerrors)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -25996,7 +26027,8 @@ curl https://api.clerk.com/v1/users/string \
     "skip_legal_checks": true,
     "create_organizations_limit": 0,
     "created_at": "string",
-    "bypass_client_trust": true
+    "bypass_client_trust": true,
+    "app_review_account": true
   }'
 ```
 
@@ -26050,7 +26082,8 @@ You can also choose to sign the user out of all their active sessions on any dev
   "skip_legal_checks": true,
   "create_organizations_limit": 0,
   "created_at": "string",
-  "bypass_client_trust": true
+  "bypass_client_trust": true,
+  "app_review_account": true
 }
 ```
 
@@ -26090,6 +26123,7 @@ You can also choose to sign the user out of all their active sessions on any dev
 |» create_organizations_limit|body|integer \| null|false|The maximum number of organizations the user can create. 0 means unlimited.|
 |» created_at|body|string \| null|false|A custom date/time denoting _when_ the user signed up to the application, specified in RFC3339 format (e.g. `2012-10-20T07:15:20.902Z`).|
 |» bypass_client_trust|body|boolean \| null|false|When set to `true`, the user will bypass Device Trust checks during sign-in.|
+|» app_review_account|body|boolean \| null|false|When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. Use it for the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a password, and an instance that does not require multi-factor authentication.|
 
 > Example responses
 
@@ -26401,6 +26435,7 @@ You can also choose to sign the user out of all their active sessions on any dev
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -26885,6 +26920,7 @@ Marks the given user as banned, which means that all their sessions and OAuth gr
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -27297,6 +27333,7 @@ Removes the ban mark from the given user.
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -27727,6 +27764,7 @@ Marks multiple users as banned, which means that all their sessions are revoked 
     "last_active_at": 1700690400000,
     "legal_accepted_at": 1700690400000,
     "bypass_client_trust": false,
+    "app_review_account": false,
     "directories": [
       {
         "id": "string",
@@ -28184,6 +28222,7 @@ Removes the ban mark from multiple users.
     "last_active_at": 1700690400000,
     "legal_accepted_at": 1700690400000,
     "bypass_client_trust": false,
+    "app_review_account": false,
     "directories": [
       {
         "id": "string",
@@ -28624,6 +28663,7 @@ Lock duration can be configured in the instance's restrictions settings.
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -29036,6 +29076,7 @@ Removes the lock from the given user.
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -29495,6 +29536,7 @@ Some users cannot be merged. The request then fails with a 409 `user_merge_not_a
     "last_active_at": 1700690400000,
     "legal_accepted_at": 1700690400000,
     "bypass_client_trust": false,
+    "app_review_account": false,
     "directories": [
       {
         "id": "string",
@@ -29848,6 +29890,7 @@ Some users cannot be merged. The request then fails with a 409 `user_merge_not_a
     "last_active_at": 1700690400000,
     "legal_accepted_at": 1700690400000,
     "bypass_client_trust": false,
+    "app_review_account": false,
     "directories": [
       {
         "id": "string",
@@ -30333,6 +30376,7 @@ file: string
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -30781,6 +30825,7 @@ Delete a user's profile image
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -31221,6 +31266,7 @@ explicitly intend to overwrite a metadata field wholesale.
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -31714,6 +31760,7 @@ You can remove metadata keys at any level by setting their value to `null`.
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -33661,6 +33708,7 @@ If the user does not have a password, the user is returned unchanged and no pass
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -43170,7 +43218,7 @@ A reverification scoped to a session. Returned so a resource server can validate
 |public_metadata|object|true|none|none|
 |label|string \| null|false|none|none|
 |created_at|integer(int64)|true|none|Unix timestamp of creation<br>|
-|updated_at|integer(int64)|true|none|Unix timestamp of creation<br>|
+|updated_at|integer(int64)|true|none|Unix timestamp of last update.<br>|
 |verification|object \| null|true|none|none|
 
 #### Enumerated Values
@@ -43964,6 +44012,7 @@ Metadata describing a user's linkage to a directory. Included in user responses 
   "last_active_at": 1700690400000,
   "legal_accepted_at": 1700690400000,
   "bypass_client_trust": false,
+  "app_review_account": false,
   "directories": [
     {
       "id": "string",
@@ -44064,6 +44113,7 @@ Metadata describing a user's linkage to a directory. Included in user responses 
 |last_active_at|integer(int64) \| null|true|none|Unix timestamp of the latest session activity, with day precision.<br>|
 |legal_accepted_at|integer(int64) \| null|true|none|Unix timestamp of when the user accepted the legal requirements.<br>|
 |bypass_client_trust|boolean|false|none|When set to `true`, the user will bypass Device Trust checks during sign-in.|
+|app_review_account|boolean|false|none|When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. It is the account you give App Store and Google Play reviewers.|
 |directories|[[SCIMUserMetadata](#schemascimusermetadata)]|false|none|All loaded directory links. Omitted when links were not loaded; an empty array means the user has no directory links.<br>|
 |directory|object|false|none|**Deprecated.** The most recently updated directory link. Use directories for all links.|
 |scim|object \| null|false|none|**Deprecated.** Alias of directory. Use directories for all links.|
@@ -44389,6 +44439,7 @@ Metadata describing a user's linkage to a directory. Included in user responses 
       "last_active_at": 1700690400000,
       "legal_accepted_at": 1700690400000,
       "bypass_client_trust": false,
+      "app_review_account": false,
       "directories": [
         {
           "id": "string",
@@ -47502,6 +47553,7 @@ Per-instance SMS communication settings, including the SMS country blocklist.
   "aud_claim_enabled": true,
   "aud_claim_refresh_backfill_enabled": true,
   "pkce_required": true,
+  "refresh_token_rotation_grace_period": 0,
   "revoke_oauth_grants_on_session_end": true,
   "revoke_oauth_grants_on_password_change": true,
   "client_id_metadata_documents_advertised": true,
@@ -47522,6 +47574,7 @@ Per-instance SMS communication settings, including the SMS country blocklist.
 |aud_claim_enabled|boolean|true|none|Whether OAuth access tokens can include an aud claim derived from the RFC 8707 resource parameter.|
 |aud_claim_refresh_backfill_enabled|boolean|true|none|Whether refresh grants without a resource can adopt the requested resource when audience claims are enabled.|
 |pkce_required|boolean|true|none|Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.|
+|refresh_token_rotation_grace_period|integer|true|none|Seconds after a refresh during which the refresh token it replaced can be redeemed once more, for a client that never received the response. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 makes refresh tokens strictly single use.|
 |revoke_oauth_grants_on_session_end|boolean|true|none|Whether an OAuth grant ends once the Clerk Session the user approved it from has ended (sign-out, expiry, or revocation). Clerk then refuses the grant's refresh token with invalid_grant and revokes the grant, and refuses its access tokens at the userinfo, introspection, token exchange and access token verification endpoints. A JWT access token that a resource server verifies on its own stays valid until it expires. Grants issued before this was recorded, and grants not approved from a Session, are unaffected. Cannot be enabled for an application on the legacy OAuth 2.0 provider.|
 |revoke_oauth_grants_on_password_change|boolean|true|none|Whether a password change that signs the user out of other sessions also revokes the user's OAuth grants (authorization codes, refresh tokens, and opaque access tokens). JWT access tokens cannot be revoked and stay valid until they expire. Requires the new OAuth IdP; applications on the legacy OAuth 2.0 provider are not affected.|
 |client_id_metadata_documents_advertised|boolean|true|none|Whether the instance advertises support for Client ID Metadata Documents in its OAuth authorization server metadata.|

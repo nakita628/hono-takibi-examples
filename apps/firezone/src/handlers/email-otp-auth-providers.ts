@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getEmailOtpAuthProvidersIdRoute, getEmailOtpAuthProvidersRoute } from '../routes'
+import type { getEmailOtpAuthProvidersRoute, getEmailOtpAuthProvidersIdRoute } from '../routes'
 
 export const getEmailOtpAuthProvidersRouteHandler: RouteHandler<
   typeof getEmailOtpAuthProvidersRoute

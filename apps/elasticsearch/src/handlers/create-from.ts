@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { postCreateFromSourceDestRoute, putCreateFromSourceDestRoute } from '../routes'
+import type { putCreateFromSourceDestRoute, postCreateFromSourceDestRoute } from '../routes'
 
 export const putCreateFromSourceDestRouteHandler: RouteHandler<
   typeof putCreateFromSourceDestRoute

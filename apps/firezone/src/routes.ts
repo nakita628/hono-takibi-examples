@@ -4580,6 +4580,15 @@ const PolicyCreateParamsSchema = z
       .nullable()
       .exactOptional()
       .openapi({ description: 'Policy Description', example: 'Policy to allow something' }),
+    device_trust: z
+      .enum(['none', 'organization'])
+      .default('none')
+      .exactOptional()
+      .openapi({
+        description:
+          "The certificate the Client must present on its current connection. `none` asks for none. `organization` asks for one that chains to one of the account's trust anchors, and returns 422 when the account has no trust anchors.",
+        example: 'none',
+      }),
     flow_log_uploads_enabled: z
       .boolean()
       .default(true)
@@ -4627,8 +4636,9 @@ const PolicyCreateParamsSchema = z
       .default(false)
       .exactOptional()
       .openapi({
+        deprecated: true,
         description:
-          "Whether the Client must present a valid X.509 certificate from one of the account's trust anchors on its current connection. Device posture checks then match only on the identifiers that certificate proves. Defaults to false. Setting it to true returns 422 when the account has no trust anchors.",
+          'Deprecated: use `device_trust`. `true` is `organization` and `false` is `none`. Ignored when `device_trust` is also given.',
         example: false,
       }),
     resource_id: z
@@ -7697,6 +7707,12 @@ const PolicySchema = z
       .string()
       .nullable()
       .openapi({ description: 'Policy Description', example: 'Policy to allow something' }),
+    device_trust: z
+      .enum(['none', 'organization'])
+      .openapi({
+        description: 'The certificate the Client must present on its current connection',
+        example: 'none',
+      }),
     flow_log_uploads_enabled: z
       .boolean()
       .openapi({
@@ -7744,8 +7760,8 @@ const PolicySchema = z
     require_attestation: z
       .boolean()
       .openapi({
-        description:
-          "Whether the Client must present a valid X.509 certificate from one of the account's trust anchors",
+        deprecated: true,
+        description: 'Deprecated: use `device_trust`. True when `device_trust` is `organization`.',
         example: false,
       }),
     resource_id: z
@@ -7762,6 +7778,7 @@ const PolicySchema = z
       'id',
       'is_disabled',
       'postures',
+      'device_trust',
       'require_attestation',
       'resource_id',
     ],
@@ -8853,33 +8870,6 @@ const StringScalarProviderComparisonSchema = z
   .openapi({ required: ['field', 'op', 'value'], title: 'string scalar provider comparison' })
   .openapi('StringScalarProviderComparison')
 
-const X509AuthProviderSchema = z
-  .object({
-    account_id: z
-      .uuid()
-      .openapi({ description: 'Account ID', example: '5e6f7d8c-9b0a-1c2d-3e4f-5a6b7c8d9e0f' }),
-    context: z.literal('clients_only').openapi({ description: 'Context', example: 'clients_only' }),
-    id: z
-      .uuid()
-      .openapi({ description: 'Provider ID', example: '42a7f82f-831a-4a9d-8f17-c66c2bb6e205' }),
-    inserted_at: z.iso
-      .datetime({ offset: true })
-      .openapi({ description: 'Creation timestamp', example: '2025-01-01T00:00:00Z' }),
-    is_disabled: z
-      .boolean()
-      .openapi({ description: 'Whether provider is disabled', example: true }),
-    name: z.string().openapi({ description: 'Provider name', example: 'X.509' }),
-    updated_at: z.iso
-      .datetime({ offset: true })
-      .openapi({ description: 'Update timestamp', example: '2025-01-15T10:30:00Z' }),
-  })
-  .openapi({
-    description: 'X.509 Auth Provider',
-    required: ['account_id', 'context', 'id', 'inserted_at', 'is_disabled', 'name', 'updated_at'],
-    title: 'X509AuthProvider',
-  })
-  .openapi('X509AuthProvider')
-
 const ActorsResponseSchema = z
   .object({
     data: z.array(ActorSchema).exactOptional().openapi({ description: 'Actors details' }),
@@ -9151,6 +9141,13 @@ const PolicyUpdateParamsSchema = z
       .nullable()
       .exactOptional()
       .openapi({ description: 'Policy Description', example: 'Updated description' }),
+    device_trust: z
+      .enum(['none', 'organization'])
+      .exactOptional()
+      .openapi({
+        description:
+          "The certificate the Client must present on its current connection. `none` asks for none. `organization` asks for one that chains to one of the account's trust anchors, and returns 422 when the account has no trust anchors.",
+      }),
     flow_log_uploads_enabled: z
       .boolean()
       .exactOptional()
@@ -9193,8 +9190,9 @@ const PolicyUpdateParamsSchema = z
       .boolean()
       .exactOptional()
       .openapi({
+        deprecated: true,
         description:
-          "Whether the Client must present a valid X.509 certificate from one of the account's trust anchors on its current connection. Setting it to true returns 422 when the account has no trust anchors.",
+          'Deprecated: use `device_trust`. `true` is `organization` and `false` is `none`. Ignored when `device_trust` is also given.',
       }),
     resource_id: z.uuid().exactOptional().openapi({ description: 'Resource ID' }),
   })
@@ -9225,15 +9223,6 @@ const DatetimeScalarDeviceComparisonSchema = z
   })
   .openapi({ required: ['field', 'op', 'value'], title: 'datetime scalar device comparison' })
   .openapi('DatetimeScalarDeviceComparison')
-
-const X509AuthProviderResponseSchema = z
-  .object({ data: X509AuthProviderSchema.exactOptional() })
-  .openapi({
-    description: 'Response schema for a single X.509 Auth Provider',
-    title: 'X509AuthProviderResponse',
-    required: [],
-  })
-  .openapi('X509AuthProviderResponse')
 
 const DefenderPostureProviderListResponseSchema = z
   .object({
@@ -16267,92 +16256,6 @@ export const patchIntunePostureProvidersIdRoute = createRoute({
             title: 'Unprocessable Content',
             type: 'about:blank',
             validation_errors: { name: ["can't be blank"] },
-          },
-        },
-      },
-    },
-    429: {
-      description: 'Too Many Requests',
-      content: {
-        'application/problem+json': {
-          schema: ProblemDetailsSchema,
-          example: {
-            detail:
-              'Rate limit exceeded. Retry after the time indicated in the Retry-After header.',
-            status: 429,
-            title: 'Too Many Requests',
-            type: 'about:blank',
-          },
-        },
-      },
-    },
-  },
-  callbacks: {},
-})
-
-export const getX509AuthProviderRoute = createRoute({
-  method: 'get',
-  path: '/x509_auth_provider',
-  tags: ['X.509 Auth Providers'],
-  summary: 'Show X.509 Auth Provider',
-  operationId: 'PortalAPI.X509AuthProviderController.show',
-  responses: {
-    200: {
-      description: 'X.509 Auth Provider Response',
-      content: { 'application/json': { schema: X509AuthProviderResponseSchema } },
-    },
-    400: {
-      description: 'Bad Request',
-      content: {
-        'application/problem+json': {
-          schema: ProblemDetailsSchema,
-          example: {
-            detail: 'The request could not be processed.',
-            status: 400,
-            title: 'Bad Request',
-            type: 'about:blank',
-          },
-        },
-      },
-    },
-    401: {
-      description: 'Unauthorized',
-      content: {
-        'application/problem+json': {
-          schema: ProblemDetailsSchema,
-          example: {
-            detail: 'Authentication credentials were missing or invalid.',
-            status: 401,
-            title: 'Unauthorized',
-            type: 'about:blank',
-          },
-        },
-      },
-    },
-    403: {
-      description: 'Forbidden',
-      content: {
-        'application/problem+json': {
-          schema: ProblemDetailsSchema,
-          example: {
-            detail: 'You do not have permission to perform this action.',
-            status: 403,
-            title: 'Forbidden',
-            type: 'about:blank',
-          },
-        },
-      },
-    },
-    404: {
-      description: 'Not Found',
-      content: {
-        'application/problem+json': {
-          schema: ProblemDetailsSchema,
-          example: {
-            detail: 'The requested resource could not be found.',
-            status: 404,
-            title: 'Not Found',
-            type: 'about:blank',
           },
         },
       },

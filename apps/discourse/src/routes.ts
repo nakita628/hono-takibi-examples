@@ -2389,8 +2389,28 @@ export const putGroupsIdJsonRoute = createRoute({
       content: {
         'application/json': {
           schema: z
-            .strictObject({ success: z.string().openapi({ example: 'OK' }) })
-            .openapi({ required: ['success'] }),
+            .strictObject({
+              success: z.string().openapi({ example: 'OK' }),
+              flair_url: z.string().nullable(),
+              flair_type: z
+                .union([z.literal('icon'), z.literal('image'), z.literal(null)])
+                .nullable(),
+              flair_icon: z.string().nullable(),
+              flair_upload_id: z.int().nullable(),
+              flair_bg_color: z.string().nullable(),
+              flair_color: z.string().nullable(),
+            })
+            .openapi({
+              required: [
+                'success',
+                'flair_url',
+                'flair_type',
+                'flair_icon',
+                'flair_upload_id',
+                'flair_bg_color',
+                'flair_color',
+              ],
+            }),
         },
       },
     },
@@ -3135,7 +3155,6 @@ export const getNotificationsJsonRoute = createRoute({
                     .openapi({ required: [] }),
                 )
                 .exactOptional(),
-              total_rows_notifications: z.int().exactOptional(),
               seen_notification_id: z.int().exactOptional(),
               load_more_notifications: z.string().exactOptional(),
             })

@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getLicenseRoute,
+  putLicenseRoute,
+  postLicenseRoute,
   deleteLicenseRoute,
   getLicenseBasicStatusRoute,
-  getLicenseRoute,
   getLicenseTrialStatusRoute,
-  postLicenseRoute,
   postLicenseStartBasicRoute,
   postLicenseStartTrialRoute,
-  putLicenseRoute,
 } from '../routes'
 
 export const getLicenseRouteHandler: RouteHandler<typeof getLicenseRoute> = async (c) => {

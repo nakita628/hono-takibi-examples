@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getGitignoreTemplatesNameRoute, getGitignoreTemplatesRoute } from '../routes'
+import type { getGitignoreTemplatesRoute, getGitignoreTemplatesNameRoute } from '../routes'
 
 export const getGitignoreTemplatesRouteHandler: RouteHandler<
   typeof getGitignoreTemplatesRoute

@@ -1,20 +1,20 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteUserStarsDashboardUidDashboardUidRoute,
+  getUserRoute,
+  putUserRoute,
   getUserAuthTokensRoute,
   getUserEmailUpdateRoute,
   getUserOrgsRoute,
-  getUserPreferencesRoute,
-  getUserQuotasRoute,
-  getUserRoute,
-  getUserTeamsRoute,
-  patchUserPreferencesRoute,
-  postUserRevokeAuthTokenRoute,
-  postUserStarsDashboardUidDashboardUidRoute,
-  postUserUsingOrgIdRoute,
   putUserPasswordRoute,
+  getUserPreferencesRoute,
+  patchUserPreferencesRoute,
   putUserPreferencesRoute,
-  putUserRoute,
+  getUserQuotasRoute,
+  postUserRevokeAuthTokenRoute,
+  deleteUserStarsDashboardUidDashboardUidRoute,
+  postUserStarsDashboardUidDashboardUidRoute,
+  getUserTeamsRoute,
+  postUserUsingOrgIdRoute,
 } from '../routes'
 
 export const getUserRouteHandler: RouteHandler<typeof getUserRoute> = async (c) => {

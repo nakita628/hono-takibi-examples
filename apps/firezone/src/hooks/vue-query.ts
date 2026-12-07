@@ -132,10 +132,6 @@ export function getSophosPostureProvidersKey() {
   return ['sophos_posture_providers'] as const
 }
 
-export function getX509AuthProviderKey() {
-  return ['x509_auth_provider'] as const
-}
-
 export function getGroupsQueryKey(
   args: MaybeRefOrGetter<InferRequestType<typeof client.groups.$get>>,
 ) {
@@ -3588,81 +3584,6 @@ export function usePatchIntunePostureProvidersId<TError = DefaultError, TOnMutat
       ...mutationOptions,
       ...mutationDefaults,
       mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getX509AuthProviderQueryKey() {
-  return ['x509_auth_provider', '/x509_auth_provider'] as const
-}
-
-export function getX509AuthProviderQueryOptions(options?: ClientRequestOptions) {
-  return {
-    queryKey: getX509AuthProviderQueryKey(),
-    queryFn({ signal }: QueryFunctionContext) {
-      return parseResponse(
-        client.x509_auth_provider.$get(undefined, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
-      )
-    },
-  }
-}
-
-export function useX509AuthProvider<
-  TData = Awaited<
-    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-  >,
-  TError = DefaultError,
->(
-  options?: {
-    query?: Omit<
-      Extract<
-        UseQueryOptions<
-          Awaited<
-            ReturnType<
-              typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>
-            >
-          >,
-          TError,
-          TData,
-          Awaited<
-            ReturnType<
-              typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>
-            >
-          >,
-          ReturnType<typeof getX509AuthProviderQueryKey>
-        >,
-        { queryKey: unknown }
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { query: queryOptions, options: clientOptions } = options ?? {}
-  return useQuery<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-    >,
-    TError,
-    TData,
-    ReturnType<typeof getX509AuthProviderQueryKey>
-  >(
-    {
-      ...queryOptions,
-      queryKey: getX509AuthProviderQueryKey(),
-      queryFn({ signal }) {
-        return parseResponse(
-          client.x509_auth_provider.$get(undefined, {
-            ...clientOptions,
-            init: { ...clientOptions?.init, signal },
-          }),
-        )
-      },
     },
     queryClient,
   )

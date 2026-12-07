@@ -1,17 +1,17 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteApplicationAnalyticsNameRoute,
+  getApplicationSearchApplicationNameRoute,
+  putApplicationSearchApplicationNameRoute,
   deleteApplicationSearchApplicationNameRoute,
   getApplicationAnalyticsNameRoute,
+  putApplicationAnalyticsNameRoute,
+  deleteApplicationAnalyticsNameRoute,
   getApplicationAnalyticsRoute,
-  getApplicationSearchApplicationNameRoute,
-  getApplicationSearchApplicationNameSearchRoute,
   getApplicationSearchApplicationRoute,
   postApplicationAnalyticsCollectionNameEventEventTypeRoute,
   postApplicationSearchApplicationNameRenderQueryRoute,
+  getApplicationSearchApplicationNameSearchRoute,
   postApplicationSearchApplicationNameSearchRoute,
-  putApplicationAnalyticsNameRoute,
-  putApplicationSearchApplicationNameRoute,
 } from '../routes'
 
 export const getApplicationSearchApplicationNameRouteHandler: RouteHandler<

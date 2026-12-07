@@ -1,18 +1,18 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCloudmigrationMigrationUidRoute,
-  deleteCloudmigrationTokenUidRoute,
   getCloudmigrationMigrationRoute,
+  postCloudmigrationMigrationRoute,
+  deleteCloudmigrationMigrationUidRoute,
   getCloudmigrationMigrationUidRoute,
+  postCloudmigrationMigrationUidSnapshotRoute,
   getCloudmigrationMigrationUidSnapshotSnapshotUidRoute,
+  postCloudmigrationMigrationUidSnapshotSnapshotUidCancelRoute,
+  postCloudmigrationMigrationUidSnapshotSnapshotUidUploadRoute,
   getCloudmigrationMigrationUidSnapshotsRoute,
   getCloudmigrationResourcesDependenciesRoute,
   getCloudmigrationTokenRoute,
-  postCloudmigrationMigrationRoute,
-  postCloudmigrationMigrationUidSnapshotRoute,
-  postCloudmigrationMigrationUidSnapshotSnapshotUidCancelRoute,
-  postCloudmigrationMigrationUidSnapshotSnapshotUidUploadRoute,
   postCloudmigrationTokenRoute,
+  deleteCloudmigrationTokenUidRoute,
 } from '../routes'
 
 export const getCloudmigrationMigrationRouteHandler: RouteHandler<

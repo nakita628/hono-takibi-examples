@@ -50128,7 +50128,7 @@ A paged list of runners.
 |type|string|true|none|none|
 |uuid|string|true|none|The merge queue UUID.|
 |name|string|true|none|The merge queue name.|
-|state|string|true|none|The configuration state returned by the merge queue service. Known values are `ACTIVE`, `PAUSED`, `DRAINING`, `SUSPENDED`, `INACTIVE`, and `UNKNOWN`. `ACTIVE` accepts entries; `PAUSED` accepts entries but pauses landing; `DRAINING` and `SUSPENDED` block entry; `INACTIVE` does not require queueing. Unknown values are returned unchanged and follow the existing queue behavior: only `DRAINING` and `SUSPENDED` block entry.|
+|state|string|true|none|The configuration state returned by the merge queue service. Known values are `ACTIVE`, `DRAINING`, `INACTIVE`, and `UNKNOWN`. `ACTIVE` accepts entries; `DRAINING` blocks entry; `INACTIVE` does not require queueing. Unknown values are returned unchanged. The merge endpoint only accepts new entries when the state is `ACTIVE`.|
 
 <h2 id="tocS_merge_queue_reference">merge_queue_reference</h2>
 <!-- backwards compatibility -->

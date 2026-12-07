@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getAliasNameRoute,
-  getAliasRoute,
   headAliasNameRoute,
-  postAliasRolloverNewIndexRoute,
+  getAliasRoute,
   postAliasRolloverRoute,
+  postAliasRolloverNewIndexRoute,
 } from '../routes'
 
 export const getAliasNameRouteHandler: RouteHandler<typeof getAliasNameRoute> = async (c) => {

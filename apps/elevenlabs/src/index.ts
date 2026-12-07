@@ -143,6 +143,7 @@ import {
   postV1ServiceAccountsRoute,
   getV1WorkspaceGroupsRoute,
   getV1WorkspaceGroupsSearchRoute,
+  putV1WorkspaceGroupsGroupIdUsageLimitRoute,
   postV1WorkspaceGroupsGroupIdMembersRemoveRoute,
   postV1WorkspaceGroupsGroupIdMembersRoute,
   postV1WorkspaceInvitesAddRoute,
@@ -150,6 +151,7 @@ import {
   deleteV1WorkspaceInvitesRoute,
   getV1WorkspaceMembersRoute,
   postV1WorkspaceMembersRoute,
+  getV1WorkspaceMembersUserIdUsageLimitRoute,
   putV1WorkspaceMembersUserIdUsageLimitRoute,
   getV1WorkspaceResourcesResourceIdRoute,
   postV1WorkspaceResourcesResourceIdShareRoute,
@@ -227,6 +229,17 @@ import {
   getV1ConvaiTagsTagIdRoute,
   patchV1ConvaiTagsTagIdRoute,
   deleteV1ConvaiTagsTagIdRoute,
+  getV1ConvaiAgentsAgentIdIssuesRoute,
+  postV1ConvaiAgentsAgentIdIssuesRoute,
+  getV1ConvaiIssuesRoute,
+  postV1ConvaiIssuesRoute,
+  getV1ConvaiAgentsAgentIdIssuesAssignableUsersRoute,
+  getV1ConvaiIssuesIssueIdRoute,
+  patchV1ConvaiIssuesIssueIdRoute,
+  deleteV1ConvaiIssuesIssueIdRoute,
+  postV1ConvaiIssuesIssueIdCommentsRoute,
+  postV1ConvaiIssuesIssueIdMergeRoute,
+  postV1ConvaiIssuesIssueIdTurnCommentsRoute,
   getV1ConvaiAgentsAgentIdTriageTicketsRoute,
   postV1ConvaiAgentsAgentIdTriageTicketsRoute,
   getV1ConvaiTriageTicketsRoute,
@@ -557,6 +570,11 @@ import {
   postV1ReceptionResellerWorkspacesRoute,
   patchV1ReceptionResellerWorkspacesWorkspaceIdRoute,
   postV1ReceptionResellerWorkspacesWorkspaceIdCompleteOnboardingRoute,
+  getV1ReceptionResellerWorkspacesWorkspaceIdTeamRoute,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRoute,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResendRoute,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevokeRoute,
+  deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserIdRoute,
   postV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute,
   patchV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute,
   deleteV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute,
@@ -566,6 +584,9 @@ import {
   getV1ReceptionResellerBillingInvoicesRoute,
   getV1ReceptionResellerBillingInvoicesInvoiceIdRoute,
   getV1ReceptionResellerBillingUpcomingRoute,
+  postV1ReceptionResellerBulkOperationsRoute,
+  getV1ReceptionResellerBulkOperationsRoute,
+  getV1ReceptionResellerBulkOperationsBatchIdRoute,
   getV1ReceptionTeamMembersRoute,
   getV1ReceptionTeamInvitesRoute,
   postV1ReceptionTeamInvitesRoute,
@@ -718,6 +739,7 @@ import {
   postV1ServiceAccountsRouteHandler,
   getV1WorkspaceGroupsRouteHandler,
   getV1WorkspaceGroupsSearchRouteHandler,
+  putV1WorkspaceGroupsGroupIdUsageLimitRouteHandler,
   postV1WorkspaceGroupsGroupIdMembersRemoveRouteHandler,
   postV1WorkspaceGroupsGroupIdMembersRouteHandler,
   postV1WorkspaceInvitesAddRouteHandler,
@@ -725,6 +747,7 @@ import {
   deleteV1WorkspaceInvitesRouteHandler,
   getV1WorkspaceMembersRouteHandler,
   postV1WorkspaceMembersRouteHandler,
+  getV1WorkspaceMembersUserIdUsageLimitRouteHandler,
   putV1WorkspaceMembersUserIdUsageLimitRouteHandler,
   getV1WorkspaceResourcesResourceIdRouteHandler,
   postV1WorkspaceResourcesResourceIdShareRouteHandler,
@@ -802,6 +825,17 @@ import {
   getV1ConvaiTagsTagIdRouteHandler,
   patchV1ConvaiTagsTagIdRouteHandler,
   deleteV1ConvaiTagsTagIdRouteHandler,
+  getV1ConvaiAgentsAgentIdIssuesRouteHandler,
+  postV1ConvaiAgentsAgentIdIssuesRouteHandler,
+  getV1ConvaiIssuesRouteHandler,
+  postV1ConvaiIssuesRouteHandler,
+  getV1ConvaiAgentsAgentIdIssuesAssignableUsersRouteHandler,
+  getV1ConvaiIssuesIssueIdRouteHandler,
+  patchV1ConvaiIssuesIssueIdRouteHandler,
+  deleteV1ConvaiIssuesIssueIdRouteHandler,
+  postV1ConvaiIssuesIssueIdCommentsRouteHandler,
+  postV1ConvaiIssuesIssueIdMergeRouteHandler,
+  postV1ConvaiIssuesIssueIdTurnCommentsRouteHandler,
   getV1ConvaiAgentsAgentIdTriageTicketsRouteHandler,
   postV1ConvaiAgentsAgentIdTriageTicketsRouteHandler,
   getV1ConvaiTriageTicketsRouteHandler,
@@ -1132,6 +1166,11 @@ import {
   postV1ReceptionResellerWorkspacesRouteHandler,
   patchV1ReceptionResellerWorkspacesWorkspaceIdRouteHandler,
   postV1ReceptionResellerWorkspacesWorkspaceIdCompleteOnboardingRouteHandler,
+  getV1ReceptionResellerWorkspacesWorkspaceIdTeamRouteHandler,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRouteHandler,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResendRouteHandler,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevokeRouteHandler,
+  deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserIdRouteHandler,
   postV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRouteHandler,
   patchV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRouteHandler,
   deleteV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRouteHandler,
@@ -1141,6 +1180,9 @@ import {
   getV1ReceptionResellerBillingInvoicesRouteHandler,
   getV1ReceptionResellerBillingInvoicesInvoiceIdRouteHandler,
   getV1ReceptionResellerBillingUpcomingRouteHandler,
+  postV1ReceptionResellerBulkOperationsRouteHandler,
+  getV1ReceptionResellerBulkOperationsRouteHandler,
+  getV1ReceptionResellerBulkOperationsBatchIdRouteHandler,
   getV1ReceptionTeamMembersRouteHandler,
   getV1ReceptionTeamInvitesRouteHandler,
   postV1ReceptionTeamInvitesRouteHandler,
@@ -1513,6 +1555,10 @@ export const api = app
   .openapi(getV1WorkspaceGroupsRoute, getV1WorkspaceGroupsRouteHandler)
   .openapi(getV1WorkspaceGroupsSearchRoute, getV1WorkspaceGroupsSearchRouteHandler)
   .openapi(
+    putV1WorkspaceGroupsGroupIdUsageLimitRoute,
+    putV1WorkspaceGroupsGroupIdUsageLimitRouteHandler,
+  )
+  .openapi(
     postV1WorkspaceGroupsGroupIdMembersRemoveRoute,
     postV1WorkspaceGroupsGroupIdMembersRemoveRouteHandler,
   )
@@ -1525,6 +1571,10 @@ export const api = app
   .openapi(deleteV1WorkspaceInvitesRoute, deleteV1WorkspaceInvitesRouteHandler)
   .openapi(getV1WorkspaceMembersRoute, getV1WorkspaceMembersRouteHandler)
   .openapi(postV1WorkspaceMembersRoute, postV1WorkspaceMembersRouteHandler)
+  .openapi(
+    getV1WorkspaceMembersUserIdUsageLimitRoute,
+    getV1WorkspaceMembersUserIdUsageLimitRouteHandler,
+  )
   .openapi(
     putV1WorkspaceMembersUserIdUsageLimitRoute,
     putV1WorkspaceMembersUserIdUsageLimitRouteHandler,
@@ -1701,6 +1751,23 @@ export const api = app
   .openapi(getV1ConvaiTagsTagIdRoute, getV1ConvaiTagsTagIdRouteHandler)
   .openapi(patchV1ConvaiTagsTagIdRoute, patchV1ConvaiTagsTagIdRouteHandler)
   .openapi(deleteV1ConvaiTagsTagIdRoute, deleteV1ConvaiTagsTagIdRouteHandler)
+  .openapi(getV1ConvaiAgentsAgentIdIssuesRoute, getV1ConvaiAgentsAgentIdIssuesRouteHandler)
+  .openapi(postV1ConvaiAgentsAgentIdIssuesRoute, postV1ConvaiAgentsAgentIdIssuesRouteHandler)
+  .openapi(getV1ConvaiIssuesRoute, getV1ConvaiIssuesRouteHandler)
+  .openapi(postV1ConvaiIssuesRoute, postV1ConvaiIssuesRouteHandler)
+  .openapi(
+    getV1ConvaiAgentsAgentIdIssuesAssignableUsersRoute,
+    getV1ConvaiAgentsAgentIdIssuesAssignableUsersRouteHandler,
+  )
+  .openapi(getV1ConvaiIssuesIssueIdRoute, getV1ConvaiIssuesIssueIdRouteHandler)
+  .openapi(patchV1ConvaiIssuesIssueIdRoute, patchV1ConvaiIssuesIssueIdRouteHandler)
+  .openapi(deleteV1ConvaiIssuesIssueIdRoute, deleteV1ConvaiIssuesIssueIdRouteHandler)
+  .openapi(postV1ConvaiIssuesIssueIdCommentsRoute, postV1ConvaiIssuesIssueIdCommentsRouteHandler)
+  .openapi(postV1ConvaiIssuesIssueIdMergeRoute, postV1ConvaiIssuesIssueIdMergeRouteHandler)
+  .openapi(
+    postV1ConvaiIssuesIssueIdTurnCommentsRoute,
+    postV1ConvaiIssuesIssueIdTurnCommentsRouteHandler,
+  )
   .openapi(
     getV1ConvaiAgentsAgentIdTriageTicketsRoute,
     getV1ConvaiAgentsAgentIdTriageTicketsRouteHandler,
@@ -2542,6 +2609,26 @@ export const api = app
     postV1ReceptionResellerWorkspacesWorkspaceIdCompleteOnboardingRouteHandler,
   )
   .openapi(
+    getV1ReceptionResellerWorkspacesWorkspaceIdTeamRoute,
+    getV1ReceptionResellerWorkspacesWorkspaceIdTeamRouteHandler,
+  )
+  .openapi(
+    postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRoute,
+    postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRouteHandler,
+  )
+  .openapi(
+    postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResendRoute,
+    postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResendRouteHandler,
+  )
+  .openapi(
+    postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevokeRoute,
+    postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevokeRouteHandler,
+  )
+  .openapi(
+    deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserIdRoute,
+    deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserIdRouteHandler,
+  )
+  .openapi(
     postV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute,
     postV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRouteHandler,
   )
@@ -2573,6 +2660,18 @@ export const api = app
   .openapi(
     getV1ReceptionResellerBillingUpcomingRoute,
     getV1ReceptionResellerBillingUpcomingRouteHandler,
+  )
+  .openapi(
+    postV1ReceptionResellerBulkOperationsRoute,
+    postV1ReceptionResellerBulkOperationsRouteHandler,
+  )
+  .openapi(
+    getV1ReceptionResellerBulkOperationsRoute,
+    getV1ReceptionResellerBulkOperationsRouteHandler,
+  )
+  .openapi(
+    getV1ReceptionResellerBulkOperationsBatchIdRoute,
+    getV1ReceptionResellerBulkOperationsBatchIdRouteHandler,
   )
   .openapi(getV1ReceptionTeamMembersRoute, getV1ReceptionTeamMembersRouteHandler)
   .openapi(getV1ReceptionTeamInvitesRoute, getV1ReceptionTeamInvitesRouteHandler)

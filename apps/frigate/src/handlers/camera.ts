@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  putCameraCameraNameSetFeatureRoute,
   putCameraCameraNameSetFeatureSubCommandRoute,
+  putCameraCameraNameSetFeatureRoute,
 } from '../routes'
 
 export const putCameraCameraNameSetFeatureSubCommandRouteHandler: RouteHandler<

@@ -605,6 +605,8 @@ type UserResponseModel = {
   is_onboarding_checklist_completed: boolean
   show_compliance_terms?: boolean
   first_name?: string | null
+  email: string
+  picture?: string | null
   is_api_key_hashed?: boolean
   xi_api_key_preview?: string | null
   referral_link_code?: string | null
@@ -1829,6 +1831,8 @@ type DubbingBulkTargetSegmentUpdateResponse = {
   segments: DubbingTargetTranscriptSegment[]
   revision: number
 }
+type BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost =
+  { [key: string]: unknown }
 type DubbingRegenerateResponse = {
   regenerated_segment_ids: string[]
   regenerated_seconds: number
@@ -2826,6 +2830,7 @@ type WorkspaceGroupPermission =
   | 'terms_of_service_accept'
   | 'audit_log_read'
   | 'conversation_privacy_manage'
+  | 'usage_limits_manage'
   | 'all_resources_access'
   | 'copy_resources_cross_workspace'
   | 'voice_design'
@@ -2875,6 +2880,8 @@ type BodyCreateServiceAccountV1ServiceAccountsPost = {
 }
 type WorkspaceCreateServiceAccountResponseModel = { 'service-account-user-id': string }
 type WorkspaceGroupByNameResponseModel = { name: string; id: string; members_emails: string[] }
+type UpdateWorkspaceGroupUsageLimitRequestModel = { usage_limit: number | 'unlimited' }
+type UpdateWorkspaceGroupUsageLimitResponseModel = { status: string }
 type BodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIdMembersRemovePost = { email: string }
 type DeleteWorkspaceGroupMemberResponseModel = { status: string }
 type BodyAddMemberToUserGroupV1WorkspaceGroupsGroupIdMembersPost = { email: string }
@@ -2911,6 +2918,7 @@ type BodyUpdateMemberV1WorkspaceMembersPost = {
   allow_downgrade_to_basic_seat?: boolean
 }
 type UpdateWorkspaceMemberResponseModel = { status: string }
+type GetMemberUsageLimitResponseModel = { usage_limit: number | null }
 type UpdateMemberUsageLimitRequestModel = { usage_limit: number | null }
 type UpdateMemberUsageLimitResponseModel = { status: string }
 type WorkspaceResourceType =
@@ -3393,6 +3401,12 @@ type ConversationInitiationSource =
   | 'react_sdk'
   | 'js_sdk'
   | 'python_sdk'
+  | 'dotnet_sdk'
+  | 'go_sdk'
+  | 'java_sdk'
+  | 'php_sdk'
+  | 'ruby_sdk'
+  | 'rust_sdk'
   | 'widget'
   | 'sip_trunk'
   | 'twilio'
@@ -3931,6 +3945,100 @@ type VoicemailDetectionToolConfig = {
   system_tool_type?: 'voicemail_detection'
   voicemail_message?: string | null
 }
+type ASTStringNodeInput = { type?: 'string_literal'; value: string }
+type ASTNumberNodeInput = { type?: 'number_literal'; value: number | number }
+type ASTBooleanNodeInput = { type?: 'boolean_literal'; value: boolean }
+type ASTNullNodeInput = { type?: 'null_literal' }
+type LLMLiteralJsonSchemaProperty = {
+  type: 'boolean' | 'string' | 'integer' | 'number' | string[]
+  description: string
+  enum?: string[] | null
+}
+type ASTLLMNodeInput =
+  | { type?: 'llm'; value_schema: LLMLiteralJsonSchemaProperty }
+  | { type?: 'llm'; prompt: string }
+type ASTDynamicVariableNodeInput = { type?: 'dynamic_variable'; name: string }
+type ASTOrOperatorNodeInput = { type?: 'or_operator'; children: ASTNodeInput[] }
+type ASTAndOperatorNodeInput = { type?: 'and_operator'; children: ASTNodeInput[] }
+type ASTEqualsOperatorNodeInput = { type?: 'eq_operator'; left: ASTNodeInput; right: ASTNodeInput }
+type ASTNotEqualsOperatorNodeInput = {
+  type?: 'neq_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTGreaterThanOperatorNodeInput = {
+  type?: 'gt_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTLessThanOperatorNodeInput = {
+  type?: 'lt_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTGreaterThanOrEqualsOperatorNodeInput = {
+  type?: 'gte_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTLessThanOrEqualsOperatorNodeInput = {
+  type?: 'lte_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTAdditionOperatorNodeInput = {
+  type?: 'add_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTSubtractionOperatorNodeInput = {
+  type?: 'sub_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTMultiplicationOperatorNodeInput = {
+  type?: 'mul_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTDivisionOperatorNodeInput = {
+  type?: 'div_operator'
+  left: ASTNodeInput
+  right: ASTNodeInput
+}
+type ASTConditionalOperatorNodeInput = {
+  type?: 'conditional_operator'
+  condition: ASTNodeInput
+  trueExpression: ASTNodeInput
+  falseExpression: ASTNodeInput
+}
+type ASTNodeInput =
+  | ASTStringNodeInput
+  | ASTNumberNodeInput
+  | ASTBooleanNodeInput
+  | ASTNullNodeInput
+  | ASTLLMNodeInput
+  | ASTDynamicVariableNodeInput
+  | ASTOrOperatorNodeInput
+  | ASTAndOperatorNodeInput
+  | ASTEqualsOperatorNodeInput
+  | ASTNotEqualsOperatorNodeInput
+  | ASTGreaterThanOperatorNodeInput
+  | ASTLessThanOperatorNodeInput
+  | ASTGreaterThanOrEqualsOperatorNodeInput
+  | ASTLessThanOrEqualsOperatorNodeInput
+  | ASTAdditionOperatorNodeInput
+  | ASTSubtractionOperatorNodeInput
+  | ASTMultiplicationOperatorNodeInput
+  | ASTDivisionOperatorNodeInput
+  | ASTConditionalOperatorNodeInput
+type StateUpdateInput = {
+  type?: 'dynamic_variable'
+  variable_name: string
+  expression: ASTNodeInput
+  required?: boolean
+}
+type UpdateStateToolConfigInput = { system_tool_type?: 'update_state'; updates: StateUpdateInput[] }
 type KnowledgeBaseRagToolConfig = { system_tool_type?: 'knowledge_base_rag' }
 type SearchStrategy = 'cat' | 'keyword' | 'semantic' | 'ls'
 type KnowledgeBaseToolConfig = {
@@ -3968,6 +4076,7 @@ type SystemToolConfigInput = {
     | SkipTurnToolConfig
     | PlayDTMFToolConfig
     | VoicemailDetectionToolConfig
+    | UpdateStateToolConfigInput
     | KnowledgeBaseRagToolConfig
     | KnowledgeBaseToolConfig
     | StartProcedureToolConfig
@@ -3975,6 +4084,7 @@ type SystemToolConfigInput = {
 }
 type BuiltInToolsInput = {
   transfer_to_agent?: SystemToolConfigInput | null
+  update_state?: SystemToolConfigInput | null
   end_call?: SystemToolConfigInput | null
   language_detection?: SystemToolConfigInput | null
   transfer_to_number?: SystemToolConfigInput | null
@@ -4238,6 +4348,7 @@ type UpdateTransferRuleParams = {
 type DeleteTransferRuleParams = { smb_tool_type?: 'delete_transfer_rule' }
 type ListAgentProceduresParams = { smb_tool_type?: 'list_agent_procedures' }
 type ListAgentReferencesParams = { smb_tool_type?: 'list_agent_references' }
+type GetConversationDetailsParams = { smb_tool_type?: 'get_conversation_details' }
 type CreateAgentProcedureParams = { smb_tool_type?: 'create_agent_procedure' }
 type UpdateAgentProcedureParams = { smb_tool_type?: 'update_agent_procedure' }
 type DeleteAgentProcedureParams = { smb_tool_type?: 'delete_agent_procedure' }
@@ -4365,6 +4476,7 @@ type SMBToolConfig = {
     | DeleteTransferRuleParams
     | ListAgentProceduresParams
     | ListAgentReferencesParams
+    | GetConversationDetailsParams
     | CreateAgentProcedureParams
     | UpdateAgentProcedureParams
     | DeleteAgentProcedureParams
@@ -4482,6 +4594,7 @@ type WidgetFeedbackMode = 'none' | 'during' | 'end'
 type WidgetEndFeedbackType = 'rating'
 type WidgetEndFeedbackConfig = { type?: WidgetEndFeedbackType }
 type AllowlistItem = { hostname: string }
+type WidgetStartCollapsed = 'never' | 'mobile' | 'always'
 type WidgetTextContents = {
   main_label?: string | null
   start_call?: string | null
@@ -4572,6 +4685,12 @@ type WidgetStyles = {
   accent_border?: string | null
   accent_subtle?: string | null
   accent_primary?: string | null
+  launcher_base?: string | null
+  launcher_base_hover?: string | null
+  launcher_base_active?: string | null
+  launcher_base_border?: string | null
+  launcher_base_subtle?: string | null
+  launcher_base_primary?: string | null
   overlay_padding?: number | null
   button_radius?: number | null
   input_radius?: number | null
@@ -4633,6 +4752,7 @@ type WidgetConfigInput = {
   default_expanded?: boolean
   always_expanded?: boolean
   dismissible?: boolean
+  start_collapsed?: WidgetStartCollapsed
   show_agent_status?: boolean
   show_conversation_id?: boolean
   strip_audio_tags?: boolean
@@ -4758,6 +4878,7 @@ type ConvAIWebhooks = {
   post_call_webhook_id?: string | null
   events?: WebhookEventType[]
   transcript_format?: WebhookTranscriptFormat
+  include_envelope?: boolean
   exclude_transcript?: boolean
   send_audio?: boolean | null
 }
@@ -4826,6 +4947,7 @@ type CustomGuardrailConfig = {
   history_message_count?: number
   history_include_tool_calls?: boolean
   trigger_action?: EndCallTriggerAction | RetryTriggerAction
+  include_rationale?: boolean
   evaluate_full_response_only?: boolean
 }
 type CustomGuardrailsConfigInput = { configs?: CustomGuardrailConfig[] }
@@ -5007,93 +5129,6 @@ type WorkflowResultConditionModelInput = {
   type?: 'result'
   successful: boolean
 }
-type ASTStringNodeInput = { type?: 'string_literal'; value: string }
-type ASTNumberNodeInput = { type?: 'number_literal'; value: number | number }
-type ASTBooleanNodeInput = { type?: 'boolean_literal'; value: boolean }
-type ASTNullNodeInput = { type?: 'null_literal' }
-type LLMLiteralJsonSchemaProperty = {
-  type: 'boolean' | 'string' | 'integer' | 'number' | string[]
-  description: string
-  enum?: string[] | null
-}
-type ASTLLMNodeInput =
-  | { type?: 'llm'; value_schema: LLMLiteralJsonSchemaProperty }
-  | { type?: 'llm'; prompt: string }
-type ASTDynamicVariableNodeInput = { type?: 'dynamic_variable'; name: string }
-type ASTOrOperatorNodeInput = { type?: 'or_operator'; children: ASTNodeInput[] }
-type ASTAndOperatorNodeInput = { type?: 'and_operator'; children: ASTNodeInput[] }
-type ASTEqualsOperatorNodeInput = { type?: 'eq_operator'; left: ASTNodeInput; right: ASTNodeInput }
-type ASTNotEqualsOperatorNodeInput = {
-  type?: 'neq_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTGreaterThanOperatorNodeInput = {
-  type?: 'gt_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTLessThanOperatorNodeInput = {
-  type?: 'lt_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTGreaterThanOrEqualsOperatorNodeInput = {
-  type?: 'gte_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTLessThanOrEqualsOperatorNodeInput = {
-  type?: 'lte_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTAdditionOperatorNodeInput = {
-  type?: 'add_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTSubtractionOperatorNodeInput = {
-  type?: 'sub_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTMultiplicationOperatorNodeInput = {
-  type?: 'mul_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTDivisionOperatorNodeInput = {
-  type?: 'div_operator'
-  left: ASTNodeInput
-  right: ASTNodeInput
-}
-type ASTConditionalOperatorNodeInput = {
-  type?: 'conditional_operator'
-  condition: ASTNodeInput
-  trueExpression: ASTNodeInput
-  falseExpression: ASTNodeInput
-}
-type ASTNodeInput =
-  | ASTStringNodeInput
-  | ASTNumberNodeInput
-  | ASTBooleanNodeInput
-  | ASTNullNodeInput
-  | ASTLLMNodeInput
-  | ASTDynamicVariableNodeInput
-  | ASTOrOperatorNodeInput
-  | ASTAndOperatorNodeInput
-  | ASTEqualsOperatorNodeInput
-  | ASTNotEqualsOperatorNodeInput
-  | ASTGreaterThanOperatorNodeInput
-  | ASTLessThanOperatorNodeInput
-  | ASTGreaterThanOrEqualsOperatorNodeInput
-  | ASTLessThanOrEqualsOperatorNodeInput
-  | ASTAdditionOperatorNodeInput
-  | ASTSubtractionOperatorNodeInput
-  | ASTMultiplicationOperatorNodeInput
-  | ASTDivisionOperatorNodeInput
-  | ASTConditionalOperatorNodeInput
 type WorkflowExpressionConditionModelInput = {
   label?: string | null
   type?: 'expression'
@@ -5228,6 +5263,7 @@ type DynamicVariablesConfigWorkflowOverride = {
 }
 type BuiltInToolsWorkflowOverrideInput = {
   transfer_to_agent?: SystemToolConfigInput | null
+  update_state?: SystemToolConfigInput | null
   end_call?: SystemToolConfigInput | null
   language_detection?: SystemToolConfigInput | null
   transfer_to_number?: SystemToolConfigInput | null
@@ -5358,12 +5394,6 @@ type WorkflowToolNodeModelInput = {
   position?: PositionInput
   edge_order?: string[]
   tools?: WorkflowToolLocator[]
-}
-type StateUpdateInput = {
-  type?: 'dynamic_variable'
-  variable_name: string
-  expression: ASTNodeInput
-  required?: boolean
 }
 type WorkflowUpdateStateNodeModelInput = {
   type?: 'update_state'
@@ -5625,6 +5655,100 @@ type TransferToNumberToolConfigOutput = {
   transfer_rules?: TransferRuleOutput[]
   enable_client_message?: boolean
 }
+type ASTStringNodeOutput = { type: 'string_literal'; value: string }
+type ASTNumberNodeOutput = { type: 'number_literal'; value: number | number }
+type ASTBooleanNodeOutput = { type: 'boolean_literal'; value: boolean }
+type ASTNullNodeOutput = { type: 'null_literal' }
+type ASTLLMNodeOutput = { type: 'llm'; value_schema: LLMLiteralJsonSchemaProperty; prompt: string }
+type ASTDynamicVariableNodeOutput = { type: 'dynamic_variable'; name: string }
+type ASTOrOperatorNodeOutput = { type: 'or_operator'; children: ASTNodeOutput[] }
+type ASTAndOperatorNodeOutput = { type: 'and_operator'; children: ASTNodeOutput[] }
+type ASTEqualsOperatorNodeOutput = {
+  type: 'eq_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTNotEqualsOperatorNodeOutput = {
+  type: 'neq_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTGreaterThanOperatorNodeOutput = {
+  type: 'gt_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTLessThanOperatorNodeOutput = {
+  type: 'lt_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTGreaterThanOrEqualsOperatorNodeOutput = {
+  type: 'gte_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTLessThanOrEqualsOperatorNodeOutput = {
+  type: 'lte_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTAdditionOperatorNodeOutput = {
+  type: 'add_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTSubtractionOperatorNodeOutput = {
+  type: 'sub_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTMultiplicationOperatorNodeOutput = {
+  type: 'mul_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTDivisionOperatorNodeOutput = {
+  type: 'div_operator'
+  left: ASTNodeOutput
+  right: ASTNodeOutput
+}
+type ASTConditionalOperatorNodeOutput = {
+  type: 'conditional_operator'
+  condition: ASTNodeOutput
+  trueExpression: ASTNodeOutput
+  falseExpression: ASTNodeOutput
+}
+type ASTNodeOutput =
+  | ASTStringNodeOutput
+  | ASTNumberNodeOutput
+  | ASTBooleanNodeOutput
+  | ASTNullNodeOutput
+  | ASTLLMNodeOutput
+  | ASTDynamicVariableNodeOutput
+  | ASTOrOperatorNodeOutput
+  | ASTAndOperatorNodeOutput
+  | ASTEqualsOperatorNodeOutput
+  | ASTNotEqualsOperatorNodeOutput
+  | ASTGreaterThanOperatorNodeOutput
+  | ASTLessThanOperatorNodeOutput
+  | ASTGreaterThanOrEqualsOperatorNodeOutput
+  | ASTLessThanOrEqualsOperatorNodeOutput
+  | ASTAdditionOperatorNodeOutput
+  | ASTSubtractionOperatorNodeOutput
+  | ASTMultiplicationOperatorNodeOutput
+  | ASTDivisionOperatorNodeOutput
+  | ASTConditionalOperatorNodeOutput
+type StateUpdateOutput = {
+  type: 'dynamic_variable'
+  variable_name: string
+  expression: ASTNodeOutput
+  required: boolean
+}
+type UpdateStateToolConfigOutput = {
+  system_tool_type: 'update_state'
+  updates: StateUpdateOutput[]
+}
 type SystemToolConfigOutput = {
   type?: 'system'
   name: string
@@ -5646,6 +5770,7 @@ type SystemToolConfigOutput = {
     | SkipTurnToolConfig
     | PlayDTMFToolConfig
     | VoicemailDetectionToolConfig
+    | UpdateStateToolConfigOutput
     | KnowledgeBaseRagToolConfig
     | KnowledgeBaseToolConfig
     | StartProcedureToolConfig
@@ -5653,6 +5778,7 @@ type SystemToolConfigOutput = {
 }
 type BuiltInToolsOutput = {
   transfer_to_agent?: SystemToolConfigOutput | null
+  update_state?: SystemToolConfigOutput | null
   end_call?: SystemToolConfigOutput | null
   language_detection?: SystemToolConfigOutput | null
   transfer_to_number?: SystemToolConfigOutput | null
@@ -5880,6 +6006,7 @@ type WidgetConfigOutput = {
   default_expanded?: boolean
   always_expanded?: boolean
   dismissible?: boolean
+  start_collapsed?: WidgetStartCollapsed
   show_agent_status?: boolean
   show_conversation_id?: boolean
   strip_audio_tags?: boolean
@@ -6088,90 +6215,6 @@ type WorkflowResultConditionModelOutput = {
   type: 'result'
   successful: boolean
 }
-type ASTStringNodeOutput = { type: 'string_literal'; value: string }
-type ASTNumberNodeOutput = { type: 'number_literal'; value: number | number }
-type ASTBooleanNodeOutput = { type: 'boolean_literal'; value: boolean }
-type ASTNullNodeOutput = { type: 'null_literal' }
-type ASTLLMNodeOutput = { type: 'llm'; value_schema: LLMLiteralJsonSchemaProperty; prompt: string }
-type ASTDynamicVariableNodeOutput = { type: 'dynamic_variable'; name: string }
-type ASTOrOperatorNodeOutput = { type: 'or_operator'; children: ASTNodeOutput[] }
-type ASTAndOperatorNodeOutput = { type: 'and_operator'; children: ASTNodeOutput[] }
-type ASTEqualsOperatorNodeOutput = {
-  type: 'eq_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTNotEqualsOperatorNodeOutput = {
-  type: 'neq_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTGreaterThanOperatorNodeOutput = {
-  type: 'gt_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTLessThanOperatorNodeOutput = {
-  type: 'lt_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTGreaterThanOrEqualsOperatorNodeOutput = {
-  type: 'gte_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTLessThanOrEqualsOperatorNodeOutput = {
-  type: 'lte_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTAdditionOperatorNodeOutput = {
-  type: 'add_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTSubtractionOperatorNodeOutput = {
-  type: 'sub_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTMultiplicationOperatorNodeOutput = {
-  type: 'mul_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTDivisionOperatorNodeOutput = {
-  type: 'div_operator'
-  left: ASTNodeOutput
-  right: ASTNodeOutput
-}
-type ASTConditionalOperatorNodeOutput = {
-  type: 'conditional_operator'
-  condition: ASTNodeOutput
-  trueExpression: ASTNodeOutput
-  falseExpression: ASTNodeOutput
-}
-type ASTNodeOutput =
-  | ASTStringNodeOutput
-  | ASTNumberNodeOutput
-  | ASTBooleanNodeOutput
-  | ASTNullNodeOutput
-  | ASTLLMNodeOutput
-  | ASTDynamicVariableNodeOutput
-  | ASTOrOperatorNodeOutput
-  | ASTAndOperatorNodeOutput
-  | ASTEqualsOperatorNodeOutput
-  | ASTNotEqualsOperatorNodeOutput
-  | ASTGreaterThanOperatorNodeOutput
-  | ASTLessThanOperatorNodeOutput
-  | ASTGreaterThanOrEqualsOperatorNodeOutput
-  | ASTLessThanOrEqualsOperatorNodeOutput
-  | ASTAdditionOperatorNodeOutput
-  | ASTSubtractionOperatorNodeOutput
-  | ASTMultiplicationOperatorNodeOutput
-  | ASTDivisionOperatorNodeOutput
-  | ASTConditionalOperatorNodeOutput
 type WorkflowExpressionConditionModelOutput = {
   label: string | null
   type: 'expression'
@@ -6256,6 +6299,7 @@ type ConversationConfigWorkflowOverrideOutput = {
 }
 type BuiltInToolsWorkflowOverrideOutput = {
   transfer_to_agent?: SystemToolConfigOutput | null
+  update_state?: SystemToolConfigOutput | null
   end_call?: SystemToolConfigOutput | null
   language_detection?: SystemToolConfigOutput | null
   transfer_to_number?: SystemToolConfigOutput | null
@@ -6374,12 +6418,6 @@ type WorkflowToolNodeModelOutput = {
   position: PositionOutput
   edge_order: string[]
   tools: WorkflowToolLocator[]
-}
-type StateUpdateOutput = {
-  type: 'dynamic_variable'
-  variable_name: string
-  expression: ASTNodeOutput
-  required: boolean
 }
 type WorkflowUpdateStateNodeModelOutput = {
   type: 'update_state'
@@ -6528,6 +6566,7 @@ type WidgetConfigResponseModel = {
   default_expanded?: boolean
   always_expanded?: boolean
   dismissible?: boolean
+  start_collapsed?: WidgetStartCollapsed
   show_agent_status?: boolean
   show_conversation_id?: boolean
   strip_audio_tags?: boolean
@@ -6793,6 +6832,16 @@ type TestToolResultModel = {
   to_agent?: string | null
   to_node?: string | null
 }
+type UpdateStateToolSuccessModelInput = {
+  result_type?: 'update_state_success'
+  status?: 'success'
+  updates?: { [key: string]: unknown }
+}
+type UpdateStateToolErrorModelInput = {
+  result_type?: 'update_state_error'
+  status?: 'error'
+  error: string
+}
 type KnowledgeBaseRagToolStatus = 'success' | 'no_documents' | 'no_results'
 type KnowledgeBaseRagChunkModel = { chunk_id: string; document_id: string; content: string }
 type KnowledgeBaseRagToolResultModel = {
@@ -6869,6 +6918,8 @@ type ConversationHistoryTranscriptSystemToolResultCommonModelInput = {
         | PlayDTMFResultErrorModel
         | VoiceMailDetectionResultSuccessModel
         | TestToolResultModel
+        | UpdateStateToolSuccessModelInput
+        | UpdateStateToolErrorModelInput
         | KnowledgeBaseRagToolResultModel
         | KnowledgeBaseToolResultModel
         | StartProcedureToolResultSuccessModel
@@ -7088,6 +7139,16 @@ type TransferToAgentToolResultSuccessModelOutput = {
   preserve_client_tts_overrides?: boolean
   preserve_voice_settings?: boolean
 }
+type UpdateStateToolSuccessModelOutput = {
+  result_type: 'update_state_success'
+  status: 'success'
+  updates: { [key: string]: unknown }
+}
+type UpdateStateToolErrorModelOutput = {
+  result_type: 'update_state_error'
+  status: 'error'
+  error: string
+}
 type ConversationHistoryTranscriptSystemToolResultCommonModelOutput = {
   request_id: string
   tool_name: string
@@ -7117,6 +7178,8 @@ type ConversationHistoryTranscriptSystemToolResultCommonModelOutput = {
         | PlayDTMFResultErrorModel
         | VoiceMailDetectionResultSuccessModel
         | TestToolResultModel
+        | UpdateStateToolSuccessModelOutput
+        | UpdateStateToolErrorModelOutput
         | KnowledgeBaseRagToolResultModel
         | KnowledgeBaseToolResultModel
         | StartProcedureToolResultSuccessModel
@@ -8189,10 +8252,10 @@ type GetConversationTagsPageResponseModel = {
 }
 type CreateConversationTagRequestModel = { title: string; description?: string | null }
 type PatchConversationTagRequestModel = { title?: string | null; description?: string | null }
-type AgentConversationTicketSource = 'qa' | 'agent' | 'manual'
-type AgentConversationTicketPriority = 'low' | 'medium' | 'high' | 'urgent'
-type AgentConversationTicketSortBy = 'created_at' | 'priority' | 'last_reported'
-type TicketCommentResponseModel = {
+type AgentIssueSource = 'qa' | 'agent' | 'manual'
+type AgentIssuePriority = 'low' | 'medium' | 'high' | 'urgent'
+type AgentIssueSortBy = 'created_at' | 'priority' | 'last_reported'
+type IssueCommentResponseModel = {
   comment: string
   created_at_unix_secs: number
   owner_user_id: string | null
@@ -8203,26 +8266,27 @@ type TurnCommentResponseModel = {
   created_at_unix_secs: number
   owner_user_id: string | null
 }
-type AgentConversationTicketStatus = 'open' | 'in_progress' | 'resolved' | 'cancelled' | 'merged'
-type TicketPriorityChangeResponseModel = {
-  priority: AgentConversationTicketPriority | null
+type AgentIssueStatus = 'open' | 'in_progress' | 'resolved' | 'cancelled' | 'merged'
+type IssuePriorityChangeResponseModel = {
+  priority: AgentIssuePriority | null
   changed_by_user_id: string
   changed_at_unix_secs: number
 }
-type TicketStatusChangeResponseModel = {
-  status: AgentConversationTicketStatus
+type IssueStatusChangeResponseModel = {
+  status: AgentIssueStatus
   changed_by_user_id: string | null
   changed_at_unix_secs: number
 }
-type TicketSearchMatchField = 'title' | 'description' | 'comment' | 'turn_comment'
-type TicketSearchMatchResponseModel = {
-  field: TicketSearchMatchField
+type IssueSearchMatchField = 'title' | 'description' | 'comment' | 'turn_comment'
+type IssueSearchMatchResponseModel = {
+  field: IssueSearchMatchField
   snippet: string
   highlight_start: number
   highlight_end: number
   turn_index?: number | null
 }
-type AgentConversationTicketResponseModel = {
+type AgentIssueResponseModel = {
+  issue_id: string
   agentqa_ticket_id: string
   workspace_id: string
   owner_user_id: string
@@ -8235,36 +8299,39 @@ type AgentConversationTicketResponseModel = {
   first_seen_unix_secs: number | null
   last_seen_unix_secs: number | null
   qa_comment: string | null
-  ticket_comments: TicketCommentResponseModel[]
+  comments: IssueCommentResponseModel[]
+  ticket_comments: IssueCommentResponseModel[]
   turn_comments: TurnCommentResponseModel[]
-  status: AgentConversationTicketStatus
-  priority: AgentConversationTicketPriority | null
-  priority_changes: TicketPriorityChangeResponseModel[]
-  status_changes: TicketStatusChangeResponseModel[]
+  status: AgentIssueStatus
+  priority: AgentIssuePriority | null
+  priority_changes: IssuePriorityChangeResponseModel[]
+  status_changes: IssueStatusChangeResponseModel[]
+  merged_into_issue_id?: string | null
   merged_into_ticket_id?: string | null
-  source: AgentConversationTicketSource
+  source: AgentIssueSource
   assignee_user_id: string | null
   created_at_unix_secs: number
   updated_at_unix_secs: number
-  search_match?: TicketSearchMatchResponseModel | null
+  search_match?: IssueSearchMatchResponseModel | null
 }
-type GetAgentConversationTicketsPageResponseModel = {
-  agent_conversation_tickets: AgentConversationTicketResponseModel[]
+type GetAgentIssuesPageResponseModel = {
+  issues: AgentIssueResponseModel[]
+  agent_conversation_tickets: AgentIssueResponseModel[]
   next_cursor?: string | null
   has_more: boolean
 }
-type CreateManualTicketRequestModel = {
+type CreateManualIssueRequestModel = {
   title?: string | null
   qa_comment: string
-  priority?: AgentConversationTicketPriority | null
+  priority?: AgentIssuePriority | null
 }
 type TurnCommentRequestModel = { turn_index: number; comment: string }
-type CreateAgentConversationTicketRequestModel = {
+type CreateAgentIssueRequestModel = {
   conversation_id: string
   title?: string | null
   qa_comment?: string | null
   turn_comments?: TurnCommentRequestModel[]
-  priority?: AgentConversationTicketPriority | null
+  priority?: AgentIssuePriority | null
 }
 type AssignableUserResponseModel = {
   user_id: string
@@ -8273,15 +8340,18 @@ type AssignableUserResponseModel = {
   is_service_account: boolean
   has_access: boolean
 }
-type PatchAgentConversationTicketRequestModel = {
+type PatchAgentIssueRequestModel = {
   title?: string | null
   qa_comment?: string | null
-  status?: AgentConversationTicketStatus | null
+  status?: AgentIssueStatus | null
   assignee_user_id?: string | null
-  priority?: AgentConversationTicketPriority | null
+  priority?: AgentIssuePriority | null
 }
-type AddTicketCommentRequestModel = { comment: string }
-type MergeAgentConversationTicketsRequestModel = { source_ticket_ids: string[] }
+type AddIssueCommentRequestModel = { comment: string }
+type MergeAgentIssuesRequestModel = {
+  source_issue_ids: string[]
+  source_ticket_ids?: string[] | null
+}
 type AddTurnCommentRequestModel = { turn_index: number; comment: string }
 type TwilioRegionId = 'us1' | 'ie1' | 'au1'
 type TwilioEdgeLocation =
@@ -9254,6 +9324,7 @@ type BodyHandleAnOutboundCallViaSIPTrunkV1ConvaiSipTrunkOutboundCallPost = {
   to_number: string
   conversation_initiation_client_data?: ConversationInitiationClientDataRequestInput | null
   telephony_call_config?: TelephonyCallConfigInput
+  async?: boolean
 }
 type SIPTrunkOutboundCallResponse = {
   success: boolean
@@ -9677,6 +9748,7 @@ type BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost = {
   title: string
   description?: string
   requested_reviewer_user_ids?: string[] | null
+  issue_id?: string | null
   triage_ticket_id?: string | null
 }
 type CreateAgentMergeProposalResponseModel = { created_merge_proposal_id: string }
@@ -10262,6 +10334,7 @@ type ClientToolResultItem = {
     | 'client_timeout'
     | 'unknown'
     | null
+  files?: FileContentPart[]
 }
 type ContextualUpdatePlacement = 'in_place' | 'end'
 type ContextualUpdateInputItem = {
@@ -10386,6 +10459,87 @@ type ClientToolCallEvent = {
   type?: 'client_tool_call'
   client_tool_call: ClientToolCallClientEventData
 }
+type ContextUsageClientEventData = {
+  event_id: number
+  model: string
+  context_tokens: number
+  context_limit_tokens: number
+}
+type ContextUsageClientEvent = {
+  context_usage_event: ContextUsageClientEventData
+  type?: 'context_usage'
+}
+type MCPToolCallClientEventLoadingData = {
+  service_id: string
+  tool_call_id: string
+  tool_name: string
+  tool_description?: string | null
+  parameters: { [key: string]: unknown }
+  timestamp?: string
+  state: 'loading'
+}
+type MCPToolCallClientEventAwaitingApprovalData = {
+  service_id: string
+  tool_call_id: string
+  tool_name: string
+  tool_description?: string | null
+  parameters: { [key: string]: unknown }
+  timestamp?: string
+  state: 'awaiting_approval'
+  approval_timeout_secs?: number
+}
+type MCPToolCallClientEventSuccessData = {
+  service_id: string
+  tool_call_id: string
+  tool_name: string
+  tool_description?: string | null
+  parameters: { [key: string]: unknown }
+  timestamp?: string
+  state: 'success'
+  result: { [key: string]: unknown }[]
+}
+type MCPToolCallClientEventFailureData = {
+  service_id: string
+  tool_call_id: string
+  tool_name: string
+  tool_description?: string | null
+  parameters: { [key: string]: unknown }
+  timestamp?: string
+  state: 'failure'
+  error_message: string
+}
+type MCPToolCallClientEvent = {
+  mcp_tool_call:
+    | MCPToolCallClientEventLoadingData
+    | MCPToolCallClientEventAwaitingApprovalData
+    | MCPToolCallClientEventSuccessData
+    | MCPToolCallClientEventFailureData
+  type?: 'mcp_tool_call'
+}
+type AgentToolResponseFullPayloadClientEventData = {
+  tool_name: string
+  tool_call_id: string
+  tool_type: string
+  is_error: boolean
+  is_blocked?: boolean
+  event_id: number
+  is_called: boolean
+  full_tool_result: string
+  truncated?: boolean
+  status: AgentToolResponseStatus
+}
+type AgentToolResponseFullPayloadStreamedEvent = {
+  agent_tool_response_full_payload: AgentToolResponseFullPayloadClientEventData
+  type?: 'agent_tool_response_full_payload'
+}
+type AgentResponseMetadataClientEventData = {
+  metadata: { [key: string]: unknown }
+  event_id: number
+}
+type AgentResponseMetadataStreamedEvent = {
+  agent_response_metadata_event: AgentResponseMetadataClientEventData
+  type?: 'agent_response_metadata'
+}
 type StreamEnvelope = {
   conversation_id: string
   turn_id: string
@@ -10398,6 +10552,10 @@ type StreamEnvelope = {
     | AgentToolRequestStreamedEvent
     | AgentToolResponseStreamedEvent
     | ClientToolCallEvent
+    | ContextUsageClientEvent
+    | MCPToolCallClientEvent
+    | AgentToolResponseFullPayloadStreamedEvent
+    | AgentResponseMetadataStreamedEvent
 }
 type StopConversationTurnRequest = { turn_id?: string | null }
 type ProcedureVisibilityInput = { expression: ASTNodeInput }
@@ -11586,6 +11744,58 @@ type GPTImage25FlareRequest = {
   background?: 'transparent' | 'opaque' | 'auto'
   model_id: 'gpt-image-2.5-flare'
 }
+type GPTImage26SunburstRequest = {
+  webhook?: WebhookTarget | null
+  prompt: string
+  images?: ImageReference[]
+  mask?: ImageReference | null
+  quality?: 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+  aspect_ratio?:
+    | 'auto'
+    | '1:1'
+    | '4:5'
+    | '5:4'
+    | '3:4'
+    | '4:3'
+    | '2:3'
+    | '3:2'
+    | '1:2'
+    | '2:1'
+    | '9:16'
+    | '16:9'
+    | '21:9'
+    | '1:3'
+    | '3:1'
+  resolution?: '1K' | '2K' | '4K'
+  background?: 'transparent' | 'opaque' | 'auto'
+  model_id: 'gpt-image-2.6-sunburst'
+}
+type GPTImage26FlareRequest = {
+  webhook?: WebhookTarget | null
+  prompt: string
+  images?: ImageReference[]
+  mask?: ImageReference | null
+  quality?: 'low' | 'medium' | 'high' | 'xhigh' | 'max'
+  aspect_ratio?:
+    | 'auto'
+    | '1:1'
+    | '4:5'
+    | '5:4'
+    | '3:4'
+    | '4:3'
+    | '2:3'
+    | '3:2'
+    | '1:2'
+    | '2:1'
+    | '9:16'
+    | '16:9'
+    | '21:9'
+    | '1:3'
+    | '3:1'
+  resolution?: '1K' | '2K' | '4K'
+  background?: 'transparent' | 'opaque' | 'auto'
+  model_id: 'gpt-image-2.6-flare'
+}
 type Gemini25FlashImageRequest = {
   webhook?: WebhookTarget | null
   prompt: string
@@ -11689,6 +11899,8 @@ type ImageGenerationRequest =
   | GPTImage2Request
   | GPTImage25SunburstRequest
   | GPTImage25FlareRequest
+  | GPTImage26SunburstRequest
+  | GPTImage26FlareRequest
   | Gemini25FlashImageRequest
   | Gemini3ProImageRequest
   | Gemini31FlashImageRequest
@@ -12900,6 +13112,7 @@ type ResellerWorkspaceSummary = {
   created_at_unix: number
   subscription?: ResellerWorkspaceSubscription | null
   charge_customer?: boolean
+  can_delete?: boolean
   has_payment_issue?: boolean
   owner_email?: string | null
   onboarding_completed_at_unix?: number | null
@@ -12955,6 +13168,7 @@ type ProvisionResellerWorkspaceResponse = {
   created_at_unix: number
   subscription?: ResellerWorkspaceSubscription | null
   charge_customer?: boolean
+  can_delete?: boolean
   has_payment_issue?: boolean
   owner_email?: string | null
   onboarding_completed_at_unix?: number | null
@@ -12966,6 +13180,30 @@ type ResellerWorkspaceOnboardingResponse = {
   onboarding_completed_at_unix: number | null
   customer_facing_agent_id: string
 }
+type ReceptionTeamMemberResponse = {
+  user_id: string
+  email: string
+  first_name?: string | null
+  is_owner: boolean
+  is_admin: boolean
+  picture_url?: string | null
+  is_suspended?: boolean
+}
+type ReceptionTeamInviteResponse = {
+  email: string
+  seat_type: SeatType
+  inviting_user_email?: string | null
+  created_at_unix?: number | null
+}
+type ReceptionResellerWorkspaceTeamResponse = {
+  members: ReceptionTeamMemberResponse[]
+  invites: ReceptionTeamInviteResponse[]
+  max_team_members: number
+  seats_used: number
+}
+type CreateTeamInviteRequest = { email: string; role?: 'workspace_admin' | 'workspace_member' }
+type BodySmbResellerResendWorkspaceInvite = { email: string }
+type BodySmbResellerRevokeWorkspaceInvite = { email: string }
 type AssignResellerTierRequest = {
   tier_id: string
   billing_period?: 'monthly_period' | 'annual_period'
@@ -13091,22 +13329,48 @@ type ResellerUpcomingPayment = {
   overage_so_far_usd: number
 }
 type ResellerUpcomingPaymentsResponse = { payments: ResellerUpcomingPayment[] }
-type ReceptionTeamMemberResponse = {
-  user_id: string
-  email: string
-  first_name?: string | null
-  is_owner: boolean
-  is_admin: boolean
-  picture_url?: string | null
-  is_suspended?: boolean
+type CreateBulkOperationRequest = {
+  operation: string
+  idempotency_key: string
+  rows: { [key: string]: unknown }[]
 }
-type ReceptionTeamInviteResponse = {
-  email: string
-  seat_type: SeatType
-  inviting_user_email?: string | null
-  created_at_unix?: number | null
+type BulkOperationStatus = 'pending' | 'running' | 'completed' | 'completed_with_errors' | 'failed'
+type BulkOperationError = { code: string; message: string }
+type BulkOperationCounts = { total: number; succeeded: number; failed: number; pending: number }
+type BulkRowStatus = 'pending' | 'running' | 'succeeded' | 'failed'
+type BulkOperationRowResponse = {
+  row: number
+  status: BulkRowStatus
+  workspace_id?: string | null
+  error?: BulkOperationError | null
+  result?: { [key: string]: unknown } | null
 }
-type CreateTeamInviteRequest = { email: string; role?: 'workspace_admin' | 'workspace_member' }
+type BulkOperationResponse = {
+  batch_id: string
+  operation: string
+  status: BulkOperationStatus
+  error?: BulkOperationError | null
+  counts: BulkOperationCounts
+  created_at_unix: number
+  updated_at_unix: number
+  completed_at_unix?: number | null
+  rows: BulkOperationRowResponse[]
+}
+type BulkOperationSummary = {
+  batch_id: string
+  operation: string
+  status: BulkOperationStatus
+  error?: BulkOperationError | null
+  counts: BulkOperationCounts
+  created_at_unix: number
+  updated_at_unix: number
+  completed_at_unix?: number | null
+}
+type BulkOperationsResponse = {
+  bulk_operations: BulkOperationSummary[]
+  next_cursor?: string | null
+  has_more?: boolean
+}
 type BodySmbCancelTeamInvite = { email: string }
 type BodySmbUpdateTeamMemberRole = { role: 'workspace_admin' | 'workspace_member' }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
@@ -14072,13 +14336,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v1/user': {
       $get:
         | {
-            input: { header: { 'xi-api-key'?: unknown } }
+            input: { query: { include_picture?: string } } & { header: { 'xi-api-key'?: unknown } }
             output: UserResponseModel
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'xi-api-key'?: unknown } }
+            input: { query: { include_picture?: string } } & { header: { 'xi-api-key'?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -15274,6 +15538,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_id: string; language_id: string } } & {
               header: { 'xi-api-key'?: unknown }
+            } & {
+              json: BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
             }
             output: DubbingRegenerateResponse
             outputFormat: 'json'
@@ -15282,6 +15548,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { project_id: string; language_id: string } } & {
               header: { 'xi-api-key'?: unknown }
+            } & {
+              json: BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -16507,6 +16775,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/v1/workspace/groups/:group_id/usage-limit': {
+      $put:
+        | {
+            input: { param: { group_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: UpdateWorkspaceGroupUsageLimitRequestModel
+            }
+            output: UpdateWorkspaceGroupUsageLimitResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { group_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: UpdateWorkspaceGroupUsageLimitRequestModel
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
     '/v1/workspace/groups/:group_id/members/remove': {
       $post:
         | {
@@ -16641,6 +16929,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/v1/workspace/members/:user_id/usage-limit': {
+      $get:
+        | {
+            input: { param: { user_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: GetMemberUsageLimitResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { user_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
       $put:
         | {
             input: { param: { user_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
@@ -18465,7 +18766,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
-    '/v1/convai/agents/:agent_id/triage-tickets': {
+    '/v1/convai/agents/:agent_id/issues': {
       $get:
         | {
             input: { param: { agent_id: string } } & {
@@ -18473,18 +18774,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 page_size?: unknown
                 conversation_id?: unknown
                 status?: unknown
-                sources?: AgentConversationTicketSource[] | null
-                priorities?: AgentConversationTicketPriority[] | null
-                sort_by?: AgentConversationTicketSortBy
+                sources?: AgentIssueSource[] | null
+                priorities?: AgentIssuePriority[] | null
+                sort_by?: AgentIssueSortBy
                 owner_user_id?: unknown
                 assignee_user_id?: unknown
                 label?: unknown
+                merged_into_issue_id?: unknown
                 merged_into_ticket_id?: unknown
                 search?: unknown
                 cursor?: unknown
               }
             } & { header: { 'xi-api-key'?: unknown } }
-            output: GetAgentConversationTicketsPageResponseModel
+            output: GetAgentIssuesPageResponseModel
             outputFormat: 'json'
             status: 200
           }
@@ -18494,12 +18796,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 page_size?: unknown
                 conversation_id?: unknown
                 status?: unknown
-                sources?: AgentConversationTicketSource[] | null
-                priorities?: AgentConversationTicketPriority[] | null
-                sort_by?: AgentConversationTicketSortBy
+                sources?: AgentIssueSource[] | null
+                priorities?: AgentIssuePriority[] | null
+                sort_by?: AgentIssueSortBy
                 owner_user_id?: unknown
                 assignee_user_id?: unknown
                 label?: unknown
+                merged_into_issue_id?: unknown
                 merged_into_ticket_id?: unknown
                 search?: unknown
                 cursor?: unknown
@@ -18512,15 +18815,265 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { agent_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
-              json: CreateManualTicketRequestModel
+              json: CreateManualIssueRequestModel
             }
-            output: AgentConversationTicketResponseModel
+            output: AgentIssueResponseModel
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { agent_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
-              json: CreateManualTicketRequestModel
+              json: CreateManualIssueRequestModel
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/convai/issues': {
+      $get:
+        | {
+            input: {
+              query: {
+                page_size?: unknown
+                agent_id?: unknown
+                conversation_id?: unknown
+                status?: unknown
+                sources?: AgentIssueSource[] | null
+                priorities?: AgentIssuePriority[] | null
+                sort_by?: AgentIssueSortBy
+                owner_user_id?: unknown
+                assignee_user_id?: unknown
+                label?: unknown
+                merged_into_issue_id?: unknown
+                merged_into_ticket_id?: unknown
+                search?: unknown
+                cursor?: unknown
+              }
+            } & { header: { 'xi-api-key'?: unknown } }
+            output: GetAgentIssuesPageResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                page_size?: unknown
+                agent_id?: unknown
+                conversation_id?: unknown
+                status?: unknown
+                sources?: AgentIssueSource[] | null
+                priorities?: AgentIssuePriority[] | null
+                sort_by?: AgentIssueSortBy
+                owner_user_id?: unknown
+                assignee_user_id?: unknown
+                label?: unknown
+                merged_into_issue_id?: unknown
+                merged_into_ticket_id?: unknown
+                search?: unknown
+                cursor?: unknown
+              }
+            } & { header: { 'xi-api-key'?: unknown } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+      $post:
+        | {
+            input: { header: { 'xi-api-key'?: unknown } } & { json: CreateAgentIssueRequestModel }
+            output: AgentIssueResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { header: { 'xi-api-key'?: unknown } } & { json: CreateAgentIssueRequestModel }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/convai/agents/:agent_id/issues/assignable-users': {
+      $get:
+        | {
+            input: { param: { agent_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: AssignableUserResponseModel[]
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { agent_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/convai/issues/:issue_id': {
+      $get:
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: AgentIssueResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+      $patch:
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: PatchAgentIssueRequestModel
+            }
+            output: AgentIssueResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: PatchAgentIssueRequestModel
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+      $delete:
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: {}
+            outputFormat: string
+            status: 204
+          }
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/convai/issues/:issue_id/comments': {
+      $post:
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: AddIssueCommentRequestModel
+            }
+            output: AgentIssueResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: AddIssueCommentRequestModel
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/convai/issues/:issue_id/merge': {
+      $post:
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: MergeAgentIssuesRequestModel
+            }
+            output: AgentIssueResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: MergeAgentIssuesRequestModel
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/convai/issues/:issue_id/turn-comments': {
+      $post:
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: AddTurnCommentRequestModel
+            }
+            output: AgentIssueResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { issue_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: AddTurnCommentRequestModel
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/convai/agents/:agent_id/triage-tickets': {
+      $get:
+        | {
+            input: { param: { agent_id: string } } & {
+              query: {
+                page_size?: unknown
+                conversation_id?: unknown
+                status?: unknown
+                sources?: AgentIssueSource[] | null
+                priorities?: AgentIssuePriority[] | null
+                sort_by?: AgentIssueSortBy
+                owner_user_id?: unknown
+                assignee_user_id?: unknown
+                label?: unknown
+                merged_into_issue_id?: unknown
+                merged_into_ticket_id?: unknown
+                search?: unknown
+                cursor?: unknown
+              }
+            } & { header: { 'xi-api-key'?: unknown } }
+            output: GetAgentIssuesPageResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { agent_id: string } } & {
+              query: {
+                page_size?: unknown
+                conversation_id?: unknown
+                status?: unknown
+                sources?: AgentIssueSource[] | null
+                priorities?: AgentIssuePriority[] | null
+                sort_by?: AgentIssueSortBy
+                owner_user_id?: unknown
+                assignee_user_id?: unknown
+                label?: unknown
+                merged_into_issue_id?: unknown
+                merged_into_ticket_id?: unknown
+                search?: unknown
+                cursor?: unknown
+              }
+            } & { header: { 'xi-api-key'?: unknown } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+      $post:
+        | {
+            input: { param: { agent_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: CreateManualIssueRequestModel
+            }
+            output: AgentIssueResponseModel
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { agent_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: CreateManualIssueRequestModel
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -18535,19 +19088,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 page_size?: unknown
                 agent_id?: unknown
+                conversation_id?: unknown
                 status?: unknown
-                sources?: AgentConversationTicketSource[] | null
-                priorities?: AgentConversationTicketPriority[] | null
-                sort_by?: AgentConversationTicketSortBy
+                sources?: AgentIssueSource[] | null
+                priorities?: AgentIssuePriority[] | null
+                sort_by?: AgentIssueSortBy
                 owner_user_id?: unknown
                 assignee_user_id?: unknown
                 label?: unknown
+                merged_into_issue_id?: unknown
                 merged_into_ticket_id?: unknown
                 search?: unknown
                 cursor?: unknown
               }
             } & { header: { 'xi-api-key'?: unknown } }
-            output: GetAgentConversationTicketsPageResponseModel
+            output: GetAgentIssuesPageResponseModel
             outputFormat: 'json'
             status: 200
           }
@@ -18556,13 +19111,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 page_size?: unknown
                 agent_id?: unknown
+                conversation_id?: unknown
                 status?: unknown
-                sources?: AgentConversationTicketSource[] | null
-                priorities?: AgentConversationTicketPriority[] | null
-                sort_by?: AgentConversationTicketSortBy
+                sources?: AgentIssueSource[] | null
+                priorities?: AgentIssuePriority[] | null
+                sort_by?: AgentIssueSortBy
                 owner_user_id?: unknown
                 assignee_user_id?: unknown
                 label?: unknown
+                merged_into_issue_id?: unknown
                 merged_into_ticket_id?: unknown
                 search?: unknown
                 cursor?: unknown
@@ -18574,17 +19131,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { header: { 'xi-api-key'?: unknown } } & {
-              json: CreateAgentConversationTicketRequestModel
-            }
-            output: AgentConversationTicketResponseModel
+            input: { header: { 'xi-api-key'?: unknown } } & { json: CreateAgentIssueRequestModel }
+            output: AgentIssueResponseModel
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'xi-api-key'?: unknown } } & {
-              json: CreateAgentConversationTicketRequestModel
-            }
+            input: { header: { 'xi-api-key'?: unknown } } & { json: CreateAgentIssueRequestModel }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -18611,7 +19164,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { agentqa_ticket_id: string } } & { header: { 'xi-api-key'?: unknown } }
-            output: AgentConversationTicketResponseModel
+            output: AgentIssueResponseModel
             outputFormat: 'json'
             status: 200
           }
@@ -18625,15 +19178,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { agentqa_ticket_id: string } } & {
               header: { 'xi-api-key'?: unknown }
-            } & { json: PatchAgentConversationTicketRequestModel }
-            output: AgentConversationTicketResponseModel
+            } & { json: PatchAgentIssueRequestModel }
+            output: AgentIssueResponseModel
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { agentqa_ticket_id: string } } & {
               header: { 'xi-api-key'?: unknown }
-            } & { json: PatchAgentConversationTicketRequestModel }
+            } & { json: PatchAgentIssueRequestModel }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -18658,15 +19211,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { agentqa_ticket_id: string } } & {
               header: { 'xi-api-key'?: unknown }
-            } & { json: AddTicketCommentRequestModel }
-            output: AgentConversationTicketResponseModel
+            } & { json: AddIssueCommentRequestModel }
+            output: AgentIssueResponseModel
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { agentqa_ticket_id: string } } & {
               header: { 'xi-api-key'?: unknown }
-            } & { json: AddTicketCommentRequestModel }
+            } & { json: AddIssueCommentRequestModel }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -18678,15 +19231,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { agentqa_ticket_id: string } } & {
               header: { 'xi-api-key'?: unknown }
-            } & { json: MergeAgentConversationTicketsRequestModel }
-            output: AgentConversationTicketResponseModel
+            } & { json: MergeAgentIssuesRequestModel }
+            output: AgentIssueResponseModel
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { agentqa_ticket_id: string } } & {
               header: { 'xi-api-key'?: unknown }
-            } & { json: MergeAgentConversationTicketsRequestModel }
+            } & { json: MergeAgentIssuesRequestModel }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -18699,7 +19252,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { agentqa_ticket_id: string } } & {
               header: { 'xi-api-key'?: unknown }
             } & { json: AddTurnCommentRequestModel }
-            output: AgentConversationTicketResponseModel
+            output: AgentIssueResponseModel
             outputFormat: 'json'
             status: 200
           }
@@ -25344,6 +25897,102 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/v1/reception/reseller/workspaces/:workspace_id/team': {
+      $get:
+        | {
+            input: { param: { workspace_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: ReceptionResellerWorkspaceTeamResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workspace_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/reception/reseller/workspaces/:workspace_id/team/invites': {
+      $post:
+        | {
+            input: { param: { workspace_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: CreateTeamInviteRequest
+            }
+            output: ReceptionResellerWorkspaceTeamResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workspace_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: CreateTeamInviteRequest
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/reception/reseller/workspaces/:workspace_id/team/invites/resend': {
+      $post:
+        | {
+            input: { param: { workspace_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: BodySmbResellerResendWorkspaceInvite
+            }
+            output: ReceptionResellerWorkspaceTeamResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workspace_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: BodySmbResellerResendWorkspaceInvite
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/reception/reseller/workspaces/:workspace_id/team/invites/revoke': {
+      $post:
+        | {
+            input: { param: { workspace_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: BodySmbResellerRevokeWorkspaceInvite
+            }
+            output: ReceptionResellerWorkspaceTeamResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workspace_id: string } } & { header: { 'xi-api-key'?: unknown } } & {
+              json: BodySmbResellerRevokeWorkspaceInvite
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/reception/reseller/workspaces/:workspace_id/team/members/:user_id': {
+      $delete:
+        | {
+            input: { param: { workspace_id: string; user_id: string } } & {
+              header: { 'xi-api-key'?: unknown }
+            }
+            output: ReceptionResellerWorkspaceTeamResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { workspace_id: string; user_id: string } } & {
+              header: { 'xi-api-key'?: unknown }
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
     '/v1/reception/reseller/workspaces/:workspace_id/subscription': {
       $post:
         | {
@@ -25488,6 +26137,55 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { header: { 'xi-api-key'?: unknown } }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/reception/reseller/bulk-operations': {
+      $post:
+        | {
+            input: { header: { 'xi-api-key'?: unknown } } & { json: CreateBulkOperationRequest }
+            output: BulkOperationResponse
+            outputFormat: 'json'
+            status: 202
+          }
+        | {
+            input: { header: { 'xi-api-key'?: unknown } } & { json: CreateBulkOperationRequest }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+      $get:
+        | {
+            input: { query: { cursor?: unknown; page_size?: unknown } } & {
+              header: { 'xi-api-key'?: unknown }
+            }
+            output: BulkOperationsResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { cursor?: unknown; page_size?: unknown } } & {
+              header: { 'xi-api-key'?: unknown }
+            }
+            output: HTTPValidationError
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/v1/reception/reseller/bulk-operations/:batch_id': {
+      $get:
+        | {
+            input: { param: { batch_id: string } } & { header: { 'xi-api-key'?: unknown } }
+            output: BulkOperationResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { batch_id: string } } & { header: { 'xi-api-key'?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422

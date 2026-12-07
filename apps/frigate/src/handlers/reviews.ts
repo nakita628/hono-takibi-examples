@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { postReviewsDeleteRoute, postReviewsViewedRoute } from '../routes'
+import type { postReviewsViewedRoute, postReviewsDeleteRoute } from '../routes'
 
 export const postReviewsViewedRouteHandler: RouteHandler<typeof postReviewsViewedRoute> = async (
   c,

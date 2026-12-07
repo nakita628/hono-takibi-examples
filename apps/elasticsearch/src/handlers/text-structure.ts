@@ -2,9 +2,9 @@ import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getTextStructureFindFieldStructureRoute,
   getTextStructureFindMessageStructureRoute,
-  getTextStructureTestGrokPatternRoute,
   postTextStructureFindMessageStructureRoute,
   postTextStructureFindStructureRoute,
+  getTextStructureTestGrokPatternRoute,
   postTextStructureTestGrokPatternRoute,
 } from '../routes'
 

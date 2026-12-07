@@ -1,15 +1,15 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteSlmPolicyPolicyIdRoute,
   getSlmPolicyPolicyIdRoute,
+  putSlmPolicyPolicyIdRoute,
+  deleteSlmPolicyPolicyIdRoute,
+  putSlmPolicyPolicyIdExecuteRoute,
+  postSlmExecuteRetentionRoute,
   getSlmPolicyRoute,
   getSlmStatsRoute,
   getSlmStatusRoute,
-  postSlmExecuteRetentionRoute,
   postSlmStartRoute,
   postSlmStopRoute,
-  putSlmPolicyPolicyIdExecuteRoute,
-  putSlmPolicyPolicyIdRoute,
 } from '../routes'
 
 export const getSlmPolicyPolicyIdRouteHandler: RouteHandler<

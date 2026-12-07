@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getReindexRoute,
-  getReindexTaskIdRoute,
-  postReindexRoute,
   postReindexTaskIdCancelRoute,
+  getReindexTaskIdRoute,
+  getReindexRoute,
+  postReindexRoute,
   postReindexTaskIdRethrottleRoute,
 } from '../routes'
 

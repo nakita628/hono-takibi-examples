@@ -142,6 +142,7 @@ import type {
   postV1ServiceAccountsRoute,
   getV1WorkspaceGroupsRoute,
   getV1WorkspaceGroupsSearchRoute,
+  putV1WorkspaceGroupsGroupIdUsageLimitRoute,
   postV1WorkspaceGroupsGroupIdMembersRemoveRoute,
   postV1WorkspaceGroupsGroupIdMembersRoute,
   postV1WorkspaceInvitesAddRoute,
@@ -149,6 +150,7 @@ import type {
   deleteV1WorkspaceInvitesRoute,
   getV1WorkspaceMembersRoute,
   postV1WorkspaceMembersRoute,
+  getV1WorkspaceMembersUserIdUsageLimitRoute,
   putV1WorkspaceMembersUserIdUsageLimitRoute,
   getV1WorkspaceResourcesResourceIdRoute,
   postV1WorkspaceResourcesResourceIdShareRoute,
@@ -226,6 +228,17 @@ import type {
   getV1ConvaiTagsTagIdRoute,
   patchV1ConvaiTagsTagIdRoute,
   deleteV1ConvaiTagsTagIdRoute,
+  getV1ConvaiAgentsAgentIdIssuesRoute,
+  postV1ConvaiAgentsAgentIdIssuesRoute,
+  getV1ConvaiIssuesRoute,
+  postV1ConvaiIssuesRoute,
+  getV1ConvaiAgentsAgentIdIssuesAssignableUsersRoute,
+  getV1ConvaiIssuesIssueIdRoute,
+  patchV1ConvaiIssuesIssueIdRoute,
+  deleteV1ConvaiIssuesIssueIdRoute,
+  postV1ConvaiIssuesIssueIdCommentsRoute,
+  postV1ConvaiIssuesIssueIdMergeRoute,
+  postV1ConvaiIssuesIssueIdTurnCommentsRoute,
   getV1ConvaiAgentsAgentIdTriageTicketsRoute,
   postV1ConvaiAgentsAgentIdTriageTicketsRoute,
   getV1ConvaiTriageTicketsRoute,
@@ -556,6 +569,11 @@ import type {
   postV1ReceptionResellerWorkspacesRoute,
   patchV1ReceptionResellerWorkspacesWorkspaceIdRoute,
   postV1ReceptionResellerWorkspacesWorkspaceIdCompleteOnboardingRoute,
+  getV1ReceptionResellerWorkspacesWorkspaceIdTeamRoute,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRoute,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResendRoute,
+  postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevokeRoute,
+  deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserIdRoute,
   postV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute,
   patchV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute,
   deleteV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute,
@@ -565,6 +583,9 @@ import type {
   getV1ReceptionResellerBillingInvoicesRoute,
   getV1ReceptionResellerBillingInvoicesInvoiceIdRoute,
   getV1ReceptionResellerBillingUpcomingRoute,
+  postV1ReceptionResellerBulkOperationsRoute,
+  getV1ReceptionResellerBulkOperationsRoute,
+  getV1ReceptionResellerBulkOperationsBatchIdRoute,
   getV1ReceptionTeamMembersRoute,
   getV1ReceptionTeamInvitesRoute,
   postV1ReceptionTeamInvitesRoute,
@@ -1411,6 +1432,12 @@ export const getV1WorkspaceGroupsSearchRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
+export const putV1WorkspaceGroupsGroupIdUsageLimitRouteHandler: RouteHandler<
+  typeof putV1WorkspaceGroupsGroupIdUsageLimitRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const postV1WorkspaceGroupsGroupIdMembersRemoveRouteHandler: RouteHandler<
   typeof postV1WorkspaceGroupsGroupIdMembersRemoveRoute
 > = async (c) => {
@@ -1449,6 +1476,12 @@ export const getV1WorkspaceMembersRouteHandler: RouteHandler<
 
 export const postV1WorkspaceMembersRouteHandler: RouteHandler<
   typeof postV1WorkspaceMembersRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1WorkspaceMembersUserIdUsageLimitRouteHandler: RouteHandler<
+  typeof getV1WorkspaceMembersUserIdUsageLimitRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -1909,6 +1942,72 @@ export const patchV1ConvaiTagsTagIdRouteHandler: RouteHandler<
 
 export const deleteV1ConvaiTagsTagIdRouteHandler: RouteHandler<
   typeof deleteV1ConvaiTagsTagIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1ConvaiAgentsAgentIdIssuesRouteHandler: RouteHandler<
+  typeof getV1ConvaiAgentsAgentIdIssuesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ConvaiAgentsAgentIdIssuesRouteHandler: RouteHandler<
+  typeof postV1ConvaiAgentsAgentIdIssuesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1ConvaiIssuesRouteHandler: RouteHandler<typeof getV1ConvaiIssuesRoute> = async (
+  c,
+) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ConvaiIssuesRouteHandler: RouteHandler<typeof postV1ConvaiIssuesRoute> = async (
+  c,
+) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1ConvaiAgentsAgentIdIssuesAssignableUsersRouteHandler: RouteHandler<
+  typeof getV1ConvaiAgentsAgentIdIssuesAssignableUsersRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1ConvaiIssuesIssueIdRouteHandler: RouteHandler<
+  typeof getV1ConvaiIssuesIssueIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const patchV1ConvaiIssuesIssueIdRouteHandler: RouteHandler<
+  typeof patchV1ConvaiIssuesIssueIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV1ConvaiIssuesIssueIdRouteHandler: RouteHandler<
+  typeof deleteV1ConvaiIssuesIssueIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ConvaiIssuesIssueIdCommentsRouteHandler: RouteHandler<
+  typeof postV1ConvaiIssuesIssueIdCommentsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ConvaiIssuesIssueIdMergeRouteHandler: RouteHandler<
+  typeof postV1ConvaiIssuesIssueIdMergeRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ConvaiIssuesIssueIdTurnCommentsRouteHandler: RouteHandler<
+  typeof postV1ConvaiIssuesIssueIdTurnCommentsRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
@@ -3879,6 +3978,36 @@ export const postV1ReceptionResellerWorkspacesWorkspaceIdCompleteOnboardingRoute
   throw new Error('Not implemented')
 }
 
+export const getV1ReceptionResellerWorkspacesWorkspaceIdTeamRouteHandler: RouteHandler<
+  typeof getV1ReceptionResellerWorkspacesWorkspaceIdTeamRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRouteHandler: RouteHandler<
+  typeof postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResendRouteHandler: RouteHandler<
+  typeof postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResendRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevokeRouteHandler: RouteHandler<
+  typeof postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevokeRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserIdRouteHandler: RouteHandler<
+  typeof deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const postV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRouteHandler: RouteHandler<
   typeof postV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute
 > = async (c) => {
@@ -3929,6 +4058,24 @@ export const getV1ReceptionResellerBillingInvoicesInvoiceIdRouteHandler: RouteHa
 
 export const getV1ReceptionResellerBillingUpcomingRouteHandler: RouteHandler<
   typeof getV1ReceptionResellerBillingUpcomingRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV1ReceptionResellerBulkOperationsRouteHandler: RouteHandler<
+  typeof postV1ReceptionResellerBulkOperationsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1ReceptionResellerBulkOperationsRouteHandler: RouteHandler<
+  typeof getV1ReceptionResellerBulkOperationsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getV1ReceptionResellerBulkOperationsBatchIdRouteHandler: RouteHandler<
+  typeof getV1ReceptionResellerBulkOperationsBatchIdRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

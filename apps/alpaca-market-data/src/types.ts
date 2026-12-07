@@ -500,7 +500,7 @@ type StockV3Bar = {
   vw: string
 }
 type StockV3BarsResp = { bars: { [key: string]: StockV3Bar[] }; next_page_token: NextPageToken }
-type StockV3LatestFeed = 'euroctp' | 'xetr' | 'xhkg' | 'xlon' | 'xsau'
+type StockV3LatestFeed = 'delayed_xlon' | 'euroctp' | 'xetr' | 'xhkg' | 'xlon' | 'xsau'
 type StockV3LatestBarsResp = { bars: { [key: string]: StockV3Bar } }
 type StockV3Quote = { ap: string; as: string; bp: string; bs: string; t: Timestamp }
 type StockV3LatestQuotesResp = { quotes: { [key: string]: StockV3Quote } }

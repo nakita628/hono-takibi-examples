@@ -1879,8 +1879,10 @@ const IdentitySchema = z
       .string()
       .exactOptional()
       .openapi({
-        description: 'If this is provided, `tax_id_type` is required.',
+        description:
+          'If this is provided, `tax_id_type` is required. Not returned in responses; account responses include only `tax_id_type` and, for natural persons, an `identifications` entry typed with the tax ID type.',
         example: '666-55-4321',
+        writeOnly: true,
       }),
     tax_id_type: z
       .xor([TaxIdTypeSchema, z.null().nullable()])
@@ -1922,7 +1924,6 @@ const IdentitySchema = z
       family_name: 'Doe',
       funding_source: ['employment_income'],
       given_name: 'John',
-      tax_id: '666-55-4321',
       tax_id_type: 'USA_SSN',
     },
     required: [
@@ -2533,15 +2534,37 @@ const AccountFPSLPostSchema = z
 
 const CustodialAccountMinorIdentitySchema = z
   .object({
-    country_of_birth: z.string().exactOptional(),
-    country_of_citizenship: z.string().exactOptional(),
-    country_of_tax_residence: z.string(),
-    date_of_birth: z.iso.date(),
-    email: z.email(),
-    family_name: z.string(),
-    given_name: z.string(),
-    state: z.string(),
-    tax_id: z.string().exactOptional(),
+    country_of_birth: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: '[ISO 3166-1 alpha-3](https://www.iso.org/iso-3166-country-codes.html).\n',
+      }),
+    country_of_citizenship: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: '[ISO 3166-1 alpha-3](https://www.iso.org/iso-3166-country-codes.html).\n',
+      }),
+    country_of_tax_residence: z
+      .string()
+      .openapi({
+        description: '[ISO 3166-1 alpha-3](https://www.iso.org/iso-3166-country-codes.html).\n',
+      }),
+    date_of_birth: z.iso
+      .date()
+      .openapi({ description: 'The date of birth in "YYYY-MM-DD" format.' }),
+    email: z.email().openapi({ description: 'Contact email address for the minor.' }),
+    family_name: z.string().openapi({ description: 'The last name (surname) of the minor.' }),
+    given_name: z.string().openapi({ description: 'The first/given name of the minor.' }),
+    state: z.string().openapi({ description: 'State abbreviation, for example `CA`.' }),
+    tax_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Not returned in responses; account responses include only `tax_id_type`.',
+        writeOnly: true,
+      }),
     tax_id_type: TaxIdTypeSchema,
   })
   .openapi({

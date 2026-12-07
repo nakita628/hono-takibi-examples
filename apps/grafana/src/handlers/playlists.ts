@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deletePlaylistsUidRoute,
   getPlaylistsRoute,
-  getPlaylistsUidItemsRoute,
-  getPlaylistsUidRoute,
   postPlaylistsRoute,
+  deletePlaylistsUidRoute,
+  getPlaylistsUidRoute,
   putPlaylistsUidRoute,
+  getPlaylistsUidItemsRoute,
 } from '../routes'
 
 export const getPlaylistsRouteHandler: RouteHandler<typeof getPlaylistsRoute> = async (c) => {

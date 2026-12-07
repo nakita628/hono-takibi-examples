@@ -663,6 +663,417 @@ export function useAdminActionsRuns<
   )
 }
 
+export function getAdminActionsVariablesQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.admin.actions.variables.$get>>,
+) {
+  return ['admin', '/admin/actions/variables', toValue(args)] as const
+}
+
+export function getAdminActionsVariablesQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.admin.actions.variables.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAdminActionsVariablesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.admin.actions.variables.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAdminActionsVariables<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client.admin.actions.variables.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.admin.actions.variables.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.admin.actions.variables.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.admin.actions.variables.$get>>>
+            >
+          >,
+          ReturnType<typeof getAdminActionsVariablesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.admin.actions.variables.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAdminActionsVariablesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAdminActionsVariablesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.admin.actions.variables.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getAdminActionsVariablesVariablenameQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$get']>
+  >,
+) {
+  return ['admin', '/admin/actions/variables/:variablename', toValue(args)] as const
+}
+
+export function getAdminActionsVariablesVariablenameQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getAdminActionsVariablesVariablenameQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.admin.actions.variables[':variablename'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useAdminActionsVariablesVariablename<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.admin.actions.variables)[':variablename']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.admin.actions.variables)[':variablename']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getAdminActionsVariablesVariablenameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getAdminActionsVariablesVariablenameQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getAdminActionsVariablesVariablenameQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.admin.actions.variables[':variablename'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutAdminActionsVariablesVariablenameMutationKey() {
+  return ['admin', '/admin/actions/variables/:variablename', 'PUT'] as const
+}
+
+export function getPutAdminActionsVariablesVariablenameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$put']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutAdminActionsVariablesVariablenameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$put']>,
+    ) {
+      return parseResponse(client.admin.actions.variables[':variablename'].$put(args, options))
+    },
+  })
+}
+
+export function usePutAdminActionsVariablesVariablename<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<(typeof client.admin.actions.variables)[':variablename']['$put']>
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$put']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutAdminActionsVariablesVariablenameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostAdminActionsVariablesVariablenameMutationKey() {
+  return ['admin', '/admin/actions/variables/:variablename', 'POST'] as const
+}
+
+export function getPostAdminActionsVariablesVariablenameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostAdminActionsVariablesVariablenameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$post']>,
+    ) {
+      return parseResponse(client.admin.actions.variables[':variablename'].$post(args, options))
+    },
+  })
+}
+
+export function usePostAdminActionsVariablesVariablename<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.admin.actions.variables)[':variablename']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostAdminActionsVariablesVariablenameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteAdminActionsVariablesVariablenameMutationKey() {
+  return ['admin', '/admin/actions/variables/:variablename', 'DELETE'] as const
+}
+
+export function getDeleteAdminActionsVariablesVariablenameMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteAdminActionsVariablesVariablenameMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$delete']>,
+    ) {
+      return parseResponse(client.admin.actions.variables[':variablename'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteAdminActionsVariablesVariablename<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<(typeof client.admin.actions.variables)[':variablename']['$delete']>
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteAdminActionsVariablesVariablenameMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getAdminCronQueryKey(
   args: MaybeRefOrGetter<InferRequestType<typeof client.admin.cron.$get>>,
 ) {
@@ -28307,6 +28718,204 @@ export function useReposOwnerRepoMediaFilepath<
   )
 }
 
+export function getReposOwnerRepoMergeQueueBranchQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+  >,
+) {
+  return ['repos', '/repos/:owner/:repo/merge-queue/:branch', toValue(args)] as const
+}
+
+export function getReposOwnerRepoMergeQueueBranchQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getReposOwnerRepoMergeQueueBranchQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.repos[':owner'][':repo']['merge-queue'][':branch'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useReposOwnerRepoMergeQueueBranch<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getReposOwnerRepoMergeQueueBranchQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getReposOwnerRepoMergeQueueBranchQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getReposOwnerRepoMergeQueueBranchQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.repos[':owner'][':repo']['merge-queue'][':branch'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteReposOwnerRepoMergeQueueBranchMutationKey() {
+  return ['repos', '/repos/:owner/:repo/merge-queue/:branch', 'DELETE'] as const
+}
+
+export function getDeleteReposOwnerRepoMergeQueueBranchMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteReposOwnerRepoMergeQueueBranchMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.repos[':owner'][':repo']['merge-queue'][':branch'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteReposOwnerRepoMergeQueueBranch<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteReposOwnerRepoMergeQueueBranchMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getPostReposOwnerRepoMergeUpstreamMutationKey() {
   return ['repos', '/repos/:owner/:repo/merge-upstream', 'POST'] as const
 }
@@ -32619,6 +33228,303 @@ export function useDeleteReposOwnerRepoPullsIndexMerge<
   )
 }
 
+export function getReposOwnerRepoPullsIndexMergeQueueQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+    >
+  >,
+) {
+  return ['repos', '/repos/:owner/:repo/pulls/:index/merge-queue', toValue(args)] as const
+}
+
+export function getReposOwnerRepoPullsIndexMergeQueueQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+    >
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getReposOwnerRepoPullsIndexMergeQueueQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useReposOwnerRepoPullsIndexMergeQueue<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+    >
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getReposOwnerRepoPullsIndexMergeQueueQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getReposOwnerRepoPullsIndexMergeQueueQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getReposOwnerRepoPullsIndexMergeQueueQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostReposOwnerRepoPullsIndexMergeQueueMutationKey() {
+  return ['repos', '/repos/:owner/:repo/pulls/:index/merge-queue', 'POST'] as const
+}
+
+export function getPostReposOwnerRepoPullsIndexMergeQueueMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostReposOwnerRepoPullsIndexMergeQueueMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostReposOwnerRepoPullsIndexMergeQueue<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostReposOwnerRepoPullsIndexMergeQueueMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteReposOwnerRepoPullsIndexMergeQueueMutationKey() {
+  return ['repos', '/repos/:owner/:repo/pulls/:index/merge-queue', 'DELETE'] as const
+}
+
+export function getDeleteReposOwnerRepoPullsIndexMergeQueueMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteReposOwnerRepoPullsIndexMergeQueueMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteReposOwnerRepoPullsIndexMergeQueue<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<
+                  Awaited<
+                    ReturnType<
+                      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+                    >
+                  >
+                >
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<
+            (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteReposOwnerRepoPullsIndexMergeQueueMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getPostReposOwnerRepoPullsIndexRequestedReviewersMutationKey() {
   return ['repos', '/repos/:owner/:repo/pulls/:index/requested_reviewers', 'POST'] as const
 }
@@ -33111,6 +34017,93 @@ export function useReposOwnerRepoPullsIndexReviewsId<
           }),
         )
       },
+    },
+    queryClient,
+  )
+}
+
+export function getPutReposOwnerRepoPullsIndexReviewsIdMutationKey() {
+  return ['repos', '/repos/:owner/:repo/pulls/:index/reviews/:id', 'PUT'] as const
+}
+
+export function getPutReposOwnerRepoPullsIndexReviewsIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutReposOwnerRepoPullsIndexReviewsIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.repos[':owner'][':repo'].pulls[':index'].reviews[':id'].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutReposOwnerRepoPullsIndexReviewsId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutReposOwnerRepoPullsIndexReviewsIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
     },
     queryClient,
   )

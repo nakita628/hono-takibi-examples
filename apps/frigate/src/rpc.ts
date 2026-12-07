@@ -817,25 +817,25 @@ export async function deleteNoticesHidden(options?: ClientRequestOptions) {
   return await parseResponse(client.notices.hidden.$delete(undefined, options))
 }
 
-export async function postNoticesNoticeIdAcknowledge(
-  args: InferRequestType<(typeof client.notices)[':notice_id']['acknowledge']['$post']>,
+export async function postNoticesAcknowledge(
+  args: InferRequestType<typeof client.notices.acknowledge.$post>,
   options?: ClientRequestOptions,
 ) {
-  return await parseResponse(client.notices[':notice_id'].acknowledge.$post(args, options))
+  return await parseResponse(client.notices.acknowledge.$post(args, options))
 }
 
-export async function postNoticesNoticeIdMute(
-  args: InferRequestType<(typeof client.notices)[':notice_id']['mute']['$post']>,
+export async function postNoticesMute(
+  args: InferRequestType<typeof client.notices.mute.$post>,
   options?: ClientRequestOptions,
 ) {
-  return await parseResponse(client.notices[':notice_id'].mute.$post(args, options))
+  return await parseResponse(client.notices.mute.$post(args, options))
 }
 
-export async function deleteNoticesNoticeIdHidden(
-  args: InferRequestType<(typeof client.notices)[':notice_id']['hidden']['$delete']>,
+export async function postNoticesUnhide(
+  args: InferRequestType<typeof client.notices.unhide.$post>,
   options?: ClientRequestOptions,
 ) {
-  return await parseResponse(client.notices[':notice_id'].hidden.$delete(args, options))
+  return await parseResponse(client.notices.unhide.$post(args, options))
 }
 
 export async function getEvents(
@@ -885,20 +885,6 @@ export async function deleteEventsEventId(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.events[':event_id'].$delete(args, options))
-}
-
-export async function postEventsEventIdRetain(
-  args: InferRequestType<(typeof client.events)[':event_id']['retain']['$post']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.events[':event_id'].retain.$post(args, options))
-}
-
-export async function deleteEventsEventIdRetain(
-  args: InferRequestType<(typeof client.events)[':event_id']['retain']['$delete']>,
-  options?: ClientRequestOptions,
-) {
-  return await parseResponse(client.events[':event_id'].retain.$delete(args, options))
 }
 
 export async function postEventsEventIdPlus(

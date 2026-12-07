@@ -4246,6 +4246,217 @@ export async function postIndexPit(
   return await parseResponse(client[':index']._pit.$post(args, options))
 }
 
+export async function getPrometheusApiV1LabelNameValues(
+  args: InferRequestType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.label[':name'].values.$get(args, options))
+}
+
+export async function getPrometheusIndexApiV1LabelNameValues(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client._prometheus[':index'].api.v1.label[':name'].values.$get(args, options),
+  )
+}
+
+export async function getPrometheusApiV1Labels(
+  args: InferRequestType<typeof client._prometheus.api.v1.labels.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.labels.$get(args, options))
+}
+
+export async function postPrometheusApiV1Labels(
+  args: InferRequestType<typeof client._prometheus.api.v1.labels.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.labels.$post(args, options))
+}
+
+export async function getPrometheusIndexApiV1Labels(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.labels.$get(args, options))
+}
+
+export async function postPrometheusIndexApiV1Labels(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.labels.$post(args, options))
+}
+
+export async function getPrometheusApiV1Metadata(
+  args: InferRequestType<typeof client._prometheus.api.v1.metadata.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.metadata.$get(args, options))
+}
+
+export async function getPrometheusIndexApiV1Metadata(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.metadata.$get(args, options))
+}
+
+export async function getPrometheusApiV1Query(
+  args: InferRequestType<typeof client._prometheus.api.v1.query.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.query.$get(args, options))
+}
+
+export async function postPrometheusApiV1Query(
+  args: InferRequestType<typeof client._prometheus.api.v1.query.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.query.$post(args, options))
+}
+
+export async function getPrometheusIndexApiV1Query(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.query.$get(args, options))
+}
+
+export async function postPrometheusIndexApiV1Query(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.query.$post(args, options))
+}
+
+export async function getPrometheusApiV1QueryExemplars(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.query_exemplars.$get(args, options))
+}
+
+export async function postPrometheusApiV1QueryExemplars(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.query_exemplars.$post(args, options))
+}
+
+export async function getPrometheusIndexApiV1QueryExemplars(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client._prometheus[':index'].api.v1.query_exemplars.$get(args, options),
+  )
+}
+
+export async function postPrometheusIndexApiV1QueryExemplars(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client._prometheus[':index'].api.v1.query_exemplars.$post(args, options),
+  )
+}
+
+export async function getPrometheusApiV1QueryRange(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_range.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.query_range.$get(args, options))
+}
+
+export async function postPrometheusApiV1QueryRange(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_range.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.query_range.$post(args, options))
+}
+
+export async function getPrometheusIndexApiV1QueryRange(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.query_range.$get(args, options))
+}
+
+export async function postPrometheusIndexApiV1QueryRange(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.query_range.$post(args, options))
+}
+
+export async function postPrometheusApiV1Write(
+  args: InferRequestType<typeof client._prometheus.api.v1.write.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.write.$post(args, options))
+}
+
+export async function postPrometheusMetricsDatasetApiV1Write(
+  args: InferRequestType<
+    (typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client._prometheus.metrics[':dataset'].api.v1.write.$post(args, options),
+  )
+}
+
+export async function postPrometheusMetricsDatasetNamespaceApiV1Write(
+  args: InferRequestType<
+    (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client._prometheus.metrics[':dataset'][':namespace'].api.v1.write.$post(args, options),
+  )
+}
+
+export async function getPrometheusApiV1Series(
+  args: InferRequestType<typeof client._prometheus.api.v1.series.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.series.$get(args, options))
+}
+
+export async function postPrometheusApiV1Series(
+  args: InferRequestType<typeof client._prometheus.api.v1.series.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus.api.v1.series.$post(args, options))
+}
+
+export async function getPrometheusIndexApiV1Series(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.series.$get(args, options))
+}
+
+export async function postPrometheusIndexApiV1Series(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client._prometheus[':index'].api.v1.series.$post(args, options))
+}
+
 export async function getPrometheusApiV1StatusBuildinfo(options?: ClientRequestOptions) {
   return await parseResponse(client._prometheus.api.v1.status.buildinfo.$get(undefined, options))
 }

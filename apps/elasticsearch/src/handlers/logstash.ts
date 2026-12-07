@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteLogstashPipelineIdRoute,
   getLogstashPipelineIdRoute,
-  getLogstashPipelineRoute,
   putLogstashPipelineIdRoute,
+  deleteLogstashPipelineIdRoute,
+  getLogstashPipelineRoute,
 } from '../routes'
 
 export const getLogstashPipelineIdRouteHandler: RouteHandler<

@@ -13,7 +13,7 @@ License: <a href="http://opensource.org/licenses/MIT">MIT</a>
 # Authentication
 
 * API Key (AccessToken)
-    - Parameter Name: **access_token**, in: query. This authentication option is deprecated for removal in Gitea 1.23. Please use AuthorizationHeaderToken instead.
+    - Parameter Name: **access_token**, in: query. This authentication option is deprecated and disabled by default. Set DISABLE_QUERY_AUTH_TOKEN=false temporarily to restore it. Please use AuthorizationHeaderToken instead.
 
 * API Key (AuthorizationHeaderToken)
     - Parameter Name: **Authorization**, in: header. API tokens must be prepended with "token" followed by a space.
@@ -30,7 +30,7 @@ License: <a href="http://opensource.org/licenses/MIT">MIT</a>
     - Parameter Name: **X-GITEA-OTP**, in: header. Must be used in combination with BasicAuth if two-factor authentication is enabled.
 
 * API Key (Token)
-    - Parameter Name: **token**, in: query. This authentication option is deprecated for removal in Gitea 1.23. Please use AuthorizationHeaderToken instead.
+    - Parameter Name: **token**, in: query. This authentication option is deprecated and disabled by default. Set DISABLE_QUERY_AUTH_TOKEN=false temporarily to restore it. Please use AuthorizationHeaderToken instead.
 
 <h1 id="gitea-api-admin">admin</h1>
 
@@ -103,19 +103,21 @@ curl https://gitea.com/api/v1/admin/actions/jobs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lists-all-jobs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowJobsList|[ActionWorkflowJobsResponse](#schemaactionworkflowjobsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -169,19 +171,21 @@ curl https://gitea.com/api/v1/admin/actions/runners \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-all-runners-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RunnerList|[ActionRunnersResponse](#schemaactionrunnersresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -261,19 +265,21 @@ curl https://gitea.com/api/v1/admin/actions/runners/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-global-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Runner|[ActionRunner](#schemaactionrunner)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -289,6 +295,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/admin/actions/runners/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -300,19 +307,23 @@ curl https://gitea.com/api/v1/admin/actions/runners/string \
 |---|---|---|---|---|
 |runner_id|path|string|true|id of the runner|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-global-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|runner has been deleted|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -376,19 +387,21 @@ curl https://gitea.com/api/v1/admin/actions/runners/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-global-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Runner|[ActionRunner](#schemaactionrunner)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -961,19 +974,311 @@ curl https://gitea.com/api/v1/admin/actions/runs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lists-all-runs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRunsList|[ActionWorkflowRunsResponse](#schemaactionworkflowrunsresponse)|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
-### Response Headers
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
 
-|Status|Header|Type|Format|Description|
+## Get the instance-level variables list
+
+<a id="opIdgetAdminVariablesList"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/admin/actions/variables \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /admin/actions/variables`
+
+<h3 id="get-the-instance-level-variables-list-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|page|query|integer|false|page number of results to return (1-based)|
+|limit|query|integer|false|page size of results|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "data": "string",
+    "description": "string",
+    "name": "string",
+    "owner_id": 0,
+    "repo_id": 0
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="get-the-instance-level-variables-list-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|VariableList|Inline|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
+
+<h3 id="get-the-instance-level-variables-list-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[ActionVariable](#schemaactionvariable)]|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
+
+## Get an instance-level variable
+
+<a id="opIdgetAdminVariable"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/admin/actions/variables/string \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /admin/actions/variables/{variablename}`
+
+<h3 id="get-an-instance-level-variable-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|variablename|path|string|true|name of the variable|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": "string",
+  "description": "string",
+  "name": "string",
+  "owner_id": 0,
+  "repo_id": 0
+}
+```
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="get-an-instance-level-variable-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|ActionVariable|[ActionVariable](#schemaactionvariable)|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
+
+## Update an instance-level variable
+
+<a id="opIdupdateAdminVariable"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/admin/actions/variables/string \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "description": "string",
+    "name": "string",
+    "value": "string"
+  }'
+```
+
+`PUT /admin/actions/variables/{variablename}`
+
+> Body parameter
+
+```json
+{
+  "description": "string",
+  "name": "string",
+  "value": "string"
+}
+```
+
+<h3 id="update-an-instance-level-variable-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|variablename|path|string|true|name of the variable|
+|body|body|[UpdateVariableOption](#schemaupdatevariableoption)|false|none|
+|» description|body|string|false|Description of the variable to update|
+|» name|body|string|false|New name for the variable. If the field is empty, the variable name won't be updated.|
+|» value|body|string|true|Value of the variable to update|
+
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="update-an-instance-level-variable-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|response when updating an instance-level variable|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
+
+## Create an instance-level variable
+
+<a id="opIdcreateAdminVariable"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/admin/actions/variables/string \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "description": "string",
+    "value": "string"
+  }'
+```
+
+`POST /admin/actions/variables/{variablename}`
+
+> Body parameter
+
+```json
+{
+  "description": "string",
+  "value": "string"
+}
+```
+
+<h3 id="create-an-instance-level-variable-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|variablename|path|string|true|name of the variable|
+|body|body|[CreateVariableOption](#schemacreatevariableoption)|false|none|
+|» description|body|string|false|Description of the variable to create|
+|» value|body|string|true|Value of the variable to create|
+
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="create-an-instance-level-variable-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|successfully created the instance-level variable|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
+
+## Delete an instance-level variable
+
+<a id="opIddeleteAdminVariable"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/admin/actions/variables/string \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /admin/actions/variables/{variablename}`
+
+<h3 id="delete-an-instance-level-variable-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|variablename|path|string|true|name of the variable|
+
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="delete-an-instance-level-variable-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|response when deleting an instance-level variable|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1017,12 +1322,21 @@ curl https://gitea.com/api/v1/admin/cron \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-cron-tasks-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CronList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-cron-tasks-responseschema">Response Schema</h3>
 
@@ -1031,13 +1345,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Cron](#schemacron)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1053,6 +1360,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/admin/cron/string \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -1064,19 +1372,23 @@ curl https://gitea.com/api/v1/admin/cron/string \
 |---|---|---|---|---|
 |task|path|string|true|task to run|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="run-cron-task-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1120,12 +1432,21 @@ curl https://gitea.com/api/v1/admin/emails \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-all-emails-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|EmailList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-all-emails-responseschema">Response Schema</h3>
 
@@ -1134,13 +1455,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Email](#schemaemail)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1185,12 +1499,21 @@ curl https://gitea.com/api/v1/admin/emails/search \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="search-all-emails-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|EmailList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="search-all-emails-responseschema">Response Schema</h3>
 
@@ -1199,13 +1522,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Email](#schemaemail)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1624,12 +1940,21 @@ curl https://gitea.com/api/v1/admin/orgs \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-all-organizations-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OrganizationList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-all-organizations-responseschema">Response Schema</h3>
 
@@ -1638,13 +1963,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Organization](#schemaorganization)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1984,12 +2302,21 @@ curl https://gitea.com/api/v1/admin/packages \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-all-packages-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PackageList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-all-packages-responseschema">Response Schema</h3>
 
@@ -1998,13 +2325,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Package](#schemapackage)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2077,12 +2397,21 @@ curl https://gitea.com/api/v1/admin/users \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="search-users-according-filter-conditions-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="search-users-according-filter-conditions-responseschema">Response Schema</h3>
 
@@ -2091,13 +2420,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2200,19 +2522,21 @@ curl https://gitea.com/api/v1/admin/users \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|User|[User](#schemauser)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2228,6 +2552,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/admin/users/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -2240,19 +2565,23 @@ curl https://gitea.com/api/v1/admin/users/string \
 |username|path|string|true|username of the user to delete|
 |purge|query|boolean|false|purge the user from the system completely|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2380,19 +2709,21 @@ curl https://gitea.com/api/v1/admin/users/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-an-existing-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|User|[User](#schemauser)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2434,12 +2765,21 @@ curl https://gitea.com/api/v1/admin/users/string/badges \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-users-badges-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|BadgeList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-users-badges-responseschema">Response Schema</h3>
 
@@ -2448,13 +2788,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Badge](#schemabadge)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2471,6 +2804,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/admin/users/string/badges \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "badge_slugs": [
@@ -2501,19 +2835,23 @@ curl https://gitea.com/api/v1/admin/users/string/badges \
 |body|body|[UserBadgeOption](#schemauserbadgeoption)|false|none|
 |» badge_slugs|body|[string]|false|none|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-badge-to-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2530,6 +2868,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/admin/users/string/badges \
   -X DELETE \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "badge_slugs": [
@@ -2560,19 +2899,23 @@ curl https://gitea.com/api/v1/admin/users/string/badges \
 |body|body|[UserBadgeOption](#schemauserbadgeoption)|false|none|
 |» badge_slugs|body|[string]|false|none|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-a-badge-from-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2663,19 +3006,21 @@ curl https://gitea.com/api/v1/admin/users/string/keys \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-public-key-on-behalf-of-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|PublicKey|[PublicKey](#schemapublickey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2691,6 +3036,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/admin/users/string/keys/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -2703,19 +3049,23 @@ curl https://gitea.com/api/v1/admin/users/string/keys/0 \
 |username|path|string|true|username of the user whose public key is to be deleted|
 |id|path|integer(int64)|true|id of the key to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-users-public-key-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2798,19 +3148,21 @@ curl https://gitea.com/api/v1/admin/users/string/orgs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Organization|[Organization](#schemaorganization)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -2827,6 +3179,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/admin/users/string/rename \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "new_username": "string"
@@ -2851,19 +3204,23 @@ curl https://gitea.com/api/v1/admin/users/string/rename \
 |body|body|[RenameUserOption](#schemarenameuseroption)|true|none|
 |» new_username|body|string|true|New username for this user. This name cannot be in use yet by any other user.|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="rename-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3168,19 +3525,21 @@ curl https://gitea.com/api/v1/admin/users/string/repos \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-repository-on-behalf-of-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3436,12 +3795,21 @@ curl https://gitea.com/api/v1/repos/issues/search \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="search-for-issues-across-the-repositories-that-the-user-has-access-to-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="search-for-issues-across-the-repositories-that-the-user-has-access-to-responseschema">Response Schema</h3>
 
@@ -3450,13 +3818,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Issue](#schemaissue)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -3705,12 +4066,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-issues-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repositorys-issues-responseschema">Response Schema</h3>
 
@@ -3719,13 +4089,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Issue](#schemaissue)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4004,19 +4367,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-an-issue-if-using-deadline-only-the-date-will-be-taken-into-account-and-time-of-day-ignored-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4103,12 +4468,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-all-comments-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CommentList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-all-comments-in-a-repository-responseschema">Response Schema</h3>
 
@@ -4117,13 +4491,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Comment](#schemacomment)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4205,20 +4572,22 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-comment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Comment|[Comment](#schemacomment)|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4234,6 +4603,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/comments/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -4247,19 +4617,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0 \
 |repo|path|string|true|name of the repo|
 |id|path|integer(int64)|true|id of comment to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-comment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4356,20 +4730,22 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-comment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Comment|[Comment](#schemacomment)|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4417,12 +4793,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/assets \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-comments-attachments-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|AttachmentList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-comments-attachments-responseschema">Response Schema</h3>
 
@@ -4431,13 +4816,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Attachment](#schemaattachment)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4494,19 +4872,21 @@ attachment: string
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-comment-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4553,19 +4933,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/assets/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-comment-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4581,6 +4963,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/assets/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -4595,19 +4978,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/assets/0 \
 |id|path|integer(int64)|true|id of the comment|
 |attachment_id|path|integer(int64)|true|id of the attachment to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-comment-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4669,19 +5056,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/assets/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-comment-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4748,12 +5137,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/reactions \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-list-of-reactions-from-a-comment-of-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ReactionList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-a-list-of-reactions-from-a-comment-of-an-issue-responseschema">Response Schema</h3>
 
@@ -4762,13 +5160,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Reaction](#schemareaction)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4882,20 +5273,22 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/reactions \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-reaction-to-a-comment-of-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Reaction|[Reaction](#schemareaction)|
 |201|Created|Reaction|[Reaction](#schemareaction)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -4912,6 +5305,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/reactions \
   -X DELETE \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "content": "string"
@@ -4938,19 +5332,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/comments/0/reactions \
 |body|body|[EditReactionOption](#schemaeditreactionoption)|false|none|
 |» content|body|string|false|The reaction content (e.g., emoji or reaction type)|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-a-reaction-from-a-comment-of-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5176,19 +5574,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5204,6 +5604,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -5217,19 +5618,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0 \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of issue to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5512,19 +5917,21 @@ If the version doesn't match the current value, the request fails with 409 Confl
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-an-issue-if-using-deadline-only-the-date-will-be-taken-into-account-and-time-of-day-ignored-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5572,12 +5979,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/assets \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-issues-attachments-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|AttachmentList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-issues-attachments-responseschema">Response Schema</h3>
 
@@ -5586,13 +6002,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Attachment](#schemaattachment)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5649,19 +6058,21 @@ attachment: string
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-an-issue-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5708,19 +6119,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/assets/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-issue-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5736,6 +6149,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/assets/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -5750,19 +6164,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/assets/0 \
 |index|path|integer(int64)|true|index of the issue|
 |attachment_id|path|integer(int64)|true|id of the attachment to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-an-issue-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5824,19 +6242,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/assets/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-an-issue-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6081,19 +6501,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/assignees \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-assignees-to-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6338,19 +6760,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/assignees \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-assignees-from-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6365,6 +6789,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/assignees/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -6379,19 +6804,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/assignees/string \
 |index|path|integer(int64)|true|index of the issue|
 |assignee|path|string|true|username of the user to check for being an assignee|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-user-can-be-assigned-to-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6621,12 +7050,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/string/blocks \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-issues-that-are-blocked-by-this-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-issues-that-are-blocked-by-this-issue-responseschema">Response Schema</h3>
 
@@ -6635,13 +7073,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Issue](#schemaissue)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -6888,19 +7319,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/string/blocks \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="block-the-issue-given-in-the-body-by-the-issue-in-path-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7147,19 +7580,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/string/blocks \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unblock-the-issue-given-in-the-body-by-the-issue-in-path-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7245,12 +7680,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/comments \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-all-comments-on-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CommentList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-all-comments-on-an-issue-responseschema">Response Schema</h3>
 
@@ -7259,13 +7703,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Comment](#schemacomment)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7362,19 +7799,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/comments \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-comment-to-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Comment|[Comment](#schemacomment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7390,6 +7829,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/comments/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -7408,19 +7848,23 @@ This operation is deprecated
 |index|path|integer|true|this parameter is ignored|
 |id|path|integer(int64)|true|id of comment to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-comment-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7522,20 +7966,22 @@ This operation is deprecated
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-comment-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Comment|[Comment](#schemacomment)|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7589,19 +8035,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/deadline \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="set-an-issue-deadline-if-set-to-null-the-deadline-is-deleted-if-using-deadline-only-the-date-will-be-taken-into-account-and-time-of-day-ignored-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|IssueDeadline|[IssueDeadline](#schemaissuedeadline)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7831,12 +8279,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/string/dependencies \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-issues-dependencies-ie-all-issues-that-block-this-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-issues-dependencies-ie-all-issues-that-block-this-issue-responseschema">Response Schema</h3>
 
@@ -7845,13 +8302,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Issue](#schemaissue)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8098,19 +8548,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/string/dependencies \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="make-the-issue-in-the-url-depend-on-the-issue-in-the-form-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8357,19 +8809,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/string/dependencies \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-an-issue-dependency-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Issue|[Issue](#schemaissue)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8416,12 +8870,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/labels \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-issues-labels-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LabelList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-an-issues-labels-responseschema">Response Schema</h3>
 
@@ -8430,13 +8893,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Label](#schemalabel)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8502,12 +8958,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/labels \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="replace-an-issues-labels-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LabelList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="replace-an-issues-labels-responseschema">Response Schema</h3>
 
@@ -8516,13 +8981,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Label](#schemalabel)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8588,12 +9046,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/labels \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-label-to-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LabelList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="add-a-label-to-an-issue-responseschema">Response Schema</h3>
 
@@ -8602,13 +9069,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Label](#schemalabel)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8624,6 +9084,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/labels \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -8637,19 +9098,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/labels \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of the issue|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-all-labels-from-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8665,6 +9130,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/labels/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -8679,19 +9145,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/labels/0 \
 |index|path|integer(int64)|true|index of the issue|
 |id|path|integer(int64)|true|id of the label to remove|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-a-label-from-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8708,6 +9178,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/issues/0/lock \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "lock_reason": "string"
@@ -8734,19 +9205,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/lock \
 |body|body|[LockIssueOption](#schemalockissueoption)|false|none|
 |» lock_reason|body|string|false|none|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lock-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8762,6 +9237,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/lock \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -8775,19 +9251,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/lock \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of the issue|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unlock-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8803,6 +9283,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/pin \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -8816,19 +9297,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/pin \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of issue to pin|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="pin-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8844,6 +9329,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/pin \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -8857,19 +9343,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/pin \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of issue to unpin|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unpin-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8885,6 +9375,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/pin/0 \
   -X PATCH \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -8899,19 +9390,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/pin/0 \
 |index|path|integer(int64)|true|index of issue|
 |position|path|integer(int64)|true|the new position|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="moves-the-pin-to-the-given-position-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -8980,12 +9475,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/reactions \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-list-reactions-of-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ReactionList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-a-list-reactions-of-an-issue-responseschema">Response Schema</h3>
 
@@ -8994,13 +9498,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Reaction](#schemareaction)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9114,20 +9611,22 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/reactions \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-reaction-to-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Reaction|[Reaction](#schemareaction)|
 |201|Created|Reaction|[Reaction](#schemareaction)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9144,6 +9643,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/issues/0/reactions \
   -X DELETE \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "content": "string"
@@ -9170,19 +9670,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/reactions \
 |body|body|[EditReactionOption](#schemaeditreactionoption)|false|none|
 |» content|body|string|false|The reaction content (e.g., emoji or reaction type)|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-a-reaction-from-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9198,6 +9702,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/stopwatch/delete \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -9211,19 +9716,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/stopwatch/delete \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of the issue to stop the stopwatch on|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-an-issues-existing-stopwatch-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9239,6 +9748,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/stopwatch/start \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -9252,19 +9762,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/stopwatch/start \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of the issue to create the stopwatch on|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="start-stopwatch-on-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9280,6 +9794,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/stopwatch/stop \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -9293,19 +9808,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/stopwatch/stop \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of the issue to stop the stopwatch on|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="stop-an-issues-existing-stopwatch-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9370,12 +9889,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/subscriptions \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-users-who-subscribed-on-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-users-who-subscribed-on-an-issue-responseschema">Response Schema</h3>
 
@@ -9384,13 +9912,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9434,19 +9955,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/subscriptions/check \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-user-is-subscribed-to-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WatchInfo|[WatchInfo](#schemawatchinfo)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9462,6 +9985,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/subscriptions/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -9476,6 +10000,17 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/subscriptions/string 
 |index|path|integer(int64)|true|index of the issue|
 |user|path|string|true|username of the user to subscribe the issue to|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="subscribe-user-to-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -9483,14 +10018,7 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/subscriptions/string 
 |200|OK|Already subscribed|None|
 |201|Created|Successfully Subscribed|None|
 |304|Not Modified|User can only subscribe itself if he is no admin|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -9506,6 +10034,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/subscriptions/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -9520,6 +10049,17 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/subscriptions/string 
 |index|path|integer(int64)|true|index of the issue|
 |user|path|string|true|username of the user to unsubscribe from an issue|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unsubscribe-user-from-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -9527,14 +10067,7 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/subscriptions/string 
 |200|OK|Already unsubscribed|None|
 |201|Created|Successfully Unsubscribed|None|
 |304|Not Modified|User can only subscribe itself if he is no admin|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10370,12 +10903,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/timeline \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-all-comments-and-events-on-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TimelineList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-all-comments-and-events-on-an-issue-responseschema">Response Schema</h3>
 
@@ -10384,13 +10926,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[TimelineComment](#schematimelinecomment)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10631,12 +11166,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/times \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-issues-tracked-times-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TrackedTimeList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-issues-tracked-times-responseschema">Response Schema</h3>
 
@@ -10645,13 +11189,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[TrackedTime](#schematrackedtime)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10906,19 +11443,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/times \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-tracked-time-to-a-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TrackedTime|[TrackedTime](#schematrackedtime)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10934,6 +11473,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/times \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -10947,19 +11487,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/times \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of the issue to add tracked time to|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reset-a-tracked-time-of-an-issue-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -10975,6 +11519,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/issues/0/times/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -10989,19 +11534,23 @@ curl https://gitea.com/api/v1/repos/string/string/issues/0/times/0 \
 |index|path|integer(int64)|true|index of the issue|
 |id|path|integer(int64)|true|id of time to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-specific-tracked-time-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11049,12 +11598,21 @@ curl https://gitea.com/api/v1/repos/string/string/labels \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-all-of-a-repositorys-labels-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LabelList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-all-of-a-repositorys-labels-responseschema">Response Schema</h3>
 
@@ -11063,13 +11621,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Label](#schemalabel)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11140,19 +11691,21 @@ curl https://gitea.com/api/v1/repos/string/string/labels \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-label-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Label|[Label](#schemalabel)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11197,19 +11750,21 @@ curl https://gitea.com/api/v1/repos/string/string/labels/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-single-label-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Label|[Label](#schemalabel)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11225,6 +11780,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/labels/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -11238,19 +11794,23 @@ curl https://gitea.com/api/v1/repos/string/string/labels/string \
 |repo|path|string|true|name of the repo|
 |id|path|string|true|id of the label to delete, or its name when not numeric|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-label-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11322,19 +11882,21 @@ curl https://gitea.com/api/v1/repos/string/string/labels/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-label-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Label|[Label](#schemalabel)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11387,12 +11949,21 @@ curl https://gitea.com/api/v1/repos/string/string/milestones \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-all-of-a-repositorys-opened-milestones-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|MilestoneList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-all-of-a-repositorys-opened-milestones-responseschema">Response Schema</h3>
 
@@ -11401,13 +11972,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Milestone](#schemamilestone)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11478,19 +12042,21 @@ curl https://gitea.com/api/v1/repos/string/string/milestones \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-milestone-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Milestone|[Milestone](#schemamilestone)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11538,19 +12104,21 @@ curl https://gitea.com/api/v1/repos/string/string/milestones/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-milestone-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Milestone|[Milestone](#schemamilestone)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11566,6 +12134,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/milestones/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -11579,19 +12148,23 @@ curl https://gitea.com/api/v1/repos/string/string/milestones/string \
 |repo|path|string|true|name of the repo|
 |id|path|string|true|the milestone to delete, identified by ID and if not available by name|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-milestone-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11663,19 +12236,21 @@ curl https://gitea.com/api/v1/repos/string/string/milestones/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-milestone-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Milestone|[Milestone](#schemamilestone)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11760,19 +12335,21 @@ curl https://gitea.com/api/v1/gitignore/templates/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="returns-information-about-a-gitignore-template-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GitignoreTemplateInfo|[GitignoreTemplateInfo](#schemagitignoretemplateinfo)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11857,12 +12434,21 @@ curl https://gitea.com/api/v1/label/templates/string \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="returns-all-labels-in-a-template-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LabelTemplateInfo|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="returns-all-labels-in-a-template-responseschema">Response Schema</h3>
 
@@ -11871,13 +12457,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[LabelTemplate](#schemalabeltemplate)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -11965,19 +12544,21 @@ curl https://gitea.com/api/v1/licenses/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="returns-information-about-a-license-template-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LicenseTemplateInfo|[LicenseTemplateInfo](#schemalicensetemplateinfo)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -12035,19 +12616,21 @@ curl https://gitea.com/api/v1/markdown \
 "string"
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="render-a-markdown-document-as-html-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|MarkdownRender is a rendered markdown document|Inline|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -12091,19 +12674,21 @@ string
 "string"
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="render-raw-markdown-as-html-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|MarkdownRender is a rendered markdown document|Inline|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -12164,19 +12749,21 @@ curl https://gitea.com/api/v1/markup \
 "string"
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="render-a-markup-document-as-html-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|MarkupRender is a rendered markup document|Inline|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -13207,19 +13794,21 @@ curl https://gitea.com/api/v1/notifications/threads/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-notification-thread-by-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|NotificationThread|[NotificationThread](#schemanotificationthread)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -13485,19 +14074,21 @@ curl https://gitea.com/api/v1/notifications/threads/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="mark-notification-thread-as-read-by-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |205|Reset Content|NotificationThread|[NotificationThread](#schemanotificationthread)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14389,19 +14980,21 @@ This operation is deprecated
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-repository-in-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14545,19 +15138,21 @@ curl https://gitea.com/api/v1/orgs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-an-organization-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Organization|[Organization](#schemaorganization)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14604,19 +15199,21 @@ curl https://gitea.com/api/v1/orgs/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Organization|[Organization](#schemaorganization)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14632,6 +15229,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -14643,19 +15241,23 @@ curl https://gitea.com/api/v1/orgs/string \
 |---|---|---|---|---|
 |org|path|string|true|organization that is to be deleted|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14735,19 +15337,21 @@ curl https://gitea.com/api/v1/orgs/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Organization|[Organization](#schemaorganization)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14820,19 +15424,21 @@ curl https://gitea.com/api/v1/orgs/string/actions/jobs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-org-level-workflow-jobs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowJobsList|[ActionWorkflowJobsResponse](#schemaactionworkflowjobsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14887,19 +15493,21 @@ curl https://gitea.com/api/v1/orgs/string/actions/runners \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-org-level-runners-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RunnerList|[ActionRunnersResponse](#schemaactionrunnersresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -14986,19 +15594,21 @@ curl https://gitea.com/api/v1/orgs/string/actions/runners/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-org-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Runner|[ActionRunner](#schemaactionrunner)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15014,6 +15624,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/actions/runners/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -15026,19 +15637,23 @@ curl https://gitea.com/api/v1/orgs/string/actions/runners/string \
 |org|path|string|true|name of the organization|
 |runner_id|path|string|true|id of the runner|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-an-org-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|runner has been deleted|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15103,19 +15718,21 @@ curl https://gitea.com/api/v1/orgs/string/actions/runners/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-an-org-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Runner|[ActionRunner](#schemaactionrunner)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15689,19 +16306,21 @@ curl https://gitea.com/api/v1/orgs/string/actions/runs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-org-level-workflow-runs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRunsList|[ActionWorkflowRunsResponse](#schemaactionworkflowrunsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15744,12 +16363,21 @@ curl https://gitea.com/api/v1/orgs/string/actions/secrets \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-actions-secrets-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|SecretList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-actions-secrets-responseschema">Response Schema</h3>
 
@@ -15758,13 +16386,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Secret](#schemasecret)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15781,6 +16402,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/orgs/string/actions/secrets/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "data": "string",
@@ -15809,20 +16431,24 @@ curl https://gitea.com/api/v1/orgs/string/actions/secrets/string \
 |» data|body|string|true|Data of the secret to update|
 |» description|body|string|false|Description of the secret to update|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-or-update-a-secret-value-in-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|response when creating a secret|None|
 |204|No Content|response when updating a secret|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15838,6 +16464,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/actions/secrets/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -15850,19 +16477,23 @@ curl https://gitea.com/api/v1/orgs/string/actions/secrets/string \
 |org|path|string|true|name of organization|
 |secretname|path|string|true|name of the secret|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-secret-in-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|delete one secret of the organization|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15907,12 +16538,21 @@ curl https://gitea.com/api/v1/orgs/string/actions/variables \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-org-level-variables-list-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|VariableList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-an-org-level-variables-list-responseschema">Response Schema</h3>
 
@@ -15921,13 +16561,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ActionVariable](#schemaactionvariable)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15969,19 +16602,21 @@ curl https://gitea.com/api/v1/orgs/string/actions/variables/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-org-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActionVariable|[ActionVariable](#schemaactionvariable)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -15998,6 +16633,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/orgs/string/actions/variables/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "description": "string",
@@ -16029,20 +16665,24 @@ curl https://gitea.com/api/v1/orgs/string/actions/variables/string \
 |» name|body|string|false|New name for the variable. If the field is empty, the variable name won't be updated.|
 |» value|body|string|true|Value of the variable to update|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-an-org-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|response when updating an org-level variable|None|
 |204|No Content|response when updating an org-level variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16059,6 +16699,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/orgs/string/actions/variables/string \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "description": "string",
@@ -16087,19 +16728,23 @@ curl https://gitea.com/api/v1/orgs/string/actions/variables/string \
 |» description|body|string|false|Description of the variable to create|
 |» value|body|string|true|Value of the variable to create|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-an-org-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|successfully created the org-level variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16142,6 +16787,15 @@ curl https://gitea.com/api/v1/orgs/string/actions/variables/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-an-org-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -16149,14 +16803,7 @@ curl https://gitea.com/api/v1/orgs/string/actions/variables/string \
 |200|OK|ActionVariable|[ActionVariable](#schemaactionvariable)|
 |201|Created|response when deleting a variable|None|
 |204|No Content|response when deleting a variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16492,12 +17139,21 @@ curl https://gitea.com/api/v1/orgs/string/activities/feeds \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-activity-feeds-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActivityFeedsList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-activity-feeds-responseschema">Response Schema</h3>
 
@@ -16506,13 +17162,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Activity](#schemaactivity)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16529,6 +17178,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/orgs/string/avatar \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "image": "string"
@@ -16553,19 +17203,23 @@ curl https://gitea.com/api/v1/orgs/string/avatar \
 |body|body|[UpdateUserAvatarOption](#schemaupdateuseravataroption)|false|none|
 |» image|body|string|false|image must be base64 encoded|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-avatar-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16581,6 +17235,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/avatar \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -16592,19 +17247,23 @@ curl https://gitea.com/api/v1/orgs/string/avatar \
 |---|---|---|---|---|
 |org|path|string|true|name of the organization|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-avatar-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16694,6 +17353,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/blocks/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -16706,19 +17366,23 @@ curl https://gitea.com/api/v1/orgs/string/blocks/string \
 |org|path|string|true|name of the organization|
 |username|path|string|true|username of the user to check|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-user-is-blocked-by-the-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16734,6 +17398,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/blocks/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -16747,19 +17412,23 @@ curl https://gitea.com/api/v1/orgs/string/blocks/string \
 |username|path|string|true|username of the user to block|
 |note|query|string|false|optional note for the block|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="block-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16775,6 +17444,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/blocks/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -16787,19 +17457,23 @@ curl https://gitea.com/api/v1/orgs/string/blocks/string \
 |org|path|string|true|name of the organization|
 |username|path|string|true|username of the user to unblock|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unblock-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16854,12 +17528,21 @@ curl https://gitea.com/api/v1/orgs/string/hooks \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-webhooks-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|HookList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-webhooks-responseschema">Response Schema</h3>
 
@@ -16868,13 +17551,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Hook](#schemahook)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -16983,19 +17659,21 @@ curl https://gitea.com/api/v1/orgs/string/hooks \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-hook-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Hook|[Hook](#schemahook)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17047,19 +17725,21 @@ curl https://gitea.com/api/v1/orgs/string/hooks/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-hook-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Hook|[Hook](#schemahook)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17075,6 +17755,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/hooks/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -17087,19 +17768,23 @@ curl https://gitea.com/api/v1/orgs/string/hooks/0 \
 |org|path|string|true|name of the organization|
 |id|path|integer(int64)|true|id of the hook to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-hook-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17192,19 +17877,21 @@ curl https://gitea.com/api/v1/orgs/string/hooks/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-hook-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Hook|[Hook](#schemahook)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17251,12 +17938,21 @@ curl https://gitea.com/api/v1/orgs/string/labels \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-labels-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LabelList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-labels-responseschema">Response Schema</h3>
 
@@ -17265,13 +17961,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Label](#schemalabel)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17341,19 +18030,21 @@ curl https://gitea.com/api/v1/orgs/string/labels \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-label-for-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Label|[Label](#schemalabel)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17397,19 +18088,21 @@ curl https://gitea.com/api/v1/orgs/string/labels/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-single-label-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Label|[Label](#schemalabel)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17425,6 +18118,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/labels/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -17437,19 +18131,23 @@ curl https://gitea.com/api/v1/orgs/string/labels/string \
 |org|path|string|true|name of the organization|
 |id|path|string|true|id of the label to delete, or its name when not numeric|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-label-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17520,19 +18218,21 @@ curl https://gitea.com/api/v1/orgs/string/labels/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-label-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Label|[Label](#schemalabel)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17595,12 +18295,21 @@ curl https://gitea.com/api/v1/orgs/string/members \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-members-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-members-responseschema">Response Schema</h3>
 
@@ -17609,13 +18318,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17630,6 +18332,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/members/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -17642,20 +18345,24 @@ curl https://gitea.com/api/v1/orgs/string/members/string \
 |org|path|string|true|name of the organization|
 |username|path|string|true|username of the user to check for an organization membership|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-user-is-a-member-of-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|user is a member|None|
 |303|See Other|redirection to /orgs/{org}/public_members/{username}|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17671,6 +18378,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/members/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -17683,19 +18391,23 @@ curl https://gitea.com/api/v1/orgs/string/members/string \
 |org|path|string|true|name of the organization|
 |username|path|string|true|username of the user to remove from the organization|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-a-member-from-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|member removed|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17787,12 +18499,21 @@ curl https://gitea.com/api/v1/orgs/string/projects \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-projects-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-projects-responseschema">Response Schema</h3>
 
@@ -17801,13 +18522,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Project](#schemaproject)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -17910,19 +18624,21 @@ curl https://gitea.com/api/v1/orgs/string/projects \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-project-owned-by-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18002,19 +18718,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18030,6 +18748,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/projects/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -18042,19 +18761,23 @@ curl https://gitea.com/api/v1/orgs/string/projects/0 \
 |org|path|string|true|name of the organization|
 |id|path|integer(int64)|true|id of the project|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18165,19 +18888,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18251,12 +18976,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/columns \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-projects-columns-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumnList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-projects-columns-responseschema">Response Schema</h3>
 
@@ -18265,13 +18999,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ProjectColumn](#schemaprojectcolumn)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18359,19 +19086,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/columns \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-column-in-a-project-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18388,6 +19117,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/orgs/string/projects/0/columns/move \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "column_ids": [
@@ -18419,19 +19149,23 @@ Reorders every column of the project at once. The body lists all column IDs in t
 |body|body|[MoveProjectColumnsOption](#schemamoveprojectcolumnsoption)|false|none|
 |» column_ids|body|[integer(int64)]|true|Every column ID of the project, in the desired left-to-right order|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reorder-a-projects-columns-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18502,19 +19236,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/columns/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-column-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18530,6 +19266,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/projects/0/columns/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -18545,19 +19282,23 @@ The default column cannot be deleted while it is still the column new issues lan
 |id|path|integer(int64)|true|id of the project|
 |column_id|path|integer(int64)|true|id of the column|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-column-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18649,19 +19390,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/columns/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-column-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18677,6 +19420,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/projects/0/columns/0/default \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -18692,19 +19436,23 @@ The default column is where newly assigned issues land.
 |id|path|integer(int64)|true|id of the project|
 |column_id|path|integer(int64)|true|id of the column|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="set-a-projects-default-column-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18934,12 +19682,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/columns/0/issues \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-issues-in-a-project-column-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-issues-in-a-project-column-responseschema">Response Schema</h3>
 
@@ -18948,13 +19705,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Issue](#schemaissue)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -18970,6 +19720,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/projects/0/columns/0/issues/0 \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -18986,19 +19737,23 @@ Assigns the issue to the project if it is not a member yet, then places it in th
 |column_id|path|integer(int64)|true|id of the column|
 |issue_id|path|integer(int64)|true|global id of the issue, not the repository-local index|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-an-issue-to-a-project-column-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19014,6 +19769,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/projects/0/columns/0/issues/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -19028,19 +19784,23 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/columns/0/issues/0 \
 |column_id|path|integer(int64)|true|id of the column|
 |issue_id|path|integer(int64)|true|global id of the issue, not the repository-local index|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-an-issue-from-a-project-column-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19057,6 +19817,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/orgs/string/projects/0/issues/0/move \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "column_id": 0,
@@ -19086,19 +19847,23 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/issues/0/move \
 |» column_id|body|integer(int64)|true|Target column to move the issue into|
 |» sorting|body|integer(int64)|false|Position within the column, ascending. Omit to append. Negative values sort above<br>the rest, equal values are ordered newest first.|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="move-an-issue-between-a-projects-columns-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19162,12 +19927,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/workflows \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-projects-workflows-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflowList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-projects-workflows-responseschema">Response Schema</h3>
 
@@ -19176,13 +19950,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ProjectWorkflow](#schemaprojectworkflow)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19298,19 +20065,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/workflows \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-project-workflow-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19371,19 +20140,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/workflows/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-workflow-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19399,6 +20170,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/projects/0/workflows/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -19412,19 +20184,23 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/workflows/0 \
 |id|path|integer(int64)|true|id of the project|
 |workflow_id|path|integer(int64)|true|id of the workflow|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-workflow-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19538,19 +20314,21 @@ curl https://gitea.com/api/v1/orgs/string/projects/0/workflows/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-workflow-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19613,12 +20391,21 @@ curl https://gitea.com/api/v1/orgs/string/public_members \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-public-members-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-public-members-responseschema">Response Schema</h3>
 
@@ -19627,13 +20414,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19648,6 +20428,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/public_members/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -19660,19 +20441,23 @@ curl https://gitea.com/api/v1/orgs/string/public_members/string \
 |org|path|string|true|name of the organization|
 |username|path|string|true|username of the user to check for a public organization membership|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-user-is-a-public-member-of-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|user is a public member|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19688,6 +20473,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/public_members/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -19700,19 +20486,23 @@ curl https://gitea.com/api/v1/orgs/string/public_members/string \
 |org|path|string|true|name of the organization|
 |username|path|string|true|username of the user whose membership is to be publicized|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="publicize-a-users-membership-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|membership publicized|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19728,6 +20518,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/public_members/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -19740,19 +20531,23 @@ curl https://gitea.com/api/v1/orgs/string/public_members/string \
 |org|path|string|true|name of the organization|
 |username|path|string|true|username of the user whose membership is to be concealed|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="conceal-a-users-membership-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -19769,6 +20564,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/orgs/string/rename \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "new_name": "string"
@@ -19793,19 +20589,23 @@ curl https://gitea.com/api/v1/orgs/string/rename \
 |body|body|[RenameOrgOption](#schemarenameorgoption)|true|none|
 |» new_name|body|string|true|New username for this org. This name cannot be in use yet by any other user.|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="rename-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -20057,12 +20857,21 @@ curl https://gitea.com/api/v1/orgs/string/repos \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-repos-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepositoryList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-repos-responseschema">Response Schema</h3>
 
@@ -20071,13 +20880,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Repository](#schemarepository)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -20382,19 +21184,21 @@ curl https://gitea.com/api/v1/orgs/string/repos \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-repository-in-an-organization-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -20410,6 +21214,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/orgs/string/repos \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -20421,20 +21226,24 @@ curl https://gitea.com/api/v1/orgs/string/repos \
 |---|---|---|---|---|
 |org|path|string|true|name of the organization|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-all-repositories-in-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |202|Accepted|APIEmpty is an empty response|None|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -20514,12 +21323,21 @@ curl https://gitea.com/api/v1/orgs/string/teams \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-an-organizations-teams-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TeamList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-an-organizations-teams-responseschema">Response Schema</h3>
 
@@ -20528,13 +21346,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Team](#schemateam)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -20691,19 +21502,21 @@ curl https://gitea.com/api/v1/orgs/string/teams \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-team-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Team|[Team](#schemateam)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -20788,12 +21601,21 @@ curl https://gitea.com/api/v1/orgs/string/teams/search \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="search-for-teams-within-an-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|SearchResults of a successful search|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="search-for-teams-within-an-organization-responseschema">Response Schema</h3>
 
@@ -20803,13 +21625,6 @@ Status Code **200**
 |---|---|---|---|---|
 |data|[[Team](#schemateam)]|false|none|none|
 |ok|boolean|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -20885,19 +21700,21 @@ curl https://gitea.com/api/v1/teams/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-team-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Team|[Team](#schemateam)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -20913,6 +21730,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/teams/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -20924,19 +21742,23 @@ curl https://gitea.com/api/v1/teams/0 \
 |---|---|---|---|---|
 |id|path|integer(int64)|true|id of the team to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-team-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|team deleted|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21085,19 +21907,21 @@ curl https://gitea.com/api/v1/teams/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-team-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Team|[Team](#schemateam)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21433,12 +22257,21 @@ curl https://gitea.com/api/v1/teams/0/activities/feeds \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-teams-activity-feeds-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActivityFeedsList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-teams-activity-feeds-responseschema">Response Schema</h3>
 
@@ -21447,13 +22280,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Activity](#schemaactivity)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21516,12 +22342,21 @@ curl https://gitea.com/api/v1/teams/0/members \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-teams-members-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-teams-members-responseschema">Response Schema</h3>
 
@@ -21530,13 +22365,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21596,19 +22424,21 @@ curl https://gitea.com/api/v1/teams/0/members/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-particular-member-of-team-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|User|[User](#schemauser)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21624,6 +22454,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/teams/0/members/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -21636,19 +22467,23 @@ curl https://gitea.com/api/v1/teams/0/members/string \
 |id|path|integer(int64)|true|id of the team|
 |username|path|string|true|username of the user to add to a team|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-team-member-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21664,6 +22499,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/teams/0/members/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -21676,19 +22512,23 @@ curl https://gitea.com/api/v1/teams/0/members/string \
 |id|path|integer(int64)|true|id of the team|
 |username|path|string|true|username of the user to remove from a team|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-a-team-member-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -21940,12 +22780,21 @@ curl https://gitea.com/api/v1/teams/0/repos \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-teams-repos-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepositoryList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-teams-repos-responseschema">Response Schema</h3>
 
@@ -21954,13 +22803,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Repository](#schemarepository)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22210,19 +23052,21 @@ curl https://gitea.com/api/v1/teams/0/repos/string/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-particular-repo-of-team-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22238,6 +23082,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/teams/0/repos/string/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -22251,19 +23096,23 @@ curl https://gitea.com/api/v1/teams/0/repos/string/string \
 |org|path|string|true|organization that owns the repo to add|
 |repo|path|string|true|name of the repo to add|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-repository-to-a-team-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22279,6 +23128,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/teams/0/repos/string/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -22294,19 +23144,23 @@ This does not delete the repository, it only removes the repository from the tea
 |org|path|string|true|organization that owns the repo to remove|
 |repo|path|string|true|name of the repo to remove|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-a-repository-from-a-team-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22356,12 +23210,21 @@ curl https://gitea.com/api/v1/user/orgs \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-current-users-organizations-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OrganizationList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-current-users-organizations-responseschema">Response Schema</h3>
 
@@ -22370,13 +23233,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Organization](#schemaorganization)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22427,12 +23283,21 @@ curl https://gitea.com/api/v1/users/string/orgs \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-users-organizations-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OrganizationList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-users-organizations-responseschema">Response Schema</h3>
 
@@ -22441,13 +23306,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Organization](#schemaorganization)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22489,19 +23347,21 @@ curl https://gitea.com/api/v1/users/string/orgs/string/permissions \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-user-permissions-in-organization-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OrganizationPermissions|[OrganizationPermissions](#schemaorganizationpermissions)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22846,12 +23706,21 @@ curl https://gitea.com/api/v1/packages/string \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-all-packages-of-an-owner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PackageList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="gets-all-packages-of-an-owner-responseschema">Response Schema</h3>
 
@@ -22860,13 +23729,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Package](#schemapackage)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -23178,12 +24040,21 @@ curl https://gitea.com/api/v1/packages/string/string/string \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-all-versions-of-a-package-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PackageList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="gets-all-versions-of-a-package-responseschema">Response Schema</h3>
 
@@ -23192,13 +24063,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Package](#schemapackage)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -23214,6 +24078,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/packages/string/string/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -23227,19 +24092,23 @@ curl https://gitea.com/api/v1/packages/string/string/string \
 |type|path|string|true|type of the package|
 |name|path|string|true|name of the package|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-package-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -23547,19 +24416,21 @@ curl https://gitea.com/api/v1/packages/string/string/string/-/latest \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-the-latest-version-of-a-package-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Package|[Package](#schemapackage)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -23575,6 +24446,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/packages/string/string/string/-/link/string \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -23589,19 +24461,23 @@ curl https://gitea.com/api/v1/packages/string/string/string/-/link/string \
 |name|path|string|true|name of the package|
 |repo_name|path|string|true|name of the repository to link.|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="link-a-package-to-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -23617,6 +24493,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/packages/string/string/string/-/unlink \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -23630,19 +24507,23 @@ curl https://gitea.com/api/v1/packages/string/string/string/-/unlink \
 |type|path|string|true|type of the package|
 |name|path|string|true|name of the package|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unlink-a-package-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -23951,19 +24832,21 @@ curl https://gitea.com/api/v1/packages/string/string/string/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-a-package-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Package|[Package](#schemapackage)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -23979,6 +24862,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/packages/string/string/string/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -23993,19 +24877,23 @@ curl https://gitea.com/api/v1/packages/string/string/string/string \
 |name|path|string|true|name of the package|
 |version|path|string|true|version of the package|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-package-version-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -24057,12 +24945,21 @@ curl https://gitea.com/api/v1/packages/string/string/string/string/files \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-all-files-of-a-package-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PackageFileList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="gets-all-files-of-a-package-responseschema">Response Schema</h3>
 
@@ -24071,13 +24968,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PackageFile](#schemapackagefile)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -24423,19 +25313,21 @@ curl https://gitea.com/api/v1/repos/migrate \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="migrate-a-remote-git-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -24704,19 +25596,21 @@ curl https://gitea.com/api/v1/repos/search \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="search-for-repositories-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|SearchResults|[SearchResults](#schemasearchresults)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -24965,19 +25859,21 @@ curl https://gitea.com/api/v1/repos/string/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -24993,6 +25889,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -25005,19 +25902,23 @@ curl https://gitea.com/api/v1/repos/string/string \
 |owner|path|string|true|owner of the repo to delete|
 |repo|path|string|true|name of the repo to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -25422,19 +26323,21 @@ curl https://gitea.com/api/v1/repos/string/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-repositorys-properties-only-fields-that-are-set-will-be-changed-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -26014,19 +26917,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/artifacts \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lists-all-artifacts-for-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ArtifactsList|[ActionArtifactsResponse](#schemaactionartifactsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -26601,19 +27506,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/artifacts/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-a-specific-artifact-for-a-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Artifact|[ActionArtifact](#schemaactionartifact)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -26629,6 +27536,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/artifacts/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -26642,19 +27550,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/artifacts/string \
 |repo|path|string|true|name of the repository|
 |artifact_id|path|string|true|id of the artifact|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="deletes-a-specific-artifact-for-a-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|No Content|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -26669,6 +27581,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/artifacts/string/zip \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -26682,19 +27595,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/artifacts/string/zip \
 |repo|path|string|true|name of the repository|
 |artifact_id|path|string|true|id of the artifact|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="downloads-a-specific-artifact-for-a-workflow-run-redirects-to-blob-url-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |302|Found|redirect to the blob download|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -26770,19 +27687,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/jobs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lists-all-jobs-for-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowJobsList|[ActionWorkflowJobsResponse](#schemaactionworkflowjobsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -26849,19 +27768,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/jobs/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-a-specific-workflow-job-for-a-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowJob|[ActionWorkflowJob](#schemaactionworkflowjob)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -26876,6 +27797,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/jobs/0/logs \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -26889,19 +27811,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/jobs/0/logs \
 |repo|path|string|true|name of the repository|
 |job_id|path|integer|true|id of the job|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="downloads-the-job-logs-for-a-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|output blob content|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -26957,19 +27883,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runners \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-repo-level-runners-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RunnerList|[ActionRunnersResponse](#schemaactionrunnersresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -27058,19 +27986,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runners/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-repo-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Runner|[ActionRunner](#schemaactionrunner)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -27086,6 +28016,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/runners/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -27099,19 +28030,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runners/string \
 |repo|path|string|true|name of the repo|
 |runner_id|path|string|true|id of the runner|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-repo-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|runner has been deleted|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -27177,19 +28112,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runners/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-repo-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Runner|[ActionRunner](#schemaactionrunner)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -27765,19 +28702,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lists-all-runs-for-a-repository-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRunsList|[ActionWorkflowRunsResponse](#schemaactionworkflowrunsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -28341,19 +29280,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-a-specific-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRun|[ActionWorkflowRun](#schemaactionworkflowrun)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -28369,6 +29310,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/runs/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -28382,19 +29324,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0 \
 |repo|path|string|true|name of the repository|
 |run|path|integer|true|runid of the workflow run|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|No Content|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -28959,19 +29905,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/approve \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="approve-a-workflow-run-that-requires-approval-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRun|[ActionWorkflowRun](#schemaactionworkflowrun)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -29552,19 +30500,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/artifacts \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lists-all-artifacts-for-a-repository-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ArtifactsList|[ActionArtifactsResponse](#schemaactionartifactsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -30129,19 +31079,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/attempts/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-a-specific-workflow-run-attempt-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRun|[ActionWorkflowRun](#schemaactionworkflowrun)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -30217,19 +31169,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/attempts/0/jobs
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lists-all-jobs-for-a-workflow-run-attempt-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowJobsList|[ActionWorkflowJobsResponse](#schemaactionworkflowjobsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -30794,19 +31748,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/cancel \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="cancel-a-workflow-run-and-its-jobs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRun|[ActionWorkflowRun](#schemaactionworkflowrun)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -31376,19 +32332,21 @@ Only use this endpoint when the workflow run does not respond to `POST /repos/{o
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="force-cancel-a-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRun|[ActionWorkflowRun](#schemaactionworkflowrun)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -31465,19 +32423,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/jobs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="lists-all-jobs-for-a-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowJobsList|[ActionWorkflowJobsResponse](#schemaactionworkflowjobsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -31546,19 +32506,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/jobs/0/rerun \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reruns-a-specific-workflow-job-in-a-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|WorkflowJob|[ActionWorkflowJob](#schemaactionworkflowjob)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -31573,6 +32535,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/logs \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -31586,19 +32549,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/logs \
 |repo|path|string|true|name of the repository|
 |run|path|integer|true|run ID|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="download-workflow-run-logs-as-archive-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Logs archive|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32163,19 +33130,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/rerun \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reruns-an-entire-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|WorkflowRun|[ActionWorkflowRun](#schemaactionworkflowrun)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32191,6 +33160,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/rerun-failed-jobs \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -32204,19 +33174,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/runs/0/rerun-failed-jo
 |repo|path|string|true|name of the repository|
 |run|path|integer|true|id of the run|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reruns-all-failed-jobs-in-a-workflow-run-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32260,12 +33234,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/secrets \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repos-actions-secrets-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|SecretList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repos-actions-secrets-responseschema">Response Schema</h3>
 
@@ -32274,13 +33257,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Secret](#schemasecret)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32297,6 +33273,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/actions/secrets/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "data": "string",
@@ -32326,20 +33303,24 @@ curl https://gitea.com/api/v1/repos/string/string/actions/secrets/string \
 |» data|body|string|true|Data of the secret to update|
 |» description|body|string|false|Description of the secret to update|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-or-update-a-secret-value-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|response when creating a secret|None|
 |204|No Content|response when updating a secret|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32355,6 +33336,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/secrets/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -32368,19 +33350,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/secrets/string \
 |repo|path|string|true|name of the repository|
 |secretname|path|string|true|name of the secret|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-secret-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|delete one secret of the repository|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32437,19 +33423,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/tasks \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-action-tasks-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TasksList|[ActionTaskResponse](#schemaactiontaskresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32495,12 +33483,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/variables \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-repo-level-variables-list-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|VariableList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-repo-level-variables-list-responseschema">Response Schema</h3>
 
@@ -32509,13 +33506,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ActionVariable](#schemaactionvariable)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32558,19 +33548,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/variables/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-repo-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActionVariable|[ActionVariable](#schemaactionvariable)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32587,6 +33579,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/actions/variables/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "description": "string",
@@ -32619,20 +33612,24 @@ curl https://gitea.com/api/v1/repos/string/string/actions/variables/string \
 |» name|body|string|false|New name for the variable. If the field is empty, the variable name won't be updated.|
 |» value|body|string|true|Value of the variable to update|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-repo-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|response when updating a repo-level variable|None|
 |204|No Content|response when updating a repo-level variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32649,6 +33646,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/actions/variables/string \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "description": "string",
@@ -32678,19 +33676,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/variables/string \
 |» description|body|string|false|Description of the variable to create|
 |» value|body|string|true|Value of the variable to create|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-repo-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|response when creating a repo-level variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32734,6 +33736,15 @@ curl https://gitea.com/api/v1/repos/string/string/actions/variables/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-repo-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -32741,14 +33752,7 @@ curl https://gitea.com/api/v1/repos/string/string/actions/variables/string \
 |200|OK|ActionVariable|[ActionVariable](#schemaactionvariable)|
 |201|Created|response when deleting a variable|None|
 |204|No Content|response when deleting a variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32800,19 +33804,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/workflows \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-repository-workflows-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActionWorkflowList|[ActionWorkflowResponse](#schemaactionworkflowresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32860,19 +33866,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/workflows/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-workflow-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActionWorkflow|[ActionWorkflow](#schemaactionworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32888,6 +33896,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/workflows/string/disable \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -32901,19 +33910,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/workflows/string/disab
 |repo|path|string|true|name of the repo|
 |workflow_id|path|string|true|id of the workflow|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="disable-a-workflow-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|No Content|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -32981,20 +33994,22 @@ curl https://gitea.com/api/v1/repos/string/string/actions/workflows/string/dispa
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-workflow-dispatch-event-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RunDetails|[RunDetails](#schemarundetails)|
 |204|No Content|No Content, if return_run_details is missing or false|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -33010,6 +34025,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/actions/workflows/string/enable \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -33023,19 +34039,23 @@ curl https://gitea.com/api/v1/repos/string/string/actions/workflows/string/enabl
 |repo|path|string|true|name of the repo|
 |workflow_id|path|string|true|id of the workflow|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="enable-a-workflow-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|No Content|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -33613,19 +34633,21 @@ curl https://gitea.com/api/v1/repos/string/string/actions/workflows/string/runs 
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-runs-for-a-workflow-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRunsList|[ActionWorkflowRunsResponse](#schemaactionworkflowrunsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -33962,12 +34984,21 @@ curl https://gitea.com/api/v1/repos/string/string/activities/feeds \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-activity-feeds-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActivityFeedsList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repositorys-activity-feeds-responseschema">Response Schema</h3>
 
@@ -33976,13 +35007,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Activity](#schemaactivity)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -33997,6 +35021,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/archive/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -34011,19 +35036,23 @@ curl https://gitea.com/api/v1/repos/string/string/archive/string \
 |archive|path|string|true|the git reference for download with attached archive format (e.g. master.zip)|
 |path|query|[string]|false|subpath of the repository to download|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-archive-of-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|success|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|200|OK|success|Inline|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34085,12 +35114,21 @@ curl https://gitea.com/api/v1/repos/string/string/assignees \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="return-all-users-that-have-write-access-and-can-be-assigned-to-issues-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="return-all-users-that-have-write-access-and-can-be-assigned-to-issues-responseschema">Response Schema</h3>
 
@@ -34099,13 +35137,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34120,6 +35151,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/assignees/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -34133,19 +35165,23 @@ curl https://gitea.com/api/v1/repos/string/string/assignees/string \
 |repo|path|string|true|name of the repo|
 |assignee|path|string|true|username of the user to check for being an assignee|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-user-can-be-assigned-to-issues-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34162,6 +35198,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/avatar \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "image": "string"
@@ -34187,19 +35224,23 @@ curl https://gitea.com/api/v1/repos/string/string/avatar \
 |body|body|[UpdateRepoAvatarOption](#schemaupdaterepoavataroption)|false|none|
 |» image|body|string|false|image must be base64 encoded|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-avatar-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34215,6 +35256,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/avatar \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -34227,19 +35269,23 @@ curl https://gitea.com/api/v1/repos/string/string/avatar \
 |owner|path|string|true|owner of the repo|
 |repo|path|string|true|name of the repo|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-avatar-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34318,6 +35364,15 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
       "string"
     ],
     "ignore_stale_approvals": true,
+    "merge_queue": {
+      "check_response_timeout_minutes": 0,
+      "grouping_strategy": {},
+      "max_entries_to_build": 0,
+      "max_entries_to_merge": 0,
+      "merge_method": {},
+      "min_entries_to_merge": 0,
+      "min_entries_to_merge_wait_minutes": 0
+    },
     "merge_whitelist_teams": [
       "string"
     ],
@@ -34333,6 +35388,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
     "push_whitelist_usernames": [
       "string"
     ],
+    "require_merge_queue": true,
     "require_signed_commits": true,
     "required_approvals": 0,
     "rule_name": "string",
@@ -34420,6 +35476,15 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
       "string"
     ],
     "ignore_stale_approvals": true,
+    "merge_queue": {
+      "check_response_timeout_minutes": 0,
+      "grouping_strategy": {},
+      "max_entries_to_build": 0,
+      "max_entries_to_merge": 0,
+      "merge_method": {},
+      "min_entries_to_merge": 0,
+      "min_entries_to_merge_wait_minutes": 0
+    },
     "merge_whitelist_teams": [
       "string"
     ],
@@ -34435,6 +35500,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
     "push_whitelist_usernames": [
       "string"
     ],
+    "require_merge_queue": true,
     "require_signed_commits": true,
     "required_approvals": 0,
     "rule_name": "string",
@@ -34494,6 +35560,15 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
     "string"
   ],
   "ignore_stale_approvals": true,
+  "merge_queue": {
+    "check_response_timeout_minutes": 0,
+    "grouping_strategy": {},
+    "max_entries_to_build": 0,
+    "max_entries_to_merge": 0,
+    "merge_method": {},
+    "min_entries_to_merge": 0,
+    "min_entries_to_merge_wait_minutes": 0
+  },
   "merge_whitelist_teams": [
     "string"
   ],
@@ -34509,6 +35584,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
   "push_whitelist_usernames": [
     "string"
   ],
+  "require_merge_queue": true,
   "require_signed_commits": true,
   "required_approvals": 0,
   "rule_name": "string",
@@ -34553,6 +35629,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
 |» force_push_allowlist_teams|body|[string]|false|none|
 |» force_push_allowlist_usernames|body|[string]|false|none|
 |» ignore_stale_approvals|body|boolean|false|none|
+|» merge_queue|body|[BranchProtectionMergeQueueOption](#schemabranchprotectionmergequeueoption)|false|BranchProtectionMergeQueueOption sets merge queue settings of a branch protection, unset fields are kept|
 |» merge_whitelist_teams|body|[string]|false|none|
 |» merge_whitelist_usernames|body|[string]|false|none|
 |» priority|body|integer(int64)|false|none|
@@ -34560,6 +35637,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
 |» push_whitelist_deploy_keys|body|boolean|false|none|
 |» push_whitelist_teams|body|[string]|false|none|
 |» push_whitelist_usernames|body|[string]|false|none|
+|» require_merge_queue|body|boolean|false|none|
 |» require_signed_commits|body|boolean|false|none|
 |» required_approvals|body|integer(int64)|false|none|
 |» rule_name|body|string|false|none|
@@ -34616,6 +35694,15 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
     "string"
   ],
   "ignore_stale_approvals": true,
+  "merge_queue": {
+    "check_response_timeout_minutes": 0,
+    "grouping_strategy": {},
+    "max_entries_to_build": 0,
+    "max_entries_to_merge": 0,
+    "merge_method": {},
+    "min_entries_to_merge": 0,
+    "min_entries_to_merge_wait_minutes": 0
+  },
   "merge_whitelist_teams": [
     "string"
   ],
@@ -34631,6 +35718,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
   "push_whitelist_usernames": [
     "string"
   ],
+  "require_merge_queue": true,
   "require_signed_commits": true,
   "required_approvals": 0,
   "rule_name": "string",
@@ -34642,19 +35730,21 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-branch-protections-for-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|BranchProtection|[BranchProtection](#schemabranchprotection)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34671,6 +35761,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/branch_protections/priority \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "ids": [
@@ -34700,19 +35791,23 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/priority \
 |body|body|[UpdateBranchProtectionPriories](#schemaupdatebranchprotectionpriories)|false|none|
 |» ids|body|[integer(int64)]|false|none|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-the-priorities-of-branch-protections-for-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34791,6 +35886,15 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
     "string"
   ],
   "ignore_stale_approvals": true,
+  "merge_queue": {
+    "check_response_timeout_minutes": 0,
+    "grouping_strategy": {},
+    "max_entries_to_build": 0,
+    "max_entries_to_merge": 0,
+    "merge_method": {},
+    "min_entries_to_merge": 0,
+    "min_entries_to_merge_wait_minutes": 0
+  },
   "merge_whitelist_teams": [
     "string"
   ],
@@ -34806,6 +35910,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
   "push_whitelist_usernames": [
     "string"
   ],
+  "require_merge_queue": true,
   "require_signed_commits": true,
   "required_approvals": 0,
   "rule_name": "string",
@@ -34817,19 +35922,21 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-specific-branch-protection-for-the-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|BranchProtection|[BranchProtection](#schemabranchprotection)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34845,6 +35952,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -34858,19 +35966,23 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
 |repo|path|string|true|name of the repo|
 |name|path|string|true|name of protected branch|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-specific-branch-protection-for-the-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -34932,6 +36044,15 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
       "string"
     ],
     "ignore_stale_approvals": true,
+    "merge_queue": {
+      "check_response_timeout_minutes": 0,
+      "grouping_strategy": {},
+      "max_entries_to_build": 0,
+      "max_entries_to_merge": 0,
+      "merge_method": {},
+      "min_entries_to_merge": 0,
+      "min_entries_to_merge_wait_minutes": 0
+    },
     "merge_whitelist_teams": [
       "string"
     ],
@@ -34947,6 +36068,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
     "push_whitelist_usernames": [
       "string"
     ],
+    "require_merge_queue": true,
     "require_signed_commits": true,
     "required_approvals": 0,
     "status_check_contexts": [
@@ -35004,6 +36126,15 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
     "string"
   ],
   "ignore_stale_approvals": true,
+  "merge_queue": {
+    "check_response_timeout_minutes": 0,
+    "grouping_strategy": {},
+    "max_entries_to_build": 0,
+    "max_entries_to_merge": 0,
+    "merge_method": {},
+    "min_entries_to_merge": 0,
+    "min_entries_to_merge_wait_minutes": 0
+  },
   "merge_whitelist_teams": [
     "string"
   ],
@@ -35019,6 +36150,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
   "push_whitelist_usernames": [
     "string"
   ],
+  "require_merge_queue": true,
   "require_signed_commits": true,
   "required_approvals": 0,
   "status_check_contexts": [
@@ -35062,6 +36194,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
 |» force_push_allowlist_teams|body|[string]|false|none|
 |» force_push_allowlist_usernames|body|[string]|false|none|
 |» ignore_stale_approvals|body|boolean|false|none|
+|» merge_queue|body|[BranchProtectionMergeQueueOption](#schemabranchprotectionmergequeueoption)|false|BranchProtectionMergeQueueOption sets merge queue settings of a branch protection, unset fields are kept|
 |» merge_whitelist_teams|body|[string]|false|none|
 |» merge_whitelist_usernames|body|[string]|false|none|
 |» priority|body|integer(int64)|false|none|
@@ -35069,6 +36202,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
 |» push_whitelist_deploy_keys|body|boolean|false|none|
 |» push_whitelist_teams|body|[string]|false|none|
 |» push_whitelist_usernames|body|[string]|false|none|
+|» require_merge_queue|body|boolean|false|none|
 |» require_signed_commits|body|boolean|false|none|
 |» required_approvals|body|integer(int64)|false|none|
 |» status_check_contexts|body|[string]|false|none|
@@ -35124,6 +36258,15 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
     "string"
   ],
   "ignore_stale_approvals": true,
+  "merge_queue": {
+    "check_response_timeout_minutes": 0,
+    "grouping_strategy": {},
+    "max_entries_to_build": 0,
+    "max_entries_to_merge": 0,
+    "merge_method": {},
+    "min_entries_to_merge": 0,
+    "min_entries_to_merge_wait_minutes": 0
+  },
   "merge_whitelist_teams": [
     "string"
   ],
@@ -35139,6 +36282,7 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
   "push_whitelist_usernames": [
     "string"
   ],
+  "require_merge_queue": true,
   "require_signed_commits": true,
   "required_approvals": 0,
   "rule_name": "string",
@@ -35150,19 +36294,21 @@ curl https://gitea.com/api/v1/repos/string/string/branch_protections/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-branch-protections-for-a-repository-only-fields-that-are-set-will-be-changed-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|BranchProtection|[BranchProtection](#schemabranchprotection)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -35223,6 +36369,7 @@ curl https://gitea.com/api/v1/repos/string/string/branches \
         "string"
       ],
       "timestamp": "1970-01-01T00:00:00Z",
+      "tree_id": "string",
       "url": "http://example.com",
       "verification": {
         "payload": "string",
@@ -35340,6 +36487,7 @@ curl https://gitea.com/api/v1/repos/string/string/branches \
       "string"
     ],
     "timestamp": "1970-01-01T00:00:00Z",
+    "tree_id": "string",
     "url": "http://example.com",
     "verification": {
       "payload": "string",
@@ -35366,19 +36514,21 @@ curl https://gitea.com/api/v1/repos/string/string/branches \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-branch-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Branch|[Branch](#schemabranch)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -35436,6 +36586,7 @@ curl https://gitea.com/api/v1/repos/string/string/branches/string \
       "string"
     ],
     "timestamp": "1970-01-01T00:00:00Z",
+    "tree_id": "string",
     "url": "http://example.com",
     "verification": {
       "payload": "string",
@@ -35462,19 +36613,21 @@ curl https://gitea.com/api/v1/repos/string/string/branches/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="retrieve-a-specific-branch-from-a-repository-including-its-effective-branch-protection-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Branch|[Branch](#schemabranch)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -35491,6 +36644,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/branches/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "force": true,
@@ -35523,19 +36677,23 @@ curl https://gitea.com/api/v1/repos/string/string/branches/string \
 |» new_commit_id|body|string|true|New commit SHA (or any ref) the branch should point to|
 |» old_commit_id|body|string|false|Expected old commit SHA of the branch; if provided it must match the current tip|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-branch-reference-to-a-new-commit-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -35551,6 +36709,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/branches/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -35564,19 +36723,23 @@ curl https://gitea.com/api/v1/repos/string/string/branches/string \
 |repo|path|string|true|name of the repo|
 |branch|path|string|true|branch to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-specific-branch-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -35593,6 +36756,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/branches/string \
   -X PATCH \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "name": "string"
@@ -35619,19 +36783,23 @@ curl https://gitea.com/api/v1/repos/string/string/branches/string \
 |body|body|[RenameBranchRepoOption](#schemarenamebranchrepooption)|false|none|
 |» name|body|string|true|New branch name|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="rename-a-branch-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -35915,19 +37083,21 @@ The files of the ref are searched with git grep, which returns at most 50 files.
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="search-the-code-of-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CodeSearchResults|[CodeSearchResults](#schemacodesearchresults)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -35991,12 +37161,21 @@ curl https://gitea.com/api/v1/repos/string/string/collaborators \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-collaborators-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repositorys-collaborators-responseschema">Response Schema</h3>
 
@@ -36005,13 +37184,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -36026,6 +37198,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/collaborators/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -36039,19 +37212,23 @@ curl https://gitea.com/api/v1/repos/string/string/collaborators/string \
 |repo|path|string|true|name of the repo|
 |collaborator|path|string|true|username of the user to check for being a collaborator|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-user-is-a-collaborator-of-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -36068,6 +37245,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/collaborators/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "permission": {}
@@ -36094,19 +37272,23 @@ curl https://gitea.com/api/v1/repos/string/string/collaborators/string \
 |body|body|[AddCollaboratorOption](#schemaaddcollaboratoroption)|false|none|
 |» permission|body|object|false|Permission level to grant the collaborator|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-or-update-a-collaborator-to-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -36122,6 +37304,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/collaborators/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -36135,19 +37318,23 @@ curl https://gitea.com/api/v1/repos/string/string/collaborators/string \
 |repo|path|string|true|name of the repo|
 |collaborator|path|string|true|username of the collaborator to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-collaborator-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -36212,19 +37399,21 @@ curl https://gitea.com/api/v1/repos/string/string/collaborators/string/permissio
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-repository-permissions-for-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepoCollaboratorPermission|[RepoCollaboratorPermission](#schemarepocollaboratorpermission)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -36375,12 +37564,21 @@ curl https://gitea.com/api/v1/repos/string/string/commits \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-list-of-all-commits-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CommitList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-a-list-of-all-commits-from-a-repository-responseschema">Response Schema</h3>
 
@@ -36399,8 +37597,6 @@ Status Code **200**
 |200|X-PageCount|integer|int64|Total number of pages|
 |200|X-PerPage|integer|int64|Commits per page|
 |200|X-Total-Count|integer|int64|Total commit count|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -36696,19 +37892,21 @@ curl https://gitea.com/api/v1/repos/string/string/commits/string/status \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-commits-combined-status-by-branchtagcommit-reference-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CombinedStatus|[CombinedStatus](#schemacombinedstatus)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -36800,12 +37998,21 @@ curl https://gitea.com/api/v1/repos/string/string/commits/string/statuses \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-commits-statuses-by-branchtagcommit-reference-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CommitStatusList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-a-commits-statuses-by-branchtagcommit-reference-responseschema">Response Schema</h3>
 
@@ -36814,13 +38021,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[CommitStatus](#schemacommitstatus)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -37552,19 +38752,21 @@ curl https://gitea.com/api/v1/repos/string/string/commits/string/pull \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-the-merged-pull-request-of-the-commit-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullRequest|[PullRequest](#schemapullrequest)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -37598,7 +38800,7 @@ requested with the `output` query parameter set to `diff` or `patch` respectivel
 |basehead|path|string|true|compare two refs as `base...head` (or `base..head`); refs may be branches, tags, full or short SHAs (including branch names that contain slashes), optionally with a `^` or `~N` revision suffix.|
 |output|query|string|false|return the raw comparison as `diff` or `patch` instead of JSON|
 |verification|query|boolean|false|include verification for every commit (disable for speedup, default 'true')|
-|files|query|boolean|false|include a list of affected files for every commit (disable for speedup, default 'true')|
+|files|query|boolean|false|include a list of affected files for every commit in `commits` (disable for speedup, default 'true')|
 
 #### Enumerated Values
 
@@ -37719,7 +38921,120 @@ requested with the `output` query parameter set to `diff` or `patch` respectivel
       "url": "http://example.com"
     }
   ],
+  "merge_base_commit": {
+    "author": {
+      "active": true,
+      "avatar_url": "http://example.com",
+      "created": "1970-01-01T00:00:00Z",
+      "description": "string",
+      "email": "user@example.com",
+      "followers_count": 0,
+      "following_count": 0,
+      "full_name": "string",
+      "html_url": "http://example.com",
+      "id": 0,
+      "is_admin": true,
+      "language": "string",
+      "last_login": "1970-01-01T00:00:00Z",
+      "location": "string",
+      "login": "string",
+      "login_name": "string",
+      "prohibit_login": true,
+      "restricted": true,
+      "source_id": 0,
+      "starred_repos_count": 0,
+      "type": {},
+      "visibility": {},
+      "website": "string"
+    },
+    "commit": {
+      "author": {
+        "date": "string",
+        "email": "user@example.com",
+        "name": "string"
+      },
+      "committer": {
+        "date": "string",
+        "email": "user@example.com",
+        "name": "string"
+      },
+      "message": "string",
+      "tree": {
+        "created": "1970-01-01T00:00:00Z",
+        "sha": "string",
+        "url": "http://example.com"
+      },
+      "url": "http://example.com",
+      "verification": {
+        "payload": "string",
+        "reason": "string",
+        "signature": "string",
+        "signer": {
+          "email": "user@example.com",
+          "name": "string",
+          "username": "string"
+        },
+        "verified": true
+      }
+    },
+    "committer": {
+      "active": true,
+      "avatar_url": "http://example.com",
+      "created": "1970-01-01T00:00:00Z",
+      "description": "string",
+      "email": "user@example.com",
+      "followers_count": 0,
+      "following_count": 0,
+      "full_name": "string",
+      "html_url": "http://example.com",
+      "id": 0,
+      "is_admin": true,
+      "language": "string",
+      "last_login": "1970-01-01T00:00:00Z",
+      "location": "string",
+      "login": "string",
+      "login_name": "string",
+      "prohibit_login": true,
+      "restricted": true,
+      "source_id": 0,
+      "starred_repos_count": 0,
+      "type": {},
+      "visibility": {},
+      "website": "string"
+    },
+    "created": "1970-01-01T00:00:00Z",
+    "files": [
+      {
+        "filename": "string",
+        "status": "string"
+      }
+    ],
+    "html_url": "http://example.com",
+    "parents": [
+      {
+        "created": "1970-01-01T00:00:00Z",
+        "sha": "string",
+        "url": "http://example.com"
+      }
+    ],
+    "sha": "string",
+    "stats": {
+      "additions": 0,
+      "deletions": 0,
+      "total": 0
+    },
+    "url": "http://example.com"
+  },
   "total_commits": 0
+}
+```
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
 }
 ```
 
@@ -37728,14 +39043,7 @@ requested with the `output` query parameter set to `diff` or `patch` respectivel
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK||[Compare](#schemacompare)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -37802,12 +39110,21 @@ This API follows GitHub's design, and it is not easy to use. Recommend users to 
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-the-metadata-of-all-the-entries-of-the-root-dir-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ContentsListResponse|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="gets-the-metadata-of-all-the-entries-of-the-root-dir-responseschema">Response Schema</h3>
 
@@ -37816,13 +39133,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ContentsResponse](#schemacontentsresponse)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -38001,19 +39311,21 @@ curl https://gitea.com/api/v1/repos/string/string/contents \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="modify-multiple-files-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|FilesResponse|[FilesResponse](#schemafilesresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -38111,19 +39423,21 @@ It guarantees that only one of the response fields is set if the request succeed
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="the-extended-contents-api-to-get-file-metadata-andor-content-or-list-a-directory-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK||[ContentsExtResponse](#schemacontentsextresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -38189,19 +39503,21 @@ This API follows GitHub's design, and it is not easy to use. Recommend users to 
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-the-metadata-and-contents-if-a-file-of-an-entry-in-a-repository-or-a-list-of-entries-if-a-dir-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ContentsResponse|[ContentsResponse](#schemacontentsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -38443,20 +39759,22 @@ curl https://gitea.com/api/v1/repos/string/string/contents/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-file-in-a-repository-if-sha-is-set-or-create-the-file-if-sha-is-not-set-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|FileResponse|[FileResponse](#schemafileresponse)|
 |201|Created|FileResponse|[FileResponse](#schemafileresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -38618,19 +39936,21 @@ curl https://gitea.com/api/v1/repos/string/string/contents/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-file-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|FileResponse|[FileResponse](#schemafileresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -38766,19 +40086,21 @@ curl https://gitea.com/api/v1/repos/string/string/contents/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-file-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|FileDeleteResponse|[FileDeleteResponse](#schemafiledeleteresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -38939,19 +40261,21 @@ curl https://gitea.com/api/v1/repos/string/string/diffpatch \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="apply-diff-patch-to-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|FileResponse|[FileResponse](#schemafileresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -38966,6 +40290,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/editorconfig/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -38980,19 +40305,23 @@ curl https://gitea.com/api/v1/repos/string/string/editorconfig/string \
 |filepath|path|string|true|filepath of file to get|
 |ref|query|string|false|The name of the commit/branch/tag. Default to the repository’s default branch.|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-the-editorconfig-definitions-of-a-file-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|success|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -39060,12 +40389,21 @@ See the POST method. This GET method supports using JSON encoded request body in
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-the-metadata-and-contents-of-requested-files-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ContentsListResponse|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-the-metadata-and-contents-of-requested-files-responseschema">Response Schema</h3>
 
@@ -39074,13 +40412,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ContentsResponse](#schemacontentsresponse)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -39166,12 +40497,21 @@ Uses automatic pagination based on default page size and max response size and r
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-the-metadata-and-contents-of-requested-files-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ContentsListResponse|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-the-metadata-and-contents-of-requested-files-1-responseschema">Response Schema</h3>
 
@@ -39180,13 +40520,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ContentsResponse](#schemacontentsresponse)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -39439,12 +40772,21 @@ curl https://gitea.com/api/v1/repos/string/string/forks \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-forks-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepositoryList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repositorys-forks-responseschema">Response Schema</h3>
 
@@ -39453,13 +40795,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Repository](#schemarepository)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -39726,19 +41061,21 @@ curl https://gitea.com/api/v1/repos/string/string/forks \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="fork-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |202|Accepted|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -39783,19 +41120,21 @@ curl https://gitea.com/api/v1/repos/string/string/git/blobs/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-the-blob-of-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GitBlobResponse|[GitBlobResponse](#schemagitblobresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -39938,19 +41277,21 @@ curl https://gitea.com/api/v1/repos/string/string/git/commits/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-single-commit-from-a-repository-it-has-a-github-compatible-alias-reposownerrepocommitsref-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Commit|[Commit](#schemacommit)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -39995,19 +41336,21 @@ curl https://gitea.com/api/v1/repos/string/string/git/commits/string.diff \
 "string"
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-commits-diff-or-patch-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|APIString is a string response|Inline|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40152,19 +41495,21 @@ curl https://gitea.com/api/v1/repos/string/string/git/notes/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-note-corresponding-to-a-single-commit-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Note|[Note](#schemanote)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40210,12 +41555,21 @@ curl https://gitea.com/api/v1/repos/string/string/git/refs \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-specified-ref-or-filtered-repositorys-refs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ReferenceList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-specified-ref-or-filtered-repositorys-refs-responseschema">Response Schema</h3>
 
@@ -40224,13 +41578,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Reference](#schemareference)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40277,12 +41624,21 @@ curl https://gitea.com/api/v1/repos/string/string/git/refs/string \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-specified-ref-or-filtered-repositorys-refs-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ReferenceList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-specified-ref-or-filtered-repositorys-refs-1-responseschema">Response Schema</h3>
 
@@ -40291,13 +41647,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Reference](#schemareference)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40360,19 +41709,21 @@ curl https://gitea.com/api/v1/repos/string/string/git/tags/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-the-tag-object-of-an-annotated-tag-not-lightweight-tags-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|AnnotatedTag|[AnnotatedTag](#schemaannotatedtag)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40428,19 +41779,21 @@ curl https://gitea.com/api/v1/repos/string/string/git/trees/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-the-tree-of-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GitTreeResponse|[GitTreeResponse](#schemagittreeresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40496,12 +41849,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-hooks-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|HookList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-hooks-in-a-repository-responseschema">Response Schema</h3>
 
@@ -40510,13 +41872,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Hook](#schemahook)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40626,19 +41981,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-hook-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Hook|[Hook](#schemahook)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40680,12 +42037,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/git \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-git-hooks-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GitHookList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-git-hooks-in-a-repository-responseschema">Response Schema</h3>
 
@@ -40694,13 +42060,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[GitHook](#schemagithook)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40741,19 +42100,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/git/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-git-hook-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GitHook|[GitHook](#schemagithook)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40769,6 +42130,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/hooks/git/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -40782,19 +42144,23 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/git/string \
 |repo|path|string|true|name of the repo|
 |id|path|string|true|id of the hook to get|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-git-hook-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40850,19 +42216,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/git/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-git-hook-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GitHook|[GitHook](#schemagithook)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40915,19 +42283,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-hook-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Hook|[Hook](#schemahook)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -40943,6 +42313,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/hooks/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -40956,19 +42327,23 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/0 \
 |repo|path|string|true|name of the repo|
 |id|path|integer(int64)|true|id of the hook to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-hook-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41062,19 +42437,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-hook-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Hook|[Hook](#schemahook)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41138,12 +42515,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/0/deliveries \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-deliveries-of-a-hook-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|HookDeliveryList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-deliveries-of-a-hook-in-a-repository-responseschema">Response Schema</h3>
 
@@ -41152,13 +42538,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[HookDelivery](#schemahookdelivery)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41219,19 +42598,21 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/0/deliveries/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-delivery-of-a-hook-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|HookDelivery|[HookDelivery](#schemahookdelivery)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41247,6 +42628,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/hooks/0/tests \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -41261,19 +42643,23 @@ curl https://gitea.com/api/v1/repos/string/string/hooks/0/tests \
 |id|path|integer(int64)|true|id of the hook to test|
 |ref|query|string|false|The name of the commit/branch/tag, indicates which commit will be loaded to the webhook payload.|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="test-a-push-webhook-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41318,19 +42704,21 @@ curl https://gitea.com/api/v1/repos/string/string/issue_config \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="returns-the-issue-config-for-a-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepoIssueConfig|[IssueConfig](#schemaissueconfig)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41369,19 +42757,21 @@ curl https://gitea.com/api/v1/repos/string/string/issue_config/validate \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="returns-the-validation-information-for-a-issue-config-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepoIssueConfigValidation|[IssueConfigValidation](#schemaissueconfigvalidation)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41449,12 +42839,21 @@ curl https://gitea.com/api/v1/repos/string/string/issue_templates \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-available-issue-templates-for-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueTemplates|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-available-issue-templates-for-a-repository-responseschema">Response Schema</h3>
 
@@ -41463,13 +42862,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[IssueTemplate](#schemaissuetemplate)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41696,12 +43088,21 @@ curl https://gitea.com/api/v1/repos/string/string/issues/pinned \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repos-pinned-issues-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repos-pinned-issues-responseschema">Response Schema</h3>
 
@@ -41710,13 +43111,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Issue](#schemaissue)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -41983,12 +43377,21 @@ curl https://gitea.com/api/v1/repos/string/string/keys \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-keys-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|DeployKeyList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repositorys-keys-responseschema">Response Schema</h3>
 
@@ -41997,13 +43400,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[DeployKey](#schemadeploykey)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -42285,19 +43681,21 @@ curl https://gitea.com/api/v1/repos/string/string/keys \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-key-to-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|DeployKey|[DeployKey](#schemadeploykey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -42576,19 +43974,21 @@ curl https://gitea.com/api/v1/repos/string/string/keys/tokens \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-deploy-token-to-a-repository-it-authenticates-git-over-https-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|DeployKey|[DeployKey](#schemadeploykey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -42850,19 +44250,21 @@ curl https://gitea.com/api/v1/repos/string/string/keys/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-repositorys-key-by-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|DeployKey|[DeployKey](#schemadeploykey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -42878,6 +44280,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/keys/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -42891,19 +44294,23 @@ curl https://gitea.com/api/v1/repos/string/string/keys/0 \
 |repo|path|string|true|name of the repo|
 |id|path|integer(int64)|true|id of the key to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-key-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -42942,12 +44349,21 @@ curl https://gitea.com/api/v1/repos/string/string/languages \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-languages-and-number-of-bytes-of-code-written-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LanguageStatistics|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-languages-and-number-of-bytes-of-code-written-responseschema">Response Schema</h3>
 
@@ -42956,13 +44372,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |**additionalProperties**|integer(int64)|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43000,12 +44409,21 @@ curl https://gitea.com/api/v1/repos/string/string/licenses \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-repo-licenses-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|LicensesList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-repo-licenses-responseschema">Response Schema</h3>
 
@@ -43014,13 +44432,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[string]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43035,6 +44446,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/media/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -43049,19 +44461,167 @@ curl https://gitea.com/api/v1/repos/string/string/media/string \
 |filepath|path|string|true|path of the file to get, it should be "{ref}/{filepath}". If there is no ref could be inferred, it will be treated as the default branch|
 |ref|query|string|false|The name of the commit/branch/tag. Default to the repository’s default branch|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-file-or-its-lfs-object-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returns raw file content.|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
-### Response Headers
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
 
-|Status|Header|Type|Format|Description|
+## List the merge queue of a branch in merge order
+
+<a id="opIdrepoListMergeQueue"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/repos/string/string/merge-queue/string \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /repos/{owner}/{repo}/merge-queue/{branch}`
+
+<h3 id="list-the-merge-queue-of-a-branch-in-merge-order-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|owner|path|string|true|owner of the repo|
+|repo|path|string|true|name of the repo|
+|branch|path|string|true|base branch of the queue|
+|page|query|integer|false|page number of results to return (1-based)|
+|limit|query|integer|false|page size of results|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  {
+    "base_branch": "string",
+    "enqueued_at": "1970-01-01T00:00:00Z",
+    "enqueuer": {
+      "active": true,
+      "avatar_url": "http://example.com",
+      "created": "1970-01-01T00:00:00Z",
+      "description": "string",
+      "email": "user@example.com",
+      "followers_count": 0,
+      "following_count": 0,
+      "full_name": "string",
+      "html_url": "http://example.com",
+      "id": 0,
+      "is_admin": true,
+      "language": "string",
+      "last_login": "1970-01-01T00:00:00Z",
+      "location": "string",
+      "login": "string",
+      "login_name": "string",
+      "prohibit_login": true,
+      "restricted": true,
+      "source_id": 0,
+      "starred_repos_count": 0,
+      "type": {},
+      "visibility": {},
+      "website": "string"
+    },
+    "head_sha": "string",
+    "jump": true,
+    "merge_group_head_ref": "string",
+    "merge_group_head_sha": "string",
+    "position": 0,
+    "pull_request_index": 0,
+    "state": "queued"
+  }
+]
+```
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="list-the-merge-queue-of-a-branch-in-merge-order-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|MergeQueueEntryList|Inline|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
+
+<h3 id="list-the-merge-queue-of-a-branch-in-merge-order-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[[MergeQueueEntry](#schemamergequeueentry)]|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
+
+## Remove all pull requests from the merge queue of a branch
+
+<a id="opIdrepoClearMergeQueue"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/repos/string/string/merge-queue/string \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /repos/{owner}/{repo}/merge-queue/{branch}`
+
+<h3 id="remove-all-pull-requests-from-the-merge-queue-of-a-branch-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|owner|path|string|true|owner of the repo|
+|repo|path|string|true|name of the repo|
+|branch|path|string|true|base branch of the queue|
+
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="remove-all-pull-requests-from-the-merge-queue-of-a-branch-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|APIEmpty is an empty response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43117,19 +44677,21 @@ curl https://gitea.com/api/v1/repos/string/string/merge-upstream \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="merge-a-branch-from-upstream-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK||[MergeUpstreamResponse](#schemamergeupstreamresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43145,6 +44707,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/mirror-sync \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -43157,19 +44720,23 @@ curl https://gitea.com/api/v1/repos/string/string/mirror-sync \
 |owner|path|string|true|owner of the repo to sync|
 |repo|path|string|true|name of the repo to sync|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="sync-a-mirrored-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43208,19 +44775,21 @@ curl https://gitea.com/api/v1/repos/string/string/new_pin_allowed \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="returns-if-new-issue-pins-are-allowed-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepoNewIssuePinsAllowed|[NewIssuePinsAllowed](#schemanewissuepinsallowed)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43313,12 +44882,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-projects-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repositorys-projects-responseschema">Response Schema</h3>
 
@@ -43327,13 +44905,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Project](#schemaproject)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43437,19 +45008,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-project-owned-by-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43530,19 +45103,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43558,6 +45133,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/projects/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -43571,19 +45147,23 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0 \
 |repo|path|string|true|name of the repo|
 |id|path|integer(int64)|true|id of the project|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43695,19 +45275,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43782,12 +45364,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/columns \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-projects-columns-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumnList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-projects-columns-1-responseschema">Response Schema</h3>
 
@@ -43796,13 +45387,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ProjectColumn](#schemaprojectcolumn)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43891,19 +45475,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/columns \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-column-in-a-project-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -43920,6 +45506,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/move \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "column_ids": [
@@ -43952,19 +45539,23 @@ Reorders every column of the project at once. The body lists all column IDs in t
 |body|body|[MoveProjectColumnsOption](#schemamoveprojectcolumnsoption)|false|none|
 |» column_ids|body|[integer(int64)]|true|Every column ID of the project, in the desired left-to-right order|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reorder-a-projects-columns-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44036,19 +45627,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-column-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44064,6 +45657,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -44080,19 +45674,23 @@ The default column cannot be deleted while it is still the column new issues lan
 |id|path|integer(int64)|true|id of the project|
 |column_id|path|integer(int64)|true|id of the column|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-column-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44185,19 +45783,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-column-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44213,6 +45813,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/0/default \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -44229,19 +45830,23 @@ The default column is where newly assigned issues land.
 |id|path|integer(int64)|true|id of the project|
 |column_id|path|integer(int64)|true|id of the column|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="set-a-projects-default-column-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44472,12 +46077,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/0/issues \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-issues-in-a-project-column-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-issues-in-a-project-column-1-responseschema">Response Schema</h3>
 
@@ -44486,13 +46100,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Issue](#schemaissue)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44508,6 +46115,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/0/issues/0 \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -44525,19 +46133,23 @@ Assigns the issue to the project if it is not a member yet, then places it in th
 |column_id|path|integer(int64)|true|id of the column|
 |issue_id|path|integer(int64)|true|global id of the issue, not the repository-local index|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-an-issue-to-a-project-column-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44553,6 +46165,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/0/issues/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -44568,19 +46181,23 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/columns/0/issues/0 
 |column_id|path|integer(int64)|true|id of the column|
 |issue_id|path|integer(int64)|true|global id of the issue, not the repository-local index|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-an-issue-from-a-project-column-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44597,6 +46214,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/projects/0/issues/0/move \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "column_id": 0,
@@ -44627,19 +46245,23 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/issues/0/move \
 |» column_id|body|integer(int64)|true|Target column to move the issue into|
 |» sorting|body|integer(int64)|false|Position within the column, ascending. Omit to append. Negative values sort above<br>the rest, equal values are ordered newest first.|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="move-an-issue-between-a-projects-columns-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44704,12 +46326,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/workflows \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-projects-workflows-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflowList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-projects-workflows-1-responseschema">Response Schema</h3>
 
@@ -44718,13 +46349,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ProjectWorkflow](#schemaprojectworkflow)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44841,19 +46465,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/workflows \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-project-workflow-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44915,19 +46541,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/workflows/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-workflow-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -44943,6 +46571,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/projects/0/workflows/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -44957,19 +46586,23 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/workflows/0 \
 |id|path|integer(int64)|true|id of the project|
 |workflow_id|path|integer(int64)|true|id of the workflow|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-workflow-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -45084,19 +46717,21 @@ curl https://gitea.com/api/v1/repos/string/string/projects/0/workflows/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-workflow-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -45852,12 +47487,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repos-pull-requests-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullRequestList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repos-pull-requests-responseschema">Response Schema</h3>
 
@@ -45866,13 +47510,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PullRequest](#schemapullrequest)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -46667,19 +48304,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|PullRequest|[PullRequest](#schemapullrequest)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -46695,6 +48334,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/pulls/comments/0/resolve \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -46708,19 +48348,23 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/comments/0/resolve \
 |repo|path|string|true|name of the repo|
 |id|path|integer(int64)|true|id of the review comment|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="resolve-a-pull-request-review-comment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -46736,6 +48380,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/pulls/comments/0/unresolve \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -46749,19 +48394,23 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/comments/0/unresolve \
 |repo|path|string|true|name of the repo|
 |id|path|integer(int64)|true|id of the review comment|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unresolve-a-pull-request-review-comment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -47494,12 +49143,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/pinned \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repos-pinned-pull-requests-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullRequestList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repos-pinned-pull-requests-responseschema">Response Schema</h3>
 
@@ -47508,13 +49166,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PullRequest](#schemapullrequest)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -48247,19 +49898,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/string/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-pull-request-by-base-and-head-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullRequest|[PullRequest](#schemapullrequest)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -48991,19 +50644,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullRequest|[PullRequest](#schemapullrequest)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -49791,19 +51446,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-pull-request-if-using-deadline-only-the-date-will-be-taken-into-account-and-time-of-day-ignored-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|PullRequest|[PullRequest](#schemapullrequest)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -49849,19 +51506,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0.diff \
 "string"
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-pull-request-diff-or-patch-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|APIString is a string response|Inline|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -49978,19 +51637,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/comments/0/replies \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reply-to-a-pull-request-review-comment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|PullComment|[PullReviewComment](#schemapullreviewcomment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50136,12 +51797,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/commits \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-commits-for-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CommitList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-commits-for-a-pull-request-responseschema">Response Schema</h3>
 
@@ -50160,8 +51830,6 @@ Status Code **200**
 |200|X-PageCount|integer|int64|Total number of pages|
 |200|X-PerPage|integer|int64|Commits per page|
 |200|X-Total-Count|integer|int64|Total commit count|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50223,12 +51891,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/files \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-changed-files-for-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ChangedFileList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-changed-files-for-a-pull-request-responseschema">Response Schema</h3>
 
@@ -50247,8 +51924,6 @@ Status Code **200**
 |200|X-PageCount|integer|int64|Total number of pages|
 |200|X-PerPage|integer|int64|Files per page|
 |200|X-Total-Count|integer|int64|Total file count|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50263,6 +51938,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -50276,19 +51952,23 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of the pull request|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-pull-request-has-been-merged-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|pull request has been merged|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50305,6 +51985,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "delete_branch_after_merge": true,
@@ -50350,7 +52031,7 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge \
 |» merge_commit_id|body|string|false|none|
 |» merge_message_field|body|string|false|none|
 |» merge_title_field|body|string|false|none|
-|» merge_when_checks_succeed|body|boolean|false|none|
+|» merge_when_checks_succeed|body|boolean|false|Merge once branch protection requirements like required status checks and approvals are met. Other checks are not awaited.|
 
 #### Enumerated Values
 
@@ -50363,20 +52044,24 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge \
 |» do|fast-forward-only|
 |» do|manually-merged|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="merge-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|APIEmpty is an empty response|None|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50392,6 +52077,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -50405,19 +52091,301 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge \
 |repo|path|string|true|name of the repo|
 |index|path|integer(int64)|true|index of the pull request to merge|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="cancel-the-scheduled-auto-merge-for-the-given-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
-### Response Headers
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
 
-|Status|Header|Type|Format|Description|
+## Get the merge queue entry of a pull request
+
+<a id="opIdrepoGetPullRequestMergeQueueEntry"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge-queue \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`GET /repos/{owner}/{repo}/pulls/{index}/merge-queue`
+
+<h3 id="get-the-merge-queue-entry-of-a-pull-request-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|owner|path|string|true|owner of the repo|
+|repo|path|string|true|name of the repo|
+|index|path|integer(int64)|true|index of the pull request|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "base_branch": "string",
+  "enqueued_at": "1970-01-01T00:00:00Z",
+  "enqueuer": {
+    "active": true,
+    "avatar_url": "http://example.com",
+    "created": "1970-01-01T00:00:00Z",
+    "description": "string",
+    "email": "user@example.com",
+    "followers_count": 0,
+    "following_count": 0,
+    "full_name": "string",
+    "html_url": "http://example.com",
+    "id": 0,
+    "is_admin": true,
+    "language": "string",
+    "last_login": "1970-01-01T00:00:00Z",
+    "location": "string",
+    "login": "string",
+    "login_name": "string",
+    "prohibit_login": true,
+    "restricted": true,
+    "source_id": 0,
+    "starred_repos_count": 0,
+    "type": {},
+    "visibility": {},
+    "website": "string"
+  },
+  "head_sha": "string",
+  "jump": true,
+  "merge_group_head_ref": "string",
+  "merge_group_head_sha": "string",
+  "position": 0,
+  "pull_request_index": 0,
+  "state": "queued"
+}
+```
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="get-the-merge-queue-entry-of-a-pull-request-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|MergeQueueEntry|[MergeQueueEntry](#schemamergequeueentry)|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
+
+## Add a pull request to the merge queue of its base branch
+
+<a id="opIdrepoAddPullRequestToMergeQueue"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge-queue \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "head_commit_id": "string",
+    "jump": true
+  }'
+```
+
+`POST /repos/{owner}/{repo}/pulls/{index}/merge-queue`
+
+> Body parameter
+
+```json
+{
+  "head_commit_id": "string",
+  "jump": true
+}
+```
+
+<h3 id="add-a-pull-request-to-the-merge-queue-of-its-base-branch-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|owner|path|string|true|owner of the repo|
+|repo|path|string|true|name of the repo|
+|index|path|integer(int64)|true|index of the pull request|
+|body|body|[AddToMergeQueueOption](#schemaaddtomergequeueoption)|false|none|
+|» head_commit_id|body|string|false|Only add the pull request if its head is still this commit|
+|» jump|body|boolean|false|Put the pull request at the front of the queue, even if already queued, requires repository admin|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "base_branch": "string",
+  "enqueued_at": "1970-01-01T00:00:00Z",
+  "enqueuer": {
+    "active": true,
+    "avatar_url": "http://example.com",
+    "created": "1970-01-01T00:00:00Z",
+    "description": "string",
+    "email": "user@example.com",
+    "followers_count": 0,
+    "following_count": 0,
+    "full_name": "string",
+    "html_url": "http://example.com",
+    "id": 0,
+    "is_admin": true,
+    "language": "string",
+    "last_login": "1970-01-01T00:00:00Z",
+    "location": "string",
+    "login": "string",
+    "login_name": "string",
+    "prohibit_login": true,
+    "restricted": true,
+    "source_id": 0,
+    "starred_repos_count": 0,
+    "type": {},
+    "visibility": {},
+    "website": "string"
+  },
+  "head_sha": "string",
+  "jump": true,
+  "merge_group_head_ref": "string",
+  "merge_group_head_sha": "string",
+  "position": 0,
+  "pull_request_index": 0,
+  "state": "queued"
+}
+```
+
+> 201 Response
+
+```json
+{
+  "base_branch": "string",
+  "enqueued_at": "1970-01-01T00:00:00Z",
+  "enqueuer": {
+    "active": true,
+    "avatar_url": "http://example.com",
+    "created": "1970-01-01T00:00:00Z",
+    "description": "string",
+    "email": "user@example.com",
+    "followers_count": 0,
+    "following_count": 0,
+    "full_name": "string",
+    "html_url": "http://example.com",
+    "id": 0,
+    "is_admin": true,
+    "language": "string",
+    "last_login": "1970-01-01T00:00:00Z",
+    "location": "string",
+    "login": "string",
+    "login_name": "string",
+    "prohibit_login": true,
+    "restricted": true,
+    "source_id": 0,
+    "starred_repos_count": 0,
+    "type": {},
+    "visibility": {},
+    "website": "string"
+  },
+  "head_sha": "string",
+  "jump": true,
+  "merge_group_head_ref": "string",
+  "merge_group_head_sha": "string",
+  "position": 0,
+  "pull_request_index": 0,
+  "state": "queued"
+}
+```
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="add-a-pull-request-to-the-merge-queue-of-its-base-branch-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|MergeQueueEntry|[MergeQueueEntry](#schemamergequeueentry)|
+|201|Created|MergeQueueEntry|[MergeQueueEntry](#schemamergequeueentry)|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
+
+## Remove a pull request from the merge queue
+
+<a id="opIdrepoRemovePullRequestFromMergeQueue"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/repos/string/string/pulls/0/merge-queue \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}"
+```
+
+`DELETE /repos/{owner}/{repo}/pulls/{index}/merge-queue`
+
+<h3 id="remove-a-pull-request-from-the-merge-queue-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|owner|path|string|true|owner of the repo|
+|repo|path|string|true|name of the repo|
+|index|path|integer(int64)|true|index of the pull request|
+
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="remove-a-pull-request-from-the-merge-queue-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|APIEmpty is an empty response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50562,12 +52530,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/requested_reviewers \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-review-requests-for-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|PullReviewList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="create-review-requests-for-a-pull-request-responseschema">Response Schema</h3>
 
@@ -50576,13 +52553,6 @@ Status Code **201**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PullReview](#schemapullreview)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50599,6 +52569,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/pulls/0/requested_reviewers \
   -X DELETE \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "reviewers": [
@@ -50636,19 +52607,23 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/requested_reviewers \
 |» reviewers|body|[string]|false|none|
 |» team_reviewers|body|[string]|false|none|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="cancel-review-requests-for-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50769,12 +52744,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-all-reviews-for-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullReviewList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-all-reviews-for-a-pull-request-responseschema">Response Schema</h3>
 
@@ -50783,13 +52767,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PullReview](#schemapullreview)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -50954,19 +52931,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-review-to-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullReview|[PullReview](#schemapullreview)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51084,19 +53063,168 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-specific-review-for-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullReview|[PullReview](#schemapullreview)|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
-### Response Headers
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader
+</aside>
 
-|Status|Header|Type|Format|Description|
+## Update the body of a submitted review
+
+<a id="opIdrepoUpdatePullReview"></a>
+
+> Code samples
+
+```bash
+curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews/0 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Basic ${CREDENTIALS}" \
+  -d '{
+    "body": "string"
+  }'
+```
+
+`PUT /repos/{owner}/{repo}/pulls/{index}/reviews/{id}`
+
+> Body parameter
+
+```json
+{
+  "body": "string"
+}
+```
+
+<h3 id="update-the-body-of-a-submitted-review-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|owner|path|string|true|owner of the repo|
+|repo|path|string|true|name of the repo|
+|index|path|integer(int64)|true|index of the pull request|
+|id|path|integer(int64)|true|id of the review|
+|body|body|[UpdatePullReviewOptions](#schemaupdatepullreviewoptions)|true|none|
+|» body|body|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "body": "string",
+  "comments_count": 0,
+  "commit_id": "string",
+  "dismissed": true,
+  "html_url": "http://example.com",
+  "id": 0,
+  "official": true,
+  "pull_request_url": "http://example.com",
+  "stale": true,
+  "state": "APPROVED",
+  "submitted_at": "1970-01-01T00:00:00Z",
+  "team": {
+    "can_create_org_repo": true,
+    "description": "string",
+    "id": 0,
+    "includes_all_repositories": true,
+    "name": "string",
+    "organization": {
+      "avatar_url": "http://example.com",
+      "description": "string",
+      "email": "string",
+      "full_name": "string",
+      "id": 0,
+      "location": "string",
+      "name": "string",
+      "repo_admin_change_team_access": true,
+      "username": "string",
+      "visibility": {},
+      "website": "string"
+    },
+    "permission": "none",
+    "units": [
+      "repo.code",
+      "repo.issues",
+      "repo.ext_issues",
+      "repo.wiki",
+      "repo.pulls",
+      "repo.releases",
+      "repo.projects",
+      "repo.ext_wiki"
+    ],
+    "units_map": {
+      "repo.code": "read",
+      "repo.ext_issues": "none",
+      "repo.ext_wiki": "none",
+      "repo.issues": "write",
+      "repo.projects": "none",
+      "repo.pulls": "owner",
+      "repo.releases": "none",
+      "repo.wiki": "admin"
+    },
+    "visibility": {}
+  },
+  "updated_at": "1970-01-01T00:00:00Z",
+  "user": {
+    "active": true,
+    "avatar_url": "http://example.com",
+    "created": "1970-01-01T00:00:00Z",
+    "description": "string",
+    "email": "user@example.com",
+    "followers_count": 0,
+    "following_count": 0,
+    "full_name": "string",
+    "html_url": "http://example.com",
+    "id": 0,
+    "is_admin": true,
+    "language": "string",
+    "last_login": "1970-01-01T00:00:00Z",
+    "location": "string",
+    "login": "string",
+    "login_name": "string",
+    "prohibit_login": true,
+    "restricted": true,
+    "source_id": 0,
+    "starred_repos_count": 0,
+    "type": {},
+    "visibility": {},
+    "website": "string"
+  }
+}
+```
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+<h3 id="update-the-body-of-a-submitted-review-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|PullReview|[PullReview](#schemapullreview)|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51242,19 +53370,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="submit-a-pending-review-to-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullReview|[PullReview](#schemapullreview)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51270,6 +53400,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -51284,19 +53415,23 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews/0 \
 |index|path|integer(int64)|true|index of the pull request|
 |id|path|integer(int64)|true|id of the review|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-specific-review-from-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51400,12 +53535,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews/0/comments \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-specific-review-for-a-pull-request-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullCommentList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-a-specific-review-for-a-pull-request-1-responseschema">Response Schema</h3>
 
@@ -51414,13 +53558,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PullReviewComment](#schemapullreviewcomment)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51556,19 +53693,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews/0/dismissals \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="dismiss-a-review-for-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullReview|[PullReview](#schemapullreview)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51687,19 +53826,21 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/reviews/0/undismissals
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="cancel-to-dismiss-a-review-for-a-pull-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PullReview|[PullReview](#schemapullreview)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51715,6 +53856,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/pulls/0/update \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -51736,19 +53878,23 @@ curl https://gitea.com/api/v1/repos/string/string/pulls/0/update \
 |style|merge|
 |style|rebase|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="merge-prs-basebranch-into-headbranch-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51797,12 +53943,21 @@ curl https://gitea.com/api/v1/repos/string/string/push_mirrors \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-all-push-mirrors-of-the-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PushMirrorList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-all-push-mirrors-of-the-repository-responseschema">Response Schema</h3>
 
@@ -51811,13 +53966,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PushMirror](#schemapushmirror)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51889,19 +54037,21 @@ curl https://gitea.com/api/v1/repos/string/string/push_mirrors \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-push-mirror-to-the-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PushMirror|[PushMirror](#schemapushmirror)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51917,6 +54067,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/push_mirrors-sync \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -51929,19 +54080,23 @@ curl https://gitea.com/api/v1/repos/string/string/push_mirrors-sync \
 |owner|path|string|true|owner of the repo to sync|
 |repo|path|string|true|name of the repo to sync|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="sync-all-push-mirrored-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -51987,19 +54142,21 @@ curl https://gitea.com/api/v1/repos/string/string/push_mirrors/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-push-mirror-of-the-repository-by-remotename-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PushMirror|[PushMirror](#schemapushmirror)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52015,6 +54172,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/push_mirrors/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -52028,19 +54186,23 @@ curl https://gitea.com/api/v1/repos/string/string/push_mirrors/string \
 |repo|path|string|true|name of the repo|
 |name|path|string|true|remote name of the pushMirror|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="deletes-a-push-mirror-from-a-repository-by-remotename-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52055,6 +54217,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/raw/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -52069,19 +54232,23 @@ curl https://gitea.com/api/v1/repos/string/string/raw/string \
 |filepath|path|string|true|path of the file to get, it should be "{ref}/{filepath}". If there is no ref could be inferred, it will be treated as the default branch|
 |ref|query|string|false|The name of the commit/branch/tag. Default to the repository’s default branch|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-file-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returns raw file content.|Inline|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52176,12 +54343,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repos-releases-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ReleaseList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repos-releases-responseschema">Response Schema</h3>
 
@@ -52190,13 +54366,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Release](#schemarelease)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52320,19 +54489,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-release-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Release|[Release](#schemarelease)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52420,19 +54591,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases/latest \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="gets-the-release-set-as-latest-else-the-most-recent-non-prerelease-non-draft-release-of-a-repository-by-createdat-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Release|[Release](#schemarelease)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52521,19 +54694,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases/tags/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-release-by-tag-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Release|[Release](#schemarelease)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52549,6 +54724,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/releases/tags/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -52562,19 +54738,23 @@ curl https://gitea.com/api/v1/repos/string/string/releases/tags/string \
 |repo|path|string|true|name of the repo|
 |tag|path|string|true|tag name of the release to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-release-by-tag-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52663,19 +54843,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-release-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Release|[Release](#schemarelease)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52691,6 +54873,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/releases/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -52704,19 +54887,23 @@ curl https://gitea.com/api/v1/repos/string/string/releases/0 \
 |repo|path|string|true|name of the repo|
 |id|path|integer(int64)|true|id of the release to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-release-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52838,19 +55025,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-release-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Release|[Release](#schemarelease)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52898,12 +55087,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases/0/assets \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-releases-attachments-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|AttachmentList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-releases-attachments-responseschema">Response Schema</h3>
 
@@ -52912,13 +55110,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Attachment](#schemaattachment)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -52975,19 +55166,21 @@ attachment: string
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-release-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53034,19 +55227,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases/0/assets/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-release-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53062,6 +55257,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/releases/0/assets/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -53076,19 +55272,23 @@ curl https://gitea.com/api/v1/repos/string/string/releases/0/assets/0 \
 |id|path|integer(int64)|true|id of the release|
 |attachment_id|path|integer(int64)|true|id of the attachment to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-release-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53150,19 +55350,21 @@ curl https://gitea.com/api/v1/repos/string/string/releases/0/assets/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-release-attachment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Attachment|[Attachment](#schemaattachment)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53224,12 +55426,21 @@ curl https://gitea.com/api/v1/repos/string/string/reviewers \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="return-all-users-that-can-be-requested-to-review-in-this-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="return-all-users-that-can-be-requested-to-review-in-this-repo-responseschema">Response Schema</h3>
 
@@ -53238,13 +55449,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53370,12 +55574,21 @@ curl https://gitea.com/api/v1/repos/string/string/stargazers \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repos-stargazers-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repos-stargazers-responseschema">Response Schema</h3>
 
@@ -53384,13 +55597,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53482,12 +55688,21 @@ curl https://gitea.com/api/v1/repos/string/string/statuses/string \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-commits-statuses-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CommitStatusList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-a-commits-statuses-responseschema">Response Schema</h3>
 
@@ -53496,13 +55711,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[CommitStatus](#schemacommitstatus)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53597,19 +55805,21 @@ curl https://gitea.com/api/v1/repos/string/string/statuses/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-commit-status-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|CommitStatus|[CommitStatus](#schemacommitstatus)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53673,12 +55883,21 @@ curl https://gitea.com/api/v1/repos/string/string/subscribers \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repos-watchers-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repos-watchers-responseschema">Response Schema</h3>
 
@@ -53687,13 +55906,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53736,19 +55948,21 @@ curl https://gitea.com/api/v1/repos/string/string/subscription \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-the-current-user-is-watching-a-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WatchInfo|[WatchInfo](#schemawatchinfo)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53792,19 +56006,21 @@ curl https://gitea.com/api/v1/repos/string/string/subscription \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="watch-a-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WatchInfo|[WatchInfo](#schemawatchinfo)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53820,6 +56036,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/subscription \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -53832,19 +56049,23 @@ curl https://gitea.com/api/v1/repos/string/string/subscription \
 |owner|path|string|true|owner of the repo|
 |repo|path|string|true|name of the repo|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unwatch-a-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -53981,19 +56202,21 @@ curl https://gitea.com/api/v1/repos/string/string/tag_protections \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-tag-protections-for-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|TagProtection|[TagProtection](#schematagprotection)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54041,19 +56264,21 @@ curl https://gitea.com/api/v1/repos/string/string/tag_protections/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-specific-tag-protection-for-the-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TagProtection|[TagProtection](#schematagprotection)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54069,6 +56294,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/tag_protections/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -54082,19 +56308,23 @@ curl https://gitea.com/api/v1/repos/string/string/tag_protections/0 \
 |repo|path|string|true|name of the repo|
 |id|path|integer|true|id of protected tag|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-specific-tag-protection-for-the-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54171,19 +56401,21 @@ curl https://gitea.com/api/v1/repos/string/string/tag_protections/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-tag-protections-for-a-repository-only-fields-that-are-set-will-be-changed-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TagProtection|[TagProtection](#schematagprotection)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54234,12 +56466,21 @@ curl https://gitea.com/api/v1/repos/string/string/tags \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-tags-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TagList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repositorys-tags-responseschema">Response Schema</h3>
 
@@ -54248,13 +56489,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Tag](#schematag)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54322,19 +56556,21 @@ curl https://gitea.com/api/v1/repos/string/string/tags \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-new-git-tag-in-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Tag|[Tag](#schematag)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54382,19 +56618,21 @@ curl https://gitea.com/api/v1/repos/string/string/tags/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-the-tag-of-a-repository-by-tag-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Tag|[Tag](#schematag)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54410,6 +56648,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/tags/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -54423,19 +56662,23 @@ curl https://gitea.com/api/v1/repos/string/string/tags/string \
 |repo|path|string|true|name of the repo|
 |tag|path|string|true|name of tag to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-repositorys-tag-by-name-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54514,12 +56757,21 @@ curl https://gitea.com/api/v1/repos/string/string/teams \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repositorys-teams-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TeamList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repositorys-teams-responseschema">Response Schema</h3>
 
@@ -54528,13 +56780,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Team](#schemateam)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54612,19 +56857,21 @@ curl https://gitea.com/api/v1/repos/string/string/teams/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-team-is-assigned-to-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Team|[Team](#schemateam)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54640,6 +56887,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/teams/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -54653,19 +56901,23 @@ curl https://gitea.com/api/v1/repos/string/string/teams/string \
 |repo|path|string|true|name of the repo|
 |team|path|string|true|team name|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-team-to-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54681,6 +56933,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/teams/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -54694,19 +56947,23 @@ curl https://gitea.com/api/v1/repos/string/string/teams/string \
 |repo|path|string|true|name of the repo|
 |team|path|string|true|team name|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-team-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -54946,12 +57203,21 @@ curl https://gitea.com/api/v1/repos/string/string/times \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-repos-tracked-times-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TrackedTimeList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-repos-tracked-times-responseschema">Response Schema</h3>
 
@@ -54960,13 +57226,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[TrackedTime](#schematrackedtime)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -55206,12 +57465,21 @@ This operation is deprecated
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-users-tracked-times-in-a-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TrackedTimeList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-users-tracked-times-in-a-repo-responseschema">Response Schema</h3>
 
@@ -55220,13 +57488,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[TrackedTime](#schematrackedtime)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -55268,19 +57529,21 @@ curl https://gitea.com/api/v1/repos/string/string/topics \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-list-of-topics-that-a-repository-has-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TopicNames|[TopicName](#schematopicname)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -55297,6 +57560,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/repos/string/string/topics \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "topics": [
@@ -55326,19 +57590,23 @@ curl https://gitea.com/api/v1/repos/string/string/topics \
 |body|body|[RepoTopicOptions](#schemarepotopicoptions)|false|none|
 |» topics|body|[string]|false|list of topic names|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="replace-list-of-topics-for-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -55354,6 +57622,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/topics/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -55367,19 +57636,23 @@ curl https://gitea.com/api/v1/repos/string/string/topics/string \
 |repo|path|string|true|name of the repo|
 |topic|path|string|true|name of the topic to add|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-a-topic-to-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -55395,6 +57668,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/topics/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -55408,19 +57682,23 @@ curl https://gitea.com/api/v1/repos/string/string/topics/string \
 |repo|path|string|true|name of the repo|
 |topic|path|string|true|name of the topic to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-topic-from-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -55691,19 +57969,21 @@ curl https://gitea.com/api/v1/repos/string/string/transfer \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="transfer-a-repo-ownership-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |202|Accepted|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -55953,19 +58233,21 @@ curl https://gitea.com/api/v1/repos/string/string/transfer/accept \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="accept-a-repo-transfer-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |202|Accepted|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -56215,19 +58497,21 @@ curl https://gitea.com/api/v1/repos/string/string/transfer/reject \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reject-a-repo-transfer-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -56306,19 +58590,21 @@ curl https://gitea.com/api/v1/repos/string/string/wiki/new \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-wiki-page-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|WikiPage|[WikiPage](#schemawikipage)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -56377,19 +58663,21 @@ curl https://gitea.com/api/v1/repos/string/string/wiki/page/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-wiki-page-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WikiPage|[WikiPage](#schemawikipage)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -56405,6 +58693,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/repos/string/string/wiki/page/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -56418,19 +58707,23 @@ curl https://gitea.com/api/v1/repos/string/string/wiki/page/string \
 |repo|path|string|true|name of the repo|
 |pageName|path|string|true|name of the page|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-wiki-page-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -56510,19 +58803,21 @@ curl https://gitea.com/api/v1/repos/string/string/wiki/page/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-wiki-page-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WikiPage|[WikiPage](#schemawikipage)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -56580,12 +58875,21 @@ curl https://gitea.com/api/v1/repos/string/string/wiki/pages \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-all-wiki-pages-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WikiPageList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-all-wiki-pages-responseschema">Response Schema</h3>
 
@@ -56594,13 +58898,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[WikiPageMetaData](#schemawikipagemetadata)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -56656,19 +58953,21 @@ curl https://gitea.com/api/v1/repos/string/string/wiki/revisions/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-revisions-of-a-wiki-page-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WikiCommitList|[WikiCommitList](#schemawikicommitlist)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -56965,19 +59264,21 @@ curl https://gitea.com/api/v1/repos/string/string/generate \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-repository-using-a-template-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -57225,19 +59526,21 @@ curl https://gitea.com/api/v1/repositories/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-repository-by-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -57518,19 +59821,21 @@ Authentication is required. The default branches are searched with the code inde
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="search-the-code-of-all-repositories-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|CodeSearchResults|[CodeSearchResults](#schemacodesearchresults)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -57577,19 +59882,21 @@ curl 'https://gitea.com/api/v1/topics/search?q=string' \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="search-topics-via-keyword-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|TopicListResponse|[TopicListResponse](#schematopiclistresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -57886,19 +60193,21 @@ curl https://gitea.com/api/v1/user/actions/jobs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-workflow-jobs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowJobsList|[ActionWorkflowJobsResponse](#schemaactionworkflowjobsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -57952,19 +60261,21 @@ curl https://gitea.com/api/v1/user/actions/runners \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-user-level-runners-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RunnerList|[ActionRunnersResponse](#schemaactionrunnersresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58044,19 +60355,21 @@ curl https://gitea.com/api/v1/user/actions/runners/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-user-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Runner|[ActionRunner](#schemaactionrunner)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58072,6 +60385,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/actions/runners/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -58083,19 +60397,23 @@ curl https://gitea.com/api/v1/user/actions/runners/string \
 |---|---|---|---|---|
 |runner_id|path|string|true|id of the runner|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-user-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|runner has been deleted|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58159,19 +60477,21 @@ curl https://gitea.com/api/v1/user/actions/runners/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-user-level-runner-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Runner|[ActionRunner](#schemaactionrunner)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58744,19 +61064,21 @@ curl https://gitea.com/api/v1/user/actions/runs \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-workflow-runs-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|WorkflowRunsList|[ActionWorkflowRunsResponse](#schemaactionworkflowrunsresponse)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58773,6 +61095,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/user/actions/secrets/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "data": "string",
@@ -58800,20 +61123,24 @@ curl https://gitea.com/api/v1/user/actions/secrets/string \
 |» data|body|string|true|Data of the secret to update|
 |» description|body|string|false|Description of the secret to update|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-or-update-a-secret-value-in-a-user-scope-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|response when creating a secret|None|
 |204|No Content|response when updating a secret|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58829,6 +61156,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/actions/secrets/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -58840,19 +61168,23 @@ curl https://gitea.com/api/v1/user/actions/secrets/string \
 |---|---|---|---|---|
 |secretname|path|string|true|name of the secret|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-secret-in-a-user-scope-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|delete one secret of the user|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58896,12 +61228,21 @@ curl https://gitea.com/api/v1/user/actions/variables \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-the-user-level-list-of-variables-which-is-created-by-current-doer-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|VariableList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-the-user-level-list-of-variables-which-is-created-by-current-doer-responseschema">Response Schema</h3>
 
@@ -58910,13 +61251,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ActionVariable](#schemaactionvariable)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58957,19 +61291,21 @@ curl https://gitea.com/api/v1/user/actions/variables/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-user-level-variable-which-is-created-by-current-doer-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActionVariable|[ActionVariable](#schemaactionvariable)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -58986,6 +61322,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/user/actions/variables/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "description": "string",
@@ -59016,20 +61353,24 @@ curl https://gitea.com/api/v1/user/actions/variables/string \
 |» name|body|string|false|New name for the variable. If the field is empty, the variable name won't be updated.|
 |» value|body|string|true|Value of the variable to update|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-a-user-level-variable-which-is-created-by-current-doer-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|response when updating a variable|None|
 |204|No Content|response when updating a variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59046,6 +61387,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/user/actions/variables/string \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "description": "string",
@@ -59073,19 +61415,23 @@ curl https://gitea.com/api/v1/user/actions/variables/string \
 |» description|body|string|false|Description of the variable to create|
 |» value|body|string|true|Value of the variable to create|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-user-level-variable-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|successfully created the user-level variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59101,6 +61447,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/actions/variables/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -59112,20 +61459,24 @@ curl https://gitea.com/api/v1/user/actions/variables/string \
 |---|---|---|---|---|
 |variablename|path|string|true|name of the variable|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-user-level-variable-which-is-created-by-current-doer-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|response when deleting a variable|None|
 |204|No Content|response when deleting a variable|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59164,6 +61515,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2 \
     "client_secret": "string",
     "confidential_client": true,
     "created": "1970-01-01T00:00:00Z",
+    "enable_device_flow": true,
     "id": 0,
     "name": "string",
     "redirect_uris": [
@@ -59207,6 +61559,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2 \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "confidential_client": true,
+    "enable_device_flow": true,
     "name": "string",
     "redirect_uris": [
       "string"
@@ -59222,6 +61575,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2 \
 ```json
 {
   "confidential_client": true,
+  "enable_device_flow": true,
   "name": "string",
   "redirect_uris": [
     "string"
@@ -59236,6 +61590,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2 \
 |---|---|---|---|---|
 |body|body|[CreateOAuth2ApplicationOptions](#schemacreateoauth2applicationoptions)|true|none|
 |» confidential_client|body|boolean|false|Whether the client is confidential|
+|» enable_device_flow|body|boolean|false|Whether the client may use the device authorization flow (RFC 8628). Only public clients can.|
 |» name|body|string|false|The name of the OAuth2 application|
 |» redirect_uris|body|[string]|false|The list of allowed redirect URIs|
 |» skip_secondary_authorization|body|boolean|false|Whether to skip secondary authorization|
@@ -59250,6 +61605,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2 \
   "client_secret": "string",
   "confidential_client": true,
   "created": "1970-01-01T00:00:00Z",
+  "enable_device_flow": true,
   "id": 0,
   "name": "string",
   "redirect_uris": [
@@ -59259,19 +61615,21 @@ curl https://gitea.com/api/v1/user/applications/oauth2 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="creates-a-new-oauth2-application-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|OAuth2Application|[OAuth2Application](#schemaoauth2application)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59308,6 +61666,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2/0 \
   "client_secret": "string",
   "confidential_client": true,
   "created": "1970-01-01T00:00:00Z",
+  "enable_device_flow": true,
   "id": 0,
   "name": "string",
   "redirect_uris": [
@@ -59317,19 +61676,21 @@ curl https://gitea.com/api/v1/user/applications/oauth2/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-an-oauth2-application-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OAuth2Application|[OAuth2Application](#schemaoauth2application)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59345,6 +61706,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/applications/oauth2/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -59356,19 +61718,23 @@ curl https://gitea.com/api/v1/user/applications/oauth2/0 \
 |---|---|---|---|---|
 |id|path|integer(int64)|true|token to be deleted|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-an-oauth2-application-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59389,6 +61755,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2/0 \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "confidential_client": true,
+    "enable_device_flow": true,
     "name": "string",
     "redirect_uris": [
       "string"
@@ -59404,6 +61771,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2/0 \
 ```json
 {
   "confidential_client": true,
+  "enable_device_flow": true,
   "name": "string",
   "redirect_uris": [
     "string"
@@ -59419,6 +61787,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2/0 \
 |id|path|integer(int64)|true|application to be updated|
 |body|body|[CreateOAuth2ApplicationOptions](#schemacreateoauth2applicationoptions)|true|none|
 |» confidential_client|body|boolean|false|Whether the client is confidential|
+|» enable_device_flow|body|boolean|false|Whether the client may use the device authorization flow (RFC 8628). Only public clients can.|
 |» name|body|string|false|The name of the OAuth2 application|
 |» redirect_uris|body|[string]|false|The list of allowed redirect URIs|
 |» skip_secondary_authorization|body|boolean|false|Whether to skip secondary authorization|
@@ -59433,6 +61802,7 @@ curl https://gitea.com/api/v1/user/applications/oauth2/0 \
   "client_secret": "string",
   "confidential_client": true,
   "created": "1970-01-01T00:00:00Z",
+  "enable_device_flow": true,
   "id": 0,
   "name": "string",
   "redirect_uris": [
@@ -59442,19 +61812,21 @@ curl https://gitea.com/api/v1/user/applications/oauth2/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-an-oauth2-application-this-includes-regenerating-the-client-secret-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OAuth2Application|[OAuth2Application](#schemaoauth2application)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59612,6 +61984,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/user/blocks/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -59623,19 +61996,23 @@ curl https://gitea.com/api/v1/user/blocks/string \
 |---|---|---|---|---|
 |username|path|string|true|username of the user to check|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-a-user-is-blocked-by-the-authenticated-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59651,6 +62028,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/blocks/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -59663,19 +62041,23 @@ curl https://gitea.com/api/v1/user/blocks/string \
 |username|path|string|true|username of the user to block|
 |note|query|string|false|optional note for the block|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="block-a-user-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59691,6 +62073,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/blocks/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -59702,19 +62085,23 @@ curl https://gitea.com/api/v1/user/blocks/string \
 |---|---|---|---|---|
 |username|path|string|true|username of the user to unblock|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unblock-a-user-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59824,12 +62211,21 @@ curl https://gitea.com/api/v1/user/emails \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-email-addresses-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|EmailList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="add-email-addresses-responseschema">Response Schema</h3>
 
@@ -59838,13 +62234,6 @@ Status Code **201**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Email](#schemaemail)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -59861,6 +62250,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/user/emails \
   -X DELETE \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "emails": [
@@ -59888,19 +62278,23 @@ curl https://gitea.com/api/v1/user/emails \
 |body|body|[DeleteEmailOption](#schemadeleteemailoption)|false|none|
 |» emails|body|[string]|false|email addresses to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-email-addresses-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60063,6 +62457,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/user/following/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -60074,19 +62469,23 @@ curl https://gitea.com/api/v1/user/following/string \
 |---|---|---|---|---|
 |username|path|string|true|username of the user to check for authenticated followers|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-whether-a-user-is-followed-by-the-authenticated-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60102,6 +62501,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/following/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -60113,19 +62513,23 @@ curl https://gitea.com/api/v1/user/following/string \
 |---|---|---|---|---|
 |username|path|string|true|username of the user to follow|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="follow-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60141,6 +62545,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/following/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -60152,19 +62557,23 @@ curl https://gitea.com/api/v1/user/following/string \
 |---|---|---|---|---|
 |username|path|string|true|username of the user to unfollow|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unfollow-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60193,19 +62602,21 @@ curl https://gitea.com/api/v1/user/gpg_key_token \
 "string"
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-token-to-verify-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|APIString is a string response|Inline|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60256,19 +62667,21 @@ curl https://gitea.com/api/v1/user/gpg_key_verify \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="verify-a-gpg-key-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|GPGKey|[GPGKey](#schemagpgkey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60327,12 +62740,21 @@ curl https://gitea.com/api/v1/user/gpg_keys \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-authenticated-users-gpg-keys-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GPGKeyList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-authenticated-users-gpg-keys-responseschema">Response Schema</h3>
 
@@ -60341,13 +62763,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[GPGKey](#schemagpgkey)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60420,19 +62835,21 @@ curl https://gitea.com/api/v1/user/gpg_keys \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-gpg-key-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|GPGKey|[GPGKey](#schemagpgkey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60488,19 +62905,21 @@ curl https://gitea.com/api/v1/user/gpg_keys/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-gpg-key-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GPGKey|[GPGKey](#schemagpgkey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60516,6 +62935,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/gpg_keys/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -60527,19 +62947,23 @@ curl https://gitea.com/api/v1/user/gpg_keys/0 \
 |---|---|---|---|---|
 |id|path|integer(int64)|true|id of key to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-a-gpg-key-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -60973,12 +63397,21 @@ curl https://gitea.com/api/v1/user/keys \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-authenticated-users-public-keys-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PublicKeyList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-authenticated-users-public-keys-responseschema">Response Schema</h3>
 
@@ -60987,13 +63420,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PublicKey](#schemapublickey)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61083,19 +63509,21 @@ curl https://gitea.com/api/v1/user/keys \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-public-key-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|PublicKey|[PublicKey](#schemapublickey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61165,19 +63593,21 @@ curl https://gitea.com/api/v1/user/keys/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-public-key-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PublicKey|[PublicKey](#schemapublickey)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61193,6 +63623,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/keys/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -61204,19 +63635,23 @@ curl https://gitea.com/api/v1/user/keys/0 \
 |---|---|---|---|---|
 |id|path|integer(int64)|true|id of key to delete|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-public-key-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61421,19 +63856,21 @@ curl https://gitea.com/api/v1/user/projects \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-project-owned-by-the-authenticated-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61512,19 +63949,21 @@ curl https://gitea.com/api/v1/user/projects/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61540,6 +63979,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/projects/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -61551,19 +63991,23 @@ curl https://gitea.com/api/v1/user/projects/0 \
 |---|---|---|---|---|
 |id|path|integer(int64)|true|id of the project|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61673,19 +64117,21 @@ curl https://gitea.com/api/v1/user/projects/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Project|[Project](#schemaproject)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61758,12 +64204,21 @@ curl https://gitea.com/api/v1/user/projects/0/columns \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-projects-columns-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumnList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-projects-columns-2-responseschema">Response Schema</h3>
 
@@ -61772,13 +64227,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ProjectColumn](#schemaprojectcolumn)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61865,19 +64313,21 @@ curl https://gitea.com/api/v1/user/projects/0/columns \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-column-in-a-project-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -61894,6 +64344,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/user/projects/0/columns/move \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "column_ids": [
@@ -61924,19 +64375,23 @@ Reorders every column of the project at once. The body lists all column IDs in t
 |body|body|[MoveProjectColumnsOption](#schemamoveprojectcolumnsoption)|false|none|
 |» column_ids|body|[integer(int64)]|true|Every column ID of the project, in the desired left-to-right order|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="reorder-a-projects-columns-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62006,19 +64461,21 @@ curl https://gitea.com/api/v1/user/projects/0/columns/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-column-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62034,6 +64491,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/projects/0/columns/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -62048,19 +64506,23 @@ The default column cannot be deleted while it is still the column new issues lan
 |id|path|integer(int64)|true|id of the project|
 |column_id|path|integer(int64)|true|id of the column|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-column-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62151,19 +64613,21 @@ curl https://gitea.com/api/v1/user/projects/0/columns/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-column-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectColumn|[ProjectColumn](#schemaprojectcolumn)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62179,6 +64643,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/projects/0/columns/0/default \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -62193,19 +64658,23 @@ The default column is where newly assigned issues land.
 |id|path|integer(int64)|true|id of the project|
 |column_id|path|integer(int64)|true|id of the column|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="set-a-projects-default-column-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62434,12 +64903,21 @@ curl https://gitea.com/api/v1/user/projects/0/columns/0/issues \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-issues-in-a-project-column-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|IssueList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-issues-in-a-project-column-2-responseschema">Response Schema</h3>
 
@@ -62448,13 +64926,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Issue](#schemaissue)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62470,6 +64941,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/projects/0/columns/0/issues/0 \
   -X POST \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -62485,19 +64957,23 @@ Assigns the issue to the project if it is not a member yet, then places it in th
 |column_id|path|integer(int64)|true|id of the column|
 |issue_id|path|integer(int64)|true|global id of the issue, not the repository-local index|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="add-an-issue-to-a-project-column-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62513,6 +64989,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/projects/0/columns/0/issues/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -62526,19 +65003,23 @@ curl https://gitea.com/api/v1/user/projects/0/columns/0/issues/0 \
 |column_id|path|integer(int64)|true|id of the column|
 |issue_id|path|integer(int64)|true|global id of the issue, not the repository-local index|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="remove-an-issue-from-a-project-column-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62555,6 +65036,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 curl https://gitea.com/api/v1/user/projects/0/issues/0/move \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
     "column_id": 0,
@@ -62583,19 +65065,23 @@ curl https://gitea.com/api/v1/user/projects/0/issues/0/move \
 |» column_id|body|integer(int64)|true|Target column to move the issue into|
 |» sorting|body|integer(int64)|false|Position within the column, ascending. Omit to append. Negative values sort above<br>the rest, equal values are ordered newest first.|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="move-an-issue-between-a-projects-columns-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62658,12 +65144,21 @@ curl https://gitea.com/api/v1/user/projects/0/workflows \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-projects-workflows-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflowList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-projects-workflows-2-responseschema">Response Schema</h3>
 
@@ -62672,13 +65167,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[ProjectWorkflow](#schemaprojectworkflow)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62793,19 +65281,21 @@ curl https://gitea.com/api/v1/user/projects/0/workflows \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-project-workflow-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62865,19 +65355,21 @@ curl https://gitea.com/api/v1/user/projects/0/workflows/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-project-workflow-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -62893,6 +65385,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/projects/0/workflows/0 \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -62905,19 +65398,23 @@ curl https://gitea.com/api/v1/user/projects/0/workflows/0 \
 |id|path|integer(int64)|true|id of the project|
 |workflow_id|path|integer(int64)|true|id of the workflow|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-a-project-workflow-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -63030,19 +65527,21 @@ curl https://gitea.com/api/v1/user/projects/0/workflows/0 \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="edit-a-project-workflow-2-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectWorkflow|[ProjectWorkflow](#schemaprojectworkflow)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -63609,19 +66108,21 @@ curl https://gitea.com/api/v1/user/repos \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-a-repository-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Repository|[Repository](#schemarepository)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -63747,19 +66248,21 @@ curl https://gitea.com/api/v1/user/settings \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="update-user-settings-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserSettings|[UserSettings](#schemausersettings)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -64010,12 +66513,21 @@ curl https://gitea.com/api/v1/user/starred \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="the-repos-that-the-authenticated-user-has-starred-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepositoryList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="the-repos-that-the-authenticated-user-has-starred-responseschema">Response Schema</h3>
 
@@ -64024,13 +66536,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Repository](#schemarepository)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -64045,6 +66550,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/user/starred/string/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -64057,19 +66563,23 @@ curl https://gitea.com/api/v1/user/starred/string/string \
 |owner|path|string|true|owner of the repo|
 |repo|path|string|true|name of the repo|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="whether-the-authenticated-is-starring-the-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -64085,6 +66595,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/starred/string/string \
   -X PUT \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -64097,19 +66608,23 @@ curl https://gitea.com/api/v1/user/starred/string/string \
 |owner|path|string|true|owner of the repo to star|
 |repo|path|string|true|name of the repo to star|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="star-the-given-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -64125,6 +66640,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/user/starred/string/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -64137,19 +66653,23 @@ curl https://gitea.com/api/v1/user/starred/string/string \
 |owner|path|string|true|owner of the repo to unstar|
 |repo|path|string|true|name of the repo to unstar|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="unstar-the-given-repo-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -64949,19 +67469,21 @@ curl https://gitea.com/api/v1/users/string \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|User|[User](#schemauser)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -65298,12 +67820,21 @@ curl https://gitea.com/api/v1/users/string/activities/feeds \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-users-activity-feeds-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ActivityFeedsList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-users-activity-feeds-responseschema">Response Schema</h3>
 
@@ -65312,13 +67843,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Activity](#schemaactivity)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -65381,12 +67905,21 @@ curl https://gitea.com/api/v1/users/string/followers \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-given-users-followers-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-given-users-followers-responseschema">Response Schema</h3>
 
@@ -65395,13 +67928,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -65464,12 +67990,21 @@ curl https://gitea.com/api/v1/users/string/following \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-users-that-the-given-user-is-following-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-users-that-the-given-user-is-following-responseschema">Response Schema</h3>
 
@@ -65478,13 +68013,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[User](#schemauser)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -65499,6 +68027,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 
 ```bash
 curl https://gitea.com/api/v1/users/string/following/string \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -65511,19 +68040,23 @@ curl https://gitea.com/api/v1/users/string/following/string \
 |username|path|string|true|username of the following user|
 |target|path|string|true|username of the followed user|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="check-if-one-user-is-following-another-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -65583,12 +68116,21 @@ curl https://gitea.com/api/v1/users/string/gpg_keys \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-given-users-gpg-keys-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|GPGKeyList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-given-users-gpg-keys-responseschema">Response Schema</h3>
 
@@ -65597,13 +68139,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[GPGKey](#schemagpgkey)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -65643,12 +68178,21 @@ curl https://gitea.com/api/v1/users/string/heatmap \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="get-a-users-heatmap-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|UserHeatmapData|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="get-a-users-heatmap-responseschema">Response Schema</h3>
 
@@ -65657,13 +68201,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[UserHeatmapData](#schemauserheatmapdata)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -65738,12 +68275,21 @@ curl https://gitea.com/api/v1/users/string/keys \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-given-users-public-keys-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|PublicKeyList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-given-users-public-keys-responseschema">Response Schema</h3>
 
@@ -65752,13 +68298,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[PublicKey](#schemapublickey)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -65850,12 +68389,21 @@ curl https://gitea.com/api/v1/users/string/projects \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-a-users-projects-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|ProjectList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-a-users-projects-responseschema">Response Schema</h3>
 
@@ -65864,13 +68412,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Project](#schemaproject)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -66122,12 +68663,21 @@ curl https://gitea.com/api/v1/users/string/repos \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-repos-owned-by-the-given-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepositoryList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-repos-owned-by-the-given-user-responseschema">Response Schema</h3>
 
@@ -66136,13 +68686,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Repository](#schemarepository)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -66394,12 +68937,21 @@ curl https://gitea.com/api/v1/users/string/starred \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="the-repos-that-the-given-user-has-starred-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepositoryList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="the-repos-that-the-given-user-has-starred-responseschema">Response Schema</h3>
 
@@ -66408,13 +68960,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Repository](#schemarepository)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -66666,12 +69211,21 @@ curl https://gitea.com/api/v1/users/string/subscriptions \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-repositories-watched-by-a-user-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|RepositoryList|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-repositories-watched-by-a-user-responseschema">Response Schema</h3>
 
@@ -66680,13 +69234,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[Repository](#schemarepository)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -66735,12 +69282,21 @@ curl https://gitea.com/api/v1/users/string/tokens \
 ]
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="list-the-authenticated-users-access-tokens-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|AccessTokenList represents a list of API access token.|Inline|
-|default|Default|APIError is error format response|None|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <h3 id="list-the-authenticated-users-access-tokens-responseschema">Response Schema</h3>
 
@@ -66749,13 +69305,6 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |*anonymous*|[[AccessToken](#schemaaccesstoken)]|false|none|none|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -66840,19 +69389,21 @@ curl https://gitea.com/api/v1/users/string/tokens \
 }
 ```
 
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="create-an-access-token-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|AccessToken represents an API access token.|[AccessToken](#schemaaccesstoken)|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -66868,6 +69419,7 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 ```bash
 curl https://gitea.com/api/v1/users/string/tokens/string \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
 
@@ -66880,19 +69432,23 @@ curl https://gitea.com/api/v1/users/string/tokens/string \
 |username|path|string|true|username of the user whose token is to be deleted|
 |token|path|string|true|token to be deleted, identified by ID and if not available by name|
 
+> Example responses
+
+> default Response
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
 <h3 id="delete-an-access-token-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|APIEmpty is an empty response|None|
-|default|Default|APIError is error format response|None|
-
-### Response Headers
-
-|Status|Header|Type|Format|Description|
-|---|---|---|---|---|
-|default|message|string||none|
-|default|url|string||none|
+|default|Default|APIError is error format response|[APIError](#schemaapierror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -66900,6 +69456,29 @@ BasicAuth, Token, AccessToken, AuthorizationHeaderToken, SudoParam, SudoHeader, 
 </aside>
 
 # Schemas
+
+<h2 id="tocS_APIError">APIError</h2>
+<!-- backwards compatibility -->
+<a id="schemaapierror"></a>
+<a id="schema_APIError"></a>
+<a id="tocSapierror"></a>
+<a id="tocsapierror"></a>
+
+```json
+{
+  "message": "string",
+  "url": "http://example.com"
+}
+```
+
+APIError is an api error with a message
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|false|none|Message contains the error description|
+|url|string(uri)|false|none|URL contains the documentation URL for this error|
 
 <h2 id="tocS_AccessLevelName">AccessLevelName</h2>
 <!-- backwards compatibility -->
@@ -70045,6 +72624,29 @@ AddTimeOption options for adding time to an issue
 |time|integer(int64)|true|none|time in seconds|
 |user_name|string|false|none|username of the user who spent the time working on the issue (optional)|
 
+<h2 id="tocS_AddToMergeQueueOption">AddToMergeQueueOption</h2>
+<!-- backwards compatibility -->
+<a id="schemaaddtomergequeueoption"></a>
+<a id="schema_AddToMergeQueueOption"></a>
+<a id="tocSaddtomergequeueoption"></a>
+<a id="tocsaddtomergequeueoption"></a>
+
+```json
+{
+  "head_commit_id": "string",
+  "jump": true
+}
+```
+
+AddToMergeQueueOption options for adding a pull request to the merge queue
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|head_commit_id|string|false|none|Only add the pull request if its head is still this commit|
+|jump|boolean|false|none|Put the pull request at the front of the queue, even if already queued, requires repository admin|
+
 <h2 id="tocS_AnnotatedTag">AnnotatedTag</h2>
 <!-- backwards compatibility -->
 <a id="schemaannotatedtag"></a>
@@ -70262,6 +72864,7 @@ Badge represents a user badge
       "string"
     ],
     "timestamp": "1970-01-01T00:00:00Z",
+    "tree_id": "string",
     "url": "http://example.com",
     "verification": {
       "payload": "string",
@@ -70357,6 +72960,15 @@ Branch represents a repository branch
     "string"
   ],
   "ignore_stale_approvals": true,
+  "merge_queue": {
+    "check_response_timeout_minutes": 0,
+    "grouping_strategy": {},
+    "max_entries_to_build": 0,
+    "max_entries_to_merge": 0,
+    "merge_method": {},
+    "min_entries_to_merge": 0,
+    "min_entries_to_merge_wait_minutes": 0
+  },
   "merge_whitelist_teams": [
     "string"
   ],
@@ -70372,6 +72984,7 @@ Branch represents a repository branch
   "push_whitelist_usernames": [
     "string"
   ],
+  "require_merge_queue": true,
   "require_signed_commits": true,
   "required_approvals": 0,
   "rule_name": "string",
@@ -70417,6 +73030,7 @@ BranchProtection represents a branch protection for a repository
 |force_push_allowlist_teams|[string]|false|none|none|
 |force_push_allowlist_usernames|[string]|false|none|none|
 |ignore_stale_approvals|boolean|false|none|none|
+|merge_queue|[BranchProtectionMergeQueue](#schemabranchprotectionmergequeue)|false|none|BranchProtectionMergeQueue holds the merge queue settings of a branch protection|
 |merge_whitelist_teams|[string]|false|none|none|
 |merge_whitelist_usernames|[string]|false|none|none|
 |priority|integer(int64)|false|none|Priority is the priority of this branch protection rule|
@@ -70424,12 +73038,79 @@ BranchProtection represents a branch protection for a repository
 |push_whitelist_deploy_keys|boolean|false|none|none|
 |push_whitelist_teams|[string]|false|none|none|
 |push_whitelist_usernames|[string]|false|none|none|
+|require_merge_queue|boolean|false|none|none|
 |require_signed_commits|boolean|false|none|none|
 |required_approvals|integer(int64)|false|none|none|
 |rule_name|string|false|none|RuleName is the name of the branch protection rule|
 |status_check_contexts|[string]|false|none|none|
 |unprotected_file_patterns|string|false|none|none|
 |updated_at|string(date-time)|false|none|none|
+
+<h2 id="tocS_BranchProtectionMergeQueue">BranchProtectionMergeQueue</h2>
+<!-- backwards compatibility -->
+<a id="schemabranchprotectionmergequeue"></a>
+<a id="schema_BranchProtectionMergeQueue"></a>
+<a id="tocSbranchprotectionmergequeue"></a>
+<a id="tocsbranchprotectionmergequeue"></a>
+
+```json
+{
+  "check_response_timeout_minutes": 0,
+  "grouping_strategy": {},
+  "max_entries_to_build": 0,
+  "max_entries_to_merge": 0,
+  "merge_method": {},
+  "min_entries_to_merge": 0,
+  "min_entries_to_merge_wait_minutes": 0
+}
+```
+
+BranchProtectionMergeQueue holds the merge queue settings of a branch protection
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|check_response_timeout_minutes|integer(int64)|false|none|Minutes after which required checks that did not report count as failed|
+|grouping_strategy|object|false|none|ALLGREEN requires every entry to pass, HEADGREEN only the last entry of a group|
+|max_entries_to_build|integer(int64)|false|none|Maximum number of queue entries built and tested at the same time, 0 pauses new builds|
+|max_entries_to_merge|integer(int64)|false|none|Maximum number of pull requests merged together|
+|merge_method|object|false|none|merge, rebase, rebase-merge or squash|
+|min_entries_to_merge|integer(int64)|false|none|Minimum number of pull requests merged together|
+|min_entries_to_merge_wait_minutes|integer(int64)|false|none|Minutes to wait for the minimum group size before merging anyway|
+
+<h2 id="tocS_BranchProtectionMergeQueueOption">BranchProtectionMergeQueueOption</h2>
+<!-- backwards compatibility -->
+<a id="schemabranchprotectionmergequeueoption"></a>
+<a id="schema_BranchProtectionMergeQueueOption"></a>
+<a id="tocSbranchprotectionmergequeueoption"></a>
+<a id="tocsbranchprotectionmergequeueoption"></a>
+
+```json
+{
+  "check_response_timeout_minutes": 0,
+  "grouping_strategy": {},
+  "max_entries_to_build": 0,
+  "max_entries_to_merge": 0,
+  "merge_method": {},
+  "min_entries_to_merge": 0,
+  "min_entries_to_merge_wait_minutes": 0
+}
+```
+
+BranchProtectionMergeQueueOption sets merge queue settings of a branch protection, unset fields are kept
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|check_response_timeout_minutes|integer(int64)|false|none|Minutes after which required checks that did not report count as failed|
+|grouping_strategy|object|false|none|ALLGREEN requires every entry to pass, HEADGREEN only the last entry of a group|
+|max_entries_to_build|integer(int64)|false|none|Maximum number of queue entries built and tested at the same time, 0 pauses new builds|
+|max_entries_to_merge|integer(int64)|false|none|Maximum number of pull requests merged together|
+|merge_method|object|false|none|merge, rebase, rebase-merge or squash|
+|min_entries_to_merge|integer(int64)|false|none|Minimum number of pull requests merged together|
+|min_entries_to_merge_wait_minutes|integer(int64)|false|none|Minutes to wait for the minimum group size before merging anyway|
 
 <h2 id="tocS_ChangeFileOperation">ChangeFileOperation</h2>
 <!-- backwards compatibility -->
@@ -71926,6 +74607,110 @@ CommitStatus holds a single status of a single Commit
       "url": "http://example.com"
     }
   ],
+  "merge_base_commit": {
+    "author": {
+      "active": true,
+      "avatar_url": "http://example.com",
+      "created": "1970-01-01T00:00:00Z",
+      "description": "string",
+      "email": "user@example.com",
+      "followers_count": 0,
+      "following_count": 0,
+      "full_name": "string",
+      "html_url": "http://example.com",
+      "id": 0,
+      "is_admin": true,
+      "language": "string",
+      "last_login": "1970-01-01T00:00:00Z",
+      "location": "string",
+      "login": "string",
+      "login_name": "string",
+      "prohibit_login": true,
+      "restricted": true,
+      "source_id": 0,
+      "starred_repos_count": 0,
+      "type": {},
+      "visibility": {},
+      "website": "string"
+    },
+    "commit": {
+      "author": {
+        "date": "string",
+        "email": "user@example.com",
+        "name": "string"
+      },
+      "committer": {
+        "date": "string",
+        "email": "user@example.com",
+        "name": "string"
+      },
+      "message": "string",
+      "tree": {
+        "created": "1970-01-01T00:00:00Z",
+        "sha": "string",
+        "url": "http://example.com"
+      },
+      "url": "http://example.com",
+      "verification": {
+        "payload": "string",
+        "reason": "string",
+        "signature": "string",
+        "signer": {
+          "email": "user@example.com",
+          "name": "string",
+          "username": "string"
+        },
+        "verified": true
+      }
+    },
+    "committer": {
+      "active": true,
+      "avatar_url": "http://example.com",
+      "created": "1970-01-01T00:00:00Z",
+      "description": "string",
+      "email": "user@example.com",
+      "followers_count": 0,
+      "following_count": 0,
+      "full_name": "string",
+      "html_url": "http://example.com",
+      "id": 0,
+      "is_admin": true,
+      "language": "string",
+      "last_login": "1970-01-01T00:00:00Z",
+      "location": "string",
+      "login": "string",
+      "login_name": "string",
+      "prohibit_login": true,
+      "restricted": true,
+      "source_id": 0,
+      "starred_repos_count": 0,
+      "type": {},
+      "visibility": {},
+      "website": "string"
+    },
+    "created": "1970-01-01T00:00:00Z",
+    "files": [
+      {
+        "filename": "string",
+        "status": "string"
+      }
+    ],
+    "html_url": "http://example.com",
+    "parents": [
+      {
+        "created": "1970-01-01T00:00:00Z",
+        "sha": "string",
+        "url": "http://example.com"
+      }
+    ],
+    "sha": "string",
+    "stats": {
+      "additions": 0,
+      "deletions": 0,
+      "total": 0
+    },
+    "url": "http://example.com"
+  },
   "total_commits": 0
 }
 ```
@@ -71935,6 +74720,7 @@ CommitStatus holds a single status of a single Commit
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |commits|[[Commit](#schemacommit)]|false|none|none|
+|merge_base_commit|[Commit](#schemacommit)|false|none|none|
 |total_commits|integer(int64)|false|none|none|
 
 <h2 id="tocS_ContentsExtResponse">ContentsExtResponse</h2>
@@ -72189,6 +74975,15 @@ CreateActionWorkflowDispatch represents the payload for triggering a workflow di
     "string"
   ],
   "ignore_stale_approvals": true,
+  "merge_queue": {
+    "check_response_timeout_minutes": 0,
+    "grouping_strategy": {},
+    "max_entries_to_build": 0,
+    "max_entries_to_merge": 0,
+    "merge_method": {},
+    "min_entries_to_merge": 0,
+    "min_entries_to_merge_wait_minutes": 0
+  },
   "merge_whitelist_teams": [
     "string"
   ],
@@ -72204,6 +74999,7 @@ CreateActionWorkflowDispatch represents the payload for triggering a workflow di
   "push_whitelist_usernames": [
     "string"
   ],
+  "require_merge_queue": true,
   "require_signed_commits": true,
   "required_approvals": 0,
   "rule_name": "string",
@@ -72247,6 +75043,7 @@ CreateBranchProtectionOption options for creating a branch protection
 |force_push_allowlist_teams|[string]|false|none|none|
 |force_push_allowlist_usernames|[string]|false|none|none|
 |ignore_stale_approvals|boolean|false|none|none|
+|merge_queue|[BranchProtectionMergeQueueOption](#schemabranchprotectionmergequeueoption)|false|none|BranchProtectionMergeQueueOption sets merge queue settings of a branch protection, unset fields are kept|
 |merge_whitelist_teams|[string]|false|none|none|
 |merge_whitelist_usernames|[string]|false|none|none|
 |priority|integer(int64)|false|none|none|
@@ -72254,6 +75051,7 @@ CreateBranchProtectionOption options for creating a branch protection
 |push_whitelist_deploy_keys|boolean|false|none|none|
 |push_whitelist_teams|[string]|false|none|none|
 |push_whitelist_usernames|[string]|false|none|none|
+|require_merge_queue|boolean|false|none|none|
 |require_signed_commits|boolean|false|none|none|
 |required_approvals|integer(int64)|false|none|none|
 |rule_name|string|false|none|none|
@@ -72653,6 +75451,7 @@ CreateMilestoneOption options for creating a milestone
 ```json
 {
   "confidential_client": true,
+  "enable_device_flow": true,
   "name": "string",
   "redirect_uris": [
     "string"
@@ -72668,6 +75467,7 @@ CreateOAuth2ApplicationOptions holds options to create an oauth2 application
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |confidential_client|boolean|false|none|Whether the client is confidential|
+|enable_device_flow|boolean|false|none|Whether the client may use the device authorization flow (RFC 8628). Only public clients can.|
 |name|string|false|none|The name of the OAuth2 application|
 |redirect_uris|[string]|false|none|The list of allowed redirect URIs|
 |skip_secondary_authorization|boolean|false|none|Whether to skip secondary authorization|
@@ -73813,6 +76613,15 @@ EditAttachmentOptions options for editing attachments
     "string"
   ],
   "ignore_stale_approvals": true,
+  "merge_queue": {
+    "check_response_timeout_minutes": 0,
+    "grouping_strategy": {},
+    "max_entries_to_build": 0,
+    "max_entries_to_merge": 0,
+    "merge_method": {},
+    "min_entries_to_merge": 0,
+    "min_entries_to_merge_wait_minutes": 0
+  },
   "merge_whitelist_teams": [
     "string"
   ],
@@ -73828,6 +76637,7 @@ EditAttachmentOptions options for editing attachments
   "push_whitelist_usernames": [
     "string"
   ],
+  "require_merge_queue": true,
   "require_signed_commits": true,
   "required_approvals": 0,
   "status_check_contexts": [
@@ -73869,6 +76679,7 @@ EditBranchProtectionOption options for editing a branch protection
 |force_push_allowlist_teams|[string]|false|none|none|
 |force_push_allowlist_usernames|[string]|false|none|none|
 |ignore_stale_approvals|boolean|false|none|none|
+|merge_queue|[BranchProtectionMergeQueueOption](#schemabranchprotectionmergequeueoption)|false|none|BranchProtectionMergeQueueOption sets merge queue settings of a branch protection, unset fields are kept|
 |merge_whitelist_teams|[string]|false|none|none|
 |merge_whitelist_usernames|[string]|false|none|none|
 |priority|integer(int64)|false|none|none|
@@ -73876,6 +76687,7 @@ EditBranchProtectionOption options for editing a branch protection
 |push_whitelist_deploy_keys|boolean|false|none|none|
 |push_whitelist_teams|[string]|false|none|none|
 |push_whitelist_usernames|[string]|false|none|none|
+|require_merge_queue|boolean|false|none|none|
 |require_signed_commits|boolean|false|none|none|
 |required_approvals|integer(int64)|false|none|none|
 |status_check_contexts|[string]|false|none|none|
@@ -76373,7 +79185,7 @@ MergePullRequestForm form for merging Pull Request
 |merge_commit_id|string|false|none|none|
 |merge_message_field|string|false|none|none|
 |merge_title_field|string|false|none|none|
-|merge_when_checks_succeed|boolean|false|none|none|
+|merge_when_checks_succeed|boolean|false|none|Merge once branch protection requirements like required status checks and approvals are met. Other checks are not awaited.|
 
 #### Enumerated Values
 
@@ -76385,6 +79197,100 @@ MergePullRequestForm form for merging Pull Request
 |do|squash|
 |do|fast-forward-only|
 |do|manually-merged|
+
+<h2 id="tocS_MergeQueueEntry">MergeQueueEntry</h2>
+<!-- backwards compatibility -->
+<a id="schemamergequeueentry"></a>
+<a id="schema_MergeQueueEntry"></a>
+<a id="tocSmergequeueentry"></a>
+<a id="tocsmergequeueentry"></a>
+
+```json
+{
+  "base_branch": "string",
+  "enqueued_at": "1970-01-01T00:00:00Z",
+  "enqueuer": {
+    "active": true,
+    "avatar_url": "http://example.com",
+    "created": "1970-01-01T00:00:00Z",
+    "description": "string",
+    "email": "user@example.com",
+    "followers_count": 0,
+    "following_count": 0,
+    "full_name": "string",
+    "html_url": "http://example.com",
+    "id": 0,
+    "is_admin": true,
+    "language": "string",
+    "last_login": "1970-01-01T00:00:00Z",
+    "location": "string",
+    "login": "string",
+    "login_name": "string",
+    "prohibit_login": true,
+    "restricted": true,
+    "source_id": 0,
+    "starred_repos_count": 0,
+    "type": {},
+    "visibility": {},
+    "website": "string"
+  },
+  "head_sha": "string",
+  "jump": true,
+  "merge_group_head_ref": "string",
+  "merge_group_head_sha": "string",
+  "position": 0,
+  "pull_request_index": 0,
+  "state": "queued"
+}
+```
+
+MergeQueueEntry is a pull request waiting in a merge queue
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|base_branch|string|false|none|Branch the pull request merges into|
+|enqueued_at|string(date-time)|false|none|none|
+|enqueuer|[User](#schemauser)|false|none|User represents a user|
+|head_sha|string|false|none|Head commit of the pull request when it was added|
+|jump|boolean|false|none|Whether the pull request jumped to the front of the queue|
+|merge_group_head_ref|string|false|none|Ref of the queue commit, empty until it is built|
+|merge_group_head_sha|string|false|none|Queue commit testing the pull request, empty until it is built|
+|position|integer(int64)|false|none|Position in the queue, starting at 1|
+|pull_request_index|integer(int64)|false|none|Index of the pull request|
+|state|string|false|none|queued, awaiting_checks, mergeable or unmergeable|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|state|queued|
+|state|awaiting_checks|
+|state|mergeable|
+|state|unmergeable|
+
+<h2 id="tocS_MergeQueueGroupingStrategy">MergeQueueGroupingStrategy</h2>
+<!-- backwards compatibility -->
+<a id="schemamergequeuegroupingstrategy"></a>
+<a id="schema_MergeQueueGroupingStrategy"></a>
+<a id="tocSmergequeuegroupingstrategy"></a>
+<a id="tocsmergequeuegroupingstrategy"></a>
+
+```json
+"ALLGREEN"
+```
+
+<h2 id="tocS_MergeQueueMergeMethod">MergeQueueMergeMethod</h2>
+<!-- backwards compatibility -->
+<a id="schemamergequeuemergemethod"></a>
+<a id="schema_MergeQueueMergeMethod"></a>
+<a id="tocSmergequeuemergemethod"></a>
+<a id="tocsmergequeuemergemethod"></a>
+
+```json
+"merge"
+```
 
 <h2 id="tocS_MergeUpstreamRequest">MergeUpstreamRequest</h2>
 <!-- backwards compatibility -->
@@ -77074,6 +79980,7 @@ NotificationThread expose Notification on API
   "client_secret": "string",
   "confidential_client": true,
   "created": "1970-01-01T00:00:00Z",
+  "enable_device_flow": true,
   "id": 0,
   "name": "string",
   "redirect_uris": [
@@ -77091,6 +79998,7 @@ NotificationThread expose Notification on API
 |client_secret|string|false|none|The client secret of the OAuth2 application|
 |confidential_client|boolean|false|none|Whether the client is confidential|
 |created|string(date-time)|false|none|The timestamp when the application was created|
+|enable_device_flow|boolean|false|none|Whether the client may use the device authorization flow (RFC 8628)|
 |id|integer(int64)|false|none|The unique identifier of the OAuth2 application|
 |name|string|false|none|The name of the OAuth2 application|
 |redirect_uris|[string]|false|none|The list of allowed redirect URIs|
@@ -77786,6 +80694,7 @@ PackageFile represents a package file
     "string"
   ],
   "timestamp": "1970-01-01T00:00:00Z",
+  "tree_id": "string",
   "url": "http://example.com",
   "verification": {
     "payload": "string",
@@ -77815,6 +80724,7 @@ PayloadCommit represents a commit
 |modified|[string]|false|none|List of files modified in this commit|
 |removed|[string]|false|none|List of files removed in this commit|
 |timestamp|string(date-time)|false|none|The timestamp when the commit was made|
+|tree_id|string|false|none|none|
 |url|string(uri)|false|none|The URL to view this commit|
 |verification|[PayloadCommitVerification](#schemapayloadcommitverification)|false|none|PayloadCommitVerification represents the GPG verification of a commit|
 
@@ -82284,6 +85194,27 @@ Note: `author` and `committer` are optional (if only one is given, it will be us
 |new_branch|string|false|none|new_branch (optional) will make a new branch from base branch for the changes. If not supplied, the changes will be committed to the base branch|
 |sha|string|false|none|the blob ID (SHA) for the file that already exists to update, or leave it empty to create a new file|
 |signoff|boolean|false|none|Add a Signed-off-by trailer by the committer at the end of the commit log message.|
+
+<h2 id="tocS_UpdatePullReviewOptions">UpdatePullReviewOptions</h2>
+<!-- backwards compatibility -->
+<a id="schemaupdatepullreviewoptions"></a>
+<a id="schema_UpdatePullReviewOptions"></a>
+<a id="tocSupdatepullreviewoptions"></a>
+<a id="tocsupdatepullreviewoptions"></a>
+
+```json
+{
+  "body": "string"
+}
+```
+
+UpdatePullReviewOptions are options to update the body of a submitted pull request review
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|body|string|true|none|none|
 
 <h2 id="tocS_UpdateRepoAvatarOption">UpdateRepoAvatarOption</h2>
 <!-- backwards compatibility -->

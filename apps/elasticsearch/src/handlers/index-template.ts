@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteIndexTemplateNameRoute,
   getIndexTemplateNameRoute,
-  getIndexTemplateRoute,
-  headIndexTemplateNameRoute,
-  postIndexTemplateNameRoute,
-  postIndexTemplateSimulateIndexNameRoute,
-  postIndexTemplateSimulateNameRoute,
-  postIndexTemplateSimulateRoute,
   putIndexTemplateNameRoute,
+  postIndexTemplateNameRoute,
+  deleteIndexTemplateNameRoute,
+  headIndexTemplateNameRoute,
+  getIndexTemplateRoute,
+  postIndexTemplateSimulateIndexNameRoute,
+  postIndexTemplateSimulateRoute,
+  postIndexTemplateSimulateNameRoute,
 } from '../routes'
 
 export const getIndexTemplateNameRouteHandler: RouteHandler<

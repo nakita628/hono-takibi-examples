@@ -1753,7 +1753,7 @@ const AuthenticatorEmailStageSchema = z
       .string()
       .exactOptional()
       .openapi({
-        description: 'Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).',
+        description: 'Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).',
       }),
     template: z.string().exactOptional(),
   })
@@ -1804,7 +1804,7 @@ const AuthenticatorEmailStageRequestSchema = z
       .min(1)
       .exactOptional()
       .openapi({
-        description: 'Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).',
+        description: 'Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).',
       }),
     template: z.string().min(1).exactOptional(),
   })
@@ -4673,7 +4673,7 @@ const EmailStageSchema = z
       .string()
       .exactOptional()
       .openapi({
-        description: 'Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).',
+        description: 'Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).',
       }),
     subject: z.string().exactOptional(),
     template: z.string().exactOptional(),
@@ -4727,7 +4727,7 @@ const EmailStageRequestSchema = z
       .min(1)
       .exactOptional()
       .openapi({
-        description: 'Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).',
+        description: 'Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).',
       }),
     subject: z.string().min(1).exactOptional(),
     template: z.string().min(1).exactOptional(),
@@ -8976,7 +8976,7 @@ const NotificationRuleSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.',
+          'Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.',
       }),
     severity: SeverityEnumSchema.exactOptional().openapi({
       description: 'Controls which severity level the created notifications will have.',
@@ -9012,7 +9012,7 @@ const NotificationRuleRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.',
+          'Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.',
       }),
     severity: SeverityEnumSchema.exactOptional().openapi({
       description: 'Controls which severity level the created notifications will have.',
@@ -15259,7 +15259,7 @@ const PatchedAuthenticatorEmailStageRequestSchema = z
       .min(1)
       .exactOptional()
       .openapi({
-        description: 'Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).',
+        description: 'Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).',
       }),
     template: z.string().min(1).exactOptional(),
   })
@@ -15722,7 +15722,7 @@ const PatchedEmailStageRequestSchema = z
       .min(1)
       .exactOptional()
       .openapi({
-        description: 'Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).',
+        description: 'Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).',
       }),
     subject: z.string().min(1).exactOptional(),
     template: z.string().min(1).exactOptional(),
@@ -16772,7 +16772,7 @@ const PatchedNotificationRuleRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.',
+          'Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.',
       }),
     severity: SeverityEnumSchema.exactOptional().openapi({
       description: 'Controls which severity level the created notifications will have.',
@@ -18347,7 +18347,7 @@ const PatchedSettingsRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).',
+          'Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).',
       }),
     reputation_lower_limit: z
       .int()
@@ -20209,7 +20209,7 @@ const SettingsSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).',
+          'Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).',
       }),
     reputation_lower_limit: z
       .int()
@@ -20338,7 +20338,7 @@ const SettingsRequestSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).',
+          'Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).',
       }),
     reputation_lower_limit: z
       .int()
@@ -31914,7 +31914,7 @@ export const getEventsEventsStatsIndexRoute = createRoute({
             in: 'query',
             name: 'count_steps',
             schema: { type: 'array', items: { type: 'string', minLength: 1 } },
-            description: "Timedelta, format of 'weeks=3;days=2;hours=3,seconds=2'",
+            description: "Timedelta, format of 'weeks=3;days=2;hours=3;seconds=2'",
             required: true,
           },
         }),

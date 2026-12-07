@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteQueryHistoryQueryHistoryUidRoute,
-  deleteQueryHistoryStarQueryHistoryUidRoute,
   getQueryHistoryRoute,
-  patchQueryHistoryQueryHistoryUidRoute,
   postQueryHistoryRoute,
+  deleteQueryHistoryStarQueryHistoryUidRoute,
   postQueryHistoryStarQueryHistoryUidRoute,
+  deleteQueryHistoryQueryHistoryUidRoute,
+  patchQueryHistoryQueryHistoryUidRoute,
 } from '../routes'
 
 export const getQueryHistoryRouteHandler: RouteHandler<typeof getQueryHistoryRoute> = async (c) => {

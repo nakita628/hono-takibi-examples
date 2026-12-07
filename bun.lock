@@ -576,6 +576,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/apigee-registry": {
+      "name": "@apps/apigee-registry",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/apis-guru-misc": {
       "name": "@apps/apis-guru-misc",
       "dependencies": {
@@ -1747,6 +1777,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/conjur": {
+      "name": "@apps/conjur",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/consul-terraform-sync": {
       "name": "@apps/consul-terraform-sync",
       "dependencies": {
@@ -2653,7 +2713,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -2737,6 +2797,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/forem": {
+      "name": "@apps/forem",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/freee": {
       "name": "@apps/freee",
       "dependencies": {
@@ -2774,7 +2864,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -2984,7 +3074,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -3164,7 +3254,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
-        "@tanstack/angular-query-experimental": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
         "@tanstack/solid-query": "catalog:",
@@ -9243,7 +9333,7 @@
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "hono": "^4.13.13",
-    "hono-takibi": "^0.35.24",
+    "hono-takibi": "^0.35.25",
     "preact": "^11.2.0",
     "react": "^19.3.1",
     "rxjs": "^7.8.2",
@@ -9304,6 +9394,8 @@
     "@apps/apideck": ["@apps/apideck@workspace:apps/apideck"],
 
     "@apps/apify": ["@apps/apify@workspace:apps/apify"],
+
+    "@apps/apigee-registry": ["@apps/apigee-registry@workspace:apps/apigee-registry"],
 
     "@apps/apis-guru-misc": ["@apps/apis-guru-misc@workspace:apps/apis-guru-misc"],
 
@@ -9383,6 +9475,8 @@
 
     "@apps/congress-gov": ["@apps/congress-gov@workspace:apps/congress-gov"],
 
+    "@apps/conjur": ["@apps/conjur@workspace:apps/conjur"],
+
     "@apps/consul-terraform-sync": ["@apps/consul-terraform-sync@workspace:apps/consul-terraform-sync"],
 
     "@apps/coolify": ["@apps/coolify@workspace:apps/coolify"],
@@ -9448,6 +9542,8 @@
     "@apps/fluss-gateway": ["@apps/fluss-gateway@workspace:apps/fluss-gateway"],
 
     "@apps/fly-machines": ["@apps/fly-machines@workspace:apps/fly-machines"],
+
+    "@apps/forem": ["@apps/forem@workspace:apps/forem"],
 
     "@apps/freee": ["@apps/freee@workspace:apps/freee"],
 
@@ -10223,7 +10319,7 @@
 
     "hono": ["hono@4.13.14", "", {}, "sha512-yhRLQ21U6qa9Hsu2N7Qcbh8tE+WKEcoErjIo56LeSGiGXGp9sA7UpE86Ui9uexb61KakiGwuHMn2QdV7w6i6kQ=="],
 
-    "hono-takibi": ["hono-takibi@0.35.24", "", { "dependencies": { "@apidevtools/swagger-parser": "^13.1.0", "@effect/platform-node": "4.1.5", "@typespec/compiler": "^1.17.0", "@typespec/openapi3": "^1.17.0", "effect": "4.1.5", "oxc-parser": "^0.158.0", "oxfmt": "^0.78.0" }, "bin": { "hono-takibi": "dist/cli.js" } }, "sha512-pwb/QPubNS6DnuETGeJ4N/xVoJ88cGci4FnNJaTfHr+AGg5MmaAP+ReJtlxKJXxCcbQoGWazwszfRc0sqy9apg=="],
+    "hono-takibi": ["hono-takibi@0.35.25", "", { "dependencies": { "@apidevtools/swagger-parser": "^13.1.0", "@effect/platform-node": "4.1.5", "@typespec/compiler": "^1.17.0", "@typespec/openapi3": "^1.17.0", "effect": "4.1.5", "oxc-parser": "^0.158.0", "oxfmt": "^0.78.0" }, "bin": { "hono-takibi": "dist/cli.js" } }, "sha512-hcVJx7fieMGEVfNiVQBAGK3KA0RivJ0YFpS3aJfX/06ef0qgXiT9DFQT3QUrR2kLnZWryOFN2Y8Mvd/aHe7CIg=="],
 
     "is-reference": ["is-reference@3.0.3", "", { "dependencies": { "@types/estree": "^1.0.6" } }, "sha512-ixkJoqQvAP88E6wLydLGGqCJsrFUnqoH6HnaczB8XmDH1oaWU+xxdptvikTgaEhtZ53Ky6YXiBuUI2WXLMCwjw=="],
 

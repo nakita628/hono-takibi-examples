@@ -1296,6 +1296,15 @@ export async function getV1WorkspaceGroupsSearch(
   return await parseResponse(client.v1.workspace.groups.search.$get(args, options))
 }
 
+export async function putV1WorkspaceGroupsGroupIdUsageLimit(
+  args: InferRequestType<(typeof client.v1.workspace.groups)[':group_id']['usage-limit']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.workspace.groups[':group_id']['usage-limit'].$put(args, options),
+  )
+}
+
 export async function postV1WorkspaceGroupsGroupIdMembersRemove(
   args: InferRequestType<
     (typeof client.v1.workspace.groups)[':group_id']['members']['remove']['$post']
@@ -1347,6 +1356,15 @@ export async function postV1WorkspaceMembers(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v1.workspace.members.$post(args, options))
+}
+
+export async function getV1WorkspaceMembersUserIdUsageLimit(
+  args: InferRequestType<(typeof client.v1.workspace.members)[':user_id']['usage-limit']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.workspace.members[':user_id']['usage-limit'].$get(args, options),
+  )
 }
 
 export async function putV1WorkspaceMembersUserIdUsageLimit(
@@ -1992,6 +2010,89 @@ export async function patchV1ConvaiTagsTagId(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v1.convai.tags[':tag_id'].$patch(args, options))
+}
+
+export async function getV1ConvaiAgentsAgentIdIssues(
+  args: InferRequestType<(typeof client.v1.convai.agents)[':agent_id']['issues']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.agents[':agent_id'].issues.$get(args, options))
+}
+
+export async function postV1ConvaiAgentsAgentIdIssues(
+  args: InferRequestType<(typeof client.v1.convai.agents)[':agent_id']['issues']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.agents[':agent_id'].issues.$post(args, options))
+}
+
+export async function getV1ConvaiIssues(
+  args: InferRequestType<typeof client.v1.convai.issues.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.issues.$get(args, options))
+}
+
+export async function postV1ConvaiIssues(
+  args: InferRequestType<typeof client.v1.convai.issues.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.issues.$post(args, options))
+}
+
+export async function getV1ConvaiAgentsAgentIdIssuesAssignableUsers(
+  args: InferRequestType<
+    (typeof client.v1.convai.agents)[':agent_id']['issues']['assignable-users']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai.agents[':agent_id'].issues['assignable-users'].$get(args, options),
+  )
+}
+
+export async function getV1ConvaiIssuesIssueId(
+  args: InferRequestType<(typeof client.v1.convai.issues)[':issue_id']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.issues[':issue_id'].$get(args, options))
+}
+
+export async function deleteV1ConvaiIssuesIssueId(
+  args: InferRequestType<(typeof client.v1.convai.issues)[':issue_id']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.issues[':issue_id'].$delete(args, options))
+}
+
+export async function patchV1ConvaiIssuesIssueId(
+  args: InferRequestType<(typeof client.v1.convai.issues)[':issue_id']['$patch']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.issues[':issue_id'].$patch(args, options))
+}
+
+export async function postV1ConvaiIssuesIssueIdComments(
+  args: InferRequestType<(typeof client.v1.convai.issues)[':issue_id']['comments']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.issues[':issue_id'].comments.$post(args, options))
+}
+
+export async function postV1ConvaiIssuesIssueIdMerge(
+  args: InferRequestType<(typeof client.v1.convai.issues)[':issue_id']['merge']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.convai.issues[':issue_id'].merge.$post(args, options))
+}
+
+export async function postV1ConvaiIssuesIssueIdTurnComments(
+  args: InferRequestType<(typeof client.v1.convai.issues)[':issue_id']['turn-comments']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.convai.issues[':issue_id']['turn-comments'].$post(args, options),
+  )
 }
 
 export async function getV1ConvaiAgentsAgentIdTriageTickets(
@@ -5002,6 +5103,70 @@ export async function postV1ReceptionResellerWorkspacesWorkspaceIdCompleteOnboar
   )
 }
 
+export async function getV1ReceptionResellerWorkspacesWorkspaceIdTeam(
+  args: InferRequestType<
+    (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['team']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.reception.reseller.workspaces[':workspace_id'].team.$get(args, options),
+  )
+}
+
+export async function postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvites(
+  args: InferRequestType<
+    (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['team']['invites']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.reception.reseller.workspaces[':workspace_id'].team.invites.$post(args, options),
+  )
+}
+
+export async function postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResend(
+  args: InferRequestType<
+    (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['team']['invites']['resend']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.reception.reseller.workspaces[':workspace_id'].team.invites.resend.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevoke(
+  args: InferRequestType<
+    (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['team']['invites']['revoke']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.reception.reseller.workspaces[':workspace_id'].team.invites.revoke.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserId(
+  args: InferRequestType<
+    (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['team']['members'][':user_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.reception.reseller.workspaces[':workspace_id'].team.members[':user_id'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
 export async function postV1ReceptionResellerWorkspacesWorkspaceIdSubscription(
   args: InferRequestType<
     (typeof client.v1.reception.reseller.workspaces)[':workspace_id']['subscription']['$post']
@@ -5093,6 +5258,31 @@ export async function getV1ReceptionResellerBillingUpcoming(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v1.reception.reseller.billing.upcoming.$get(args, options))
+}
+
+export async function getV1ReceptionResellerBulkOperations(
+  args: InferRequestType<(typeof client.v1.reception.reseller)['bulk-operations']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.reception.reseller['bulk-operations'].$get(args, options))
+}
+
+export async function postV1ReceptionResellerBulkOperations(
+  args: InferRequestType<(typeof client.v1.reception.reseller)['bulk-operations']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.reception.reseller['bulk-operations'].$post(args, options))
+}
+
+export async function getV1ReceptionResellerBulkOperationsBatchId(
+  args: InferRequestType<
+    (typeof client.v1.reception.reseller)['bulk-operations'][':batch_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v1.reception.reseller['bulk-operations'][':batch_id'].$get(args, options),
+  )
 }
 
 export async function getV1ReceptionTeamMembers(

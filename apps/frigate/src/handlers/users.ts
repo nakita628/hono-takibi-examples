@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteUsersUsernameRoute,
   getUsersRoute,
   postUsersRoute,
+  deleteUsersUsernameRoute,
   putUsersUsernamePasswordRoute,
   putUsersUsernameRoleRoute,
 } from '../routes'

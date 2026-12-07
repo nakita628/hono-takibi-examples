@@ -1,19 +1,19 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteActorsActorIdClientTokensIdRoute,
-  deleteActorsActorIdClientTokensRoute,
-  deleteActorsActorIdExternalIdentitiesIdRoute,
-  deleteActorsIdRoute,
-  getActorsActorIdClientTokensIdRoute,
-  getActorsActorIdClientTokensRoute,
-  getActorsActorIdExternalIdentitiesIdRoute,
   getActorsActorIdExternalIdentitiesRoute,
+  deleteActorsIdRoute,
   getActorsIdRoute,
-  getActorsRoute,
   patchActorsIdRoute,
-  postActorsActorIdClientTokensRoute,
-  postActorsRoute,
   putActorsIdRoute,
+  deleteActorsActorIdClientTokensRoute,
+  getActorsActorIdClientTokensRoute,
+  postActorsActorIdClientTokensRoute,
+  deleteActorsActorIdClientTokensIdRoute,
+  getActorsActorIdClientTokensIdRoute,
+  deleteActorsActorIdExternalIdentitiesIdRoute,
+  getActorsActorIdExternalIdentitiesIdRoute,
+  getActorsRoute,
+  postActorsRoute,
 } from '../routes'
 
 export const getActorsActorIdExternalIdentitiesRouteHandler: RouteHandler<

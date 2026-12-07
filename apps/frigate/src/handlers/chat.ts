@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getChatToolsRoute, postChatCompletionRoute, postChatExecuteRoute } from '../routes'
+import type { getChatToolsRoute, postChatExecuteRoute, postChatCompletionRoute } from '../routes'
 
 export const getChatToolsRouteHandler: RouteHandler<typeof getChatToolsRoute> = async (c) => {
   throw new Error('Not implemented')

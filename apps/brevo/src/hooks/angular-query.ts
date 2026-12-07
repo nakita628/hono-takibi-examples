@@ -16,6 +16,10 @@ export function getAutomationKey() {
   return ['automation'] as const
 }
 
+export function getBrandingKey() {
+  return ['branding'] as const
+}
+
 export function getCategoriesKey() {
   return ['categories'] as const
 }
@@ -175,6 +179,351 @@ export function injectAccount<
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAccountQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPutBrandingAccountWebsiteMutationKey() {
+  return ['branding', '/branding/account/website', 'PUT'] as const
+}
+
+export function getPutBrandingAccountWebsiteMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.branding.account.website.$put>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.branding.account.website.$put>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutBrandingAccountWebsiteMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.branding.account.website.$put>) {
+      return parseResponse(client.branding.account.website.$put(args, options))
+    },
+  })
+}
+
+export function injectPutBrandingAccountWebsite<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.branding.account.website.$put>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.branding.account.website.$put>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutBrandingAccountWebsiteMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getBrandingBrandQueryKey() {
+  return ['branding', '/branding/brand'] as const
+}
+
+export function getBrandingBrandQueryOptions<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$get>>>>
+  >,
+  TError = DefaultError,
+>(options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getBrandingBrandQueryKey>
+  >({
+    queryKey: getBrandingBrandQueryKey(),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.branding.brand.$get(undefined, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function injectBrandingBrand<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$get>>>>
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getBrandingBrandQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getBrandingBrandQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostBrandingBrandMutationKey() {
+  return ['branding', '/branding/brand', 'POST'] as const
+}
+
+export function getPostBrandingBrandMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.branding.brand.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostBrandingBrandMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.branding.brand.$post>) {
+      return parseResponse(client.branding.brand.$post(args, options))
+    },
+  })
+}
+
+export function injectPostBrandingBrand<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$post>>>>
+        >,
+        TError,
+        InferRequestType<typeof client.branding.brand.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostBrandingBrandMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostBrandingBrandFetchMutationKey() {
+  return ['branding', '/branding/brand-fetch', 'POST'] as const
+}
+
+export function getPostBrandingBrandFetchMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['brand-fetch']['$post']>>>
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.branding)['brand-fetch']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostBrandingBrandFetchMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client.branding)['brand-fetch']['$post']>) {
+      return parseResponse(client.branding['brand-fetch'].$post(args, options))
+    },
+  })
+}
+
+export function injectPostBrandingBrandFetch<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.branding)['brand-fetch']['$post']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.branding)['brand-fetch']['$post']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostBrandingBrandFetchMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getBrandingSocialIconsQueryKey() {
+  return ['branding', '/branding/social-icons'] as const
+}
+
+export function getBrandingSocialIconsQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['social-icons']['$get']>>>
+    >
+  >,
+  TError = DefaultError,
+>(options?: ClientRequestOptions) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['social-icons']['$get']>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getBrandingSocialIconsQueryKey>
+  >({
+    queryKey: getBrandingSocialIconsQueryKey(),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.branding['social-icons'].$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function injectBrandingSocialIcons<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['social-icons']['$get']>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.branding)['social-icons']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getBrandingSocialIconsQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getBrandingSocialIconsQueryOptions<TData, TError>(clientOptions), ...query }
+  })
+}
+
+export function getPostBrandingSocialIconsMutationKey() {
+  return ['branding', '/branding/social-icons', 'POST'] as const
+}
+
+export function getPostBrandingSocialIconsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['social-icons']['$post']>>>
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.branding)['social-icons']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostBrandingSocialIconsMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client.branding)['social-icons']['$post']>) {
+      return parseResponse(client.branding['social-icons'].$post(args, options))
+    },
+  })
+}
+
+export function injectPostBrandingSocialIcons<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.branding)['social-icons']['$post']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.branding)['social-icons']['$post']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostBrandingSocialIconsMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
   })
 }
 
@@ -19952,6 +20301,68 @@ export function injectSmtpStatisticsReports<
   })
 }
 
+export function getPostSmtpTemplateConvertHtmlMutationKey() {
+  return ['smtp', '/smtp/template/convert-html', 'POST'] as const
+}
+
+export function getPostSmtpTemplateConvertHtmlMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.smtp.template)['convert-html']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.smtp.template)['convert-html']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostSmtpTemplateConvertHtmlMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.smtp.template)['convert-html']['$post']>,
+    ) {
+      return parseResponse(client.smtp.template['convert-html'].$post(args, options))
+    },
+  })
+}
+
+export function injectPostSmtpTemplateConvertHtml<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.smtp.template)['convert-html']['$post']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.smtp.template)['convert-html']['$post']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostSmtpTemplateConvertHtmlMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
 export function getPostSmtpTemplatePreviewMutationKey() {
   return ['smtp', '/smtp/template/preview', 'POST'] as const
 }
@@ -20000,6 +20411,146 @@ export function injectPostSmtpTemplatePreview<TError = DefaultError, TOnMutateRe
     const mutationDefaults = getPostSmtpTemplatePreviewMutationOptions<TError, TOnMutateResult>(
       clientOptions,
     )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostSmtpTemplateUserTemplatesMutationKey() {
+  return ['smtp', '/smtp/template/user-templates', 'POST'] as const
+}
+
+export function getPostSmtpTemplateUserTemplatesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.smtp.template)['user-templates']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.smtp.template)['user-templates']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostSmtpTemplateUserTemplatesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.smtp.template)['user-templates']['$post']>,
+    ) {
+      return parseResponse(client.smtp.template['user-templates'].$post(args, options))
+    },
+  })
+}
+
+export function injectPostSmtpTemplateUserTemplates<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.smtp.template)['user-templates']['$post']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.smtp.template)['user-templates']['$post']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostSmtpTemplateUserTemplatesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPutSmtpTemplateUserTemplatesTemplateIdMutationKey() {
+  return ['smtp', '/smtp/template/user-templates/:templateId', 'PUT'] as const
+}
+
+export function getPutSmtpTemplateUserTemplatesTemplateIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.smtp.template)['user-templates'][':templateId']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.smtp.template)['user-templates'][':templateId']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutSmtpTemplateUserTemplatesTemplateIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.smtp.template)['user-templates'][':templateId']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.smtp.template['user-templates'][':templateId'].$put(args, options),
+      )
+    },
+  })
+}
+
+export function injectPutSmtpTemplateUserTemplatesTemplateId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<(typeof client.smtp.template)['user-templates'][':templateId']['$put']>
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.smtp.template)['user-templates'][':templateId']['$put']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPutSmtpTemplateUserTemplatesTemplateIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
     return {
       ...mutation,
       ...mutationDefaults,

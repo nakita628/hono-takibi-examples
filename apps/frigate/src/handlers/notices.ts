@@ -1,12 +1,12 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteNoticesHiddenRoute,
-  deleteNoticesNoticeIdHiddenRoute,
-  getNoticesMutedChecksRoute,
   getNoticesRoute,
   getNoticesStatsRoute,
-  postNoticesNoticeIdAcknowledgeRoute,
-  postNoticesNoticeIdMuteRoute,
+  getNoticesMutedChecksRoute,
+  deleteNoticesHiddenRoute,
+  postNoticesAcknowledgeRoute,
+  postNoticesMuteRoute,
+  postNoticesUnhideRoute,
 } from '../routes'
 
 export const getNoticesRouteHandler: RouteHandler<typeof getNoticesRoute> = async (c) => {
@@ -29,20 +29,18 @@ export const deleteNoticesHiddenRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
-export const postNoticesNoticeIdAcknowledgeRouteHandler: RouteHandler<
-  typeof postNoticesNoticeIdAcknowledgeRoute
+export const postNoticesAcknowledgeRouteHandler: RouteHandler<
+  typeof postNoticesAcknowledgeRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }
 
-export const postNoticesNoticeIdMuteRouteHandler: RouteHandler<
-  typeof postNoticesNoticeIdMuteRoute
-> = async (c) => {
+export const postNoticesMuteRouteHandler: RouteHandler<typeof postNoticesMuteRoute> = async (c) => {
   throw new Error('Not implemented')
 }
 
-export const deleteNoticesNoticeIdHiddenRouteHandler: RouteHandler<
-  typeof deleteNoticesNoticeIdHiddenRoute
-> = async (c) => {
+export const postNoticesUnhideRouteHandler: RouteHandler<typeof postNoticesUnhideRoute> = async (
+  c,
+) => {
   throw new Error('Not implemented')
 }

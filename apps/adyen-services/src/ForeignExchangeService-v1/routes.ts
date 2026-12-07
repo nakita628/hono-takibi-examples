@@ -6,7 +6,7 @@ const AmountSchema = z
       .string()
       .openapi({
         description:
-          'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes).',
+          'The three-character [ISO currency code](https://docs.adyen.com/development-resources/currency-codes#currency-codes) of the amount.',
       }),
     value: z
       .preprocess(
@@ -22,7 +22,7 @@ const AmountSchema = z
         type: 'integer',
         format: 'int64',
         description:
-          'The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
+          'The numeric value of the amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes#minor-units).',
       }),
   })
   .openapi({ required: ['currency', 'value'] })
@@ -31,7 +31,7 @@ const AmountSchema = z
 const ExchangeSideSchema = z.enum(['buy', 'sell']).openapi('ExchangeSide')
 
 const RateTypeSchema = z
-  .enum(['splitPayment', 'balanceConversion', 'transfer', 'splitRefund'])
+  .enum(['splitPayment', 'balanceConversion', 'transfer', 'splitRefund', 'mcpDirect'])
   .openapi('RateType')
 
 const CalculateRateRequestItemSchema = z
@@ -53,8 +53,8 @@ const CalculateRateRequestItemSchema = z
     }),
   })
   .openapi({
-    required: ['exchangeSide', 'sourceAmount', 'targetCurrency', 'type'],
     description: 'The request parameters required to calculate an amount in a different currency.',
+    required: ['exchangeSide', 'sourceAmount', 'targetCurrency', 'type'],
   })
   .openapi('CalculateRateRequestItem')
 
@@ -70,8 +70,8 @@ const CalculateRateRequestSchema = z
       }),
   })
   .openapi({
-    required: ['exchangeCalculations'],
     description: 'The request to calculate an amount in a different currency.',
+    required: ['exchangeCalculations'],
   })
   .openapi('CalculateRateRequest')
 
@@ -131,9 +131,9 @@ const CalculateRateResponseSchema = z
 
 const InvalidFieldSchema = z
   .object({
+    message: z.string().openapi({ description: 'Description of the validation error.' }),
     name: z.string().openapi({ description: 'The field that has an invalid value.' }),
     value: z.string().openapi({ description: 'The invalid value.' }),
-    message: z.string().openapi({ description: 'Description of the validation error.' }),
   })
   .openapi({ required: ['message', 'name', 'value'] })
   .openapi('InvalidField')
@@ -323,10 +323,12 @@ export const postRatesCalculateRoute = createRoute({
                   {
                     name: 'exchangeCalculations[0].sourceAmount.currency',
                     message: 'The currency is invalid.',
+                    value: 'EURO',
                   },
                   {
                     name: 'exchangeCalculations[0].sourceAmount.value',
                     message: "The value can't be negative.",
+                    value: '-100',
                   },
                 ],
               },

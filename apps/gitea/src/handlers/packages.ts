@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deletePackagesOwnerTypeNameRoute,
-  deletePackagesOwnerTypeNameVersionRoute,
   getPackagesOwnerRoute,
-  getPackagesOwnerTypeNameDashLatestRoute,
+  deletePackagesOwnerTypeNameRoute,
   getPackagesOwnerTypeNameRoute,
-  getPackagesOwnerTypeNameVersionFilesRoute,
-  getPackagesOwnerTypeNameVersionRoute,
+  getPackagesOwnerTypeNameDashLatestRoute,
   postPackagesOwnerTypeNameDashLinkRepoNameRoute,
   postPackagesOwnerTypeNameDashUnlinkRoute,
+  deletePackagesOwnerTypeNameVersionRoute,
+  getPackagesOwnerTypeNameVersionRoute,
+  getPackagesOwnerTypeNameVersionFilesRoute,
 } from '../routes'
 
 export const getPackagesOwnerRouteHandler: RouteHandler<typeof getPackagesOwnerRoute> = async (

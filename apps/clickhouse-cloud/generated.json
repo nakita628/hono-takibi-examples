@@ -1,14 +1,14 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.24",
-    "date": "2026-12-04",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "bb47864c61d96ba9468ef14f47a60f20373e736423febe95143f27282ba9f3e9",
     "sources": {
       "https://api.clickhouse.cloud/v1": {
-        "etag": "W/\"1b7731-MIwIEAgt9pqLeuq+Za1eB5kVPHc\"",
-        "sha256": "b945a981d5a55c9176674fae82c2a87dd192c167bdcd08e7676e742795df266b",
-        "canonical": "2c68b2d0b42a0d8394c53198561e0afc6e0a572c2e9ad4ab5c4fa3caa139367d"
+        "etag": "W/\"1b78ac-seAPcexwXA34u0bdMsElcgg9Ia0\"",
+        "sha256": "eac345053548c18bf0946ae7047d4ad432b3df2533b1695f8a35421c3359c641",
+        "canonical": "54806bd946ed080019ede25facdd26dc422995f3f98dd1ee5d223526ecf61fc1"
       }
     },
     "typecheck": {

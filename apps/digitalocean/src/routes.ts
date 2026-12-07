@@ -12050,31 +12050,40 @@ const EndpointsResponseSchema: z.ZodType<EndpointsResponseType> = z
   })
   .openapi('EndpointsResponse')
 
-const EndpointNetworkSchema = z
-  .object({
-    vpcUuid: z
-      .uuid()
-      .exactOptional()
-      .openapi({
-        description: 'UUID of a VPC owned by your team in a supported region.',
-        example: '5a4981aa-9653-4bd1-bef5-d6bff52042e4',
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .unknown()
-        .superRefine((val, ctx) => {
-          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-            if (!Object.hasOwn(val, 'region')) {
-              ctx.addIssue({ code: 'custom' })
+const EndpointNetworkSchema = (() => {
+  const Schema = z
+    .object({
+      vpcUuid: z
+        .uuid()
+        .exactOptional()
+        .openapi({
+          description: 'UUID of a VPC owned by your team in a supported region.',
+          example: '5a4981aa-9653-4bd1-bef5-d6bff52042e4',
+        }),
+    })
+    .openapi({ required: [] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .unknown()
+          .superRefine((val, ctx) => {
+            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+              if (!Object.hasOwn(val, 'region')) {
+                ctx.addIssue({ code: 'custom' })
+              }
             }
-          }
-        })
-        .openapi({ required: ['region'] })
-        .safeParse(val).success,
-  )
+          })
+          .openapi({ required: ['region'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'VPC binding supplied at creation. Omitted when no binding was supplied. region is output-only; requests containing it are rejected.',
@@ -20251,8 +20260,14 @@ const DatabaseClusterSchema = z
         readOnly: true,
       }),
     autoscale: DatabaseAutoscaleParamsSchema.exactOptional().openapi({
+      readOnly: true,
       description:
-        'Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster.',
+        'Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.',
+    }),
+    storage_autoscale: DatabaseStorageAutoscaleParamsSchema.exactOptional().openapi({
+      writeOnly: true,
+      description:
+        'Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.',
     }),
     do_settings: DoSettingsSchema.exactOptional().openapi({
       description:
@@ -26858,6 +26873,612 @@ const DashboardRequestSchema = z
   })
   .openapi('DashboardRequest')
 
+const LogExportDestinationHeaderSchema = z
+  .object({
+    name: z
+      .string()
+      .max(256)
+      .exactOptional()
+      .openapi({ readOnly: true, description: 'The header name.', example: 'Authorization' }),
+    value: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description:
+          'The header value. Returned only when `secret` is `false`; omitted for secret headers.',
+        example: 'tenant-1',
+      }),
+    secret: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description:
+          'Whether the header was stored as a secret. The gateway may omit `false`; treat a missing value as `false`.',
+        example: true,
+      }),
+    secret_configured: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description:
+          '`true` when `secret` is `true` and a value is stored. Absent or `false` when `secret` is `false` or no secret is stored. The gateway may omit `false`; treat a missing value as `false`.',
+        example: true,
+      }),
+  })
+  .openapi({
+    description: 'A header stored on a log export destination, as returned by the API.',
+    required: [],
+  })
+  .openapi('LogExportDestinationHeader')
+
+const LogExportDeliveryStatusSchema = z
+  .enum([
+    'DELIVERY_STATUS_UNSPECIFIED',
+    'DELIVERY_STATUS_ACTIVE',
+    'DELIVERY_STATUS_ERROR',
+    'DELIVERY_STATUS_PENDING',
+    'DELIVERY_STATUS_STALE',
+    'DELIVERY_STATUS_DISABLED',
+  ])
+  .openapi({
+    description:
+      'The delivery state of a log export destination.\n\n* `DELIVERY_STATUS_ACTIVE`: The last delivery succeeded.\n* `DELIVERY_STATUS_ERROR`: Delivery is failing; see `error` for the reason.\n  It stays until a delivery in the region succeeds.\n* `DELIVERY_STATUS_PENDING`: No delivery has been attempted in this region\n  yet. It stays pending until the first delivery.\n* `DELIVERY_STATUS_STALE`: The region has not reported for the destination\n  recently, so its last reported state is no longer shown.\n* `DELIVERY_STATUS_DISABLED`: The destination is disabled, or no region has\n  an enabled policy for it. Only returned as the overall destination status,\n  never for a single region.\n* `DELIVERY_STATUS_UNSPECIFIED`: The status is not set.\n',
+    example: 'DELIVERY_STATUS_ACTIVE',
+  })
+  .openapi('LogExportDeliveryStatus')
+
+const LogExportErrorCodeSchema = z
+  .enum([
+    'ERROR_CODE_UNSPECIFIED',
+    'ERROR_CODE_AUTHENTICATION_FAILED',
+    'ERROR_CODE_FORBIDDEN',
+    'ERROR_CODE_TIMEOUT',
+    'ERROR_CODE_DESTINATION_ERROR',
+    'ERROR_CODE_TLS_ERROR',
+    'ERROR_CODE_DNS_ERROR',
+    'ERROR_CODE_CONNECTION_FAILED',
+  ])
+  .openapi({
+    description:
+      'Classifies a delivery or test failure.\n\n* `ERROR_CODE_AUTHENTICATION_FAILED`: The destination returned `401`.\n* `ERROR_CODE_FORBIDDEN`: The destination returned `403`.\n* `ERROR_CODE_TIMEOUT`: The destination did not respond in time.\n* `ERROR_CODE_DESTINATION_ERROR`: The destination returned another error\n  response.\n* `ERROR_CODE_TLS_ERROR`: The TLS handshake with the destination failed.\n* `ERROR_CODE_DNS_ERROR`: The destination hostname did not resolve.\n* `ERROR_CODE_CONNECTION_FAILED`: A connection to the destination could not\n  be established.\n* `ERROR_CODE_UNSPECIFIED`: The error code is not set.\n',
+    example: 'ERROR_CODE_AUTHENTICATION_FAILED',
+  })
+  .openapi('LogExportErrorCode')
+
+const LogExportDeliveryErrorSchema = z
+  .object({
+    code: LogExportErrorCodeSchema.exactOptional(),
+    http_status: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'The HTTP status the destination returned. Absent or `0` when no response arrived. The gateway may omit `0`.',
+        example: 401,
+      }),
+    message: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "A fixed message for the error code. The destination's response body is never exposed.",
+        example: 'The destination rejected the credentials.',
+      }),
+  })
+  .openapi({
+    description: 'Describes why delivery to a log export destination failed.',
+    required: [],
+  })
+  .openapi('LogExportDeliveryError')
+
+const LogExportRegionStatusSchema = z
+  .object({
+    region: z
+      .string()
+      .max(32)
+      .exactOptional()
+      .openapi({ description: 'The region slug.', example: 'nyc1' }),
+    delivery_status: LogExportDeliveryStatusSchema.exactOptional(),
+    error: LogExportDeliveryErrorSchema.exactOptional(),
+    last_success_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description: 'The time of the last successful delivery, at 1-minute resolution.',
+        example: '2026-11-20T10:15:00Z',
+      }),
+    last_report_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'The time the region last reported for the destination. The region reports while it exports to the destination, even with no logs to send.',
+        example: '2026-11-20T10:16:00Z',
+      }),
+  })
+  .openapi({
+    description: 'The delivery status of a log export destination in one region.',
+    required: [],
+  })
+  .openapi('LogExportRegionStatus')
+
+const LogExportDestinationStatusSchema = z
+  .object({
+    delivery_status: LogExportDeliveryStatusSchema.exactOptional(),
+    regions: z
+      .array(LogExportRegionStatusSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'The status in each region with an enabled policy for the destination. Empty when the overall `delivery_status` is `DELIVERY_STATUS_DISABLED`.',
+      }),
+  })
+  .openapi({
+    description: 'The delivery status of a log export destination across regions.',
+    required: [],
+  })
+  .openapi('LogExportDestinationStatus')
+
+const LogExportDestinationSchema = z
+  .object({
+    uuid: z
+      .uuid()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'A unique identifier for the destination.',
+        example: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+      }),
+    name: z
+      .string()
+      .max(255)
+      .openapi({
+        description: "The destination's display name, unique within the team.",
+        example: 'Production OTLP collector',
+      }),
+    endpoint: z
+      .string()
+      .max(2048)
+      .openapi({
+        description:
+          'The HTTPS OTLP/HTTP base URL. It is stored and returned in plaintext, so do not put credentials in it; use headers instead.',
+        example: 'https://otlp.example.com/otlp',
+      }),
+    headers: z
+      .array(LogExportDestinationHeaderSchema)
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description:
+          'The headers sent with each export request. Secret values are never returned. When header decryption fails, the API returns an empty list without an error; treat that as unavailable, not as deliberately empty.',
+      }),
+    enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether logs are sent to this destination. The gateway may omit `false`; treat a missing value as `false`.',
+        example: true,
+      }),
+    status: LogExportDestinationStatusSchema.exactOptional().openapi({ readOnly: true }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the destination was created.',
+        example: '2026-11-20T09:30:00Z',
+      }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the destination was last updated.',
+        example: '2026-11-20T09:30:00Z',
+      }),
+  })
+  .openapi({
+    description: 'A log export destination: an OTLP/HTTP endpoint that receives exported logs.',
+    required: ['name', 'endpoint'],
+  })
+  .openapi('LogExportDestination')
+
+const LogExportPaginationSchema = z
+  .object({
+    page: z.int().openapi({ description: 'The current page number.', example: 1 }),
+    pages: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'The total number of pages. Omitted when there are no results.',
+        example: 3,
+      }),
+    per_page: z.int().openapi({ description: 'The number of items per page.', example: 20 }),
+    total: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'The total number of items across all pages. Omitted when there are no results.',
+        example: 42,
+      }),
+  })
+  .openapi({
+    description: 'Page-based pagination metadata for a log export list.',
+    required: ['page', 'per_page'],
+  })
+  .openapi('LogExportPagination')
+
+const LogExportListDestinationsResponseSchema = z
+  .object({
+    destinations: z
+      .array(LogExportDestinationSchema)
+      .exactOptional()
+      .openapi({
+        description: 'The requested page of destinations. Omitted when the page is empty.',
+      }),
+    pagination: LogExportPaginationSchema,
+  })
+  .openapi({
+    description: 'Response body for listing log export destinations.',
+    required: ['pagination'],
+  })
+  .openapi('LogExportListDestinationsResponse')
+
+const LogExportHeaderWriteSchema = z
+  .object({
+    name: z
+      .string()
+      .max(256)
+      .openapi({
+        description: 'The header name, such as `Authorization` or `X-Scope-OrgID`.',
+        example: 'Authorization',
+      }),
+    value: z
+      .string()
+      .max(8192)
+      .exactOptional()
+      .openapi({
+        description:
+          'The header value.\n\nFor a non-secret header, the value is stored and returned in plaintext.\nOn update, an omitted or empty value stores an empty string.\n\nFor a secret header, a non-empty value replaces the stored secret. On\nupdate, an empty value keeps the existing secret with the same name, so\na header list read from the API can be edited and sent back without\nlosing credentials. An empty value is rejected on create, or on update\nwhen the header name is new. The value `********` is always rejected.\n',
+        example: 'Bearer example-token',
+      }),
+    secret: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'When `true`, the value is a credential and is never returned; reads report only `secret_configured`. Setting `secret` to `false` for a header that was previously secret replaces the stored secret with the provided value.',
+        example: true,
+      }),
+    secret_configured: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Accepted and ignored on write, so a header list returned by the API can be sent back unchanged.',
+        example: true,
+      }),
+  })
+  .openapi({
+    description:
+      'A header to send with each export request, used when creating, updating, or\ntesting a destination.\n\nNames and values must not contain CR or LF, and names must be unique within\na request, compared case-insensitively. Names must be valid HTTP tokens;\nreserved names such as `Content-Type`, `Host`, and `Connection` are\nrejected. A request may include at most 20 headers, and the JSON encoding\nof the headers, as stored, may not exceed 32768 bytes.\n',
+    required: ['name'],
+  })
+  .openapi('LogExportHeaderWrite')
+
+const LogExportDestinationCreateRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .min(1)
+      .max(255)
+      .openapi({
+        description: "The destination's display name, unique within the team.",
+        example: 'Production OTLP collector',
+      }),
+    endpoint: z
+      .string()
+      .min(1)
+      .max(2048)
+      .openapi({
+        description:
+          'The HTTPS OTLP/HTTP base URL. The exporter appends `/v1/logs`, so the\nURL must not include it. The scheme must be `https`, the URL must not\ncarry a user name or password, and the host must not be localhost, a\ncluster-internal or DigitalOcean name, or a private, loopback,\nlink-local, or otherwise reserved IP address. Do not put credentials or\ntokens in the URL; it is stored and returned in plaintext. Use headers\ninstead.\n',
+        example: 'https://otlp.example.com/otlp',
+      }),
+    headers: z
+      .array(LogExportHeaderWriteSchema)
+      .max(20)
+      .exactOptional()
+      .openapi({ description: 'The headers to send with each export request.' }),
+    enabled: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({ description: 'Whether logs are sent to this destination.', example: true }),
+  })
+  .openapi({
+    description: 'The request body for creating a log export destination.',
+    required: ['name', 'endpoint'],
+  })
+  .openapi('LogExportDestinationCreateRequest')
+
+const LogExportDestinationConfigSchema = z
+  .object({
+    name: z
+      .string()
+      .max(255)
+      .exactOptional()
+      .openapi({
+        description: "The destination's display name. Ignored by the test.",
+        example: 'Production OTLP collector',
+      }),
+    endpoint: z
+      .string()
+      .min(1)
+      .max(2048)
+      .openapi({
+        description:
+          'The HTTPS OTLP/HTTP endpoint URL to test. It is not stored. It is validated by the same rules as the `endpoint` of a create request.',
+        example: 'https://otlp.example.com/otlp',
+      }),
+    headers: z
+      .array(LogExportHeaderWriteSchema)
+      .max(20)
+      .exactOptional()
+      .openapi({ description: 'The headers to send with the test request. They are not stored.' }),
+    enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Ignored by the test.', example: true }),
+  })
+  .openapi({
+    description:
+      'A destination configuration to test before the destination is created.\nOnly `endpoint` and `headers` are used to send the test payload; `name` and\n`enabled` are accepted for parity with a destination and have no effect.\n',
+    required: ['endpoint'],
+  })
+  .openapi('LogExportDestinationConfig')
+
+const LogExportDestinationTestRequestSchema = z
+  .object({ destination_config: LogExportDestinationConfigSchema })
+  .openapi({
+    description:
+      'The request body for testing a destination configuration that has not been created.',
+    required: ['destination_config'],
+  })
+  .openapi('LogExportDestinationTestRequest')
+
+const LogExportTestResultSchema = z
+  .object({
+    success: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether the destination accepted the test payload. Absent means `false`.',
+        example: true,
+      }),
+    error: LogExportDeliveryErrorSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'The result of sending a test payload to a destination.\n\nThe gateway omits false and zero values. When the test fails, `success` is\ntypically absent and `error` is set; treat a missing `success` as `false`.\n',
+    required: [],
+  })
+  .openapi('LogExportTestResult')
+
+const LogExportDestinationUpdateRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .max(255)
+      .exactOptional()
+      .openapi({
+        description: 'The new display name, unique within the team.',
+        example: 'Production OTLP collector',
+      }),
+    endpoint: z
+      .string()
+      .max(2048)
+      .exactOptional()
+      .openapi({
+        description:
+          'The HTTPS OTLP/HTTP base URL. The exporter appends `/v1/logs`, so the\nURL must not include it. The scheme must be `https`, the URL must not\ncarry a user name or password, and the host must not be localhost, a\ncluster-internal or DigitalOcean name, or a private, loopback,\nlink-local, or otherwise reserved IP address. Do not put credentials or\ntokens in the URL; it is stored and returned in plaintext. Use headers\ninstead.\n',
+        example: 'https://otlp.example.com/otlp',
+      }),
+    enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'The new enabled state.', example: true }),
+    headers: z
+      .array(LogExportHeaderWriteSchema)
+      .max(20)
+      .exactOptional()
+      .openapi({
+        description:
+          'Replaces all headers. A null, omitted, or empty value clears the list (including secrets). For a secret header you intend to keep, omit `value`.',
+      }),
+  })
+  .openapi({
+    description:
+      'The request body for updating a log export destination. Omitted `name`,\n`endpoint`, and `enabled` keep their stored values.\n\n`headers` always replaces the stored list. A null, omitted, or empty\n`headers` value clears every header, including secrets that cannot be\nrecovered from a later read. On every update that should keep headers,\nsend the full list again; for each secret, include `name` and\n`secret: true` and omit `value` to keep the stored credential.\n',
+    required: [],
+  })
+  .openapi('LogExportDestinationUpdateRequest')
+
+const LogExportPolicySchema = z
+  .object({
+    uuid: z
+      .uuid()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'A unique identifier for the policy.',
+        example: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+      }),
+    name: z
+      .string()
+      .max(255)
+      .openapi({
+        description: "The policy's display name, unique within the team.",
+        example: 'Production Droplet logs',
+      }),
+    destination_uuid: z
+      .uuid()
+      .openapi({
+        description: 'The unique identifier of a destination in your team.',
+        example: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+      }),
+    resource_urns: z
+      .array(z.string())
+      .max(100)
+      .exactOptional()
+      .openapi({
+        description:
+          'The resource URNs whose logs are exported. Empty selects all logs of the team in the region.',
+        example: ['do:droplet:12345'],
+      }),
+    region: z
+      .string()
+      .max(32)
+      .openapi({
+        description: 'The region whose logs are exported. It cannot be changed after creation.',
+        example: 'nyc1',
+      }),
+    enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether logs are exported by this policy. The gateway may omit `false`; treat a missing value as `false`.',
+        example: true,
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the policy was created.',
+        example: '2026-11-20T09:45:00Z',
+      }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the policy was last updated.',
+        example: '2026-11-20T09:45:00Z',
+      }),
+  })
+  .openapi({
+    description:
+      "A log export policy. A policy selects a team's logs in one region and sends them to a destination. A policy has no status of its own; see the status of its destination.",
+    required: ['name', 'destination_uuid', 'region'],
+  })
+  .openapi('LogExportPolicy')
+
+const LogExportListPoliciesResponseSchema = z
+  .object({
+    policies: z
+      .array(LogExportPolicySchema)
+      .exactOptional()
+      .openapi({ description: 'The requested page of policies. Omitted when the page is empty.' }),
+    pagination: LogExportPaginationSchema,
+  })
+  .openapi({
+    description: 'Response body for listing log export policies.',
+    required: ['pagination'],
+  })
+  .openapi('LogExportListPoliciesResponse')
+
+const LogExportPolicyCreateRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .min(1)
+      .max(255)
+      .openapi({
+        description: "The policy's display name, unique within the team.",
+        example: 'Production Droplet logs',
+      }),
+    destination_uuid: z
+      .uuid()
+      .min(1)
+      .openapi({
+        description: 'The unique identifier of a destination in your team.',
+        example: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+      }),
+    resource_urns: z
+      .array(z.string())
+      .max(100)
+      .exactOptional()
+      .openapi({
+        description:
+          'The resource URNs whose logs are exported. Empty selects all logs of the team in the region.',
+        example: ['do:droplet:12345'],
+      }),
+    region: z
+      .string()
+      .min(1)
+      .max(32)
+      .openapi({
+        description: 'The region whose logs are exported. It cannot be changed later.',
+        example: 'nyc1',
+      }),
+    enabled: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({ description: 'Whether logs are exported by this policy.', example: true }),
+  })
+  .openapi({
+    description: 'The request body for creating a log export policy.',
+    required: ['name', 'destination_uuid', 'region'],
+  })
+  .openapi('LogExportPolicyCreateRequest')
+
+const LogExportPolicyUpdateRequestSchema = z
+  .object({
+    name: z
+      .string()
+      .max(255)
+      .exactOptional()
+      .openapi({
+        description: 'The new display name, unique within the team.',
+        example: 'Production Droplet logs',
+      }),
+    destination_uuid: z
+      .uuid()
+      .exactOptional()
+      .openapi({
+        description: 'The unique identifier of a new destination in your team.',
+        example: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+      }),
+    enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'The new enabled state.', example: true }),
+    resource_urns: z
+      .array(z.string())
+      .max(100)
+      .exactOptional()
+      .openapi({
+        description:
+          "Replaces all resource URNs. A null or empty value selects all logs of the team in the policy's region.",
+        example: ['do:droplet:12345'],
+      }),
+  })
+  .openapi({
+    description:
+      "The request body for updating a log export policy. Omitted `name`,\n`destination_uuid`, and `enabled` keep their stored values. The region\ncannot be changed. `resource_urns` always replaces the stored list; a null\nor empty value selects all logs of the team in the policy's region.\n",
+    required: [],
+  })
+  .openapi('LogExportPolicyUpdateRequest')
+
 const EmailNotificationConfigSchema = z
   .object({
     to: z
@@ -31424,8 +32045,34 @@ const MicrovmSourceSchema = z
       .exactOptional()
       .openapi({
         description:
-          "A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The image can be public, such as an image on Docker Hub, or private in your team's DigitalOcean Container Registry.",
+          "A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The image can be public, such as an image on Docker Hub, or private in your team's DigitalOcean Container Registry. A private image in any other registry needs `registry_credential`.",
         example: 'docker.io/library/nginx:latest',
+      }),
+    registry_credential: z
+      .object({
+        username: z
+          .string()
+          .max(255)
+          .openapi({
+            description: 'The registry user name. For Amazon ECR this is `AWS`.',
+            example: 'AWS',
+          }),
+        password: z
+          .string()
+          .max(8192)
+          .openapi({
+            writeOnly: true,
+            description:
+              'The registry password or token. A short-lived token must be valid when the create runs. For Amazon ECR, use the output of `aws ecr get-login-password`.',
+            example: 'example-registry-token',
+          }),
+      })
+      .exactOptional()
+      .openapi({
+        writeOnly: true,
+        description:
+          'The login for a private `oci_ref` image in a registry other than DigitalOcean Container Registry, for example Amazon ECR. Only valid with `oci_ref`, and rejected for a DigitalOcean Container Registry image. The image is pulled once, during the create. The login is held in a secrets vault for that pull, deleted when the create ends, and never returned by the API. Requires the `registry_credentials` feature.',
+        required: ['username', 'password'],
       }),
     checkpoint_id: z
       .uuid()
@@ -31828,6 +32475,24 @@ const MicrovmCreateSchema = z
           'Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned in responses.',
         example: { APP_ENV: 'production' },
       }),
+    entrypoint: z
+      .array(z.string().min(1).max(4096))
+      .max(128)
+      .exactOptional()
+      .openapi({
+        description:
+          "Replaces the container image's `ENTRYPOINT`. Only valid with `source.oci_ref` and fixed at create. Rejected with `source.checkpoint_id`, because a restored MicroVM keeps its origin's entrypoint. Setting `entrypoint` without `command` also drops the image's `CMD`, as with `docker run --entrypoint`. Up to 128 non-empty elements, each up to 4096 bytes and 64 KiB in total. Not returned in responses. Do not put secrets here; use `environment` instead.",
+        example: ['/bin/sh', '-c'],
+      }),
+    command: z
+      .array(z.string().min(1).max(4096))
+      .max(128)
+      .exactOptional()
+      .openapi({
+        description:
+          "Replaces the container image's `CMD`, the arguments passed to the entrypoint. Set it alone to keep the image's `ENTRYPOINT`. Follows the same rules and limits as `entrypoint`.",
+        example: ["exec nginx -g 'daemon off;'"],
+      }),
     tags: z
       .array(z.string())
       .exactOptional()
@@ -32018,7 +32683,7 @@ const MicrovmOptionsSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Features and whether they are enabled for your team. `exec_pty` gates `exec` and `console`; `port_forward` gates `port_forward`; `file_transfer` gates `files`; `egress_policy` gates `egress_policy` on create; `egress_credentials` gates `egress_policy.credentials` (requires `egress_policy`, and only in regions that support credential injection).',
+          'Features and whether they are enabled for your team. `exec_pty` gates `exec` and `console`; `port_forward` gates `port_forward`; `file_transfer` gates `files`; `egress_policy` gates `egress_policy` on create; `egress_credentials` gates `egress_policy.credentials` (requires `egress_policy`, and only in regions that support credential injection); `registry_credentials` gates `source.registry_credential` on create.',
       }),
   })
   .openapi({
@@ -35049,6 +35714,47 @@ const Error_2Schema = z
   })
   .openapi('Error_2')
 
+const SandboxNetworkSchema = z
+  .object({
+    allow_hosts: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.',
+        example: ['api.github.com', '*.example.com'],
+      }),
+    allow_ips: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description: 'Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.',
+        example: ['203.0.113.10'],
+      }),
+    vpc_uuid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.",
+        example: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
+      }),
+    subnet_uuid: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.",
+        example: '5a4981aa-9653-4bd1-bef5-d6bff52042e4',
+      }),
+  })
+  .openapi({
+    description:
+      'Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.',
+    required: [],
+  })
+  .openapi('SandboxNetwork')
+
 const SandboxCreateSchema = z
   .object({
     template: z
@@ -35068,7 +35774,7 @@ const SandboxCreateSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Let the sandbox reach the internet. When unset or true, egress is unrestricted. When false, the sandbox can reach only the platform file-transfer host. Allow-lists of hosts and IPs are not part of this contract yet.',
+          'Let the sandbox reach the internet. When unset or true and `network` is omitted, egress is unrestricted. When false and `network` is omitted, the sandbox can reach only the platform file-transfer host. It cannot be false when `network.allow_hosts`, `network.allow_ips`, or `network.vpc_uuid` is set.',
         example: true,
       }),
     env_vars: z
@@ -35078,12 +35784,142 @@ const SandboxCreateSchema = z
         description: 'Environment variables for the sandbox. The values are secrets.',
         example: { MY_KEY: 'my-value' },
       }),
+    restore_from_snapshot_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "Start the sandbox from a `COMPLETE` snapshot of your team (see the sandbox snapshot endpoints). The sandbox resumes the captured memory and boot disk. `size_slug` must match the snapshot's source sandbox. `env_vars` must be empty: the snapshot keeps its environment.",
+        example: '0192d8f5-3c1e-7b4a-9d2e-5a6f7c8b9e10',
+      }),
+    network: SandboxNetworkSchema.exactOptional(),
+    workspace_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The ID of a persistent workspace to attach to the sandbox. The workspace must be `WORKSPACE_STATE_AVAILABLE`. Create one with `POST /v2/sandboxes/workspaces`.',
+        example: '44444444-5555-4666-8777-888888888888',
+      }),
   })
   .openapi({
     description: 'The body of a create-sandbox request.',
     required: ['template', 'size_slug'],
   })
   .openapi('SandboxCreate')
+
+const WorkspaceState_2Schema = z
+  .enum([
+    'WORKSPACE_STATE_UNSPECIFIED',
+    'WORKSPACE_STATE_CREATING',
+    'WORKSPACE_STATE_AVAILABLE',
+    'WORKSPACE_STATE_ATTACHING',
+    'WORKSPACE_STATE_ATTACHED',
+    'WORKSPACE_STATE_RELEASING',
+    'WORKSPACE_STATE_DELETING',
+    'WORKSPACE_STATE_FAILED',
+  ])
+  .default('WORKSPACE_STATE_UNSPECIFIED')
+  .openapi({
+    description:
+      'The state of a workspace.\n- `WORKSPACE_STATE_CREATING`: The workspace is being created. - `WORKSPACE_STATE_AVAILABLE`: The workspace is ready to attach to a sandbox. - `WORKSPACE_STATE_ATTACHING`: A sandbox is starting with the workspace\n  attached.\n- `WORKSPACE_STATE_ATTACHED`: The workspace is attached to a sandbox. - `WORKSPACE_STATE_RELEASING`: The workspace is being saved after its sandbox\n  went away.\n- `WORKSPACE_STATE_DELETING`: The workspace is being deleted. - `WORKSPACE_STATE_FAILED`: The workspace failed.',
+    example: 'WORKSPACE_STATE_AVAILABLE',
+  })
+  .openapi('WorkspaceState_2')
+
+const Workspace_2Schema = z
+  .object({
+    workspace_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The unique ID of the workspace.',
+        example: '44444444-5555-4666-8777-888888888888',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The name of the workspace. Empty when none was given.',
+        example: 'my-workspace',
+      }),
+    size_limit_gib: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        readOnly: true,
+        description: 'The size limit of the workspace, in GiB.',
+        example: 10,
+      }),
+    state: WorkspaceState_2Schema,
+    attached_sandbox_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description:
+          'The ID of the sandbox the workspace is attached to. Empty when it is not attached.',
+        example: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+      }),
+    last_saved_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The last time the workspace data was saved, in ISO 8601 format.',
+        example: '2026-11-20T12:30:00Z',
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        readOnly: true,
+        description: 'The time the workspace was created, in ISO 8601 format.',
+        example: '2026-11-20T12:00:00Z',
+      }),
+  })
+  .openapi({
+    description: 'A persistent disk that outlives any one sandbox.',
+    required: ['workspace_id', 'size_limit_gib', 'state', 'created_at'],
+  })
+  .openapi('Workspace_2')
+
+const WorkspaceCreateSchema = z
+  .object({
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'An optional label for the workspace.', example: 'my-workspace' }),
+    size_limit_gib: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64().min(1n).max(100n),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        minimum: 1,
+        maximum: 100,
+        description: 'The size limit of the workspace, in GiB. At most 100.',
+        example: 10,
+      }),
+  })
+  .openapi({ description: 'The body of a create-workspace request.', required: ['size_limit_gib'] })
+  .openapi('WorkspaceCreate')
 
 const ImageSourceSchema = z
   .object({
@@ -35302,6 +36138,207 @@ const TemplateBuildSchema = z
   })
   .openapi('TemplateBuild')
 
+const SnapshotStateSchema = z
+  .enum([
+    'SNAPSHOT_STATE_UNSPECIFIED',
+    'SNAPSHOT_STATE_CREATING',
+    'SNAPSHOT_STATE_UPLOADING',
+    'SNAPSHOT_STATE_COMPLETE',
+    'SNAPSHOT_STATE_FAILED',
+  ])
+  .default('SNAPSHOT_STATE_UNSPECIFIED')
+  .openapi({
+    description:
+      'Where a snapshot is in its life.\n\n- `SNAPSHOT_STATE_CREATING`: The capture is in progress.\n- `SNAPSHOT_STATE_UPLOADING`: The capture finished and the artifacts are uploading to storage.\n- `SNAPSHOT_STATE_COMPLETE`: The snapshot is ready. You can start sandboxes from it.\n- `SNAPSHOT_STATE_FAILED`: The snapshot failed. See `error_message`.',
+    example: 'SNAPSHOT_STATE_COMPLETE',
+  })
+  .openapi('SnapshotState')
+
+const SnapshotSchema = z
+  .object({
+    snapshot_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The ID of the snapshot.',
+        example: '33333333-4444-4555-8666-777777777777',
+      }),
+    sandbox_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The ID of the sandbox the snapshot was taken from.',
+        example: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The name given when the snapshot was created, if any.',
+        example: 'my-snapshot',
+      }),
+    state: SnapshotStateSchema,
+    size_bytes: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The size of the snapshot in bytes. Set when the snapshot is `COMPLETE`.',
+        example: '1073741824',
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        readOnly: true,
+        description: 'The time the snapshot was created, in ISO 8601 format.',
+        example: '2026-11-20T12:00:00Z',
+      }),
+    error_message: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'Why the snapshot failed. Set when the state is `FAILED`.',
+        example: '',
+      }),
+    ttl: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'How long the snapshot is kept. Unset when the platform default applies.',
+        example: '168h',
+      }),
+  })
+  .openapi({
+    description: 'A snapshot of a sandbox.',
+    required: ['snapshot_id', 'sandbox_id', 'state', 'created_at'],
+  })
+  .openapi('Snapshot')
+
+const SandboxForkSchema = z
+  .object({
+    count: z
+      .int32()
+      .min(1)
+      .max(4)
+      .openapi({ description: 'How many forks to start, 1 to 4.', example: 2 }),
+  })
+  .openapi({ description: 'The body of a fork request.', required: ['count'] })
+  .openapi('SandboxFork')
+
+const ForkedSandboxSchema = z
+  .object({
+    sandbox_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description: 'The ID of the new sandbox.',
+        example: '02b1f02b-e984-7a4e-bf7b-6ee7340cf73b',
+      }),
+    state: SandboxStateSchema,
+    size_slug: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The size of the new sandbox, as a size slug.',
+        example: 's-1vcpu-2gb',
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The time the new sandbox was created, in ISO 8601 format.',
+        example: '2026-11-20T12:00:00Z',
+      }),
+    snapshot_id: z
+      .string()
+      .openapi({
+        readOnly: true,
+        description:
+          'The snapshot every fork of this request started from. You own it: it counts against your snapshot quota until you delete it like any snapshot, and deleting it does not affect the forks.',
+        example: '33333333-4444-4555-8666-777777777777',
+      }),
+  })
+  .openapi({
+    description:
+      'A sandbox that a fork started. It is shown once, when the fork starts. Read the sandbox itself with retrieve a sandbox.',
+    required: ['sandbox_id', 'state', 'snapshot_id'],
+  })
+  .openapi('ForkedSandbox')
+
+const SandboxForkErrorSchema = z
+  .object({
+    id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'A short, stable ID for the error: `too_many_requests`, `not_found`, `conflict`, `timeout` or `internal`.',
+        example: 'too_many_requests',
+      }),
+    message: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'A message that explains the error.',
+        example: 'The team is at its sandbox limit.',
+      }),
+  })
+  .openapi({
+    description: 'Why one fork did not start. It has the same `id` and `message` as an error body.',
+    required: [],
+  })
+  .openapi('SandboxForkError')
+
+const SandboxForkResultSchema = z
+  .object({
+    sandbox: ForkedSandboxSchema.exactOptional(),
+    error: SandboxForkErrorSchema.exactOptional(),
+  })
+  .openapi({
+    description:
+      'The outcome of one fork: the new sandbox, or why it did not start. Exactly one of `sandbox` and `error` is set.',
+    required: [],
+  })
+  .openapi('SandboxForkResult')
+
+const SandboxRollbackSchema = z
+  .object({
+    snapshot_id: z
+      .string()
+      .openapi({
+        description: 'The ID of a `COMPLETE` snapshot taken from this sandbox.',
+        example: '33333333-4444-4555-8666-777777777777',
+      }),
+  })
+  .openapi({ description: 'The body of a rollback request.', required: ['snapshot_id'] })
+  .openapi('SandboxRollback')
+
+const SnapshotCreateSchema = z
+  .object({
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'An optional name for the snapshot. 1 to 63 characters: lowercase letters, digits and hyphens.',
+        example: 'my-snapshot',
+      }),
+    ttl: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'How long to keep the snapshot. When unset, the platform default applies.',
+        example: '168h',
+      }),
+  })
+  .openapi({ description: 'The body of a create-snapshot request.', required: [] })
+  .openapi('SnapshotCreate')
+
 const SandboxCommandSchema = z
   .object({
     pid: z
@@ -35505,6 +36542,364 @@ const StreamErrorSchema = z
   })
   .openapi({ description: 'A streaming transport error from the gateway.', required: [] })
   .openapi('StreamError')
+
+const SandboxExecPtySchema = z
+  .object({
+    rows: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Terminal rows. Defaults to 24.',
+        example: 24,
+      }),
+    cols: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Terminal columns. Defaults to 80.',
+        example: 80,
+      }),
+    term: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Terminal type. Defaults to `xterm-256color`.',
+        example: 'xterm-256color',
+      }),
+  })
+  .openapi({
+    description:
+      'PTY options for a start-sandbox-exec request. Presence turns the PTY on; omitted fields default to 24x80 and `xterm-256color`.',
+    required: [],
+  })
+  .openapi('SandboxExecPty')
+
+const SandboxExecStartSchema = z
+  .object({
+    argv: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          '`argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).',
+        example: ['bash', '-lc', 'echo hello'],
+      }),
+    workdir: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Working directory for the exec.', example: '/workspace' }),
+    env_vars: z
+      .record(z.string(), z.string())
+      .exactOptional()
+      .openapi({
+        description: 'Environment variables for the exec.',
+        example: { MY_KEY: 'my-value' },
+      }),
+    timeout_seconds: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Zero means the service default stream timeout. Encoded as a string per protobuf JSON.',
+        example: '0',
+      }),
+    keep_stdin_open: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'When true, stdin stays open for later stdin writes after the start stream half-closes.',
+        example: false,
+      }),
+    pty: SandboxExecPtySchema.exactOptional().openapi({
+      description:
+        'When set, allocate a PTY. Optional fields default to 24x80 and `xterm-256color`.',
+    }),
+    stdin: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Optional first stdin chunk sent with the start frame (base64 over HTTP).',
+        example: '',
+      }),
+  })
+  .openapi({ description: 'The body of a start-sandbox-exec request.', required: [] })
+  .openapi('SandboxExecStart')
+
+const SandboxExecStartedSchema = z
+  .object({
+    exec_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The ID of the started exec session.',
+        example: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('SandboxExecStarted')
+
+const SandboxExecExitSchema = z
+  .object({
+    exit_code: z.int32().exactOptional().openapi({ description: 'Process exit code.', example: 0 }),
+    duration_ms: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'How long the process ran, in milliseconds. Encoded as a string per protobuf JSON.',
+        example: '120',
+      }),
+    status: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Exit status string from the guest.', example: 'exited' }),
+    error: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Error message when the process did not exit cleanly.',
+        example: '',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('SandboxExecExit')
+
+const SandboxExecKeepaliveSchema = z
+  .looseObject({})
+  .openapi({ description: 'An empty keepalive event on the exec stream.' })
+  .openapi('SandboxExecKeepalive')
+
+const SandboxExecEventSchema = z
+  .object({
+    started: SandboxExecStartedSchema.exactOptional(),
+    stdout: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Base64-encoded stdout chunk.', example: 'aGVsbG8K' }),
+    stderr: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Base64-encoded stderr chunk.', example: '' }),
+    exit: SandboxExecExitSchema.exactOptional(),
+    keepalive: SandboxExecKeepaliveSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'One event on the exec start stream. Exactly one of the fields is set per event.',
+    required: [],
+  })
+  .openapi('SandboxExecEvent')
+
+const SandboxExecResizeSchema = z
+  .object({
+    rows: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Terminal rows. Must be between 1 and 1000.',
+        example: 40,
+      }),
+    cols: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Terminal columns. Must be between 1 and 1000.',
+        example: 120,
+      }),
+  })
+  .openapi({
+    description: 'The body of a resize-sandbox-exec request.',
+    required: ['rows', 'cols'],
+  })
+  .openapi('SandboxExecResize')
+
+const SandboxExecStdinSchema = z
+  .object({
+    data: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Base64-encoded stdin bytes.', example: 'aGVsbG8K' }),
+    offset: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Bytes the guest has already accepted. Zero is a valid first write. Encoded as a string per protobuf JSON.',
+        example: '0',
+      }),
+    eof: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'When true, close stdin on a pipe exec; on a PTY send VEOF (`0x04`).',
+        example: false,
+      }),
+  })
+  .openapi({ description: 'The body of a write-sandbox-exec-stdin request.', required: [] })
+  .openapi('SandboxExecStdin')
+
+const FileEntryTypeSchema = z
+  .enum([
+    'FILE_ENTRY_TYPE_UNSPECIFIED',
+    'FILE_ENTRY_TYPE_FILE',
+    'FILE_ENTRY_TYPE_DIRECTORY',
+    'FILE_ENTRY_TYPE_SYMLINK',
+  ])
+  .openapi({ description: 'The type of a file system entry.', example: 'FILE_ENTRY_TYPE_FILE' })
+  .openapi('FileEntryType')
+
+const FileEntrySchema = z
+  .object({
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The base name of the entry.',
+        example: 'hello.txt',
+      }),
+    type: FileEntryTypeSchema.exactOptional(),
+    path: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The absolute path of the entry in the sandbox.',
+        example: '/workspace/hello.txt',
+      }),
+    size: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The size in bytes. Encoded as a string per protobuf JSON.',
+        example: '12',
+      }),
+    mode: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        readOnly: true,
+        description: 'The Unix file mode bits, for example `420` (`0644`).',
+        example: 420,
+      }),
+    permissions: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'The permissions in `ls` form, for example `-rw-r--r--`.',
+        example: '-rw-r--r--',
+      }),
+    owner: z
+      .string()
+      .exactOptional()
+      .openapi({ readOnly: true, description: 'The user that owns the entry.', example: 'user' }),
+    group: z
+      .string()
+      .exactOptional()
+      .openapi({ readOnly: true, description: 'The group that owns the entry.', example: 'user' }),
+    modified_time: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description: 'When the entry was last modified.',
+        example: '2026-03-25T12:00:00Z',
+      }),
+    symlink_target: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description:
+          'Symlink only. The path the symlink points to. Empty unless `type` is `FILE_ENTRY_TYPE_SYMLINK`.',
+        example: '',
+      }),
+  })
+  .openapi({ description: 'A file, directory, or symlink in a sandbox workspace.', required: [] })
+  .openapi('FileEntry')
+
+const FileMakeDirectorySchema = z
+  .object({
+    path: z
+      .string()
+      .openapi({ description: 'The directory to create.', example: '/workspace/outdir' }),
+  })
+  .openapi({ description: 'The body of a make-directory request.', required: ['path'] })
+  .openapi('FileMakeDirectory')
+
+const FileMoveSchema = z
+  .object({
+    source: z
+      .string()
+      .openapi({
+        description: 'The file, directory, or symlink to move.',
+        example: '/workspace/old.txt',
+      }),
+    destination: z
+      .string()
+      .openapi({ description: 'The new path.', example: '/workspace/new.txt' }),
+  })
+  .openapi({ description: 'The body of a move-file request.', required: ['source', 'destination'] })
+  .openapi('FileMove')
+
+const FileRemoveSchema = z
+  .object({
+    path: z
+      .string()
+      .openapi({ description: 'The file or directory to remove.', example: '/workspace/old.txt' }),
+  })
+  .openapi({ description: 'The body of a remove-file request.', required: ['path'] })
+  .openapi('FileRemove')
 
 const ScanSchema = z
   .object({
@@ -51457,12 +52852,8 @@ const AutoscaleResponse = {
   description: 'A JSON object with autoscale configuration details.',
   content: {
     'application/json': {
-      schema: z
-        .object({ autoscale: DatabaseAutoscaleParamsSchema.exactOptional() })
-        .openapi({ required: [] }),
-      example: {
-        autoscale: { storage: { enabled: true, threshold_percent: 80, increment_gib: 10 } },
-      },
+      schema: DatabaseAutoscaleParamsSchema,
+      example: { storage: { enabled: true, threshold_percent: 80, increment_gib: 10 } },
     },
   },
   headers: z.object({
@@ -56472,6 +57863,182 @@ const DashboardNotFoundResponse = {
 const DashboardDeletedResponseResponse = {
   description: 'The dashboard was deleted. The body is an empty JSON object.',
   content: { 'application/json': { schema: z.strictObject({}), example: {} } },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const LogExportListDestinationsResponseResponse = {
+  description: 'A paginated list of log export destinations.',
+  content: {
+    'application/json': {
+      schema: LogExportListDestinationsResponseSchema,
+      example: {
+        destinations: [
+          {
+            uuid: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+            name: 'Production OTLP collector',
+            endpoint: 'https://otlp.example.com/otlp',
+            headers: [
+              { name: 'Authorization', secret: true, secret_configured: true },
+              { name: 'X-Scope-OrgID', value: 'tenant-1' },
+            ],
+            enabled: true,
+            status: {
+              delivery_status: 'DELIVERY_STATUS_ACTIVE',
+              regions: [
+                {
+                  region: 'nyc1',
+                  delivery_status: 'DELIVERY_STATUS_ACTIVE',
+                  last_success_at: '2026-11-20T10:15:00Z',
+                  last_report_at: '2026-11-20T10:16:00Z',
+                },
+              ],
+            },
+            created_at: '2026-11-20T09:30:00Z',
+            updated_at: '2026-11-20T09:30:00Z',
+          },
+        ],
+        pagination: { page: 1, pages: 1, per_page: 20, total: 1 },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const LogExportDestinationResponseResponse = {
+  description: 'A single log export destination.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({ destination: LogExportDestinationSchema })
+        .openapi({ required: ['destination'] }),
+      example: {
+        destination: {
+          uuid: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+          name: 'Production OTLP collector',
+          endpoint: 'https://otlp.example.com/otlp',
+          headers: [
+            { name: 'Authorization', secret: true, secret_configured: true },
+            { name: 'X-Scope-OrgID', value: 'tenant-1' },
+          ],
+          enabled: true,
+          status: {
+            delivery_status: 'DELIVERY_STATUS_ACTIVE',
+            regions: [
+              {
+                region: 'nyc1',
+                delivery_status: 'DELIVERY_STATUS_ACTIVE',
+                last_success_at: '2026-11-20T10:15:00Z',
+                last_report_at: '2026-11-20T10:16:00Z',
+              },
+            ],
+          },
+          created_at: '2026-11-20T09:30:00Z',
+          updated_at: '2026-11-20T09:30:00Z',
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const LogExportTestResponseResponse = {
+  description:
+    'The result of the test. A failed delivery is reported in the body (often without a `success` key, with `error` set), not with an HTTP error status. Treat a missing `success` as `false`.',
+  content: {
+    'application/json': {
+      schema: LogExportTestResultSchema,
+      examples: {
+        success: { summary: 'The destination accepted the test payload', value: { success: true } },
+        failure: {
+          summary: 'The destination rejected the test payload',
+          value: {
+            error: {
+              code: 'ERROR_CODE_AUTHENTICATION_FAILED',
+              http_status: 401,
+              message: 'The destination rejected the credentials.',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const LogExportDeletedResponseResponse = {
+  description: 'The resource was deleted. The body is an empty JSON object.',
+  content: { 'application/json': { schema: z.strictObject({}), example: {} } },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const LogExportListPoliciesResponseResponse = {
+  description: 'A paginated list of log export policies.',
+  content: {
+    'application/json': {
+      schema: LogExportListPoliciesResponseSchema,
+      example: {
+        policies: [
+          {
+            uuid: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+            name: 'Production Droplet logs',
+            destination_uuid: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+            resource_urns: ['do:droplet:12345'],
+            region: 'nyc1',
+            enabled: true,
+            created_at: '2026-11-20T09:45:00Z',
+            updated_at: '2026-11-20T09:45:00Z',
+          },
+        ],
+        pagination: { page: 1, pages: 1, per_page: 20, total: 1 },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const LogExportPolicyResponseResponse = {
+  description: 'A single log export policy.',
+  content: {
+    'application/json': {
+      schema: z.object({ policy: LogExportPolicySchema }).openapi({ required: ['policy'] }),
+      example: {
+        policy: {
+          uuid: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+          name: 'Production Droplet logs',
+          destination_uuid: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+          resource_urns: ['do:droplet:12345'],
+          region: 'nyc1',
+          enabled: true,
+          created_at: '2026-11-20T09:45:00Z',
+          updated_at: '2026-11-20T09:45:00Z',
+        },
+      },
+    },
+  },
   headers: z.object({
     'ratelimit-limit': RatelimitLimitHeaderSchema,
     'ratelimit-remaining': RatelimitRemainingHeaderSchema,
@@ -62775,33 +64342,6 @@ const ErrorsForbidden_2Response = {
   }),
 }
 
-const SandboxResponse = {
-  description: 'The response is a JSON object with a `sandbox` key holding the sandbox.',
-  content: {
-    'application/json': {
-      schema: z.object({ sandbox: SandboxSchema.exactOptional() }).openapi({ required: [] }),
-      examples: {
-        'Running Sandbox': {
-          value: {
-            sandbox: {
-              sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
-              template: 'base',
-              state: 'SANDBOX_STATE_RUNNING',
-              size_slug: 's-1vcpu-2gb',
-              created_at: '2026-11-20T12:00:00Z',
-            },
-          },
-        },
-      },
-    },
-  },
-  headers: z.object({
-    'ratelimit-limit': RatelimitLimitHeaderSchema,
-    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
-    'ratelimit-reset': RatelimitResetHeaderSchema,
-  }),
-}
-
 const SandboxCreatedResponse = {
   description: 'The sandbox was created and is running. `Location` is set to the new sandbox.',
   content: {
@@ -62894,6 +64434,142 @@ const TooManyRequestsTeamLimitResponse = {
   }),
 }
 
+const AllWorkspacesResponse = {
+  description:
+    'The response is a JSON object with a `workspaces` array and an optional `next_page_token` for cursor pagination.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          workspaces: z.array(Workspace_2Schema).exactOptional(),
+          next_page_token: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description: 'The token for the next page. Empty on the last page.',
+              example: '',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        'Workspaces Page': {
+          value: {
+            workspaces: [
+              {
+                workspace_id: '44444444-5555-4666-8777-888888888888',
+                name: 'my-workspace',
+                size_limit_gib: 10,
+                state: 'WORKSPACE_STATE_AVAILABLE',
+                last_saved_at: '2026-11-20T12:30:00Z',
+                created_at: '2026-11-20T12:00:00Z',
+              },
+            ],
+            next_page_token: '',
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const WorkspaceCreatedResponse = {
+  description: 'The workspace was created. `Location` may be set to the new workspace.',
+  content: {
+    'application/json': {
+      schema: z.object({ workspace: Workspace_2Schema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        'Created Workspace': {
+          value: {
+            workspace: {
+              workspace_id: '44444444-5555-4666-8777-888888888888',
+              name: 'my-workspace',
+              size_limit_gib: 10,
+              state: 'WORKSPACE_STATE_CREATING',
+              created_at: '2026-11-20T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+    Location: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The URL of the newly created workspace.',
+        example: '/v2/sandboxes/workspaces/44444444-5555-4666-8777-888888888888',
+        param: { required: false },
+      }),
+  }),
+}
+
+const WorkspaceResponse = {
+  description: 'A successful response with a single workspace.',
+  content: {
+    'application/json': {
+      schema: z.object({ workspace: Workspace_2Schema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        Workspace: {
+          value: {
+            workspace: {
+              workspace_id: '44444444-5555-4666-8777-888888888888',
+              name: 'my-workspace',
+              size_limit_gib: 10,
+              state: 'WORKSPACE_STATE_ATTACHED',
+              attached_sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+              last_saved_at: '2026-11-20T12:30:00Z',
+              created_at: '2026-11-20T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const ErrorsNotFound_2Response = {
+  description: 'The requested sandbox or template was not found for your team.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'not_found',
+        message: 'Sandbox not found for your team.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const DeletedResponse = {
+  description: 'The sandbox was deleted. The response body is empty.',
+  content: { 'application/json': { schema: z.looseObject({}) } },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
 const AllTemplatesResponse = {
   description:
     'The response is a JSON object with a `templates` array and an optional `next_page_token` for cursor pagination.',
@@ -62932,41 +64608,6 @@ const AllTemplatesResponse = {
               },
             ],
             next_page_token: '',
-          },
-        },
-      },
-    },
-  },
-  headers: z.object({
-    'ratelimit-limit': RatelimitLimitHeaderSchema,
-    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
-    'ratelimit-reset': RatelimitResetHeaderSchema,
-  }),
-}
-
-const TemplateResponse = {
-  description: 'A successful response with a single template.',
-  content: {
-    'application/json': {
-      schema: z.object({ template: TemplateSchema.exactOptional() }).openapi({ required: [] }),
-      examples: {
-        Template: {
-          value: {
-            template: {
-              template_id: '11111111-2222-4333-8444-555555555555',
-              name: 'my-custom-template',
-              status: 'TEMPLATE_STATUS_READY',
-              spec: {
-                base_template: 'coding-base',
-                image: {
-                  registry: 'registry.digitalocean.com',
-                  repository: 'my-team/my-image',
-                  tag: 'v1',
-                },
-              },
-              created_at: '2026-11-20T12:00:00Z',
-              updated_at: '2026-11-20T12:05:00Z',
-            },
           },
         },
       },
@@ -63023,28 +64664,34 @@ const TemplateCreatedResponse = {
   }),
 }
 
-const ErrorsNotFound_2Response = {
-  description: 'The requested sandbox or template was not found for your team.',
+const TemplateResponse = {
+  description: 'A successful response with a single template.',
   content: {
     'application/json': {
-      schema: Error_2Schema,
-      example: {
-        id: 'not_found',
-        message: 'Sandbox not found for your team.',
-        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      schema: z.object({ template: TemplateSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        Template: {
+          value: {
+            template: {
+              template_id: '11111111-2222-4333-8444-555555555555',
+              name: 'my-custom-template',
+              status: 'TEMPLATE_STATUS_READY',
+              spec: {
+                base_template: 'coding-base',
+                image: {
+                  registry: 'registry.digitalocean.com',
+                  repository: 'my-team/my-image',
+                  tag: 'v1',
+                },
+              },
+              created_at: '2026-11-20T12:00:00Z',
+              updated_at: '2026-11-20T12:05:00Z',
+            },
+          },
+        },
       },
     },
   },
-  headers: z.object({
-    'ratelimit-limit': RatelimitLimitHeaderSchema,
-    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
-    'ratelimit-reset': RatelimitResetHeaderSchema,
-  }),
-}
-
-const DeletedResponse = {
-  description: 'The sandbox was deleted. The response body is empty.',
-  content: { 'application/json': { schema: z.looseObject({}) } },
   headers: z.object({
     'ratelimit-limit': RatelimitLimitHeaderSchema,
     'ratelimit-remaining': RatelimitRemainingHeaderSchema,
@@ -63139,6 +64786,179 @@ const TemplateBuildResponse = {
   }),
 }
 
+const AllSnapshotsResponse = {
+  description:
+    'The response is a JSON object with a `snapshots` array and an optional `next_page_token` for cursor pagination.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          snapshots: z.array(SnapshotSchema).exactOptional(),
+          next_page_token: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description:
+                'Pass this as `page_token` to get the next page. Empty on the last page.',
+              example: '',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        'Snapshots Page': {
+          value: {
+            snapshots: [
+              {
+                snapshot_id: '33333333-4444-4555-8666-777777777777',
+                sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+                name: 'my-snapshot',
+                state: 'SNAPSHOT_STATE_COMPLETE',
+                size_bytes: '1073741824',
+                created_at: '2026-11-20T12:00:00Z',
+                ttl: '168h',
+              },
+            ],
+            next_page_token: '',
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SnapshotResponse = {
+  description: 'A successful response with a single snapshot.',
+  content: {
+    'application/json': {
+      schema: z.object({ snapshot: SnapshotSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        Snapshot: {
+          value: {
+            snapshot: {
+              snapshot_id: '33333333-4444-4555-8666-777777777777',
+              sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+              name: 'my-snapshot',
+              state: 'SNAPSHOT_STATE_COMPLETE',
+              size_bytes: '1073741824',
+              created_at: '2026-11-20T12:00:00Z',
+              ttl: '168h',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxResponse = {
+  description: 'The response is a JSON object with a `sandbox` key holding the sandbox.',
+  content: {
+    'application/json': {
+      schema: z.object({ sandbox: SandboxSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        'Running Sandbox': {
+          value: {
+            sandbox: {
+              sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+              template: 'base',
+              state: 'SANDBOX_STATE_RUNNING',
+              size_slug: 's-1vcpu-2gb',
+              created_at: '2026-11-20T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxForkedResponse = {
+  description:
+    'At least one fork started. The response is a JSON object with a `forks` array: one entry per requested fork, in order. Check each entry for an `error`.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          forks: z
+            .array(SandboxForkResultSchema)
+            .exactOptional()
+            .openapi({
+              description:
+                'One entry per requested fork, in order. Each entry is a sandbox or an error.',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        'Two Forks, One Started': {
+          value: {
+            forks: [
+              {
+                sandbox: {
+                  sandbox_id: '02b1f02b-e984-7a4e-bf7b-6ee7340cf73b',
+                  state: 'SANDBOX_STATE_RUNNING',
+                  size_slug: 's-1vcpu-2gb',
+                  created_at: '2026-11-20T12:00:00Z',
+                  snapshot_id: '33333333-4444-4555-8666-777777777777',
+                },
+              },
+              { error: { id: 'too_many_requests', message: 'The team is at its sandbox limit.' } },
+            ],
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SnapshotAcceptedResponse = {
+  description:
+    'The snapshot was accepted and is being created. Its state is usually `CREATING`. Poll retrieve until `COMPLETE` or `FAILED`.',
+  content: {
+    'application/json': {
+      schema: z.object({ snapshot: SnapshotSchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        'Accepted Snapshot': {
+          value: {
+            snapshot: {
+              snapshot_id: '33333333-4444-4555-8666-777777777777',
+              sandbox_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+              name: 'my-snapshot',
+              state: 'SNAPSHOT_STATE_CREATING',
+              created_at: '2026-11-20T12:00:00Z',
+              ttl: '168h',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
 const AllSandboxCommandsResponse = {
   description: 'The response is a JSON object with a `commands` array of running commands.',
   content: {
@@ -63219,6 +65039,345 @@ const SandboxCommandStreamResponse = {
         'Started Event': { value: { result: { started: { pid: 42 } } } },
         'Stdout Event': { value: { result: { stdout: 'aGVsbG8K' } } },
       },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxExecStreamResponse = {
+  description:
+    'A streaming response of exec events. Each chunk is a JSON object with either `result` (an exec event) or `error` (a stream transport error), matching the grpc-gateway stream envelope.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          result: SandboxExecEventSchema.exactOptional(),
+          error: StreamErrorSchema.exactOptional(),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        'Started Event': {
+          value: { result: { started: { exec_id: '01a0ef1a-d873-793d-ae6a-5dd6239be62a' } } },
+        },
+        'Stdout Event': { value: { result: { stdout: 'aGVsbG8K' } } },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxExecResizedResponse = {
+  description: 'The PTY was resized.',
+  content: { 'application/json': { schema: z.looseObject({}) } },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const SandboxExecStdinWrittenResponse = {
+  description: 'Stdin bytes were accepted.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          offset: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description:
+                'Bytes the guest has accepted after this write. Encoded as a string per protobuf JSON.',
+              example: '6',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: { 'Stdin Written': { value: { offset: '6' } } },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const FileContent_2Response = {
+  description:
+    'The raw payload (`application/octet-stream`), followed by a 73-byte integrity footer: `DOWSSHA1` (8 bytes), the 64-character lowercase hex SHA-256 of the payload, and a newline. Strip the footer before you save the payload. Headers: `X-Workspace-Is-Archive` is `"true"` when the payload is a tar archive. `X-Workspace-Size-Bytes` is the payload size in bytes as a progress hint; it is not `Content-Length` and does not count the footer.',
+  content: {
+    'application/octet-stream': { schema: z.file().openapi({ type: 'string', format: 'binary' }) },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+    'X-Workspace-Is-Archive': z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: '`"true"` when the payload is a tar archive.',
+        example: 'false',
+        param: { required: false },
+      }),
+    'X-Workspace-Size-Bytes': z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Payload size in bytes as a progress hint (excludes the footer).',
+        example: '12',
+        param: { required: false },
+      }),
+  }),
+}
+
+const ErrorsPayloadTooLarge_2Response = {
+  description: 'The request body is larger than 50 MiB.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'payload_too_large',
+        message: 'The body is larger than 50 MiB.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const ErrorsServiceUnavailableResponse = {
+  description: 'Too many transfers are in progress. Retry later.',
+  content: {
+    'application/json': {
+      schema: Error_2Schema,
+      example: {
+        id: 'service_unavailable',
+        message: 'Too many transfers are in progress. Retry later.',
+        request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const FileExistsResponse = {
+  description:
+    'Whether the path exists. A missing path answers `200` with `exists` false (omitted from the JSON body, so `{}` means the path does not exist). `404` means the sandbox was not found.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          exists: z
+            .boolean()
+            .exactOptional()
+            .openapi({
+              description:
+                'True when a file, directory, or symlink exists at `path`. Omitted when false.',
+              example: true,
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: { Exists: { value: { exists: true } }, Missing: { value: {} } },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const FileInfo_2Response = {
+  description: 'File, directory, or symlink metadata at the requested path.',
+  content: {
+    'application/json': {
+      schema: z.object({ entry: FileEntrySchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        'File Info': {
+          value: {
+            entry: {
+              name: 'hello.txt',
+              type: 'FILE_ENTRY_TYPE_FILE',
+              path: '/workspace/hello.txt',
+              size: '12',
+              mode: 420,
+              permissions: '-rw-r--r--',
+              owner: 'user',
+              group: 'user',
+              modified_time: '2026-03-25T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const FileListResponse = {
+  description: 'The entries under the requested directory.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({ entries: z.array(FileEntrySchema).exactOptional() })
+        .openapi({ required: [] }),
+      examples: {
+        'Directory Listing': {
+          value: {
+            entries: [
+              {
+                name: 'hello.txt',
+                type: 'FILE_ENTRY_TYPE_FILE',
+                path: '/workspace/hello.txt',
+                size: '12',
+                mode: 420,
+                permissions: '-rw-r--r--',
+                owner: 'user',
+                group: 'user',
+                modified_time: '2026-03-25T12:00:00Z',
+              },
+            ],
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const FileDirectoryCreatedResponse = {
+  description:
+    'The directory at `path`, whether it was created or already existed. `created` is false (and omitted) when the directory already existed.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          created: z
+            .boolean()
+            .exactOptional()
+            .openapi({
+              description: 'False when the directory already existed. Omitted when false.',
+              example: true,
+            }),
+          entry: FileEntrySchema.exactOptional(),
+        })
+        .openapi({ required: [] }),
+      examples: {
+        Created: {
+          value: {
+            created: true,
+            entry: {
+              name: 'outdir',
+              type: 'FILE_ENTRY_TYPE_DIRECTORY',
+              path: '/workspace/outdir',
+              size: '0',
+              mode: 493,
+              permissions: 'drwxr-xr-x',
+              owner: 'user',
+              group: 'user',
+              modified_time: '2026-03-25T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const FileMovedResponse = {
+  description: 'The entry at its new path.',
+  content: {
+    'application/json': {
+      schema: z.object({ entry: FileEntrySchema.exactOptional() }).openapi({ required: [] }),
+      examples: {
+        Moved: {
+          value: {
+            entry: {
+              name: 'new.txt',
+              type: 'FILE_ENTRY_TYPE_FILE',
+              path: '/workspace/new.txt',
+              size: '12',
+              mode: 420,
+              permissions: '-rw-r--r--',
+              owner: 'user',
+              group: 'user',
+              modified_time: '2026-03-25T12:00:00Z',
+            },
+          },
+        },
+      },
+    },
+  },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const FileRemovedResponse = {
+  description: 'The path was removed, or it did not exist.',
+  content: { 'application/json': { schema: z.looseObject({}) } },
+  headers: z.object({
+    'ratelimit-limit': RatelimitLimitHeaderSchema,
+    'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+    'ratelimit-reset': RatelimitResetHeaderSchema,
+  }),
+}
+
+const FileUploadedResponse = {
+  description: 'The file was written.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          path: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description: 'The absolute path the file was written to.',
+              example: '/workspace/hello.txt',
+            }),
+          bytes_written: z
+            .string()
+            .exactOptional()
+            .openapi({
+              description: 'The number of bytes written. Encoded as a string per protobuf JSON.',
+              example: '12',
+            }),
+        })
+        .openapi({ required: [] }),
+      examples: { Uploaded: { value: { path: '/workspace/hello.txt', bytes_written: '12' } } },
     },
   },
   headers: z.object({
@@ -67598,6 +69757,192 @@ const DashboardUuidParamsSchema = z
     },
   })
 
+const LogExportPageParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.int().min(1),
+  )
+  .default(1)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'pagination.page',
+      required: false,
+      description: "Which 'page' of paginated results to return.",
+      schema: { type: 'integer', minimum: 1, default: 1 },
+      example: 1,
+    },
+  })
+
+const LogExportPerPageParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.int().min(1).max(200),
+  )
+  .default(20)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'pagination.per_page',
+      required: false,
+      description: 'Number of items returned per page.',
+      schema: { type: 'integer', minimum: 1, maximum: 200, default: 20 },
+      example: 20,
+    },
+  })
+
+const LogExportDestinationsSortParamsSchema = z
+  .enum(['name', 'created_at', 'updated_at'])
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'pagination.sort',
+      required: false,
+      description:
+        'Field to sort by. Matched case-insensitively. Any other value is rejected with `400`.',
+      schema: { type: 'string', enum: ['name', 'created_at', 'updated_at'] },
+      example: 'created_at',
+    },
+  })
+
+const LogExportSortDirectionParamsSchema = z
+  .enum(['asc', 'desc'])
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'pagination.sort_direction',
+      required: false,
+      description: 'Sort direction.',
+      schema: { type: 'string', enum: ['asc', 'desc'] },
+      example: 'desc',
+    },
+  })
+
+const LogExportDestinationsNameParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'name',
+      required: false,
+      description: 'Only return destinations whose name contains this value.',
+      schema: { type: 'string' },
+      example: 'production',
+    },
+  })
+
+const LogExportEnabledParamsSchema = z
+  .stringbool()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'enabled',
+      required: false,
+      description: 'Only return items with this enabled state.',
+      schema: { type: 'boolean' },
+      example: true,
+    },
+  })
+
+const LogExportDestinationUuidParamsSchema = z
+  .uuid()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'uuid',
+      description: 'A unique identifier for a log export destination.',
+      required: true,
+      schema: { type: 'string', format: 'uuid' },
+      example: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+    },
+  })
+
+const LogExportPoliciesSortParamsSchema = z
+  .enum(['name', 'region', 'created_at', 'updated_at'])
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'pagination.sort',
+      required: false,
+      description:
+        'Field to sort by. Matched case-insensitively. Any other value is rejected with `400`.',
+      schema: { type: 'string', enum: ['name', 'region', 'created_at', 'updated_at'] },
+      example: 'created_at',
+    },
+  })
+
+const LogExportPoliciesNameParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'name',
+      required: false,
+      description: 'Only return policies whose name contains this value.',
+      schema: { type: 'string' },
+      example: 'production',
+    },
+  })
+
+const LogExportPoliciesDestinationUuidParamsSchema = z
+  .uuid()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'destination_uuid',
+      required: false,
+      description: 'Only return policies that send to this destination.',
+      schema: { type: 'string', format: 'uuid' },
+      example: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+    },
+  })
+
+const LogExportPoliciesRegionParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'region',
+      required: false,
+      description: 'Only return policies for this region.',
+      schema: { type: 'string' },
+      example: 'nyc1',
+    },
+  })
+
+const LogExportPolicyUuidParamsSchema = z
+  .uuid()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'uuid',
+      description: 'A unique identifier for a log export policy.',
+      required: true,
+      schema: { type: 'string', format: 'uuid' },
+      example: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+    },
+  })
+
 const NotificationChannelIdParamsSchema = z
   .uuid()
   .openapi({
@@ -69213,6 +71558,31 @@ const StateParamsSchema = SandboxStateSchema.openapi({
   },
 }).exactOptional()
 
+const WorkspaceStateParamsSchema = WorkspaceState_2Schema.openapi({
+  param: {
+    in: 'query',
+    name: 'state',
+    required: false,
+    description:
+      'Return only workspaces in this state. When unset, return workspaces in any state.',
+    schema: { $ref: '#/components/schemas/workspace_state-2' },
+    example: 'WORKSPACE_STATE_AVAILABLE',
+  },
+}).exactOptional()
+
+const WorkspaceIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'workspace_id',
+      description: 'The unique ID of the workspace.',
+      required: true,
+      schema: { type: 'string' },
+      example: '44444444-5555-4666-8777-888888888888',
+    },
+  })
+
 const TemplateIdParamsSchema = z
   .string()
   .openapi({
@@ -69236,6 +71606,34 @@ const BuildIdParamsSchema = z
       required: true,
       schema: { type: 'string' },
       example: '22222222-3333-4444-8555-666666666666',
+    },
+  })
+
+const FilterSandboxIdParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'sandbox_id',
+      required: false,
+      description:
+        'Return only the snapshots of this sandbox. When unset, return every snapshot of your team.',
+      schema: { type: 'string' },
+      example: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+    },
+  })
+
+const SnapshotIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'snapshot_id',
+      description: 'The ID of the snapshot.',
+      required: true,
+      schema: { type: 'string' },
+      example: '33333333-4444-4555-8666-777777777777',
     },
   })
 
@@ -69267,6 +71665,96 @@ const PidParamsSchema = z
       required: true,
       schema: { type: 'integer', format: 'int64' },
       example: 42,
+    },
+  })
+
+const ExecIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'exec_id',
+      description: 'The ID of the exec session returned by the start stream.',
+      required: true,
+      schema: { type: 'string' },
+      example: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
+    },
+  })
+
+const ParametersFilePathParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'path',
+      required: true,
+      description:
+        'A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.',
+      schema: { type: 'string' },
+      example: '/workspace/hello.txt',
+    },
+  })
+
+const AsArchiveParamsSchema = z
+  .stringbool()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'as_archive',
+      required: false,
+      description: 'When true, send the path as a tar archive. Required to download a directory.',
+      schema: { type: 'boolean' },
+      example: false,
+    },
+  })
+
+const ListDepthParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'depth',
+      required: false,
+      description:
+        "How many levels to list. `0` or `1` lists the directory's own entries; `2` also lists the entries of its subdirectories, and so on.",
+      schema: { type: 'integer', format: 'int64' },
+      example: 1,
+    },
+  })
+
+const IsArchiveParamsSchema = z
+  .stringbool()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'is_archive',
+      required: false,
+      description: 'When true, the request body is a tar archive to extract at `path`.',
+      schema: { type: 'boolean' },
+      example: false,
+    },
+  })
+
+const XContentSha256ParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'header',
+      name: 'X-Content-Sha256',
+      required: false,
+      description:
+        'Lowercase hex SHA-256 of the upload body. The sandbox checks it after the write.',
+      schema: { type: 'string' },
+      example: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
     },
   })
 
@@ -69595,7 +72083,7 @@ const SnapshotResourceTypeParamsSchema = z
     },
   })
 
-const SnapshotIdParamsSchema = ((schema) =>
+const ParametersSnapshotIdParamsSchema = ((schema) =>
   z.union([
     z.preprocess(
       (val) =>
@@ -81484,7 +83972,7 @@ export const postV2HarnessRuntimeWorkspacesRoute = createRoute({
     },
     409: {
       description:
-        "The team's workspace count or total size limit is reached, or a create with this Idempotency-Key is still in progress or created a workspace that is being deleted.",
+        "Branch on the error `id`. Permanent until the team frees capacity: `workspace_quota_exceeded` (the team's workspace count or total size limit is reached; the message says which). Transient, retry in a moment with the same Idempotency-Key: `idempotency_in_progress` (the first request with this key is still running) or `idempotency_resource_deleting` (the key belongs to a workspace that is being deleted).",
       content: { 'application/json': { schema: ErrorSchema } },
       headers: z.object({
         'ratelimit-limit': RatelimitLimitHeaderSchema,
@@ -81493,7 +83981,8 @@ export const postV2HarnessRuntimeWorkspacesRoute = createRoute({
       }),
     },
     422: {
-      description: 'The Idempotency-Key was already used with a different body.',
+      description:
+        '`idempotency_key_reused`: the Idempotency-Key was already used with a different body. Permanent for this key; send the new request with a new key.',
       content: { 'application/json': { schema: ErrorSchema } },
       headers: z.object({
         'ratelimit-limit': RatelimitLimitHeaderSchema,
@@ -83286,6 +85775,18 @@ export const postV2DatabasesRoute = createRoute({
                   { type: 'droplet', value: '163973392' },
                   { type: 'tag', value: 'test', description: 'a test tag' },
                 ],
+              },
+            },
+            'Create a New Database Cluster with storage autoscaling': {
+              value: {
+                name: 'backend',
+                engine: 'pg',
+                version: '14',
+                region: 'nyc3',
+                size: 'db-s-2vcpu-4gb',
+                num_nodes: 2,
+                storage_size_mib: 61440,
+                storage_autoscale: { enabled: true, threshold_percent: 80, increment_gib: 10 },
               },
             },
             'Restore from a Database Cluster Backup': {
@@ -88618,6 +91119,375 @@ export const deleteV2InsightsDashboardsUuidRoute = createRoute({
   security: [{ bearer_auth: ['insights:delete'] }],
 })
 
+export const getV2InsightsLogExportDestinationsRoute = createRoute({
+  method: 'get',
+  path: '/v2/insights/log-export/destinations',
+  tags: ['Insights'],
+  summary: 'List Log Export Destinations',
+  description:
+    'To list the log export destinations in your team, send a GET request to\n`/v2/insights/log-export/destinations`.\n\nResults are paginated with `pagination.page` and `pagination.per_page`\n(default `20`, maximum `200`) and can be sorted with `pagination.sort`\n(`name`, `created_at`, or `updated_at`) and `pagination.sort_direction`.\nOptionally filter by `name` (substring match) and `enabled`.\n',
+  operationId: 'insights_list_logExportDestinations',
+  request: {
+    query: z.object({
+      'pagination.page': LogExportPageParamsSchema,
+      'pagination.per_page': LogExportPerPageParamsSchema,
+      'pagination.sort': LogExportDestinationsSortParamsSchema,
+      'pagination.sort_direction': LogExportSortDirectionParamsSchema,
+      name: LogExportDestinationsNameParamsSchema,
+      enabled: LogExportEnabledParamsSchema,
+    }),
+  },
+  responses: {
+    200: LogExportListDestinationsResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:read'] }],
+})
+
+export const postV2InsightsLogExportDestinationsRoute = createRoute({
+  method: 'post',
+  path: '/v2/insights/log-export/destinations',
+  tags: ['Insights'],
+  summary: 'Create a Log Export Destination',
+  description:
+    "To create a log export destination, send a POST request to\n`/v2/insights/log-export/destinations` with a `name` and an `endpoint`. A\ndestination is an OTLP/HTTP endpoint that receives exported logs; add a\nlog export policy to choose which logs are sent to it.\n\nHeader values marked `secret` are write-only. Subsequent reads never return\nsecret values; they report `secret_configured` instead.\n\nDestination names and endpoints are unique within a team; reusing either\nreturns `409`. Reaching the team's destination limit returns `429` with\nerror `id` `log_export_destination_limit_reached`. Temporary header-\nencryption failures return `503`.\n\nThe response status is `200` and the body contains the created destination.\n",
+  operationId: 'insights_create_logExportDestination',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: LogExportDestinationCreateRequestSchema,
+          example: {
+            name: 'Production OTLP collector',
+            endpoint: 'https://otlp.example.com/otlp',
+            headers: [
+              { name: 'Authorization', value: 'Bearer example-token', secret: true },
+              { name: 'X-Scope-OrgID', value: 'tenant-1' },
+            ],
+            enabled: true,
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: LogExportDestinationResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    409: ConflictResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    503: {
+      description: 'Header encryption is temporarily unavailable. Retry the request.',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:create'] }],
+})
+
+export const postV2InsightsLogExportDestinationsTestRoute = createRoute({
+  method: 'post',
+  path: '/v2/insights/log-export/destinations/test',
+  tags: ['Insights'],
+  summary: 'Test a Log Export Destination Configuration',
+  description:
+    "To send a test payload to a destination that has not been created yet, send\na POST request to `/v2/insights/log-export/destinations/test` with a\n`destination_config`. The endpoint and headers are used for the test and are\nnot stored. The scope required is `insights:update`.\n\nThe endpoint must pass the same rules as the `endpoint` of a create request,\nor the request returns `400`. A successful test does not guarantee that\ncreating the destination will succeed: the name is required, the team's\ndestination limit may be reached, and the endpoint must be unique among the\nteam's destinations.\n\nA failed delivery is reported in the response body (often without a\n`success` key, with `error` set); the HTTP status is still `200`. Treat a\nmissing `success` as `false`. Tests are rate limited per team and return\n`429` when the limit is reached.\n",
+  operationId: 'insights_validate_logExportDestinationConfig',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: LogExportDestinationTestRequestSchema,
+          example: {
+            destination_config: {
+              endpoint: 'https://otlp.example.com/otlp',
+              headers: [{ name: 'Authorization', value: 'Bearer example-token', secret: true }],
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: LogExportTestResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:update'] }],
+})
+
+export const getV2InsightsLogExportDestinationsUuidRoute = createRoute({
+  method: 'get',
+  path: '/v2/insights/log-export/destinations/{uuid}',
+  tags: ['Insights'],
+  summary: 'Retrieve a Log Export Destination',
+  description:
+    'To retrieve a log export destination, send a GET request to\n`/v2/insights/log-export/destinations/{uuid}`. Secret header values are never\nreturned.\n',
+  operationId: 'insights_get_logExportDestination',
+  request: { params: z.object({ uuid: LogExportDestinationUuidParamsSchema }) },
+  responses: {
+    200: LogExportDestinationResponseResponse,
+    401: UnauthorizedResponse,
+    404: NotFoundResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:read'] }],
+})
+
+export const putV2InsightsLogExportDestinationsUuidRoute = createRoute({
+  method: 'put',
+  path: '/v2/insights/log-export/destinations/{uuid}',
+  tags: ['Insights'],
+  summary: 'Update a Log Export Destination',
+  description:
+    'To update a log export destination, send a PUT request to\n`/v2/insights/log-export/destinations/{uuid}`.\n\nOmitted `name`, `endpoint`, and `enabled` keep their stored values.\n\n`headers` always replaces the stored list. A null, omitted, or empty\n`headers` value clears every header, including secrets. On every update that\nshould keep headers, send the full list again. To keep a secret header,\ninclude it with its `name` and `secret` set to `true` and omit `value`.\n\nChanging the name or endpoint to one already used by another destination in\nyour team returns `409`. A concurrent header update may also return `409`\n(retry). Temporary header-encryption failures return `503`.\n',
+  operationId: 'insights_update_logExportDestination',
+  request: {
+    params: z.object({ uuid: LogExportDestinationUuidParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: LogExportDestinationUpdateRequestSchema,
+          example: {
+            name: 'Production OTLP collector',
+            enabled: true,
+            headers: [
+              { name: 'Authorization', secret: true },
+              { name: 'X-Scope-OrgID', value: 'tenant-2' },
+            ],
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: LogExportDestinationResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    404: NotFoundResponse,
+    409: ConflictResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    503: {
+      description: 'Header encryption is temporarily unavailable. Retry the request.',
+      content: { 'application/json': { schema: ErrorSchema } },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:update'] }],
+})
+
+export const deleteV2InsightsLogExportDestinationsUuidRoute = createRoute({
+  method: 'delete',
+  path: '/v2/insights/log-export/destinations/{uuid}',
+  tags: ['Insights'],
+  summary: 'Delete a Log Export Destination',
+  description:
+    'To delete a log export destination, send a DELETE request to\n`/v2/insights/log-export/destinations/{uuid}`.\n\nA destination that is still referenced by a log export policy, enabled or\ndisabled, cannot be deleted and the request returns `400`. Delete the policies\nor point them at another destination first.\n\nA successful request returns `200` with an empty JSON object as the body.\n',
+  operationId: 'insights_delete_logExportDestination',
+  request: { params: z.object({ uuid: LogExportDestinationUuidParamsSchema }) },
+  responses: {
+    200: LogExportDeletedResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    404: NotFoundResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:delete'] }],
+})
+
+export const postV2InsightsLogExportDestinationsUuidTestRoute = createRoute({
+  method: 'post',
+  path: '/v2/insights/log-export/destinations/{uuid}/test',
+  tags: ['Insights'],
+  summary: 'Test a Log Export Destination',
+  description:
+    "To send a test payload to an existing log export destination, send a POST\nrequest to `/v2/insights/log-export/destinations/{uuid}/test`. The test uses\nthe stored endpoint and headers, including secret headers, so it requires\nthe `insights:update` scope.\n\nThe test never changes the destination's delivery status. A failed delivery\nis reported in the response body (often without a `success` key, with\n`error` set); the HTTP status is still `200`. Treat a missing `success` as\n`false`. A stored endpoint that no longer passes egress validation returns\n`400`. Tests are rate limited per team and return `429` when the limit is\nreached.\n",
+  operationId: 'insights_validate_logExportDestination',
+  request: { params: z.object({ uuid: LogExportDestinationUuidParamsSchema }) },
+  responses: {
+    200: LogExportTestResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    404: NotFoundResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:update'] }],
+})
+
+export const getV2InsightsLogExportPoliciesRoute = createRoute({
+  method: 'get',
+  path: '/v2/insights/log-export/policies',
+  tags: ['Insights'],
+  summary: 'List Log Export Policies',
+  description:
+    'To list the log export policies in your team, send a GET request to\n`/v2/insights/log-export/policies`.\n\nResults are paginated with `pagination.page` and `pagination.per_page`\n(default `20`, maximum `200`) and can be sorted with `pagination.sort`\n(`name`, `region`, `created_at`, or `updated_at`) and\n`pagination.sort_direction`. Optionally filter by `name` (substring match),\n`destination_uuid`, `region`, and `enabled`.\n',
+  operationId: 'insights_list_logExportPolicies',
+  request: {
+    query: z.object({
+      'pagination.page': LogExportPageParamsSchema,
+      'pagination.per_page': LogExportPerPageParamsSchema,
+      'pagination.sort': LogExportPoliciesSortParamsSchema,
+      'pagination.sort_direction': LogExportSortDirectionParamsSchema,
+      name: LogExportPoliciesNameParamsSchema,
+      destination_uuid: LogExportPoliciesDestinationUuidParamsSchema,
+      region: LogExportPoliciesRegionParamsSchema,
+      enabled: LogExportEnabledParamsSchema,
+    }),
+  },
+  responses: {
+    200: LogExportListPoliciesResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:read'] }],
+})
+
+export const postV2InsightsLogExportPoliciesRoute = createRoute({
+  method: 'post',
+  path: '/v2/insights/log-export/policies',
+  tags: ['Insights'],
+  summary: 'Create a Log Export Policy',
+  description:
+    "To create a log export policy, send a POST request to\n`/v2/insights/log-export/policies` with a `name`, a `destination_uuid`, and a\n`region`. A policy selects your team's logs in one region and sends them to a\ndestination. When `resource_urns` is empty, all of the team's logs in the\nregion are exported.\n\nPolicy names are unique within a team; reusing one returns `409`. An unknown\ndestination, or one owned by another team, returns `404`. Reaching the team's\npolicy limit returns `429` with error `id` `log_export_policy_limit_reached`.\nReaching the destination's per-destination policy limit returns `429` with\nerror `id` `log_export_policies_per_destination_limit_reached`.\n\nThe response status is `200` and the body contains the created policy.\n",
+  operationId: 'insights_create_logExportPolicy',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: LogExportPolicyCreateRequestSchema,
+          example: {
+            name: 'Production Droplet logs',
+            destination_uuid: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+            region: 'nyc1',
+            resource_urns: ['do:droplet:12345'],
+            enabled: true,
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: LogExportPolicyResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    404: NotFoundResponse,
+    409: ConflictResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:create'] }],
+})
+
+export const getV2InsightsLogExportPoliciesUuidRoute = createRoute({
+  method: 'get',
+  path: '/v2/insights/log-export/policies/{uuid}',
+  tags: ['Insights'],
+  summary: 'Retrieve a Log Export Policy',
+  description:
+    'To retrieve a log export policy, send a GET request to\n`/v2/insights/log-export/policies/{uuid}`.\n',
+  operationId: 'insights_get_logExportPolicy',
+  request: { params: z.object({ uuid: LogExportPolicyUuidParamsSchema }) },
+  responses: {
+    200: LogExportPolicyResponseResponse,
+    401: UnauthorizedResponse,
+    404: NotFoundResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:read'] }],
+})
+
+export const putV2InsightsLogExportPoliciesUuidRoute = createRoute({
+  method: 'put',
+  path: '/v2/insights/log-export/policies/{uuid}',
+  tags: ['Insights'],
+  summary: 'Update a Log Export Policy',
+  description:
+    "To update a log export policy, send a PUT request to\n`/v2/insights/log-export/policies/{uuid}`.\n\nOmitted `name`, `destination_uuid`, and `enabled` keep their stored values.\nThe region cannot be changed. `resource_urns` always replaces the stored list;\na null or empty value selects all of the team's logs in the policy's region.\n\nChanging the name to one already used by another policy in your team returns\n`409`. An unknown destination, or one owned by another team, returns `404`.\n",
+  operationId: 'insights_update_logExportPolicy',
+  request: {
+    params: z.object({ uuid: LogExportPolicyUuidParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: LogExportPolicyUpdateRequestSchema,
+          example: {
+            name: 'Production Droplet logs',
+            enabled: false,
+            resource_urns: ['do:droplet:12345', 'do:droplet:67890'],
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: LogExportPolicyResponseResponse,
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    404: NotFoundResponse,
+    409: ConflictResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:update'] }],
+})
+
+export const deleteV2InsightsLogExportPoliciesUuidRoute = createRoute({
+  method: 'delete',
+  path: '/v2/insights/log-export/policies/{uuid}',
+  tags: ['Insights'],
+  summary: 'Delete a Log Export Policy',
+  description:
+    'To delete a log export policy, send a DELETE request to\n`/v2/insights/log-export/policies/{uuid}`.\n\nA successful request returns `200` with an empty JSON object as the body.\n',
+  operationId: 'insights_delete_logExportPolicy',
+  request: { params: z.object({ uuid: LogExportPolicyUuidParamsSchema }) },
+  responses: {
+    200: LogExportDeletedResponseResponse,
+    401: UnauthorizedResponse,
+    404: NotFoundResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['insights:delete'] }],
+})
+
 export const getV2InsightsNotificationChannelsRoute = createRoute({
   method: 'get',
   path: '/v2/insights/notification-channels',
@@ -90801,7 +93671,7 @@ export const postV2MicrovmsRoute = createRoute({
   tags: ['MicroVMs'],
   summary: 'Create a MicroVM',
   description:
-    'To create a MicroVM, send a POST request to `/v2/microvms`.\n\n`name` and `source` are required. Set `source.oci_ref` to create the MicroVM from a\n`linux/amd64` container image, or `source.checkpoint_id` to create it from a checkpoint.\nWith `oci_ref`, `region` and `size` are also required.\n\nA MicroVM created from an image is returned with `state` set to `creating`. Poll\n`GET /v2/microvms/{microvm_id}` until `state` is `running`. A MicroVM created from a\ncheckpoint is usually returned already `running`.\n\nAll settings are fixed at creation. There is no update endpoint.\n',
+    'To create a MicroVM, send a POST request to `/v2/microvms`.\n\n`name` and `source` are required. Set `source.oci_ref` to create the MicroVM from a\n`linux/amd64` container image, or `source.checkpoint_id` to create it from a checkpoint.\nWith `oci_ref`, `region` and `size` are also required. For a private image in a\nregistry other than DigitalOcean Container Registry, also set\n`source.registry_credential`.\n\nA MicroVM created from an image is returned with `state` set to `creating`. Poll\n`GET /v2/microvms/{microvm_id}` until `state` is `running`. A MicroVM created from a\ncheckpoint is usually returned already `running`.\n\nAll settings are fixed at creation. There is no update endpoint.\n',
   operationId: 'microvms_create',
   request: {
     body: {
@@ -90819,6 +93689,29 @@ export const postV2MicrovmsRoute = createRoute({
                 http_protocol: 'http',
                 auto_pause: { idle_timeout: '5m' },
                 tags: ['example'],
+              },
+            },
+            'With an Entrypoint and Command': {
+              value: {
+                name: 'example-custom-command',
+                region: 'mkc1',
+                size: { cpu: 1, memory: 2048 },
+                source: { oci_ref: 'docker.io/library/nginx:latest' },
+                http_port: 80,
+                entrypoint: ['/bin/sh', '-c'],
+                command: ["exec nginx -g 'daemon off;'"],
+              },
+            },
+            'From a Private Registry': {
+              value: {
+                name: 'example-private-image',
+                region: 'mkc1',
+                size: { cpu: 1, memory: 2048 },
+                source: {
+                  oci_ref: '123456789012.dkr.ecr.us-east-1.amazonaws.com/example:latest',
+                  registry_credential: { username: 'AWS', password: 'example-registry-token' },
+                },
+                http_port: 80,
               },
             },
             'From a Checkpoint': {
@@ -95655,7 +98548,6 @@ export const postV2SandboxesRoute = createRoute({
     },
   },
   responses: {
-    200: SandboxResponse,
     201: SandboxCreatedResponse,
     400: {
       description: 'The body is not valid JSON, or it contains an unknown field.',
@@ -95693,6 +98585,114 @@ export const postV2SandboxesRoute = createRoute({
     default: UnexpectedErrorResponse,
   },
   security: [{ bearer_auth: ['sandbox:create'] }],
+})
+
+export const getV2SandboxesWorkspacesRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/workspaces',
+  tags: ['Sandboxes'],
+  summary: 'List Workspaces',
+  description: "List your team's persistent workspaces, optionally filtered by state.\n",
+  operationId: 'sandboxes_list_workspaces',
+  request: {
+    query: z.object({
+      page_size: ParametersPageSizeParamsSchema,
+      page_token: ParametersPageTokenParamsSchema,
+      state: WorkspaceStateParamsSchema,
+    }),
+  },
+  responses: {
+    200: AllWorkspacesResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_workspaces:read'] }],
+})
+
+export const postV2SandboxesWorkspacesRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/workspaces',
+  tags: ['Sandboxes'],
+  summary: 'Create a Workspace',
+  description:
+    'Create a persistent workspace of the given size. A workspace is a durable\ndisk that outlives any one sandbox. A successful create responds\n`201 Created`, with `Location` set to the new workspace. Attach it to a\nsandbox by passing its ID as `workspace_id` when you create the sandbox.\n',
+  operationId: 'sandboxes_create_workspace',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: WorkspaceCreateSchema,
+          examples: { 'Create Workspace': { value: { name: 'my-workspace', size_limit_gib: 10 } } },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: WorkspaceCreatedResponse,
+    400: {
+      description: 'The body is not valid JSON, or it contains an unknown field.',
+      content: { 'application/json': { schema: Error_2Schema } },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    409: ErrorsConflict_2Response,
+    422: ErrorsUnprocessableEntityResponse,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_workspaces:create'] }],
+})
+
+export const getV2SandboxesWorkspacesWorkspaceIdRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/workspaces/{workspace_id}',
+  tags: ['Sandboxes'],
+  summary: 'Retrieve a Workspace',
+  description: 'Retrieve a workspace by ID. The workspace must belong to your team.\n',
+  operationId: 'sandboxes_get_workspace',
+  request: { params: z.object({ workspace_id: WorkspaceIdParamsSchema }) },
+  responses: {
+    200: WorkspaceResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_workspaces:read'] }],
+})
+
+export const deleteV2SandboxesWorkspacesWorkspaceIdRoute = createRoute({
+  method: 'delete',
+  path: '/v2/sandboxes/workspaces/{workspace_id}',
+  tags: ['Sandboxes'],
+  summary: 'Delete a Workspace',
+  description:
+    'Delete a workspace and its data. Only a workspace that is not attached to a\nsandbox can be deleted.\n',
+  operationId: 'sandboxes_delete_workspace',
+  request: { params: z.object({ workspace_id: WorkspaceIdParamsSchema }) },
+  responses: {
+    200: DeletedResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox_workspaces:delete'] }],
 })
 
 export const getV2SandboxesTemplatesRoute = createRoute({
@@ -95748,7 +98748,6 @@ export const postV2SandboxesTemplatesRoute = createRoute({
     },
   },
   responses: {
-    200: TemplateResponse,
     201: TemplateCreatedResponse,
     400: {
       description: 'The body is not valid JSON, or it contains an unknown field.',
@@ -95905,6 +98904,91 @@ export const getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute = createRoute({
   security: [{ bearer_auth: ['sandbox_templates:read'] }],
 })
 
+export const getV2SandboxesSnapshotsRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/snapshots',
+  tags: ['Sandboxes'],
+  summary: 'List Snapshots',
+  description:
+    "List your team's snapshots, newest first. Pass `sandbox_id` to list the\nsnapshots of one sandbox.\n",
+  operationId: 'sandboxes_list_snapshots',
+  request: {
+    query: z.object({
+      sandbox_id: FilterSandboxIdParamsSchema,
+      page_size: ParametersPageSizeParamsSchema,
+      page_token: ParametersPageTokenParamsSchema,
+    }),
+  },
+  responses: {
+    200: AllSnapshotsResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: {
+      description: 'The sandbox in `sandbox_id` was not found for your team.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'not_found',
+            message: 'Sandbox not found for your team.',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const getV2SandboxesSnapshotsSnapshotIdRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/snapshots/{snapshot_id}',
+  tags: ['Sandboxes'],
+  summary: 'Retrieve a Snapshot',
+  description:
+    'Retrieve a snapshot by its ID. Use it to poll a snapshot until it is\n`COMPLETE`. The snapshot must belong to your team.\n',
+  operationId: 'sandboxes_get_snapshot',
+  request: { params: z.object({ snapshot_id: SnapshotIdParamsSchema }) },
+  responses: {
+    200: SnapshotResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const deleteV2SandboxesSnapshotsSnapshotIdRoute = createRoute({
+  method: 'delete',
+  path: '/v2/sandboxes/snapshots/{snapshot_id}',
+  tags: ['Sandboxes'],
+  summary: 'Delete a Snapshot',
+  description: 'Delete a snapshot. Sandboxes already started from it are not affected.\n',
+  operationId: 'sandboxes_delete_snapshot',
+  request: { params: z.object({ snapshot_id: SnapshotIdParamsSchema }) },
+  responses: {
+    200: DeletedResponse,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
 export const getV2SandboxesSandboxIdRoute = createRoute({
   method: 'get',
   path: '/v2/sandboxes/{sandbox_id}',
@@ -96013,6 +99097,216 @@ export const postV2SandboxesSandboxIdResumeRoute = createRoute({
         'ratelimit-reset': RatelimitResetHeaderSchema,
       }),
     },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdForkRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/fork',
+  tags: ['Sandboxes'],
+  summary: 'Fork a Sandbox',
+  description:
+    'Start `count` new sandboxes from the current state of a ready or paused\nsandbox. Each fork starts from a snapshot, named by `snapshot_id` on every\nfork. The snapshot is yours: it counts against your snapshot quota until you\ndelete it like any snapshot, and deleting it does not affect the forks. A\nfork request that starts no sandbox leaves no snapshot.\n\nRetries create new forks: there is no idempotency key. `count` is 1 to 4.\nThe response is `201` when at least one fork started; a fork that failed to\nstart is an `error` entry in its position in `forks`.\n\nThe source sandbox must be ready or paused, must not be locked, must not\nhave a workspace, and must have a network that can be copied to the forks. A sandbox that was not created through this API is\nreported as not found.\n',
+  operationId: 'sandboxes_post_fork',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxForkSchema,
+          examples: { 'Fork Twice': { value: { count: 2 } } },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: SandboxForkedResponse,
+    400: {
+      description: 'The request is invalid, for example `count` is missing or outside 1 to 4.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'bad_request',
+            message: 'count must be between 1 and 4.',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: {
+      description:
+        'The sandbox cannot be forked in its current state: it is not ready or paused, is locked, has a workspace, or its network cannot be copied to the forks.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'conflict',
+            message: 'The sandbox cannot be forked in its current state.',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    429: TooManyRequestsTeamLimitResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read', 'sandbox:update', 'sandbox:create'] }],
+})
+
+export const postV2SandboxesSandboxIdRollbackRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/rollback',
+  tags: ['Sandboxes'],
+  summary: 'Roll Back a Sandbox',
+  description:
+    "Restore a ready or paused sandbox to one of its own `COMPLETE` snapshots.\nThe sandbox keeps its ID and is running when the call returns. The boot disk\nand memory come from the snapshot; environment variables are the sandbox's\ncurrent ones. Running commands end and in-flight file transfers are\ncancelled. A sandbox with a workspace cannot be rolled back.\n",
+  operationId: 'sandboxes_post_rollback',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxRollbackSchema,
+          examples: {
+            'Roll Back to a Snapshot': {
+              value: { snapshot_id: '33333333-4444-4555-8666-777777777777' },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: SandboxResponse,
+    400: {
+      description:
+        'The sandbox cannot be rolled back in its current state, or the snapshot cannot be used (not `COMPLETE`, expired, or taken from another sandbox).',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'bad_request',
+            message: 'snapshot was not taken from this sandbox',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: {
+      description: 'Sandbox or snapshot not found for your team.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'not_found',
+            message: 'snapshot not found',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    409: {
+      description: 'Another operation on the sandbox is in progress. Retry after it completes.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'conflict',
+            message: 'Another operation on the sandbox is in progress.',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    503: {
+      description:
+        'The sandbox cannot be rolled back right now, for example while an earlier rollback is being cleaned up. Retry later.',
+      content: {
+        'application/json': {
+          schema: Error_2Schema,
+          example: {
+            id: 'service_unavailable',
+            message: 'rollback is temporarily unavailable for this sandbox; retry',
+            request_id: '4851a473-1621-42ea-b2f9-5071c0ea8414',
+          },
+        },
+      },
+      headers: z.object({
+        'ratelimit-limit': RatelimitLimitHeaderSchema,
+        'ratelimit-remaining': RatelimitRemainingHeaderSchema,
+        'ratelimit-reset': RatelimitResetHeaderSchema,
+      }),
+    },
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdSnapshotsRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/snapshots',
+  tags: ['Sandboxes'],
+  summary: 'Create a Snapshot',
+  description:
+    'Start a snapshot of a ready or paused sandbox. The snapshot is created\nasynchronously: the response is `202` with state `CREATING`. Poll retrieve\na snapshot until the state is `COMPLETE` or `FAILED`. The sandbox must be\non a microVM cell. The snapshot captures the boot disk and memory, not the\nworkspace data disk.\n',
+  operationId: 'sandboxes_create_snapshot',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SnapshotCreateSchema,
+          examples: { 'Create Snapshot': { value: { name: 'my-snapshot', ttl: '168h' } } },
+        },
+      },
+    },
+  },
+  responses: {
+    202: SnapshotAcceptedResponse,
+    400: ErrorsBadRequest_2Response,
     401: UnauthorizedResponse,
     403: ErrorsForbidden_2Response,
     404: ErrorsNotFound_2Response,
@@ -96163,6 +99457,360 @@ export const getV2SandboxesSandboxIdCommandsPidStreamRoute = createRoute({
     default: UnexpectedErrorResponse,
   },
   security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const postV2SandboxesSandboxIdExecRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/exec',
+  tags: ['Sandboxes'],
+  summary: 'Start a Sandbox Exec',
+  description:
+    'Start a command in a sandbox and stream output as Server-Sent Events. Set\n`pty` to allocate a pseudo-terminal. When `pty` or `keep_stdin_open` is set,\nthe stream begins with event `started` containing `exec_id` for later\nresize and stdin writes.\n',
+  operationId: 'sandboxes_create_exec',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxExecStartSchema,
+          examples: {
+            'Start Bash': { value: { argv: ['bash', '-lc', 'echo hello'], workdir: '/workspace' } },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: SandboxExecStreamResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdExecExecIdResizeRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/exec/{exec_id}/resize',
+  tags: ['Sandboxes'],
+  summary: 'Resize a Sandbox Exec PTY',
+  description:
+    'Change the window size of a PTY exec. `rows` and `cols` must be between 1\nand 1000. Returns `409` when the exec is not a PTY.\n',
+  operationId: 'sandboxes_post_exec_resize',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema, exec_id: ExecIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxExecResizeSchema,
+          examples: { Resize: { value: { rows: 40, cols: 120 } } },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: SandboxExecResizedResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdExecExecIdStdinRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/exec/{exec_id}/stdin',
+  tags: ['Sandboxes'],
+  summary: 'Write Sandbox Exec Stdin',
+  description:
+    'Write stdin bytes to a running exec. `offset` is the number of bytes the\nguest has already accepted. `eof` closes stdin on a pipe exec; on a PTY it\nsends VEOF (`0x04`).\n',
+  operationId: 'sandboxes_post_exec_stdin',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema, exec_id: ExecIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: SandboxExecStdinSchema,
+          examples: { 'Write And Close': { value: { data: 'aGVsbG8K', offset: '0', eof: true } } },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: SandboxExecStdinWrittenResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const getV2SandboxesSandboxIdFilesDownloadRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/{sandbox_id}/files/download',
+  tags: ['Sandboxes'],
+  summary: 'Download a File',
+  description:
+    'Stream a file from the sandbox, or a directory as a tar archive when\n`as_archive` is set, up to 50 MiB. The `path` query parameter is required.\n\nThe body is the payload followed by a 73-byte integrity footer: `DOWSSHA1`\n(8 bytes), the 64-character lowercase hex SHA-256 of the payload, and a\nnewline. Strip the footer before you save the payload. Concurrent direct\ntransfers are limited; over the limit the request answers `503`.\n',
+  operationId: 'sandboxes_get_files_download',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    query: z.object({ path: ParametersFilePathParamsSchema, as_archive: AsArchiveParamsSchema }),
+  },
+  responses: {
+    200: FileContent_2Response,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    413: ErrorsPayloadTooLarge_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    503: ErrorsServiceUnavailableResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const getV2SandboxesSandboxIdFilesExistsRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/{sandbox_id}/files/exists',
+  tags: ['Sandboxes'],
+  summary: 'Check That a File Exists',
+  description:
+    'Check whether a file, directory, or symlink exists at a path in the sandbox.\nA missing path answers `200` with `exists` false; `404` means the sandbox\nwas not found. A false `exists` is omitted from the JSON body, so `{}`\nmeans the path does not exist.\n',
+  operationId: 'sandboxes_get_files_exists',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    query: z.object({ path: ParametersFilePathParamsSchema }),
+  },
+  responses: {
+    200: FileExistsResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const getV2SandboxesSandboxIdFilesInfoRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/{sandbox_id}/files/info',
+  tags: ['Sandboxes'],
+  summary: 'Retrieve File Information',
+  description:
+    'Retrieve the name, type, size, mode, owner, and modification time of a file,\ndirectory, or symlink in the sandbox. When the path is a symlink,\n`symlink_target` is where it points. A missing path answers `404`; to test\nfor a path without an error, use the exists route.\n',
+  operationId: 'sandboxes_get_file_info',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    query: z.object({ path: ParametersFilePathParamsSchema }),
+  },
+  responses: {
+    200: FileInfo_2Response,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const getV2SandboxesSandboxIdFilesListRoute = createRoute({
+  method: 'get',
+  path: '/v2/sandboxes/{sandbox_id}/files/list',
+  tags: ['Sandboxes'],
+  summary: 'List Files in a Directory',
+  description:
+    "List the files, directories, and symlinks in a directory of the sandbox.\n`depth` sets how many levels to list: `1`, the default, lists the\ndirectory's own entries; `2` also lists the entries of its subdirectories,\nand so on. Symlinks inside the directory are listed, not followed.\n",
+  operationId: 'sandboxes_list_files',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    query: z.object({ path: ParametersFilePathParamsSchema, depth: ListDepthParamsSchema }),
+  },
+  responses: {
+    200: FileListResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:read'] }],
+})
+
+export const postV2SandboxesSandboxIdFilesMakeDirectoryRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/files/make-directory',
+  tags: ['Sandboxes'],
+  summary: 'Create a Directory',
+  description:
+    'Create a directory in the sandbox, with any missing parent directories. When\nthe directory already exists, nothing changes: `created` is false, and is\nomitted from the JSON body. `entry` describes the directory in both cases.\n',
+  operationId: 'sandboxes_post_files_make_directory',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: FileMakeDirectorySchema,
+          examples: { 'Make Directory': { value: { path: '/workspace/outdir' } } },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: FileDirectoryCreatedResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdFilesMoveRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/files/move',
+  tags: ['Sandboxes'],
+  summary: 'Move or Rename a File',
+  description:
+    'Move or rename a file, directory, or symlink in the sandbox. Both `source`\nand `destination` must be inside the workspace. Missing parent directories\nof the destination are created, and a file already at the destination is\nreplaced. The response is the entry at its new path.\n',
+  operationId: 'sandboxes_post_files_move',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: FileMoveSchema,
+          examples: {
+            'Move File': {
+              value: { source: '/workspace/old.txt', destination: '/workspace/new.txt' },
+            },
+          },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: FileMovedResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdFilesRemoveRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/files/remove',
+  tags: ['Sandboxes'],
+  summary: 'Remove a File',
+  description:
+    'Remove a file from the sandbox, or a directory with everything in it.\nRemoving a path that does not exist succeeds and changes nothing.\n',
+  operationId: 'sandboxes_post_files_remove',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: FileRemoveSchema,
+          examples: { 'Remove File': { value: { path: '/workspace/old.txt' } } },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: FileRemovedResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
+})
+
+export const postV2SandboxesSandboxIdFilesUploadRoute = createRoute({
+  method: 'post',
+  path: '/v2/sandboxes/{sandbox_id}/files/upload',
+  tags: ['Sandboxes'],
+  summary: 'Upload a File',
+  description:
+    'Write the raw request body (`Content-Type: application/octet-stream`) to a\npath in the sandbox, up to 50 MiB.\n\nQuery parameters: `path` (required) is where to write the file; with\n`is_archive`, the directory to extract into. `is_archive` means the body is\na tar archive to extract at `path`.\n\nThe optional `X-Content-Sha256` request header carries the lowercase hex\nSHA-256 of the body; the sandbox checks it after the write. Concurrent\ndirect transfers are limited; over the limit the request answers `503`.\n',
+  operationId: 'sandboxes_post_files_upload',
+  request: {
+    params: z.object({ sandbox_id: SandboxIdParamsSchema }),
+    query: z.object({ path: ParametersFilePathParamsSchema, is_archive: IsArchiveParamsSchema }),
+    headers: z.object({ 'X-Content-Sha256': XContentSha256ParamsSchema }),
+    body: {
+      description: 'The raw file content, or a tar archive when `is_archive` is true.',
+      content: {
+        'application/octet-stream': {
+          schema: z.file().openapi({ type: 'string', format: 'binary' }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: FileUploadedResponse,
+    400: ErrorsBadRequest_2Response,
+    401: UnauthorizedResponse,
+    403: ErrorsForbidden_2Response,
+    404: ErrorsNotFound_2Response,
+    409: ErrorsConflict_2Response,
+    413: ErrorsPayloadTooLarge_2Response,
+    429: TooManyRequestsResponse,
+    500: ServerErrorResponse,
+    503: ErrorsServiceUnavailableResponse,
+    default: UnexpectedErrorResponse,
+  },
+  security: [{ bearer_auth: ['sandbox:update'] }],
 })
 
 export const getV2SecurityScansRoute = createRoute({
@@ -96795,7 +100443,7 @@ export const getV2SnapshotsSnapshotIdRoute = createRoute({
   description:
     'To retrieve information about a snapshot, send a GET request to\n`/v2/snapshots/$SNAPSHOT_ID`.\n\nThe response will be a JSON object with a key called `snapshot`. The value of\nthis will be an snapshot object containing the standard snapshot attributes.\n',
   operationId: 'snapshots_get',
-  request: { params: z.object({ snapshot_id: SnapshotIdParamsSchema }) },
+  request: { params: z.object({ snapshot_id: ParametersSnapshotIdParamsSchema }) },
   responses: {
     200: SnapshotsExistingResponse,
     400: NotASnapshotResponse,
@@ -96816,7 +100464,7 @@ export const deleteV2SnapshotsSnapshotIdRoute = createRoute({
   description:
     'Both Droplet and volume snapshots are managed through the `/v2/snapshots/`\nendpoint. To delete a snapshot, send a DELETE request to\n`/v2/snapshots/$SNAPSHOT_ID`.\n\nA status of 204 will be given. This indicates that the request was processed\nsuccessfully, but that no response body is needed.\n',
   operationId: 'snapshots_delete',
-  request: { params: z.object({ snapshot_id: SnapshotIdParamsSchema }) },
+  request: { params: z.object({ snapshot_id: ParametersSnapshotIdParamsSchema }) },
   responses: {
     204: NoContentResponse,
     400: NotASnapshotResponse,
@@ -96839,7 +100487,7 @@ export const deleteV2SnapshotsSnapshotIdRegionsRegionRoute = createRoute({
   operationId: 'snapshots_delete_region',
   request: {
     params: z.object({
-      snapshot_id: SnapshotIdParamsSchema,
+      snapshot_id: ParametersSnapshotIdParamsSchema,
       region: ParametersRegion_3ParamsSchema,
     }),
   },

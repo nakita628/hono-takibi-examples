@@ -393,6 +393,18 @@ import {
   getV2InsightsDashboardsUuidRoute,
   putV2InsightsDashboardsUuidRoute,
   deleteV2InsightsDashboardsUuidRoute,
+  getV2InsightsLogExportDestinationsRoute,
+  postV2InsightsLogExportDestinationsRoute,
+  postV2InsightsLogExportDestinationsTestRoute,
+  getV2InsightsLogExportDestinationsUuidRoute,
+  putV2InsightsLogExportDestinationsUuidRoute,
+  deleteV2InsightsLogExportDestinationsUuidRoute,
+  postV2InsightsLogExportDestinationsUuidTestRoute,
+  getV2InsightsLogExportPoliciesRoute,
+  postV2InsightsLogExportPoliciesRoute,
+  getV2InsightsLogExportPoliciesUuidRoute,
+  putV2InsightsLogExportPoliciesUuidRoute,
+  deleteV2InsightsLogExportPoliciesUuidRoute,
   getV2InsightsNotificationChannelsRoute,
   postV2InsightsNotificationChannelsRoute,
   getV2InsightsNotificationChannelsIdRoute,
@@ -655,6 +667,10 @@ import {
   getV2ByoipPrefixesByoipPrefixUuidIpsRoute,
   getV2SandboxesRoute,
   postV2SandboxesRoute,
+  getV2SandboxesWorkspacesRoute,
+  postV2SandboxesWorkspacesRoute,
+  getV2SandboxesWorkspacesWorkspaceIdRoute,
+  deleteV2SandboxesWorkspacesWorkspaceIdRoute,
   getV2SandboxesTemplatesRoute,
   postV2SandboxesTemplatesRoute,
   getV2SandboxesTemplatesTemplateIdRoute,
@@ -662,15 +678,32 @@ import {
   deleteV2SandboxesTemplatesTemplateIdRoute,
   getV2SandboxesTemplatesTemplateIdBuildsRoute,
   getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute,
+  getV2SandboxesSnapshotsRoute,
+  getV2SandboxesSnapshotsSnapshotIdRoute,
+  deleteV2SandboxesSnapshotsSnapshotIdRoute,
   getV2SandboxesSandboxIdRoute,
   deleteV2SandboxesSandboxIdRoute,
   postV2SandboxesSandboxIdPauseRoute,
   postV2SandboxesSandboxIdResumeRoute,
+  postV2SandboxesSandboxIdForkRoute,
+  postV2SandboxesSandboxIdRollbackRoute,
+  postV2SandboxesSandboxIdSnapshotsRoute,
   getV2SandboxesSandboxIdCommandsRoute,
   postV2SandboxesSandboxIdCommandsRoute,
   postV2SandboxesSandboxIdCommandsPidSignalRoute,
   postV2SandboxesSandboxIdCommandsPidStdinRoute,
   getV2SandboxesSandboxIdCommandsPidStreamRoute,
+  postV2SandboxesSandboxIdExecRoute,
+  postV2SandboxesSandboxIdExecExecIdResizeRoute,
+  postV2SandboxesSandboxIdExecExecIdStdinRoute,
+  getV2SandboxesSandboxIdFilesDownloadRoute,
+  getV2SandboxesSandboxIdFilesExistsRoute,
+  getV2SandboxesSandboxIdFilesInfoRoute,
+  getV2SandboxesSandboxIdFilesListRoute,
+  postV2SandboxesSandboxIdFilesMakeDirectoryRoute,
+  postV2SandboxesSandboxIdFilesMoveRoute,
+  postV2SandboxesSandboxIdFilesRemoveRoute,
+  postV2SandboxesSandboxIdFilesUploadRoute,
   getV2SecurityScansRoute,
   postV2SecurityScansRoute,
   getV2SecurityScansScanIdRoute,
@@ -1330,6 +1363,18 @@ import {
   getV2InsightsDashboardsUuidRouteHandler,
   putV2InsightsDashboardsUuidRouteHandler,
   deleteV2InsightsDashboardsUuidRouteHandler,
+  getV2InsightsLogExportDestinationsRouteHandler,
+  postV2InsightsLogExportDestinationsRouteHandler,
+  postV2InsightsLogExportDestinationsTestRouteHandler,
+  getV2InsightsLogExportDestinationsUuidRouteHandler,
+  putV2InsightsLogExportDestinationsUuidRouteHandler,
+  deleteV2InsightsLogExportDestinationsUuidRouteHandler,
+  postV2InsightsLogExportDestinationsUuidTestRouteHandler,
+  getV2InsightsLogExportPoliciesRouteHandler,
+  postV2InsightsLogExportPoliciesRouteHandler,
+  getV2InsightsLogExportPoliciesUuidRouteHandler,
+  putV2InsightsLogExportPoliciesUuidRouteHandler,
+  deleteV2InsightsLogExportPoliciesUuidRouteHandler,
   getV2InsightsNotificationChannelsRouteHandler,
   postV2InsightsNotificationChannelsRouteHandler,
   getV2InsightsNotificationChannelsIdRouteHandler,
@@ -1592,6 +1637,10 @@ import {
   getV2ByoipPrefixesByoipPrefixUuidIpsRouteHandler,
   getV2SandboxesRouteHandler,
   postV2SandboxesRouteHandler,
+  getV2SandboxesWorkspacesRouteHandler,
+  postV2SandboxesWorkspacesRouteHandler,
+  getV2SandboxesWorkspacesWorkspaceIdRouteHandler,
+  deleteV2SandboxesWorkspacesWorkspaceIdRouteHandler,
   getV2SandboxesTemplatesRouteHandler,
   postV2SandboxesTemplatesRouteHandler,
   getV2SandboxesTemplatesTemplateIdRouteHandler,
@@ -1599,15 +1648,32 @@ import {
   deleteV2SandboxesTemplatesTemplateIdRouteHandler,
   getV2SandboxesTemplatesTemplateIdBuildsRouteHandler,
   getV2SandboxesTemplatesTemplateIdBuildsBuildIdRouteHandler,
+  getV2SandboxesSnapshotsRouteHandler,
+  getV2SandboxesSnapshotsSnapshotIdRouteHandler,
+  deleteV2SandboxesSnapshotsSnapshotIdRouteHandler,
   getV2SandboxesSandboxIdRouteHandler,
   deleteV2SandboxesSandboxIdRouteHandler,
   postV2SandboxesSandboxIdPauseRouteHandler,
   postV2SandboxesSandboxIdResumeRouteHandler,
+  postV2SandboxesSandboxIdForkRouteHandler,
+  postV2SandboxesSandboxIdRollbackRouteHandler,
+  postV2SandboxesSandboxIdSnapshotsRouteHandler,
   getV2SandboxesSandboxIdCommandsRouteHandler,
   postV2SandboxesSandboxIdCommandsRouteHandler,
   postV2SandboxesSandboxIdCommandsPidSignalRouteHandler,
   postV2SandboxesSandboxIdCommandsPidStdinRouteHandler,
   getV2SandboxesSandboxIdCommandsPidStreamRouteHandler,
+  postV2SandboxesSandboxIdExecRouteHandler,
+  postV2SandboxesSandboxIdExecExecIdResizeRouteHandler,
+  postV2SandboxesSandboxIdExecExecIdStdinRouteHandler,
+  getV2SandboxesSandboxIdFilesDownloadRouteHandler,
+  getV2SandboxesSandboxIdFilesExistsRouteHandler,
+  getV2SandboxesSandboxIdFilesInfoRouteHandler,
+  getV2SandboxesSandboxIdFilesListRouteHandler,
+  postV2SandboxesSandboxIdFilesMakeDirectoryRouteHandler,
+  postV2SandboxesSandboxIdFilesMoveRouteHandler,
+  postV2SandboxesSandboxIdFilesRemoveRouteHandler,
+  postV2SandboxesSandboxIdFilesUploadRouteHandler,
   getV2SecurityScansRouteHandler,
   postV2SecurityScansRouteHandler,
   getV2SecurityScansScanIdRouteHandler,
@@ -2927,6 +2993,39 @@ export const api = app
   .openapi(getV2InsightsDashboardsUuidRoute, getV2InsightsDashboardsUuidRouteHandler)
   .openapi(putV2InsightsDashboardsUuidRoute, putV2InsightsDashboardsUuidRouteHandler)
   .openapi(deleteV2InsightsDashboardsUuidRoute, deleteV2InsightsDashboardsUuidRouteHandler)
+  .openapi(getV2InsightsLogExportDestinationsRoute, getV2InsightsLogExportDestinationsRouteHandler)
+  .openapi(
+    postV2InsightsLogExportDestinationsRoute,
+    postV2InsightsLogExportDestinationsRouteHandler,
+  )
+  .openapi(
+    postV2InsightsLogExportDestinationsTestRoute,
+    postV2InsightsLogExportDestinationsTestRouteHandler,
+  )
+  .openapi(
+    getV2InsightsLogExportDestinationsUuidRoute,
+    getV2InsightsLogExportDestinationsUuidRouteHandler,
+  )
+  .openapi(
+    putV2InsightsLogExportDestinationsUuidRoute,
+    putV2InsightsLogExportDestinationsUuidRouteHandler,
+  )
+  .openapi(
+    deleteV2InsightsLogExportDestinationsUuidRoute,
+    deleteV2InsightsLogExportDestinationsUuidRouteHandler,
+  )
+  .openapi(
+    postV2InsightsLogExportDestinationsUuidTestRoute,
+    postV2InsightsLogExportDestinationsUuidTestRouteHandler,
+  )
+  .openapi(getV2InsightsLogExportPoliciesRoute, getV2InsightsLogExportPoliciesRouteHandler)
+  .openapi(postV2InsightsLogExportPoliciesRoute, postV2InsightsLogExportPoliciesRouteHandler)
+  .openapi(getV2InsightsLogExportPoliciesUuidRoute, getV2InsightsLogExportPoliciesUuidRouteHandler)
+  .openapi(putV2InsightsLogExportPoliciesUuidRoute, putV2InsightsLogExportPoliciesUuidRouteHandler)
+  .openapi(
+    deleteV2InsightsLogExportPoliciesUuidRoute,
+    deleteV2InsightsLogExportPoliciesUuidRouteHandler,
+  )
   .openapi(getV2InsightsNotificationChannelsRoute, getV2InsightsNotificationChannelsRouteHandler)
   .openapi(postV2InsightsNotificationChannelsRoute, postV2InsightsNotificationChannelsRouteHandler)
   .openapi(
@@ -3606,6 +3705,16 @@ export const api = app
   )
   .openapi(getV2SandboxesRoute, getV2SandboxesRouteHandler)
   .openapi(postV2SandboxesRoute, postV2SandboxesRouteHandler)
+  .openapi(getV2SandboxesWorkspacesRoute, getV2SandboxesWorkspacesRouteHandler)
+  .openapi(postV2SandboxesWorkspacesRoute, postV2SandboxesWorkspacesRouteHandler)
+  .openapi(
+    getV2SandboxesWorkspacesWorkspaceIdRoute,
+    getV2SandboxesWorkspacesWorkspaceIdRouteHandler,
+  )
+  .openapi(
+    deleteV2SandboxesWorkspacesWorkspaceIdRoute,
+    deleteV2SandboxesWorkspacesWorkspaceIdRouteHandler,
+  )
   .openapi(getV2SandboxesTemplatesRoute, getV2SandboxesTemplatesRouteHandler)
   .openapi(postV2SandboxesTemplatesRoute, postV2SandboxesTemplatesRouteHandler)
   .openapi(getV2SandboxesTemplatesTemplateIdRoute, getV2SandboxesTemplatesTemplateIdRouteHandler)
@@ -3622,10 +3731,19 @@ export const api = app
     getV2SandboxesTemplatesTemplateIdBuildsBuildIdRoute,
     getV2SandboxesTemplatesTemplateIdBuildsBuildIdRouteHandler,
   )
+  .openapi(getV2SandboxesSnapshotsRoute, getV2SandboxesSnapshotsRouteHandler)
+  .openapi(getV2SandboxesSnapshotsSnapshotIdRoute, getV2SandboxesSnapshotsSnapshotIdRouteHandler)
+  .openapi(
+    deleteV2SandboxesSnapshotsSnapshotIdRoute,
+    deleteV2SandboxesSnapshotsSnapshotIdRouteHandler,
+  )
   .openapi(getV2SandboxesSandboxIdRoute, getV2SandboxesSandboxIdRouteHandler)
   .openapi(deleteV2SandboxesSandboxIdRoute, deleteV2SandboxesSandboxIdRouteHandler)
   .openapi(postV2SandboxesSandboxIdPauseRoute, postV2SandboxesSandboxIdPauseRouteHandler)
   .openapi(postV2SandboxesSandboxIdResumeRoute, postV2SandboxesSandboxIdResumeRouteHandler)
+  .openapi(postV2SandboxesSandboxIdForkRoute, postV2SandboxesSandboxIdForkRouteHandler)
+  .openapi(postV2SandboxesSandboxIdRollbackRoute, postV2SandboxesSandboxIdRollbackRouteHandler)
+  .openapi(postV2SandboxesSandboxIdSnapshotsRoute, postV2SandboxesSandboxIdSnapshotsRouteHandler)
   .openapi(getV2SandboxesSandboxIdCommandsRoute, getV2SandboxesSandboxIdCommandsRouteHandler)
   .openapi(postV2SandboxesSandboxIdCommandsRoute, postV2SandboxesSandboxIdCommandsRouteHandler)
   .openapi(
@@ -3639,6 +3757,35 @@ export const api = app
   .openapi(
     getV2SandboxesSandboxIdCommandsPidStreamRoute,
     getV2SandboxesSandboxIdCommandsPidStreamRouteHandler,
+  )
+  .openapi(postV2SandboxesSandboxIdExecRoute, postV2SandboxesSandboxIdExecRouteHandler)
+  .openapi(
+    postV2SandboxesSandboxIdExecExecIdResizeRoute,
+    postV2SandboxesSandboxIdExecExecIdResizeRouteHandler,
+  )
+  .openapi(
+    postV2SandboxesSandboxIdExecExecIdStdinRoute,
+    postV2SandboxesSandboxIdExecExecIdStdinRouteHandler,
+  )
+  .openapi(
+    getV2SandboxesSandboxIdFilesDownloadRoute,
+    getV2SandboxesSandboxIdFilesDownloadRouteHandler,
+  )
+  .openapi(getV2SandboxesSandboxIdFilesExistsRoute, getV2SandboxesSandboxIdFilesExistsRouteHandler)
+  .openapi(getV2SandboxesSandboxIdFilesInfoRoute, getV2SandboxesSandboxIdFilesInfoRouteHandler)
+  .openapi(getV2SandboxesSandboxIdFilesListRoute, getV2SandboxesSandboxIdFilesListRouteHandler)
+  .openapi(
+    postV2SandboxesSandboxIdFilesMakeDirectoryRoute,
+    postV2SandboxesSandboxIdFilesMakeDirectoryRouteHandler,
+  )
+  .openapi(postV2SandboxesSandboxIdFilesMoveRoute, postV2SandboxesSandboxIdFilesMoveRouteHandler)
+  .openapi(
+    postV2SandboxesSandboxIdFilesRemoveRoute,
+    postV2SandboxesSandboxIdFilesRemoveRouteHandler,
+  )
+  .openapi(
+    postV2SandboxesSandboxIdFilesUploadRoute,
+    postV2SandboxesSandboxIdFilesUploadRouteHandler,
   )
   .openapi(getV2SecurityScansRoute, getV2SecurityScansRouteHandler)
   .openapi(postV2SecurityScansRoute, postV2SecurityScansRouteHandler)

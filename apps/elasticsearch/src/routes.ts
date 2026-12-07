@@ -8620,56 +8620,6 @@ const TypesQueryDslLikeSchema = z
   })
   .openapi('TypesQueryDslLike')
 
-const TypesAnalysisStopWordLanguageSchema = z
-  .enum([
-    '_arabic_',
-    '_armenian_',
-    '_basque_',
-    '_bengali_',
-    '_brazilian_',
-    '_bulgarian_',
-    '_catalan_',
-    '_cjk_',
-    '_czech_',
-    '_danish_',
-    '_dutch_',
-    '_english_',
-    '_estonian_',
-    '_finnish_',
-    '_french_',
-    '_galician_',
-    '_german_',
-    '_greek_',
-    '_hindi_',
-    '_hungarian_',
-    '_indonesian_',
-    '_irish_',
-    '_italian_',
-    '_latvian_',
-    '_lithuanian_',
-    '_norwegian_',
-    '_persian_',
-    '_portuguese_',
-    '_romanian_',
-    '_russian_',
-    '_serbian_',
-    '_sorani_',
-    '_spanish_',
-    '_swedish_',
-    '_thai_',
-    '_turkish_',
-    '_none_',
-  ])
-  .openapi('TypesAnalysisStopWordLanguage')
-
-const TypesAnalysisStopWordsSchema = z
-  .xor([TypesAnalysisStopWordLanguageSchema, z.array(z.string())])
-  .openapi({
-    description:
-      'Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts an array of stop words.',
-  })
-  .openapi('TypesAnalysisStopWords')
-
 type TypesQueryDslMoreLikeThisQueryType = z.infer<typeof TypesQueryDslQueryBaseSchema> & {
   analyzer?: string
   boost_terms?: number
@@ -8684,7 +8634,7 @@ type TypesQueryDslMoreLikeThisQueryType = z.infer<typeof TypesQueryDslQueryBaseS
   minimum_should_match?: z.infer<typeof TypesMinimumShouldMatchSchema>
   min_term_freq?: number
   min_word_length?: number
-  stop_words?: z.infer<typeof TypesAnalysisStopWordsSchema>
+  stop_words?: string[]
   unlike?: z.infer<typeof TypesQueryDslLikeSchema> | z.infer<typeof TypesQueryDslLikeSchema>[]
 }
 
@@ -8784,9 +8734,13 @@ const TypesQueryDslMoreLikeThisQuerySchema: z.ZodType<TypesQueryDslMoreLikeThisQ
           .default(0)
           .exactOptional()
           .openapi({ description: 'The minimum word length below which the terms are ignored.' }),
-        stop_words: TypesAnalysisStopWordsSchema.exactOptional().openapi({
-          description: 'An array of stop words.\nAny word in this set is ignored.',
-        }),
+        stop_words: z
+          .array(z.string())
+          .exactOptional()
+          .openapi({
+            description:
+              "An array of stop words.\nAny word in this set is ignored.\nPredefined stop word lists such as `_english_` aren't expanded.",
+          }),
         unlike: z
           .xor([TypesQueryDslLikeSchema, z.array(TypesQueryDslLikeSchema)])
           .exactOptional()
@@ -12765,6 +12719,15 @@ const TypesTextSimilarityRerankerSchema: z.ZodType<TypesTextSimilarityRerankerTy
               description:
                 'The document field to be used for text similarity comparisons. This field should contain the text that will be evaluated against the inference_text.',
             }),
+          allow_rerank_failures: z
+            .boolean()
+            .default(false)
+            .exactOptional()
+            .openapi({
+              description:
+                'Whether to return the documents from the nested retriever as they are, without reranking them, if the reranking fails.\nIf `false`, a reranking failure fails the request.',
+              'x-state': 'Generally available; Added in 8.19.0',
+            }),
           chunk_rescorer: TypesChunkRescorerSchema.exactOptional().openapi({
             description: 'Whether to rescore on only the best matching chunks.',
             'x-state': 'Generally available; Added in 9.2.0',
@@ -13017,9 +12980,10 @@ const TypesMappingChunkRescorerChunkingSettingsSchema = z
     max_chunk_size: z
       .number()
       .default(250)
+      .exactOptional()
       .openapi({
         description:
-          'The maximum size of a chunk in words.\nThis value cannot be lower than `20` (for `sentence` strategy) or `10` (for `word` strategy).\nThis value should not exceed the window size for the associated model.',
+          'The maximum size of a chunk in words.\nIt is required for the `sentence`, `word` and `recursive` strategies, and not allowed for the `none` strategy.\nIf it is the only setting, the documents are chunked by sentence, without overlap.\nIf no chunking settings are given, the documents are chunked by sentence, without overlap, and the maximum size of a chunk is the window size of the reranking model.',
       }),
     overlap: z
       .number()
@@ -13063,7 +13027,7 @@ const TypesMappingChunkRescorerChunkingSettingsSchema = z
           'The chunking strategy: `sentence`, `word`, `none` or `recursive`.\n\n * If `strategy` is set to `recursive`, you must also specify:\n\n- `max_chunk_size`\n- either `separators` or`separator_group`\n\nLearn more about different chunking strategies in the linked documentation.',
       }),
   })
-  .openapi({ required: ['max_chunk_size'] })
+  .openapi({ required: [] })
   .openapi('TypesMappingChunkRescorerChunkingSettings')
 
 type TypesChunkRescorerType = {
@@ -13090,6 +13054,7 @@ type TypesTextSimilarityRerankerType = z.infer<typeof TypesRetrieverBaseSchema> 
   inference_id?: string
   inference_text: string
   field: string
+  allow_rerank_failures?: boolean
   chunk_rescorer?: z.infer<typeof TypesChunkRescorerSchema>
 }
 
@@ -13697,6 +13662,58 @@ const TypesAnalysisCustomAnalyzerSchema = z
   .openapi({ required: ['type', 'tokenizer'] })
   .openapi('TypesAnalysisCustomAnalyzer')
 
+const TypesAnalysisStopWordLanguageSchema = z
+  .union([
+    z.enum([
+      '_arabic_',
+      '_armenian_',
+      '_basque_',
+      '_bengali_',
+      '_brazilian_',
+      '_bulgarian_',
+      '_catalan_',
+      '_czech_',
+      '_danish_',
+      '_dutch_',
+      '_english_',
+      '_estonian_',
+      '_finnish_',
+      '_french_',
+      '_galician_',
+      '_german_',
+      '_greek_',
+      '_hindi_',
+      '_hungarian_',
+      '_indonesian_',
+      '_irish_',
+      '_italian_',
+      '_latvian_',
+      '_lithuanian_',
+      '_norwegian_',
+      '_persian_',
+      '_portuguese_',
+      '_romanian_',
+      '_russian_',
+      '_serbian_',
+      '_sorani_',
+      '_spanish_',
+      '_swedish_',
+      '_thai_',
+      '_turkish_',
+      '_none_',
+    ]),
+    z.string(),
+  ])
+  .openapi('TypesAnalysisStopWordLanguage')
+
+const TypesAnalysisStopWordsSchema = z
+  .xor([TypesAnalysisStopWordLanguageSchema, z.array(z.string())])
+  .openapi({
+    description:
+      'Language value, such as _arabic_ or _thai_. Defaults to _english_.\nEach language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.\nAlso accepts a single custom stop word, or an array of stop words that can include predefined lists.',
+  })
+  .openapi('TypesAnalysisStopWords')
+
 const TypesAnalysisFingerprintAnalyzerSchema = z
   .object({
     type: z.literal('fingerprint'),
@@ -13725,6 +13742,11 @@ const TypesAnalysisFingerprintAnalyzerSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'The path to a file containing stop words.' }),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisFingerprintAnalyzer')
@@ -13783,6 +13805,11 @@ const TypesAnalysisPatternAnalyzerSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'The path to a file containing stop words.' }),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisPatternAnalyzer')
@@ -13816,6 +13843,11 @@ const TypesAnalysisStandardAnalyzerSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'The path to a file containing stop words.' }),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisStandardAnalyzer')
@@ -13834,6 +13866,11 @@ const TypesAnalysisStopAnalyzerSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'The path to a file containing stop words.' }),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisStopAnalyzer')
@@ -13863,6 +13900,15 @@ const TypesAnalysisIcuAnalyzerSchema = z
   .openapi({ required: ['type', 'method', 'mode'] })
   .openapi('TypesAnalysisIcuAnalyzer')
 
+const TypesAnalysisPolishAnalyzerSchema = z
+  .object({ type: z.literal('polish') })
+  .openapi({
+    description:
+      'An analyzer for Polish text, provided by the `analysis-stempel` plugin.\nThe analyzer is not configurable.',
+    required: ['type'],
+  })
+  .openapi('TypesAnalysisPolishAnalyzer')
+
 const TypesAnalysisKuromojiTokenizationModeSchema = z
   .enum(['normal', 'search', 'extended'])
   .openapi('TypesAnalysisKuromojiTokenizationMode')
@@ -13870,11 +13916,51 @@ const TypesAnalysisKuromojiTokenizationModeSchema = z
 const TypesAnalysisKuromojiAnalyzerSchema = z
   .object({
     type: z.literal('kuromoji'),
+    user_dictionary_rules: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          "User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together.",
+      }),
+    lenient: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.',
+      }),
     mode: TypesAnalysisKuromojiTokenizationModeSchema.exactOptional(),
     user_dictionary: z.string().exactOptional(),
+    stopwords: TypesAnalysisStopWordsSchema.exactOptional().openapi({
+      description:
+        'A predefined stop words list like `_english_`, or an array of stop words.\nDefaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`.\nThe `_japanese_` list is only available on the `ja_stop` token filter.',
+    }),
+    stopwords_path: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.',
+      }),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisKuromojiAnalyzer')
+
+const TypesAnalysisSmartcnAnalyzerSchema = z
+  .object({ type: z.literal('smartcn') })
+  .openapi({
+    description:
+      'An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin.\nIt uses probabilistic knowledge to find the optimal word segmentation.\nThe analyzer is not configurable.',
+    required: ['type'],
+  })
+  .openapi('TypesAnalysisSmartcnAnalyzer')
 
 const TypesAnalysisSnowballLanguageSchema = z
   .enum([
@@ -13914,6 +14000,11 @@ const TypesAnalysisSnowballAnalyzerSchema = z
     version: TypesVersionStringSchema.exactOptional().openapi({ deprecated: true }),
     language: TypesAnalysisSnowballLanguageSchema,
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type', 'language'] })
   .openapi('TypesAnalysisSnowballAnalyzer')
@@ -13923,6 +14014,11 @@ const TypesAnalysisArabicAnalyzerSchema = z
     type: z.literal('arabic'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -13933,6 +14029,11 @@ const TypesAnalysisArmenianAnalyzerSchema = z
     type: z.literal('armenian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -13943,6 +14044,11 @@ const TypesAnalysisBasqueAnalyzerSchema = z
     type: z.literal('basque'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -13953,6 +14059,11 @@ const TypesAnalysisBengaliAnalyzerSchema = z
     type: z.literal('bengali'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -13963,6 +14074,11 @@ const TypesAnalysisBrazilianAnalyzerSchema = z
     type: z.literal('brazilian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisBrazilianAnalyzer')
@@ -13972,6 +14088,11 @@ const TypesAnalysisBulgarianAnalyzerSchema = z
     type: z.literal('bulgarian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -13982,6 +14103,11 @@ const TypesAnalysisCatalanAnalyzerSchema = z
     type: z.literal('catalan'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -13990,10 +14116,21 @@ const TypesAnalysisCatalanAnalyzerSchema = z
 const TypesAnalysisChineseAnalyzerSchema = z
   .object({
     type: z.literal('chinese'),
-    stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
-    stopwords_path: z.string().exactOptional(),
+    stopwords: TypesAnalysisStopWordsSchema.exactOptional().openapi({
+      description: 'Ignored by Elasticsearch. The analyzer always uses the English stop words.',
+    }),
+    stopwords_path: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Ignored by Elasticsearch. The analyzer always uses the English stop words.',
+      }),
   })
-  .openapi({ required: ['type'] })
+  .openapi({
+    description:
+      'A legacy analyzer that Elasticsearch keeps for backward compatibility.\nIt behaves like the `standard` analyzer with English stop words and ignores its settings.',
+    required: ['type'],
+  })
   .openapi('TypesAnalysisChineseAnalyzer')
 
 const TypesAnalysisCjkAnalyzerSchema = z
@@ -14001,6 +14138,11 @@ const TypesAnalysisCjkAnalyzerSchema = z
     type: z.literal('cjk'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisCjkAnalyzer')
@@ -14010,6 +14152,11 @@ const TypesAnalysisCzechAnalyzerSchema = z
     type: z.literal('czech'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14020,6 +14167,11 @@ const TypesAnalysisDanishAnalyzerSchema = z
     type: z.literal('danish'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisDanishAnalyzer')
@@ -14029,6 +14181,11 @@ const TypesAnalysisDutchAnalyzerSchema = z
     type: z.literal('dutch'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14039,6 +14196,11 @@ const TypesAnalysisEnglishAnalyzerSchema = z
     type: z.literal('english'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14049,6 +14211,11 @@ const TypesAnalysisEstonianAnalyzerSchema = z
     type: z.literal('estonian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisEstonianAnalyzer')
@@ -14058,6 +14225,11 @@ const TypesAnalysisFinnishAnalyzerSchema = z
     type: z.literal('finnish'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14068,6 +14240,11 @@ const TypesAnalysisFrenchAnalyzerSchema = z
     type: z.literal('french'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14078,6 +14255,11 @@ const TypesAnalysisGalicianAnalyzerSchema = z
     type: z.literal('galician'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14088,6 +14270,11 @@ const TypesAnalysisGermanAnalyzerSchema = z
     type: z.literal('german'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14098,6 +14285,11 @@ const TypesAnalysisGreekAnalyzerSchema = z
     type: z.literal('greek'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisGreekAnalyzer')
@@ -14107,6 +14299,11 @@ const TypesAnalysisHindiAnalyzerSchema = z
     type: z.literal('hindi'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14117,6 +14314,11 @@ const TypesAnalysisHungarianAnalyzerSchema = z
     type: z.literal('hungarian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14127,6 +14329,11 @@ const TypesAnalysisIndonesianAnalyzerSchema = z
     type: z.literal('indonesian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14137,6 +14344,11 @@ const TypesAnalysisIrishAnalyzerSchema = z
     type: z.literal('irish'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14147,6 +14359,11 @@ const TypesAnalysisItalianAnalyzerSchema = z
     type: z.literal('italian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14157,6 +14374,11 @@ const TypesAnalysisLatvianAnalyzerSchema = z
     type: z.literal('latvian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14167,6 +14389,11 @@ const TypesAnalysisLithuanianAnalyzerSchema = z
     type: z.literal('lithuanian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14177,6 +14404,11 @@ const TypesAnalysisNorwegianAnalyzerSchema = z
     type: z.literal('norwegian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14187,6 +14419,11 @@ const TypesAnalysisPersianAnalyzerSchema = z
     type: z.literal('persian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisPersianAnalyzer')
@@ -14196,6 +14433,11 @@ const TypesAnalysisPortugueseAnalyzerSchema = z
     type: z.literal('portuguese'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14206,6 +14448,11 @@ const TypesAnalysisRomanianAnalyzerSchema = z
     type: z.literal('romanian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14216,6 +14463,11 @@ const TypesAnalysisRussianAnalyzerSchema = z
     type: z.literal('russian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14226,6 +14478,11 @@ const TypesAnalysisSerbianAnalyzerSchema = z
     type: z.literal('serbian'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14236,6 +14493,11 @@ const TypesAnalysisSoraniAnalyzerSchema = z
     type: z.literal('sorani'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14246,6 +14508,11 @@ const TypesAnalysisSpanishAnalyzerSchema = z
     type: z.literal('spanish'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14256,6 +14523,11 @@ const TypesAnalysisSwedishAnalyzerSchema = z
     type: z.literal('swedish'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14266,6 +14538,11 @@ const TypesAnalysisTurkishAnalyzerSchema = z
     type: z.literal('turkish'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
     stem_exclusion: z.array(z.string()).exactOptional(),
   })
   .openapi({ required: ['type'] })
@@ -14276,9 +14553,45 @@ const TypesAnalysisThaiAnalyzerSchema = z
     type: z.literal('thai'),
     stopwords: TypesAnalysisStopWordsSchema.exactOptional(),
     stopwords_path: z.string().exactOptional(),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
   })
   .openapi({ required: ['type'] })
   .openapi('TypesAnalysisThaiAnalyzer')
+
+const TypesAnalysisUkrainianAnalyzerSchema = z
+  .object({
+    type: z.literal('ukrainian'),
+    stopwords: TypesAnalysisStopWordsSchema.exactOptional().openapi({
+      description:
+        'A predefined stop words list like `_english_`, or an array of stop words.\nDefaults to the Ukrainian stop words from the Lucene `UkrainianMorfologikAnalyzer`.',
+    }),
+    stopwords_path: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.',
+      }),
+    stopwords_case: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
+    stem_exclusion: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({ description: "Words that aren't stemmed." }),
+  })
+  .openapi({
+    description:
+      'An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin.',
+    required: ['type'],
+  })
+  .openapi('TypesAnalysisUkrainianAnalyzer')
 
 const TypesAnalysisAnalyzerSchema = z
   .discriminatedUnion('type', [
@@ -14292,7 +14605,9 @@ const TypesAnalysisAnalyzerSchema = z
     TypesAnalysisStopAnalyzerSchema,
     TypesAnalysisWhitespaceAnalyzerSchema,
     TypesAnalysisIcuAnalyzerSchema,
+    TypesAnalysisPolishAnalyzerSchema,
     TypesAnalysisKuromojiAnalyzerSchema,
+    TypesAnalysisSmartcnAnalyzerSchema,
     TypesAnalysisSnowballAnalyzerSchema,
     TypesAnalysisArabicAnalyzerSchema,
     TypesAnalysisArmenianAnalyzerSchema,
@@ -14331,6 +14646,7 @@ const TypesAnalysisAnalyzerSchema = z
     TypesAnalysisSwedishAnalyzerSchema,
     TypesAnalysisTurkishAnalyzerSchema,
     TypesAnalysisThaiAnalyzerSchema,
+    TypesAnalysisUkrainianAnalyzerSchema,
   ])
   .openapi({
     discriminator: {
@@ -14371,11 +14687,13 @@ const TypesAnalysisAnalyzerSchema = z
         norwegian: '#/components/schemas/_types.analysis.NorwegianAnalyzer',
         pattern: '#/components/schemas/_types.analysis.PatternAnalyzer',
         persian: '#/components/schemas/_types.analysis.PersianAnalyzer',
+        polish: '#/components/schemas/_types.analysis.PolishAnalyzer',
         portuguese: '#/components/schemas/_types.analysis.PortugueseAnalyzer',
         romanian: '#/components/schemas/_types.analysis.RomanianAnalyzer',
         russian: '#/components/schemas/_types.analysis.RussianAnalyzer',
         serbian: '#/components/schemas/_types.analysis.SerbianAnalyzer',
         simple: '#/components/schemas/_types.analysis.SimpleAnalyzer',
+        smartcn: '#/components/schemas/_types.analysis.SmartcnAnalyzer',
         snowball: '#/components/schemas/_types.analysis.SnowballAnalyzer',
         sorani: '#/components/schemas/_types.analysis.SoraniAnalyzer',
         spanish: '#/components/schemas/_types.analysis.SpanishAnalyzer',
@@ -14384,6 +14702,7 @@ const TypesAnalysisAnalyzerSchema = z
         swedish: '#/components/schemas/_types.analysis.SwedishAnalyzer',
         thai: '#/components/schemas/_types.analysis.ThaiAnalyzer',
         turkish: '#/components/schemas/_types.analysis.TurkishAnalyzer',
+        ukrainian: '#/components/schemas/_types.analysis.UkrainianAnalyzer',
         whitespace: '#/components/schemas/_types.analysis.WhitespaceAnalyzer',
       },
     },
@@ -14547,11 +14866,11 @@ const TypesAnalysisCommonGramsTokenFilterSchema = TypesAnalysisTokenFilterBaseSc
     .object({
       type: z.literal('common_grams'),
       common_words: z
-        .array(z.string())
+        .xor([z.string(), z.array(z.string())])
         .exactOptional()
         .openapi({
           description:
-            'A list of tokens. The filter generates bigrams for these tokens.\nEither this or the `common_words_path` parameter is required.',
+            'A list of tokens. The filter generates bigrams for these tokens.\nAlso accepts a single token, or a predefined stop words list like `_english_`.\nEither this or the `common_words_path` parameter is required.',
         }),
       common_words_path: z
         .string()
@@ -14664,11 +14983,11 @@ const TypesAnalysisElisionTokenFilterSchema = TypesAnalysisTokenFilterBaseSchema
     .object({
       type: z.literal('elision'),
       articles: z
-        .array(z.string())
+        .xor([z.string(), z.array(z.string())])
         .exactOptional()
         .openapi({
           description:
-            'List of elisions to remove.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nFor custom `elision` filters, either this parameter or `articles_path` must be specified.',
+            'List of elisions to remove.\nTo be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.\nAlso accepts a single elision.\nFor custom `elision` filters, either this parameter or `articles_path` must be specified.',
         }),
       articles_path: z
         .string()
@@ -15649,10 +15968,104 @@ const TypesAnalysisPhoneticTokenFilterSchema = TypesAnalysisTokenFilterBaseSchem
     .openapi({ required: ['type', 'encoder'] }),
 ).openapi('TypesAnalysisPhoneticTokenFilter')
 
+const TypesAnalysisPolishStemTokenFilterSchema = TypesAnalysisTokenFilterBaseSchema.and(
+  z.object({ type: z.literal('polish_stem') }).openapi({ required: ['type'] }),
+)
+  .openapi({
+    description:
+      'Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin.\nThe token filter is not configurable.',
+  })
+  .openapi('TypesAnalysisPolishStemTokenFilter')
+
+const TypesAnalysisPolishStopTokenFilterSchema = TypesAnalysisTokenFilterBaseSchema.and(
+  z
+    .object({
+      type: z.literal('polish_stop'),
+      stopwords: TypesAnalysisStopWordsSchema.default('_polish_')
+        .exactOptional()
+        .openapi({
+          description:
+            'The stop words to remove.\nThis filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_polish_` to add the predefined list to custom stop words.\nDefaults to `_polish_`.',
+        }),
+      stopwords_path: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description:
+            'The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.',
+        }),
+      ignore_case: z
+        .boolean()
+        .default(false)
+        .exactOptional()
+        .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
+      remove_trailing: z
+        .boolean()
+        .default(true)
+        .exactOptional()
+        .openapi({
+          description: "If `true`, the last token of a stream is removed if it's a stop word.",
+        }),
+    })
+    .openapi({ required: ['type'] }),
+)
+  .openapi({
+    description:
+      'Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin.',
+  })
+  .openapi('TypesAnalysisPolishStopTokenFilter')
+
 const TypesAnalysisDictionaryDecompounderTokenFilterSchema =
   TypesAnalysisCompoundWordTokenFilterBaseSchema.and(
     z.object({ type: z.literal('dictionary_decompounder') }).openapi({ required: ['type'] }),
   ).openapi('TypesAnalysisDictionaryDecompounderTokenFilter')
+
+const TypesAnalysisSmartcnStopTokenFilterSchema = TypesAnalysisTokenFilterBaseSchema.and(
+  z
+    .object({
+      type: z.literal('smartcn_stop'),
+      stopwords: TypesAnalysisStopWordsSchema.default('_smartcn_')
+        .exactOptional()
+        .openapi({
+          description:
+            'The stop words to remove.\nThis filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words\nthat can include `_smartcn_` to add the predefined list to custom stop words.\nDefaults to `_smartcn_`.',
+        }),
+      stopwords_path: z
+        .string()
+        .exactOptional()
+        .openapi({
+          description:
+            'The path to a file that contains a list of stop words to remove.\nThis path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.',
+        }),
+      ignore_case: z
+        .boolean()
+        .default(false)
+        .exactOptional()
+        .openapi({ description: 'If `true`, stop word matching is case insensitive.' }),
+      remove_trailing: z
+        .boolean()
+        .default(true)
+        .exactOptional()
+        .openapi({
+          description: "If `true`, the last token of a stream is removed if it's a stop word.",
+        }),
+    })
+    .openapi({ required: ['type'] }),
+)
+  .openapi({
+    description:
+      'Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin.',
+  })
+  .openapi('TypesAnalysisSmartcnStopTokenFilter')
+
+const TypesAnalysisSmartcnWordTokenFilterSchema = TypesAnalysisTokenFilterBaseSchema.and(
+  z.object({ type: z.literal('smartcn_word') }).openapi({ required: ['type'] }),
+)
+  .openapi({
+    description:
+      'Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility.',
+  })
+  .openapi('TypesAnalysisSmartcnWordTokenFilter')
 
 const TypesAnalysisTokenFilterDefinitionSchema = z
   .xor([
@@ -15729,7 +16142,11 @@ const TypesAnalysisTokenFilterDefinitionSchema = z
     TypesAnalysisIcuNormalizationTokenFilterSchema,
     TypesAnalysisIcuTransformTokenFilterSchema,
     TypesAnalysisPhoneticTokenFilterSchema,
+    TypesAnalysisPolishStemTokenFilterSchema,
+    TypesAnalysisPolishStopTokenFilterSchema,
     TypesAnalysisDictionaryDecompounderTokenFilterSchema,
+    TypesAnalysisSmartcnStopTokenFilterSchema,
+    TypesAnalysisSmartcnWordTokenFilterSchema,
   ])
   .openapi({
     discriminator: {
@@ -15792,6 +16209,8 @@ const TypesAnalysisTokenFilterDefinitionSchema = z
           '#/components/schemas/_types.analysis.PersianNormalizationTokenFilter',
         persian_stem: '#/components/schemas/_types.analysis.PersianStemTokenFilter',
         phonetic: '#/components/schemas/_types.analysis.PhoneticTokenFilter',
+        polish_stem: '#/components/schemas/_types.analysis.PolishStemTokenFilter',
+        polish_stop: '#/components/schemas/_types.analysis.PolishStopTokenFilter',
         porter_stem: '#/components/schemas/_types.analysis.PorterStemTokenFilter',
         predicate_token_filter: '#/components/schemas/_types.analysis.PredicateTokenFilter',
         remove_duplicates: '#/components/schemas/_types.analysis.RemoveDuplicatesTokenFilter',
@@ -15803,6 +16222,8 @@ const TypesAnalysisTokenFilterDefinitionSchema = z
         serbian_normalization:
           '#/components/schemas/_types.analysis.SerbianNormalizationTokenFilter',
         shingle: '#/components/schemas/_types.analysis.ShingleTokenFilter',
+        smartcn_stop: '#/components/schemas/_types.analysis.SmartcnStopTokenFilter',
+        smartcn_word: '#/components/schemas/_types.analysis.SmartcnWordTokenFilter',
         snowball: '#/components/schemas/_types.analysis.SnowballTokenFilter',
         sorani_normalization: '#/components/schemas/_types.analysis.SoraniNormalizationTokenFilter',
         stemmer: '#/components/schemas/_types.analysis.StemmerTokenFilter',
@@ -15998,6 +16419,14 @@ const TypesAnalysisKuromojiTokenizerSchema = TypesAnalysisTokenizerBaseSchema.an
       user_dictionary: z.string().exactOptional(),
       user_dictionary_rules: z.array(z.string()).exactOptional(),
       discard_compound_token: z.boolean().exactOptional(),
+      lenient: z
+        .boolean()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          description:
+            'If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.',
+        }),
     })
     .openapi({ required: ['type', 'mode'] }),
 ).openapi('TypesAnalysisKuromojiTokenizer')
@@ -16013,6 +16442,24 @@ const TypesAnalysisNoriTokenizerSchema = TypesAnalysisTokenizerBaseSchema.and(
     })
     .openapi({ required: ['type'] }),
 ).openapi('TypesAnalysisNoriTokenizer')
+
+const TypesAnalysisSmartcnTokenizerSchema = TypesAnalysisTokenizerBaseSchema.and(
+  z.object({ type: z.literal('smartcn_tokenizer') }).openapi({ required: ['type'] }),
+)
+  .openapi({
+    description:
+      'Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin.\nThe tokenizer is not configurable.',
+  })
+  .openapi('TypesAnalysisSmartcnTokenizer')
+
+const TypesAnalysisSmartcnSentenceTokenizerSchema = TypesAnalysisTokenizerBaseSchema.and(
+  z.object({ type: z.literal('smartcn_sentence') }).openapi({ required: ['type'] }),
+)
+  .openapi({
+    description:
+      'Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility.\nUse `smartcn_tokenizer` instead.',
+  })
+  .openapi('TypesAnalysisSmartcnSentenceTokenizer')
 
 const TypesAnalysisTokenizerDefinitionSchema = z
   .xor([
@@ -16034,6 +16481,8 @@ const TypesAnalysisTokenizerDefinitionSchema = z
     TypesAnalysisIcuTokenizerSchema,
     TypesAnalysisKuromojiTokenizerSchema,
     TypesAnalysisNoriTokenizerSchema,
+    TypesAnalysisSmartcnTokenizerSchema,
+    TypesAnalysisSmartcnSentenceTokenizerSchema,
   ])
   .openapi({
     discriminator: {
@@ -16053,6 +16502,8 @@ const TypesAnalysisTokenizerDefinitionSchema = z
         pattern: '#/components/schemas/_types.analysis.PatternTokenizer',
         simple_pattern: '#/components/schemas/_types.analysis.SimplePatternTokenizer',
         simple_pattern_split: '#/components/schemas/_types.analysis.SimplePatternSplitTokenizer',
+        smartcn_sentence: '#/components/schemas/_types.analysis.SmartcnSentenceTokenizer',
+        smartcn_tokenizer: '#/components/schemas/_types.analysis.SmartcnTokenizer',
         standard: '#/components/schemas/_types.analysis.StandardTokenizer',
         thai: '#/components/schemas/_types.analysis.ThaiTokenizer',
         uax_url_email: '#/components/schemas/_types.analysis.UaxEmailUrlTokenizer',
@@ -21888,12 +22339,12 @@ const GlobalSearchResponseBodySchema: z.ZodType<GlobalSearchResponseBodyType> = 
   .openapi('GlobalSearchResponseBody')
 
 type GlobalMsearchMultiSearchItemType = z.infer<typeof GlobalSearchResponseBodySchema> & {
-  status?: number
+  status: number
 }
 
 const GlobalMsearchMultiSearchItemSchema: z.ZodType<GlobalMsearchMultiSearchItemType> =
   GlobalSearchResponseBodySchema.and(
-    z.object({ status: z.number().exactOptional() }).openapi({ required: [] }),
+    z.object({ status: z.number() }).openapi({ required: ['status'] }),
   ).openapi('GlobalMsearchMultiSearchItem')
 
 const TypesErrorResponseBaseSchema = z
@@ -22047,6 +22498,7 @@ type IndicesTypesDataStreamType = {
   prefer_ilm: boolean
   indices: z.infer<typeof IndicesTypesDataStreamIndexSchema>[]
   lifecycle?: z.infer<typeof IndicesTypesDataStreamLifecycleWithRolloverSchema>
+  minimum_lifecycle_enabled?: boolean
   name: z.infer<typeof TypesDataStreamNameSchema>
   replicated?: boolean
   rollover_on_write: boolean
@@ -40022,7 +40474,17 @@ const IlmExplainLifecycleLifecycleExplainManagedSchema = z
   .openapi('IlmExplainLifecycleLifecycleExplainManaged')
 
 const IlmExplainLifecycleLifecycleExplainUnmanagedSchema = z
-  .object({ index: TypesIndexNameSchema, managed: z.literal('false') })
+  .object({
+    index: TypesIndexNameSchema,
+    managed: z.literal('false'),
+    unmanaged_reason: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The reason why the index is not managed by index lifecycle management.',
+        'x-state': 'Generally available; Added in 9.6.0',
+      }),
+  })
   .openapi({ required: ['index', 'managed'] })
   .openapi('IlmExplainLifecycleLifecycleExplainUnmanaged')
 
@@ -40285,6 +40747,7 @@ const IndicesExplainDataLifecycleDataStreamLifecycleExplainSchema = z
       'x-state': 'Generally available; Added in 9.6.0',
     }),
     unmanaged_reason: z.string().exactOptional(),
+    minimum_lifecycle_enabled: z.boolean().exactOptional(),
   })
   .openapi({ required: ['index', 'managed_by_lifecycle'] })
   .openapi('IndicesExplainDataLifecycleDataStreamLifecycleExplain')
@@ -40348,6 +40811,14 @@ const IndicesGetDataLifecycleDataStreamWithLifecycleSchema = z
   .object({
     name: TypesDataStreamNameSchema,
     lifecycle: IndicesTypesDataStreamLifecycleWithRolloverSchema.exactOptional(),
+    minimum_lifecycle_enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'If `true`, the data stream is managed by the minimum data stream lifecycle. Only present when `true`.',
+        'x-state': 'Generally available; Added in 9.6.0',
+      }),
   })
   .openapi({ required: ['name'] })
   .openapi('IndicesGetDataLifecycleDataStreamWithLifecycle')
@@ -40422,6 +40893,14 @@ const IndicesTypesDataStreamSchema: z.ZodType<IndicesTypesDataStreamType> = z
       description: 'Contains the configuration for the data stream lifecycle of this data stream.',
       'x-state': 'Generally available; Added in 8.11.0',
     }),
+    minimum_lifecycle_enabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'If `true`, the data stream is managed by the minimum data stream lifecycle, because it is a time series data stream\nwithout a configured lifecycle and the minimum lifecycle is enabled. Only present when `true`.',
+        'x-state': 'Generally available; Added in 9.6.0',
+      }),
     name: TypesDataStreamNameSchema.openapi({ description: 'Name of the data stream.' }),
     replicated: z
       .boolean()
@@ -44815,7 +45294,7 @@ const InferenceTypesOpenAIServiceSettingsSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The URL endpoint to use for the requests.\nIt can be changed for testing purposes.\nDefault value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,\n`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.',
+          'The URL endpoint to use for the requests.\nYou can use this setting to point the endpoint at another server that follows the OpenAI API shape, such as a locally hosted LLM or an OpenAI-compatible gateway.\nSpecify the full endpoint URL, including the path.\nFor an example, refer to [Using OpenAI compatible models with the Inference API](https://www.elastic.co/docs/solutions/search/semantic-search/using-openai-compatible-models).\nDefault value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,\n`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.',
       }),
   })
   .openapi({ required: ['model_id'] })
@@ -49728,6 +50207,86 @@ const NodesUsageResponseBaseSchema = NodesTypesNodesResponseBaseSchema.and(
     .openapi({ required: ['cluster_name', 'nodes'] }),
 ).openapi('NodesUsageResponseBase')
 
+const PrometheusTypesErrorTypeSchema = z
+  .enum(['bad_data', 'timeout', 'execution'])
+  .openapi('PrometheusTypesErrorType')
+
+const PrometheusTypesErrorBodySchema = z
+  .object({
+    status: z.literal('error').openapi({ description: 'The status of the request: `error`.' }),
+    errorType: PrometheusTypesErrorTypeSchema.openapi({
+      description:
+        'The Prometheus error type, from the HTTP status: `400` is `bad_data`; `503`, `408`, and `504` are `timeout`; every other status is `execution`.',
+    }),
+    error: z.string().openapi({ description: 'The error message.' }),
+  })
+  .openapi({
+    description:
+      'The Prometheus error body written by a handler or listener that calls `PrometheusErrorResponse.send`.',
+    required: ['status', 'errorType', 'error'],
+  })
+  .openapi('PrometheusTypesErrorBody')
+
+const PrometheusMetadataMetricMetadataSchema = z
+  .object({
+    type: z
+      .string()
+      .openapi({ description: 'The metric type, such as `counter`, `gauge` or `histogram`.' }),
+    help: z.string().openapi({ description: 'The help text. It is always an empty string.' }),
+    unit: z
+      .string()
+      .openapi({ description: 'The metric unit, or an empty string if there is none.' }),
+  })
+  .openapi({ required: ['type', 'help', 'unit'] })
+  .openapi('PrometheusMetadataMetricMetadata')
+
+const PrometheusTypesQueryResultSchema = z
+  .object({
+    resultType: z
+      .string()
+      .openapi({
+        description:
+          'The type of the result: `vector` for an instant query, `matrix` for a range query.',
+      }),
+    result: z
+      .array(z.looseObject({}))
+      .openapi({
+        description:
+          'The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.',
+      }),
+  })
+  .openapi({ required: ['resultType', 'result'] })
+  .openapi('PrometheusTypesQueryResult')
+
+const PrometheusQueryExemplarsExemplarSchema = z
+  .object({
+    labels: z
+      .record(z.string(), z.string())
+      .openapi({ description: 'The labels of the exemplar, such as `trace_id`.' }),
+    value: z.string().openapi({ description: 'The exemplar value, as a string.' }),
+    timestamp: z.number().openapi({ description: 'The exemplar timestamp, in Unix seconds.' }),
+  })
+  .openapi({ required: ['labels', 'value', 'timestamp'] })
+  .openapi('PrometheusQueryExemplarsExemplar')
+
+const PrometheusQueryExemplarsExemplarSeriesSchema = z
+  .object({
+    seriesLabels: z
+      .record(z.string(), z.string())
+      .openapi({ description: 'The labels of the series that the exemplars belong to.' }),
+    exemplars: z.array(PrometheusQueryExemplarsExemplarSchema),
+  })
+  .openapi({ required: ['seriesLabels', 'exemplars'] })
+  .openapi('PrometheusQueryExemplarsExemplarSeries')
+
+const PrometheusRemoteWritePrometheusWriteMessageSchema = z
+  .looseObject({})
+  .openapi({
+    description:
+      'A Prometheus remote write 1.0 `WriteRequest` protobuf message, usually snappy-compressed.',
+  })
+  .openapi('PrometheusRemoteWritePrometheusWriteMessage')
+
 const PrometheusStatusBuildinfoBuildInfoSchema = z
   .object({
     application: z
@@ -53686,6 +54245,7 @@ const XpackUsageIndexModeUsageSchema = XpackUsageBaseSchema.and(
         .openapi({ description: 'The number of data streams in this index mode.' }),
       data_streams_managed_by_ilm: z
         .number()
+        .exactOptional()
         .openapi({
           description:
             'The number of data streams in this index mode that are managed by index lifecycle management.',
@@ -53696,6 +54256,14 @@ const XpackUsageIndexModeUsageSchema = XpackUsageBaseSchema.and(
           description:
             'The number of data streams in this index mode that are managed by data stream lifecycle.',
         }),
+      data_streams_managed_by_minimum_lifecycle: z
+        .number()
+        .exactOptional()
+        .openapi({
+          description:
+            'The number of data streams in this index mode that are managed by the minimum lifecycle. These are also included in `data_streams_managed_by_dlm`.\nNot reported when index lifecycle management is unavailable.',
+          'x-state': 'Generally available; Added in 9.6.0',
+        }),
     })
     .openapi({
       required: [
@@ -53704,7 +54272,6 @@ const XpackUsageIndexModeUsageSchema = XpackUsageBaseSchema.and(
         'num_docs',
         'size_in_bytes',
         'data_streams_count',
-        'data_streams_managed_by_ilm',
         'data_streams_managed_by_dlm',
       ],
     }),
@@ -53825,6 +54392,14 @@ const XpackUsageDataStreamLifecycleUsageSchema = XpackUsageBaseSchema.and(
         description:
           "Statistics about the cluster's global default and maximum retention settings.",
       }),
+      minimum_lifecycle_count: z
+        .number()
+        .exactOptional()
+        .openapi({
+          description:
+            'The number of time series data streams without a configured lifecycle that are managed by the minimum lifecycle.\nNot reported in serverless.',
+          'x-state': 'Generally available; Added in 9.6.0',
+        }),
     })
     .openapi({ required: [] }),
 )
@@ -53978,6 +54553,129 @@ const XpackUsageEqlSchema = XpackUsageBaseSchema.and(
     })
     .openapi({ required: ['features', 'queries'] }),
 ).openapi('XpackUsageEql')
+
+const XpackUsageEsqlQueriesSchema = z
+  .object({
+    total: z.number().openapi({ description: 'Number of queries run by this client type.' }),
+    failed: z
+      .number()
+      .openapi({ description: 'Number of queries from this client type that failed.' }),
+  })
+  .openapi({ required: ['total', 'failed'] })
+  .openapi('XpackUsageEsqlQueries')
+
+const XpackUsageEsqlTookSchema = z
+  .object({
+    lt_10ms: z.number().openapi({ description: 'Queries that took less than 10 milliseconds.' }),
+    lt_100ms: z
+      .number()
+      .openapi({
+        description: 'Queries that took at least 10 milliseconds and less than 100 milliseconds.',
+      }),
+    lt_1s: z
+      .number()
+      .openapi({
+        description: 'Queries that took at least 100 milliseconds and less than 1 second.',
+      }),
+    lt_10s: z
+      .number()
+      .openapi({ description: 'Queries that took at least 1 second and less than 10 seconds.' }),
+    lt_1m: z
+      .number()
+      .openapi({ description: 'Queries that took at least 10 seconds and less than 1 minute.' }),
+    lt_10m: z
+      .number()
+      .openapi({ description: 'Queries that took at least 1 minute and less than 10 minutes.' }),
+    lt_1h: z
+      .number()
+      .openapi({ description: 'Queries that took at least 10 minutes and less than 1 hour.' }),
+    lt_10h: z
+      .number()
+      .openapi({ description: 'Queries that took at least 1 hour and less than 10 hours.' }),
+    lt_1d: z
+      .number()
+      .openapi({ description: 'Queries that took at least 10 hours and less than 1 day.' }),
+    gt_1d: z.number().openapi({ description: 'Queries that took 1 day or more.' }),
+  })
+  .openapi({
+    required: [
+      'lt_10ms',
+      'lt_100ms',
+      'lt_1s',
+      'lt_10s',
+      'lt_1m',
+      'lt_10m',
+      'lt_1h',
+      'lt_10h',
+      'lt_1d',
+      'gt_1d',
+    ],
+  })
+  .openapi('XpackUsageEsqlTook')
+
+const XpackUsageEsqlSchema = XpackUsageBaseSchema.and(
+  z
+    .object({
+      features: z
+        .record(z.string(), z.number())
+        .openapi({
+          description:
+            'Per-feature usage counters, keyed by ES|QL source command or language\nfeature (for example `where`, `sort`, `stats`, `lookup_join`). Each value\ncounts how many queries used that feature. Every known feature has an\nentry; unused features report 0.',
+        }),
+      queries: z
+        .record(z.string(), XpackUsageEsqlQueriesSchema)
+        .openapi({
+          description:
+            'Query counters keyed by client type, plus an `_all` entry that aggregates\nevery client type. Currently all queries are recorded under `rest`, so\n`kibana` is always 0; `_all` holds the total.',
+        }),
+      functions: z
+        .record(z.string(), z.number())
+        .openapi({
+          description:
+            'Per-function usage counters, keyed by ES|QL function name (for example\n`max`, `coalesce`, `to_long`). Each value counts how many queries used that\nfunction. Every registered function has an entry; unused functions report\n0.',
+        }),
+      settings: z
+        .record(z.string(), z.number())
+        .openapi({
+          description:
+            'Per-setting usage counters, keyed by ES|QL query setting name (for example\n`time_zone`, `unmapped_fields`). Each value counts how many queries\nsupplied that setting, either in the request body or with `SET` in the\nquery. A setting supplied both ways is counted once.',
+        }),
+      took: XpackUsageEsqlTookSchema.openapi({
+        description:
+          'Histogram of query execution times. Each query is counted in exactly one\nbucket, the one its `took` time falls in.',
+      }),
+      resolved_settings: z
+        .record(z.string(), z.record(z.string(), z.number()))
+        .openapi({
+          description:
+            "Per-setting usage counters broken down by the setting's effective value in\neach query, whether the query supplied it or used the default. Keyed by\nES|QL query setting name. Each value maps a value category to a count.",
+        }),
+      view_settings: z
+        .record(z.string(), z.number())
+        .openapi({
+          description:
+            "Like `settings`, but counts the settings set inside the definitions of the\nviews a query uses. Counted separately from the query's own settings.",
+        }),
+      view_resolved_settings: z
+        .record(z.string(), z.record(z.string(), z.number()))
+        .openapi({
+          description:
+            "Like `resolved_settings`, but for the views a query uses: counts the\neffective value of each setting in the view definitions, whether a view set\nit or used the default. Counted separately from the query's own settings.",
+        }),
+    })
+    .openapi({
+      required: [
+        'features',
+        'queries',
+        'functions',
+        'settings',
+        'took',
+        'resolved_settings',
+        'view_settings',
+        'view_resolved_settings',
+      ],
+    }),
+).openapi('XpackUsageEsql')
 
 const XpackUsageFlattenedSchema = XpackUsageBaseSchema.and(
   z.object({ field_count: z.number() }).openapi({ required: ['field_count'] }),
@@ -56603,6 +57301,366 @@ const NodesStats_200Response = {
 const NodesUsage_200Response = {
   description: '',
   content: { 'application/json': { schema: NodesUsageResponseBaseSchema } },
+}
+
+const PrometheusLabelValues_200Response = {
+  description: '',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          status: z.string().openapi({ description: 'The status of the request: `success`.' }),
+          data: z.array(z.string()).openapi({ description: 'The sorted label values.' }),
+          warnings: z
+            .array(z.string())
+            .exactOptional()
+            .openapi({
+              description:
+                'Warnings, such as a notice that the results were truncated because of `limit`.',
+            }),
+        })
+        .openapi({ required: ['status', 'data'] }),
+      examples: {
+        PrometheusLabelValuesResponseExample1: {
+          summary: 'A successful response',
+          description: 'A successful response from `GET /_prometheus/api/v1/label/job/values`.',
+          value: '{\n  "status": "success",\n  "data": [\n    "api",\n    "prometheus"\n  ]\n}',
+        },
+      },
+    },
+  },
+}
+
+const PrometheusLabelValues_400Response = {
+  description:
+    '\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusLabelValues_403Response = {
+  description: '\nThe caller is not allowed to run the query.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusLabelValues_500Response = {
+  description: '\nThe query ran, but the response could not be written.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusLabels_200Response = {
+  description: '',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          status: z.string().openapi({ description: 'The status of the request: `success`.' }),
+          data: z.array(z.string()).openapi({ description: 'The sorted label names.' }),
+          warnings: z
+            .array(z.string())
+            .exactOptional()
+            .openapi({
+              description:
+                'Warnings, such as a notice that the results were truncated because of `limit`.',
+            }),
+        })
+        .openapi({ required: ['status', 'data'] }),
+      examples: {
+        PrometheusLabelsResponseExample1: {
+          summary: 'A successful response',
+          description: 'A successful response from `GET /_prometheus/api/v1/labels`.',
+          value:
+            '{\n  "status": "success",\n  "data": [\n    "__name__",\n    "instance",\n    "job"\n  ]\n}',
+        },
+      },
+    },
+  },
+}
+
+const PrometheusLabels_400Response = {
+  description:
+    '\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusLabels_403Response = {
+  description: '\nThe caller is not allowed to run the query.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusLabels_406Response = {
+  description:
+    '\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.',
+  content: { 'application/json': { schema: TypesErrorResponseBaseSchema } },
+}
+
+const PrometheusLabels_500Response = {
+  description: '\nThe query ran, but the response could not be written.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusMetadata_200Response = {
+  description: '',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          status: z.string().openapi({ description: 'The status of the request: `success`.' }),
+          data: z
+            .record(z.string(), z.array(PrometheusMetadataMetricMetadataSchema))
+            .openapi({ description: 'The metadata entries, keyed by metric name.' }),
+          warnings: z
+            .array(z.string())
+            .exactOptional()
+            .openapi({
+              description:
+                'Warnings, such as a notice that the results were truncated because of `limit`.',
+            }),
+        })
+        .openapi({ required: ['status', 'data'] }),
+      examples: {
+        PrometheusMetadataResponseExample1: {
+          summary: 'A successful response',
+          description: 'A successful response from `GET /_prometheus/api/v1/metadata`.',
+          value:
+            '{\n  "status": "success",\n  "data": {\n    "http_requests_total": [\n      {\n        "type": "counter",\n        "help": "",\n        "unit": ""\n      }\n    ]\n  }\n}',
+        },
+      },
+    },
+  },
+}
+
+const PrometheusMetadata_400Response = {
+  description:
+    '\nThe request is not valid after the handler has started.\nA failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusMetadata_403Response = {
+  description: '\nThe caller is not allowed to run the query.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusMetadata_500Response = {
+  description: '\nThe query ran, but the response could not be written.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQuery_200Response = {
+  description: '',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          status: z.string().openapi({ description: 'The status of the request: `success`.' }),
+          data: PrometheusTypesQueryResultSchema,
+          warnings: z
+            .array(z.string())
+            .exactOptional()
+            .openapi({
+              description:
+                'Warnings, such as a notice that the results were truncated because of `limit`.',
+            }),
+        })
+        .openapi({ required: ['status', 'data'] }),
+      examples: {
+        PrometheusQueryResponseExample1: {
+          summary: 'A successful response',
+          description: 'A successful response from `GET /_prometheus/api/v1/query`.',
+          value:
+            '{\n  "status": "success",\n  "data": {\n    "resultType": "vector",\n    "result": [\n      {\n        "metric": {\n          "__name__": "up",\n          "job": "prometheus",\n          "instance": "localhost:9090"\n        },\n        "value": [\n          1783635000,\n          "1"\n        ]\n      }\n    ]\n  }\n}',
+        },
+      },
+    },
+  },
+}
+
+const PrometheusQuery_400Response = {
+  description:
+    '\nThe request or expression is not valid, including a non-positive `timeout`.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQuery_403Response = {
+  description: '\nThe caller is not allowed to run the query.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQuery_406Response = {
+  description:
+    '\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.',
+  content: { 'application/json': { schema: TypesErrorResponseBaseSchema } },
+}
+
+const PrometheusQuery_500Response = {
+  description: '\nThe query ran, but the response could not be written.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQuery_503Response = {
+  description: '\nThe query timed out.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQueryExemplars_200Response = {
+  description: '',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          status: z.string().openapi({ description: 'The status of the request: `success`.' }),
+          data: z
+            .array(PrometheusQueryExemplarsExemplarSeriesSchema)
+            .openapi({ description: 'The exemplars, grouped by series.' }),
+        })
+        .openapi({ required: ['status', 'data'] }),
+      examples: {
+        PrometheusQueryExemplarsResponseExample1: {
+          summary: 'A successful response',
+          description: 'A successful response from `GET /_prometheus/api/v1/query_exemplars`.',
+          value:
+            '{\n  "status": "success",\n  "data": [\n    {\n      "seriesLabels": {\n        "__name__": "http_request_duration_seconds_bucket",\n        "job": "api",\n        "le": "0.5"\n      },\n      "exemplars": [\n        {\n          "labels": {\n            "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736"\n          },\n          "value": "0.42",\n          "timestamp": 1783634412.5\n        }\n      ]\n    }\n  ]\n}',
+        },
+      },
+    },
+  },
+}
+
+const PrometheusQueryExemplars_400Response = {
+  description:
+    '\nThe request or expression is not valid, including a non-positive `timeout`.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQueryExemplars_403Response = {
+  description: '\nThe caller is not allowed to run the query.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQueryExemplars_406Response = {
+  description:
+    '\nForm-encoded POST is not accepted when security is disabled, HTTP TLS is not enabled on Elasticsearch, or the caller is anonymous.',
+  content: { 'application/json': { schema: TypesErrorResponseBaseSchema } },
+}
+
+const PrometheusQueryExemplars_500Response = {
+  description: '\nThe query ran, but the response could not be written.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQueryExemplars_503Response = {
+  description: '\nThe query timed out.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQueryRange_200Response = {
+  description: '',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          status: z.string().openapi({ description: 'The status of the request: `success`.' }),
+          data: PrometheusTypesQueryResultSchema,
+          warnings: z
+            .array(z.string())
+            .exactOptional()
+            .openapi({
+              description:
+                'Warnings, such as a notice that the results were truncated because of `limit`.',
+            }),
+        })
+        .openapi({ required: ['status', 'data'] }),
+      examples: {
+        PrometheusQueryRangeResponseExample1: {
+          summary: 'A successful response',
+          description: 'A successful response from `GET /_prometheus/api/v1/query_range`.',
+          value:
+            '{\n  "status": "success",\n  "data": {\n    "resultType": "matrix",\n    "result": [\n      {\n        "metric": {\n          "job": "api",\n          "instance": "api-1:8080"\n        },\n        "values": [\n          [\n            1783634400,\n            "0.5"\n          ],\n          [\n            1783634415,\n            "0.52"\n          ],\n          [\n            1783634430,\n            "0.51"\n          ]\n        ]\n      }\n    ]\n  }\n}',
+        },
+      },
+    },
+  },
+}
+
+const PrometheusQueryRange_400Response = {
+  description:
+    '\nThe request or expression is not valid, including a non-positive `timeout`.\nA range whose `(end - start) / step` is greater than 11,000 points per series also returns this status.\nA form parameter that is also in the query string is the standard Elasticsearch error body instead.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQueryRange_403Response = {
+  description: '\nThe caller is not allowed to run the query.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQueryRange_406Response = {
+  description:
+    '\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.',
+  content: { 'application/json': { schema: TypesErrorResponseBaseSchema } },
+}
+
+const PrometheusQueryRange_500Response = {
+  description: '\nThe query ran, but the response could not be written.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusQueryRange_503Response = {
+  description: '\nThe query timed out.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusRemoteWrite_200Response = { description: '' }
+
+const PrometheusSeries_200Response = {
+  description: '',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          status: z.string().openapi({ description: 'The status of the request: `success`.' }),
+          data: z
+            .array(z.record(z.string(), z.string()))
+            .openapi({ description: 'The label sets of the matching series.' }),
+          warnings: z
+            .array(z.string())
+            .exactOptional()
+            .openapi({
+              description:
+                'Warnings, such as a notice that the results were truncated because of `limit`.',
+            }),
+        })
+        .openapi({ required: ['status', 'data'] }),
+      examples: {
+        PrometheusSeriesResponseExample1: {
+          summary: 'A successful response',
+          description: 'A successful response from `GET /_prometheus/api/v1/series`.',
+          value:
+            '{\n  "status": "success",\n  "data": [\n    {\n      "__name__": "up",\n      "job": "prometheus",\n      "instance": "localhost:9090"\n    }\n  ]\n}',
+        },
+      },
+    },
+  },
+}
+
+const PrometheusSeries_400Response = {
+  description:
+    '\nThe request is not valid after the handler has started.\nA failure while reading parameters, such as a missing `match[]`, is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusSeries_403Response = {
+  description: '\nThe caller is not allowed to run the query.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
+}
+
+const PrometheusSeries_406Response = {
+  description:
+    '\nOn Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.\nOtherwise the response is `406` with the standard Elasticsearch error body.',
+  content: { 'application/json': { schema: TypesErrorResponseBaseSchema } },
+}
+
+const PrometheusSeries_500Response = {
+  description: '\nThe query ran, but the response could not be written.',
+  content: { 'application/json': { schema: PrometheusTypesErrorBodySchema } },
 }
 
 const PrometheusStatusBuildinfo_200Response = {
@@ -70160,6 +71218,654 @@ const NodesUsageTimeoutParamsSchema = TypesDurationSchema.default('30s')
     },
   })
 
+const PrometheusLabelValuesNameParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'name',
+      description: 'The name of the label.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'simple',
+    },
+  })
+
+const PrometheusLabelValuesIndexParamsSchema = TypesIndexNameSchema.openapi({
+  param: {
+    in: 'path',
+    name: 'index',
+    description:
+      'An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.',
+    required: true,
+    deprecated: false,
+    schema: { $ref: '#/components/schemas/_types.IndexName' },
+    style: 'simple',
+  },
+})
+
+const PrometheusLabelValuesMatchParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'match[]',
+      description:
+        'Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered.',
+      deprecated: false,
+      schema: { type: 'array', items: { type: 'string' } },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusLabelValuesStartParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'start',
+      description:
+        'The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.',
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusLabelValuesEndParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'end',
+      description:
+        'The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.',
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusLabelValuesLimitParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.number(),
+  )
+  .default(0)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'limit',
+      description:
+        'The maximum number of label values to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.',
+      deprecated: false,
+      schema: { default: 0, type: 'number' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusLabelsIndexParamsSchema = TypesIndexNameSchema.openapi({
+  param: {
+    in: 'path',
+    name: 'index',
+    description:
+      'An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.',
+    required: true,
+    deprecated: false,
+    schema: { $ref: '#/components/schemas/_types.IndexName' },
+    style: 'simple',
+  },
+})
+
+const PrometheusLabelsMatchParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'match[]',
+      description:
+        'Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered.',
+      deprecated: false,
+      schema: { type: 'array', items: { type: 'string' } },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusLabelsStartParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'start',
+      description:
+        'The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.',
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusLabelsEndParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'end',
+      description:
+        'The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.',
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusLabelsLimitParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.number(),
+  )
+  .default(0)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'limit',
+      description:
+        'The maximum number of label names to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.',
+      deprecated: false,
+      schema: { default: 0, type: 'number' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusMetadataIndexParamsSchema = TypesIndexNameSchema.openapi({
+  param: {
+    in: 'path',
+    name: 'index',
+    description:
+      'An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.',
+    required: true,
+    deprecated: false,
+    schema: { $ref: '#/components/schemas/_types.IndexName' },
+    style: 'simple',
+  },
+})
+
+const PrometheusMetadataMetricParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'metric',
+      description: 'Restricts the response to one metric name.',
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusMetadataLimitParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.number(),
+  )
+  .default(0)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'limit',
+      description:
+        'The maximum number of distinct metrics to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.',
+      deprecated: false,
+      schema: { default: 0, type: 'number' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusMetadataLimitPerMetricParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.number(),
+  )
+  .default(0)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'limit_per_metric',
+      description:
+        'The maximum number of metadata entries to return for each metric.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.',
+      deprecated: false,
+      schema: { default: 0, type: 'number' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusQueryIndexParamsSchema = TypesIndexNameSchema.openapi({
+  param: {
+    in: 'path',
+    name: 'index',
+    description:
+      'An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.',
+    required: true,
+    deprecated: false,
+    schema: { $ref: '#/components/schemas/_types.IndexName' },
+    style: 'simple',
+  },
+})
+
+const PrometheusQueryQueryParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'query',
+      description: 'The PromQL expression to evaluate.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+    },
+  })
+
+const PrometheusQueryTimeParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'time',
+      description:
+        'The evaluation instant, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.',
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusQueryLimitParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.number(),
+  )
+  .default(0)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'limit',
+      description:
+        'The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.',
+      deprecated: false,
+      schema: { default: 0, type: 'number' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusQueryTimeoutParamsSchema = z
+  .string()
+  .default('2m')
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'timeout',
+      description:
+        'The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.',
+      deprecated: false,
+      schema: { default: '2m', type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusQueryExemplarsIndexParamsSchema = TypesIndexNameSchema.openapi({
+  param: {
+    in: 'path',
+    name: 'index',
+    description:
+      'An index expression that restricts which metrics indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.\nThe call also reads `exemplars-*` data streams derived from metrics data streams in that scope: for each `metrics-<name>` data stream, it reads `exemplars-<name>`.\nA standalone time-series index, such as `metrics-prod`, has no matching exemplars data stream.\nPrivileges must cover those exemplars streams as well.',
+    required: true,
+    deprecated: false,
+    schema: { $ref: '#/components/schemas/_types.IndexName' },
+    style: 'simple',
+  },
+})
+
+const PrometheusQueryExemplarsQueryParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'query',
+      description: 'The PromQL expression that selects the series.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+    },
+  })
+
+const PrometheusQueryExemplarsStartParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'start',
+      description: 'The start of the range, as an RFC 3339 timestamp or Unix time in seconds.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+    },
+  })
+
+const PrometheusQueryExemplarsEndParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'end',
+      description: 'The end of the range, as an RFC 3339 timestamp or Unix time in seconds.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+    },
+  })
+
+const PrometheusQueryExemplarsTimeoutParamsSchema = z
+  .string()
+  .default('2m')
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'timeout',
+      description:
+        'The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.',
+      deprecated: false,
+      schema: { default: '2m', type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusQueryRangeIndexParamsSchema = TypesIndexNameSchema.openapi({
+  param: {
+    in: 'path',
+    name: 'index',
+    description:
+      'An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.',
+    required: true,
+    deprecated: false,
+    schema: { $ref: '#/components/schemas/_types.IndexName' },
+    style: 'simple',
+  },
+})
+
+const PrometheusQueryRangeQueryParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'query',
+      description: 'The PromQL expression to evaluate.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+    },
+  })
+
+const PrometheusQueryRangeStartParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'start',
+      description: 'The start of the range, as an RFC 3339 timestamp or Unix time in seconds.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+    },
+  })
+
+const PrometheusQueryRangeEndParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'end',
+      description: 'The end of the range, as an RFC 3339 timestamp or Unix time in seconds.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+    },
+  })
+
+const PrometheusQueryRangeStepParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'step',
+      description:
+        'The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.\nIf `(end - start) / step` is greater than 11,000, or the division overflows, the response is `400` with `errorType` `bad_data`.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+    },
+  })
+
+const PrometheusQueryRangeLimitParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.number(),
+  )
+  .default(0)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'limit',
+      description:
+        'The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.',
+      deprecated: false,
+      schema: { default: 0, type: 'number' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusQueryRangeTimeoutParamsSchema = z
+  .string()
+  .default('2m')
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'timeout',
+      description:
+        'The evaluation timeout, as a number of seconds or a duration such as `30s`.\nIt must be positive: `0` is rejected with status code `400`.\nThe default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.\nA request can only lower that cap.\nSet the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.\nWhen the timeout elapses, the response is `503` with `errorType` `timeout`.',
+      deprecated: false,
+      schema: { default: '2m', type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusRemoteWriteDatasetParamsSchema = z
+  .string()
+  .default('generic')
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'dataset',
+      description: 'The data stream dataset. The value is sanitized rather than rejected.',
+      required: true,
+      deprecated: false,
+      schema: { default: 'generic', type: 'string' },
+      style: 'simple',
+    },
+  })
+
+const PrometheusRemoteWriteNamespaceParamsSchema = z
+  .string()
+  .default('default')
+  .openapi({
+    param: {
+      in: 'path',
+      name: 'namespace',
+      description: 'The data stream namespace. The value is sanitized rather than rejected.',
+      required: true,
+      deprecated: false,
+      schema: { default: 'default', type: 'string' },
+      style: 'simple',
+    },
+  })
+
+const PrometheusSeriesIndexParamsSchema = TypesIndexNameSchema.openapi({
+  param: {
+    in: 'path',
+    name: 'index',
+    description:
+      'An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.\nIf you omit it, the default expression `metrics-*` is used.\nOnly indices with `index.mode: time_series` are considered.\nAn alias is accepted and index privileges are checked against that alias name.',
+    required: true,
+    deprecated: false,
+    schema: { $ref: '#/components/schemas/_types.IndexName' },
+    style: 'simple',
+  },
+})
+
+const PrometheusSeriesMatchParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'match[]',
+      description:
+        'Repeated series selectors, for example `up{job="prometheus"}`. At least one is required.',
+      required: true,
+      deprecated: false,
+      schema: { type: 'array', items: { type: 'string' } },
+      style: 'form',
+    },
+  })
+
+const PrometheusSeriesStartParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'start',
+      description:
+        'The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to 24 hours before `end`.',
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusSeriesEndParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'end',
+      description:
+        'The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.\nDefaults to the current time.',
+      deprecated: false,
+      schema: { type: 'string' },
+      style: 'form',
+      required: false,
+    },
+  })
+
+const PrometheusSeriesLimitParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.number(),
+  )
+  .default(0)
+  .exactOptional()
+  .openapi({
+    param: {
+      in: 'query',
+      name: 'limit',
+      description:
+        'The maximum number of series to return.\n`0` means no limit from the request.\nThe cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.',
+      deprecated: false,
+      schema: { default: 0, type: 'number' },
+      style: 'form',
+      required: false,
+    },
+  })
+
 const PrometheusStatusBuildinfoIndexParamsSchema = TypesIndexNameSchema.openapi({
   param: {
     in: 'path',
@@ -75902,6 +77608,11 @@ const NodesReloadSecureSettingsRequestBody = {
       },
     },
   },
+}
+
+const PrometheusRemoteWriteRequestBody = {
+  content: { 'application/json': { schema: PrometheusRemoteWritePrometheusWriteMessageSchema } },
+  required: true,
 }
 
 const PutScriptRequestBody = {
@@ -109086,6 +110797,681 @@ export const postIndexPitRoute = createRoute({
   },
 })
 
+export const getPrometheusApiV1LabelNameValuesRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/api/v1/label/{name}/values',
+  tags: ['prometheus'],
+  summary: 'Get Prometheus label values',
+  description:
+    'Get the sorted deduplicated values of one label on the matching time series.\nLabel names can use the OpenMetrics `U__` encoding for characters that are not valid in Prometheus label names.\nAn unknown label returns an empty list.\nThe endpoint mirrors the Prometheus `/api/v1/label/{name}/values` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-label-values',
+  request: {
+    params: z.object({ name: PrometheusLabelValuesNameParamsSchema }),
+    query: z.object({
+      'match[]': PrometheusLabelValuesMatchParamsSchema,
+      start: PrometheusLabelValuesStartParamsSchema,
+      end: PrometheusLabelValuesEndParamsSchema,
+      limit: PrometheusLabelValuesLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusLabelValues_200Response,
+    400: PrometheusLabelValues_400Response,
+    403: PrometheusLabelValues_403Response,
+    500: PrometheusLabelValues_500Response,
+  },
+})
+
+export const getPrometheusIndexApiV1LabelNameValuesRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/{index}/api/v1/label/{name}/values',
+  tags: ['prometheus'],
+  summary: 'Get Prometheus label values',
+  description:
+    'Get the sorted deduplicated values of one label on the matching time series.\nLabel names can use the OpenMetrics `U__` encoding for characters that are not valid in Prometheus label names.\nAn unknown label returns an empty list.\nThe endpoint mirrors the Prometheus `/api/v1/label/{name}/values` endpoint.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-label-values-1',
+  request: {
+    params: z.object({
+      index: PrometheusLabelValuesIndexParamsSchema,
+      name: PrometheusLabelValuesNameParamsSchema,
+    }),
+    query: z.object({
+      'match[]': PrometheusLabelValuesMatchParamsSchema,
+      start: PrometheusLabelValuesStartParamsSchema,
+      end: PrometheusLabelValuesEndParamsSchema,
+      limit: PrometheusLabelValuesLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusLabelValues_200Response,
+    400: PrometheusLabelValues_400Response,
+    403: PrometheusLabelValues_403Response,
+    500: PrometheusLabelValues_500Response,
+  },
+})
+
+export const getPrometheusApiV1LabelsRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/api/v1/labels',
+  tags: ['prometheus'],
+  summary: 'Get Prometheus label names',
+  description:
+    'Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-labels',
+  request: {
+    query: z.object({
+      'match[]': PrometheusLabelsMatchParamsSchema,
+      start: PrometheusLabelsStartParamsSchema,
+      end: PrometheusLabelsEndParamsSchema,
+      limit: PrometheusLabelsLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusLabels_200Response,
+    400: PrometheusLabels_400Response,
+    403: PrometheusLabels_403Response,
+    406: PrometheusLabels_406Response,
+    500: PrometheusLabels_500Response,
+  },
+})
+
+export const postPrometheusApiV1LabelsRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/api/v1/labels',
+  tags: ['prometheus'],
+  summary: 'Get Prometheus label names',
+  description:
+    'Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-labels-1',
+  request: {
+    query: z.object({
+      'match[]': PrometheusLabelsMatchParamsSchema,
+      start: PrometheusLabelsStartParamsSchema,
+      end: PrometheusLabelsEndParamsSchema,
+      limit: PrometheusLabelsLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusLabels_200Response,
+    400: PrometheusLabels_400Response,
+    403: PrometheusLabels_403Response,
+    406: PrometheusLabels_406Response,
+    500: PrometheusLabels_500Response,
+  },
+})
+
+export const getPrometheusIndexApiV1LabelsRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/{index}/api/v1/labels',
+  tags: ['prometheus'],
+  summary: 'Get Prometheus label names',
+  description:
+    'Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-labels-2',
+  request: {
+    params: z.object({ index: PrometheusLabelsIndexParamsSchema }),
+    query: z.object({
+      'match[]': PrometheusLabelsMatchParamsSchema,
+      start: PrometheusLabelsStartParamsSchema,
+      end: PrometheusLabelsEndParamsSchema,
+      limit: PrometheusLabelsLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusLabels_200Response,
+    400: PrometheusLabels_400Response,
+    403: PrometheusLabels_403Response,
+    406: PrometheusLabels_406Response,
+    500: PrometheusLabels_500Response,
+  },
+})
+
+export const postPrometheusIndexApiV1LabelsRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/{index}/api/v1/labels',
+  tags: ['prometheus'],
+  summary: 'Get Prometheus label names',
+  description:
+    'Get the sorted names of the labels present on the matching time series.\nThe endpoint mirrors the Prometheus `/api/v1/labels` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-labels-3',
+  request: {
+    params: z.object({ index: PrometheusLabelsIndexParamsSchema }),
+    query: z.object({
+      'match[]': PrometheusLabelsMatchParamsSchema,
+      start: PrometheusLabelsStartParamsSchema,
+      end: PrometheusLabelsEndParamsSchema,
+      limit: PrometheusLabelsLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusLabels_200Response,
+    400: PrometheusLabels_400Response,
+    403: PrometheusLabels_403Response,
+    406: PrometheusLabels_406Response,
+    500: PrometheusLabels_500Response,
+  },
+})
+
+export const getPrometheusApiV1MetadataRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/api/v1/metadata',
+  tags: ['prometheus'],
+  summary: 'Get Prometheus metric metadata',
+  description:
+    'Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-metadata',
+  request: {
+    query: z.object({
+      metric: PrometheusMetadataMetricParamsSchema,
+      limit: PrometheusMetadataLimitParamsSchema,
+      limit_per_metric: PrometheusMetadataLimitPerMetricParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusMetadata_200Response,
+    400: PrometheusMetadata_400Response,
+    403: PrometheusMetadata_403Response,
+    500: PrometheusMetadata_500Response,
+  },
+})
+
+export const getPrometheusIndexApiV1MetadataRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/{index}/api/v1/metadata',
+  tags: ['prometheus'],
+  summary: 'Get Prometheus metric metadata',
+  description:
+    'Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.\nThe `help` field is always an empty string.\nThe endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-metadata-1',
+  request: {
+    params: z.object({ index: PrometheusMetadataIndexParamsSchema }),
+    query: z.object({
+      metric: PrometheusMetadataMetricParamsSchema,
+      limit: PrometheusMetadataLimitParamsSchema,
+      limit_per_metric: PrometheusMetadataLimitPerMetricParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusMetadata_200Response,
+    400: PrometheusMetadata_400Response,
+    403: PrometheusMetadata_403Response,
+    500: PrometheusMetadata_500Response,
+  },
+})
+
+export const getPrometheusApiV1QueryRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/api/v1/query',
+  tags: ['prometheus'],
+  summary: 'Run a PromQL instant query',
+  description:
+    'Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query',
+  request: {
+    query: z.object({
+      query: PrometheusQueryQueryParamsSchema,
+      time: PrometheusQueryTimeParamsSchema,
+      limit: PrometheusQueryLimitParamsSchema,
+      timeout: PrometheusQueryTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQuery_200Response,
+    400: PrometheusQuery_400Response,
+    403: PrometheusQuery_403Response,
+    406: PrometheusQuery_406Response,
+    500: PrometheusQuery_500Response,
+    503: PrometheusQuery_503Response,
+  },
+})
+
+export const postPrometheusApiV1QueryRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/api/v1/query',
+  tags: ['prometheus'],
+  summary: 'Run a PromQL instant query',
+  description:
+    'Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-1',
+  request: {
+    query: z.object({
+      query: PrometheusQueryQueryParamsSchema,
+      time: PrometheusQueryTimeParamsSchema,
+      limit: PrometheusQueryLimitParamsSchema,
+      timeout: PrometheusQueryTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQuery_200Response,
+    400: PrometheusQuery_400Response,
+    403: PrometheusQuery_403Response,
+    406: PrometheusQuery_406Response,
+    500: PrometheusQuery_500Response,
+    503: PrometheusQuery_503Response,
+  },
+})
+
+export const getPrometheusIndexApiV1QueryRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/{index}/api/v1/query',
+  tags: ['prometheus'],
+  summary: 'Run a PromQL instant query',
+  description:
+    'Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-2',
+  request: {
+    params: z.object({ index: PrometheusQueryIndexParamsSchema }),
+    query: z.object({
+      query: PrometheusQueryQueryParamsSchema,
+      time: PrometheusQueryTimeParamsSchema,
+      limit: PrometheusQueryLimitParamsSchema,
+      timeout: PrometheusQueryTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQuery_200Response,
+    400: PrometheusQuery_400Response,
+    403: PrometheusQuery_403Response,
+    406: PrometheusQuery_406Response,
+    500: PrometheusQuery_500Response,
+    503: PrometheusQuery_503Response,
+  },
+})
+
+export const postPrometheusIndexApiV1QueryRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/{index}/api/v1/query',
+  tags: ['prometheus'],
+  summary: 'Run a PromQL instant query',
+  description:
+    'Evaluate a PromQL expression at a single instant and return vector data.\nThe endpoint mirrors the Prometheus `/api/v1/query` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-3',
+  request: {
+    params: z.object({ index: PrometheusQueryIndexParamsSchema }),
+    query: z.object({
+      query: PrometheusQueryQueryParamsSchema,
+      time: PrometheusQueryTimeParamsSchema,
+      limit: PrometheusQueryLimitParamsSchema,
+      timeout: PrometheusQueryTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQuery_200Response,
+    400: PrometheusQuery_400Response,
+    403: PrometheusQuery_403Response,
+    406: PrometheusQuery_406Response,
+    500: PrometheusQuery_500Response,
+    503: PrometheusQuery_503Response,
+  },
+})
+
+export const getPrometheusApiV1QueryExemplarsRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/api/v1/query_exemplars',
+  tags: ['prometheus'],
+  summary: 'Query Prometheus exemplars',
+  description:
+    'Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-exemplars',
+  request: {
+    query: z.object({
+      query: PrometheusQueryExemplarsQueryParamsSchema,
+      start: PrometheusQueryExemplarsStartParamsSchema,
+      end: PrometheusQueryExemplarsEndParamsSchema,
+      timeout: PrometheusQueryExemplarsTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQueryExemplars_200Response,
+    400: PrometheusQueryExemplars_400Response,
+    403: PrometheusQueryExemplars_403Response,
+    406: PrometheusQueryExemplars_406Response,
+    500: PrometheusQueryExemplars_500Response,
+    503: PrometheusQueryExemplars_503Response,
+  },
+})
+
+export const postPrometheusApiV1QueryExemplarsRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/api/v1/query_exemplars',
+  tags: ['prometheus'],
+  summary: 'Query Prometheus exemplars',
+  description:
+    'Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-exemplars-1',
+  request: {
+    query: z.object({
+      query: PrometheusQueryExemplarsQueryParamsSchema,
+      start: PrometheusQueryExemplarsStartParamsSchema,
+      end: PrometheusQueryExemplarsEndParamsSchema,
+      timeout: PrometheusQueryExemplarsTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQueryExemplars_200Response,
+    400: PrometheusQueryExemplars_400Response,
+    403: PrometheusQueryExemplars_403Response,
+    406: PrometheusQueryExemplars_406Response,
+    500: PrometheusQueryExemplars_500Response,
+    503: PrometheusQueryExemplars_503Response,
+  },
+})
+
+export const getPrometheusIndexApiV1QueryExemplarsRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/{index}/api/v1/query_exemplars',
+  tags: ['prometheus'],
+  summary: 'Query Prometheus exemplars',
+  description:
+    'Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-exemplars-2',
+  request: {
+    params: z.object({ index: PrometheusQueryExemplarsIndexParamsSchema }),
+    query: z.object({
+      query: PrometheusQueryExemplarsQueryParamsSchema,
+      start: PrometheusQueryExemplarsStartParamsSchema,
+      end: PrometheusQueryExemplarsEndParamsSchema,
+      timeout: PrometheusQueryExemplarsTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQueryExemplars_200Response,
+    400: PrometheusQueryExemplars_400Response,
+    403: PrometheusQueryExemplars_403Response,
+    406: PrometheusQueryExemplars_406Response,
+    500: PrometheusQueryExemplars_500Response,
+    503: PrometheusQueryExemplars_503Response,
+  },
+})
+
+export const postPrometheusIndexApiV1QueryExemplarsRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/{index}/api/v1/query_exemplars',
+  tags: ['prometheus'],
+  summary: 'Query Prometheus exemplars',
+  description:
+    'Get the exemplars of the series selected by a PromQL expression over a time range.\nThe endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.\n\nGET requests send parameters in the query string.\nPOST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-exemplars-3',
+  request: {
+    params: z.object({ index: PrometheusQueryExemplarsIndexParamsSchema }),
+    query: z.object({
+      query: PrometheusQueryExemplarsQueryParamsSchema,
+      start: PrometheusQueryExemplarsStartParamsSchema,
+      end: PrometheusQueryExemplarsEndParamsSchema,
+      timeout: PrometheusQueryExemplarsTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQueryExemplars_200Response,
+    400: PrometheusQueryExemplars_400Response,
+    403: PrometheusQueryExemplars_403Response,
+    406: PrometheusQueryExemplars_406Response,
+    500: PrometheusQueryExemplars_500Response,
+    503: PrometheusQueryExemplars_503Response,
+  },
+})
+
+export const getPrometheusApiV1QueryRangeRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/api/v1/query_range',
+  tags: ['prometheus'],
+  summary: 'Run a PromQL range query',
+  description:
+    'Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-range',
+  request: {
+    query: z.object({
+      query: PrometheusQueryRangeQueryParamsSchema,
+      start: PrometheusQueryRangeStartParamsSchema,
+      end: PrometheusQueryRangeEndParamsSchema,
+      step: PrometheusQueryRangeStepParamsSchema,
+      limit: PrometheusQueryRangeLimitParamsSchema,
+      timeout: PrometheusQueryRangeTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQueryRange_200Response,
+    400: PrometheusQueryRange_400Response,
+    403: PrometheusQueryRange_403Response,
+    406: PrometheusQueryRange_406Response,
+    500: PrometheusQueryRange_500Response,
+    503: PrometheusQueryRange_503Response,
+  },
+})
+
+export const postPrometheusApiV1QueryRangeRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/api/v1/query_range',
+  tags: ['prometheus'],
+  summary: 'Run a PromQL range query',
+  description:
+    'Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-range-1',
+  request: {
+    query: z.object({
+      query: PrometheusQueryRangeQueryParamsSchema,
+      start: PrometheusQueryRangeStartParamsSchema,
+      end: PrometheusQueryRangeEndParamsSchema,
+      step: PrometheusQueryRangeStepParamsSchema,
+      limit: PrometheusQueryRangeLimitParamsSchema,
+      timeout: PrometheusQueryRangeTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQueryRange_200Response,
+    400: PrometheusQueryRange_400Response,
+    403: PrometheusQueryRange_403Response,
+    406: PrometheusQueryRange_406Response,
+    500: PrometheusQueryRange_500Response,
+    503: PrometheusQueryRange_503Response,
+  },
+})
+
+export const getPrometheusIndexApiV1QueryRangeRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/{index}/api/v1/query_range',
+  tags: ['prometheus'],
+  summary: 'Run a PromQL range query',
+  description:
+    'Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-range-2',
+  request: {
+    params: z.object({ index: PrometheusQueryRangeIndexParamsSchema }),
+    query: z.object({
+      query: PrometheusQueryRangeQueryParamsSchema,
+      start: PrometheusQueryRangeStartParamsSchema,
+      end: PrometheusQueryRangeEndParamsSchema,
+      step: PrometheusQueryRangeStepParamsSchema,
+      limit: PrometheusQueryRangeLimitParamsSchema,
+      timeout: PrometheusQueryRangeTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQueryRange_200Response,
+    400: PrometheusQueryRange_400Response,
+    403: PrometheusQueryRange_403Response,
+    406: PrometheusQueryRange_406Response,
+    500: PrometheusQueryRange_500Response,
+    503: PrometheusQueryRange_503Response,
+  },
+})
+
+export const postPrometheusIndexApiV1QueryRangeRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/{index}/api/v1/query_range',
+  tags: ['prometheus'],
+  summary: 'Run a PromQL range query',
+  description:
+    'Evaluate a PromQL expression over a time range and return matrix data.\nThe endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-query-range-3',
+  request: {
+    params: z.object({ index: PrometheusQueryRangeIndexParamsSchema }),
+    query: z.object({
+      query: PrometheusQueryRangeQueryParamsSchema,
+      start: PrometheusQueryRangeStartParamsSchema,
+      end: PrometheusQueryRangeEndParamsSchema,
+      step: PrometheusQueryRangeStepParamsSchema,
+      limit: PrometheusQueryRangeLimitParamsSchema,
+      timeout: PrometheusQueryRangeTimeoutParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusQueryRange_200Response,
+    400: PrometheusQueryRange_400Response,
+    403: PrometheusQueryRange_403Response,
+    406: PrometheusQueryRange_406Response,
+    500: PrometheusQueryRange_500Response,
+    503: PrometheusQueryRange_503Response,
+  },
+})
+
+export const postPrometheusApiV1WriteRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/api/v1/write',
+  tags: ['prometheus'],
+  summary: 'Ingest Prometheus remote write data',
+  description:
+    'Index Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.\n\n## Required authorization\n\n* Index privileges: `create_doc`,`auto_configure`\n',
+  operationId: 'prometheus-remote-write',
+  request: { body: PrometheusRemoteWriteRequestBody },
+  responses: { 200: PrometheusRemoteWrite_200Response },
+})
+
+export const postPrometheusMetricsDatasetApiV1WriteRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/metrics/{dataset}/api/v1/write',
+  tags: ['prometheus'],
+  summary: 'Ingest Prometheus remote write data',
+  description:
+    'Index Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.\n\n## Required authorization\n\n* Index privileges: `create_doc`,`auto_configure`\n',
+  operationId: 'prometheus-remote-write-1',
+  request: {
+    params: z.object({ dataset: PrometheusRemoteWriteDatasetParamsSchema }),
+    body: PrometheusRemoteWriteRequestBody,
+  },
+  responses: { 200: PrometheusRemoteWrite_200Response },
+})
+
+export const postPrometheusMetricsDatasetNamespaceApiV1WriteRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/metrics/{dataset}/{namespace}/api/v1/write',
+  tags: ['prometheus'],
+  summary: 'Ingest Prometheus remote write data',
+  description:
+    'Index Prometheus time series into metrics data streams.\nThe request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).\nA message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.\nSamples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.\nIn 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.\nThe `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.\n\n## Required authorization\n\n* Index privileges: `create_doc`,`auto_configure`\n',
+  operationId: 'prometheus-remote-write-2',
+  request: {
+    params: z.object({
+      dataset: PrometheusRemoteWriteDatasetParamsSchema,
+      namespace: PrometheusRemoteWriteNamespaceParamsSchema,
+    }),
+    body: PrometheusRemoteWriteRequestBody,
+  },
+  responses: { 200: PrometheusRemoteWrite_200Response },
+})
+
+export const getPrometheusApiV1SeriesRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/api/v1/series',
+  tags: ['prometheus'],
+  summary: 'Find Prometheus series',
+  description:
+    'Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-series',
+  request: {
+    query: z.object({
+      'match[]': PrometheusSeriesMatchParamsSchema,
+      start: PrometheusSeriesStartParamsSchema,
+      end: PrometheusSeriesEndParamsSchema,
+      limit: PrometheusSeriesLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusSeries_200Response,
+    400: PrometheusSeries_400Response,
+    403: PrometheusSeries_403Response,
+    406: PrometheusSeries_406Response,
+    500: PrometheusSeries_500Response,
+  },
+})
+
+export const postPrometheusApiV1SeriesRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/api/v1/series',
+  tags: ['prometheus'],
+  summary: 'Find Prometheus series',
+  description:
+    'Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-series-1',
+  request: {
+    query: z.object({
+      'match[]': PrometheusSeriesMatchParamsSchema,
+      start: PrometheusSeriesStartParamsSchema,
+      end: PrometheusSeriesEndParamsSchema,
+      limit: PrometheusSeriesLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusSeries_200Response,
+    400: PrometheusSeries_400Response,
+    403: PrometheusSeries_403Response,
+    406: PrometheusSeries_406Response,
+    500: PrometheusSeries_500Response,
+  },
+})
+
+export const getPrometheusIndexApiV1SeriesRoute = createRoute({
+  method: 'get',
+  path: '/_prometheus/{index}/api/v1/series',
+  tags: ['prometheus'],
+  summary: 'Find Prometheus series',
+  description:
+    'Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-series-2',
+  request: {
+    params: z.object({ index: PrometheusSeriesIndexParamsSchema }),
+    query: z.object({
+      'match[]': PrometheusSeriesMatchParamsSchema,
+      start: PrometheusSeriesStartParamsSchema,
+      end: PrometheusSeriesEndParamsSchema,
+      limit: PrometheusSeriesLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusSeries_200Response,
+    400: PrometheusSeries_400Response,
+    403: PrometheusSeries_403Response,
+    406: PrometheusSeries_406Response,
+    500: PrometheusSeries_500Response,
+  },
+})
+
+export const postPrometheusIndexApiV1SeriesRoute = createRoute({
+  method: 'post',
+  path: '/_prometheus/{index}/api/v1/series',
+  tags: ['prometheus'],
+  summary: 'Find Prometheus series',
+  description:
+    'Get the time series that match the given selectors.\nThe endpoint mirrors the Prometheus `/api/v1/series` endpoint.\n\nGET requests send parameters in the query string.\nOn Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.\nForm-encoded POST requests are accepted only on authenticated TLS connections.\nIf you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.\n\n## Required authorization\n\n* Index privileges: `read`\n',
+  operationId: 'prometheus-series-3',
+  request: {
+    params: z.object({ index: PrometheusSeriesIndexParamsSchema }),
+    query: z.object({
+      'match[]': PrometheusSeriesMatchParamsSchema,
+      start: PrometheusSeriesStartParamsSchema,
+      end: PrometheusSeriesEndParamsSchema,
+      limit: PrometheusSeriesLimitParamsSchema,
+    }),
+  },
+  responses: {
+    200: PrometheusSeries_200Response,
+    400: PrometheusSeries_400Response,
+    403: PrometheusSeries_403Response,
+    406: PrometheusSeries_406Response,
+    500: PrometheusSeries_500Response,
+  },
+})
+
 export const getPrometheusApiV1StatusBuildinfoRoute = createRoute({
   method: 'get',
   path: '/_prometheus/api/v1/status/buildinfo',
@@ -124166,6 +126552,7 @@ export const getXpackUsageRoute = createRoute({
               data_tiers: XpackUsageDataTiersSchema,
               enrich: XpackUsageBaseSchema.exactOptional(),
               eql: XpackUsageEqlSchema,
+              esql: XpackUsageEsqlSchema,
               flattened: XpackUsageFlattenedSchema.exactOptional(),
               graph: XpackUsageBaseSchema,
               gpu_vector_indexing: XpackUsageGpuVectorIndexingSchema.exactOptional().openapi({
@@ -124211,6 +126598,7 @@ export const getXpackUsageRoute = createRoute({
                 'ccr',
                 'data_tiers',
                 'eql',
+                'esql',
                 'graph',
                 'ilm',
                 'logstash',

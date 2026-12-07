@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteRecordingRulesRecordingRuleIDRoute,
-  deleteRecordingRulesWriterRoute,
   getRecordingRulesRoute,
-  getRecordingRulesWriterRoute,
   postRecordingRulesRoute,
-  postRecordingRulesTestRoute,
-  postRecordingRulesWriterRoute,
   putRecordingRulesRoute,
+  postRecordingRulesTestRoute,
+  deleteRecordingRulesWriterRoute,
+  getRecordingRulesWriterRoute,
+  postRecordingRulesWriterRoute,
+  deleteRecordingRulesRecordingRuleIDRoute,
 } from '../routes'
 
 export const getRecordingRulesRouteHandler: RouteHandler<typeof getRecordingRulesRoute> = async (

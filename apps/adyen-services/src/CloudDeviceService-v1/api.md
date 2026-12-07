@@ -38,11 +38,11 @@ You must use the data center and live endpoint that is geographically closest to
 ### Australia:
 https://device-api-live-au.adyen.com
 
-### East Asia:
-https://device-api-live-apse.adyen.com
-
 ### Europe:
 https://device-api-live.adyen.com
+
+### Northeast Asia:
+https://device-api-live-nea.adyen.com
 
 ### United States:
 https://device-api-live-us.adyen.com
@@ -55,9 +55,9 @@ Base URLs:
 
 * <a href="https://device-api-live-au.adyen.com/v1">https://device-api-live-au.adyen.com/v1</a> - Live environment for Australia
 
-* <a href="https://device-api-live-apse.adyen.com/v1">https://device-api-live-apse.adyen.com/v1</a> - Live environment for East Asia
-
 * <a href="https://device-api-live.adyen.com/v1">https://device-api-live.adyen.com/v1</a> - Live environment for Europe
+
+* <a href="https://device-api-live-nea.adyen.com/v1">https://device-api-live-nea.adyen.com/v1</a> - Live environment for Northeast Asia
 
 * <a href="https://device-api-live-us.adyen.com/v1">https://device-api-live-us.adyen.com/v1</a> - Live environment for United States of America
 
@@ -145,9 +145,16 @@ To make this request, your API credential must have the following [role](https:/
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[ConnectedDevicesResponse](#schemaconnecteddevicesresponse)|
-|401|Unauthorized|Unauthorized|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
-|403|Forbidden|Forbidden|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
+|200|OK|OK - the request has succeeded.|[ConnectedDevicesResponse](#schemaconnecteddevicesresponse)|
+|308|Permanent Redirect|Redirection - the resource is located in a different region|None|
+|401|Unauthorized|Unauthorized - Authentication required.|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
+|403|Forbidden|Forbidden - insufficient permissions to process the request.|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|308|Location|object|uri|The URL to redirect the request to the correct region.|
 
 <aside class="success">
 This operation does not require authentication
@@ -207,6 +214,13 @@ To make this request, your API credential must have the following [role](https:/
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OK - the request has succeeded.|Inline|
+|308|Permanent Redirect|Redirection - the resource is located in a different region|None|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|308|Location|object|uri|The URL to redirect the request to the correct region.|
 
 <aside class="success">
 This operation does not require authentication
@@ -278,9 +292,16 @@ To make this request, your API credential must have the following [role](https:/
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[DeviceStatusResponse](#schemadevicestatusresponse)|
-|401|Unauthorized|Unauthorized|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
-|403|Forbidden|Forbidden|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
+|200|OK|OK - the request has succeeded.|[DeviceStatusResponse](#schemadevicestatusresponse)|
+|308|Permanent Redirect|Redirection - the resource is located in a different region|None|
+|401|Unauthorized|Unauthorized - authentication required.|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
+|403|Forbidden|Forbidden - insufficient permissions to process the request.|[DefaultErrorResponseEntity](#schemadefaulterrorresponseentity)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|308|Location|object|uri|The URL to redirect the request to the correct region.|
 
 <aside class="success">
 This operation does not require authentication
@@ -340,6 +361,13 @@ To make this request, your API credential must have the following [role](https:/
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|OK - the request has succeeded.|Inline|
+|308|Permanent Redirect|Redirection - the resource is located in a different region|None|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|308|Location|object|uri|The URL to redirect the request to the correct region.|
 
 <aside class="success">
 This operation does not require authentication
@@ -366,7 +394,7 @@ This operation does not require authentication
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|uniqueDeviceIds|[string]|false|none|A list of the unique IDs of the devices that have an active cloud connection. <br>The IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. |
+|uniqueDeviceIds|[string]|true|none|A list of the unique IDs of the devices that have an active cloud connection. <br>The IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. |
 
 <h2 id="tocS_DefaultErrorResponseEntity">DefaultErrorResponseEntity</h2>
 <!-- backwards compatibility -->
@@ -382,9 +410,9 @@ This operation does not require authentication
   "instance": "string",
   "invalidFields": [
     {
+      "message": "string",
       "name": "string",
-      "value": "string",
-      "message": "string"
+      "value": "string"
     }
   ],
   "requestId": "string",
@@ -409,29 +437,6 @@ Standardized error response following RFC-7807 format
 |title|string|false|none|A short, human-readable summary of the problem type.|
 |type|string|false|none|A URI that identifies the validation error type. It points to human-readable documentation for the problem type.|
 
-<h2 id="tocS_InvalidField">InvalidField</h2>
-<!-- backwards compatibility -->
-<a id="schemainvalidfield"></a>
-<a id="schema_InvalidField"></a>
-<a id="tocSinvalidfield"></a>
-<a id="tocsinvalidfield"></a>
-
-```json
-{
-  "name": "string",
-  "value": "string",
-  "message": "string"
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|name|string|true|none|The field that has an invalid value.|
-|value|string|true|none|The invalid value.|
-|message|string|true|none|Description of the validation error.|
-
 <h2 id="tocS_DeviceStatus">DeviceStatus</h2>
 <!-- backwards compatibility -->
 <a id="schemadevicestatus"></a>
@@ -453,6 +458,7 @@ Standardized error response following RFC-7807 format
 ```json
 {
   "deviceId": "string",
+  "lastSeenOnlineAt": "2025-11-05T14:32:11.812Z",
   "status": "ONLINE"
 }
 ```
@@ -462,6 +468,7 @@ Standardized error response following RFC-7807 format
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |deviceId|string|false|none|The unique identification of the device. <br>This can be a payment terminal ID in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or an SDK installation ID as used in Mobile solutions. |
+|lastSeenOnlineAt|string(date-time)|false|none|The date and time when the device last had an active cloud connection, in ISO 8601 format. <br>Only returned when the device is **OFFLINE** and we have a record of the device being connected before. |
 |status|[DeviceStatus](#schemadevicestatus)|false|none|Indicates if the device has an active cloud connection. Possible values: <br>* **ONLINE** <br>* **OFFLINE** |
 
 #### Enumerated Values
@@ -470,3 +477,26 @@ Standardized error response following RFC-7807 format
 |---|---|
 |status|ONLINE|
 |status|OFFLINE|
+
+<h2 id="tocS_InvalidField">InvalidField</h2>
+<!-- backwards compatibility -->
+<a id="schemainvalidfield"></a>
+<a id="schema_InvalidField"></a>
+<a id="tocSinvalidfield"></a>
+<a id="tocsinvalidfield"></a>
+
+```json
+{
+  "message": "string",
+  "name": "string",
+  "value": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|message|string|true|none|Description of the validation error.|
+|name|string|true|none|The field that has an invalid value.|
+|value|string|true|none|The invalid value.|

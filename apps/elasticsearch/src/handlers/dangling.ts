@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postDanglingIndexUuidRoute,
   deleteDanglingIndexUuidRoute,
   getDanglingRoute,
-  postDanglingIndexUuidRoute,
 } from '../routes'
 
 export const postDanglingIndexUuidRouteHandler: RouteHandler<

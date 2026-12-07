@@ -1,7 +1,7 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.24",
-    "date": "2026-12-04",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "1fb03cc87b3e87623ac93eb893f26e85c9d2fbac60f1f05ec2f0dc1068afa24f",
     "sources": {
@@ -382,8 +382,8 @@
         "sha256": "14f910bcc09795556a91e41b632bd4c315727bd37f8858fddb9c838c5f47669b"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/types/api.yaml": {
-        "etag": "W/\"2292c226f4b0c9a655211825ba55939b930629886f6d7811183ad15fa03f4739\"",
-        "sha256": "454cad8801a85f6b270fd61d82bed439bbd32d2161be0c4eb4850785f669a068"
+        "etag": "W/\"9688a3f46a1092e42c9063c8598de2f34018fcdd15ac11c586010f3affd41964\"",
+        "sha256": "a6b0d5b3b412251a9d09b7991dadf127ef0766fcc0bd1c3cf87f3b8aea04e57f"
       },
       "https://raw.githubusercontent.com/ethereum/beacon-APIs/master/types/bellatrix/block.yaml": {
         "etag": "W/\"804d20a09a8233a16fba59878ad7afcfdf456f9676b624c4bb2212aae04fceff\"",

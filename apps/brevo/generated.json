@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.24",
-    "date": "2026-12-03",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "920d3cef053ec9244699dd27eabc46447e850ec65c90c02ed60644676537d832",
     "sources": {
       "https://api.brevo.com/v3/swagger_definition_v3.yml": {
-        "etag": "W/\"146992-1a23602b5c8\"",
-        "sha256": "44db48aa6baf521405a2e845b97c8ef475747c8490abe5d67e9ada73efbf5e58"
+        "etag": "W/\"156e0c-1a23fe17d40\"",
+        "sha256": "339d7d9d3a0d72525e17253e09d8d091d7ffa6945814bd0529bded3244e5d537"
       }
     },
     "typecheck": {

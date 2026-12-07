@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
+    "generated": true,
+    "config": "17aa7de1467c6b6f69adf0167c447a447fb708250626fee5eee1009a600be478",
+    "sources": {
+      "https://raw.githubusercontent.com/apigee/registry/main/openapi.yaml": {
+        "etag": "W/\"75a69cad4b3a9c8610249949bf2b44c395759021fdbb0131a595db7e81a49749\"",
+        "sha256": "382ff6551970ac7bbbdc93f76a21d518f24ed54d7d20c9708149f4acdad7cc19"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

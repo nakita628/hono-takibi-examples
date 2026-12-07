@@ -1,0 +1,18 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
+    "generated": true,
+    "config": "022879eb3883647bae29175b95fe8df99b0c23c34a613f4e44e4e81f4451d187",
+    "sources": {
+      "https://raw.githubusercontent.com/forem/forem/main/swagger/v1/api_v1.json": {
+        "etag": "W/\"11468a4698cb4bbed423c4f7579519c17d7a4db5b4ac2d3b62457346afbe09f5\"",
+        "sha256": "94facb6229da2d29348be2269eb0cae377b2cbd5882fdf960f440c9cce78bc82",
+        "canonical": "605f51a88153bf6ca397b6f41e2fc72ae837387484c5046813ca746f64fcfe86"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

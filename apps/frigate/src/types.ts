@@ -3,56 +3,49 @@ type ValidationError = {
   loc: (string | number)[]
   msg: string
   type: string
-  input?: { [x: string]: unknown } | undefined
-  ctx?: { [x: string]: unknown } | undefined
+  input?: any
+  ctx?: { [key: string]: unknown }
 }
-type HTTPValidationError = { detail?: ValidationError[] | undefined }
-type AppPostUsersBody = {
-  username: string
-  password: string
-  role?: string | ({ [x: string]: unknown } | null) | undefined
-}
-type AppPutPasswordBody = {
-  password: string
-  old_password?: string | ({ [x: string]: unknown } | null) | undefined
-}
+type HTTPValidationError = { detail?: ValidationError[] }
+type AppPostUsersBody = { username: string; password: string; role?: string | null }
+type AppPutPasswordBody = { password: string; old_password?: string | null }
 type AppPutRoleBody = { role: string }
 type CameraSetBody = { value: string }
-type ToolExecuteRequest = { tool_name: string; arguments: { [x: string]: unknown } }
+type ToolExecuteRequest = { tool_name: string; arguments: { [key: string]: unknown } }
 type ChatMessage = {
   role: string
-  content?: { [x: string]: unknown } | ({ [x: string]: unknown } | null) | undefined
-  tool_call_id?: string | ({ [x: string]: unknown } | null) | undefined
-  name?: string | ({ [x: string]: unknown } | null) | undefined
-  tool_calls?: { [x: string]: unknown }[] | ({ [x: string]: unknown } | null) | undefined
+  content?: any | null
+  tool_call_id?: string | null
+  name?: string | null
+  tool_calls?: { [key: string]: unknown }[] | null
 }
 type ChatCompletionRequest = {
   messages: ChatMessage[]
-  max_tool_iterations?: number | undefined
-  stream?: boolean | undefined
-  enable_thinking?: boolean | ({ [x: string]: unknown } | null) | undefined
-  tool_decisions?: { [x: string]: 'approve' | 'reject' } | undefined
+  max_tool_iterations?: number
+  stream?: boolean
+  enable_thinking?: boolean | null
+  tool_decisions?: { [key: string]: 'approve' | 'reject' }
 }
 type VLMMonitorRequest = {
   camera: string
   condition: string
-  max_duration_minutes?: number | undefined
-  labels?: string[] | undefined
-  zones?: string[] | undefined
+  max_duration_minutes?: number
+  labels?: string[]
+  zones?: string[]
 }
-type FacesResponse = { [x: string]: string[] }
+type FacesResponse = { [key: string]: string[] }
 type GenericResponse = { success: boolean; message: string }
-type BodyRegisterFaceFacesNameRegisterPost = { file: string }
-type BodyRecognizeFaceFacesRecognizePost = { file: string }
+type BodyRegisterFaceFacesNameRegisterPost = { file: File }
+type BodyRecognizeFaceFacesRecognizePost = { file: File }
 type FaceRecognitionResponse = {
   success: boolean
-  score?: number | ({ [x: string]: unknown } | null) | undefined
-  face_name?: string | ({ [x: string]: unknown } | null) | undefined
+  score?: number | null
+  face_name?: string | null
 }
 type DeleteFaceImagesBody = { ids: string[] }
 type RenameFaceBody = { new_name: string }
 type AudioTranscriptionBody = { event_id: string }
-type GenerateStateExamplesBody = { model_name: string; cameras: { [x: string]: unknown[] } }
+type GenerateStateExamplesBody = { model_name: string; cameras: { [key: string]: unknown[] } }
 type GenerateObjectExamplesBody = { model_name: string; label: string }
 type SeverityEnum = 'alert' | 'detection'
 type ReviewSegmentResponse = {
@@ -63,7 +56,7 @@ type ReviewSegmentResponse = {
   has_been_reviewed: boolean
   severity: SeverityEnum
   thumb_path: string
-  data: { [x: string]: unknown }
+  data: any
 }
 type Last24HoursReview = {
   reviewed_alert: number
@@ -78,29 +71,29 @@ type DayReview = {
   total_alert: number
   total_detection: number
 }
-type ReviewSummaryResponse = { last24Hours: Last24HoursReview; root: { [x: string]: DayReview } }
-type ReviewModifyMultipleBody = { ids: string[]; reviewed?: boolean | undefined }
+type ReviewSummaryResponse = { last24Hours: Last24HoursReview; root: { [key: string]: DayReview } }
+type ReviewModifyMultipleBody = { ids: string[]; reviewed?: boolean }
 type ReviewActivityMotionResponse = { start_time: number; motion: number; camera: string }
 type GenAIProviderEnum = 'openai' | 'azure_openai' | 'gemini' | 'ollama' | 'llamacpp'
 type GenAIProbeBody = {
   provider: GenAIProviderEnum
-  name?: string | ({ [x: string]: unknown } | null) | undefined
-  api_key?: string | ({ [x: string]: unknown } | null) | undefined
-  base_url?: string | ({ [x: string]: unknown } | null) | undefined
-  provider_options?: { [x: string]: unknown } | undefined
+  name?: string | null
+  api_key?: string | null
+  base_url?: string | null
+  provider_options?: { [key: string]: unknown }
 }
 type AppConfigSetBody = {
-  requires_restart?: number | undefined
-  update_topic?: string | ({ [x: string]: unknown } | null) | undefined
-  config_data?: { [x: string]: unknown } | ({ [x: string]: unknown } | null) | undefined
-  skip_save?: boolean | undefined
-  replace_paths?: string[] | undefined
+  requires_restart?: number
+  update_topic?: string | null
+  config_data?: { [key: string]: unknown } | null
+  skip_save?: boolean
+  replace_paths?: string[]
 }
 type MediaSyncBody = {
-  dry_run?: boolean | undefined
-  media_types?: string[] | undefined
-  force?: boolean | undefined
-  verbose?: boolean | undefined
+  dry_run?: boolean
+  media_types?: string[]
+  force?: boolean
+  verbose?: boolean
 }
 type PreviewModel = { camera: string; src: string; type: string; start: number; end: number }
 type ExportModel = {
@@ -111,100 +104,91 @@ type ExportModel = {
   video_path: string
   thumb_path: string
   in_progress: boolean
-  export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
+  export_case_id?: string | null
 }
 type ExportCaseModel = {
   id: string
   name: string
-  description?: string | ({ [x: string]: unknown } | null) | undefined
+  description?: string | null
   created_at: number
   updated_at: number
 }
-type ExportCaseCreateBody = {
-  name: string
-  description?: string | ({ [x: string]: unknown } | null) | undefined
-}
-type ExportCaseUpdateBody = {
-  name?: string | ({ [x: string]: unknown } | null) | undefined
-  description?: string | ({ [x: string]: unknown } | null) | undefined
-}
+type ExportCaseCreateBody = { name: string; description?: string | null }
+type ExportCaseUpdateBody = { name?: string | null; description?: string | null }
 type ExportJobModel = {
   id: string
   job_type: string
   status: string
   camera: string
-  name?: string | ({ [x: string]: unknown } | null) | undefined
-  export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
+  name?: string | null
+  export_case_id?: string | null
   request_start_time: number
   request_end_time: number
-  start_time?: number | ({ [x: string]: unknown } | null) | undefined
-  end_time?: number | ({ [x: string]: unknown } | null) | undefined
-  error_message?: string | ({ [x: string]: unknown } | null) | undefined
-  results?: { [x: string]: unknown } | ({ [x: string]: unknown } | null) | undefined
-  current_step?: string | undefined
-  progress_percent?: number | undefined
+  start_time?: number | null
+  end_time?: number | null
+  error_message?: string | null
+  results?: { [key: string]: unknown } | null
+  current_step?: string
+  progress_percent?: number
 }
 type BatchExportItem = {
   camera: string
   start_time: number
   end_time: number
-  image_path?: string | ({ [x: string]: unknown } | null) | undefined
-  friendly_name?: string | ({ [x: string]: unknown } | null) | undefined
-  client_item_id?: string | ({ [x: string]: unknown } | null) | undefined
+  image_path?: string | null
+  friendly_name?: string | null
+  client_item_id?: string | null
 }
 type ExportStreamEnum = 'auto' | 'main' | 'sub'
 type BatchExportBody = {
   items: BatchExportItem[]
-  export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
-  new_case_name?: string | ({ [x: string]: unknown } | null) | undefined
-  new_case_description?: string | ({ [x: string]: unknown } | null) | undefined
-  stream?: ExportStreamEnum | undefined
+  export_case_id?: string | null
+  new_case_name?: string | null
+  new_case_description?: string | null
+  stream?: ExportStreamEnum
 }
 type BatchExportResultModel = {
   camera: string
-  export_id?: string | ({ [x: string]: unknown } | null) | undefined
+  export_id?: string | null
   success: boolean
-  status?: string | ({ [x: string]: unknown } | null) | undefined
-  error?: string | ({ [x: string]: unknown } | null) | undefined
-  item_index?: number | ({ [x: string]: unknown } | null) | undefined
-  client_item_id?: string | ({ [x: string]: unknown } | null) | undefined
+  status?: string | null
+  error?: string | null
+  item_index?: number | null
+  client_item_id?: string | null
 }
 type BatchExportResponse = {
-  export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
+  export_case_id?: string | null
   export_ids: string[]
   results: BatchExportResultModel[]
 }
 type PlaybackSourceEnum = 'recordings' | 'preview'
 type ChaptersEnum = 'none' | 'recording_segments' | 'review_items'
 type ExportRecordingsBody = {
-  source?: PlaybackSourceEnum | undefined
-  name?: string | ({ [x: string]: unknown } | null) | undefined
-  image_path?: string | undefined
-  export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
-  chapters?: ChaptersEnum | ({ [x: string]: unknown } | null) | undefined
-  stream?: ExportStreamEnum | undefined
+  source?: PlaybackSourceEnum
+  name?: string | null
+  image_path?: string
+  export_case_id?: string | null
+  chapters?: ChaptersEnum | null
+  stream?: ExportStreamEnum
 }
 type StartExportResponse = {
   success: boolean
   message: string
-  export_id?: string | ({ [x: string]: unknown } | null) | undefined
-  status?: string | ({ [x: string]: unknown } | null) | undefined
+  export_id?: string | null
+  status?: string | null
 }
 type ExportRenameBody = { name: string }
 type ExportRecordingsCustomBody = {
-  source?: PlaybackSourceEnum | undefined
-  name?: string | undefined
-  image_path?: string | undefined
-  export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
-  ffmpeg_input_args?: string | ({ [x: string]: unknown } | null) | undefined
-  ffmpeg_output_args?: string | ({ [x: string]: unknown } | null) | undefined
-  cpu_fallback?: boolean | undefined
+  source?: PlaybackSourceEnum
+  name?: string
+  image_path?: string
+  export_case_id?: string | null
+  ffmpeg_input_args?: string | null
+  ffmpeg_output_args?: string | null
+  cpu_fallback?: boolean
 }
 type ExportBulkDeleteBody = { ids: string[] }
-type ExportBulkReassignBody = {
-  ids: string[]
-  export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
-}
+type ExportBulkReassignBody = { ids: string[]; export_case_id?: string | null }
 type HardwareUnit = { device: string; label: string }
 type DetectionHardware = {
   key: string
@@ -214,41 +198,37 @@ type DetectionHardware = {
   count: number
   unlimited: boolean
 }
-type HwaccelFamily = { key: string; presets: { [x: string]: string } }
-type HwaccelRecommendation = { recommended: string; available?: HwaccelFamily[] | undefined }
+type HwaccelFamily = { key: string; presets: { [key: string]: string } }
+type HwaccelRecommendation = { recommended: string; available?: HwaccelFamily[] }
+type NoticeIdBody = { id: string }
 type EventResponse = {
   id: string
   label: string
-  sub_label: string | ({ [x: string]: unknown } | null)
+  sub_label: string | null
   camera: string
   start_time: number
-  end_time: number | ({ [x: string]: unknown } | null)
-  false_positive: boolean | ({ [x: string]: unknown } | null)
+  end_time: number | null
+  false_positive: boolean | null
   zones: string[]
-  thumbnail: string | ({ [x: string]: unknown } | null)
+  thumbnail: string | null
   has_clip: boolean
   has_snapshot: boolean
-  retain_indefinitely: boolean
-  plus_id: string | ({ [x: string]: unknown } | null)
-  model_hash: string | ({ [x: string]: unknown } | null)
-  detector_type: string | ({ [x: string]: unknown } | null)
-  model_type: string | ({ [x: string]: unknown } | null)
-  data: { [x: string]: unknown }
+  plus_id: string | null
+  model_hash: string | null
+  detector_type: string | null
+  model_type: string | null
+  data: { [key: string]: unknown }
 }
-type SubmitPlusBody = { include_annotation?: number | undefined }
+type SubmitPlusBody = { include_annotation?: number }
 type EventUploadPlusResponse = { success: boolean; plus_id: string }
 type EventsSubLabelBody = {
   subLabel: string
-  subLabelScore?: number | ({ [x: string]: unknown } | null) | undefined
-  camera?: string | ({ [x: string]: unknown } | null) | undefined
+  subLabelScore?: number | null
+  camera?: string | null
 }
-type EventsLPRBody = {
-  recognizedLicensePlate: string
-  recognizedLicensePlateScore?: number | ({ [x: string]: unknown } | null) | undefined
-}
-type EventsAttributesBody = { attributes?: string[] | undefined }
-type EventsDescriptionBody = { description: string | ({ [x: string]: unknown } | null) }
-type RegenerateDescriptionEnum = 'thumbnails' | 'snapshot'
+type EventsLPRBody = { recognizedLicensePlate: string; recognizedLicensePlateScore?: number | null }
+type EventsAttributesBody = { attributes?: string[] }
+type EventsDescriptionBody = { description: string | null }
 type EventsDeleteBody = { event_ids: string[] }
 type EventMultiDeleteResponse = {
   success: boolean
@@ -256,97 +236,84 @@ type EventMultiDeleteResponse = {
   not_found_events: string[]
 }
 type EventsCreateBody = {
-  sub_label?: string | ({ [x: string]: unknown } | null) | undefined
-  score?: number | ({ [x: string]: unknown } | null) | undefined
-  duration?: number | ({ [x: string]: unknown } | null) | undefined
-  include_recording?: boolean | ({ [x: string]: unknown } | null) | undefined
-  draw?: { [x: string]: unknown } | ({ [x: string]: unknown } | null) | undefined
-  pre_capture?: number | ({ [x: string]: unknown } | null) | undefined
+  sub_label?: string | null
+  score?: number | null
+  duration?: number | null
+  include_recording?: boolean | null
+  draw?: { [key: string]: unknown } | null
+  pre_capture?: number | null
 }
 type EventCreateResponse = { success: boolean; message: string; event_id: string }
-type EventsEndBody = { end_time?: number | ({ [x: string]: unknown } | null) | undefined }
+type EventsEndBody = { end_time?: number | null }
 type TriggerType = 'thumbnail' | 'description'
-type TriggerEmbeddingBody = { type: TriggerType; data: string; threshold?: number | undefined }
+type TriggerEmbeddingBody = { type: TriggerType; data: string; threshold?: number }
 type Extension = 'webp' | 'png' | 'jpg' | 'jpeg'
 type VodStreamPreference = 'main' | 'sub'
 type MotionSearchRequest = {
   start_time: number
   end_time: number
   polygon_points: number[][]
-  threshold?: number | undefined
-  min_area?: number | undefined
-  parallel?: boolean | undefined
-  max_results?: number | undefined
+  threshold?: number
+  min_area?: number
+  parallel?: boolean
+  max_results?: number
 }
 type MotionSearchStartResponse = { success: boolean; message: string; job_id: string }
 type MotionSearchResult = { timestamp: number; change_percentage: number }
 type MotionSearchMetricsResponse = {
-  segments_scanned?: number | undefined
-  segments_processed?: number | undefined
-  metadata_inactive_segments?: number | undefined
-  heatmap_roi_skip_segments?: number | undefined
-  fallback_full_range_segments?: number | undefined
-  frames_decoded?: number | undefined
-  wall_time_seconds?: number | undefined
-  segments_with_errors?: number | undefined
+  segments_scanned?: number
+  segments_processed?: number
+  metadata_inactive_segments?: number
+  heatmap_roi_skip_segments?: number
+  fallback_full_range_segments?: number
+  frames_decoded?: number
+  wall_time_seconds?: number
+  segments_with_errors?: number
 }
 type MotionSearchStatusResponse = {
   success: boolean
   message: string
   status: string
-  results?: MotionSearchResult[] | ({ [x: string]: unknown } | null) | undefined
-  total_frames_processed?: number | ({ [x: string]: unknown } | null) | undefined
-  error_message?: string | ({ [x: string]: unknown } | null) | undefined
-  metrics?: MotionSearchMetricsResponse | ({ [x: string]: unknown } | null) | undefined
-  scanning_timestamp?: number | ({ [x: string]: unknown } | null) | undefined
-  progress?: number | ({ [x: string]: unknown } | null) | undefined
+  results?: MotionSearchResult[] | null
+  total_frames_processed?: number | null
+  error_message?: string | null
+  metrics?: MotionSearchMetricsResponse | null
+  scanning_timestamp?: number | null
+  progress?: number | null
 }
 type DebugReplayStartBody = { camera: string; start_time: number; end_time: number }
 type DebugReplayStartResponse = { success: boolean; replay_camera: string; job_id: string }
 type DebugReplayStartFromExportBody = { export_id: string }
 type DebugReplayStatusResponse = {
   active: boolean
-  replay_camera?: string | ({ [x: string]: unknown } | null) | undefined
-  source_camera?: string | ({ [x: string]: unknown } | null) | undefined
-  start_time?: number | ({ [x: string]: unknown } | null) | undefined
-  end_time?: number | ({ [x: string]: unknown } | null) | undefined
-  live_ready?: boolean | undefined
+  replay_camera?: string | null
+  source_camera?: string | null
+  start_time?: number | null
+  end_time?: number | null
+  live_ready?: boolean
 }
 type DebugReplayStopResponse = { success: boolean }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
-    '/analytics/preview': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/analytics/preview': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/auth/first_time_login': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
+      $get: { input: {}; output: any; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/auth': {
       $get:
-        | { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 202 }
+        | { input: {}; output: any; outputFormat: 'json'; status: 202 }
         | { input: {}; output: {}; outputFormat: string; status: 401 }
         | { input: {}; output: {}; outputFormat: string; status: 403 }
     }
-  } & {
-    '/profile': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
-    '/logout': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+  } & { '/profile': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } } } & {
+    '/logout': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/login': {
       $post:
-        | {
-            input: { json: AppPostLoginBody }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: AppPostLoginBody }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { json: AppPostLoginBody }
             output: HTTPValidationError
@@ -356,14 +323,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/users': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
+      $get: { input: {}; output: any; outputFormat: 'json'; status: 200 }
       $post:
-        | {
-            input: { json: AppPostUsersBody }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: AppPostUsersBody }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { json: AppPostUsersBody }
             output: HTTPValidationError
@@ -374,12 +336,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/users/:username': {
       $delete:
-        | {
-            input: { param: { username: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { param: { username: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { param: { username: string } }
             output: HTTPValidationError
@@ -392,7 +349,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { username: string } } & { json: AppPutPasswordBody }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
@@ -408,7 +365,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { username: string } } & { json: AppPutRoleBody }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
@@ -420,33 +377,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
-    '/go2rtc/streams': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/go2rtc/streams': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/go2rtc/streams/:stream_name': {
       $get:
         | {
-            input: { param: { stream_name: string | ({ [x: string]: unknown } | null) } }
-            output: { [x: string]: unknown }
+            input: { param: { stream_name: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { stream_name: string | ({ [x: string]: unknown } | null) } }
+            input: { param: { stream_name: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
       $put:
         | {
-            input: { param: { stream_name: string } } & { query: { src?: string | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { stream_name: string } } & { query: { src?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { stream_name: string } } & { query: { src?: string | undefined } }
+            input: { param: { stream_name: string } } & { query: { src?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -454,7 +409,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { stream_name: string } }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
@@ -470,7 +425,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { stream_name: string } }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
@@ -485,13 +440,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/ffprobe': {
       $get:
         | {
-            input: { query: { paths?: string | undefined; detailed?: boolean | undefined } }
-            output: { [x: string]: unknown }
+            input: { query: { paths?: string; detailed?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { paths?: string | undefined; detailed?: boolean | undefined } }
+            input: { query: { paths?: string; detailed?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -500,14 +455,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/keyframe_analysis': {
       $get:
+        | { input: { query: { camera?: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
-            input: { query: { camera?: string | undefined } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { query: { camera?: string | undefined } }
+            input: { query: { camera?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -517,13 +467,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/ffprobe/snapshot': {
       $get:
         | {
-            input: { query: { url?: string | undefined; timeout?: number | undefined } }
-            output: { [x: string]: unknown }
+            input: { query: { url?: string; timeout?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { url?: string | undefined; timeout?: number | undefined } }
+            input: { query: { url?: string; timeout?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -533,25 +483,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/reolink/detect': {
       $get:
         | {
-            input: {
-              query: {
-                host?: string | undefined
-                username?: string | undefined
-                password?: string | undefined
-              }
-            }
-            output: { [x: string]: unknown }
+            input: { query: { host?: string; username?: string; password?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                host?: string | undefined
-                username?: string | undefined
-                password?: string | undefined
-              }
-            }
+            input: { query: { host?: string; username?: string; password?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -563,27 +501,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                host?: string | undefined
-                port?: number | undefined
-                username?: string | undefined
-                password?: string | undefined
-                test?: boolean | undefined
-                auth_type?: string | undefined
+                host?: string
+                port?: unknown
+                username?: string
+                password?: string
+                test?: string
+                auth_type?: string
               }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                host?: string | undefined
-                port?: number | undefined
-                username?: string | undefined
-                password?: string | undefined
-                test?: boolean | undefined
-                auth_type?: string | undefined
+                host?: string
+                port?: unknown
+                username?: string
+                password?: string
+                test?: string
+                auth_type?: string
               }
             }
             output: HTTPValidationError
@@ -595,17 +533,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/cameras/:camera_name': {
       $delete:
         | {
-            input: { param: { camera_name: string } } & {
-              query: { delete_exports?: boolean | undefined }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: string } } & { query: { delete_exports?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string } } & {
-              query: { delete_exports?: boolean | undefined }
-            }
+            input: { param: { camera_name: string } } & { query: { delete_exports?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -615,25 +549,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/camera/:camera_name/set/:feature/:sub_command': {
       $put:
         | {
-            input: {
-              param: {
-                camera_name: string
-                feature: string
-                sub_command: string | ({ [x: string]: unknown } | null)
-              }
-            } & { json: CameraSetBody }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: string; feature: string; sub_command: unknown } } & {
+              json: CameraSetBody
+            }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string
-                feature: string
-                sub_command: string | ({ [x: string]: unknown } | null)
-              }
-            } & { json: CameraSetBody }
+            input: { param: { camera_name: string; feature: string; sub_command: unknown } } & {
+              json: CameraSetBody
+            }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -644,34 +570,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { camera_name: string; feature: string } } & {
-              query: { sub_command?: string | ({ [x: string]: unknown } | null) | undefined }
+              query: { sub_command?: unknown }
             } & { json: CameraSetBody }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { camera_name: string; feature: string } } & {
-              query: { sub_command?: string | ({ [x: string]: unknown } | null) | undefined }
+              query: { sub_command?: unknown }
             } & { json: CameraSetBody }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
-  } & {
-    '/chat/tools': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
+  } & { '/chat/tools': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } } } & {
     '/chat/execute': {
       $post:
-        | {
-            input: { json: ToolExecuteRequest }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: ToolExecuteRequest }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { json: ToolExecuteRequest }
             output: HTTPValidationError
@@ -682,12 +599,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/chat/completion': {
       $post:
-        | {
-            input: { json: ChatCompletionRequest }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: ChatCompletionRequest }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { json: ChatCompletionRequest }
             output: HTTPValidationError
@@ -698,20 +610,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/vlm/monitor': {
       $post:
-        | {
-            input: { json: VLMMonitorRequest }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: VLMMonitorRequest }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { json: VLMMonitorRequest }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-      $delete: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
+      $get: { input: {}; output: any; outputFormat: 'json'; status: 200 }
+      $delete: { input: {}; output: any; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/faces': { $get: { input: {}; output: FacesResponse; outputFormat: 'json'; status: 200 } }
@@ -719,13 +626,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/faces/reprocess': {
       $post:
         | {
-            input: { json: { [x: string]: unknown } }
-            output: { [x: string]: unknown }
+            input: { json: { [key: string]: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { [x: string]: unknown } }
+            input: { json: { [key: string]: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -735,13 +642,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/faces/train/:name/classify': {
       $post:
         | {
-            input: { param: { name: string } } & { json: { [x: string]: unknown } }
+            input: { param: { name: string } } & { json: { [key: string]: unknown } }
             output: GenericResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { name: string } } & { json: { [x: string]: unknown } }
+            input: { param: { name: string } } & { json: { [key: string]: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -799,13 +706,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/faces/:name/reclassify': {
       $post:
         | {
-            input: { param: { name: string } } & { json: { [x: string]: unknown } }
+            input: { param: { name: string } } & { json: { [key: string]: unknown } }
             output: GenericResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { name: string } } & { json: { [x: string]: unknown } }
+            input: { param: { name: string } } & { json: { [key: string]: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -846,12 +753,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/lpr/reprocess': {
       $put:
-        | {
-            input: { query: { event_id: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { query: { event_id: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { query: { event_id: string } }
             output: HTTPValidationError
@@ -880,12 +782,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/classification/:name/dataset': {
       $get:
-        | {
-            input: { param: { name: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { param: { name: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { param: { name: string } }
             output: HTTPValidationError
@@ -897,17 +794,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/classification/attributes': {
       $get:
         | {
-            input: {
-              query: { object_type?: string | undefined; group_by_model?: boolean | undefined }
-            }
-            output: { [x: string]: unknown }
+            input: { query: { object_type?: string; group_by_model?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { object_type?: string | undefined; group_by_model?: boolean | undefined }
-            }
+            input: { query: { object_type?: string; group_by_model?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -916,12 +809,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/classification/:name/train': {
       $get:
-        | {
-            input: { param: { name: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { param: { name: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { param: { name: string } }
             output: HTTPValidationError
@@ -947,7 +835,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { name: string; category: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: GenericResponse
             outputFormat: 'json'
@@ -955,7 +843,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string; category: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -967,7 +855,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { name: string; category: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: GenericResponse
             outputFormat: 'json'
@@ -975,7 +863,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string; category: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -987,7 +875,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { name: string; old_category: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: GenericResponse
             outputFormat: 'json'
@@ -995,7 +883,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { name: string; old_category: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -1006,13 +894,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/classification/:name/dataset/categorize': {
       $post:
         | {
-            input: { param: { name: string } } & { json: { [x: string]: unknown } }
+            input: { param: { name: string } } & { json: { [key: string]: unknown } }
             output: GenericResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { name: string } } & { json: { [x: string]: unknown } }
+            input: { param: { name: string } } & { json: { [key: string]: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1038,13 +926,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/classification/:name/train/delete': {
       $post:
         | {
-            input: { param: { name: string } } & { json: { [x: string]: unknown } }
+            input: { param: { name: string } } & { json: { [key: string]: unknown } }
             output: GenericResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { name: string } } & { json: { [x: string]: unknown } }
+            input: { param: { name: string } } & { json: { [key: string]: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1104,14 +992,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cameras?: string | undefined
-                labels?: string | undefined
-                zones?: string | undefined
-                reviewed?: number | undefined
-                limit?: number | undefined
-                severity?: SeverityEnum | undefined
-                before?: number | undefined
-                after?: number | undefined
+                cameras?: string
+                labels?: string
+                zones?: string
+                reviewed?: unknown
+                limit?: unknown
+                severity?: SeverityEnum
+                before?: unknown
+                after?: unknown
+                sort?: string
               }
             }
             output: ReviewSegmentResponse[]
@@ -1121,14 +1010,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cameras?: string | undefined
-                labels?: string | undefined
-                zones?: string | undefined
-                reviewed?: number | undefined
-                limit?: number | undefined
-                severity?: SeverityEnum | undefined
-                before?: number | undefined
-                after?: number | undefined
+                cameras?: string
+                labels?: string
+                zones?: string
+                reviewed?: unknown
+                limit?: unknown
+                severity?: SeverityEnum
+                before?: unknown
+                after?: unknown
+                sort?: string
               }
             }
             output: HTTPValidationError
@@ -1157,12 +1047,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                cameras?: string | undefined
-                labels?: string | undefined
-                zones?: string | undefined
-                timezone?: string | undefined
-              }
+              query: { cameras?: string; labels?: string; zones?: string; timezone?: string }
             }
             output: ReviewSummaryResponse
             outputFormat: 'json'
@@ -1170,12 +1055,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                cameras?: string | undefined
-                labels?: string | undefined
-                zones?: string | undefined
-                timezone?: string | undefined
-              }
+              query: { cameras?: string; labels?: string; zones?: string; timezone?: string }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -1219,12 +1099,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                cameras?: string | undefined
-                before?: number | undefined
-                after?: number | undefined
-                scale?: number | undefined
-              }
+              query: { cameras?: string; before?: unknown; after?: unknown; scale?: unknown }
             }
             output: ReviewActivityMotionResponse[]
             outputFormat: 'json'
@@ -1232,12 +1107,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                cameras?: string | undefined
-                before?: number | undefined
-                after?: number | undefined
-                scale?: number | undefined
-              }
+              query: { cameras?: string; before?: unknown; after?: unknown; scale?: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -1312,63 +1182,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/review/summarize/start/:start_ts/end/:end_ts': {
       $post:
         | {
-            input: { param: { start_ts: number; end_ts: number } }
-            output: { [x: string]: unknown }
+            input: { param: { start_ts: unknown; end_ts: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { start_ts: number; end_ts: number } }
+            input: { param: { start_ts: unknown; end_ts: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
   } & { '/': { $get: { input: {}; output: string; outputFormat: 'text'; status: 200 } } } & {
-    '/config/schema.json': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/config/schema.json': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & { '/version': { $get: { input: {}; output: string; outputFormat: 'text'; status: 200 } } } & {
-    '/stats': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/stats': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/stats/history': {
       $get:
+        | { input: { query: { keys?: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
-            input: { query: { keys?: string | undefined } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { query: { keys?: string | undefined } }
+            input: { query: { keys?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
+  } & { '/metrics': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } } } & {
+    '/genai/models': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
-    '/metrics': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
-    '/genai/models': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
-    '/genai/roles': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/genai/roles': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/genai/probe': {
       $post:
-        | {
-            input: { json: GenAIProbeBody }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: GenAIProbeBody }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { json: GenAIProbeBody }
             output: HTTPValidationError
@@ -1376,41 +1224,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
     }
+  } & { '/config': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } } } & {
+    '/profiles': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
-    '/config': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/profile/active': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
-    '/profiles': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/ffmpeg/presets': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
-    '/profile/active': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
-    '/ffmpeg/presets': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
-    '/config/raw_paths': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
-    '/config/raw': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
+    '/config/raw_paths': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
+  } & { '/config/raw': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } } } & {
     '/config/save': {
       $post:
         | {
-            input: { query: { save_option: string } } & { json: { [x: string]: unknown } }
-            output: { [x: string]: unknown }
+            input: { query: { save_option: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { save_option: string } } & { json: { [x: string]: unknown } }
+            input: { query: { save_option: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1419,12 +1251,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/config/set': {
       $put:
-        | {
-            input: { json: AppConfigSetBody }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: AppConfigSetBody }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { json: AppConfigSetBody }
             output: HTTPValidationError
@@ -1432,57 +1259,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 422
           }
     }
-  } & {
-    '/vainfo': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
-    '/nvinfo': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+  } & { '/vainfo': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } } } & {
+    '/nvinfo': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/logs/:service': {
       $get:
         | {
             input: { param: { service: 'frigate' | 'nginx' | 'go2rtc' } } & {
-              query: {
-                download?: string | ({ [x: string]: unknown } | null) | undefined
-                stream?: boolean | ({ [x: string]: unknown } | null) | undefined
-                start?: number | ({ [x: string]: unknown } | null) | undefined
-                end?: number | ({ [x: string]: unknown } | null) | undefined
-              }
+              query: { download?: unknown; stream?: unknown; start?: unknown; end?: unknown }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { service: 'frigate' | 'nginx' | 'go2rtc' } } & {
-              query: {
-                download?: string | ({ [x: string]: unknown } | null) | undefined
-                stream?: boolean | ({ [x: string]: unknown } | null) | undefined
-                start?: number | ({ [x: string]: unknown } | null) | undefined
-                end?: number | ({ [x: string]: unknown } | null) | undefined
-              }
+              query: { download?: unknown; stream?: unknown; start?: unknown; end?: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
-  } & {
-    '/restart': {
-      $post: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
-  } & {
+  } & { '/restart': { $post: { input: {}; output: any; outputFormat: 'json'; status: 200 } } } & {
     '/media/sync': {
       $post:
-        | {
-            input: { json: MediaSyncBody }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: MediaSyncBody }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { json: MediaSyncBody }
             output: HTTPValidationError
@@ -1491,18 +1293,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
-    '/media/sync/current': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/media/sync/current': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/media/sync/status/:job_id': {
       $get:
-        | {
-            input: { param: { job_id: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { param: { job_id: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { param: { job_id: string } }
             output: HTTPValidationError
@@ -1513,14 +1308,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/labels': {
       $get:
+        | { input: { query: { camera?: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
-            input: { query: { camera?: string | undefined } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { query: { camera?: string | undefined } }
+            input: { query: { camera?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1530,17 +1320,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sub_labels': {
       $get:
         | {
-            input: {
-              query: { split_joined?: number | ({ [x: string]: unknown } | null) | undefined }
-            }
-            output: { [x: string]: unknown }
+            input: { query: { split_joined?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { split_joined?: number | ({ [x: string]: unknown } | null) | undefined }
-            }
+            input: { query: { split_joined?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1550,61 +1336,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/categorized_object_names': {
       $get:
         | {
-            input: {
-              query: { object_type?: string | ({ [x: string]: unknown } | null) | undefined }
-            }
-            output: { [x: string]: unknown }
+            input: { query: { object_type?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { object_type?: string | ({ [x: string]: unknown } | null) | undefined }
-            }
+            input: { query: { object_type?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
   } & {
-    '/audio_labels': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/audio_labels': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/plus/models': {
       $get:
         | {
-            input: { query: { filterByCurrentModelDetector?: boolean | undefined } }
-            output: { [x: string]: unknown }
+            input: { query: { filterByCurrentModelDetector?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { filterByCurrentModelDetector?: boolean | undefined } }
+            input: { query: { filterByCurrentModelDetector?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
   } & {
-    '/plus/validate': {
-      $post: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/plus/validate': { $post: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/recognized_license_plates': {
       $get:
         | {
-            input: {
-              query: { split_joined?: number | ({ [x: string]: unknown } | null) | undefined }
-            }
-            output: { [x: string]: unknown }
+            input: { query: { split_joined?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { split_joined?: number | ({ [x: string]: unknown } | null) | undefined }
-            }
+            input: { query: { split_joined?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1614,25 +1388,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/timeline': {
       $get:
         | {
-            input: {
-              query: {
-                camera?: string | undefined
-                limit?: number | undefined
-                source_id?: string | ({ [x: string]: unknown } | null) | undefined
-              }
-            }
-            output: { [x: string]: unknown }
+            input: { query: { camera?: string; limit?: unknown; source_id?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                camera?: string | undefined
-                limit?: number | undefined
-                source_id?: string | ({ [x: string]: unknown } | null) | undefined
-              }
-            }
+            input: { query: { camera?: string; limit?: unknown; source_id?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1644,27 +1406,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-                labels?: string | ({ [x: string]: unknown } | null) | undefined
-                after?: number | ({ [x: string]: unknown } | null) | undefined
-                before?: number | ({ [x: string]: unknown } | null) | undefined
-                limit?: number | ({ [x: string]: unknown } | null) | undefined
-                timezone?: string | ({ [x: string]: unknown } | null) | undefined
+                cameras?: unknown
+                labels?: unknown
+                after?: unknown
+                before?: unknown
+                limit?: unknown
+                timezone?: unknown
               }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-                labels?: string | ({ [x: string]: unknown } | null) | undefined
-                after?: number | ({ [x: string]: unknown } | null) | undefined
-                before?: number | ({ [x: string]: unknown } | null) | undefined
-                limit?: number | ({ [x: string]: unknown } | null) | undefined
-                timezone?: string | ({ [x: string]: unknown } | null) | undefined
+                cameras?: unknown
+                labels?: unknown
+                after?: unknown
+                before?: unknown
+                limit?: unknown
+                timezone?: unknown
               }
             }
             output: HTTPValidationError
@@ -1676,13 +1438,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/preview/:camera_name/start/:start_ts/end/:end_ts': {
       $get:
         | {
-            input: { param: { camera_name: string; start_ts: number; end_ts: number } }
+            input: { param: { camera_name: string; start_ts: unknown; end_ts: unknown } }
             output: PreviewModel[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string; start_ts: number; end_ts: number } }
+            input: { param: { camera_name: string; start_ts: unknown; end_ts: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1695,8 +1457,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 year_month: string
-                day: number
-                hour: number
+                day: unknown
+                hour: unknown
                 camera_name: string
                 tz_name: string
               }
@@ -1709,8 +1471,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 year_month: string
-                day: number
-                hour: number
+                day: unknown
+                hour: unknown
                 camera_name: string
                 tz_name: string
               }
@@ -1724,45 +1486,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/preview/:camera_name/start/:start_ts/end/:end_ts/frames': {
       $get:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } }
             output: string[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
   } & {
-    '/notifications/pubkey': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/notifications/pubkey': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/notifications/register': {
       $post:
         | {
-            input: { json: { [x: string]: unknown } }
-            output: { [x: string]: unknown }
+            input: { json: { [key: string]: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { [x: string]: unknown } }
+            input: { json: { [key: string]: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1774,10 +1522,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-                start_date?: number | ({ [x: string]: unknown } | null) | undefined
-                end_date?: number | ({ [x: string]: unknown } | null) | undefined
+                export_case_id?: unknown
+                cameras?: unknown
+                start_date?: unknown
+                end_date?: unknown
               }
             }
             output: ExportModel[]
@@ -1787,10 +1535,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                export_case_id?: string | ({ [x: string]: unknown } | null) | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-                start_date?: number | ({ [x: string]: unknown } | null) | undefined
-                end_date?: number | ({ [x: string]: unknown } | null) | undefined
+                export_case_id?: unknown
+                cameras?: unknown
+                start_date?: unknown
+                end_date?: unknown
               }
             }
             output: HTTPValidationError
@@ -1845,17 +1593,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { case_id: string } } & {
-              query: { delete_exports?: boolean | undefined }
-            }
+            input: { param: { case_id: string } } & { query: { delete_exports?: string } }
             output: GenericResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { case_id: string } } & {
-              query: { delete_exports?: boolean | undefined }
-            }
+            input: { param: { case_id: string } } & { query: { delete_exports?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1864,12 +1608,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/cases/:case_id/download': {
       $get:
-        | {
-            input: { param: { case_id: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { param: { case_id: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { param: { case_id: string } }
             output: HTTPValidationError
@@ -1917,25 +1656,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/export/:camera_name/start/:start_time/end/:end_time': {
       $post:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_time: number
-                end_time: number
-              }
-            } & { json: ExportRecordingsBody }
+            input: { param: { camera_name: unknown; start_time: unknown; end_time: unknown } } & {
+              json: ExportRecordingsBody
+            }
             output: StartExportResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_time: number
-                end_time: number
-              }
-            } & { json: ExportRecordingsBody }
+            input: { param: { camera_name: unknown; start_time: unknown; end_time: unknown } } & {
+              json: ExportRecordingsBody
+            }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -1961,25 +1692,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/export/custom/:camera_name/start/:start_time/end/:end_time': {
       $post:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_time: number
-                end_time: number
-              }
-            } & { json: ExportRecordingsCustomBody }
+            input: { param: { camera_name: unknown; start_time: unknown; end_time: unknown } } & {
+              json: ExportRecordingsCustomBody
+            }
             output: StartExportResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_time: number
-                end_time: number
-              }
-            } & { json: ExportRecordingsCustomBody }
+            input: { param: { camera_name: unknown; start_time: unknown; end_time: unknown } } & {
+              json: ExportRecordingsCustomBody
+            }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2037,13 +1760,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/hardware/probe': {
       $get:
         | {
-            input: { query: { refresh?: boolean | undefined } }
+            input: { query: { refresh?: string } }
             output: DetectionHardware[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { refresh?: boolean | undefined } }
+            input: { query: { refresh?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2053,23 +1776,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/hardware/hwaccel': {
       $get:
         | {
-            input: {
-              query: {
-                detector?: string | ({ [x: string]: unknown } | null) | undefined
-                codecs?: string | ({ [x: string]: unknown } | null) | undefined
-              }
-            }
+            input: { query: { detector?: unknown; codecs?: unknown } }
             output: HwaccelRecommendation
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                detector?: string | ({ [x: string]: unknown } | null) | undefined
-                codecs?: string | ({ [x: string]: unknown } | null) | undefined
-              }
-            }
+            input: { query: { detector?: unknown; codecs?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2079,73 +1792,52 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/notices': {
       $get:
         | {
-            input: { query: { include_hidden?: boolean | undefined } }
-            output: { [x: string]: unknown }
+            input: { query: { include_hidden?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { include_hidden?: boolean | undefined } }
+            input: { query: { include_hidden?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
   } & {
-    '/notices/stats': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/notices/stats': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
-    '/notices/muted_checks': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/notices/muted_checks': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
-    '/notices/hidden': {
-      $delete: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/notices/hidden': { $delete: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
-    '/notices/:notice_id/acknowledge': {
+    '/notices/acknowledge': {
       $post:
+        | { input: { json: NoticeIdBody }; output: any; outputFormat: 'json'; status: 200 }
         | {
-            input: { param: { notice_id: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { notice_id: string } }
+            input: { json: NoticeIdBody }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
   } & {
-    '/notices/:notice_id/mute': {
+    '/notices/mute': {
       $post:
+        | { input: { json: NoticeIdBody }; output: any; outputFormat: 'json'; status: 200 }
         | {
-            input: { param: { notice_id: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { notice_id: string } }
+            input: { json: NoticeIdBody }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
   } & {
-    '/notices/:notice_id/hidden': {
-      $delete:
+    '/notices/unhide': {
+      $post:
+        | { input: { json: NoticeIdBody }; output: any; outputFormat: 'json'; status: 200 }
         | {
-            input: { param: { notice_id: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { notice_id: string } }
+            input: { json: NoticeIdBody }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2157,36 +1849,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                camera?: string | ({ [x: string]: unknown } | null) | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-                label?: string | ({ [x: string]: unknown } | null) | undefined
-                labels?: string | ({ [x: string]: unknown } | null) | undefined
-                sub_label?: string | ({ [x: string]: unknown } | null) | undefined
-                sub_labels?: string | ({ [x: string]: unknown } | null) | undefined
-                attributes?: string | ({ [x: string]: unknown } | null) | undefined
-                zone?: string | ({ [x: string]: unknown } | null) | undefined
-                zones?: string | ({ [x: string]: unknown } | null) | undefined
-                limit?: number | ({ [x: string]: unknown } | null) | undefined
-                offset?: number | ({ [x: string]: unknown } | null) | undefined
-                after?: number | ({ [x: string]: unknown } | null) | undefined
-                before?: number | ({ [x: string]: unknown } | null) | undefined
-                time_range?: string | ({ [x: string]: unknown } | null) | undefined
-                has_clip?: number | ({ [x: string]: unknown } | null) | undefined
-                has_snapshot?: number | ({ [x: string]: unknown } | null) | undefined
-                in_progress?: number | ({ [x: string]: unknown } | null) | undefined
-                include_thumbnails?: number | ({ [x: string]: unknown } | null) | undefined
-                favorites?: number | ({ [x: string]: unknown } | null) | undefined
-                min_score?: number | ({ [x: string]: unknown } | null) | undefined
-                max_score?: number | ({ [x: string]: unknown } | null) | undefined
-                min_speed?: number | ({ [x: string]: unknown } | null) | undefined
-                max_speed?: number | ({ [x: string]: unknown } | null) | undefined
-                recognized_license_plate?: string | ({ [x: string]: unknown } | null) | undefined
-                is_submitted?: number | ({ [x: string]: unknown } | null) | undefined
-                min_length?: number | ({ [x: string]: unknown } | null) | undefined
-                max_length?: number | ({ [x: string]: unknown } | null) | undefined
-                event_id?: string | ({ [x: string]: unknown } | null) | undefined
-                sort?: string | ({ [x: string]: unknown } | null) | undefined
-                timezone?: string | ({ [x: string]: unknown } | null) | undefined
+                camera?: unknown
+                cameras?: unknown
+                label?: unknown
+                labels?: unknown
+                sub_label?: unknown
+                sub_labels?: unknown
+                attributes?: unknown
+                zone?: unknown
+                zones?: unknown
+                limit?: unknown
+                offset?: unknown
+                after?: unknown
+                before?: unknown
+                time_range?: unknown
+                has_clip?: unknown
+                has_snapshot?: unknown
+                in_progress?: unknown
+                include_thumbnails?: unknown
+                min_score?: unknown
+                max_score?: unknown
+                min_speed?: unknown
+                max_speed?: unknown
+                recognized_license_plate?: unknown
+                is_submitted?: unknown
+                min_length?: unknown
+                max_length?: unknown
+                event_id?: unknown
+                sort?: unknown
+                timezone?: unknown
               }
             }
             output: EventResponse[]
@@ -2196,36 +1887,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                camera?: string | ({ [x: string]: unknown } | null) | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-                label?: string | ({ [x: string]: unknown } | null) | undefined
-                labels?: string | ({ [x: string]: unknown } | null) | undefined
-                sub_label?: string | ({ [x: string]: unknown } | null) | undefined
-                sub_labels?: string | ({ [x: string]: unknown } | null) | undefined
-                attributes?: string | ({ [x: string]: unknown } | null) | undefined
-                zone?: string | ({ [x: string]: unknown } | null) | undefined
-                zones?: string | ({ [x: string]: unknown } | null) | undefined
-                limit?: number | ({ [x: string]: unknown } | null) | undefined
-                offset?: number | ({ [x: string]: unknown } | null) | undefined
-                after?: number | ({ [x: string]: unknown } | null) | undefined
-                before?: number | ({ [x: string]: unknown } | null) | undefined
-                time_range?: string | ({ [x: string]: unknown } | null) | undefined
-                has_clip?: number | ({ [x: string]: unknown } | null) | undefined
-                has_snapshot?: number | ({ [x: string]: unknown } | null) | undefined
-                in_progress?: number | ({ [x: string]: unknown } | null) | undefined
-                include_thumbnails?: number | ({ [x: string]: unknown } | null) | undefined
-                favorites?: number | ({ [x: string]: unknown } | null) | undefined
-                min_score?: number | ({ [x: string]: unknown } | null) | undefined
-                max_score?: number | ({ [x: string]: unknown } | null) | undefined
-                min_speed?: number | ({ [x: string]: unknown } | null) | undefined
-                max_speed?: number | ({ [x: string]: unknown } | null) | undefined
-                recognized_license_plate?: string | ({ [x: string]: unknown } | null) | undefined
-                is_submitted?: number | ({ [x: string]: unknown } | null) | undefined
-                min_length?: number | ({ [x: string]: unknown } | null) | undefined
-                max_length?: number | ({ [x: string]: unknown } | null) | undefined
-                event_id?: string | ({ [x: string]: unknown } | null) | undefined
-                sort?: string | ({ [x: string]: unknown } | null) | undefined
-                timezone?: string | ({ [x: string]: unknown } | null) | undefined
+                camera?: unknown
+                cameras?: unknown
+                label?: unknown
+                labels?: unknown
+                sub_label?: unknown
+                sub_labels?: unknown
+                attributes?: unknown
+                zone?: unknown
+                zones?: unknown
+                limit?: unknown
+                offset?: unknown
+                after?: unknown
+                before?: unknown
+                time_range?: unknown
+                has_clip?: unknown
+                has_snapshot?: unknown
+                in_progress?: unknown
+                include_thumbnails?: unknown
+                min_score?: unknown
+                max_score?: unknown
+                min_speed?: unknown
+                max_speed?: unknown
+                recognized_license_plate?: unknown
+                is_submitted?: unknown
+                min_length?: unknown
+                max_length?: unknown
+                event_id?: unknown
+                sort?: unknown
+                timezone?: unknown
               }
             }
             output: HTTPValidationError
@@ -2237,13 +1927,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/events/explore': {
       $get:
         | {
-            input: { query: { limit?: number | undefined } }
+            input: { query: { limit?: unknown } }
             output: EventResponse[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined } }
+            input: { query: { limit?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2271,63 +1961,63 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                query?: string | ({ [x: string]: unknown } | null) | undefined
-                event_id?: string | ({ [x: string]: unknown } | null) | undefined
-                search_type?: string | ({ [x: string]: unknown } | null) | undefined
-                include_thumbnails?: number | ({ [x: string]: unknown } | null) | undefined
-                limit?: number | ({ [x: string]: unknown } | null) | undefined
-                offset?: number | ({ [x: string]: unknown } | null) | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-                labels?: string | ({ [x: string]: unknown } | null) | undefined
-                sub_labels?: string | ({ [x: string]: unknown } | null) | undefined
-                attributes?: string | ({ [x: string]: unknown } | null) | undefined
-                zones?: string | ({ [x: string]: unknown } | null) | undefined
-                after?: number | ({ [x: string]: unknown } | null) | undefined
-                before?: number | ({ [x: string]: unknown } | null) | undefined
-                time_range?: string | ({ [x: string]: unknown } | null) | undefined
-                has_clip?: boolean | ({ [x: string]: unknown } | null) | undefined
-                has_snapshot?: boolean | ({ [x: string]: unknown } | null) | undefined
-                is_submitted?: boolean | ({ [x: string]: unknown } | null) | undefined
-                timezone?: string | ({ [x: string]: unknown } | null) | undefined
-                min_score?: number | ({ [x: string]: unknown } | null) | undefined
-                max_score?: number | ({ [x: string]: unknown } | null) | undefined
-                min_speed?: number | ({ [x: string]: unknown } | null) | undefined
-                max_speed?: number | ({ [x: string]: unknown } | null) | undefined
-                recognized_license_plate?: string | ({ [x: string]: unknown } | null) | undefined
-                sort?: string | ({ [x: string]: unknown } | null) | undefined
+                query?: unknown
+                event_id?: unknown
+                search_type?: unknown
+                include_thumbnails?: unknown
+                limit?: unknown
+                offset?: unknown
+                cameras?: unknown
+                labels?: unknown
+                sub_labels?: unknown
+                attributes?: unknown
+                zones?: unknown
+                after?: unknown
+                before?: unknown
+                time_range?: unknown
+                has_clip?: unknown
+                has_snapshot?: unknown
+                is_submitted?: unknown
+                timezone?: unknown
+                min_score?: unknown
+                max_score?: unknown
+                min_speed?: unknown
+                max_speed?: unknown
+                recognized_license_plate?: unknown
+                sort?: unknown
               }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                query?: string | ({ [x: string]: unknown } | null) | undefined
-                event_id?: string | ({ [x: string]: unknown } | null) | undefined
-                search_type?: string | ({ [x: string]: unknown } | null) | undefined
-                include_thumbnails?: number | ({ [x: string]: unknown } | null) | undefined
-                limit?: number | ({ [x: string]: unknown } | null) | undefined
-                offset?: number | ({ [x: string]: unknown } | null) | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-                labels?: string | ({ [x: string]: unknown } | null) | undefined
-                sub_labels?: string | ({ [x: string]: unknown } | null) | undefined
-                attributes?: string | ({ [x: string]: unknown } | null) | undefined
-                zones?: string | ({ [x: string]: unknown } | null) | undefined
-                after?: number | ({ [x: string]: unknown } | null) | undefined
-                before?: number | ({ [x: string]: unknown } | null) | undefined
-                time_range?: string | ({ [x: string]: unknown } | null) | undefined
-                has_clip?: boolean | ({ [x: string]: unknown } | null) | undefined
-                has_snapshot?: boolean | ({ [x: string]: unknown } | null) | undefined
-                is_submitted?: boolean | ({ [x: string]: unknown } | null) | undefined
-                timezone?: string | ({ [x: string]: unknown } | null) | undefined
-                min_score?: number | ({ [x: string]: unknown } | null) | undefined
-                max_score?: number | ({ [x: string]: unknown } | null) | undefined
-                min_speed?: number | ({ [x: string]: unknown } | null) | undefined
-                max_speed?: number | ({ [x: string]: unknown } | null) | undefined
-                recognized_license_plate?: string | ({ [x: string]: unknown } | null) | undefined
-                sort?: string | ({ [x: string]: unknown } | null) | undefined
+                query?: unknown
+                event_id?: unknown
+                search_type?: unknown
+                include_thumbnails?: unknown
+                limit?: unknown
+                offset?: unknown
+                cameras?: unknown
+                labels?: unknown
+                sub_labels?: unknown
+                attributes?: unknown
+                zones?: unknown
+                after?: unknown
+                before?: unknown
+                time_range?: unknown
+                has_clip?: unknown
+                has_snapshot?: unknown
+                is_submitted?: unknown
+                timezone?: unknown
+                min_score?: unknown
+                max_score?: unknown
+                min_speed?: unknown
+                max_speed?: unknown
+                recognized_license_plate?: unknown
+                sort?: unknown
               }
             }
             output: HTTPValidationError
@@ -2339,25 +2029,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/events/summary': {
       $get:
         | {
-            input: {
-              query: {
-                timezone?: string | ({ [x: string]: unknown } | null) | undefined
-                has_clip?: number | ({ [x: string]: unknown } | null) | undefined
-                has_snapshot?: number | ({ [x: string]: unknown } | null) | undefined
-              }
-            }
-            output: { [x: string]: unknown }
+            input: { query: { timezone?: unknown; has_clip?: unknown; has_snapshot?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                timezone?: string | ({ [x: string]: unknown } | null) | undefined
-                has_clip?: number | ({ [x: string]: unknown } | null) | undefined
-                has_snapshot?: number | ({ [x: string]: unknown } | null) | undefined
-              }
-            }
+            input: { query: { timezone?: unknown; has_clip?: unknown; has_snapshot?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2369,35 +2047,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { event_id: string } }
             output: EventResponse
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { event_id: string } }
-            output: HTTPValidationError
-            outputFormat: 'json'
-            status: 422
-          }
-      $delete:
-        | {
-            input: { param: { event_id: string } }
-            output: GenericResponse
-            outputFormat: 'json'
-            status: 200
-          }
-        | {
-            input: { param: { event_id: string } }
-            output: HTTPValidationError
-            outputFormat: 'json'
-            status: 422
-          }
-    }
-  } & {
-    '/events/:event_id/retain': {
-      $post:
-        | {
-            input: { param: { event_id: string } }
-            output: GenericResponse
             outputFormat: 'json'
             status: 200
           }
@@ -2522,10 +2171,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { event_id: string } } & {
-              query: {
-                source?: RegenerateDescriptionEnum | ({ [x: string]: unknown } | null) | undefined
-                force?: boolean | ({ [x: string]: unknown } | null) | undefined
-              }
+              query: { source?: unknown; force?: unknown }
             }
             output: GenericResponse
             outputFormat: 'json'
@@ -2533,10 +2179,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { event_id: string } } & {
-              query: {
-                source?: RegenerateDescriptionEnum | ({ [x: string]: unknown } | null) | undefined
-                force?: boolean | ({ [x: string]: unknown } | null) | undefined
-              }
+              query: { source?: unknown; force?: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -2612,7 +2255,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { camera_name: string; name: string } } & { json: TriggerEmbeddingBody }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
@@ -2628,7 +2271,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { camera_name: string; name: string } } & { json: TriggerEmbeddingBody }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
@@ -2641,7 +2284,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { camera_name: string; name: string } }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
@@ -2657,7 +2300,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { camera_name: string } }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
@@ -2672,33 +2315,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name': {
       $get:
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
+            input: { param: { camera_name: unknown } } & {
               query: {
-                fps?: number | undefined
-                height?: number | undefined
-                bbox?: number | ({ [x: string]: unknown } | null) | undefined
-                timestamp?: number | ({ [x: string]: unknown } | null) | undefined
-                zones?: number | ({ [x: string]: unknown } | null) | undefined
-                mask?: number | ({ [x: string]: unknown } | null) | undefined
-                motion?: number | ({ [x: string]: unknown } | null) | undefined
-                regions?: number | ({ [x: string]: unknown } | null) | undefined
+                fps?: unknown
+                height?: unknown
+                bbox?: unknown
+                timestamp?: unknown
+                zones?: unknown
+                mask?: unknown
+                motion?: unknown
+                regions?: unknown
               }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
+            input: { param: { camera_name: unknown } } & {
               query: {
-                fps?: number | undefined
-                height?: number | undefined
-                bbox?: number | ({ [x: string]: unknown } | null) | undefined
-                timestamp?: number | ({ [x: string]: unknown } | null) | undefined
-                zones?: number | ({ [x: string]: unknown } | null) | undefined
-                mask?: number | ({ [x: string]: unknown } | null) | undefined
-                motion?: number | ({ [x: string]: unknown } | null) | undefined
-                regions?: number | ({ [x: string]: unknown } | null) | undefined
+                fps?: unknown
+                height?: unknown
+                bbox?: unknown
+                timestamp?: unknown
+                zones?: unknown
+                mask?: unknown
+                motion?: unknown
+                regions?: unknown
               }
             }
             output: HTTPValidationError
@@ -2710,13 +2353,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/ptz/info': {
       $get:
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } }
+            input: { param: { camera_name: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2726,47 +2369,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/latest.{extension}': {
       $get:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                extension: Extension
-              }
-            } & {
+            input: { param: { camera_name: unknown; extension: Extension } } & {
               query: {
-                bbox?: number | ({ [x: string]: unknown } | null) | undefined
-                timestamp?: number | ({ [x: string]: unknown } | null) | undefined
-                zones?: number | ({ [x: string]: unknown } | null) | undefined
-                mask?: number | ({ [x: string]: unknown } | null) | undefined
-                motion?: number | ({ [x: string]: unknown } | null) | undefined
-                paths?: number | ({ [x: string]: unknown } | null) | undefined
-                regions?: number | ({ [x: string]: unknown } | null) | undefined
-                quality?: number | ({ [x: string]: unknown } | null) | undefined
-                height?: number | ({ [x: string]: unknown } | null) | undefined
-                store?: number | ({ [x: string]: unknown } | null) | undefined
+                bbox?: unknown
+                timestamp?: unknown
+                zones?: unknown
+                mask?: unknown
+                motion?: unknown
+                paths?: unknown
+                regions?: unknown
+                quality?: unknown
+                height?: unknown
+                store?: unknown
               }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                extension: Extension
-              }
-            } & {
+            input: { param: { camera_name: unknown; extension: Extension } } & {
               query: {
-                bbox?: number | ({ [x: string]: unknown } | null) | undefined
-                timestamp?: number | ({ [x: string]: unknown } | null) | undefined
-                zones?: number | ({ [x: string]: unknown } | null) | undefined
-                mask?: number | ({ [x: string]: unknown } | null) | undefined
-                motion?: number | ({ [x: string]: unknown } | null) | undefined
-                paths?: number | ({ [x: string]: unknown } | null) | undefined
-                regions?: number | ({ [x: string]: unknown } | null) | undefined
-                quality?: number | ({ [x: string]: unknown } | null) | undefined
-                height?: number | ({ [x: string]: unknown } | null) | undefined
-                store?: number | ({ [x: string]: unknown } | null) | undefined
+                bbox?: unknown
+                timestamp?: unknown
+                zones?: unknown
+                mask?: unknown
+                motion?: unknown
+                paths?: unknown
+                regions?: unknown
+                quality?: unknown
+                height?: unknown
+                store?: unknown
               }
             }
             output: HTTPValidationError
@@ -2779,24 +2412,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                frame_time: number
-                format: 'png' | 'jpg'
-              }
-            } & { query: { height?: number | undefined } }
-            output: { [x: string]: unknown }
+              param: { camera_name: unknown; frame_time: unknown; format: 'png' | 'jpg' }
+            } & { query: { height?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                frame_time: number
-                format: 'png' | 'jpg'
-              }
-            } & { query: { height?: number | undefined } }
+              param: { camera_name: unknown; frame_time: unknown; format: 'png' | 'jpg' }
+            } & { query: { height?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2806,17 +2431,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/plus/:frame_time': {
       $post:
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); frame_time: string }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: string; frame_time: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); frame_time: string }
-            }
+            input: { param: { camera_name: string; frame_time: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2826,25 +2447,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/start/:start_ts/end/:end_ts/clip.mp4': {
       $get:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2854,25 +2463,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/vod/:camera_name/start/:start_ts/end/:end_ts': {
       $get:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            } & { query: { force_discontinuity?: boolean | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } } & {
+              query: { force_discontinuity?: string }
+            }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            } & { query: { force_discontinuity?: boolean | undefined } }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } } & {
+              query: { force_discontinuity?: string }
+            }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2883,25 +2484,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              param: {
-                year_month: string
-                day: number
-                hour: number
-                camera_name: string | ({ [x: string]: unknown } | null)
-              }
+              param: { year_month: string; day: unknown; hour: unknown; camera_name: unknown }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              param: {
-                year_month: string
-                day: number
-                hour: number
-                camera_name: string | ({ [x: string]: unknown } | null)
-              }
+              param: { year_month: string; day: unknown; hour: unknown; camera_name: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -2915,13 +2506,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 year_month: string
-                day: number
-                hour: number
-                camera_name: string | ({ [x: string]: unknown } | null)
+                day: unknown
+                hour: unknown
+                camera_name: unknown
                 tz_name: string
               }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
@@ -2929,9 +2520,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               param: {
                 year_month: string
-                day: number
-                hour: number
-                camera_name: string | ({ [x: string]: unknown } | null)
+                day: unknown
+                hour: unknown
+                camera_name: unknown
                 tz_name: string
               }
             }
@@ -2944,13 +2535,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/vod/event/:event_id': {
       $get:
         | {
-            input: { param: { event_id: string } } & { query: { padding?: number | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { event_id: string } } & { query: { padding?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { event_id: string } } & { query: { padding?: number | undefined } }
+            input: { param: { event_id: string } } & { query: { padding?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2960,25 +2551,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/vod/clip/:camera_name/start/:start_ts/end/:end_ts': {
       $get:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -2990,25 +2569,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
+                camera_name: unknown
                 stream: VodStreamPreference
-                start_ts: number
-                end_ts: number
+                start_ts: unknown
+                end_ts: unknown
               }
-            } & { query: { force_discontinuity?: boolean | undefined } }
-            output: { [x: string]: unknown }
+            } & { query: { force_discontinuity?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
+                camera_name: unknown
                 stream: VodStreamPreference
-                start_ts: number
-                end_ts: number
+                start_ts: unknown
+                end_ts: unknown
               }
-            } & { query: { force_discontinuity?: boolean | undefined } }
+            } & { query: { force_discontinuity?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3020,27 +2599,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { event_id: string } } & {
               query: {
-                download?: boolean | ({ [x: string]: unknown } | null) | undefined
-                timestamp?: number | ({ [x: string]: unknown } | null) | undefined
-                bbox?: number | ({ [x: string]: unknown } | null) | undefined
-                crop?: number | ({ [x: string]: unknown } | null) | undefined
-                height?: number | ({ [x: string]: unknown } | null) | undefined
-                quality?: number | ({ [x: string]: unknown } | null) | undefined
+                download?: unknown
+                timestamp?: unknown
+                bbox?: unknown
+                crop?: unknown
+                height?: unknown
+                quality?: unknown
               }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { event_id: string } } & {
               query: {
-                download?: boolean | ({ [x: string]: unknown } | null) | undefined
-                timestamp?: number | ({ [x: string]: unknown } | null) | undefined
-                bbox?: number | ({ [x: string]: unknown } | null) | undefined
-                crop?: number | ({ [x: string]: unknown } | null) | undefined
-                height?: number | ({ [x: string]: unknown } | null) | undefined
-                quality?: number | ({ [x: string]: unknown } | null) | undefined
+                download?: unknown
+                timestamp?: unknown
+                bbox?: unknown
+                crop?: unknown
+                height?: unknown
+                quality?: unknown
               }
             }
             output: HTTPValidationError
@@ -3053,15 +2632,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { event_id: string; extension: Extension } } & {
-              query: { max_cache_age?: number | undefined; format?: 'ios' | 'android' | undefined }
+              query: { max_cache_age?: unknown; format?: 'ios' | 'android' }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { event_id: string; extension: Extension } } & {
-              query: { max_cache_age?: number | undefined; format?: 'ios' | 'android' | undefined }
+              query: { max_cache_age?: unknown; format?: 'ios' | 'android' }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -3072,16 +2651,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/grid.jpg': {
       $get:
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              query: { color?: string | undefined; font_scale?: number | undefined }
+            input: { param: { camera_name: unknown } } & {
+              query: { color?: string; font_scale?: unknown }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              query: { color?: string | undefined; font_scale?: number | undefined }
+            input: { param: { camera_name: unknown } } & {
+              query: { color?: string; font_scale?: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -3093,7 +2672,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { camera_name: string } }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
@@ -3108,13 +2687,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/events/:event_id/snapshot-clean.webp': {
       $get:
         | {
-            input: { param: { event_id: string } } & { query: { download?: boolean | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { event_id: string } } & { query: { download?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { event_id: string } } & { query: { download?: boolean | undefined } }
+            input: { param: { event_id: string } } & { query: { download?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3124,13 +2703,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/events/:event_id/clip.mp4': {
       $get:
         | {
-            input: { param: { event_id: string } } & { query: { padding?: number | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { event_id: string } } & { query: { padding?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { event_id: string } } & { query: { padding?: number | undefined } }
+            input: { param: { event_id: string } } & { query: { padding?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3140,13 +2719,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/review/:review_id/clip.mp4': {
       $get:
         | {
-            input: { param: { review_id: string } } & { query: { padding?: number | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { review_id: string } } & { query: { padding?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { review_id: string } } & { query: { padding?: number | undefined } }
+            input: { param: { review_id: string } } & { query: { padding?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3155,12 +2734,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/events/:event_id/preview.gif': {
       $get:
-        | {
-            input: { param: { event_id: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { param: { event_id: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { param: { event_id: string } }
             output: HTTPValidationError
@@ -3172,25 +2746,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/start/:start_ts/end/:end_ts/preview.gif': {
       $get:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            } & { query: { max_cache_age?: number | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } } & {
+              query: { max_cache_age?: unknown }
+            }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            } & { query: { max_cache_age?: number | undefined } }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } } & {
+              query: { max_cache_age?: unknown }
+            }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3200,25 +2766,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/start/:start_ts/end/:end_ts/preview.mp4': {
       $get:
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            } & { query: { max_cache_age?: number | undefined } }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } } & {
+              query: { max_cache_age?: unknown }
+            }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: {
-                camera_name: string | ({ [x: string]: unknown } | null)
-                start_ts: number
-                end_ts: number
-              }
-            } & { query: { max_cache_age?: number | undefined } }
+            input: { param: { camera_name: unknown; start_ts: unknown; end_ts: unknown } } & {
+              query: { max_cache_age?: unknown }
+            }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3228,17 +2786,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/review/:event_id/preview': {
       $get:
         | {
-            input: { param: { event_id: string } } & {
-              query: { format?: 'gif' | 'mp4' | undefined }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { event_id: string } } & { query: { format?: 'gif' | 'mp4' } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { event_id: string } } & {
-              query: { format?: 'gif' | 'mp4' | undefined }
-            }
+            input: { param: { event_id: string } } & { query: { format?: 'gif' | 'mp4' } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3249,7 +2803,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { file_name: string } }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
@@ -3265,7 +2819,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { file_name: string } }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
@@ -3280,17 +2834,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/:label/thumbnail.jpg': {
       $get:
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); label: string }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; label: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); label: string }
-            }
+            input: { param: { camera_name: unknown; label: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3300,17 +2850,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/:label/best.jpg': {
       $get:
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); label: string }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; label: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); label: string }
-            }
+            input: { param: { camera_name: unknown; label: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3320,17 +2866,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/:label/clip.mp4': {
       $get:
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); label: string }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; label: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); label: string }
-            }
+            input: { param: { camera_name: unknown; label: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3340,17 +2882,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/:label/snapshot.jpg': {
       $get:
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); label: string }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; label: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); label: string }
-            }
+            input: { param: { camera_name: unknown; label: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3360,17 +2898,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/search/motion': {
       $post:
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              json: MotionSearchRequest
-            }
+            input: { param: { camera_name: unknown } } & { json: MotionSearchRequest }
             output: MotionSearchStartResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              json: MotionSearchRequest
-            }
+            input: { param: { camera_name: unknown } } & { json: MotionSearchRequest }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3380,17 +2914,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/search/motion/:job_id': {
       $get:
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); job_id: string }
-            }
+            input: { param: { camera_name: unknown; job_id: string } }
             output: MotionSearchStatusResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); job_id: string }
-            }
+            input: { param: { camera_name: unknown; job_id: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3400,47 +2930,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/search/motion/:job_id/cancel': {
       $post:
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); job_id: string }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown; job_id: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              param: { camera_name: string | ({ [x: string]: unknown } | null); job_id: string }
-            }
+            input: { param: { camera_name: unknown; job_id: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
           }
     }
   } & {
-    '/recordings/storage': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
-    }
+    '/recordings/storage': { $get: { input: {}; output: any; outputFormat: 'json'; status: 200 } }
   } & {
     '/recordings/summary': {
       $get:
         | {
-            input: {
-              query: {
-                timezone?: string | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-              }
-            }
-            output: { [x: string]: unknown }
+            input: { query: { timezone?: string; cameras?: unknown } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                timezone?: string | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-              }
-            }
+            input: { query: { timezone?: string; cameras?: unknown } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3450,17 +2964,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/recordings/summary': {
       $get:
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              query: { timezone?: string | undefined }
-            }
-            output: { [x: string]: unknown }
+            input: { param: { camera_name: unknown } } & { query: { timezone?: string } }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              query: { timezone?: string | undefined }
-            }
+            input: { param: { camera_name: unknown } } & { query: { timezone?: string } }
             output: HTTPValidationError
             outputFormat: 'json'
             status: 422
@@ -3470,16 +2980,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/recordings/coverage': {
       $get:
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              query: { after: number; before: number; timelines?: boolean | undefined }
+            input: { param: { camera_name: unknown } } & {
+              query: { after: unknown; before: unknown; timelines?: string }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              query: { after: number; before: number; timelines?: boolean | undefined }
+            input: { param: { camera_name: unknown } } & {
+              query: { after: unknown; before: unknown; timelines?: string }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -3490,22 +3000,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:camera_name/recordings': {
       $get:
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              query: {
-                after?: number | ({ [x: string]: unknown } | null) | undefined
-                before?: number | ({ [x: string]: unknown } | null) | undefined
-              }
+            input: { param: { camera_name: unknown } } & {
+              query: { after?: unknown; before?: unknown }
             }
-            output: { [x: string]: unknown }
+            output: any
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { camera_name: string | ({ [x: string]: unknown } | null) } } & {
-              query: {
-                after?: number | ({ [x: string]: unknown } | null) | undefined
-                before?: number | ({ [x: string]: unknown } | null) | undefined
-              }
+            input: { param: { camera_name: unknown } } & {
+              query: { after?: unknown; before?: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -3517,25 +3021,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                cameras?: string | undefined
-                before?: number | undefined
-                after?: number | undefined
-                scale?: number | undefined
-              }
+              query: { cameras?: string; before?: unknown; after?: unknown; scale?: unknown }
             }
-            output: { [x: string]: unknown }[]
+            output: { [key: string]: unknown }[]
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              query: {
-                cameras?: string | undefined
-                before?: number | undefined
-                after?: number | undefined
-                scale?: number | undefined
-              }
+              query: { cameras?: string; before?: unknown; after?: unknown; scale?: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'
@@ -3546,22 +3040,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/recordings/start/:start/end/:end': {
       $delete:
         | {
-            input: { param: { start: number; end: number } } & {
-              query: {
-                keep?: string | ({ [x: string]: unknown } | null) | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-              }
+            input: { param: { start: unknown; end: unknown } } & {
+              query: { keep?: unknown; cameras?: unknown }
             }
             output: GenericResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { start: number; end: number } } & {
-              query: {
-                keep?: string | ({ [x: string]: unknown } | null) | undefined
-                cameras?: string | ({ [x: string]: unknown } | null) | undefined
-              }
+            input: { param: { start: unknown; end: unknown } } & {
+              query: { keep?: unknown; cameras?: unknown }
             }
             output: HTTPValidationError
             outputFormat: 'json'

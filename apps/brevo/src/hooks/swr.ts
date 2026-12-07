@@ -15,6 +15,10 @@ export function getAutomationKey() {
   return ['automation'] as const
 }
 
+export function getBrandingKey() {
+  return ['branding'] as const
+}
+
 export function getCategoriesKey() {
   return ['categories'] as const
 }
@@ -175,6 +179,274 @@ export function useImmutableGetAccount<TError = unknown>(options?: {
       swrKey,
       async () => parseResponse(client.account.$get(undefined, clientOptions)),
       restSwrOptions,
+    ),
+  }
+}
+
+export function getPutBrandingAccountWebsiteKey() {
+  return ['branding', '/branding/account/website', 'PUT'] as const
+}
+
+export function usePutBrandingAccountWebsite<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.branding.account.website.$put>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.branding.account.website.$put>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutBrandingAccountWebsiteKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.branding.account.website.$put> },
+      ) => parseResponse(client.branding.account.website.$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetBrandingBrandKey() {
+  return ['branding', '/branding/brand'] as const
+}
+
+export function useGetBrandingBrand<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$get>>>>
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetBrandingBrandKey() : customKey) : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.branding.brand.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetBrandingBrand<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$get>>>>
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetBrandingBrandKey() : customKey) : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.branding.brand.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostBrandingBrandKey() {
+  return ['branding', '/branding/brand', 'POST'] as const
+}
+
+export function usePostBrandingBrand<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.branding.brand.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.branding.brand.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostBrandingBrandKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.branding.brand.$post> }) =>
+        parseResponse(client.branding.brand.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostBrandingBrandFetchKey() {
+  return ['branding', '/branding/brand-fetch', 'POST'] as const
+}
+
+export function usePostBrandingBrandFetch<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['brand-fetch']['$post']>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.branding)['brand-fetch']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostBrandingBrandFetchKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.branding)['brand-fetch']['$post']> },
+      ) => parseResponse(client.branding['brand-fetch'].$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetBrandingSocialIconsKey() {
+  return ['branding', '/branding/social-icons'] as const
+}
+
+export function useGetBrandingSocialIcons<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['social-icons']['$get']>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetBrandingSocialIconsKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.branding)['social-icons']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.branding['social-icons'].$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetBrandingSocialIcons<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['social-icons']['$get']>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetBrandingSocialIconsKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.branding)['social-icons']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.branding['social-icons'].$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostBrandingSocialIconsKey() {
+  return ['branding', '/branding/social-icons', 'POST'] as const
+}
+
+export function usePostBrandingSocialIcons<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.branding)['social-icons']['$post']>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.branding)['social-icons']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostBrandingSocialIconsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.branding)['social-icons']['$post']> },
+      ) => parseResponse(client.branding['social-icons'].$post(arg, clientOptions)),
+      restMutationOptions,
     ),
   }
 }
@@ -16609,6 +16881,41 @@ export function useImmutableGetSmtpStatisticsReports<TError = unknown>(
   }
 }
 
+export function getPostSmtpTemplateConvertHtmlKey() {
+  return ['smtp', '/smtp/template/convert-html', 'POST'] as const
+}
+
+export function usePostSmtpTemplateConvertHtml<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.smtp.template)['convert-html']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.smtp.template)['convert-html']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostSmtpTemplateConvertHtmlKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.smtp.template)['convert-html']['$post']> },
+      ) => parseResponse(client.smtp.template['convert-html'].$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostSmtpTemplatePreviewKey() {
   return ['smtp', '/smtp/template/preview', 'POST'] as const
 }
@@ -16637,6 +16944,89 @@ export function usePostSmtpTemplatePreview<TError = unknown>(options?: {
         _: Key,
         { arg }: { arg: InferRequestType<typeof client.smtp.template.preview.$post> },
       ) => parseResponse(client.smtp.template.preview.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostSmtpTemplateUserTemplatesKey() {
+  return ['smtp', '/smtp/template/user-templates', 'POST'] as const
+}
+
+export function usePostSmtpTemplateUserTemplates<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.smtp.template)['user-templates']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.smtp.template)['user-templates']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostSmtpTemplateUserTemplatesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.smtp.template)['user-templates']['$post']> },
+      ) => parseResponse(client.smtp.template['user-templates'].$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPutSmtpTemplateUserTemplatesTemplateIdKey() {
+  return ['smtp', '/smtp/template/user-templates/:templateId', 'PUT'] as const
+}
+
+export function usePutSmtpTemplateUserTemplatesTemplateId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.smtp.template)['user-templates'][':templateId']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.smtp.template)['user-templates'][':templateId']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutSmtpTemplateUserTemplatesTemplateIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.smtp.template)['user-templates'][':templateId']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.smtp.template['user-templates'][':templateId'].$put(arg, clientOptions),
+        ),
       restMutationOptions,
     ),
   }

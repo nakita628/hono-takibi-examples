@@ -338,10 +338,6 @@ export async function patchIntunePostureProvidersId(
   return await parseResponse(client.intune_posture_providers[':id'].$patch(args, options))
 }
 
-export async function getX509AuthProvider(options?: ClientRequestOptions) {
-  return await parseResponse(client.x509_auth_provider.$get(undefined, options))
-}
-
 export async function getResources(
   args: InferRequestType<typeof client.resources.$get>,
   options?: ClientRequestOptions,

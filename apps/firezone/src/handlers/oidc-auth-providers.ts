@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getOidcAuthProvidersIdRoute, getOidcAuthProvidersRoute } from '../routes'
+import type { getOidcAuthProvidersRoute, getOidcAuthProvidersIdRoute } from '../routes'
 
 export const getOidcAuthProvidersRouteHandler: RouteHandler<
   typeof getOidcAuthProvidersRoute

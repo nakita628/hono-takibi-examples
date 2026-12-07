@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -104,7 +96,6 @@ export function injectMerchantsMerchantAccountConnectedDevices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -115,7 +106,7 @@ export function injectMerchantsMerchantAccountConnectedDevices<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMerchantsMerchantAccountDevicesDeviceIdAsyncMutationKey() {
@@ -185,7 +176,6 @@ export function injectPostMerchantsMerchantAccountDevicesDeviceIdAsync<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -198,7 +188,7 @@ export function injectPostMerchantsMerchantAccountDevicesDeviceIdAsync<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMerchantsMerchantAccountDevicesDeviceIdStatusQueryKey(
@@ -295,7 +285,6 @@ export function injectMerchantsMerchantAccountDevicesDeviceIdStatus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -306,7 +295,7 @@ export function injectMerchantsMerchantAccountDevicesDeviceIdStatus<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMerchantsMerchantAccountDevicesDeviceIdSyncMutationKey() {
@@ -376,7 +365,6 @@ export function injectPostMerchantsMerchantAccountDevicesDeviceIdSync<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -389,5 +377,5 @@ export function injectPostMerchantsMerchantAccountDevicesDeviceIdSync<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

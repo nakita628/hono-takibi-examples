@@ -28961,6 +28961,764 @@ export function useDeleteV2InsightsDashboardsUuid<TError = unknown>(options?: {
   }
 }
 
+export function getGetV2InsightsLogExportDestinationsKey(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$get']>,
+) {
+  return ['v2', '/v2/insights/log-export/destinations', args] as const
+}
+
+export function useGetV2InsightsLogExportDestinations<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2InsightsLogExportDestinationsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.insights['log-export'].destinations.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2InsightsLogExportDestinations<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2InsightsLogExportDestinationsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.insights['log-export'].destinations.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV2InsightsLogExportDestinationsKey() {
+  return ['v2', '/v2/insights/log-export/destinations', 'POST'] as const
+}
+
+export function usePostV2InsightsLogExportDestinations<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2InsightsLogExportDestinationsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$post']>
+        },
+      ) => parseResponse(client.v2.insights['log-export'].destinations.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2InsightsLogExportDestinationsTestKey() {
+  return ['v2', '/v2/insights/log-export/destinations/test', 'POST'] as const
+}
+
+export function usePostV2InsightsLogExportDestinationsTest<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['destinations']['test']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['test']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2InsightsLogExportDestinationsTestKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.insights)['log-export']['destinations']['test']['$post']
+          >
+        },
+      ) =>
+        parseResponse(client.v2.insights['log-export'].destinations.test.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV2InsightsLogExportDestinationsUuidKey(
+  args: InferRequestType<
+    (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']
+  >,
+) {
+  return ['v2', '/v2/insights/log-export/destinations/:uuid', args] as const
+}
+
+export function useGetV2InsightsLogExportDestinationsUuid<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2InsightsLogExportDestinationsUuidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.insights['log-export'].destinations[':uuid'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2InsightsLogExportDestinationsUuid<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2InsightsLogExportDestinationsUuidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.v2.insights['log-export'].destinations[':uuid'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutV2InsightsLogExportDestinationsUuidKey() {
+  return ['v2', '/v2/insights/log-export/destinations/:uuid', 'PUT'] as const
+}
+
+export function usePutV2InsightsLogExportDestinationsUuid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutV2InsightsLogExportDestinationsUuidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.insights['log-export'].destinations[':uuid'].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV2InsightsLogExportDestinationsUuidKey() {
+  return ['v2', '/v2/insights/log-export/destinations/:uuid', 'DELETE'] as const
+}
+
+export function useDeleteV2InsightsLogExportDestinationsUuid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2InsightsLogExportDestinationsUuidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.insights['log-export'].destinations[':uuid'].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2InsightsLogExportDestinationsUuidTestKey() {
+  return ['v2', '/v2/insights/log-export/destinations/:uuid/test', 'POST'] as const
+}
+
+export function usePostV2InsightsLogExportDestinationsUuidTest<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.insights)['log-export']['destinations'][':uuid']['test']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v2.insights)['log-export']['destinations'][':uuid']['test']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2InsightsLogExportDestinationsUuidTestKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.insights)['log-export']['destinations'][':uuid']['test']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.insights['log-export'].destinations[':uuid'].test.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV2InsightsLogExportPoliciesKey(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$get']>,
+) {
+  return ['v2', '/v2/insights/log-export/policies', args] as const
+}
+
+export function useGetV2InsightsLogExportPolicies<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2InsightsLogExportPoliciesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.insights['log-export'].policies.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2InsightsLogExportPolicies<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2InsightsLogExportPoliciesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.insights['log-export'].policies.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV2InsightsLogExportPoliciesKey() {
+  return ['v2', '/v2/insights/log-export/policies', 'POST'] as const
+}
+
+export function usePostV2InsightsLogExportPolicies<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2InsightsLogExportPoliciesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$post']>
+        },
+      ) => parseResponse(client.v2.insights['log-export'].policies.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV2InsightsLogExportPoliciesUuidKey(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>,
+) {
+  return ['v2', '/v2/insights/log-export/policies/:uuid', args] as const
+}
+
+export function useGetV2InsightsLogExportPoliciesUuid<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2InsightsLogExportPoliciesUuidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.insights['log-export'].policies[':uuid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2InsightsLogExportPoliciesUuid<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2InsightsLogExportPoliciesUuidKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.insights['log-export'].policies[':uuid'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutV2InsightsLogExportPoliciesUuidKey() {
+  return ['v2', '/v2/insights/log-export/policies/:uuid', 'PUT'] as const
+}
+
+export function usePutV2InsightsLogExportPoliciesUuid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutV2InsightsLogExportPoliciesUuidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.insights)['log-export']['policies'][':uuid']['$put']
+          >
+        },
+      ) =>
+        parseResponse(client.v2.insights['log-export'].policies[':uuid'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV2InsightsLogExportPoliciesUuidKey() {
+  return ['v2', '/v2/insights/log-export/policies/:uuid', 'DELETE'] as const
+}
+
+export function useDeleteV2InsightsLogExportPoliciesUuid<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$delete']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2InsightsLogExportPoliciesUuidKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.insights)['log-export']['policies'][':uuid']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.insights['log-export'].policies[':uuid'].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV2InsightsNotificationChannelsKey(
   args: InferRequestType<(typeof client.v2.insights)['notification-channels']['$get']>,
 ) {
@@ -49410,6 +50168,257 @@ export function usePostV2Sandboxes<TError = unknown>(options?: {
   }
 }
 
+export function getGetV2SandboxesWorkspacesKey(
+  args: InferRequestType<typeof client.v2.sandboxes.workspaces.$get>,
+) {
+  return ['v2', '/v2/sandboxes/workspaces', args] as const
+}
+
+export function useGetV2SandboxesWorkspaces<TError = unknown>(
+  args: InferRequestType<typeof client.v2.sandboxes.workspaces.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesWorkspacesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.sandboxes.workspaces.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2SandboxesWorkspaces<TError = unknown>(
+  args: InferRequestType<typeof client.v2.sandboxes.workspaces.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesWorkspacesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.sandboxes.workspaces.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesWorkspacesKey() {
+  return ['v2', '/v2/sandboxes/workspaces', 'POST'] as const
+}
+
+export function usePostV2SandboxesWorkspaces<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.sandboxes.workspaces.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesWorkspacesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.v2.sandboxes.workspaces.$post> },
+      ) => parseResponse(client.v2.sandboxes.workspaces.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV2SandboxesWorkspacesWorkspaceIdKey(
+  args: InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>,
+) {
+  return ['v2', '/v2/sandboxes/workspaces/:workspace_id', args] as const
+}
+
+export function useGetV2SandboxesWorkspacesWorkspaceId<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesWorkspacesWorkspaceIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes.workspaces[':workspace_id'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2SandboxesWorkspacesWorkspaceId<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesWorkspacesWorkspaceIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes.workspaces[':workspace_id'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteV2SandboxesWorkspacesWorkspaceIdKey() {
+  return ['v2', '/v2/sandboxes/workspaces/:workspace_id', 'DELETE'] as const
+}
+
+export function useDeleteV2SandboxesWorkspacesWorkspaceId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2SandboxesWorkspacesWorkspaceIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$delete']>
+        },
+      ) =>
+        parseResponse(client.v2.sandboxes.workspaces[':workspace_id'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV2SandboxesTemplatesKey(
   args: InferRequestType<typeof client.v2.sandboxes.templates.$get>,
 ) {
@@ -49931,6 +50940,223 @@ export function useImmutableGetV2SandboxesTemplatesTemplateIdBuildsBuildId<TErro
   }
 }
 
+export function getGetV2SandboxesSnapshotsKey(
+  args: InferRequestType<typeof client.v2.sandboxes.snapshots.$get>,
+) {
+  return ['v2', '/v2/sandboxes/snapshots', args] as const
+}
+
+export function useGetV2SandboxesSnapshots<TError = unknown>(
+  args: InferRequestType<typeof client.v2.sandboxes.snapshots.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.snapshots.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSnapshotsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.snapshots.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.sandboxes.snapshots.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2SandboxesSnapshots<TError = unknown>(
+  args: InferRequestType<typeof client.v2.sandboxes.snapshots.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.snapshots.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSnapshotsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.snapshots.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.sandboxes.snapshots.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2SandboxesSnapshotsSnapshotIdKey(
+  args: InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>,
+) {
+  return ['v2', '/v2/sandboxes/snapshots/:snapshot_id', args] as const
+}
+
+export function useGetV2SandboxesSnapshotsSnapshotId<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSnapshotsSnapshotIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes.snapshots[':snapshot_id'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2SandboxesSnapshotsSnapshotId<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSnapshotsSnapshotIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes.snapshots[':snapshot_id'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteV2SandboxesSnapshotsSnapshotIdKey() {
+  return ['v2', '/v2/sandboxes/snapshots/:snapshot_id', 'DELETE'] as const
+}
+
+export function useDeleteV2SandboxesSnapshotsSnapshotId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2SandboxesSnapshotsSnapshotIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$delete']>
+        },
+      ) => parseResponse(client.v2.sandboxes.snapshots[':snapshot_id'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV2SandboxesSandboxIdKey(
   args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['$get']>,
 ) {
@@ -50129,6 +51355,121 @@ export function usePostV2SandboxesSandboxIdResume<TError = unknown>(options?: {
           arg: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['resume']['$post']>
         },
       ) => parseResponse(client.v2.sandboxes[':sandbox_id'].resume.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdForkKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/fork', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdFork<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['fork']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['fork']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdForkKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['fork']['$post']> },
+      ) => parseResponse(client.v2.sandboxes[':sandbox_id'].fork.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdRollbackKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/rollback', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdRollback<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['rollback']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['rollback']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdRollbackKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['rollback']['$post']>
+        },
+      ) => parseResponse(client.v2.sandboxes[':sandbox_id'].rollback.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdSnapshotsKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/snapshots', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdSnapshots<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['snapshots']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['snapshots']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdSnapshotsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['snapshots']['$post']>
+        },
+      ) => parseResponse(client.v2.sandboxes[':sandbox_id'].snapshots.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
@@ -50483,6 +51824,728 @@ export function useImmutableGetV2SandboxesSandboxIdCommandsPidStream<TError = un
           client.v2.sandboxes[':sandbox_id'].commands[':pid'].stream.$get(args, clientOptions),
         ),
       restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdExecKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/exec', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdExec<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['exec']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['exec']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdExecKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['exec']['$post']> },
+      ) => parseResponse(client.v2.sandboxes[':sandbox_id'].exec.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdExecExecIdResizeKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/exec/:exec_id/resize', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdExecExecIdResize<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['resize']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['resize']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdExecExecIdResizeKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['resize']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.sandboxes[':sandbox_id'].exec[':exec_id'].resize.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdExecExecIdStdinKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/exec/:exec_id/stdin', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdExecExecIdStdin<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['stdin']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['stdin']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdExecExecIdStdinKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['stdin']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.sandboxes[':sandbox_id'].exec[':exec_id'].stdin.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV2SandboxesSandboxIdFilesDownloadKey(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>,
+) {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/download', args] as const
+}
+
+export function useGetV2SandboxesSandboxIdFilesDownload<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSandboxIdFilesDownloadKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes[':sandbox_id'].files.download.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2SandboxesSandboxIdFilesDownload<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSandboxIdFilesDownloadKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes[':sandbox_id'].files.download.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2SandboxesSandboxIdFilesExistsKey(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>,
+) {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/exists', args] as const
+}
+
+export function useGetV2SandboxesSandboxIdFilesExists<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSandboxIdFilesExistsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes[':sandbox_id'].files.exists.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2SandboxesSandboxIdFilesExists<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSandboxIdFilesExistsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes[':sandbox_id'].files.exists.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2SandboxesSandboxIdFilesInfoKey(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>,
+) {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/info', args] as const
+}
+
+export function useGetV2SandboxesSandboxIdFilesInfo<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSandboxIdFilesInfoKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes[':sandbox_id'].files.info.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2SandboxesSandboxIdFilesInfo<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSandboxIdFilesInfoKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes[':sandbox_id'].files.info.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV2SandboxesSandboxIdFilesListKey(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>,
+) {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/list', args] as const
+}
+
+export function useGetV2SandboxesSandboxIdFilesList<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSandboxIdFilesListKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes[':sandbox_id'].files.list.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2SandboxesSandboxIdFilesList<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2SandboxesSandboxIdFilesListKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.v2.sandboxes[':sandbox_id'].files.list.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdFilesMakeDirectoryKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/make-directory', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdFilesMakeDirectory<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.sandboxes)[':sandbox_id']['files']['make-directory']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.v2.sandboxes)[':sandbox_id']['files']['make-directory']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdFilesMakeDirectoryKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['files']['make-directory']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.sandboxes[':sandbox_id'].files['make-directory'].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdFilesMoveKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/move', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdFilesMove<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['move']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['move']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdFilesMoveKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['files']['move']['$post']
+          >
+        },
+      ) => parseResponse(client.v2.sandboxes[':sandbox_id'].files.move.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdFilesRemoveKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/remove', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdFilesRemove<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['remove']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['remove']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdFilesRemoveKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['files']['remove']['$post']
+          >
+        },
+      ) => parseResponse(client.v2.sandboxes[':sandbox_id'].files.remove.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2SandboxesSandboxIdFilesUploadKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/upload', 'POST'] as const
+}
+
+export function usePostV2SandboxesSandboxIdFilesUpload<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['upload']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['upload']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2SandboxesSandboxIdFilesUploadKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['files']['upload']['$post']
+          >
+        },
+      ) => parseResponse(client.v2.sandboxes[':sandbox_id'].files.upload.$post(arg, clientOptions)),
+      restMutationOptions,
     ),
   }
 }

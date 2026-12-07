@@ -537,6 +537,304 @@ export function useImmutableGetAdminActionsRuns<TError = unknown>(
   }
 }
 
+export function getGetAdminActionsVariablesKey(
+  args: InferRequestType<typeof client.admin.actions.variables.$get>,
+) {
+  return ['admin', '/admin/actions/variables', args] as const
+}
+
+export function useGetAdminActionsVariables<TError = unknown>(
+  args: InferRequestType<typeof client.admin.actions.variables.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.admin.actions.variables.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAdminActionsVariablesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.admin.actions.variables.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.admin.actions.variables.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAdminActionsVariables<TError = unknown>(
+  args: InferRequestType<typeof client.admin.actions.variables.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.admin.actions.variables.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAdminActionsVariablesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.admin.actions.variables.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.admin.actions.variables.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetAdminActionsVariablesVariablenameKey(
+  args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$get']>,
+) {
+  return ['admin', '/admin/actions/variables/:variablename', args] as const
+}
+
+export function useGetAdminActionsVariablesVariablename<TError = unknown>(
+  args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAdminActionsVariablesVariablenameKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.admin.actions.variables[':variablename'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetAdminActionsVariablesVariablename<TError = unknown>(
+  args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetAdminActionsVariablesVariablenameKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.admin.actions.variables[':variablename'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutAdminActionsVariablesVariablenameKey() {
+  return ['admin', '/admin/actions/variables/:variablename', 'PUT'] as const
+}
+
+export function usePutAdminActionsVariablesVariablename<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$put']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutAdminActionsVariablesVariablenameKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$put']>
+        },
+      ) => parseResponse(client.admin.actions.variables[':variablename'].$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostAdminActionsVariablesVariablenameKey() {
+  return ['admin', '/admin/actions/variables/:variablename', 'POST'] as const
+}
+
+export function usePostAdminActionsVariablesVariablename<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostAdminActionsVariablesVariablenameKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$post']>
+        },
+      ) => parseResponse(client.admin.actions.variables[':variablename'].$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteAdminActionsVariablesVariablenameKey() {
+  return ['admin', '/admin/actions/variables/:variablename', 'DELETE'] as const
+}
+
+export function useDeleteAdminActionsVariablesVariablename<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.admin.actions.variables)[':variablename']['$delete']>>
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteAdminActionsVariablesVariablenameKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$delete']>
+        },
+      ) =>
+        parseResponse(client.admin.actions.variables[':variablename'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetAdminCronKey(args: InferRequestType<typeof client.admin.cron.$get>) {
   return ['admin', '/admin/cron', args] as const
 }
@@ -22219,6 +22517,167 @@ export function useImmutableGetReposOwnerRepoMediaFilepath<TError = unknown>(
   }
 }
 
+export function getGetReposOwnerRepoMergeQueueBranchKey(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']
+  >,
+) {
+  return ['repos', '/repos/:owner/:repo/merge-queue/:branch', args] as const
+}
+
+export function useGetReposOwnerRepoMergeQueueBranch<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetReposOwnerRepoMergeQueueBranchKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.repos[':owner'][':repo']['merge-queue'][':branch'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetReposOwnerRepoMergeQueueBranch<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetReposOwnerRepoMergeQueueBranchKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.repos[':owner'][':repo']['merge-queue'][':branch'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getDeleteReposOwnerRepoMergeQueueBranchKey() {
+  return ['repos', '/repos/:owner/:repo/merge-queue/:branch', 'DELETE'] as const
+}
+
+export function useDeleteReposOwnerRepoMergeQueueBranch<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteReposOwnerRepoMergeQueueBranchKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.repos[':owner'][':repo']['merge-queue'][':branch'].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostReposOwnerRepoMergeUpstreamKey() {
   return ['repos', '/repos/:owner/:repo/merge-upstream', 'POST'] as const
 }
@@ -25583,6 +26042,230 @@ export function useDeleteReposOwnerRepoPullsIndexMerge<TError = unknown>(options
   }
 }
 
+export function getGetReposOwnerRepoPullsIndexMergeQueueKey(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+  >,
+) {
+  return ['repos', '/repos/:owner/:repo/pulls/:index/merge-queue', args] as const
+}
+
+export function useGetReposOwnerRepoPullsIndexMergeQueue<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetReposOwnerRepoPullsIndexMergeQueueKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetReposOwnerRepoPullsIndexMergeQueue<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetReposOwnerRepoPullsIndexMergeQueueKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostReposOwnerRepoPullsIndexMergeQueueKey() {
+  return ['repos', '/repos/:owner/:repo/pulls/:index/merge-queue', 'POST'] as const
+}
+
+export function usePostReposOwnerRepoPullsIndexMergeQueue<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostReposOwnerRepoPullsIndexMergeQueueKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteReposOwnerRepoPullsIndexMergeQueueKey() {
+  return ['repos', '/repos/:owner/:repo/pulls/:index/merge-queue', 'DELETE'] as const
+}
+
+export function useDeleteReposOwnerRepoPullsIndexMergeQueue<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteReposOwnerRepoPullsIndexMergeQueueKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostReposOwnerRepoPullsIndexRequestedReviewersKey() {
   return ['repos', '/repos/:owner/:repo/pulls/:index/requested_reviewers', 'POST'] as const
 }
@@ -25976,6 +26659,56 @@ export function useImmutableGetReposOwnerRepoPullsIndexReviewsId<TError = unknow
           client.repos[':owner'][':repo'].pulls[':index'].reviews[':id'].$get(args, clientOptions),
         ),
       restSwrOptions,
+    ),
+  }
+}
+
+export function getPutReposOwnerRepoPullsIndexReviewsIdKey() {
+  return ['repos', '/repos/:owner/:repo/pulls/:index/reviews/:id', 'PUT'] as const
+}
+
+export function usePutReposOwnerRepoPullsIndexReviewsId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutReposOwnerRepoPullsIndexReviewsIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.repos[':owner'][':repo'].pulls[':index'].reviews[':id'].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
     ),
   }
 }

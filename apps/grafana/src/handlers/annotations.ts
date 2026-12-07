@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAnnotationsAnnotationIdRoute,
-  getAnnotationsAnnotationIdRoute,
   getAnnotationsRoute,
-  getAnnotationsTagsRoute,
-  patchAnnotationsAnnotationIdRoute,
+  postAnnotationsRoute,
   postAnnotationsGraphiteRoute,
   postAnnotationsMassDeleteRoute,
-  postAnnotationsRoute,
+  getAnnotationsTagsRoute,
+  deleteAnnotationsAnnotationIdRoute,
+  getAnnotationsAnnotationIdRoute,
+  patchAnnotationsAnnotationIdRoute,
   putAnnotationsAnnotationIdRoute,
 } from '../routes'
 

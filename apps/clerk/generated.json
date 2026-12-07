@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.24",
-    "date": "2026-12-03",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "cb7418d95c4d685a5e4f072ae82adb50361eb54ab9ba2f85472acb5263d5583c",
     "sources": {
       "https://raw.githubusercontent.com/clerk/openapi-specs/main/bapi/2025-04-10.yml": {
-        "etag": "W/\"18650b21327b8c2d57357412dc31fa138815305ef00833927cee9421270cefb6\"",
-        "sha256": "0ca56034e7a952e08a51d0ea7918794ce703b7a1ced233a4d346cba01537910f"
+        "etag": "W/\"4478a2da282e7f17df3e1c2ce49070ddd23d6bd539b843f068e7e49ef378477d\"",
+        "sha256": "7032e04534498bfe1bf553f05ba3225529b515ea43f18b5a88e6bd7d105957d8"
       }
     },
     "typecheck": {

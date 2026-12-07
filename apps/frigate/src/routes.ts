@@ -217,12 +217,32 @@ const BatchExportResponseSchema = z
   .openapi('BatchExportResponse')
 
 const BodyRecognizeFaceFacesRecognizePostSchema = z
-  .object({ file: z.string().openapi({ title: 'File' }) })
+  .object({
+    file: z
+      .file()
+      .mime('application/octet-stream')
+      .openapi({
+        type: 'string',
+        format: 'binary',
+        anyOf: [{ contentMediaType: 'application/octet-stream' }],
+        title: 'File',
+      }),
+  })
   .openapi({ required: ['file'], title: 'Body_recognize_face_faces_recognize_post' })
   .openapi('BodyRecognizeFaceFacesRecognizePost')
 
 const BodyRegisterFaceFacesNameRegisterPostSchema = z
-  .object({ file: z.string().openapi({ title: 'File' }) })
+  .object({
+    file: z
+      .file()
+      .mime('application/octet-stream')
+      .openapi({
+        type: 'string',
+        format: 'binary',
+        anyOf: [{ contentMediaType: 'application/octet-stream' }],
+        title: 'File',
+      }),
+  })
   .openapi({ required: ['file'], title: 'Body_register_face_faces__name__register_post' })
   .openapi('BodyRegisterFaceFacesNameRegisterPost')
 
@@ -525,7 +545,6 @@ const EventResponseSchema = z
     thumbnail: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Thumbnail' }),
     has_clip: z.boolean().openapi({ title: 'Has Clip' }),
     has_snapshot: z.boolean().openapi({ title: 'Has Snapshot' }),
-    retain_indefinitely: z.boolean().openapi({ title: 'Retain Indefinitely' }),
     plus_id: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Plus Id' }),
     model_hash: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Model Hash' }),
     detector_type: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Detector Type' }),
@@ -545,7 +564,6 @@ const EventResponseSchema = z
       'thumbnail',
       'has_clip',
       'has_snapshot',
-      'retain_indefinitely',
       'plus_id',
       'model_hash',
       'detector_type',
@@ -1315,6 +1333,11 @@ const MotionSearchStatusResponseSchema = z
   })
   .openapi('MotionSearchStatusResponse')
 
+const NoticeIdBodySchema = z
+  .object({ id: z.string().openapi({ title: 'Notice or check row id' }) })
+  .openapi({ required: ['id'], title: 'NoticeIdBody' })
+  .openapi('NoticeIdBody')
+
 const PreviewModelSchema = z
   .object({
     camera: z.string().openapi({ title: 'Camera', description: 'Camera name for this preview' }),
@@ -1469,6 +1492,8 @@ const VLMMonitorRequestSchema = z
     condition: z.string().openapi({ title: 'Condition' }),
     max_duration_minutes: z
       .int()
+      .min(1)
+      .max(1440)
       .default(60)
       .exactOptional()
       .openapi({ title: 'Max Duration Minutes' }),
@@ -3635,6 +3660,18 @@ export const getReviewRoute = createRoute({
           },
           title: 'After',
         }),
+      sort: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sort',
+            in: 'query',
+            required: false,
+            schema: { type: 'string', title: 'Sort' },
+          },
+          title: 'Sort',
+        }),
     }),
   },
   responses: {
@@ -3934,7 +3971,7 @@ export const getReviewEventEventIdRoute = createRoute({
   path: '/review/event/{event_id}',
   tags: ['Review'],
   summary: 'Get Review From Event',
-  description: '**Access:** Authenticated user with access to the referenced camera.',
+  description: '**Access:** Any authenticated user.',
   operationId: 'get_review_from_event_review_event__event_id__get',
   request: {
     params: z.object({
@@ -4233,7 +4270,7 @@ export const getMetricsRoute = createRoute({
   tags: ['App'],
   summary: 'Metrics',
   description:
-    '**Access:** Any authenticated user.\n\nExpose Prometheus metrics endpoint and update metrics with latest stats',
+    '**Access:** Admin role required.\n\nExpose Prometheus metrics endpoint and update metrics with latest stats',
   operationId: 'metrics_metrics_get',
   responses: {
     200: {
@@ -4241,7 +4278,7 @@ export const getMetricsRoute = createRoute({
       content: { 'application/json': { schema: z.any() } },
     },
   },
-  security: [{ frigateUserAuth: [] }],
+  security: [{ frigateAdminAuth: [] }],
 })
 
 export const getGenaiModelsRoute = createRoute({
@@ -6405,28 +6442,16 @@ export const deleteNoticesHiddenRoute = createRoute({
   security: [{ frigateAdminAuth: [] }],
 })
 
-export const postNoticesNoticeIdAcknowledgeRoute = createRoute({
+export const postNoticesAcknowledgeRoute = createRoute({
   method: 'post',
-  path: '/notices/{notice_id}/acknowledge',
+  path: '/notices/acknowledge',
   tags: ['Notices'],
   summary: 'Acknowledge Notice',
   description:
     '**Access:** Admin role required.\n\nHide a notice until it happens again.\n\nConfig and stream check rows and the update notice never repeat, so they\ncan only be muted.',
-  operationId: 'acknowledge_notice_notices__notice_id__acknowledge_post',
+  operationId: 'acknowledge_notice_notices_acknowledge_post',
   request: {
-    params: z.object({
-      notice_id: z
-        .string()
-        .openapi({
-          param: {
-            name: 'notice_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', title: 'Notice Id' },
-          },
-          title: 'Notice Id',
-        }),
-    }),
+    body: { content: { 'application/json': { schema: NoticeIdBodySchema } }, required: true },
   },
   responses: {
     200: {
@@ -6441,28 +6466,16 @@ export const postNoticesNoticeIdAcknowledgeRoute = createRoute({
   security: [{ frigateAdminAuth: [] }],
 })
 
-export const postNoticesNoticeIdMuteRoute = createRoute({
+export const postNoticesMuteRoute = createRoute({
   method: 'post',
-  path: '/notices/{notice_id}/mute',
+  path: '/notices/mute',
   tags: ['Notices'],
   summary: 'Mute Notice',
   description:
     '**Access:** Admin role required.\n\nHide a notice or a config or stream check row for good.',
-  operationId: 'mute_notice_notices__notice_id__mute_post',
+  operationId: 'mute_notice_notices_mute_post',
   request: {
-    params: z.object({
-      notice_id: z
-        .string()
-        .openapi({
-          param: {
-            name: 'notice_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', title: 'Notice Id' },
-          },
-          title: 'Notice Id',
-        }),
-    }),
+    body: { content: { 'application/json': { schema: NoticeIdBodySchema } }, required: true },
   },
   responses: {
     200: {
@@ -6477,28 +6490,16 @@ export const postNoticesNoticeIdMuteRoute = createRoute({
   security: [{ frigateAdminAuth: [] }],
 })
 
-export const deleteNoticesNoticeIdHiddenRoute = createRoute({
-  method: 'delete',
-  path: '/notices/{notice_id}/hidden',
+export const postNoticesUnhideRoute = createRoute({
+  method: 'post',
+  path: '/notices/unhide',
   tags: ['Notices'],
   summary: 'Unhide Notice',
   description:
     '**Access:** Admin role required.\n\nShow an acknowledged or muted notice or check row again.',
-  operationId: 'unhide_notice_notices__notice_id__hidden_delete',
+  operationId: 'unhide_notice_notices_unhide_post',
   request: {
-    params: z.object({
-      notice_id: z
-        .string()
-        .openapi({
-          param: {
-            name: 'notice_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', title: 'Notice Id' },
-          },
-          title: 'Notice Id',
-        }),
-    }),
+    body: { content: { 'application/json': { schema: NoticeIdBodySchema } }, required: true },
   },
   responses: {
     200: {
@@ -6940,29 +6941,6 @@ export const getEventsRoute = createRoute({
             },
           },
           title: 'Include Thumbnails',
-        }),
-      favorites: z
-        .preprocess(
-          (val) => (val === 'null' ? null : val),
-          z.preprocess(
-            (val) =>
-              typeof val === 'string' &&
-              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-                ? Number(val)
-                : val,
-            z.union([z.int(), z.null().nullable()]),
-          ),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'favorites',
-            in: 'query',
-            required: false,
-            schema: { anyOf: [{ type: 'integer' }, { type: 'null' }], title: 'Favorites' },
-          },
-          title: 'Favorites',
         }),
       min_score: z
         .preprocess(
@@ -8007,78 +7985,6 @@ export const deleteEventsEventIdRoute = createRoute({
   description:
     '**Access:** Admin role required.\n\nDeletes an event from the database.\n    Returns a success message or an error if the event is not found.',
   operationId: 'delete_event_events__event_id__delete',
-  request: {
-    params: z.object({
-      event_id: z
-        .string()
-        .openapi({
-          param: {
-            name: 'event_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', title: 'Event Id' },
-          },
-          title: 'Event Id',
-        }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successful Response',
-      content: { 'application/json': { schema: GenericResponseSchema } },
-    },
-    422: {
-      description: 'Validation Error',
-      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
-    },
-  },
-  security: [{ frigateAdminAuth: [] }],
-})
-
-export const postEventsEventIdRetainRoute = createRoute({
-  method: 'post',
-  path: '/events/{event_id}/retain',
-  tags: ['Events'],
-  summary: 'Set event retain indefinitely.',
-  description:
-    '**Access:** Admin role required.\n\nSets an event to retain indefinitely.\n    Returns a success message or an error if the event is not found.\n    NOTE: This is a legacy endpoint and is not supported in the frontend.',
-  operationId: 'set_retain_events__event_id__retain_post',
-  request: {
-    params: z.object({
-      event_id: z
-        .string()
-        .openapi({
-          param: {
-            name: 'event_id',
-            in: 'path',
-            required: true,
-            schema: { type: 'string', title: 'Event Id' },
-          },
-          title: 'Event Id',
-        }),
-    }),
-  },
-  responses: {
-    200: {
-      description: 'Successful Response',
-      content: { 'application/json': { schema: GenericResponseSchema } },
-    },
-    422: {
-      description: 'Validation Error',
-      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
-    },
-  },
-  security: [{ frigateAdminAuth: [] }],
-})
-
-export const deleteEventsEventIdRetainRoute = createRoute({
-  method: 'delete',
-  path: '/events/{event_id}/retain',
-  tags: ['Events'],
-  summary: 'Stop event from being retained indefinitely',
-  description:
-    '**Access:** Admin role required.\n\nStops an event from being retained indefinitely.\n    Returns a success message or an error if the event is not found.\n    NOTE: This is a legacy endpoint and is not supported in the frontend.',
-  operationId: 'delete_retain_events__event_id__retain_delete',
   request: {
     params: z.object({
       event_id: z
@@ -9424,25 +9330,21 @@ export const postCameraNamePlusFrameTimeRoute = createRoute({
   path: '/{camera_name}/plus/{frame_time}',
   tags: ['Media'],
   summary: 'Submit Recording Snapshot To Plus',
-  description: '**Access:** Authenticated user with access to the referenced camera.',
+  description: '**Access:** Admin role required.',
   operationId: 'submit_recording_snapshot_to_plus__camera_name__plus__frame_time__post',
   request: {
     params: z.object({
-      camera_name: ((schema) =>
-        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
-        z.union([
-          z.string(),
-          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
-        ]),
-      ).openapi({
-        param: {
-          name: 'camera_name',
-          in: 'path',
-          required: true,
-          schema: { anyOf: [{ type: 'string' }, { type: 'null' }], title: 'Camera Name' },
-        },
-        title: 'Camera Name',
-      }),
+      camera_name: z
+        .string()
+        .openapi({
+          param: {
+            name: 'camera_name',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Camera Name' },
+          },
+          title: 'Camera Name',
+        }),
       frame_time: z
         .string()
         .openapi({
@@ -9466,7 +9368,7 @@ export const postCameraNamePlusFrameTimeRoute = createRoute({
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
-  security: [{ frigateUserAuth: [] }],
+  security: [{ frigateAdminAuth: [] }],
 })
 
 export const getCameraNameStartStartTsEndEndTsClipMp4Route = createRoute({

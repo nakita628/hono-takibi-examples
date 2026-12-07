@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getGoogleDirectoriesIdRoute, getGoogleDirectoriesRoute } from '../routes'
+import type { getGoogleDirectoriesRoute, getGoogleDirectoriesIdRoute } from '../routes'
 
 export const getGoogleDirectoriesRouteHandler: RouteHandler<
   typeof getGoogleDirectoriesRoute

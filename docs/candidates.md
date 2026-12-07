@@ -8,9 +8,6 @@ been added. This file only holds what is still to do and what has been ruled out
 One line per document: `name | raw URL | note`. Take them from the top, at most three a day.
 The first three were checked with `node scripts/probe-spec.mjs` on 2026-11-25. Later lines name the day they were checked.
 
-- conjur | https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/openapi.yml | OpenAPI 3.1.0, 41 operations, 10 files. `WARN`: 13 deep `$ref`s. Checked 2026-12-02
-- forem | https://raw.githubusercontent.com/forem/forem/main/swagger/v1/api_v1.json | OpenAPI 3.0.3, 164 operations, 1 file (Forem / DEV). Checked 2026-12-02
-- apigee-registry | https://raw.githubusercontent.com/apigee/registry/main/openapi.yaml | OpenAPI 3.0.3, 35 operations, 1 file. Checked 2026-12-02
 - color-name-api | https://raw.githubusercontent.com/meodai/color-name-api/main/color-names-v1-OpenAPI.yml | OpenAPI 3.0.3, 7 operations, 1 file. Checked 2026-12-02
 - fire-business | https://raw.githubusercontent.com/firefinancialservices/fire-business-api-openapi/master/fire-business-api-v1.yaml | OpenAPI 3.1.0, 63 operations, 1 file. Checked 2026-12-02
 - mercure | https://raw.githubusercontent.com/dunglas/mercure/main/spec/openapi.yaml | OpenAPI 3.0.2, 6 operations, 1 file. Checked 2026-12-02

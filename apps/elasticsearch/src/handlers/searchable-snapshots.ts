@@ -2,8 +2,8 @@ import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getSearchableSnapshotsCacheStatsRoute,
   getSearchableSnapshotsNodeIdCacheStatsRoute,
-  getSearchableSnapshotsStatsRoute,
   postSearchableSnapshotsCacheClearRoute,
+  getSearchableSnapshotsStatsRoute,
 } from '../routes'
 
 export const getSearchableSnapshotsCacheStatsRouteHandler: RouteHandler<

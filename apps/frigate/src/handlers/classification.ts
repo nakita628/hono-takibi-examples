@@ -1,18 +1,18 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteClassificationNameRoute,
-  getClassificationAttributesRoute,
   getClassificationNameDatasetRoute,
+  getClassificationAttributesRoute,
   getClassificationNameTrainRoute,
-  postClassificationGenerateExamplesObjectRoute,
-  postClassificationGenerateExamplesStateRoute,
-  postClassificationNameDatasetCategorizeRoute,
-  postClassificationNameDatasetCategoryCreateRoute,
+  postClassificationNameTrainRoute,
   postClassificationNameDatasetCategoryDeleteRoute,
   postClassificationNameDatasetCategoryReclassifyRoute,
-  postClassificationNameTrainDeleteRoute,
-  postClassificationNameTrainRoute,
   putClassificationNameDatasetOldCategoryRenameRoute,
+  postClassificationNameDatasetCategorizeRoute,
+  postClassificationNameDatasetCategoryCreateRoute,
+  postClassificationNameTrainDeleteRoute,
+  postClassificationGenerateExamplesStateRoute,
+  postClassificationGenerateExamplesObjectRoute,
+  deleteClassificationNameRoute,
 } from '../routes'
 
 export const getClassificationNameDatasetRouteHandler: RouteHandler<

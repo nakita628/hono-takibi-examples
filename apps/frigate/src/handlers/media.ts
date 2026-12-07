@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postMediaSyncRoute,
   getMediaSyncCurrentRoute,
   getMediaSyncStatusJobIdRoute,
-  postMediaSyncRoute,
 } from '../routes'
 
 export const postMediaSyncRouteHandler: RouteHandler<typeof postMediaSyncRoute> = async (c) => {

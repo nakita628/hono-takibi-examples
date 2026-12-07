@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getConfigSchemaJsonRoute,
+  getConfigRoute,
   getConfigRawPathsRoute,
   getConfigRawRoute,
-  getConfigRoute,
-  getConfigSchemaJsonRoute,
   postConfigSaveRoute,
   putConfigSetRoute,
 } from '../routes'

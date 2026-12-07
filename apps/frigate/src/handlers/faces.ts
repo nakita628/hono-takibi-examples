@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getFacesRoute,
-  postFacesNameCreateRoute,
-  postFacesNameDeleteRoute,
-  postFacesNameReclassifyRoute,
-  postFacesNameRegisterRoute,
-  postFacesRecognizeRoute,
   postFacesReprocessRoute,
   postFacesTrainNameClassifyRoute,
+  postFacesNameCreateRoute,
+  postFacesNameRegisterRoute,
+  postFacesRecognizeRoute,
+  postFacesNameReclassifyRoute,
+  postFacesNameDeleteRoute,
   putFacesOldNameRenameRoute,
 } from '../routes'
 

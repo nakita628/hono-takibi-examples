@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getRollupJobIdRoute,
+  putRollupJobIdRoute,
   deleteRollupJobIdRoute,
+  getRollupJobRoute,
   getRollupDataIdRoute,
   getRollupDataRoute,
-  getRollupJobIdRoute,
-  getRollupJobRoute,
   postRollupJobIdStartRoute,
   postRollupJobIdStopRoute,
-  putRollupJobIdRoute,
 } from '../routes'
 
 export const getRollupJobIdRouteHandler: RouteHandler<typeof getRollupJobIdRoute> = async (c) => {

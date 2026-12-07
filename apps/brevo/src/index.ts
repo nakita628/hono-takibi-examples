@@ -1,6 +1,12 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
 import {
   getAccountRoute,
+  putBrandingAccountWebsiteRoute,
+  getBrandingBrandRoute,
+  postBrandingBrandRoute,
+  postBrandingBrandFetchRoute,
+  getBrandingSocialIconsRoute,
+  postBrandingSocialIconsRoute,
   postCorporateGroupRoute,
   putCorporateGroupUnlinkGroupIdSubAccountsRoute,
   deleteCorporateGroupIdRoute,
@@ -293,7 +299,10 @@ import {
   getSmtpStatisticsAggregatedReportRoute,
   getSmtpStatisticsEventsRoute,
   getSmtpStatisticsReportsRoute,
+  postSmtpTemplateConvertHtmlRoute,
   postSmtpTemplatePreviewRoute,
+  postSmtpTemplateUserTemplatesRoute,
+  putSmtpTemplateUserTemplatesTemplateIdRoute,
   getSmtpTemplatesRoute,
   postSmtpTemplatesRoute,
   deleteSmtpTemplatesTemplateIdRoute,
@@ -309,6 +318,12 @@ import {
 } from './routes'
 import {
   getAccountRouteHandler,
+  putBrandingAccountWebsiteRouteHandler,
+  getBrandingBrandRouteHandler,
+  postBrandingBrandRouteHandler,
+  postBrandingBrandFetchRouteHandler,
+  getBrandingSocialIconsRouteHandler,
+  postBrandingSocialIconsRouteHandler,
   postCorporateGroupRouteHandler,
   putCorporateGroupUnlinkGroupIdSubAccountsRouteHandler,
   deleteCorporateGroupIdRouteHandler,
@@ -601,7 +616,10 @@ import {
   getSmtpStatisticsAggregatedReportRouteHandler,
   getSmtpStatisticsEventsRouteHandler,
   getSmtpStatisticsReportsRouteHandler,
+  postSmtpTemplateConvertHtmlRouteHandler,
   postSmtpTemplatePreviewRouteHandler,
+  postSmtpTemplateUserTemplatesRouteHandler,
+  putSmtpTemplateUserTemplatesTemplateIdRouteHandler,
   getSmtpTemplatesRouteHandler,
   postSmtpTemplatesRouteHandler,
   deleteSmtpTemplatesTemplateIdRouteHandler,
@@ -620,6 +638,12 @@ const app = new OpenAPIHono()
 
 export const api = app
   .openapi(getAccountRoute, getAccountRouteHandler)
+  .openapi(putBrandingAccountWebsiteRoute, putBrandingAccountWebsiteRouteHandler)
+  .openapi(getBrandingBrandRoute, getBrandingBrandRouteHandler)
+  .openapi(postBrandingBrandRoute, postBrandingBrandRouteHandler)
+  .openapi(postBrandingBrandFetchRoute, postBrandingBrandFetchRouteHandler)
+  .openapi(getBrandingSocialIconsRoute, getBrandingSocialIconsRouteHandler)
+  .openapi(postBrandingSocialIconsRoute, postBrandingSocialIconsRouteHandler)
   .openapi(postCorporateGroupRoute, postCorporateGroupRouteHandler)
   .openapi(
     putCorporateGroupUnlinkGroupIdSubAccountsRoute,
@@ -1122,7 +1146,13 @@ export const api = app
   .openapi(getSmtpStatisticsAggregatedReportRoute, getSmtpStatisticsAggregatedReportRouteHandler)
   .openapi(getSmtpStatisticsEventsRoute, getSmtpStatisticsEventsRouteHandler)
   .openapi(getSmtpStatisticsReportsRoute, getSmtpStatisticsReportsRouteHandler)
+  .openapi(postSmtpTemplateConvertHtmlRoute, postSmtpTemplateConvertHtmlRouteHandler)
   .openapi(postSmtpTemplatePreviewRoute, postSmtpTemplatePreviewRouteHandler)
+  .openapi(postSmtpTemplateUserTemplatesRoute, postSmtpTemplateUserTemplatesRouteHandler)
+  .openapi(
+    putSmtpTemplateUserTemplatesTemplateIdRoute,
+    putSmtpTemplateUserTemplatesTemplateIdRouteHandler,
+  )
   .openapi(getSmtpTemplatesRoute, getSmtpTemplatesRouteHandler)
   .openapi(postSmtpTemplatesRoute, postSmtpTemplatesRouteHandler)
   .openapi(deleteSmtpTemplatesTemplateIdRoute, deleteSmtpTemplatesTemplateIdRouteHandler)

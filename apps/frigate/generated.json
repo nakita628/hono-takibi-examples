@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "f05a20d62b82ac1944a8b67d4c3fcabb423942b93e91fc622870f2f2e02246b6",
     "sources": {
       "https://raw.githubusercontent.com/blakeblackshear/frigate/dev/docs/static/frigate-api.yaml": {
-        "etag": "W/\"a08bcea554d47349548ce2b7d22434bb1d73324859e1a62b5d86e9efeb952ca9\"",
-        "sha256": "aaab53a8657f6bff06d9f4bd221cd60dcb1538ef44bc463ec828be92b0893d9d"
+        "etag": "W/\"ee196ac34be66113673aa963b3a7bdeef53a080dc61ac22fd15e497e714e9b53\"",
+        "sha256": "b708fc3fefcc5bedfdcac249bf071d255e41ab02715ccc1b0e251996a2c82865"
       }
     },
     "typecheck": {

@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getResourcesRoute,
+  postResourcesRoute,
   deleteResourcesIdRoute,
   getResourcesIdRoute,
-  getResourcesResourceIdPoolMembersRoute,
-  getResourcesRoute,
   patchResourcesIdRoute,
-  patchResourcesResourceIdPoolMembersRoute,
-  postResourcesRoute,
   putResourcesIdRoute,
+  getResourcesResourceIdPoolMembersRoute,
+  patchResourcesResourceIdPoolMembersRoute,
   putResourcesResourceIdPoolMembersRoute,
 } from '../routes'
 

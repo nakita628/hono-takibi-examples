@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getTimelineHourlyRoute, getTimelineRoute } from '../routes'
+import type { getTimelineRoute, getTimelineHourlyRoute } from '../routes'
 
 export const getTimelineRouteHandler: RouteHandler<typeof getTimelineRoute> = async (c) => {
   throw new Error('Not implemented')

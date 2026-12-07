@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { deleteVlmMonitorRoute, getVlmMonitorRoute, postVlmMonitorRoute } from '../routes'
+import type { postVlmMonitorRoute, getVlmMonitorRoute, deleteVlmMonitorRoute } from '../routes'
 
 export const postVlmMonitorRouteHandler: RouteHandler<typeof postVlmMonitorRoute> = async (c) => {
   throw new Error('Not implemented')

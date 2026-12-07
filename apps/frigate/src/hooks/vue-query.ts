@@ -4933,7 +4933,7 @@ export function getQueryOptions(options?: ClientRequestOptions) {
   }
 }
 
-export function use<
+export function useGet<
   TData = Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.index.$get>>>>>,
   TError = DefaultError,
 >(
@@ -9237,49 +9237,41 @@ export function useDeleteNoticesHidden<TError = DefaultError, TOnMutateResult = 
   )
 }
 
-export function getPostNoticesNoticeIdAcknowledgeMutationKey() {
-  return ['notices', '/notices/:notice_id/acknowledge', 'POST'] as const
+export function getPostNoticesAcknowledgeMutationKey() {
+  return ['notices', '/notices/acknowledge', 'POST'] as const
 }
 
-export function getPostNoticesNoticeIdAcknowledgeMutationOptions<
+export function getPostNoticesAcknowledgeMutationOptions<
   TError = DefaultError,
   TOnMutateResult = unknown,
 >(options?: ClientRequestOptions) {
   return mutationOptions<
     Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.notices)[':notice_id']['acknowledge']['$post']>>
-        >
-      >
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.notices.acknowledge.$post>>>>
     >,
     TError,
-    InferRequestType<(typeof client.notices)[':notice_id']['acknowledge']['$post']>,
+    InferRequestType<typeof client.notices.acknowledge.$post>,
     TOnMutateResult
   >({
-    mutationKey: getPostNoticesNoticeIdAcknowledgeMutationKey(),
-    async mutationFn(
-      args: InferRequestType<(typeof client.notices)[':notice_id']['acknowledge']['$post']>,
-    ) {
-      return parseResponse(client.notices[':notice_id'].acknowledge.$post(args, options))
+    mutationKey: getPostNoticesAcknowledgeMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.notices.acknowledge.$post>) {
+      return parseResponse(client.notices.acknowledge.$post(args, options))
     },
   })
 }
 
-export function usePostNoticesNoticeIdAcknowledge<TError = DefaultError, TOnMutateResult = unknown>(
+export function usePostNoticesAcknowledge<TError = DefaultError, TOnMutateResult = unknown>(
   options?: {
     mutation?: Omit<
       Extract<
         UseMutationOptions<
           Awaited<
             ReturnType<
-              typeof parseResponse<
-                Awaited<ReturnType<(typeof client.notices)[':notice_id']['acknowledge']['$post']>>
-              >
+              typeof parseResponse<Awaited<ReturnType<typeof client.notices.acknowledge.$post>>>
             >
           >,
           TError,
-          InferRequestType<(typeof client.notices)[':notice_id']['acknowledge']['$post']>,
+          InferRequestType<typeof client.notices.acknowledge.$post>,
           TOnMutateResult
         >,
         { mutationFn?: unknown }
@@ -9291,75 +9283,7 @@ export function usePostNoticesNoticeIdAcknowledge<TError = DefaultError, TOnMuta
   queryClient?: QueryClient,
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPostNoticesNoticeIdAcknowledgeMutationOptions<
-    TError,
-    TOnMutateResult
-  >(clientOptions)
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getPostNoticesNoticeIdMuteMutationKey() {
-  return ['notices', '/notices/:notice_id/mute', 'POST'] as const
-}
-
-export function getPostNoticesNoticeIdMuteMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.notices)[':notice_id']['mute']['$post']>>
-        >
-      >
-    >,
-    TError,
-    InferRequestType<(typeof client.notices)[':notice_id']['mute']['$post']>,
-    TOnMutateResult
-  >({
-    mutationKey: getPostNoticesNoticeIdMuteMutationKey(),
-    async mutationFn(
-      args: InferRequestType<(typeof client.notices)[':notice_id']['mute']['$post']>,
-    ) {
-      return parseResponse(client.notices[':notice_id'].mute.$post(args, options))
-    },
-  })
-}
-
-export function usePostNoticesNoticeIdMute<TError = DefaultError, TOnMutateResult = unknown>(
-  options?: {
-    mutation?: Omit<
-      Extract<
-        UseMutationOptions<
-          Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<ReturnType<(typeof client.notices)[':notice_id']['mute']['$post']>>
-              >
-            >
-          >,
-          TError,
-          InferRequestType<(typeof client.notices)[':notice_id']['mute']['$post']>,
-          TOnMutateResult
-        >,
-        { mutationFn?: unknown }
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPostNoticesNoticeIdMuteMutationOptions<TError, TOnMutateResult>(
+  const mutationDefaults = getPostNoticesAcknowledgeMutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
   return useMutation(
@@ -9372,49 +9296,38 @@ export function usePostNoticesNoticeIdMute<TError = DefaultError, TOnMutateResul
   )
 }
 
-export function getDeleteNoticesNoticeIdHiddenMutationKey() {
-  return ['notices', '/notices/:notice_id/hidden', 'DELETE'] as const
+export function getPostNoticesMuteMutationKey() {
+  return ['notices', '/notices/mute', 'POST'] as const
 }
 
-export function getDeleteNoticesNoticeIdHiddenMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
+export function getPostNoticesMuteMutationOptions<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: ClientRequestOptions,
+) {
   return mutationOptions<
     Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.notices)[':notice_id']['hidden']['$delete']>>
-        >
-      >
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.notices.mute.$post>>>>
     >,
     TError,
-    InferRequestType<(typeof client.notices)[':notice_id']['hidden']['$delete']>,
+    InferRequestType<typeof client.notices.mute.$post>,
     TOnMutateResult
   >({
-    mutationKey: getDeleteNoticesNoticeIdHiddenMutationKey(),
-    async mutationFn(
-      args: InferRequestType<(typeof client.notices)[':notice_id']['hidden']['$delete']>,
-    ) {
-      return parseResponse(client.notices[':notice_id'].hidden.$delete(args, options))
+    mutationKey: getPostNoticesMuteMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.notices.mute.$post>) {
+      return parseResponse(client.notices.mute.$post(args, options))
     },
   })
 }
 
-export function useDeleteNoticesNoticeIdHidden<TError = DefaultError, TOnMutateResult = unknown>(
+export function usePostNoticesMute<TError = DefaultError, TOnMutateResult = unknown>(
   options?: {
     mutation?: Omit<
       Extract<
         UseMutationOptions<
           Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<ReturnType<(typeof client.notices)[':notice_id']['hidden']['$delete']>>
-              >
-            >
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.notices.mute.$post>>>>
           >,
           TError,
-          InferRequestType<(typeof client.notices)[':notice_id']['hidden']['$delete']>,
+          InferRequestType<typeof client.notices.mute.$post>,
           TOnMutateResult
         >,
         { mutationFn?: unknown }
@@ -9426,7 +9339,64 @@ export function useDeleteNoticesNoticeIdHidden<TError = DefaultError, TOnMutateR
   queryClient?: QueryClient,
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getDeleteNoticesNoticeIdHiddenMutationOptions<TError, TOnMutateResult>(
+  const mutationDefaults = getPostNoticesMuteMutationOptions<TError, TOnMutateResult>(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostNoticesUnhideMutationKey() {
+  return ['notices', '/notices/unhide', 'POST'] as const
+}
+
+export function getPostNoticesUnhideMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.notices.unhide.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.notices.unhide.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostNoticesUnhideMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.notices.unhide.$post>) {
+      return parseResponse(client.notices.unhide.$post(args, options))
+    },
+  })
+}
+
+export function usePostNoticesUnhide<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.notices.unhide.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.notices.unhide.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostNoticesUnhideMutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
   return useMutation(
@@ -9944,140 +9914,6 @@ export function useDeleteEventsEventId<TError = DefaultError, TOnMutateResult = 
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults = getDeleteEventsEventIdMutationOptions<TError, TOnMutateResult>(
-    clientOptions,
-  )
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getPostEventsEventIdRetainMutationKey() {
-  return ['events', '/events/:event_id/retain', 'POST'] as const
-}
-
-export function getPostEventsEventIdRetainMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.events)[':event_id']['retain']['$post']>>
-        >
-      >
-    >,
-    TError,
-    InferRequestType<(typeof client.events)[':event_id']['retain']['$post']>,
-    TOnMutateResult
-  >({
-    mutationKey: getPostEventsEventIdRetainMutationKey(),
-    async mutationFn(
-      args: InferRequestType<(typeof client.events)[':event_id']['retain']['$post']>,
-    ) {
-      return parseResponse(client.events[':event_id'].retain.$post(args, options))
-    },
-  })
-}
-
-export function usePostEventsEventIdRetain<TError = DefaultError, TOnMutateResult = unknown>(
-  options?: {
-    mutation?: Omit<
-      Extract<
-        UseMutationOptions<
-          Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<ReturnType<(typeof client.events)[':event_id']['retain']['$post']>>
-              >
-            >
-          >,
-          TError,
-          InferRequestType<(typeof client.events)[':event_id']['retain']['$post']>,
-          TOnMutateResult
-        >,
-        { mutationFn?: unknown }
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getPostEventsEventIdRetainMutationOptions<TError, TOnMutateResult>(
-    clientOptions,
-  )
-  return useMutation(
-    {
-      ...mutationOptions,
-      ...mutationDefaults,
-      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getDeleteEventsEventIdRetainMutationKey() {
-  return ['events', '/events/:event_id/retain', 'DELETE'] as const
-}
-
-export function getDeleteEventsEventIdRetainMutationOptions<
-  TError = DefaultError,
-  TOnMutateResult = unknown,
->(options?: ClientRequestOptions) {
-  return mutationOptions<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.events)[':event_id']['retain']['$delete']>>
-        >
-      >
-    >,
-    TError,
-    InferRequestType<(typeof client.events)[':event_id']['retain']['$delete']>,
-    TOnMutateResult
-  >({
-    mutationKey: getDeleteEventsEventIdRetainMutationKey(),
-    async mutationFn(
-      args: InferRequestType<(typeof client.events)[':event_id']['retain']['$delete']>,
-    ) {
-      return parseResponse(client.events[':event_id'].retain.$delete(args, options))
-    },
-  })
-}
-
-export function useDeleteEventsEventIdRetain<TError = DefaultError, TOnMutateResult = unknown>(
-  options?: {
-    mutation?: Omit<
-      Extract<
-        UseMutationOptions<
-          Awaited<
-            ReturnType<
-              typeof parseResponse<
-                Awaited<ReturnType<(typeof client.events)[':event_id']['retain']['$delete']>>
-              >
-            >
-          >,
-          TError,
-          InferRequestType<(typeof client.events)[':event_id']['retain']['$delete']>,
-          TOnMutateResult
-        >,
-        { mutationFn?: unknown }
-      >,
-      'mutationFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const mutationDefaults = getDeleteEventsEventIdRetainMutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
   return useMutation(

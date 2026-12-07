@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTriggerEmbeddingCameraNameNameRoute,
   postTriggerEmbeddingRoute,
   putTriggerEmbeddingCameraNameNameRoute,
+  deleteTriggerEmbeddingCameraNameNameRoute,
 } from '../routes'
 
 export const postTriggerEmbeddingRouteHandler: RouteHandler<

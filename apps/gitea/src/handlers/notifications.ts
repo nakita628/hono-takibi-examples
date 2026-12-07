@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getNotificationsNewRoute,
   getNotificationsRoute,
+  putNotificationsRoute,
+  getNotificationsNewRoute,
   getNotificationsThreadsIdRoute,
   patchNotificationsThreadsIdRoute,
-  putNotificationsRoute,
 } from '../routes'
 
 export const getNotificationsRouteHandler: RouteHandler<typeof getNotificationsRoute> = async (

@@ -1628,6 +1628,12 @@ const ConversationInitiationSourceSchema = z
     'react_sdk',
     'js_sdk',
     'python_sdk',
+    'dotnet_sdk',
+    'go_sdk',
+    'java_sdk',
+    'php_sdk',
+    'ruby_sdk',
+    'rust_sdk',
     'widget',
     'sip_trunk',
     'twilio',
@@ -2874,7 +2880,7 @@ const TTSConversationalConfigInputSchema = z
       }),
     expressive_mode: z
       .boolean()
-      .default(true)
+      .default(false)
       .exactOptional()
       .openapi({
         title: 'Expressive Mode',
@@ -4481,6 +4487,48 @@ const VoicemailDetectionToolConfigSchema = z
   })
   .openapi('VoicemailDetectionToolConfig')
 
+const StateUpdateInputSchema = z
+  .object({
+    type: z
+      .literal('dynamic_variable')
+      .default('dynamic_variable')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+    variable_name: z.string().openapi({ title: 'Variable Name' }),
+    expression: ASTNodeInputSchema,
+    required: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Required',
+        description:
+          'When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.',
+      }),
+  })
+  .openapi({ required: ['variable_name', 'expression'], title: 'StateUpdate' })
+  .openapi('StateUpdateInput')
+
+const UpdateStateToolConfigInputSchema = z
+  .object({
+    system_tool_type: z
+      .literal('update_state')
+      .default('update_state')
+      .exactOptional()
+      .openapi({ title: 'System Tool Type' }),
+    updates: z
+      .array(StateUpdateInputSchema)
+      .max(50)
+      .openapi({ title: 'Updates', description: 'List of state updates to apply.' }),
+  })
+  .openapi({
+    required: ['updates'],
+    title: 'UpdateStateToolConfig',
+    description:
+      'Allows the agent to update the conversation state (e.g. dynamic variables)\nusing user-defined expressions.',
+  })
+  .openapi('UpdateStateToolConfigInput')
+
 const KnowledgeBaseRagToolConfigSchema = z
   .object({
     system_tool_type: z
@@ -4582,6 +4630,7 @@ type SystemToolConfigInputType = {
     | z.infer<typeof SkipTurnToolConfigSchema>
     | z.infer<typeof PlayDTMFToolConfigSchema>
     | z.infer<typeof VoicemailDetectionToolConfigSchema>
+    | z.infer<typeof UpdateStateToolConfigInputSchema>
     | z.infer<typeof KnowledgeBaseRagToolConfigSchema>
     | z.infer<typeof KnowledgeBaseToolConfigSchema>
     | z.infer<typeof StartProcedureToolConfigSchema>
@@ -4687,6 +4736,7 @@ const SystemToolConfigInputSchema: z.ZodType<SystemToolConfigInputType> = z
         SkipTurnToolConfigSchema,
         PlayDTMFToolConfigSchema,
         VoicemailDetectionToolConfigSchema,
+        UpdateStateToolConfigInputSchema,
         KnowledgeBaseRagToolConfigSchema,
         KnowledgeBaseToolConfigSchema,
         StartProcedureToolConfigSchema,
@@ -4707,6 +4757,7 @@ const SystemToolConfigInputSchema: z.ZodType<SystemToolConfigInputType> = z
             start_procedure: '#/components/schemas/StartProcedureToolConfig',
             transfer_to_agent: '#/components/schemas/TransferToAgentToolConfig-Input',
             transfer_to_number: '#/components/schemas/TransferToNumberToolConfig-Input',
+            update_state: '#/components/schemas/UpdateStateToolConfig-Input',
             voicemail_detection: '#/components/schemas/VoicemailDetectionToolConfig',
           },
         },
@@ -4735,6 +4786,7 @@ const SystemToolConfigInputSchema: z.ZodType<SystemToolConfigInputType> = z
 
 type BuiltInToolsInputType = {
   transfer_to_agent?: z.infer<typeof SystemToolConfigInputSchema> | null
+  update_state?: z.infer<typeof SystemToolConfigInputSchema> | null
   end_call?: z.infer<typeof SystemToolConfigInputSchema> | null
   language_detection?: z.infer<typeof SystemToolConfigInputSchema> | null
   transfer_to_number?: z.infer<typeof SystemToolConfigInputSchema> | null
@@ -4749,6 +4801,10 @@ const BuiltInToolsInputSchema: z.ZodType<BuiltInToolsInputType> = z
       .union([SystemToolConfigInputSchema, z.null().nullable()])
       .exactOptional()
       .openapi({ description: 'The transfer to agent tool' }),
+    update_state: z
+      .union([SystemToolConfigInputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: 'The update state tool' }),
     end_call: z
       .union([SystemToolConfigInputSchema, z.null().nullable()])
       .exactOptional()
@@ -6979,6 +7035,17 @@ const ListAgentReferencesParamsSchema = z
   .openapi({ title: 'ListAgentReferencesParams', required: [] })
   .openapi('ListAgentReferencesParams')
 
+const GetConversationDetailsParamsSchema = z
+  .object({
+    smb_tool_type: z
+      .literal('get_conversation_details')
+      .default('get_conversation_details')
+      .exactOptional()
+      .openapi({ title: 'Smb Tool Type' }),
+  })
+  .openapi({ title: 'GetConversationDetailsParams', required: [] })
+  .openapi('GetConversationDetailsParams')
+
 const CreateAgentProcedureParamsSchema = z
   .object({
     smb_tool_type: z
@@ -7640,6 +7707,7 @@ const SMBToolConfigSchema = z
         DeleteTransferRuleParamsSchema,
         ListAgentProceduresParamsSchema,
         ListAgentReferencesParamsSchema,
+        GetConversationDetailsParamsSchema,
         CreateAgentProcedureParamsSchema,
         UpdateAgentProcedureParamsSchema,
         DeleteAgentProcedureParamsSchema,
@@ -7729,6 +7797,7 @@ const SMBToolConfigSchema = z
             get_client_appointments: '#/components/schemas/GetClientAppointmentsParams',
             get_client_by_phone: '#/components/schemas/GetClientByPhoneParams',
             get_client_orders: '#/components/schemas/GetClientOrdersParams',
+            get_conversation_details: '#/components/schemas/GetConversationDetailsParams',
             get_order_by_confirmation_number:
               '#/components/schemas/GetOrderByConfirmationNumberParams',
             get_schedule: '#/components/schemas/GetScheduleParams',
@@ -8428,6 +8497,12 @@ const AllowlistItemSchema = z
   .openapi({ required: ['hostname'], title: 'AllowlistItem' })
   .openapi('AllowlistItem')
 
+const WidgetStartCollapsedSchema = z
+  .enum(['never', 'mobile', 'always'])
+  .default('never')
+  .openapi({ title: 'WidgetStartCollapsed' })
+  .openapi('WidgetStartCollapsed')
+
 const WidgetTextContentsSchema = z
   .object({
     main_label: z
@@ -9009,6 +9084,52 @@ const WidgetStylesSchema = z
         title: 'Accent Primary',
         description: 'The color of primary text against the accent background.',
       }),
+    launcher_base: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Launcher Base',
+        description: 'The launcher background color. Defaults to base.',
+      }),
+    launcher_base_hover: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Launcher Base Hover',
+        description: 'The color of the launcher background when hovered. Defaults to base_hover.',
+      }),
+    launcher_base_active: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Launcher Base Active',
+        description:
+          'The color of the launcher background when active (clicked). Defaults to base_active.',
+      }),
+    launcher_base_border: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Launcher Base Border',
+        description:
+          'The color of the border against the launcher background. Defaults to base_border.',
+      }),
+    launcher_base_subtle: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Launcher Base Subtle',
+        description:
+          'The color of subtle text against the launcher background. Defaults to base_subtle.',
+      }),
+    launcher_base_primary: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Launcher Base Primary',
+        description:
+          'The color of primary text against the launcher background. Defaults to base_primary.',
+      }),
     overlay_padding: z
       .union([z.number(), z.null().nullable()])
       .exactOptional()
@@ -9338,6 +9459,12 @@ const WidgetConfigInputSchema = z
       .openapi({
         title: 'Dismissible',
         description: 'Whether the widget can be dismissed by the user',
+      }),
+    start_collapsed: WidgetStartCollapsedSchema.default('never')
+      .exactOptional()
+      .openapi({
+        description:
+          "Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always",
       }),
     show_agent_status: z
       .boolean()
@@ -10054,6 +10181,15 @@ const ConvAIWebhooksSchema = z
     transcript_format: WebhookTranscriptFormatSchema.default('json')
       .exactOptional()
       .openapi({ description: 'Format for transcript webhooks.' }),
+    include_envelope: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Include Envelope',
+        description:
+          'When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.',
+      }),
     exclude_transcript: z
       .boolean()
       .default(false)
@@ -10324,6 +10460,15 @@ const CustomGuardrailConfigSchema = z
             retry: '#/components/schemas/RetryTriggerAction',
           },
         },
+      }),
+    include_rationale: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        title: 'Include Rationale',
+        description:
+          'Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.',
       }),
     evaluate_full_response_only: z
       .boolean()
@@ -11973,6 +12118,7 @@ const DynamicVariablesConfigWorkflowOverrideSchema = z
 
 type BuiltInToolsWorkflowOverrideInputType = {
   transfer_to_agent?: z.infer<typeof SystemToolConfigInputSchema> | null
+  update_state?: z.infer<typeof SystemToolConfigInputSchema> | null
   end_call?: z.infer<typeof SystemToolConfigInputSchema> | null
   language_detection?: z.infer<typeof SystemToolConfigInputSchema> | null
   transfer_to_number?: z.infer<typeof SystemToolConfigInputSchema> | null
@@ -11987,6 +12133,10 @@ const BuiltInToolsWorkflowOverrideInputSchema: z.ZodType<BuiltInToolsWorkflowOve
       .union([SystemToolConfigInputSchema, z.null().nullable()])
       .exactOptional()
       .openapi({ description: 'The transfer to agent tool' }),
+    update_state: z
+      .union([SystemToolConfigInputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: 'The update state tool' }),
     end_call: z
       .union([SystemToolConfigInputSchema, z.null().nullable()])
       .exactOptional()
@@ -12912,28 +13062,6 @@ const WorkflowToolNodeModelInputSchema = z
   .openapi({ title: 'WorkflowToolNodeModel', required: [] })
   .openapi('WorkflowToolNodeModelInput')
 
-const StateUpdateInputSchema = z
-  .object({
-    type: z
-      .literal('dynamic_variable')
-      .default('dynamic_variable')
-      .exactOptional()
-      .openapi({ title: 'Type' }),
-    variable_name: z.string().openapi({ title: 'Variable Name' }),
-    expression: ASTNodeInputSchema,
-    required: z
-      .boolean()
-      .default(true)
-      .exactOptional()
-      .openapi({
-        title: 'Required',
-        description:
-          'When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.',
-      }),
-  })
-  .openapi({ required: ['variable_name', 'expression'], title: 'StateUpdate' })
-  .openapi('StateUpdateInput')
-
 const WorkflowUpdateStateNodeModelInputSchema = z
   .object({
     type: z
@@ -13838,6 +13966,42 @@ const TransferToNumberToolConfigOutputSchema: z.ZodType<TransferToNumberToolConf
   .openapi({ required: ['transfers'], title: 'TransferToNumberToolConfig' })
   .openapi('TransferToNumberToolConfigOutput')
 
+const StateUpdateOutputSchema = z
+  .object({
+    type: z.literal('dynamic_variable').default('dynamic_variable').openapi({ title: 'Type' }),
+    variable_name: z.string().openapi({ title: 'Variable Name' }),
+    expression: ASTNodeOutputSchema,
+    required: z
+      .boolean()
+      .default(true)
+      .openapi({
+        title: 'Required',
+        description:
+          'When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.',
+      }),
+  })
+  .openapi({ required: ['type', 'variable_name', 'expression', 'required'], title: 'StateUpdate' })
+  .openapi('StateUpdateOutput')
+
+const UpdateStateToolConfigOutputSchema = z
+  .object({
+    system_tool_type: z
+      .literal('update_state')
+      .default('update_state')
+      .openapi({ title: 'System Tool Type' }),
+    updates: z
+      .array(StateUpdateOutputSchema)
+      .max(50)
+      .openapi({ title: 'Updates', description: 'List of state updates to apply.' }),
+  })
+  .openapi({
+    required: ['system_tool_type', 'updates'],
+    title: 'UpdateStateToolConfig',
+    description:
+      'Allows the agent to update the conversation state (e.g. dynamic variables)\nusing user-defined expressions.',
+  })
+  .openapi('UpdateStateToolConfigOutput')
+
 type SystemToolConfigOutputType = {
   type?: 'system'
   name: string
@@ -13859,6 +14023,7 @@ type SystemToolConfigOutputType = {
     | z.infer<typeof SkipTurnToolConfigSchema>
     | z.infer<typeof PlayDTMFToolConfigSchema>
     | z.infer<typeof VoicemailDetectionToolConfigSchema>
+    | z.infer<typeof UpdateStateToolConfigOutputSchema>
     | z.infer<typeof KnowledgeBaseRagToolConfigSchema>
     | z.infer<typeof KnowledgeBaseToolConfigSchema>
     | z.infer<typeof StartProcedureToolConfigSchema>
@@ -13964,6 +14129,7 @@ const SystemToolConfigOutputSchema: z.ZodType<SystemToolConfigOutputType> = z
         SkipTurnToolConfigSchema,
         PlayDTMFToolConfigSchema,
         VoicemailDetectionToolConfigSchema,
+        UpdateStateToolConfigOutputSchema,
         KnowledgeBaseRagToolConfigSchema,
         KnowledgeBaseToolConfigSchema,
         StartProcedureToolConfigSchema,
@@ -13984,6 +14150,7 @@ const SystemToolConfigOutputSchema: z.ZodType<SystemToolConfigOutputType> = z
             start_procedure: '#/components/schemas/StartProcedureToolConfig',
             transfer_to_agent: '#/components/schemas/TransferToAgentToolConfig-Output',
             transfer_to_number: '#/components/schemas/TransferToNumberToolConfig-Output',
+            update_state: '#/components/schemas/UpdateStateToolConfig-Output',
             voicemail_detection: '#/components/schemas/VoicemailDetectionToolConfig',
           },
         },
@@ -14012,6 +14179,7 @@ const SystemToolConfigOutputSchema: z.ZodType<SystemToolConfigOutputType> = z
 
 type BuiltInToolsOutputType = {
   transfer_to_agent?: z.infer<typeof SystemToolConfigOutputSchema> | null
+  update_state?: z.infer<typeof SystemToolConfigOutputSchema> | null
   end_call?: z.infer<typeof SystemToolConfigOutputSchema> | null
   language_detection?: z.infer<typeof SystemToolConfigOutputSchema> | null
   transfer_to_number?: z.infer<typeof SystemToolConfigOutputSchema> | null
@@ -14026,6 +14194,10 @@ const BuiltInToolsOutputSchema: z.ZodType<BuiltInToolsOutputType> = z
       .union([SystemToolConfigOutputSchema, z.null().nullable()])
       .exactOptional()
       .openapi({ description: 'The transfer to agent tool' }),
+    update_state: z
+      .union([SystemToolConfigOutputSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: 'The update state tool' }),
     end_call: z
       .union([SystemToolConfigOutputSchema, z.null().nullable()])
       .exactOptional()
@@ -15272,6 +15444,7 @@ type AgentConfigAPIModelOutputType = {
 
 type BuiltInToolsWorkflowOverrideOutputType = {
   transfer_to_agent?: z.infer<typeof SystemToolConfigOutputSchema> | null
+  update_state?: z.infer<typeof SystemToolConfigOutputSchema> | null
   end_call?: z.infer<typeof SystemToolConfigOutputSchema> | null
   language_detection?: z.infer<typeof SystemToolConfigOutputSchema> | null
   transfer_to_number?: z.infer<typeof SystemToolConfigOutputSchema> | null
@@ -15287,6 +15460,10 @@ const BuiltInToolsWorkflowOverrideOutputSchema: z.ZodType<BuiltInToolsWorkflowOv
         .union([SystemToolConfigOutputSchema, z.null().nullable()])
         .exactOptional()
         .openapi({ description: 'The transfer to agent tool' }),
+      update_state: z
+        .union([SystemToolConfigOutputSchema, z.null().nullable()])
+        .exactOptional()
+        .openapi({ description: 'The update state tool' }),
       end_call: z
         .union([SystemToolConfigOutputSchema, z.null().nullable()])
         .exactOptional()
@@ -16306,6 +16483,30 @@ const TestToolResultModelSchema = z
   .openapi({ title: 'TestToolResultModel', required: [] })
   .openapi('TestToolResultModel')
 
+const UpdateStateToolSuccessModelOutputSchema = z
+  .object({
+    result_type: z
+      .literal('update_state_success')
+      .default('update_state_success')
+      .openapi({ title: 'Result Type' }),
+    status: z.literal('success').default('success').openapi({ title: 'Status' }),
+    updates: z.looseObject({}).openapi({ title: 'Updates' }),
+  })
+  .openapi({ required: ['result_type', 'status', 'updates'], title: 'UpdateStateToolSuccessModel' })
+  .openapi('UpdateStateToolSuccessModelOutput')
+
+const UpdateStateToolErrorModelOutputSchema = z
+  .object({
+    result_type: z
+      .literal('update_state_error')
+      .default('update_state_error')
+      .openapi({ title: 'Result Type' }),
+    status: z.literal('error').default('error').openapi({ title: 'Status' }),
+    error: z.string().openapi({ title: 'Error' }),
+  })
+  .openapi({ required: ['result_type', 'status', 'error'], title: 'UpdateStateToolErrorModel' })
+  .openapi('UpdateStateToolErrorModelOutput')
+
 const KnowledgeBaseRagToolStatusSchema = z
   .enum(['success', 'no_documents', 'no_results'])
   .default('success')
@@ -16512,6 +16713,8 @@ type ConversationHistoryTranscriptSystemToolResultCommonModelOutputType = {
         | z.infer<typeof PlayDTMFResultErrorModelSchema>
         | z.infer<typeof VoiceMailDetectionResultSuccessModelSchema>
         | z.infer<typeof TestToolResultModelSchema>
+        | z.infer<typeof UpdateStateToolSuccessModelOutputSchema>
+        | z.infer<typeof UpdateStateToolErrorModelOutputSchema>
         | z.infer<typeof KnowledgeBaseRagToolResultModelSchema>
         | z.infer<typeof KnowledgeBaseToolResultModelSchema>
         | z.infer<typeof StartProcedureToolResultSuccessModelSchema>
@@ -16574,6 +16777,8 @@ const ConversationHistoryTranscriptSystemToolResultCommonModelOutputSchema: z.Zo
               PlayDTMFResultErrorModelSchema,
               VoiceMailDetectionResultSuccessModelSchema,
               TestToolResultModelSchema,
+              UpdateStateToolSuccessModelOutputSchema,
+              UpdateStateToolErrorModelOutputSchema,
               KnowledgeBaseRagToolResultModelSchema,
               KnowledgeBaseToolResultModelSchema,
               StartProcedureToolResultSuccessModelSchema,
@@ -16615,6 +16820,8 @@ const ConversationHistoryTranscriptSystemToolResultCommonModelOutputSchema: z.Zo
                     '#/components/schemas/TransferToNumberResultSipSuccessModel',
                   transfer_to_number_twilio_success:
                     '#/components/schemas/TransferToNumberResultTwilioSuccessModel',
+                  update_state_error: '#/components/schemas/UpdateStateToolErrorModel-Output',
+                  update_state_success: '#/components/schemas/UpdateStateToolSuccessModel-Output',
                   voicemail_detection_success:
                     '#/components/schemas/VoiceMailDetectionResultSuccessModel',
                 },
@@ -18613,23 +18820,6 @@ const WorkflowToolNodeModelOutputSchema = z
   })
   .openapi('WorkflowToolNodeModelOutput')
 
-const StateUpdateOutputSchema = z
-  .object({
-    type: z.literal('dynamic_variable').default('dynamic_variable').openapi({ title: 'Type' }),
-    variable_name: z.string().openapi({ title: 'Variable Name' }),
-    expression: ASTNodeOutputSchema,
-    required: z
-      .boolean()
-      .default(true)
-      .openapi({
-        title: 'Required',
-        description:
-          'When false, the LLM may omit the values this update relies on. The update is then skipped, leaving the existing state untouched.',
-      }),
-  })
-  .openapi({ required: ['type', 'variable_name', 'expression', 'required'], title: 'StateUpdate' })
-  .openapi('StateUpdateOutput')
-
 const WorkflowUpdateStateNodeModelOutputSchema = z
   .object({
     type: z.literal('update_state').default('update_state').openapi({ title: 'Type' }),
@@ -19353,6 +19543,32 @@ const TransferToAgentToolResultSuccessModelInputSchema = z
   })
   .openapi('TransferToAgentToolResultSuccessModelInput')
 
+const UpdateStateToolSuccessModelInputSchema = z
+  .object({
+    result_type: z
+      .literal('update_state_success')
+      .default('update_state_success')
+      .exactOptional()
+      .openapi({ title: 'Result Type' }),
+    status: z.literal('success').default('success').exactOptional().openapi({ title: 'Status' }),
+    updates: z.looseObject({}).exactOptional().openapi({ title: 'Updates' }),
+  })
+  .openapi({ title: 'UpdateStateToolSuccessModel', required: [] })
+  .openapi('UpdateStateToolSuccessModelInput')
+
+const UpdateStateToolErrorModelInputSchema = z
+  .object({
+    result_type: z
+      .literal('update_state_error')
+      .default('update_state_error')
+      .exactOptional()
+      .openapi({ title: 'Result Type' }),
+    status: z.literal('error').default('error').exactOptional().openapi({ title: 'Status' }),
+    error: z.string().openapi({ title: 'Error' }),
+  })
+  .openapi({ required: ['error'], title: 'UpdateStateToolErrorModel' })
+  .openapi('UpdateStateToolErrorModelInput')
+
 type ConversationHistoryTranscriptSystemToolResultCommonModelInputType = {
   request_id: string
   tool_name: string
@@ -19382,6 +19598,8 @@ type ConversationHistoryTranscriptSystemToolResultCommonModelInputType = {
         | z.infer<typeof PlayDTMFResultErrorModelSchema>
         | z.infer<typeof VoiceMailDetectionResultSuccessModelSchema>
         | z.infer<typeof TestToolResultModelSchema>
+        | z.infer<typeof UpdateStateToolSuccessModelInputSchema>
+        | z.infer<typeof UpdateStateToolErrorModelInputSchema>
         | z.infer<typeof KnowledgeBaseRagToolResultModelSchema>
         | z.infer<typeof KnowledgeBaseToolResultModelSchema>
         | z.infer<typeof StartProcedureToolResultSuccessModelSchema>
@@ -19444,6 +19662,8 @@ const ConversationHistoryTranscriptSystemToolResultCommonModelInputSchema: z.Zod
               PlayDTMFResultErrorModelSchema,
               VoiceMailDetectionResultSuccessModelSchema,
               TestToolResultModelSchema,
+              UpdateStateToolSuccessModelInputSchema,
+              UpdateStateToolErrorModelInputSchema,
               KnowledgeBaseRagToolResultModelSchema,
               KnowledgeBaseToolResultModelSchema,
               StartProcedureToolResultSuccessModelSchema,
@@ -19485,6 +19705,8 @@ const ConversationHistoryTranscriptSystemToolResultCommonModelInputSchema: z.Zod
                     '#/components/schemas/TransferToNumberResultSipSuccessModel',
                   transfer_to_number_twilio_success:
                     '#/components/schemas/TransferToNumberResultTwilioSuccessModel',
+                  update_state_error: '#/components/schemas/UpdateStateToolErrorModel-Input',
+                  update_state_success: '#/components/schemas/UpdateStateToolSuccessModel-Input',
                   voicemail_detection_success:
                     '#/components/schemas/VoiceMailDetectionResultSuccessModel',
                 },
@@ -20459,7 +20681,7 @@ const TTSConversationalConfigOutputSchema = z
       }),
     expressive_mode: z
       .boolean()
-      .default(true)
+      .default(false)
       .exactOptional()
       .openapi({
         title: 'Expressive Mode',
@@ -21425,6 +21647,12 @@ const WidgetConfigOutputSchema = z
       .openapi({
         title: 'Dismissible',
         description: 'Whether the widget can be dismissed by the user',
+      }),
+    start_collapsed: WidgetStartCollapsedSchema.default('never')
+      .exactOptional()
+      .openapi({
+        description:
+          "Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always",
       }),
     show_agent_status: z
       .boolean()
@@ -29774,7 +30002,7 @@ const TemplateArrayOutputSchema: z.ZodType<TemplateArrayOutputType> & z.core.$Zo
             .openapi({
               title: 'Content',
               description:
-                "The first elements of the list, in order, each following the shape of the schema's `items`. Present only when `status` is `completed`. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.",
+                "The first elements of the list, in order, each following the shape of the schema's `items`. Present once the list exists, possibly before `status` is `completed`; its length and element ids never change after. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.",
             }),
           next_cursor: z
             .union([z.string(), z.null().nullable()])
@@ -29782,7 +30010,7 @@ const TemplateArrayOutputSchema: z.ZodType<TemplateArrayOutputType> & z.core.$Zo
             .openapi({
               title: 'Next Cursor',
               description:
-                'Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the output completes. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.',
+                'Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the list exists. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.',
             }),
           has_more: z
             .boolean()
@@ -29796,7 +30024,7 @@ const TemplateArrayOutputSchema: z.ZodType<TemplateArrayOutputType> & z.core.$Zo
           required: ['id', 'status', 'type', 'has_more'],
           title: 'TemplateArrayOutput',
           description:
-            'An `array` output, delivered as `content` once completed: one output per\nelement, each an output in its own right with its own `status`. A list can\nbe arbitrarily long, so `content` is its first page; when `has_more` is\ntrue, `next_cursor` leads to the rest.',
+            "An `array` output, delivered as `content` once the list exists: one output\nper element, each an output in its own right with its own `status`, and\nthe array's `status` the roll-up of theirs. A list can\nbe arbitrarily long, so `content` is its first page; when `has_more` is\ntrue, `next_cursor` leads to the rest.",
         }),
     )
     .openapi('TemplateArrayOutput')
@@ -30659,6 +30887,20 @@ const AddChapterResponseModelSchema = z
   .openapi({ required: ['chapter'], title: 'AddChapterResponseModel' })
   .openapi('AddChapterResponseModel')
 
+const AddIssueCommentRequestModelSchema = z
+  .object({
+    comment: z
+      .string()
+      .min(1)
+      .max(10000)
+      .openapi({
+        title: 'Comment',
+        description: 'A comment discussing how to resolve the agent issue.',
+      }),
+  })
+  .openapi({ required: ['comment'], title: 'AddIssueCommentRequestModel' })
+  .openapi('AddIssueCommentRequestModel')
+
 const KnowledgeBaseFolderPathSegmentSummaryResponseModelSchema = z
   .object({ id: z.string().openapi({ title: 'Id' }) })
   .openapi({ required: ['id'], title: 'KnowledgeBaseFolderPathSegmentSummaryResponseModel' })
@@ -31026,20 +31268,6 @@ const AddPronunciationDictionaryResponseModelSchema = z
     },
   })
   .openapi('AddPronunciationDictionaryResponseModel')
-
-const AddTicketCommentRequestModelSchema = z
-  .object({
-    comment: z
-      .string()
-      .min(1)
-      .max(10000)
-      .openapi({
-        title: 'Comment',
-        description: 'A comment discussing how to resolve the agent issue.',
-      }),
-  })
-  .openapi({ required: ['comment'], title: 'AddTicketCommentRequestModel' })
-  .openapi('AddTicketCommentRequestModel')
 
 const AddTurnCommentRequestModelSchema = z
   .object({
@@ -31773,209 +32001,6 @@ const AgentChatResponsePartClientEventSchema = z
   .openapi({ required: ['text_response_part'], title: 'AgentChatResponsePartClientEvent' })
   .openapi('AgentChatResponsePartClientEvent')
 
-const AgentConversationTicketPrioritySchema = z
-  .enum(['low', 'medium', 'high', 'urgent'])
-  .openapi({ title: 'AgentConversationTicketPriority' })
-  .openapi('AgentConversationTicketPriority')
-
-const TicketCommentResponseModelSchema = z
-  .object({
-    comment: z.string().openapi({ title: 'Comment' }),
-    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
-    owner_user_id: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Owner User Id' }),
-  })
-  .openapi({
-    required: ['comment', 'created_at_unix_secs', 'owner_user_id'],
-    title: 'TicketCommentResponseModel',
-  })
-  .openapi('TicketCommentResponseModel')
-
-const TurnCommentResponseModelSchema = z
-  .object({
-    turn_index: z.int().openapi({ title: 'Turn Index' }),
-    comment: z.string().openapi({ title: 'Comment' }),
-    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
-    owner_user_id: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Owner User Id' }),
-  })
-  .openapi({
-    required: ['turn_index', 'comment', 'created_at_unix_secs', 'owner_user_id'],
-    title: 'TurnCommentResponseModel',
-  })
-  .openapi('TurnCommentResponseModel')
-
-const AgentConversationTicketStatusSchema = z
-  .enum(['open', 'in_progress', 'resolved', 'cancelled', 'merged'])
-  .openapi({ title: 'AgentConversationTicketStatus' })
-  .openapi('AgentConversationTicketStatus')
-
-const TicketPriorityChangeResponseModelSchema = z
-  .object({
-    priority: z.union([AgentConversationTicketPrioritySchema, z.null().nullable()]),
-    changed_by_user_id: z.string().openapi({ title: 'Changed By User Id' }),
-    changed_at_unix_secs: z.int().openapi({ title: 'Changed At Unix Secs' }),
-  })
-  .openapi({
-    required: ['priority', 'changed_by_user_id', 'changed_at_unix_secs'],
-    title: 'TicketPriorityChangeResponseModel',
-  })
-  .openapi('TicketPriorityChangeResponseModel')
-
-const TicketStatusChangeResponseModelSchema = z
-  .object({
-    status: AgentConversationTicketStatusSchema,
-    changed_by_user_id: z
-      .union([z.string(), z.null().nullable()])
-      .openapi({ title: 'Changed By User Id' }),
-    changed_at_unix_secs: z.int().openapi({ title: 'Changed At Unix Secs' }),
-  })
-  .openapi({
-    required: ['status', 'changed_by_user_id', 'changed_at_unix_secs'],
-    title: 'TicketStatusChangeResponseModel',
-  })
-  .openapi('TicketStatusChangeResponseModel')
-
-const AgentConversationTicketSourceSchema = z
-  .enum(['qa', 'agent', 'manual'])
-  .openapi({ title: 'AgentConversationTicketSource' })
-  .openapi('AgentConversationTicketSource')
-
-const TicketSearchMatchFieldSchema = z
-  .enum(['title', 'description', 'comment', 'turn_comment'])
-  .openapi({ title: 'TicketSearchMatchField' })
-  .openapi('TicketSearchMatchField')
-
-const TicketSearchMatchResponseModelSchema = z
-  .object({
-    field: TicketSearchMatchFieldSchema.openapi({
-      description: "Which of the agent issue's texts matched.",
-    }),
-    snippet: z
-      .string()
-      .openapi({
-        title: 'Snippet',
-        description:
-          'Whitespace-collapsed excerpt around the match, with an ellipsis where it was cut.',
-      }),
-    highlight_start: z
-      .int()
-      .openapi({ title: 'Highlight Start', description: 'Offset of the match in `snippet`.' }),
-    highlight_end: z
-      .int()
-      .openapi({
-        title: 'Highlight End',
-        description: 'Exclusive end offset of the match in `snippet`.',
-      }),
-    turn_index: z
-      .union([z.int(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Turn Index',
-        description: "The commented turn, set when `field` is 'turn_comment'.",
-      }),
-  })
-  .openapi({
-    required: ['field', 'snippet', 'highlight_start', 'highlight_end'],
-    title: 'TicketSearchMatchResponseModel',
-  })
-  .openapi('TicketSearchMatchResponseModel')
-
-const AgentConversationTicketResponseModelSchema = z
-  .object({
-    agentqa_ticket_id: z.string().openapi({ title: 'Agentqa Ticket Id' }),
-    workspace_id: z.string().openapi({ title: 'Workspace Id' }),
-    owner_user_id: z.string().openapi({ title: 'Owner User Id' }),
-    agent_id: z.string().openapi({ title: 'Agent Id' }),
-    needs_clustering: z.boolean().openapi({ title: 'Needs Clustering' }),
-    title: z
-      .union([z.string(), z.null().nullable()])
-      .openapi({
-        title: 'Title',
-        description:
-          'One-line headline for the agent issue. None only on issues created before titles existed.',
-      }),
-    issue_type: z
-      .null()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        title: 'Issue Type',
-        description: 'Always null. Issue types are labels, written as `issue_type:<value>`.',
-        deprecated: true,
-      }),
-    labels: z.array(z.string()).openapi({ title: 'Labels' }),
-    conversation_ids: z.array(z.string()).openapi({ title: 'Conversation Ids' }),
-    first_seen_unix_secs: z
-      .union([z.int(), z.null().nullable()])
-      .openapi({ title: 'First Seen Unix Secs' }),
-    last_seen_unix_secs: z
-      .union([z.int(), z.null().nullable()])
-      .openapi({ title: 'Last Seen Unix Secs' }),
-    qa_comment: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Qa Comment' }),
-    ticket_comments: z
-      .array(TicketCommentResponseModelSchema)
-      .openapi({ title: 'Ticket Comments' }),
-    turn_comments: z.array(TurnCommentResponseModelSchema).openapi({ title: 'Turn Comments' }),
-    status: AgentConversationTicketStatusSchema,
-    priority: z.union([AgentConversationTicketPrioritySchema, z.null().nullable()]),
-    priority_changes: z
-      .array(TicketPriorityChangeResponseModelSchema)
-      .openapi({ title: 'Priority Changes' }),
-    status_changes: z
-      .array(TicketStatusChangeResponseModelSchema)
-      .openapi({ title: 'Status Changes' }),
-    merged_into_ticket_id: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Merged Into Ticket Id',
-        description: "The agent issue this one was merged into, set while its status is 'merged'.",
-      }),
-    source: AgentConversationTicketSourceSchema,
-    assignee_user_id: z
-      .union([z.string(), z.null().nullable()])
-      .openapi({ title: 'Assignee User Id' }),
-    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
-    updated_at_unix_secs: z.int().openapi({ title: 'Updated At Unix Secs' }),
-    search_match: z
-      .union([TicketSearchMatchResponseModelSchema, z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        description: "Where the list's `search` query matched. Set only on searched lists.",
-      }),
-  })
-  .openapi({
-    required: [
-      'agentqa_ticket_id',
-      'workspace_id',
-      'owner_user_id',
-      'agent_id',
-      'needs_clustering',
-      'title',
-      'labels',
-      'conversation_ids',
-      'first_seen_unix_secs',
-      'last_seen_unix_secs',
-      'qa_comment',
-      'ticket_comments',
-      'turn_comments',
-      'status',
-      'priority',
-      'priority_changes',
-      'status_changes',
-      'source',
-      'assignee_user_id',
-      'created_at_unix_secs',
-      'updated_at_unix_secs',
-    ],
-    title: 'AgentConversationTicketResponseModel',
-  })
-  .openapi('AgentConversationTicketResponseModel')
-
-const AgentConversationTicketSortBySchema = z
-  .enum(['created_at', 'priority', 'last_reported'])
-  .openapi({ title: 'AgentConversationTicketSortBy' })
-  .openapi('AgentConversationTicketSortBy')
-
 const AgentDeploymentSourceSchema = z
   .enum(['manual', 'branch_merge', 'duplicate'])
   .openapi({ title: 'AgentDeploymentSource' })
@@ -32088,6 +32113,236 @@ const AgentDeploymentResponseSchema = z
   })
   .openapi({ title: 'AgentDeploymentResponse', required: [] })
   .openapi('AgentDeploymentResponse')
+
+const AgentIssuePrioritySchema = z
+  .enum(['low', 'medium', 'high', 'urgent'])
+  .openapi({ title: 'AgentIssuePriority' })
+  .openapi('AgentIssuePriority')
+
+const IssueCommentResponseModelSchema = z
+  .object({
+    comment: z.string().openapi({ title: 'Comment' }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    owner_user_id: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Owner User Id' }),
+  })
+  .openapi({
+    required: ['comment', 'created_at_unix_secs', 'owner_user_id'],
+    title: 'IssueCommentResponseModel',
+  })
+  .openapi('IssueCommentResponseModel')
+
+const TurnCommentResponseModelSchema = z
+  .object({
+    turn_index: z.int().openapi({ title: 'Turn Index' }),
+    comment: z.string().openapi({ title: 'Comment' }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    owner_user_id: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Owner User Id' }),
+  })
+  .openapi({
+    required: ['turn_index', 'comment', 'created_at_unix_secs', 'owner_user_id'],
+    title: 'TurnCommentResponseModel',
+  })
+  .openapi('TurnCommentResponseModel')
+
+const AgentIssueStatusSchema = z
+  .enum(['open', 'in_progress', 'resolved', 'cancelled', 'merged'])
+  .openapi({ title: 'AgentIssueStatus' })
+  .openapi('AgentIssueStatus')
+
+const IssuePriorityChangeResponseModelSchema = z
+  .object({
+    priority: z.union([AgentIssuePrioritySchema, z.null().nullable()]),
+    changed_by_user_id: z.string().openapi({ title: 'Changed By User Id' }),
+    changed_at_unix_secs: z.int().openapi({ title: 'Changed At Unix Secs' }),
+  })
+  .openapi({
+    required: ['priority', 'changed_by_user_id', 'changed_at_unix_secs'],
+    title: 'IssuePriorityChangeResponseModel',
+  })
+  .openapi('IssuePriorityChangeResponseModel')
+
+const IssueStatusChangeResponseModelSchema = z
+  .object({
+    status: AgentIssueStatusSchema,
+    changed_by_user_id: z
+      .union([z.string(), z.null().nullable()])
+      .openapi({ title: 'Changed By User Id' }),
+    changed_at_unix_secs: z.int().openapi({ title: 'Changed At Unix Secs' }),
+  })
+  .openapi({
+    required: ['status', 'changed_by_user_id', 'changed_at_unix_secs'],
+    title: 'IssueStatusChangeResponseModel',
+  })
+  .openapi('IssueStatusChangeResponseModel')
+
+const AgentIssueSourceSchema = z
+  .enum(['qa', 'agent', 'manual'])
+  .openapi({ title: 'AgentIssueSource' })
+  .openapi('AgentIssueSource')
+
+const IssueSearchMatchFieldSchema = z
+  .enum(['title', 'description', 'comment', 'turn_comment'])
+  .openapi({ title: 'IssueSearchMatchField' })
+  .openapi('IssueSearchMatchField')
+
+const IssueSearchMatchResponseModelSchema = z
+  .object({
+    field: IssueSearchMatchFieldSchema.openapi({
+      description: "Which of the agent issue's texts matched.",
+    }),
+    snippet: z
+      .string()
+      .openapi({
+        title: 'Snippet',
+        description:
+          'Whitespace-collapsed excerpt around the match, with an ellipsis where it was cut.',
+      }),
+    highlight_start: z
+      .int()
+      .openapi({ title: 'Highlight Start', description: 'Offset of the match in `snippet`.' }),
+    highlight_end: z
+      .int()
+      .openapi({
+        title: 'Highlight End',
+        description: 'Exclusive end offset of the match in `snippet`.',
+      }),
+    turn_index: z
+      .union([z.int(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Turn Index',
+        description: "The commented turn, set when `field` is 'turn_comment'.",
+      }),
+  })
+  .openapi({
+    required: ['field', 'snippet', 'highlight_start', 'highlight_end'],
+    title: 'IssueSearchMatchResponseModel',
+  })
+  .openapi('IssueSearchMatchResponseModel')
+
+const AgentIssueResponseModelSchema = z
+  .object({
+    issue_id: z.string().openapi({ title: 'Issue Id' }),
+    agentqa_ticket_id: z
+      .string()
+      .openapi({
+        title: 'Agentqa Ticket Id',
+        description: 'Deprecated: use `issue_id`.',
+        deprecated: true,
+      }),
+    workspace_id: z.string().openapi({ title: 'Workspace Id' }),
+    owner_user_id: z.string().openapi({ title: 'Owner User Id' }),
+    agent_id: z.string().openapi({ title: 'Agent Id' }),
+    needs_clustering: z.boolean().openapi({ title: 'Needs Clustering' }),
+    title: z
+      .union([z.string(), z.null().nullable()])
+      .openapi({
+        title: 'Title',
+        description:
+          'One-line headline for the agent issue. None only on issues created before titles existed.',
+      }),
+    issue_type: z
+      .null()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        title: 'Issue Type',
+        description: 'Always null. Issue types are labels, written as `issue_type:<value>`.',
+        deprecated: true,
+      }),
+    labels: z.array(z.string()).openapi({ title: 'Labels' }),
+    conversation_ids: z.array(z.string()).openapi({ title: 'Conversation Ids' }),
+    first_seen_unix_secs: z
+      .union([z.int(), z.null().nullable()])
+      .openapi({ title: 'First Seen Unix Secs' }),
+    last_seen_unix_secs: z
+      .union([z.int(), z.null().nullable()])
+      .openapi({ title: 'Last Seen Unix Secs' }),
+    qa_comment: z.union([z.string(), z.null().nullable()]).openapi({ title: 'Qa Comment' }),
+    comments: z
+      .array(IssueCommentResponseModelSchema)
+      .openapi({
+        title: 'Comments',
+        description: 'Discussion of how to resolve the agent issue, oldest first.',
+      }),
+    ticket_comments: z
+      .array(IssueCommentResponseModelSchema)
+      .openapi({
+        title: 'Ticket Comments',
+        description: 'Deprecated: use `comments`.',
+        deprecated: true,
+      }),
+    turn_comments: z.array(TurnCommentResponseModelSchema).openapi({ title: 'Turn Comments' }),
+    status: AgentIssueStatusSchema,
+    priority: z.union([AgentIssuePrioritySchema, z.null().nullable()]),
+    priority_changes: z
+      .array(IssuePriorityChangeResponseModelSchema)
+      .openapi({ title: 'Priority Changes' }),
+    status_changes: z
+      .array(IssueStatusChangeResponseModelSchema)
+      .openapi({ title: 'Status Changes' }),
+    merged_into_issue_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Merged Into Issue Id',
+        description: "The agent issue this one was merged into, set while its status is 'merged'.",
+      }),
+    merged_into_ticket_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Merged Into Ticket Id',
+        description: 'Deprecated: use `merged_into_issue_id`.',
+        deprecated: true,
+      }),
+    source: AgentIssueSourceSchema,
+    assignee_user_id: z
+      .union([z.string(), z.null().nullable()])
+      .openapi({ title: 'Assignee User Id' }),
+    created_at_unix_secs: z.int().openapi({ title: 'Created At Unix Secs' }),
+    updated_at_unix_secs: z.int().openapi({ title: 'Updated At Unix Secs' }),
+    search_match: z
+      .union([IssueSearchMatchResponseModelSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description: "Where the list's `search` query matched. Set only on searched lists.",
+      }),
+  })
+  .openapi({
+    required: [
+      'issue_id',
+      'agentqa_ticket_id',
+      'workspace_id',
+      'owner_user_id',
+      'agent_id',
+      'needs_clustering',
+      'title',
+      'labels',
+      'conversation_ids',
+      'first_seen_unix_secs',
+      'last_seen_unix_secs',
+      'qa_comment',
+      'comments',
+      'ticket_comments',
+      'turn_comments',
+      'status',
+      'priority',
+      'priority_changes',
+      'status_changes',
+      'source',
+      'assignee_user_id',
+      'created_at_unix_secs',
+      'updated_at_unix_secs',
+    ],
+    title: 'AgentIssueResponseModel',
+  })
+  .openapi('AgentIssueResponseModel')
+
+const AgentIssueSortBySchema = z
+  .enum(['created_at', 'priority', 'last_reported'])
+  .openapi({ title: 'AgentIssueSortBy' })
+  .openapi('AgentIssueSortBy')
 
 const ContentFormatSchema = z
   .enum(['html', 'markdown'])
@@ -32643,6 +32898,29 @@ const AgentResponseClientEventSchema = z
   .openapi({ required: ['agent_response_event'], title: 'AgentResponseClientEvent' })
   .openapi('AgentResponseClientEvent')
 
+const AgentResponseMetadataClientEventDataSchema = z
+  .object({
+    metadata: z.looseObject({}).openapi({ title: 'Metadata' }),
+    event_id: z.int().openapi({ title: 'Event Id' }),
+  })
+  .openapi({ required: ['metadata', 'event_id'], title: 'AgentResponseMetadataClientEventData' })
+  .openapi('AgentResponseMetadataClientEventData')
+
+const AgentResponseMetadataStreamedEventSchema = z
+  .object({
+    agent_response_metadata_event: AgentResponseMetadataClientEventDataSchema,
+    type: z
+      .literal('agent_response_metadata')
+      .default('agent_response_metadata')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+  })
+  .openapi({
+    required: ['agent_response_metadata_event'],
+    title: 'AgentResponseMetadataStreamedEvent',
+  })
+  .openapi('AgentResponseMetadataStreamedEvent')
+
 const StrippedStrSchema = z.string().openapi('StrippedStr')
 
 const RulePrioritySchema = z
@@ -32902,6 +33180,52 @@ const AgentToolResponseClientEventDataSchema = z
     title: 'AgentToolResponseClientEventData',
   })
   .openapi('AgentToolResponseClientEventData')
+
+const AgentToolResponseFullPayloadClientEventDataSchema = z
+  .object({
+    tool_name: z.string().openapi({ title: 'Tool Name' }),
+    tool_call_id: z.string().openapi({ title: 'Tool Call Id' }),
+    tool_type: z.string().openapi({ title: 'Tool Type' }),
+    is_error: z.boolean().openapi({ title: 'Is Error' }),
+    is_blocked: z.boolean().default(false).exactOptional().openapi({ title: 'Is Blocked' }),
+    event_id: z.int().openapi({ title: 'Event Id' }),
+    is_called: z.boolean().openapi({ title: 'Is Called' }),
+    full_tool_result: z.string().openapi({ title: 'Full Tool Result' }),
+    truncated: z.boolean().default(false).exactOptional().openapi({ title: 'Truncated' }),
+    status: AgentToolResponseStatusSchema.openapi({
+      description: 'Tool call status derived from execution flags.',
+      readOnly: true,
+    }),
+  })
+  .openapi({
+    required: [
+      'tool_name',
+      'tool_call_id',
+      'tool_type',
+      'is_error',
+      'event_id',
+      'is_called',
+      'full_tool_result',
+      'status',
+    ],
+    title: 'AgentToolResponseFullPayloadClientEventData',
+  })
+  .openapi('AgentToolResponseFullPayloadClientEventData')
+
+const AgentToolResponseFullPayloadStreamedEventSchema = z
+  .object({
+    agent_tool_response_full_payload: AgentToolResponseFullPayloadClientEventDataSchema,
+    type: z
+      .literal('agent_tool_response_full_payload')
+      .default('agent_tool_response_full_payload')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+  })
+  .openapi({
+    required: ['agent_tool_response_full_payload'],
+    title: 'AgentToolResponseFullPayloadStreamedEvent',
+  })
+  .openapi('AgentToolResponseFullPayloadStreamedEvent')
 
 const AgentToolResponseStreamedEventSchema = z
   .object({
@@ -33331,6 +33655,29 @@ const AnalysisTypeSchema = z
   .enum(['evaluation_criteria', 'data_collection'])
   .openapi({ title: 'AnalysisType' })
   .openapi('AnalysisType')
+
+const AnnotationsSchema = z
+  .object({
+    audience: z
+      .union([z.array(z.enum(['user', 'assistant'])), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Audience' }),
+    priority: z
+      .union([z.number().min(0).max(1), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Priority' }),
+    lastModified: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Lastmodified' }),
+  })
+  .openapi({
+    title: 'Annotations',
+    description:
+      'Optional annotations the client can use to inform how objects are used or displayed.',
+    required: [],
+  })
+  .openapi('Annotations')
 
 const DependentAvailableToolIdentifierSchema = z
   .object({
@@ -33780,6 +34127,24 @@ const AttentionResolutionRequestSchema = z
   })
   .openapi({ required: ['resolution'], title: 'AttentionResolutionRequest' })
   .openapi('AttentionResolutionRequest')
+
+const AudioContentSchema = z
+  .object({
+    type: z.literal('audio').default('audio').exactOptional().openapi({ title: 'Type' }),
+    data: z.string().openapi({ title: 'Data' }),
+    mimeType: z.string().openapi({ title: 'Mimetype' }),
+    annotations: z.union([AnnotationsSchema, z.null().nullable()]).exactOptional(),
+    _meta: z
+      .union([z.looseObject({}), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Meta' }),
+  })
+  .openapi({
+    required: ['data', 'mimeType'],
+    title: 'AudioContent',
+    description: 'Audio provided to or from an LLM.',
+  })
+  .openapi('AudioContent')
 
 const AudioEffectsBackgroundNoiseResponseModelSchema = z
   .object({
@@ -34744,6 +35109,26 @@ const BillingPeriodSchema = z
   .enum(['monthly_period', '3_month_period', '6_month_period', 'annual_period'])
   .openapi({ title: 'BillingPeriod' })
   .openapi('BillingPeriod')
+
+const BlobResourceContentsSchema = z
+  .object({
+    uri: z.string().openapi({ title: 'Uri' }),
+    mimeType: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Mimetype' }),
+    _meta: z
+      .union([z.looseObject({}), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Meta' }),
+    blob: z.string().openapi({ title: 'Blob' }),
+  })
+  .openapi({
+    required: ['uri', 'blob'],
+    title: 'BlobResourceContents',
+    description: 'Binary contents of a resource.',
+  })
+  .openapi('BlobResourceContents')
 
 const BodyAddALanguageToTheResourceV1DubbingResourceDubbingIdLanguagePostSchema = z
   .object({
@@ -36264,13 +36649,21 @@ const BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPostSchema = z
         title: 'Requested Reviewer User Ids',
         description: 'User IDs to request a review from.',
       }),
+    issue_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Issue Id',
+        description:
+          'Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.',
+      }),
     triage_ticket_id: z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({
         title: 'Triage Ticket Id',
-        description:
-          'Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.',
+        description: 'Deprecated: use `issue_id`.',
+        deprecated: true,
       }),
   })
   .openapi({
@@ -37772,6 +38165,15 @@ const BodyHandleAnOutboundCallViaSIPTrunkV1ConvaiSipTrunkOutboundCallPostSchema 
       ringing_timeout_secs: 60,
       twilio_call_recording_enabled: false,
     }).exactOptional(),
+    async: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Async',
+        description:
+          'Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.',
+      }),
   })
   .openapi({
     required: ['agent_id', 'agent_phone_number_id', 'to_number'],
@@ -38235,6 +38637,17 @@ const BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePostSc
     required: [],
   })
   .openapi('BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost')
+
+const BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePostSchema =
+  z
+    .looseObject({})
+    .openapi({
+      title:
+        'Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post',
+    })
+    .openapi(
+      'BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost',
+    )
 
 const BodyRegisterATwilioCallAndReturnTwiMLV1ConvaiTwilioRegisterCallPostSchema = z
   .object({
@@ -41420,6 +41833,24 @@ const BodySmbCancelTeamInviteSchema = z
   .openapi({ required: ['email'], title: 'Body_smb_cancel_team_invite' })
   .openapi('BodySmbCancelTeamInvite')
 
+const BodySmbResellerResendWorkspaceInviteSchema = z
+  .object({
+    email: z
+      .string()
+      .openapi({ title: 'Email', description: 'Email address the invite was sent to.' }),
+  })
+  .openapi({ required: ['email'], title: 'Body_smb_reseller_resend_workspace_invite' })
+  .openapi('BodySmbResellerResendWorkspaceInvite')
+
+const BodySmbResellerRevokeWorkspaceInviteSchema = z
+  .object({
+    email: z
+      .string()
+      .openapi({ title: 'Email', description: 'Email address the invite was sent to.' }),
+  })
+  .openapi({ required: ['email'], title: 'Body_smb_reseller_revoke_workspace_invite' })
+  .openapi('BodySmbResellerRevokeWorkspaceInvite')
+
 const BodySmbUpdateTeamMemberRoleSchema = z
   .object({
     role: z
@@ -42253,6 +42684,118 @@ const BreakdownTypesSchema = z
       'How to break down the information. Cannot be "user" or "api_key" if include_workspace_metrics is False.',
   })
   .openapi('BreakdownTypes')
+
+const BulkOperationCountsSchema = z
+  .object({
+    total: z.int().openapi({ title: 'Total' }),
+    succeeded: z.int().openapi({ title: 'Succeeded' }),
+    failed: z.int().openapi({ title: 'Failed' }),
+    pending: z.int().openapi({ title: 'Pending' }),
+  })
+  .openapi({ required: ['total', 'succeeded', 'failed', 'pending'], title: 'BulkOperationCounts' })
+  .openapi('BulkOperationCounts')
+
+const BulkOperationErrorSchema = z
+  .object({
+    code: z.string().openapi({ title: 'Code' }),
+    message: z.string().openapi({ title: 'Message' }),
+  })
+  .openapi({ required: ['code', 'message'], title: 'BulkOperationError' })
+  .openapi('BulkOperationError')
+
+const BulkOperationStatusSchema = z
+  .enum(['pending', 'running', 'completed', 'completed_with_errors', 'failed'])
+  .openapi({ title: 'BulkOperationStatus' })
+  .openapi('BulkOperationStatus')
+
+const BulkRowStatusSchema = z
+  .enum(['pending', 'running', 'succeeded', 'failed'])
+  .openapi({ title: 'BulkRowStatus' })
+  .openapi('BulkRowStatus')
+
+const BulkOperationRowResponseSchema = z
+  .object({
+    row: z.int().openapi({ title: 'Row' }),
+    status: BulkRowStatusSchema,
+    workspace_id: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Workspace Id' }),
+    error: z.union([BulkOperationErrorSchema, z.null().nullable()]).exactOptional(),
+    result: z
+      .union([z.looseObject({}), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Result' }),
+  })
+  .openapi({ required: ['row', 'status'], title: 'BulkOperationRowResponse' })
+  .openapi('BulkOperationRowResponse')
+
+const BulkOperationResponseSchema = z
+  .object({
+    batch_id: z.string().openapi({ title: 'Batch Id' }),
+    operation: z.string().openapi({ title: 'Operation' }),
+    status: BulkOperationStatusSchema,
+    error: z
+      .union([BulkOperationErrorSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: 'Why the whole batch failed, if it did.' }),
+    counts: BulkOperationCountsSchema,
+    created_at_unix: z.int().openapi({ title: 'Created At Unix' }),
+    updated_at_unix: z.int().openapi({ title: 'Updated At Unix' }),
+    completed_at_unix: z
+      .union([z.int(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Completed At Unix' }),
+    rows: z.array(BulkOperationRowResponseSchema).openapi({ title: 'Rows' }),
+  })
+  .openapi({
+    required: [
+      'batch_id',
+      'operation',
+      'status',
+      'counts',
+      'created_at_unix',
+      'updated_at_unix',
+      'rows',
+    ],
+    title: 'BulkOperationResponse',
+  })
+  .openapi('BulkOperationResponse')
+
+const BulkOperationSummarySchema = z
+  .object({
+    batch_id: z.string().openapi({ title: 'Batch Id' }),
+    operation: z.string().openapi({ title: 'Operation' }),
+    status: BulkOperationStatusSchema,
+    error: z
+      .union([BulkOperationErrorSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({ description: 'Why the whole batch failed, if it did.' }),
+    counts: BulkOperationCountsSchema,
+    created_at_unix: z.int().openapi({ title: 'Created At Unix' }),
+    updated_at_unix: z.int().openapi({ title: 'Updated At Unix' }),
+    completed_at_unix: z
+      .union([z.int(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Completed At Unix' }),
+  })
+  .openapi({
+    required: ['batch_id', 'operation', 'status', 'counts', 'created_at_unix', 'updated_at_unix'],
+    title: 'BulkOperationSummary',
+  })
+  .openapi('BulkOperationSummary')
+
+const BulkOperationsResponseSchema = z
+  .object({
+    bulk_operations: z.array(BulkOperationSummarySchema).openapi({ title: 'Bulk Operations' }),
+    next_cursor: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Next Cursor' }),
+    has_more: z.boolean().default(false).exactOptional().openapi({ title: 'Has More' }),
+  })
+  .openapi({ required: ['bulk_operations'], title: 'BulkOperationsResponse' })
+  .openapi('BulkOperationsResponse')
 
 const WebhookTargetAllSchema = z
   .object({
@@ -43861,6 +44404,40 @@ const ClientToolCallRequiredActionSchema = z
   })
   .openapi('ClientToolCallRequiredAction')
 
+const FileIdSourceSchema = z
+  .strictObject({
+    type: z.literal('file_id').openapi({ title: 'Type' }),
+    file_id: z
+      .string()
+      .min(1)
+      .openapi({
+        title: 'File Id',
+        description:
+          'The ID that `POST /v1/convai/conversations/{conversation_id}/files` returned for this conversation.',
+      }),
+  })
+  .openapi({ required: ['type', 'file_id'], title: 'FileIdSource' })
+  .openapi('FileIdSource')
+
+const FileContentPartSchema = z
+  .strictObject({
+    type: z.literal('file').openapi({ title: 'Type' }),
+    source: z
+      .discriminatedUnion('type', [Base64FileSourceSchema, FileIdSourceSchema])
+      .openapi({
+        title: 'Source',
+        discriminator: {
+          propertyName: 'type',
+          mapping: {
+            base64: '#/components/schemas/Base64FileSource',
+            file_id: '#/components/schemas/FileIdSource',
+          },
+        },
+      }),
+  })
+  .openapi({ required: ['type', 'source'], title: 'FileContentPart' })
+  .openapi('FileContentPart')
+
 const ClientToolResultItemSchema = z
   .strictObject({
     type: z.literal('client_tool_result').openapi({ title: 'Type' }),
@@ -43889,6 +44466,15 @@ const ClientToolResultItemSchema = z
         title: 'Error Type',
         description:
           'Optional category for the failure reason. When set, `is_error` is treated as true. `user_rejected` is special-cased to mark the tool as not having been called.',
+      }),
+    files: z
+      .array(FileContentPartSchema)
+      .max(5)
+      .exactOptional()
+      .openapi({
+        title: 'Files',
+        description:
+          'Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit.',
       }),
   })
   .openapi({
@@ -43974,6 +44560,47 @@ const ComputedUsagePlatformLimitSchema = z
     required: [],
   })
   .openapi('ComputedUsagePlatformLimit')
+
+const ContextUsageClientEventDataSchema = z
+  .object({
+    event_id: z.int().openapi({ title: 'Event Id' }),
+    model: z
+      .string()
+      .openapi({
+        title: 'Model',
+        description: 'Identifier of the LLM whose context window is reported.',
+      }),
+    context_tokens: z
+      .int()
+      .openapi({
+        title: 'Context Tokens',
+        description:
+          "Prompt size of the turn's last LLM generation in provider tokens (uncached input plus cache reads and writes).",
+      }),
+    context_limit_tokens: z
+      .int()
+      .openapi({
+        title: 'Context Limit Tokens',
+        description: "The model's maximum context window size in tokens.",
+      }),
+  })
+  .openapi({
+    required: ['event_id', 'model', 'context_tokens', 'context_limit_tokens'],
+    title: 'ContextUsageClientEventData',
+  })
+  .openapi('ContextUsageClientEventData')
+
+const ContextUsageClientEventSchema = z
+  .object({
+    context_usage_event: ContextUsageClientEventDataSchema,
+    type: z
+      .literal('context_usage')
+      .default('context_usage')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+  })
+  .openapi({ required: ['context_usage_event'], title: 'ContextUsageClientEvent' })
+  .openapi('ContextUsageClientEvent')
 
 const ContextualUpdatePlacementSchema = z
   .enum(['in_place', 'end'])
@@ -44686,7 +45313,7 @@ const TurnCommentRequestModelSchema = z
   .openapi({ required: ['turn_index', 'comment'], title: 'TurnCommentRequestModel' })
   .openapi('TurnCommentRequestModel')
 
-const CreateAgentConversationTicketRequestModelSchema = z
+const CreateAgentIssueRequestModelSchema = z
   .object({
     conversation_id: z
       .string()
@@ -44719,15 +45346,15 @@ const CreateAgentConversationTicketRequestModelSchema = z
         description: 'Optional turn-level comments on what went wrong.',
       }),
     priority: z
-      .union([AgentConversationTicketPrioritySchema, z.null().nullable()])
+      .union([AgentIssuePrioritySchema, z.null().nullable()])
       .exactOptional()
       .openapi({
         description:
           'How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.',
       }),
   })
-  .openapi({ required: ['conversation_id'], title: 'CreateAgentConversationTicketRequestModel' })
-  .openapi('CreateAgentConversationTicketRequestModel')
+  .openapi({ required: ['conversation_id'], title: 'CreateAgentIssueRequestModel' })
+  .openapi('CreateAgentIssueRequestModel')
 
 const CreateAgentMergeProposalResponseModelSchema = z
   .object({
@@ -44831,6 +45458,36 @@ const CreateBearerAuthRequestSchema = z
       'Request model for creating Bearer Auth connections - inherits common settings and includes sensitive fields',
   })
   .openapi('CreateBearerAuthRequest')
+
+const CreateBulkOperationRequestSchema = z
+  .object({
+    operation: z
+      .string()
+      .openapi({ title: 'Operation', description: 'Which bulk operation each row runs.' }),
+    idempotency_key: z
+      .string()
+      .min(1)
+      .max(255)
+      .openapi({
+        title: 'Idempotency Key',
+        description:
+          'Client-generated key for this batch. Submitting the same key and rows again returns the batch already started; the same key with other rows gets 400 `idempotency_key_reused`.',
+      }),
+    rows: z
+      .array(z.looseObject({}))
+      .min(1)
+      .max(250)
+      .openapi({
+        title: 'Rows',
+        description:
+          "Every row is checked before any runs: one invalid row refuses the batch with a 400 listing each row's problem.",
+      }),
+  })
+  .openapi({
+    required: ['operation', 'idempotency_key', 'rows'],
+    title: 'CreateBulkOperationRequest',
+  })
+  .openapi('CreateBulkOperationRequest')
 
 const OpenAIAudioInputConfigInputSchema = z
   .object({
@@ -45126,7 +45783,7 @@ const CreateMTLSAuthRequestSchema = z
   })
   .openapi('CreateMTLSAuthRequest')
 
-const CreateManualTicketRequestModelSchema = z
+const CreateManualIssueRequestModelSchema = z
   .object({
     title: z
       .union([z.string().min(1).max(120), z.null().nullable()])
@@ -45145,12 +45802,12 @@ const CreateManualTicketRequestModelSchema = z
         description: 'What the agent issue is about, e.g. a follow-up task for the agent.',
       }),
     priority: z
-      .union([AgentConversationTicketPrioritySchema, z.null().nullable()])
+      .union([AgentIssuePrioritySchema, z.null().nullable()])
       .exactOptional()
       .openapi({ description: 'How urgently the agent issue needs attention.' }),
   })
-  .openapi({ required: ['qa_comment'], title: 'CreateManualTicketRequestModel' })
-  .openapi('CreateManualTicketRequestModel')
+  .openapi({ required: ['qa_comment'], title: 'CreateManualIssueRequestModel' })
+  .openapi('CreateManualIssueRequestModel')
 
 const CreateOAuth2ClientCredsRequestSchema = z
   .object({
@@ -46721,6 +47378,7 @@ const WorkspaceGroupPermissionSchema = z
     'terms_of_service_accept',
     'audit_log_read',
     'conversation_privacy_manage',
+    'usage_limits_manage',
     'all_resources_access',
     'copy_resources_cross_workspace',
     'voice_design',
@@ -47347,7 +48005,7 @@ const DubbingLanguageOutputsSchema = z
       .openapi({
         title: 'Lossless Audio',
         description:
-          'Signed URL for the dubbed lossless audio track, in FLAC. The link expires one hour after it is issued; re-read the language target for a fresh one.',
+          'Signed URL for the dubbed lossless audio track, in FLAC. The link is valid for at least one hour after it is issued; re-read the language target for a fresh one.',
       }),
     subtitles: z
       .union([z.string(), z.null().nullable()])
@@ -47355,7 +48013,7 @@ const DubbingLanguageOutputsSchema = z
       .openapi({
         title: 'Subtitles',
         description:
-          'Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link expires one hour after it is issued.',
+          'Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link is valid for at least one hour after it is issued.',
       }),
   })
   .openapi({
@@ -48385,6 +49043,46 @@ const ElevenV3RequestSchema = z
   })
   .openapi('ElevenV3Request')
 
+const TextResourceContentsSchema = z
+  .object({
+    uri: z.string().openapi({ title: 'Uri' }),
+    mimeType: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Mimetype' }),
+    _meta: z
+      .union([z.looseObject({}), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Meta' }),
+    text: z.string().openapi({ title: 'Text' }),
+  })
+  .openapi({
+    required: ['uri', 'text'],
+    title: 'TextResourceContents',
+    description: 'Text contents of a resource.',
+  })
+  .openapi('TextResourceContents')
+
+const EmbeddedResourceSchema = z
+  .object({
+    type: z.literal('resource').default('resource').exactOptional().openapi({ title: 'Type' }),
+    resource: z
+      .union([TextResourceContentsSchema, BlobResourceContentsSchema])
+      .openapi({ title: 'Resource' }),
+    annotations: z.union([AnnotationsSchema, z.null().nullable()]).exactOptional(),
+    _meta: z
+      .union([z.looseObject({}), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Meta' }),
+  })
+  .openapi({
+    required: ['resource'],
+    title: 'EmbeddedResource',
+    description:
+      'The contents of a resource, embedded into a prompt or tool call result.\n\nIt is up to the client how best to render embedded resources for the benefit\nof the LLM and/or the user.',
+  })
+  .openapi('EmbeddedResource')
+
 const EntityManagementActivityIdSchema = z
   .union([
     z.literal(0),
@@ -49312,40 +50010,6 @@ const ExternalSyncJobTypeSchema = z
   .openapi({ title: 'ExternalSyncJobType' })
   .openapi('ExternalSyncJobType')
 
-const FileIdSourceSchema = z
-  .strictObject({
-    type: z.literal('file_id').openapi({ title: 'Type' }),
-    file_id: z
-      .string()
-      .min(1)
-      .openapi({
-        title: 'File Id',
-        description:
-          'The ID that `POST /v1/convai/conversations/{conversation_id}/files` returned for this conversation.',
-      }),
-  })
-  .openapi({ required: ['type', 'file_id'], title: 'FileIdSource' })
-  .openapi('FileIdSource')
-
-const FileContentPartSchema = z
-  .strictObject({
-    type: z.literal('file').openapi({ title: 'Type' }),
-    source: z
-      .discriminatedUnion('type', [Base64FileSourceSchema, FileIdSourceSchema])
-      .openapi({
-        title: 'Source',
-        discriminator: {
-          propertyName: 'type',
-          mapping: {
-            base64: '#/components/schemas/Base64FileSource',
-            file_id: '#/components/schemas/FileIdSource',
-          },
-        },
-      }),
-  })
-  .openapi({ required: ['type', 'source'], title: 'FileContentPart' })
-  .openapi('FileContentPart')
-
 const FileRefreshStatusSchema = z
   .object({
     status: CrawlStatusSchema.default('queued').exactOptional(),
@@ -49555,7 +50219,9 @@ const GPTImage1RequestSchema = z
   .openapi({
     required: ['prompt', 'model_id'],
     title: 'GPTImage1Request',
-    description: 'Request body for the OpenAI GPT Image 1 model.',
+    description:
+      'Request body for the OpenAI GPT Image 1 model. This model was retired on\nOctober 23, 2026, and requests that name it are refused. Use\n`gpt-image-2.5-sunburst` instead.',
+    deprecated: true,
   })
   .openapi('GPTImage1Request')
 
@@ -49616,7 +50282,9 @@ const GPTImage1_5RequestSchema = z
   .openapi({
     required: ['prompt', 'model_id'],
     title: 'GPTImage1_5Request',
-    description: 'Request body for the OpenAI GPT Image 1.5 model.',
+    description:
+      'Request body for the OpenAI GPT Image 1.5 model. This model was retired on\nDecember 1, 2026, and requests that name it fail with a `410`\n`model_retired` error. Use `gpt-image-2.5-sunburst` instead.',
+    deprecated: true,
   })
   .openapi('GPTImage1_5Request')
 
@@ -49791,6 +50459,178 @@ const GPTImage25SunburstRequestSchema = z
     description: 'Request body for the OpenAI GPT Image 2.5 Sunburst model.',
   })
   .openapi('GPTImage25SunburstRequest')
+
+const GPTImage26FlareRequestSchema = z
+  .strictObject({
+    webhook: z
+      .union([WebhookTargetSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          "Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.",
+        examples: [{ type: 'all' }, { ids: ['Q8mVr2LpXcT4nB6yJdKw'], type: 'ids' }],
+      }),
+    prompt: z
+      .string()
+      .openapi({
+        title: 'Prompt',
+        description: 'A text description of the image to generate.',
+        examples: [
+          'A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic',
+        ],
+      }),
+    images: z
+      .array(ImageReferenceSchema)
+      .max(10)
+      .exactOptional()
+      .openapi({ title: 'Images', description: 'Up to 10 reference images to edit or draw from.' }),
+    mask: z
+      .union([ImageReferenceSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.',
+      }),
+    quality: z
+      .enum(['low', 'medium', 'high', 'xhigh', 'max'])
+      .default('high')
+      .exactOptional()
+      .openapi({ title: 'Quality', description: 'The quality of the output image.' }),
+    aspect_ratio: z
+      .enum([
+        'auto',
+        '1:1',
+        '4:5',
+        '5:4',
+        '3:4',
+        '4:3',
+        '2:3',
+        '3:2',
+        '1:2',
+        '2:1',
+        '9:16',
+        '16:9',
+        '21:9',
+        '1:3',
+        '3:1',
+      ])
+      .default('16:9')
+      .exactOptional()
+      .openapi({
+        title: 'Aspect Ratio',
+        description:
+          'The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.',
+      }),
+    resolution: z
+      .enum(['1K', '2K', '4K'])
+      .default('1K')
+      .exactOptional()
+      .openapi({ title: 'Resolution', description: 'The resolution of the output image.' }),
+    background: z
+      .enum(['transparent', 'opaque', 'auto'])
+      .default('auto')
+      .exactOptional()
+      .openapi({
+        title: 'Background',
+        description:
+          'The background of the output image. With `auto`, the model picks the background that suits the image.',
+      }),
+    model_id: z
+      .literal('gpt-image-2.6-flare')
+      .openapi({ title: 'Model Id', description: 'The model to use for the generation.' }),
+  })
+  .openapi({
+    required: ['prompt', 'model_id'],
+    title: 'GPTImage26FlareRequest',
+    description: 'Request body for the OpenAI GPT Image 2.6 Flare model.',
+  })
+  .openapi('GPTImage26FlareRequest')
+
+const GPTImage26SunburstRequestSchema = z
+  .strictObject({
+    webhook: z
+      .union([WebhookTargetSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          "Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.",
+        examples: [{ type: 'all' }, { ids: ['Q8mVr2LpXcT4nB6yJdKw'], type: 'ids' }],
+      }),
+    prompt: z
+      .string()
+      .openapi({
+        title: 'Prompt',
+        description: 'A text description of the image to generate.',
+        examples: [
+          'A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic',
+        ],
+      }),
+    images: z
+      .array(ImageReferenceSchema)
+      .max(10)
+      .exactOptional()
+      .openapi({ title: 'Images', description: 'Up to 10 reference images to edit or draw from.' }),
+    mask: z
+      .union([ImageReferenceSchema, z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        description:
+          'An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.',
+      }),
+    quality: z
+      .enum(['low', 'medium', 'high', 'xhigh', 'max'])
+      .default('high')
+      .exactOptional()
+      .openapi({ title: 'Quality', description: 'The quality of the output image.' }),
+    aspect_ratio: z
+      .enum([
+        'auto',
+        '1:1',
+        '4:5',
+        '5:4',
+        '3:4',
+        '4:3',
+        '2:3',
+        '3:2',
+        '1:2',
+        '2:1',
+        '9:16',
+        '16:9',
+        '21:9',
+        '1:3',
+        '3:1',
+      ])
+      .default('16:9')
+      .exactOptional()
+      .openapi({
+        title: 'Aspect Ratio',
+        description:
+          'The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.',
+      }),
+    resolution: z
+      .enum(['1K', '2K', '4K'])
+      .default('1K')
+      .exactOptional()
+      .openapi({ title: 'Resolution', description: 'The resolution of the output image.' }),
+    background: z
+      .enum(['transparent', 'opaque', 'auto'])
+      .default('auto')
+      .exactOptional()
+      .openapi({
+        title: 'Background',
+        description:
+          'The background of the output image. With `auto`, the model picks the background that suits the image.',
+      }),
+    model_id: z
+      .literal('gpt-image-2.6-sunburst')
+      .openapi({ title: 'Model Id', description: 'The model to use for the generation.' }),
+  })
+  .openapi({
+    required: ['prompt', 'model_id'],
+    title: 'GPTImage26SunburstRequest',
+    description: 'Request body for the OpenAI GPT Image 2.6 Sunburst model.',
+  })
+  .openapi('GPTImage26SunburstRequest')
 
 const GPTImage2RequestSchema = z
   .strictObject({
@@ -50139,23 +50979,6 @@ const GenerationChunkOutputSchema = z
   .openapi({ required: ['text', 'duration_ms', 'positive_styles'], title: 'GenerationChunk' })
   .openapi('GenerationChunkOutput')
 
-const GetAgentConversationTicketsPageResponseModelSchema = z
-  .object({
-    agent_conversation_tickets: z
-      .array(AgentConversationTicketResponseModelSchema)
-      .openapi({ title: 'Agent Conversation Tickets' }),
-    next_cursor: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({ title: 'Next Cursor' }),
-    has_more: z.boolean().openapi({ title: 'Has More' }),
-  })
-  .openapi({
-    required: ['agent_conversation_tickets', 'has_more'],
-    title: 'GetAgentConversationTicketsPageResponseModel',
-  })
-  .openapi('GetAgentConversationTicketsPageResponseModel')
-
 const WidgetLanguagePresetResponseSchema = z
   .object({
     first_message: z
@@ -50407,6 +51230,12 @@ const WidgetConfigResponseModelSchema = z
         title: 'Dismissible',
         description: 'Whether the widget can be dismissed by the user',
       }),
+    start_collapsed: WidgetStartCollapsedSchema.default('never')
+      .exactOptional()
+      .openapi({
+        description:
+          "Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always",
+      }),
     show_agent_status: z
       .boolean()
       .default(false)
@@ -50542,6 +51371,28 @@ const GetAgentEmbedResponseModelSchema = z
   })
   .openapi({ required: ['agent_id', 'widget_config'], title: 'GetAgentEmbedResponseModel' })
   .openapi('GetAgentEmbedResponseModel')
+
+const GetAgentIssuesPageResponseModelSchema = z
+  .object({
+    issues: z.array(AgentIssueResponseModelSchema).openapi({ title: 'Issues' }),
+    agent_conversation_tickets: z
+      .array(AgentIssueResponseModelSchema)
+      .openapi({
+        title: 'Agent Conversation Tickets',
+        description: 'Deprecated: use `issues`.',
+        deprecated: true,
+      }),
+    next_cursor: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Next Cursor' }),
+    has_more: z.boolean().openapi({ title: 'Has More' }),
+  })
+  .openapi({
+    required: ['issues', 'agent_conversation_tickets', 'has_more'],
+    title: 'GetAgentIssuesPageResponseModel',
+  })
+  .openapi('GetAgentIssuesPageResponseModel')
 
 const GetAgentKnowledgebaseSizeResponseModelSchema = z
   .object({ number_of_pages: z.number().openapi({ title: 'Number Of Pages' }) })
@@ -52306,6 +53157,19 @@ const GetLiveCountResponseSchema = z
   })
   .openapi({ required: ['count'], title: 'GetLiveCountResponse', examples: [{ count: 42 }] })
   .openapi('GetLiveCountResponse')
+
+const GetMemberUsageLimitResponseModelSchema = z
+  .object({
+    usage_limit: z
+      .union([z.int(), z.null().nullable()])
+      .openapi({
+        title: 'Usage Limit',
+        description:
+          'Monthly credit usage limit of the member or service account. Null when no limit is set.',
+      }),
+  })
+  .openapi({ required: ['usage_limit'], title: 'GetMemberUsageLimitResponseModel' })
+  .openapi('GetMemberUsageLimitResponseModel')
 
 const GetPhoneNumbersPageResponseModelSchema = z
   .object({
@@ -54733,6 +55597,24 @@ const IconSchema = z
   })
   .openapi('Icon')
 
+const ImageContentSchema = z
+  .object({
+    type: z.literal('image').default('image').exactOptional().openapi({ title: 'Type' }),
+    data: z.string().openapi({ title: 'Data' }),
+    mimeType: z.string().openapi({ title: 'Mimetype' }),
+    annotations: z.union([AnnotationsSchema, z.null().nullable()]).exactOptional(),
+    _meta: z
+      .union([z.looseObject({}), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Meta' }),
+  })
+  .openapi({
+    required: ['data', 'mimeType'],
+    title: 'ImageContent',
+    description: 'An image provided to or from an LLM.',
+  })
+  .openapi('ImageContent')
+
 const ImageGenerationRequestSchema = z
   .discriminatedUnion('model_id', [
     GPTImage1RequestSchema,
@@ -54740,6 +55622,8 @@ const ImageGenerationRequestSchema = z
     GPTImage2RequestSchema,
     GPTImage25SunburstRequestSchema,
     GPTImage25FlareRequestSchema,
+    GPTImage26SunburstRequestSchema,
+    GPTImage26FlareRequestSchema,
     Gemini25FlashImageRequestSchema,
     Gemini3ProImageRequestSchema,
     Gemini31FlashImageRequestSchema,
@@ -54762,6 +55646,8 @@ const ImageGenerationRequestSchema = z
         'gpt-image-2': '#/components/schemas/GPTImage2Request',
         'gpt-image-2.5-flare': '#/components/schemas/GPTImage25FlareRequest',
         'gpt-image-2.5-sunburst': '#/components/schemas/GPTImage25SunburstRequest',
+        'gpt-image-2.6-flare': '#/components/schemas/GPTImage26FlareRequest',
+        'gpt-image-2.6-sunburst': '#/components/schemas/GPTImage26SunburstRequest',
       },
     },
   })
@@ -56742,6 +57628,111 @@ const MCPToolAddApprovalRequestModelSchema = z
   })
   .openapi('MCPToolAddApprovalRequestModel')
 
+const MCPToolCallClientEventLoadingDataSchema = z
+  .object({
+    service_id: z.string().openapi({ title: 'Service Id' }),
+    tool_call_id: z.string().openapi({ title: 'Tool Call Id' }),
+    tool_name: z.string().openapi({ title: 'Tool Name' }),
+    tool_description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Tool Description' }),
+    parameters: z.looseObject({}).openapi({ title: 'Parameters' }),
+    timestamp: z.string().exactOptional().openapi({ title: 'Timestamp' }),
+    state: z.literal('loading').openapi({ title: 'State' }),
+  })
+  .openapi({
+    required: ['service_id', 'tool_call_id', 'tool_name', 'parameters', 'state'],
+    title: 'MCPToolCallClientEventLoadingData',
+  })
+  .openapi('MCPToolCallClientEventLoadingData')
+
+const MCPToolCallClientEventAwaitingApprovalDataSchema = z
+  .object({
+    service_id: z.string().openapi({ title: 'Service Id' }),
+    tool_call_id: z.string().openapi({ title: 'Tool Call Id' }),
+    tool_name: z.string().openapi({ title: 'Tool Name' }),
+    tool_description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Tool Description' }),
+    parameters: z.looseObject({}).openapi({ title: 'Parameters' }),
+    timestamp: z.string().exactOptional().openapi({ title: 'Timestamp' }),
+    state: z.literal('awaiting_approval').openapi({ title: 'State' }),
+    approval_timeout_secs: z
+      .int()
+      .default(300)
+      .exactOptional()
+      .openapi({
+        title: 'Approval Timeout Secs',
+        description: 'Timeout in seconds for user approval',
+      }),
+  })
+  .openapi({
+    required: ['service_id', 'tool_call_id', 'tool_name', 'parameters', 'state'],
+    title: 'MCPToolCallClientEventAwaitingApprovalData',
+  })
+  .openapi('MCPToolCallClientEventAwaitingApprovalData')
+
+const MCPToolCallClientEventSuccessDataSchema = z
+  .object({
+    service_id: z.string().openapi({ title: 'Service Id' }),
+    tool_call_id: z.string().openapi({ title: 'Tool Call Id' }),
+    tool_name: z.string().openapi({ title: 'Tool Name' }),
+    tool_description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Tool Description' }),
+    parameters: z.looseObject({}).openapi({ title: 'Parameters' }),
+    timestamp: z.string().exactOptional().openapi({ title: 'Timestamp' }),
+    state: z.literal('success').openapi({ title: 'State' }),
+    result: z.array(z.looseObject({})).openapi({ title: 'Result' }),
+  })
+  .openapi({
+    required: ['service_id', 'tool_call_id', 'tool_name', 'parameters', 'state', 'result'],
+    title: 'MCPToolCallClientEventSuccessData',
+  })
+  .openapi('MCPToolCallClientEventSuccessData')
+
+const MCPToolCallClientEventFailureDataSchema = z
+  .object({
+    service_id: z.string().openapi({ title: 'Service Id' }),
+    tool_call_id: z.string().openapi({ title: 'Tool Call Id' }),
+    tool_name: z.string().openapi({ title: 'Tool Name' }),
+    tool_description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Tool Description' }),
+    parameters: z.looseObject({}).openapi({ title: 'Parameters' }),
+    timestamp: z.string().exactOptional().openapi({ title: 'Timestamp' }),
+    state: z.literal('failure').openapi({ title: 'State' }),
+    error_message: z.string().openapi({ title: 'Error Message' }),
+  })
+  .openapi({
+    required: ['service_id', 'tool_call_id', 'tool_name', 'parameters', 'state', 'error_message'],
+    title: 'MCPToolCallClientEventFailureData',
+  })
+  .openapi('MCPToolCallClientEventFailureData')
+
+const MCPToolCallClientEventSchema = z
+  .object({
+    mcp_tool_call: z
+      .union([
+        MCPToolCallClientEventLoadingDataSchema,
+        MCPToolCallClientEventAwaitingApprovalDataSchema,
+        MCPToolCallClientEventSuccessDataSchema,
+        MCPToolCallClientEventFailureDataSchema,
+      ])
+      .openapi({ title: 'Mcp Tool Call' }),
+    type: z
+      .literal('mcp_tool_call')
+      .default('mcp_tool_call')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+  })
+  .openapi({ required: ['mcp_tool_call'], title: 'MCPToolCallClientEvent' })
+  .openapi('MCPToolCallClientEvent')
+
 const MCPToolConfigOverrideCreateRequestModelSchema = z
   .object({
     force_pre_tool_speech: z
@@ -57173,20 +58164,28 @@ const MediaGenerationListResponseSchema = z
   })
   .openapi('MediaGenerationListResponse')
 
-const MergeAgentConversationTicketsRequestModelSchema = z
+const MergeAgentIssuesRequestModelSchema = z
   .object({
-    source_ticket_ids: z
+    source_issue_ids: z
       .array(z.string())
       .min(1)
       .max(50)
       .openapi({
-        title: 'Source Ticket Ids',
+        title: 'Source Issue Ids',
         description:
           "Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.",
       }),
+    source_ticket_ids: z
+      .union([z.array(z.string()), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Source Ticket Ids',
+        description: 'Deprecated: use `source_issue_ids`.',
+        deprecated: true,
+      }),
   })
-  .openapi({ required: ['source_ticket_ids'], title: 'MergeAgentConversationTicketsRequestModel' })
-  .openapi('MergeAgentConversationTicketsRequestModel')
+  .openapi({ required: ['source_issue_ids'], title: 'MergeAgentIssuesRequestModel' })
+  .openapi('MergeAgentIssuesRequestModel')
 
 const MergePreviewResponseModelSchema: z.ZodType<MergePreviewResponseModelType> = z
   .object({
@@ -58719,7 +59718,7 @@ const PaginatedResultTicketTagResponseSchema = z
   })
   .openapi('PaginatedResultTicketTagResponse')
 
-const PatchAgentConversationTicketRequestModelSchema = z
+const PatchAgentIssueRequestModelSchema = z
   .object({
     title: z
       .union([z.string().min(1).max(120), z.null().nullable()])
@@ -58736,7 +59735,7 @@ const PatchAgentConversationTicketRequestModelSchema = z
         description: "If provided, updates the agent issue's description. Omit to leave unchanged.",
       }),
     status: z
-      .union([AgentConversationTicketStatusSchema, z.null().nullable()])
+      .union([AgentIssueStatusSchema, z.null().nullable()])
       .exactOptional()
       .openapi({
         description: "If provided, updates the agent issue's status. Omit to leave unchanged.",
@@ -58750,15 +59749,15 @@ const PatchAgentConversationTicketRequestModelSchema = z
           'If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.',
       }),
     priority: z
-      .union([AgentConversationTicketPrioritySchema, z.null().nullable()])
+      .union([AgentIssuePrioritySchema, z.null().nullable()])
       .exactOptional()
       .openapi({
         description:
           'If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.',
       }),
   })
-  .openapi({ title: 'PatchAgentConversationTicketRequestModel', required: [] })
-  .openapi('PatchAgentConversationTicketRequestModel')
+  .openapi({ title: 'PatchAgentIssueRequestModel', required: [] })
+  .openapi('PatchAgentIssueRequestModel')
 
 const PatchConvAIDashboardSettingsRequestSchema = z
   .object({
@@ -59700,6 +60699,15 @@ const ProvisionResellerWorkspaceResponseSchema = z
         title: 'Charge Customer',
         description:
           "The workspace pays for its own subscription, so its tier can't be assigned or changed here.",
+      }),
+    can_delete: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Can Delete',
+        description:
+          'Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.',
       }),
     has_payment_issue: z
       .boolean()
@@ -62584,6 +63592,107 @@ const ReceptionProvisionResellerWorkspaceRequestSchema = z
   .openapi({ required: ['business_name'], title: 'ReceptionProvisionResellerWorkspaceRequest' })
   .openapi('ReceptionProvisionResellerWorkspaceRequest')
 
+const ReceptionTeamMemberResponseSchema = z
+  .object({
+    user_id: z
+      .string()
+      .openapi({
+        title: 'User Id',
+        description: "The member's user ID.",
+        examples: ['Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2'],
+      }),
+    email: z
+      .string()
+      .openapi({
+        title: 'Email',
+        description: "The member's email address.",
+        examples: ['jane@example.com'],
+      }),
+    first_name: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'First Name',
+        description: "The member's first name, if set.",
+        examples: ['Jane'],
+      }),
+    is_owner: z
+      .boolean()
+      .openapi({ title: 'Is Owner', description: 'Whether the member owns the workspace.' }),
+    is_admin: z
+      .boolean()
+      .openapi({ title: 'Is Admin', description: 'Whether the member is a workspace admin.' }),
+    picture_url: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Picture Url',
+        description: "URL of the member's profile picture, if set.",
+        examples: ['https://example.com/jane.png'],
+      }),
+    is_suspended: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Is Suspended',
+        description: "Whether the member's access to the workspace is suspended.",
+      }),
+  })
+  .openapi({
+    required: ['user_id', 'email', 'is_owner', 'is_admin'],
+    title: 'ReceptionTeamMemberResponse',
+  })
+  .openapi('ReceptionTeamMemberResponse')
+
+const ReceptionTeamInviteResponseSchema = z
+  .object({
+    email: z
+      .string()
+      .openapi({
+        title: 'Email',
+        description: 'The invited email address.',
+        examples: ['sam@example.com'],
+      }),
+    seat_type: SeatTypeSchema.openapi({ description: 'The role the invitee joins with.' }),
+    inviting_user_email: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Inviting User Email',
+        description: 'Email address of the member who sent the invite, if known.',
+        examples: ['jane@example.com'],
+      }),
+    created_at_unix: z
+      .union([z.int(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Created At Unix',
+        description: 'When the invite was sent, as a Unix timestamp in seconds.',
+        examples: [1767225600],
+      }),
+  })
+  .openapi({ required: ['email', 'seat_type'], title: 'ReceptionTeamInviteResponse' })
+  .openapi('ReceptionTeamInviteResponse')
+
+const ReceptionResellerWorkspaceTeamResponseSchema = z
+  .object({
+    members: z.array(ReceptionTeamMemberResponseSchema).openapi({ title: 'Members' }),
+    invites: z.array(ReceptionTeamInviteResponseSchema).openapi({ title: 'Invites' }),
+    max_team_members: z.int().openapi({ title: 'Max Team Members' }),
+    seats_used: z
+      .int()
+      .openapi({
+        title: 'Seats Used',
+        description: 'Members plus pending invites, as the invite check counts them.',
+      }),
+  })
+  .openapi({
+    required: ['members', 'invites', 'max_team_members', 'seats_used'],
+    title: 'ReceptionResellerWorkspaceTeamResponse',
+  })
+  .openapi('ReceptionResellerWorkspaceTeamResponse')
+
 const ReceptionServiceSchema = z
   .object({
     pricing_mode: PricingModeSchema.default('fixed')
@@ -62979,89 +64088,6 @@ const ReceptionStaffResourceSchema = z
     description: 'Represents a staff member who can provide services.',
   })
   .openapi('ReceptionStaffResource')
-
-const ReceptionTeamInviteResponseSchema = z
-  .object({
-    email: z
-      .string()
-      .openapi({
-        title: 'Email',
-        description: 'The invited email address.',
-        examples: ['sam@example.com'],
-      }),
-    seat_type: SeatTypeSchema.openapi({ description: 'The role the invitee joins with.' }),
-    inviting_user_email: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Inviting User Email',
-        description: 'Email address of the member who sent the invite, if known.',
-        examples: ['jane@example.com'],
-      }),
-    created_at_unix: z
-      .union([z.int(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Created At Unix',
-        description: 'When the invite was sent, as a Unix timestamp in seconds.',
-        examples: [1767225600],
-      }),
-  })
-  .openapi({ required: ['email', 'seat_type'], title: 'ReceptionTeamInviteResponse' })
-  .openapi('ReceptionTeamInviteResponse')
-
-const ReceptionTeamMemberResponseSchema = z
-  .object({
-    user_id: z
-      .string()
-      .openapi({
-        title: 'User Id',
-        description: "The member's user ID.",
-        examples: ['Xr8bG2kQ9PZt4vLmN1aY6cDe3Hf2'],
-      }),
-    email: z
-      .string()
-      .openapi({
-        title: 'Email',
-        description: "The member's email address.",
-        examples: ['jane@example.com'],
-      }),
-    first_name: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'First Name',
-        description: "The member's first name, if set.",
-        examples: ['Jane'],
-      }),
-    is_owner: z
-      .boolean()
-      .openapi({ title: 'Is Owner', description: 'Whether the member owns the workspace.' }),
-    is_admin: z
-      .boolean()
-      .openapi({ title: 'Is Admin', description: 'Whether the member is a workspace admin.' }),
-    picture_url: z
-      .union([z.string(), z.null().nullable()])
-      .exactOptional()
-      .openapi({
-        title: 'Picture Url',
-        description: "URL of the member's profile picture, if set.",
-        examples: ['https://example.com/jane.png'],
-      }),
-    is_suspended: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({
-        title: 'Is Suspended',
-        description: "Whether the member's access to the workspace is suspended.",
-      }),
-  })
-  .openapi({
-    required: ['user_id', 'email', 'is_owner', 'is_admin'],
-    title: 'ReceptionTeamMemberResponse',
-  })
-  .openapi('ReceptionTeamMemberResponse')
 
 const ReceptionUpdateAgentInfoRequestSchema = z
   .object({
@@ -64281,6 +65307,15 @@ const ResellerWorkspaceSummarySchema = z
         description:
           "The workspace pays for its own subscription, so its tier can't be assigned or changed here.",
       }),
+    can_delete: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        title: 'Can Delete',
+        description:
+          'Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.',
+      }),
     has_payment_issue: z
       .boolean()
       .default(false)
@@ -64342,6 +65377,43 @@ const ResellerWorkspacesResponseSchema = z
   })
   .openapi({ required: ['workspaces', 'total'], title: 'ResellerWorkspacesResponse' })
   .openapi('ResellerWorkspacesResponse')
+
+const ResourceLinkSchema = z
+  .object({
+    name: z.string().openapi({ title: 'Name' }),
+    title: z.union([z.string(), z.null().nullable()]).exactOptional().openapi({ title: 'Title' }),
+    uri: z.string().openapi({ title: 'Uri' }),
+    description: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Description' }),
+    mimeType: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Mimetype' }),
+    size: z.union([z.int(), z.null().nullable()]).exactOptional().openapi({ title: 'Size' }),
+    icons: z
+      .union([z.array(IconSchema), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Icons' }),
+    annotations: z.union([AnnotationsSchema, z.null().nullable()]).exactOptional(),
+    _meta: z
+      .union([z.looseObject({}), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Meta' }),
+    type: z
+      .literal('resource_link')
+      .default('resource_link')
+      .exactOptional()
+      .openapi({ title: 'Type' }),
+  })
+  .openapi({
+    required: ['name', 'uri'],
+    title: 'ResourceLink',
+    description:
+      'A resource that the server is capable of reading, included in a prompt or tool call result.\n\nNote: resource links returned by tools are not guaranteed to appear in the results of `resources/list` requests.',
+  })
+  .openapi('ResourceLink')
 
 const ShareOptionResponseModelSchema = z
   .object({
@@ -65215,6 +66287,10 @@ const StreamEnvelopeSchema = z
         AgentToolRequestStreamedEventSchema,
         AgentToolResponseStreamedEventSchema,
         ClientToolCallEventSchema,
+        ContextUsageClientEventSchema,
+        MCPToolCallClientEventSchema,
+        AgentToolResponseFullPayloadStreamedEventSchema,
+        AgentResponseMetadataStreamedEventSchema,
       ])
       .openapi({
         title: 'Event',
@@ -65225,9 +66301,14 @@ const StreamEnvelopeSchema = z
             agent_reasoning_response_part:
               '#/components/schemas/AgentReasoningResponsePartClientEvent',
             agent_response: '#/components/schemas/AgentResponseClientEvent',
+            agent_response_metadata: '#/components/schemas/AgentResponseMetadataStreamedEvent',
             agent_tool_request: '#/components/schemas/AgentToolRequestStreamedEvent',
             agent_tool_response: '#/components/schemas/AgentToolResponseStreamedEvent',
+            agent_tool_response_full_payload:
+              '#/components/schemas/AgentToolResponseFullPayloadStreamedEvent',
             client_tool_call: '#/components/schemas/ClientToolCallEvent',
+            context_usage: '#/components/schemas/ContextUsageClientEvent',
+            mcp_tool_call: '#/components/schemas/MCPToolCallClientEvent',
             stream_ended: '#/components/schemas/StreamEndedEvent',
           },
         },
@@ -66142,6 +67223,23 @@ const TestSharingModeSchema = z
   .enum(['all', 'shared_with_me'])
   .openapi({ title: 'TestSharingMode' })
   .openapi('TestSharingMode')
+
+const TextContentSchema = z
+  .object({
+    type: z.literal('text').default('text').exactOptional().openapi({ title: 'Type' }),
+    text: z.string().openapi({ title: 'Text' }),
+    annotations: z.union([AnnotationsSchema, z.null().nullable()]).exactOptional(),
+    _meta: z
+      .union([z.looseObject({}), z.null().nullable()])
+      .exactOptional()
+      .openapi({ title: 'Meta' }),
+  })
+  .openapi({
+    required: ['text'],
+    title: 'TextContent',
+    description: 'Text provided to or from an LLM.',
+  })
+  .openapi('TextContent')
 
 const TextToSpeechGenerationRequestSchema = z
   .discriminatedUnion('model_id', [
@@ -67075,6 +68173,36 @@ const UpdateWhatsAppAccountRequestSchema = z
   .openapi({ title: 'UpdateWhatsAppAccountRequest', required: [] })
   .openapi('UpdateWhatsAppAccountRequest')
 
+const UpdateWorkspaceGroupUsageLimitRequestModelSchema = z
+  .object({
+    usage_limit: z
+      .union([z.int().min(0), z.literal('unlimited')])
+      .openapi({
+        title: 'Usage Limit',
+        description:
+          'Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.',
+      }),
+  })
+  .openapi({ required: ['usage_limit'], title: 'UpdateWorkspaceGroupUsageLimitRequestModel' })
+  .openapi('UpdateWorkspaceGroupUsageLimitRequestModel')
+
+const UpdateWorkspaceGroupUsageLimitResponseModelSchema = z
+  .object({
+    status: z
+      .string()
+      .openapi({
+        title: 'Status',
+        description:
+          "The status of the workspace group usage limit update request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.",
+      }),
+  })
+  .openapi({
+    required: ['status'],
+    title: 'UpdateWorkspaceGroupUsageLimitResponseModel',
+    example: { status: 'ok' },
+  })
+  .openapi('UpdateWorkspaceGroupUsageLimitResponseModel')
+
 const UpdateWorkspaceMemberResponseModelSchema = z
   .object({
     status: z
@@ -67221,6 +68349,15 @@ const UserResponseModelSchema = z
       .union([z.string(), z.null().nullable()])
       .exactOptional()
       .openapi({ title: 'First Name', description: 'First name of the user.' }),
+    email: z.string().openapi({ title: 'Email', description: 'Email address of the user.' }),
+    picture: z
+      .union([z.string(), z.null().nullable()])
+      .exactOptional()
+      .openapi({
+        title: 'Picture',
+        description:
+          "URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.",
+      }),
     is_api_key_hashed: z
       .boolean()
       .default(false)
@@ -67262,6 +68399,7 @@ const UserResponseModelSchema = z
       'can_use_delayed_payment_methods',
       'is_onboarding_completed',
       'is_onboarding_checklist_completed',
+      'email',
       'created_at',
       'seat_type',
     ],
@@ -67269,6 +68407,7 @@ const UserResponseModelSchema = z
     example: {
       can_use_delayed_payment_methods: false,
       created_at: 1753999199,
+      email: 'john@example.com',
       first_name: 'John',
       is_api_key_hashed: false,
       is_new_user: false,
@@ -72711,6 +73850,30 @@ export const getV1UserRoute = createRoute({
   description: 'Gets information about the user',
   operationId: 'get_user_info',
   request: {
+    query: z.object({
+      include_picture: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'include_picture',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'boolean',
+              description:
+                "Whether to include `picture`, the photo from the user's sign-in provider.",
+              default: false,
+              title: 'Include Picture',
+            },
+            description:
+              "Whether to include `picture`, the photo from the user's sign-in provider.",
+          },
+          description: "Whether to include `picture`, the photo from the user's sign-in provider.",
+          title: 'Include Picture',
+        }),
+    }),
     headers: z.object({
       'xi-api-key': ((schema) =>
         z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
@@ -79244,6 +80407,14 @@ export const postV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegenerate
             title: 'Xi-Api-Key',
           }),
       }),
+      body: {
+        content: {
+          'application/json': {
+            schema:
+              BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePostSchema,
+          },
+        },
+      },
     },
     responses: {
       202: {
@@ -82452,7 +83623,7 @@ export const getV1UsageCharacterStatsRoute = createRoute({
   path: '/v1/usage/character-stats',
   summary: 'Get Characters Usage Metrics (Deprecated)',
   description:
-    '(Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.',
+    '(Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.',
   operationId: 'usage_characters',
   request: {
     query: z.object({
@@ -84817,6 +85988,81 @@ export const getV1WorkspaceGroupsSearchRoute = createRoute({
   },
 })
 
+export const putV1WorkspaceGroupsGroupIdUsageLimitRoute = createRoute({
+  method: 'put',
+  path: '/v1/workspace/groups/{group_id}/usage-limit',
+  tags: ['workspace'],
+  summary: 'Update Billing Group Usage Limit',
+  description:
+    'Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.',
+  operationId: 'update_workspace_group_usage_limit',
+  request: {
+    params: z.object({
+      group_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'group_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'The ID of the target group.',
+              title: 'Group Id',
+            },
+            description: 'The ID of the target group.',
+          },
+          description: 'The ID of the target group.',
+          title: 'Group Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: UpdateWorkspaceGroupUsageLimitRequestModelSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: {
+        'application/json': { schema: UpdateWorkspaceGroupUsageLimitResponseModelSchema },
+      },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
 export const postV1WorkspaceGroupsGroupIdMembersRemoveRoute = createRoute({
   method: 'post',
   path: '/v1/workspace/groups/{group_id}/members/remove',
@@ -85247,13 +86493,82 @@ export const postV1WorkspaceMembersRoute = createRoute({
   },
 })
 
+export const getV1WorkspaceMembersUserIdUsageLimitRoute = createRoute({
+  method: 'get',
+  path: '/v1/workspace/members/{user_id}/usage-limit',
+  tags: ['workspace'],
+  summary: 'Get Member Usage Limit',
+  description:
+    'Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.',
+  operationId: 'get_workspace_member_usage_limit',
+  request: {
+    params: z.object({
+      user_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'user_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'User ID of the target user.',
+              title: 'User Id',
+            },
+            description: 'User ID of the target user.',
+          },
+          description: 'User ID of the target user.',
+          title: 'User Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: GetMemberUsageLimitResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
 export const putV1WorkspaceMembersUserIdUsageLimitRoute = createRoute({
   method: 'put',
   path: '/v1/workspace/members/{user_id}/usage-limit',
   tags: ['workspace'],
   summary: 'Update Member Usage Limit',
   description:
-    'Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.',
+    'Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.',
   operationId: 'update_workspace_member_usage_limit',
   request: {
     params: z.object({
@@ -97400,12 +98715,1405 @@ export const patchV1ConvaiTagsTagIdRoute = createRoute({
   },
 })
 
+export const getV1ConvaiAgentsAgentIdIssuesRoute = createRoute({
+  method: 'get',
+  path: '/v1/convai/agents/{agent_id}/issues',
+  summary: 'List Agent Issues',
+  description:
+    "List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.",
+  operationId: 'list_agent_issues_route',
+  request: {
+    params: z.object({
+      agent_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'agent_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Agent Id' },
+          },
+          title: 'Agent Id',
+        }),
+    }),
+    query: z.object({
+      page_size: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(100)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page_size',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'integer',
+              maximum: 100,
+              minimum: 1,
+              description: 'How many agent issues to return. Can not exceed 100.',
+              default: 100,
+              title: 'Page Size',
+            },
+            description: 'How many agent issues to return. Can not exceed 100.',
+          },
+          description: 'How many agent issues to return. Can not exceed 100.',
+          title: 'Page Size',
+        }),
+      conversation_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'conversation_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues by conversation id.',
+              title: 'Conversation Id',
+            },
+            description: 'Filter agent issues by conversation id.',
+          },
+          description: 'Filter agent issues by conversation id.',
+          title: 'Conversation Id',
+        }),
+      status: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          AgentIssueStatusSchema,
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'status',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ $ref: '#/components/schemas/AgentIssueStatus' }, { type: 'null' }],
+              description: 'Filter agent issues by status.',
+              title: 'Status',
+            },
+            description: 'Filter agent issues by status.',
+          },
+          description: 'Filter agent issues by status.',
+          title: 'Status',
+        }),
+      sources: z
+        .union([
+          z.array(AgentIssueSourceSchema),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sources',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { $ref: '#/components/schemas/AgentIssueSource' } },
+                { type: 'null' },
+              ],
+              description:
+                'Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.',
+              title: 'Sources',
+            },
+            description:
+              'Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.',
+          },
+          description:
+            'Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.',
+          title: 'Sources',
+        }),
+      priorities: z
+        .union([
+          z.array(AgentIssuePrioritySchema),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'priorities',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { $ref: '#/components/schemas/AgentIssuePriority' } },
+                { type: 'null' },
+              ],
+              description:
+                'Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.',
+              title: 'Priorities',
+            },
+            description:
+              'Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.',
+          },
+          description:
+            'Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.',
+          title: 'Priorities',
+        }),
+      sort_by: z
+        .enum(['created_at', 'priority', 'last_reported'])
+        .default('created_at')
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sort_by',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'string',
+              enum: ['created_at', 'priority', 'last_reported'],
+              title: 'AgentIssueSortBy',
+              description:
+                'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
+              default: 'created_at',
+            },
+            description:
+              'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
+          },
+          title: 'AgentIssueSortBy',
+          description:
+            'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
+        }),
+      owner_user_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'owner_user_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: "Filter agent issues by creator. Use 'agent' for agent-raised issues.",
+              title: 'Owner User Id',
+            },
+            description: "Filter agent issues by creator. Use 'agent' for agent-raised issues.",
+          },
+          description: "Filter agent issues by creator. Use 'agent' for agent-raised issues.",
+          title: 'Owner User Id',
+        }),
+      assignee_user_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'assignee_user_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.",
+              title: 'Assignee User Id',
+            },
+            description:
+              "Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.",
+          },
+          description:
+            "Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.",
+          title: 'Assignee User Id',
+        }),
+      label: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'label',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues by an exact label.',
+              title: 'Label',
+            },
+            description: 'Filter agent issues by an exact label.',
+          },
+          description: 'Filter agent issues by an exact label.',
+          title: 'Label',
+        }),
+      merged_into_issue_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'merged_into_issue_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues merged into this issue.',
+              title: 'Merged Into Issue Id',
+            },
+            description: 'Filter agent issues merged into this issue.',
+          },
+          description: 'Filter agent issues merged into this issue.',
+          title: 'Merged Into Issue Id',
+        }),
+      merged_into_ticket_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'merged_into_ticket_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Deprecated: use `merged_into_issue_id`.',
+              deprecated: true,
+              title: 'Merged Into Ticket Id',
+            },
+            description: 'Deprecated: use `merged_into_issue_id`.',
+            deprecated: true,
+          },
+          description: 'Deprecated: use `merged_into_issue_id`.',
+          deprecated: true,
+          title: 'Merged Into Ticket Id',
+        }),
+      search: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string().max(200),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'search',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string', maxLength: 200 }, { type: 'null' }],
+              description:
+                "Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.",
+              title: 'Search',
+            },
+            description:
+              "Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.",
+          },
+          description:
+            "Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.",
+          title: 'Search',
+        }),
+      cursor: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'cursor',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Used for fetching next page. Cursor is returned in the response.',
+              title: 'Cursor',
+            },
+            description: 'Used for fetching next page. Cursor is returned in the response.',
+          },
+          description: 'Used for fetching next page. Cursor is returned in the response.',
+          title: 'Cursor',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: GetAgentIssuesPageResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiAgentsAgentIdIssuesRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/agents/{agent_id}/issues',
+  summary: 'Create Manual Agent Issue',
+  description:
+    "Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.",
+  operationId: 'create_manual_agent_issue_route',
+  request: {
+    params: z.object({
+      agent_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'agent_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Agent Id' },
+          },
+          title: 'Agent Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: CreateManualIssueRequestModelSchema.openapi({
+            description: 'Manual agent issue to create.',
+          }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1ConvaiIssuesRoute = createRoute({
+  method: 'get',
+  path: '/v1/convai/issues',
+  summary: 'List Workspace Agent Issues',
+  description:
+    'List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.',
+  operationId: 'list_workspace_agent_issues_route',
+  request: {
+    query: z.object({
+      page_size: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(100)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page_size',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'integer',
+              maximum: 100,
+              minimum: 1,
+              description: 'How many agent issues to return. Can not exceed 100.',
+              default: 100,
+              title: 'Page Size',
+            },
+            description: 'How many agent issues to return. Can not exceed 100.',
+          },
+          description: 'How many agent issues to return. Can not exceed 100.',
+          title: 'Page Size',
+        }),
+      agent_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'agent_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Only issues for this agent.',
+              title: 'Agent Id',
+            },
+            description: 'Only issues for this agent.',
+          },
+          description: 'Only issues for this agent.',
+          title: 'Agent Id',
+        }),
+      conversation_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'conversation_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues by conversation id.',
+              title: 'Conversation Id',
+            },
+            description: 'Filter agent issues by conversation id.',
+          },
+          description: 'Filter agent issues by conversation id.',
+          title: 'Conversation Id',
+        }),
+      status: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          AgentIssueStatusSchema,
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'status',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ $ref: '#/components/schemas/AgentIssueStatus' }, { type: 'null' }],
+              description: 'Filter agent issues by status.',
+              title: 'Status',
+            },
+            description: 'Filter agent issues by status.',
+          },
+          description: 'Filter agent issues by status.',
+          title: 'Status',
+        }),
+      sources: z
+        .union([
+          z.array(AgentIssueSourceSchema),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sources',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { $ref: '#/components/schemas/AgentIssueSource' } },
+                { type: 'null' },
+              ],
+              description:
+                'Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.',
+              title: 'Sources',
+            },
+            description:
+              'Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.',
+          },
+          description:
+            'Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.',
+          title: 'Sources',
+        }),
+      priorities: z
+        .union([
+          z.array(AgentIssuePrioritySchema),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'priorities',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [
+                { type: 'array', items: { $ref: '#/components/schemas/AgentIssuePriority' } },
+                { type: 'null' },
+              ],
+              description:
+                'Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.',
+              title: 'Priorities',
+            },
+            description:
+              'Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.',
+          },
+          description:
+            'Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.',
+          title: 'Priorities',
+        }),
+      sort_by: z
+        .enum(['created_at', 'priority', 'last_reported'])
+        .default('created_at')
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sort_by',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'string',
+              enum: ['created_at', 'priority', 'last_reported'],
+              title: 'AgentIssueSortBy',
+              description:
+                'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
+              default: 'created_at',
+            },
+            description:
+              'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
+          },
+          title: 'AgentIssueSortBy',
+          description:
+            'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
+        }),
+      owner_user_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'owner_user_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: "Filter agent issues by creator. Use 'agent' for agent-raised issues.",
+              title: 'Owner User Id',
+            },
+            description: "Filter agent issues by creator. Use 'agent' for agent-raised issues.",
+          },
+          description: "Filter agent issues by creator. Use 'agent' for agent-raised issues.",
+          title: 'Owner User Id',
+        }),
+      assignee_user_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'assignee_user_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.",
+              title: 'Assignee User Id',
+            },
+            description:
+              "Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.",
+          },
+          description:
+            "Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.",
+          title: 'Assignee User Id',
+        }),
+      label: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'label',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues by an exact label.',
+              title: 'Label',
+            },
+            description: 'Filter agent issues by an exact label.',
+          },
+          description: 'Filter agent issues by an exact label.',
+          title: 'Label',
+        }),
+      merged_into_issue_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'merged_into_issue_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues merged into this issue.',
+              title: 'Merged Into Issue Id',
+            },
+            description: 'Filter agent issues merged into this issue.',
+          },
+          description: 'Filter agent issues merged into this issue.',
+          title: 'Merged Into Issue Id',
+        }),
+      merged_into_ticket_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'merged_into_ticket_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Deprecated: use `merged_into_issue_id`.',
+              deprecated: true,
+              title: 'Merged Into Ticket Id',
+            },
+            description: 'Deprecated: use `merged_into_issue_id`.',
+            deprecated: true,
+          },
+          description: 'Deprecated: use `merged_into_issue_id`.',
+          deprecated: true,
+          title: 'Merged Into Ticket Id',
+        }),
+      search: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string().max(200),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'search',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string', maxLength: 200 }, { type: 'null' }],
+              description:
+                "Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.",
+              title: 'Search',
+            },
+            description:
+              "Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.",
+          },
+          description:
+            "Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.",
+          title: 'Search',
+        }),
+      cursor: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'cursor',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Used for fetching next page. Cursor is returned in the response.',
+              title: 'Cursor',
+            },
+            description: 'Used for fetching next page. Cursor is returned in the response.',
+          },
+          description: 'Used for fetching next page. Cursor is returned in the response.',
+          title: 'Cursor',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: GetAgentIssuesPageResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiIssuesRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/issues',
+  summary: 'Create Agent Issue',
+  description:
+    "Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.",
+  operationId: 'create_agent_issue_route',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: CreateAgentIssueRequestModelSchema.openapi({
+            description: 'Agent issue to create.',
+          }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1ConvaiAgentsAgentIdIssuesAssignableUsersRoute = createRoute({
+  method: 'get',
+  path: '/v1/convai/agents/{agent_id}/issues/assignable-users',
+  summary: 'Get Agent Issue Assignable Users',
+  description:
+    'All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.',
+  operationId: 'get_agent_issue_assignable_users_route',
+  request: {
+    params: z.object({
+      agent_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'agent_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Agent Id' },
+          },
+          title: 'Agent Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: {
+        'application/json': {
+          schema: z
+            .array(AssignableUserResponseModelSchema)
+            .openapi({
+              title:
+                'Response Get Agent Issue Assignable Users V1 Convai Agents  Agent Id  Issues Assignable Users Get',
+            }),
+        },
+      },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1ConvaiIssuesIssueIdRoute = createRoute({
+  method: 'get',
+  path: '/v1/convai/issues/{issue_id}',
+  summary: 'Get Agent Issue',
+  description: 'Get an agent issue by ID.',
+  operationId: 'get_agent_issue_route',
+  request: {
+    params: z.object({
+      issue_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'issue_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Issue Id' },
+          },
+          title: 'Issue Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const deleteV1ConvaiIssuesIssueIdRoute = createRoute({
+  method: 'delete',
+  path: '/v1/convai/issues/{issue_id}',
+  summary: 'Delete Agent Issue',
+  description: 'Delete an agent issue. Restricted to the issue creator or a workspace admin.',
+  operationId: 'delete_agent_issue_route',
+  request: {
+    params: z.object({
+      issue_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'issue_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Issue Id' },
+          },
+          title: 'Issue Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'Successful Response' },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const patchV1ConvaiIssuesIssueIdRoute = createRoute({
+  method: 'patch',
+  path: '/v1/convai/issues/{issue_id}',
+  summary: 'Update Agent Issue',
+  description:
+    "Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.",
+  operationId: 'update_agent_issue_route',
+  request: {
+    params: z.object({
+      issue_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'issue_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Issue Id' },
+          },
+          title: 'Issue Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: PatchAgentIssueRequestModelSchema.openapi({
+            description: 'Fields to update. Omit a field to leave it unchanged.',
+          }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiIssuesIssueIdCommentsRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/issues/{issue_id}/comments',
+  summary: 'Add Comment To Agent Issue',
+  description:
+    "Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.",
+  operationId: 'add_agent_issue_comment_route',
+  request: {
+    params: z.object({
+      issue_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'issue_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Issue Id' },
+          },
+          title: 'Issue Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: AddIssueCommentRequestModelSchema.openapi({ description: 'Comment to append.' }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiIssuesIssueIdMergeRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/issues/{issue_id}/merge',
+  summary: 'Merge Agent Issues',
+  description:
+    "Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.",
+  operationId: 'merge_agent_issues_route',
+  request: {
+    params: z.object({
+      issue_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'issue_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Issue Id' },
+          },
+          title: 'Issue Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: MergeAgentIssuesRequestModelSchema.openapi({
+            description: 'Agent issues to merge into this one.',
+          }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ConvaiIssuesIssueIdTurnCommentsRoute = createRoute({
+  method: 'post',
+  path: '/v1/convai/issues/{issue_id}/turn-comments',
+  summary: 'Add Turn Comment To Agent Issue',
+  description:
+    "Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.",
+  operationId: 'add_agent_issue_turn_comment_route',
+  request: {
+    params: z.object({
+      issue_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'issue_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', title: 'Issue Id' },
+          },
+          title: 'Issue Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: AddTurnCommentRequestModelSchema.openapi({
+            description: 'Turn-level comment to append.',
+          }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
 export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
   method: 'get',
   path: '/v1/convai/agents/{agent_id}/triage-tickets',
-  summary: 'List Agent Conversation Tickets',
+  summary: 'List Agent Issues (Deprecated)',
   description:
-    "List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.",
+    "List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.",
   operationId: 'list_agent_conversation_tickets_route',
   request: {
     params: z.object({
@@ -97478,7 +100186,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
       status: ((schema) =>
         z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
         z.union([
-          AgentConversationTicketStatusSchema,
+          AgentIssueStatusSchema,
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ]),
       )
@@ -97489,10 +100197,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
             in: 'query',
             required: false,
             schema: {
-              anyOf: [
-                { $ref: '#/components/schemas/AgentConversationTicketStatus' },
-                { type: 'null' },
-              ],
+              anyOf: [{ $ref: '#/components/schemas/AgentIssueStatus' }, { type: 'null' }],
               description: 'Filter agent issues by status.',
               title: 'Status',
             },
@@ -97503,7 +100208,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
         }),
       sources: z
         .union([
-          z.array(AgentConversationTicketSourceSchema),
+          z.array(AgentIssueSourceSchema),
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ])
         .exactOptional()
@@ -97514,10 +100219,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
             required: false,
             schema: {
               anyOf: [
-                {
-                  type: 'array',
-                  items: { $ref: '#/components/schemas/AgentConversationTicketSource' },
-                },
+                { type: 'array', items: { $ref: '#/components/schemas/AgentIssueSource' } },
                 { type: 'null' },
               ],
               description:
@@ -97533,7 +100235,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
         }),
       priorities: z
         .union([
-          z.array(AgentConversationTicketPrioritySchema),
+          z.array(AgentIssuePrioritySchema),
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ])
         .exactOptional()
@@ -97544,10 +100246,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
             required: false,
             schema: {
               anyOf: [
-                {
-                  type: 'array',
-                  items: { $ref: '#/components/schemas/AgentConversationTicketPriority' },
-                },
+                { type: 'array', items: { $ref: '#/components/schemas/AgentIssuePriority' } },
                 { type: 'null' },
               ],
               description:
@@ -97573,7 +100272,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
             schema: {
               type: 'string',
               enum: ['created_at', 'priority', 'last_reported'],
-              title: 'AgentConversationTicketSortBy',
+              title: 'AgentIssueSortBy',
               description:
                 'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
               default: 'created_at',
@@ -97581,7 +100280,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
             description:
               'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
           },
-          title: 'AgentConversationTicketSortBy',
+          title: 'AgentIssueSortBy',
           description:
             'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
         }),
@@ -97657,6 +100356,29 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
           description: 'Filter agent issues by an exact label.',
           title: 'Label',
         }),
+      merged_into_issue_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'merged_into_issue_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues merged into this issue.',
+              title: 'Merged Into Issue Id',
+            },
+            description: 'Filter agent issues merged into this issue.',
+          },
+          description: 'Filter agent issues merged into this issue.',
+          title: 'Merged Into Issue Id',
+        }),
       merged_into_ticket_id: ((schema) =>
         z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
         z.union([
@@ -97672,12 +100394,15 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
             required: false,
             schema: {
               anyOf: [{ type: 'string' }, { type: 'null' }],
-              description: 'Filter agent issues merged into this issue.',
+              description: 'Deprecated: use `merged_into_issue_id`.',
+              deprecated: true,
               title: 'Merged Into Ticket Id',
             },
-            description: 'Filter agent issues merged into this issue.',
+            description: 'Deprecated: use `merged_into_issue_id`.',
+            deprecated: true,
           },
-          description: 'Filter agent issues merged into this issue.',
+          description: 'Deprecated: use `merged_into_issue_id`.',
+          deprecated: true,
           title: 'Merged Into Ticket Id',
         }),
       search: ((schema) =>
@@ -97762,21 +100487,20 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
   responses: {
     200: {
       description: 'Successful Response',
-      content: {
-        'application/json': { schema: GetAgentConversationTicketsPageResponseModelSchema },
-      },
+      content: { 'application/json': { schema: GetAgentIssuesPageResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const postV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
   method: 'post',
   path: '/v1/convai/agents/{agent_id}/triage-tickets',
-  summary: 'Create Manual Agent Ticket',
+  summary: 'Create Manual Agent Issue (Deprecated)',
   description:
     "Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.",
   operationId: 'create_manual_agent_ticket_route',
@@ -97825,7 +100549,7 @@ export const postV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
     body: {
       content: {
         'application/json': {
-          schema: CreateManualTicketRequestModelSchema.openapi({
+          schema: CreateManualIssueRequestModelSchema.openapi({
             description: 'Manual agent issue to create.',
           }),
         },
@@ -97836,19 +100560,20 @@ export const postV1ConvaiAgentsAgentIdTriageTicketsRoute = createRoute({
   responses: {
     200: {
       description: 'Successful Response',
-      content: { 'application/json': { schema: AgentConversationTicketResponseModelSchema } },
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const getV1ConvaiTriageTicketsRoute = createRoute({
   method: 'get',
   path: '/v1/convai/triage-tickets',
-  summary: 'List Workspace Conversation Tickets',
+  summary: 'List Workspace Agent Issues (Deprecated)',
   description:
     'List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.',
   operationId: 'list_workspace_conversation_tickets_route',
@@ -97907,10 +100632,33 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
           description: 'Only issues for this agent.',
           title: 'Agent Id',
         }),
+      conversation_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'conversation_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues by conversation id.',
+              title: 'Conversation Id',
+            },
+            description: 'Filter agent issues by conversation id.',
+          },
+          description: 'Filter agent issues by conversation id.',
+          title: 'Conversation Id',
+        }),
       status: ((schema) =>
         z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
         z.union([
-          AgentConversationTicketStatusSchema,
+          AgentIssueStatusSchema,
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ]),
       )
@@ -97921,10 +100669,7 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
             in: 'query',
             required: false,
             schema: {
-              anyOf: [
-                { $ref: '#/components/schemas/AgentConversationTicketStatus' },
-                { type: 'null' },
-              ],
+              anyOf: [{ $ref: '#/components/schemas/AgentIssueStatus' }, { type: 'null' }],
               description: 'Filter agent issues by status.',
               title: 'Status',
             },
@@ -97935,7 +100680,7 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
         }),
       sources: z
         .union([
-          z.array(AgentConversationTicketSourceSchema),
+          z.array(AgentIssueSourceSchema),
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ])
         .exactOptional()
@@ -97946,10 +100691,7 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
             required: false,
             schema: {
               anyOf: [
-                {
-                  type: 'array',
-                  items: { $ref: '#/components/schemas/AgentConversationTicketSource' },
-                },
+                { type: 'array', items: { $ref: '#/components/schemas/AgentIssueSource' } },
                 { type: 'null' },
               ],
               description:
@@ -97965,7 +100707,7 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
         }),
       priorities: z
         .union([
-          z.array(AgentConversationTicketPrioritySchema),
+          z.array(AgentIssuePrioritySchema),
           z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
         ])
         .exactOptional()
@@ -97976,10 +100718,7 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
             required: false,
             schema: {
               anyOf: [
-                {
-                  type: 'array',
-                  items: { $ref: '#/components/schemas/AgentConversationTicketPriority' },
-                },
+                { type: 'array', items: { $ref: '#/components/schemas/AgentIssuePriority' } },
                 { type: 'null' },
               ],
               description:
@@ -98005,7 +100744,7 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
             schema: {
               type: 'string',
               enum: ['created_at', 'priority', 'last_reported'],
-              title: 'AgentConversationTicketSortBy',
+              title: 'AgentIssueSortBy',
               description:
                 'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
               default: 'created_at',
@@ -98013,7 +100752,7 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
             description:
               'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
           },
-          title: 'AgentConversationTicketSortBy',
+          title: 'AgentIssueSortBy',
           description:
             'Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).',
         }),
@@ -98089,6 +100828,29 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
           description: 'Filter agent issues by an exact label.',
           title: 'Label',
         }),
+      merged_into_issue_id: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'merged_into_issue_id',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Filter agent issues merged into this issue.',
+              title: 'Merged Into Issue Id',
+            },
+            description: 'Filter agent issues merged into this issue.',
+          },
+          description: 'Filter agent issues merged into this issue.',
+          title: 'Merged Into Issue Id',
+        }),
       merged_into_ticket_id: ((schema) =>
         z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
         z.union([
@@ -98104,12 +100866,15 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
             required: false,
             schema: {
               anyOf: [{ type: 'string' }, { type: 'null' }],
-              description: 'Filter agent issues merged into this issue.',
+              description: 'Deprecated: use `merged_into_issue_id`.',
+              deprecated: true,
               title: 'Merged Into Ticket Id',
             },
-            description: 'Filter agent issues merged into this issue.',
+            description: 'Deprecated: use `merged_into_issue_id`.',
+            deprecated: true,
           },
-          description: 'Filter agent issues merged into this issue.',
+          description: 'Deprecated: use `merged_into_issue_id`.',
+          deprecated: true,
           title: 'Merged Into Ticket Id',
         }),
       search: ((schema) =>
@@ -98194,21 +100959,20 @@ export const getV1ConvaiTriageTicketsRoute = createRoute({
   responses: {
     200: {
       description: 'Successful Response',
-      content: {
-        'application/json': { schema: GetAgentConversationTicketsPageResponseModelSchema },
-      },
+      content: { 'application/json': { schema: GetAgentIssuesPageResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const postV1ConvaiTriageTicketsRoute = createRoute({
   method: 'post',
   path: '/v1/convai/triage-tickets',
-  summary: 'Create Agent Conversation Ticket',
+  summary: 'Create Agent Issue (Deprecated)',
   description:
     "Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.",
   operationId: 'create_agent_conversation_ticket_route',
@@ -98244,7 +101008,7 @@ export const postV1ConvaiTriageTicketsRoute = createRoute({
     body: {
       content: {
         'application/json': {
-          schema: CreateAgentConversationTicketRequestModelSchema.openapi({
+          schema: CreateAgentIssueRequestModelSchema.openapi({
             description: 'Agent issue to create.',
           }),
         },
@@ -98255,19 +101019,20 @@ export const postV1ConvaiTriageTicketsRoute = createRoute({
   responses: {
     200: {
       description: 'Successful Response',
-      content: { 'application/json': { schema: AgentConversationTicketResponseModelSchema } },
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const getV1ConvaiAgentsAgentIdTriageTicketsAssignableUsersRoute = createRoute({
   method: 'get',
   path: '/v1/convai/agents/{agent_id}/triage-tickets/assignable-users',
-  summary: 'Get Agent Conversation Ticket Assignable Users',
+  summary: 'Get Agent Issue Assignable Users (Deprecated)',
   description:
     'All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.',
   operationId: 'get_assignable_users_route',
@@ -98321,10 +101086,7 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsAssignableUsersRoute = createR
         'application/json': {
           schema: z
             .array(AssignableUserResponseModelSchema)
-            .openapi({
-              title:
-                'Response Get Agent Conversation Ticket Assignable Users V1 Convai Agents  Agent Id  Triage Tickets Assignable Users Get',
-            }),
+            .openapi({ title: 'Response Get Assignable Users Route' }),
         },
       },
     },
@@ -98333,12 +101095,13 @@ export const getV1ConvaiAgentsAgentIdTriageTicketsAssignableUsersRoute = createR
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const getV1ConvaiTriageTicketsAgentqaTicketIdRoute = createRoute({
   method: 'get',
   path: '/v1/convai/triage-tickets/{agentqa_ticket_id}',
-  summary: 'Get Agent Conversation Ticket',
+  summary: 'Get Agent Issue (Deprecated)',
   description: 'Get an agent issue by ID.',
   operationId: 'get_agent_conversation_ticket_route',
   request: {
@@ -98387,19 +101150,20 @@ export const getV1ConvaiTriageTicketsAgentqaTicketIdRoute = createRoute({
   responses: {
     200: {
       description: 'Successful Response',
-      content: { 'application/json': { schema: AgentConversationTicketResponseModelSchema } },
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const deleteV1ConvaiTriageTicketsAgentqaTicketIdRoute = createRoute({
   method: 'delete',
   path: '/v1/convai/triage-tickets/{agentqa_ticket_id}',
-  summary: 'Delete Agent Conversation Ticket',
+  summary: 'Delete Agent Issue (Deprecated)',
   description: 'Delete an agent issue. Restricted to the issue creator or a workspace admin.',
   operationId: 'delete_agent_conversation_ticket_route',
   request: {
@@ -98452,12 +101216,13 @@ export const deleteV1ConvaiTriageTicketsAgentqaTicketIdRoute = createRoute({
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const patchV1ConvaiTriageTicketsAgentqaTicketIdRoute = createRoute({
   method: 'patch',
   path: '/v1/convai/triage-tickets/{agentqa_ticket_id}',
-  summary: 'Update Agent Conversation Ticket',
+  summary: 'Update Agent Issue (Deprecated)',
   description:
     "Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.",
   operationId: 'update_agent_conversation_ticket_route',
@@ -98506,7 +101271,7 @@ export const patchV1ConvaiTriageTicketsAgentqaTicketIdRoute = createRoute({
     body: {
       content: {
         'application/json': {
-          schema: PatchAgentConversationTicketRequestModelSchema.openapi({
+          schema: PatchAgentIssueRequestModelSchema.openapi({
             description: 'Fields to update. Omit a field to leave it unchanged.',
           }),
         },
@@ -98517,19 +101282,20 @@ export const patchV1ConvaiTriageTicketsAgentqaTicketIdRoute = createRoute({
   responses: {
     200: {
       description: 'Successful Response',
-      content: { 'application/json': { schema: AgentConversationTicketResponseModelSchema } },
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const postV1ConvaiTriageTicketsAgentqaTicketIdCommentsRoute = createRoute({
   method: 'post',
   path: '/v1/convai/triage-tickets/{agentqa_ticket_id}/comments',
-  summary: 'Add Comment To Agent Conversation Ticket',
+  summary: 'Add Comment To Agent Issue (Deprecated)',
   description:
     "Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.",
   operationId: 'add_ticket_comment_route',
@@ -98578,7 +101344,7 @@ export const postV1ConvaiTriageTicketsAgentqaTicketIdCommentsRoute = createRoute
     body: {
       content: {
         'application/json': {
-          schema: AddTicketCommentRequestModelSchema.openapi({ description: 'Comment to append.' }),
+          schema: AddIssueCommentRequestModelSchema.openapi({ description: 'Comment to append.' }),
         },
       },
       required: true,
@@ -98587,19 +101353,20 @@ export const postV1ConvaiTriageTicketsAgentqaTicketIdCommentsRoute = createRoute
   responses: {
     200: {
       description: 'Successful Response',
-      content: { 'application/json': { schema: AgentConversationTicketResponseModelSchema } },
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const postV1ConvaiTriageTicketsAgentqaTicketIdMergeRoute = createRoute({
   method: 'post',
   path: '/v1/convai/triage-tickets/{agentqa_ticket_id}/merge',
-  summary: 'Merge Agent Conversation Tickets',
+  summary: 'Merge Agent Issues (Deprecated)',
   description:
     "Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.",
   operationId: 'merge_agent_conversation_tickets_route',
@@ -98648,7 +101415,7 @@ export const postV1ConvaiTriageTicketsAgentqaTicketIdMergeRoute = createRoute({
     body: {
       content: {
         'application/json': {
-          schema: MergeAgentConversationTicketsRequestModelSchema.openapi({
+          schema: MergeAgentIssuesRequestModelSchema.openapi({
             description: 'Agent issues to merge into this one.',
           }),
         },
@@ -98659,19 +101426,20 @@ export const postV1ConvaiTriageTicketsAgentqaTicketIdMergeRoute = createRoute({
   responses: {
     200: {
       description: 'Successful Response',
-      content: { 'application/json': { schema: AgentConversationTicketResponseModelSchema } },
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const postV1ConvaiTriageTicketsAgentqaTicketIdTurnCommentsRoute = createRoute({
   method: 'post',
   path: '/v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments',
-  summary: 'Add Turn Comment To Agent Conversation Ticket',
+  summary: 'Add Turn Comment To Agent Issue (Deprecated)',
   description:
     "Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.",
   operationId: 'add_turn_comment_route',
@@ -98731,13 +101499,14 @@ export const postV1ConvaiTriageTicketsAgentqaTicketIdTurnCommentsRoute = createR
   responses: {
     200: {
       description: 'Successful Response',
-      content: { 'application/json': { schema: AgentConversationTicketResponseModelSchema } },
+      content: { 'application/json': { schema: AgentIssueResponseModelSchema } },
     },
     422: {
       description: 'Validation Error',
       content: { 'application/json': { schema: HTTPValidationErrorSchema } },
     },
   },
+  deprecated: true,
 })
 
 export const getV1ConvaiPhoneNumbersRoute = createRoute({
@@ -128608,6 +131377,402 @@ export const postV1ReceptionResellerWorkspacesWorkspaceIdCompleteOnboardingRoute
   },
 })
 
+export const getV1ReceptionResellerWorkspacesWorkspaceIdTeamRoute = createRoute({
+  method: 'get',
+  path: '/v1/reception/reseller/workspaces/{workspace_id}/team',
+  tags: ['smb', 'reception'],
+  summary: 'Get Reseller Workspace Team',
+  description: "The workspace's members, pending invites and team cap.",
+  operationId: 'smb_reseller_get_workspace_team',
+  request: {
+    params: z.object({
+      workspace_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description:
+                'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+              examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+              title: 'Workspace Id',
+            },
+            description:
+              'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          },
+          description:
+            'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+          title: 'Workspace Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ReceptionResellerWorkspaceTeamResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRoute = createRoute({
+  method: 'post',
+  path: '/v1/reception/reseller/workspaces/{workspace_id}/team/invites',
+  tags: ['smb', 'reception'],
+  summary: 'Invite Reseller Workspace Member',
+  description:
+    "Email an invite to join the workspace, within the plan's team limit. Returns the updated team.",
+  operationId: 'smb_reseller_invite_workspace_member',
+  request: {
+    params: z.object({
+      workspace_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description:
+                'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+              examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+              title: 'Workspace Id',
+            },
+            description:
+              'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          },
+          description:
+            'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+          title: 'Workspace Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: CreateTeamInviteRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ReceptionResellerWorkspaceTeamResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesResendRoute = createRoute({
+  method: 'post',
+  path: '/v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend',
+  tags: ['smb', 'reception'],
+  summary: 'Resend Reseller Workspace Invite',
+  description: 'Email a pending invite again. Returns the updated team.',
+  operationId: 'smb_reseller_resend_workspace_invite',
+  request: {
+    params: z.object({
+      workspace_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description:
+                'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+              examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+              title: 'Workspace Id',
+            },
+            description:
+              'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          },
+          description:
+            'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+          title: 'Workspace Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: BodySmbResellerResendWorkspaceInviteSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ReceptionResellerWorkspaceTeamResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ReceptionResellerWorkspacesWorkspaceIdTeamInvitesRevokeRoute = createRoute({
+  method: 'post',
+  path: '/v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke',
+  tags: ['smb', 'reception'],
+  summary: 'Revoke Reseller Workspace Invite',
+  description: 'Cancel a pending invite, freeing its seat. Returns the updated team.',
+  operationId: 'smb_reseller_revoke_workspace_invite',
+  request: {
+    params: z.object({
+      workspace_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description:
+                'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+              examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+              title: 'Workspace Id',
+            },
+            description:
+              'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          },
+          description:
+            'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+          title: 'Workspace Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: BodySmbResellerRevokeWorkspaceInviteSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ReceptionResellerWorkspaceTeamResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const deleteV1ReceptionResellerWorkspacesWorkspaceIdTeamMembersUserIdRoute = createRoute({
+  method: 'delete',
+  path: '/v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id}',
+  tags: ['smb', 'reception'],
+  summary: 'Remove Reseller Workspace Member',
+  description:
+    'Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.',
+  operationId: 'smb_reseller_remove_workspace_member',
+  request: {
+    params: z.object({
+      workspace_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'workspace_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description:
+                'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+              examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+              title: 'Workspace Id',
+            },
+            description:
+              'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          },
+          description:
+            'ID of the customer workspace. Returned when you provision one; list them with `GET /v1/reception/reseller/workspaces`.',
+          examples: ['3f2c9a7e1b4d4c8e9a6f0b2d5e7c1a93'],
+          title: 'Workspace Id',
+        }),
+      user_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'user_id',
+            in: 'path',
+            required: true,
+            schema: {
+              type: 'string',
+              description: 'User ID of the member to remove',
+              title: 'User Id',
+            },
+            description: 'User ID of the member to remove',
+          },
+          description: 'User ID of the member to remove',
+          title: 'User Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: ReceptionResellerWorkspaceTeamResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
 export const postV1ReceptionResellerWorkspacesWorkspaceIdSubscriptionRoute = createRoute({
   method: 'post',
   path: '/v1/reception/reseller/workspaces/{workspace_id}/subscription',
@@ -129291,6 +132456,228 @@ export const getV1ReceptionResellerBillingUpcomingRoute = createRoute({
     200: {
       description: 'Successful Response',
       content: { 'application/json': { schema: ResellerUpcomingPaymentsResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1ReceptionResellerBulkOperationsRoute = createRoute({
+  method: 'get',
+  path: '/v1/reception/reseller/bulk-operations',
+  tags: ['smb', 'reception'],
+  summary: 'List Reseller Bulk Operations',
+  description: "The reseller's bulk operations, newest first, without their rows.",
+  operationId: 'smb_reseller_list_bulk_operations',
+  request: {
+    query: z.object({
+      cursor: ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'cursor',
+            in: 'query',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description: 'Pagination cursor from previous response',
+              title: 'Cursor',
+            },
+            description: 'Pagination cursor from previous response',
+          },
+          description: 'Pagination cursor from previous response',
+          title: 'Cursor',
+        }),
+      page_size: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(20)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page_size',
+            in: 'query',
+            required: false,
+            schema: {
+              type: 'integer',
+              maximum: 100,
+              minimum: 1,
+              description: 'Number of bulk operations per page',
+              default: 20,
+              title: 'Page Size',
+            },
+            description: 'Number of bulk operations per page',
+          },
+          description: 'Number of bulk operations per page',
+          title: 'Page Size',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: BulkOperationsResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const postV1ReceptionResellerBulkOperationsRoute = createRoute({
+  method: 'post',
+  path: '/v1/reception/reseller/bulk-operations',
+  tags: ['smb', 'reception'],
+  summary: 'Create Reseller Bulk Operation',
+  description:
+    "Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.",
+  operationId: 'smb_reseller_create_bulk_operation',
+  request: {
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: CreateBulkOperationRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    202: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: BulkOperationResponseSchema } },
+    },
+    422: {
+      description: 'Validation Error',
+      content: { 'application/json': { schema: HTTPValidationErrorSchema } },
+    },
+  },
+})
+
+export const getV1ReceptionResellerBulkOperationsBatchIdRoute = createRoute({
+  method: 'get',
+  path: '/v1/reception/reseller/bulk-operations/{batch_id}',
+  tags: ['smb', 'reception'],
+  summary: 'Get Reseller Bulk Operation',
+  description: "A bulk operation's status and every row's outcome.",
+  operationId: 'smb_reseller_get_bulk_operation',
+  request: {
+    params: z.object({
+      batch_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'batch_id',
+            in: 'path',
+            required: true,
+            schema: { type: 'string', description: 'ID of the bulk operation.', title: 'Batch Id' },
+            description: 'ID of the bulk operation.',
+          },
+          description: 'ID of the bulk operation.',
+          title: 'Batch Id',
+        }),
+    }),
+    headers: z.object({
+      'xi-api-key': ((schema) =>
+        z.union([schema, z.preprocess((val) => (val === 'null' ? null : val), schema)]))(
+        z.union([
+          z.string(),
+          z.preprocess((val) => (val === 'null' ? null : val), z.null().nullable()),
+        ]),
+      )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'xi-api-key',
+            in: 'header',
+            required: false,
+            schema: {
+              anyOf: [{ type: 'string' }, { type: 'null' }],
+              description:
+                "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              title: 'Xi-Api-Key',
+            },
+            description:
+              "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          },
+          description:
+            "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+          title: 'Xi-Api-Key',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful Response',
+      content: { 'application/json': { schema: BulkOperationResponseSchema } },
     },
     422: {
       description: 'Validation Error',

@@ -127,10 +127,6 @@ export function getSophosPostureProvidersKey() {
   return ['sophos_posture_providers'] as const
 }
 
-export function getX509AuthProviderKey() {
-  return ['x509_auth_provider'] as const
-}
-
 export function getGetGroupsKey(args: InferRequestType<typeof client.groups.$get>) {
   return ['groups', '/groups', args] as const
 }
@@ -2681,66 +2677,6 @@ export function usePatchIntunePostureProvidersId<TError = unknown>(options?: {
         }: { arg: InferRequestType<(typeof client.intune_posture_providers)[':id']['$patch']> },
       ) => parseResponse(client.intune_posture_providers[':id'].$patch(arg, clientOptions)),
       restMutationOptions,
-    ),
-  }
-}
-
-export function getGetX509AuthProviderKey() {
-  return ['x509_auth_provider', '/x509_auth_provider'] as const
-}
-
-export function useGetX509AuthProvider<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-    >,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetX509AuthProviderKey() : customKey) : null
-  return {
-    swrKey,
-    ...useSWR<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-      >,
-      TError
-    >(
-      swrKey,
-      async () => parseResponse(client.x509_auth_provider.$get(undefined, clientOptions)),
-      restSwrOptions,
-    ),
-  }
-}
-
-export function useImmutableGetX509AuthProvider<TError = unknown>(options?: {
-  swr?: SWRConfiguration<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-    >,
-    TError
-  > & { swrKey?: Key; enabled?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { swr: swrOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
-  const swrKey =
-    enabled !== false ? (customKey === undefined ? getGetX509AuthProviderKey() : customKey) : null
-  return {
-    swrKey,
-    ...useSWRImmutable<
-      Awaited<
-        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-      >,
-      TError
-    >(
-      swrKey,
-      async () => parseResponse(client.x509_auth_provider.$get(undefined, clientOptions)),
-      restSwrOptions,
     ),
   }
 }

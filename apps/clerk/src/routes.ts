@@ -2264,7 +2264,11 @@ const ExternalAccountWithVerificationSchema = z
               : val,
         z.int64(),
       )
-      .openapi({ type: 'integer', format: 'int64', description: 'Unix timestamp of creation\n' }),
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Unix timestamp of last update.\n',
+      }),
     verification: z
       .xor([VerificationOauthSchema, VerificationGoogleOneTapSchema])
       .nullable()
@@ -3093,6 +3097,14 @@ const UserSchema = z
       .exactOptional()
       .openapi({
         description: 'When set to `true`, the user will bypass Device Trust checks during sign-in.',
+      }),
+    app_review_account: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. It is the account you give App Store and Google Play reviewers.',
       }),
     directories: z
       .array(SCIMUserMetadataSchema)
@@ -4320,6 +4332,12 @@ const OAuthApplicationSettingsSchema = z
         description:
           'Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.',
       }),
+    refresh_token_rotation_grace_period: z
+      .int()
+      .openapi({
+        description:
+          'Seconds after a refresh during which the refresh token it replaced can be redeemed once more, for a client that never received the response. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 makes refresh tokens strictly single use.',
+      }),
     revoke_oauth_grants_on_session_end: z
       .boolean()
       .openapi({
@@ -4360,6 +4378,7 @@ const OAuthApplicationSettingsSchema = z
       'aud_claim_enabled',
       'aud_claim_refresh_backfill_enabled',
       'pkce_required',
+      'refresh_token_rotation_grace_period',
       'revoke_oauth_grants_on_session_end',
       'revoke_oauth_grants_on_password_change',
       'client_id_metadata_documents_advertised',
@@ -10380,6 +10399,19 @@ export const getUsersRoute = createRoute({
               'Returns users matching every one of the given metadata filters. Repeat it once per filter; each value\nis a JSON object with these fields:\n\n- `scope` (required): `public`, `private` or `unsafe`, the metadata to match against.\n- `key` (required): a dot-separated path into the metadata, e.g. `settings.theme`. Escape a\n  literal dot in a key as `\\.`.\n- `match` (required): `exists` matches users holding the key, whether it holds a value or nested\n  keys. `equals` matches the whole value, case-insensitively.\n- `value`: required for `equals`; not allowed for `exists`.\n- `negate`: `true` inverts the filter. With `exists` it returns the users who do not hold the\n  key. With `equals` it returns the users who hold the key with a different value.\n\nOther fields are rejected.\n\nWith `metadata`, `offset` plus `limit` cannot exceed 1000, and `starting_after` is not accepted.\n`GET /v1/users/count` does not accept `metadata`.\n\nResults are eventually consistent. A user created, updated or deleted a short time ago may not\nyet be reflected in which users are returned or in their order. To read a user right after\nwriting it, fetch it by ID.',
           },
         }),
+      include_directory_data: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'include_directory_data',
+            in: 'query',
+            required: false,
+            schema: { type: 'boolean' },
+            description:
+              'When `true`, each user includes `directories`, their Directory Sync links and the groups they\nbelong to in each directory.',
+          },
+        }),
       limit: LimitParameterParamsSchema,
       offset: OffsetParameterParamsSchema,
       starting_after: z
@@ -10684,6 +10716,14 @@ export const postUsersRoute = createRoute({
                 .openapi({
                   description:
                     'When set to `true`, the user will bypass Device Trust checks during sign-in.',
+                }),
+              app_review_account: z
+                .boolean()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. Use it for the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a password, and an instance that does not require multi-factor authentication.',
                 }),
               banned: z
                 .boolean()
@@ -11127,12 +11167,28 @@ export const getUsersUserIdRoute = createRoute({
           },
         }),
     }),
+    query: z.object({
+      include_directory_data: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'include_directory_data',
+            in: 'query',
+            required: false,
+            schema: { type: 'boolean' },
+            description:
+              'When `true`, the user includes `directories`, their Directory Sync links and the groups they\nbelong to in each directory.',
+          },
+        }),
+    }),
   },
   responses: {
     200: UserResponse,
     400: ClerkErrorsResponse,
     401: AuthenticationInvalidResponse,
     404: ResourceNotFoundResponse,
+    422: UnprocessableEntityResponse,
   },
 })
 
@@ -11416,6 +11472,14 @@ export const patchUsersUserIdRoute = createRoute({
                 .openapi({
                   description:
                     'When set to `true`, the user will bypass Device Trust checks during sign-in.',
+                }),
+              app_review_account: z
+                .boolean()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'When set to `true`, the user can sign in with a password on an instance with the Native API on, even when password sign-in is off, and skips Device Trust checks. Use it for the account you give App Store and Google Play reviewers. Turning it on requires the Native API, a password, and an instance that does not require multi-factor authentication.',
                 }),
             })
             .openapi({ required: [] }),
@@ -13737,6 +13801,15 @@ export const patchInstanceOauthApplicationSettingsRoute = createRoute({
                 .openapi({
                   description:
                     'Whether all new OAuth authorization-code requests must use PKCE with the S256 challenge method.',
+                }),
+              refresh_token_rotation_grace_period: z
+                .int()
+                .min(0)
+                .max(60)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Seconds after a refresh during which the refresh token it replaced can be redeemed once more, for a client that never received the response. Only the token replaced by the most recent refresh is accepted; older refresh tokens are still treated as reuse. 0 makes refresh tokens strictly single use. Omit this field to leave the setting unchanged.',
                 }),
               revoke_oauth_grants_on_session_end: z
                 .boolean()

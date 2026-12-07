@@ -1,14 +1,14 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.24",
-    "date": "2026-12-04",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "e87e89816629600ba09ffac2a8ff3a92f747239b173c9a08d9f09ef0f0075a75",
     "sources": {
       "https://docs.alpaca.markets/openapi/broker-api.json": {
-        "etag": "W/\"c0134-enCYWlf3lW3WcX9HmACoT8QUbws\"",
-        "sha256": "5a3475ba276958b51e525945b094fb5ebb909c05429069e7404a14d0f4b37005",
-        "canonical": "8f973c7e3f8ab3c36a9dc0608cd649c9498eb0bf510296220ce93e719106524c"
+        "etag": "W/\"c044c-UfJ7fA1kTZPJyVj/JrUOsjLzAhw\"",
+        "sha256": "45624a57637d104ef050529cddc687ed8ff1e9410f72c744dcc096d55e026ce6",
+        "canonical": "7f06ada44c2d456f5256ed8c79d0f09f2044760b2902a0e08554769b5d084389"
       }
     },
     "typecheck": {

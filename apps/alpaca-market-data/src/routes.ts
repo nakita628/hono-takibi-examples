@@ -2820,7 +2820,7 @@ const StockV3LatestBarsRespSchema = z
   .openapi('StockV3LatestBarsResp')
 
 const StockV3LatestFeedSchema = z
-  .enum(['euroctp', 'xetr', 'xhkg', 'xlon', 'xsau'])
+  .enum(['delayed_xlon', 'euroctp', 'xetr', 'xhkg', 'xlon', 'xsau'])
   .openapi('StockV3LatestFeed')
 
 const StockV3QuoteSchema = z
@@ -3723,7 +3723,7 @@ const StockV3HistoricalFeedParamsSchema = StockV3HistoricalFeedSchema.openapi({
 const StockV3LatestFeedParamsSchema = StockV3LatestFeedSchema.openapi({
   param: {
     description:
-      'The source feed of the data. All feeds require a subscription.\n - `euroctp`: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues\n - `xetr`: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)\n - `xhkg`: Hong Kong Stock Exchange (HKEX)\n - `xlon`: London Stock Exchange (LSE)\n - `xsau`: Saudi Exchange (Tadawul)\n',
+      'The source feed of the data. All feeds require a subscription.\n - `delayed_xlon`: London Stock Exchange (LSE) with a 15 minute delay\n - `euroctp`: EuroCTP, the official EU consolidated tape, covering trades from all EU trading venues\n - `xetr`: Xetra, the electronic trading venue of the Frankfurt Stock Exchange (Deutsche Börse)\n - `xhkg`: Hong Kong Stock Exchange (HKEX)\n - `xlon`: London Stock Exchange (LSE)\n - `xsau`: Saudi Exchange (Tadawul)\n',
     example: 'xetr',
     in: 'path',
     name: 'feed',
@@ -4621,37 +4621,8 @@ export const getV1beta1NewsRoute = createRoute({
                     updated_at: '2026-10-21T15:02:10Z',
                     url: 'https://www.moomoo.com/stock/SPCX-US/news?chain_id=Name1K9-3FXPhg.1lcj000&global_content=%7B%22promote_id%22%3A13764,%22sub_promote_id%22%3A64,%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2F105275796%2Fpost%2Fall%22%7D',
                   },
-                  {
-                    author: 'Badar Shaikh',
-                    content:
-                      "<p>It was yet another eventful week for <strong>Tesla Inc</strong> (NASDAQ:TSLA) and CEO <strong>Elon Musk</strong> amid the Roadster's high-flying debut, questions about a possible SpaceX merger and more.</p>",
-                    created_at: '2026-10-18T12:51:02Z',
-                    headline:
-                      "This Week in TSLA: Roadster's Flying Debut, Cybercab Speeding in School Zones, SpaceX Merger and More",
-                    id: 62429279,
-                    images: [
-                      {
-                        size: 'large',
-                        url: 'https://cdn.benzinga.com/files/images/story/2026/10/18/Kaunas--Lithuania-2022---April-14-Tesla-.jpg?width=2048&height=1536',
-                      },
-                      {
-                        size: 'small',
-                        url: 'https://cdn.benzinga.com/files/images/story/2026/10/18/Kaunas--Lithuania-2022---April-14-Tesla-.jpg?width=1024&height=768',
-                      },
-                      {
-                        size: 'thumb',
-                        url: 'https://cdn.benzinga.com/files/images/story/2026/10/18/Kaunas--Lithuania-2022---April-14-Tesla-.jpg?width=250&height=187',
-                      },
-                    ],
-                    source: 'benzinga',
-                    summary:
-                      'This week, Tesla unveiled its flying Roadster, faced Cybercab questions and merger speculation with SpaceX.',
-                    symbols: ['SPCX', 'TSLA'],
-                    updated_at: '2026-10-18T12:51:02Z',
-                    url: 'https://www.benzinga.com/markets/tech/26/10/62429279/this-week-in-tsla-roadsters-flying-debut-cybercab-speeding-in-school-zones-spacex-merger-and-more',
-                  },
                 ],
-                next_page_token: 'MTc5MjMyNzg2MjAwMDAwMDAwMHw2MjQyOTI3OQ==',
+                next_page_token: 'MTc5MjU5NDkzMDAwMDAwMDAwMHwxMDA1MzYxNDU=',
               },
             },
           },

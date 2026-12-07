@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteIlmPolicyPolicyRoute,
   getIlmPolicyPolicyRoute,
+  putIlmPolicyPolicyRoute,
+  deleteIlmPolicyPolicyRoute,
   getIlmPolicyRoute,
   getIlmStatusRoute,
   postIlmMigrateToDataTiersRoute,
   postIlmMoveIndexRoute,
   postIlmStartRoute,
   postIlmStopRoute,
-  putIlmPolicyPolicyRoute,
 } from '../routes'
 
 export const getIlmPolicyPolicyRouteHandler: RouteHandler<typeof getIlmPolicyPolicyRoute> = async (

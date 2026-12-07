@@ -1,12 +1,12 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCcrAutoFollowNameRoute,
   getCcrAutoFollowNameRoute,
+  putCcrAutoFollowNameRoute,
+  deleteCcrAutoFollowNameRoute,
   getCcrAutoFollowRoute,
-  getCcrStatsRoute,
   postCcrAutoFollowNamePauseRoute,
   postCcrAutoFollowNameResumeRoute,
-  putCcrAutoFollowNameRoute,
+  getCcrStatsRoute,
 } from '../routes'
 
 export const getCcrAutoFollowNameRouteHandler: RouteHandler<

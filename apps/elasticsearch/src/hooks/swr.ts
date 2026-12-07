@@ -32629,6 +32629,1881 @@ export function usePostIndexPit<TError = unknown>(options?: {
   }
 }
 
+export function getGetPrometheusApiV1LabelNameValuesKey(
+  args: InferRequestType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/label/:name/values', args] as const
+}
+
+export function useGetPrometheusApiV1LabelNameValues<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1LabelNameValuesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus.api.v1.label[':name'].values.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusApiV1LabelNameValues<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1LabelNameValuesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client._prometheus.api.v1.label)[':name']['values']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus.api.v1.label[':name'].values.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusIndexApiV1LabelNameValuesKey(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/label/:name/values', args] as const
+}
+
+export function useGetPrometheusIndexApiV1LabelNameValues<TError = unknown>(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1LabelNameValuesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client._prometheus[':index'].api.v1.label[':name'].values.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusIndexApiV1LabelNameValues<TError = unknown>(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1LabelNameValuesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client._prometheus)[':index']['api']['v1']['label'][':name']['values']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client._prometheus[':index'].api.v1.label[':name'].values.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusApiV1LabelsKey(
+  args: InferRequestType<typeof client._prometheus.api.v1.labels.$get>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/labels', args] as const
+}
+
+export function useGetPrometheusApiV1Labels<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.labels.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1LabelsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.labels.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusApiV1Labels<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.labels.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1LabelsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.labels.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusApiV1LabelsKey() {
+  return ['_prometheus', '/_prometheus/api/v1/labels', 'POST'] as const
+}
+
+export function usePostPrometheusApiV1Labels<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.labels.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client._prometheus.api.v1.labels.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusApiV1LabelsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client._prometheus.api.v1.labels.$post> },
+      ) => parseResponse(client._prometheus.api.v1.labels.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusIndexApiV1LabelsKey(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/labels', args] as const
+}
+
+export function useGetPrometheusIndexApiV1Labels<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1LabelsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.labels.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusIndexApiV1Labels<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1LabelsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.labels.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusIndexApiV1LabelsKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/labels', 'POST'] as const
+}
+
+export function usePostPrometheusIndexApiV1Labels<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['labels']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusIndexApiV1LabelsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client._prometheus)[':index']['api']['v1']['labels']['$post']
+          >
+        },
+      ) => parseResponse(client._prometheus[':index'].api.v1.labels.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusApiV1MetadataKey(
+  args: InferRequestType<typeof client._prometheus.api.v1.metadata.$get>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/metadata', args] as const
+}
+
+export function useGetPrometheusApiV1Metadata<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.metadata.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.metadata.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1MetadataKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.metadata.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.metadata.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusApiV1Metadata<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.metadata.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.metadata.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1MetadataKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.metadata.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.metadata.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusIndexApiV1MetadataKey(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/metadata', args] as const
+}
+
+export function useGetPrometheusIndexApiV1Metadata<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1MetadataKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.metadata.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusIndexApiV1Metadata<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1MetadataKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['metadata']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.metadata.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusApiV1QueryKey(
+  args: InferRequestType<typeof client._prometheus.api.v1.query.$get>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/query', args] as const
+}
+
+export function useGetPrometheusApiV1Query<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.query.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1QueryKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.query.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusApiV1Query<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.query.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1QueryKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.query.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusApiV1QueryKey() {
+  return ['_prometheus', '/_prometheus/api/v1/query', 'POST'] as const
+}
+
+export function usePostPrometheusApiV1Query<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.query.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client._prometheus.api.v1.query.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusApiV1QueryKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client._prometheus.api.v1.query.$post> },
+      ) => parseResponse(client._prometheus.api.v1.query.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusIndexApiV1QueryKey(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query', args] as const
+}
+
+export function useGetPrometheusIndexApiV1Query<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1QueryKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.query.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusIndexApiV1Query<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1QueryKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.query.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusIndexApiV1QueryKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query', 'POST'] as const
+}
+
+export function usePostPrometheusIndexApiV1Query<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusIndexApiV1QueryKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client._prometheus)[':index']['api']['v1']['query']['$post']
+          >
+        },
+      ) => parseResponse(client._prometheus[':index'].api.v1.query.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusApiV1QueryExemplarsKey(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$get>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/query_exemplars', args] as const
+}
+
+export function useGetPrometheusApiV1QueryExemplars<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1QueryExemplarsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus.api.v1.query_exemplars.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusApiV1QueryExemplars<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1QueryExemplarsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus.api.v1.query_exemplars.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusApiV1QueryExemplarsKey() {
+  return ['_prometheus', '/_prometheus/api/v1/query_exemplars', 'POST'] as const
+}
+
+export function usePostPrometheusApiV1QueryExemplars<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client._prometheus.api.v1.query_exemplars.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusApiV1QueryExemplarsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client._prometheus.api.v1.query_exemplars.$post> },
+      ) => parseResponse(client._prometheus.api.v1.query_exemplars.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusIndexApiV1QueryExemplarsKey(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+  >,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query_exemplars', args] as const
+}
+
+export function useGetPrometheusIndexApiV1QueryExemplars<TError = unknown>(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1QueryExemplarsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client._prometheus[':index'].api.v1.query_exemplars.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusIndexApiV1QueryExemplars<TError = unknown>(
+  args: InferRequestType<
+    (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1QueryExemplarsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client._prometheus[':index'].api.v1.query_exemplars.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusIndexApiV1QueryExemplarsKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query_exemplars', 'POST'] as const
+}
+
+export function usePostPrometheusIndexApiV1QueryExemplars<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusIndexApiV1QueryExemplarsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client._prometheus)[':index']['api']['v1']['query_exemplars']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client._prometheus[':index'].api.v1.query_exemplars.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusApiV1QueryRangeKey(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_range.$get>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/query_range', args] as const
+}
+
+export function useGetPrometheusApiV1QueryRange<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_range.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1QueryRangeKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.query_range.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusApiV1QueryRange<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.query_range.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1QueryRangeKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.query_range.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusApiV1QueryRangeKey() {
+  return ['_prometheus', '/_prometheus/api/v1/query_range', 'POST'] as const
+}
+
+export function usePostPrometheusApiV1QueryRange<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client._prometheus.api.v1.query_range.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client._prometheus.api.v1.query_range.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusApiV1QueryRangeKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client._prometheus.api.v1.query_range.$post> },
+      ) => parseResponse(client._prometheus.api.v1.query_range.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusIndexApiV1QueryRangeKey(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query_range', args] as const
+}
+
+export function useGetPrometheusIndexApiV1QueryRange<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1QueryRangeKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.query_range.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusIndexApiV1QueryRange<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1QueryRangeKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.query_range.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusIndexApiV1QueryRangeKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/query_range', 'POST'] as const
+}
+
+export function usePostPrometheusIndexApiV1QueryRange<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusIndexApiV1QueryRangeKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client._prometheus)[':index']['api']['v1']['query_range']['$post']
+          >
+        },
+      ) => parseResponse(client._prometheus[':index'].api.v1.query_range.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusApiV1WriteKey() {
+  return ['_prometheus', '/_prometheus/api/v1/write', 'POST'] as const
+}
+
+export function usePostPrometheusApiV1Write<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.write.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client._prometheus.api.v1.write.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusApiV1WriteKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client._prometheus.api.v1.write.$post> },
+      ) => parseResponse(client._prometheus.api.v1.write.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusMetricsDatasetApiV1WriteKey() {
+  return ['_prometheus', '/_prometheus/metrics/:dataset/api/v1/write', 'POST'] as const
+}
+
+export function usePostPrometheusMetricsDatasetApiV1Write<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusMetricsDatasetApiV1WriteKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client._prometheus.metrics)[':dataset']['api']['v1']['write']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client._prometheus.metrics[':dataset'].api.v1.write.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusMetricsDatasetNamespaceApiV1WriteKey() {
+  return ['_prometheus', '/_prometheus/metrics/:dataset/:namespace/api/v1/write', 'POST'] as const
+}
+
+export function usePostPrometheusMetricsDatasetNamespaceApiV1Write<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusMetricsDatasetNamespaceApiV1WriteKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client._prometheus.metrics)[':dataset'][':namespace']['api']['v1']['write']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client._prometheus.metrics[':dataset'][':namespace'].api.v1.write.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusApiV1SeriesKey(
+  args: InferRequestType<typeof client._prometheus.api.v1.series.$get>,
+) {
+  return ['_prometheus', '/_prometheus/api/v1/series', args] as const
+}
+
+export function useGetPrometheusApiV1Series<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.series.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.series.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1SeriesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.series.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.series.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusApiV1Series<TError = unknown>(
+  args: InferRequestType<typeof client._prometheus.api.v1.series.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.series.$get>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusApiV1SeriesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.series.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client._prometheus.api.v1.series.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusApiV1SeriesKey() {
+  return ['_prometheus', '/_prometheus/api/v1/series', 'POST'] as const
+}
+
+export function usePostPrometheusApiV1Series<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client._prometheus.api.v1.series.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client._prometheus.api.v1.series.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusApiV1SeriesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client._prometheus.api.v1.series.$post> },
+      ) => parseResponse(client._prometheus.api.v1.series.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetPrometheusIndexApiV1SeriesKey(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>,
+) {
+  return ['_prometheus', '/_prometheus/:index/api/v1/series', args] as const
+}
+
+export function useGetPrometheusIndexApiV1Series<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1SeriesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.series.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetPrometheusIndexApiV1Series<TError = unknown>(
+  args: InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetPrometheusIndexApiV1SeriesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$get']>
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client._prometheus[':index'].api.v1.series.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostPrometheusIndexApiV1SeriesKey() {
+  return ['_prometheus', '/_prometheus/:index/api/v1/series', 'POST'] as const
+}
+
+export function usePostPrometheusIndexApiV1Series<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client._prometheus)[':index']['api']['v1']['series']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client._prometheus)[':index']['api']['v1']['series']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostPrometheusIndexApiV1SeriesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client._prometheus)[':index']['api']['v1']['series']['$post']
+          >
+        },
+      ) => parseResponse(client._prometheus[':index'].api.v1.series.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetPrometheusApiV1StatusBuildinfoKey() {
   return ['_prometheus', '/_prometheus/api/v1/status/buildinfo'] as const
 }

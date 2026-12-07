@@ -1,28 +1,26 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteEventsEventIdRetainRoute,
-  deleteEventsEventIdRoute,
-  deleteEventsIndexRoute,
-  getEventsEventIdClipMp4Route,
-  getEventsEventIdPreviewGifRoute,
-  getEventsEventIdRoute,
-  getEventsEventIdSnapshotCleanWebpRoute,
-  getEventsEventIdSnapshotJpgRoute,
-  getEventsEventIdThumbnailExtensionRoute,
-  getEventsExploreRoute,
   getEventsRoute,
+  getEventsExploreRoute,
   getEventsSearchRoute,
   getEventsSummaryRoute,
-  postEventsCameraNameLabelCreateRoute,
+  getEventsEventIdRoute,
+  deleteEventsEventIdRoute,
+  postEventsEventIdPlusRoute,
+  putEventsEventIdFalsePositiveRoute,
+  postEventsEventIdSubLabelRoute,
+  postEventsEventIdRecognizedLicensePlateRoute,
   postEventsEventIdAttributesRoute,
   postEventsEventIdDescriptionRoute,
-  postEventsEventIdPlusRoute,
-  postEventsEventIdRecognizedLicensePlateRoute,
-  postEventsEventIdRetainRoute,
-  postEventsEventIdSubLabelRoute,
   putEventsEventIdDescriptionRegenerateRoute,
+  deleteEventsIndexRoute,
+  postEventsCameraNameLabelCreateRoute,
   putEventsEventIdEndRoute,
-  putEventsEventIdFalsePositiveRoute,
+  getEventsEventIdSnapshotJpgRoute,
+  getEventsEventIdThumbnailExtensionRoute,
+  getEventsEventIdSnapshotCleanWebpRoute,
+  getEventsEventIdClipMp4Route,
+  getEventsEventIdPreviewGifRoute,
 } from '../routes'
 
 export const getEventsRouteHandler: RouteHandler<typeof getEventsRoute> = async (c) => {
@@ -53,18 +51,6 @@ export const getEventsEventIdRouteHandler: RouteHandler<typeof getEventsEventIdR
 
 export const deleteEventsEventIdRouteHandler: RouteHandler<
   typeof deleteEventsEventIdRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const postEventsEventIdRetainRouteHandler: RouteHandler<
-  typeof postEventsEventIdRetainRoute
-> = async (c) => {
-  throw new Error('Not implemented')
-}
-
-export const deleteEventsEventIdRetainRouteHandler: RouteHandler<
-  typeof deleteEventsEventIdRetainRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

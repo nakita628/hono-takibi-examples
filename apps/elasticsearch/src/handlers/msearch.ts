@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getMsearchRoute,
-  getMsearchTemplateRoute,
   postMsearchRoute,
+  getMsearchTemplateRoute,
   postMsearchTemplateRoute,
 } from '../routes'
 

@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { postMarkdownRawRoute, postMarkdownRoute } from '../routes'
+import type { postMarkdownRoute, postMarkdownRawRoute } from '../routes'
 
 export const postMarkdownRouteHandler: RouteHandler<typeof postMarkdownRoute> = async (c) => {
   throw new Error('Not implemented')

@@ -2,9 +2,9 @@ import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   deleteIntunePostureProvidersIdRoute,
   getIntunePostureProvidersIdRoute,
-  getIntunePostureProvidersRoute,
   patchIntunePostureProvidersIdRoute,
   putIntunePostureProvidersIdRoute,
+  getIntunePostureProvidersRoute,
 } from '../routes'
 
 export const deleteIntunePostureProvidersIdRouteHandler: RouteHandler<

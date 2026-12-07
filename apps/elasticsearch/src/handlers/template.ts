@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTemplateNameRoute,
   getTemplateNameRoute,
-  getTemplateRoute,
-  headTemplateNameRoute,
-  postTemplateNameRoute,
   putTemplateNameRoute,
+  postTemplateNameRoute,
+  deleteTemplateNameRoute,
+  headTemplateNameRoute,
+  getTemplateRoute,
 } from '../routes'
 
 export const getTemplateNameRouteHandler: RouteHandler<typeof getTemplateNameRoute> = async (c) => {

@@ -15,7 +15,10 @@ import type {
   getSmtpStatisticsAggregatedReportRoute,
   getSmtpStatisticsEventsRoute,
   getSmtpStatisticsReportsRoute,
+  postSmtpTemplateConvertHtmlRoute,
   postSmtpTemplatePreviewRoute,
+  postSmtpTemplateUserTemplatesRoute,
+  putSmtpTemplateUserTemplatesTemplateIdRoute,
   getSmtpTemplatesRoute,
   postSmtpTemplatesRoute,
   deleteSmtpTemplatesTemplateIdRoute,
@@ -110,8 +113,26 @@ export const getSmtpStatisticsReportsRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
+export const postSmtpTemplateConvertHtmlRouteHandler: RouteHandler<
+  typeof postSmtpTemplateConvertHtmlRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const postSmtpTemplatePreviewRouteHandler: RouteHandler<
   typeof postSmtpTemplatePreviewRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postSmtpTemplateUserTemplatesRouteHandler: RouteHandler<
+  typeof postSmtpTemplateUserTemplatesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putSmtpTemplateUserTemplatesTemplateIdRouteHandler: RouteHandler<
+  typeof putSmtpTemplateUserTemplatesTemplateIdRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

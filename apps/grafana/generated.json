@@ -1,13 +1,14 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "6f4a039d55ef151061135523a740cef4e5ddbff7277dd13f5a77e88a615d302a",
     "sources": {
       "https://raw.githubusercontent.com/grafana/grafana/main/public/openapi3.json": {
-        "etag": "W/\"9dece143e9e778a1a50da9ffde5bf41c22151087b4201334a304a6f124fce4dc\"",
-        "sha256": "eee25b3cb8e396124c3f6ec8ac97a36c214deeaa3d49f9e209a1fb270859d2e3"
+        "etag": "W/\"c777ed83900fa3937f74dd52b5474c70f287d0cde38d0d80dadcf49a858a8eda\"",
+        "sha256": "7f745e7d208fa8f8d3c6a3cc96476d5cb642f88919d4860113b2ffdabfffb1ac",
+        "canonical": "094c8b772479e50d1f13ffa7e8d695760fa6275274fbec01853db8c7a41e0ee7"
       }
     },
     "typecheck": {

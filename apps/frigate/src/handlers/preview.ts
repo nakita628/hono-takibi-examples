@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getPreviewCameraNameStartStartTsEndEndTsFramesRoute,
   getPreviewCameraNameStartStartTsEndEndTsRoute,
-  getPreviewFileNameThumbnailJpgRoute,
-  getPreviewFileNameThumbnailWebpRoute,
   getPreviewYearMonthDayHourCameraNameTzNameRoute,
+  getPreviewCameraNameStartStartTsEndEndTsFramesRoute,
+  getPreviewFileNameThumbnailWebpRoute,
+  getPreviewFileNameThumbnailJpgRoute,
 } from '../routes'
 
 export const getPreviewCameraNameStartStartTsEndEndTsRouteHandler: RouteHandler<

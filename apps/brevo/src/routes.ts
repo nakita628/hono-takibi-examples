@@ -4139,7 +4139,7 @@ const SendTestEmailSchema = z
       .exactOptional()
       .openapi({
         description:
-          'List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. You can not send more than 50 test emails per day_.\n',
+          'List of the email addresses of the recipients whom you wish to send the test mail. _If left empty, the test mail will be sent to your entire test list. Per-request and daily limits apply, see the endpoint description_.\n',
       }),
   })
   .openapi({ required: [] })
@@ -5551,6 +5551,441 @@ export const getAccountRoute = createRoute({
       },
     },
     400: ErrorModelResponse,
+  },
+})
+
+export const putBrandingAccountWebsiteRoute = createRoute({
+  method: 'put',
+  path: '/branding/account/website',
+  tags: ['Branding'],
+  summary: 'Set the website of the brand kit',
+  description:
+    "Save the website the account's brand kit belongs to. This only stores the website on the brand kit; it does not change the organization's own website and does not look anything up. To get a brand kit suggestion from a website, use `POST /branding/brand-fetch`.",
+  operationId: 'updateBrandWebsite',
+  request: {
+    body: {
+      description: 'Website of the brand kit',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              website: z
+                .string()
+                .openapi({
+                  description:
+                    'Website the brand kit belongs to, for example `acme.com` or `https://www.acme.com`. It is reduced to a host name and must end in a real top-level domain. An empty string clears the website.\n',
+                  example: 'acme.com',
+                }),
+            })
+            .openapi({ required: ['website'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Website saved',
+      content: {
+        'application/json': {
+          schema: z.object({ message: z.string().exactOptional() }).openapi({ required: [] }),
+          examples: { response: { value: { message: 'Website updated successfully' } } },
+        },
+      },
+    },
+    400: {
+      description: 'The website is not a valid domain',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const getBrandingBrandRoute = createRoute({
+  method: 'get',
+  path: '/branding/brand',
+  tags: ['Branding'],
+  summary: 'Get the brand kit',
+  description:
+    "Get the account's brand kit (logo, colors, fonts and social links) and its website. Read it before building an email so the email uses the account's real logo, colors and fonts, and before changing the kit with `POST /branding/brand`.",
+  operationId: 'getBrand',
+  responses: {
+    200: {
+      description: 'The brand kit',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              website: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Website of the brand kit' }),
+              branding: z
+                .object({
+                  name: z.string().exactOptional(),
+                  domain: z.string().exactOptional(),
+                  description: z.string().exactOptional(),
+                  logo: z.string().exactOptional().openapi({ description: 'URL of the logo' }),
+                  colors: z
+                    .array(z.string())
+                    .exactOptional()
+                    .openapi({ description: 'Brand colors, as `#RRGGBB`' }),
+                  fonts: z
+                    .array(
+                      z
+                        .object({
+                          name: z.string().exactOptional(),
+                          role: z.enum(['paragraph', 'headings']).exactOptional(),
+                          type: z.enum(['standard', 'webfont', 'custom']).exactOptional(),
+                          fallback: z.string().exactOptional(),
+                          id: z.string().exactOptional(),
+                        })
+                        .openapi({ required: [] }),
+                    )
+                    .exactOptional(),
+                  socialMediaLinks: z
+                    .array(
+                      z
+                        .object({
+                          id: z.string().exactOptional(),
+                          name: z.string().exactOptional(),
+                          url: z.string().exactOptional(),
+                          title: z.string().exactOptional(),
+                          thumbnailUrl: z.string().exactOptional(),
+                        })
+                        .openapi({ required: [] }),
+                    )
+                    .exactOptional(),
+                  socialMediaIcons: z
+                    .array(
+                      z
+                        .object({
+                          id: z.string().exactOptional(),
+                          title: z.string().exactOptional(),
+                          thumbnailUrl: z.string().exactOptional(),
+                        })
+                        .openapi({ required: [] }),
+                    )
+                    .exactOptional(),
+                  fetched: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({ description: 'The kit was filled from a website lookup' }),
+                  updatedAt: z.iso.datetime({ offset: true }).exactOptional(),
+                })
+                .exactOptional()
+                .openapi({ description: 'The brand kit', required: [] }),
+            })
+            .openapi({ required: [] }),
+          examples: {
+            response: {
+              value: {
+                website: 'acme.com',
+                branding: {
+                  name: 'Acme',
+                  domain: 'acme.com',
+                  description: 'Outdoor gear for everyone',
+                  logo: 'https://img.mailinblue.com/1234/images/logo.png',
+                  colors: ['#0B1F33', '#FF6A00'],
+                  fonts: [
+                    { name: 'Georgia', role: 'headings', type: 'standard' },
+                    { name: 'Arial', role: 'paragraph', type: 'standard' },
+                  ],
+                  socialMediaLinks: [{ name: 'instagram', url: 'https://instagram.com/acme' }],
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+})
+
+export const postBrandingBrandRoute = createRoute({
+  method: 'post',
+  path: '/branding/brand',
+  tags: ['Branding'],
+  summary: 'Update the brand kit',
+  description:
+    "Save the account's brand kit. This overwrites what is stored and refreshes the thumbnails of branded templates. Read the current kit first with `GET /branding/brand`. To change one part (for example only the colors), send that part with `partialUpdateField`. Never send a partial kit without `partialUpdateField`: everything left out would be erased.\n",
+  operationId: 'updateBrand',
+  request: {
+    body: {
+      description: 'The brand kit, or the one part of it to change',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              partialUpdateField: z
+                .enum(['logo', 'colors', 'socialMediaLinks', 'fonts'])
+                .exactOptional()
+                .openapi({
+                  description:
+                    'The one part of the kit to change: `logo`, `colors`, `socialMediaLinks` or `fonts`. Only that field is saved and the rest of the kit is kept. Set it whenever only one part changes. Leave it out only to replace the whole kit,: logo, colors and fonts that are not sent are emptied, and social links are removed.\n',
+                }),
+              logo: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'URL of the logo image, or an empty string for no logo',
+                  example: 'https://img.mailinblue.com/1234/images/logo.png',
+                }),
+              colors: z
+                .array(z.string())
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Brand colors. Each one exactly `#RRGGBB` (six hex digits, for example `#FF6A00`); `#FFF` or `rgb(...)` is refused.\n',
+                  example: ['#0B1F33', '#FF6A00'],
+                }),
+              fonts: z
+                .array(
+                  z
+                    .object({
+                      name: z.string(),
+                      role: z.enum(['paragraph', 'headings']),
+                      type: z.enum(['standard', 'webfont', 'custom']),
+                      fallback: z.string().exactOptional(),
+                      id: z.string().exactOptional(),
+                    })
+                    .openapi({ required: ['name', 'role', 'type'] }),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    "Brand fonts. Each item is `{name, role, type, fallback?, id?}`. `role` is `paragraph` or `headings`. `type` is `standard`, `webfont` or `custom`. A `standard` font's `name` must be one of Arial, Arial Black, Comic Sans MS, Courier New, Georgia, Impact, Lucida Sans Unicode, Palatino, Tahoma, Times New Roman, Trebuchet MS, Verdana. A `webfont` must be in Brevo's web font list. `webfont` and `custom` fonts need a `fallback` from the standard list; a `custom` font needs the `id` of a font uploaded to the account.\n",
+                  example: [
+                    { name: 'Georgia', role: 'headings', type: 'standard' },
+                    { name: 'Arial', role: 'paragraph', type: 'standard' },
+                  ],
+                }),
+              socialMediaLinks: z
+                .array(
+                  z
+                    .object({ id: z.string().exactOptional(), name: z.string(), url: z.string() })
+                    .openapi({ required: ['name', 'url'] }),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Social links. Each item is `{name, url, id?}`. `name` is one of facebook, twitter, youtube, instagram, linkedin, gplus, flickr, pinterest, vimeo, website, xing, archello, apple-music, bandcamp, deezer, discord, github, goodreads, houzz, line, medium, messenger, mixcloud, reddit, rss, skype, snapchat, soundcloud, spotify, telegram, tiktok, tripadvisor, whatsapp, link, wordpress, twitch, or `custom-icon` (which needs the `id` of an existing custom icon, see `GET /branding/social-icons`). `url` is an `http(s)://` link, a `mailto:` address or a `tel:` number.\n',
+                  example: [{ name: 'instagram', url: 'https://instagram.com/acme' }],
+                }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Brand kit saved',
+      content: {
+        'application/json': {
+          schema: z.object({ message: z.string().exactOptional() }).openapi({ required: [] }),
+          examples: { response: { value: { message: 'Data stored successfully' } } },
+        },
+      },
+    },
+    400: {
+      description:
+        'Bad request. Possible causes include a color that is not `#RRGGBB`, an invalid logo URL, an unknown font, font role or fallback, an unknown social network or an invalid social link, or an unknown `partialUpdateField`.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const postBrandingBrandFetchRoute = createRoute({
+  method: 'post',
+  path: '/branding/brand-fetch',
+  tags: ['Branding'],
+  summary: 'Suggest a brand kit from a website',
+  description:
+    "Look up a website and suggest a brand kit (logo, colors, fonts, social links). Nothing is saved: save the suggestion you want to keep with `POST /branding/brand`. Each new domain uses one of the account's limited lookups (about 5 per 7 days), so do not retry or try variants of the domain.\n",
+  operationId: 'fetchBrandFromWebsite',
+  request: {
+    body: {
+      description: 'Website to look up',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              website: z
+                .string()
+                .openapi({
+                  description:
+                    'Website to look up, for example `acme.com`. It is reduced to a host name and must end in a real top-level domain.\n',
+                  example: 'acme.com',
+                }),
+            })
+            .openapi({ required: ['website'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Suggested brand kit',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              domain: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Domain that was looked up' }),
+              branding: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Suggested brand kit, in the same shape as `GET /branding/brand` returns. Not saved.',
+                }),
+            })
+            .openapi({ required: [] }),
+          examples: {
+            response: {
+              value: {
+                domain: 'acme.com',
+                branding: {
+                  name: 'Acme',
+                  logo: 'https://asset.brandfetch.io/acme/logo.png',
+                  colors: ['#0B1F33', '#FF6A00'],
+                  fonts: [{ name: 'Arial', role: 'paragraph', type: 'standard' }],
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description:
+        'The website is not a valid domain, the domain is unknown, or the account has used up its lookups (`exceed_fetch_count`, at most 5 new lookups per 7 days)',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const getBrandingSocialIconsRoute = createRoute({
+  method: 'get',
+  path: '/branding/social-icons',
+  tags: ['Branding'],
+  summary: 'List custom social icons',
+  description:
+    "List the account's custom social icons. Their `id` is what a `custom-icon` social link in the brand kit refers to.",
+  operationId: 'getSocialIcons',
+  responses: {
+    200: {
+      description: 'Custom social icons of the account',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              socialMediaIcons: z
+                .array(
+                  z
+                    .object({
+                      id: z.string().exactOptional(),
+                      title: z.string().exactOptional(),
+                      thumbnailUrl: z.string().exactOptional(),
+                    })
+                    .openapi({ required: [] }),
+                )
+                .exactOptional(),
+            })
+            .openapi({ required: [] }),
+          examples: {
+            response: {
+              value: {
+                socialMediaIcons: [
+                  {
+                    id: '5f2c1a',
+                    title: 'Community forum',
+                    thumbnailUrl: 'https://img.mailinblue.com/1234/images/forum.png',
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+})
+
+export const postBrandingSocialIconsRoute = createRoute({
+  method: 'post',
+  path: '/branding/social-icons',
+  tags: ['Branding'],
+  summary: 'Add or update a custom social icon',
+  description:
+    'Add a custom social icon to the account, or update one when `id` is given. To show it in emails, add a `custom-icon` social link with its `id` through `POST /branding/brand`.',
+  operationId: 'upsertSocialIcon',
+  request: {
+    body: {
+      description: 'The custom icon',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'ID of an existing custom icon to update. Leave it out to add a new icon.',
+                }),
+              title: z
+                .string()
+                .openapi({
+                  description:
+                    'Name of the icon. 1 to 50 letters, digits, spaces, `_` or `-`, starting with a letter or digit.',
+                  example: 'Community forum',
+                }),
+              thumbnailUrl: z
+                .string()
+                .openapi({
+                  description: "URL of the icon image. It is shown in the account's emails.",
+                  example: 'https://img.mailinblue.com/1234/images/forum.png',
+                }),
+            })
+            .openapi({ required: ['title', 'thumbnailUrl'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'The saved icon, with its ID',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z.string().exactOptional(),
+              title: z.string().exactOptional(),
+              thumbnailUrl: z.string().exactOptional(),
+            })
+            .openapi({ required: [] }),
+          examples: {
+            response: {
+              value: {
+                id: '5f2c1a',
+                title: 'Community forum',
+                thumbnailUrl: 'https://img.mailinblue.com/1234/images/forum.png',
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description: 'The title or the image URL is invalid',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
   },
 })
 
@@ -33294,7 +33729,7 @@ export const postEmailCampaignsCampaignIdSendTestRoute = createRoute({
   tags: ['Email Campaigns'],
   summary: 'Send an email campaign to your test list',
   description:
-    'Send a test version of an email campaign to specified email addresses or your entire test list. If the emailTo array is left empty, the test mail will be sent to all addresses in your test list. You can send a maximum of 50 test emails per day.',
+    'Send a test version of an email campaign to specified email addresses or your entire test list. If the emailTo array is left empty, the test mail will be sent to all addresses in your test list. You can pass up to 50 addresses in emailTo per request (100 for Enterprise accounts). A daily limit on the total number of test emails also applies.',
   operationId: 'sendTestEmail',
   request: {
     params: z.object({
@@ -41490,6 +41925,275 @@ export const getSmtpStatisticsReportsRoute = createRoute({
   },
 })
 
+export const postSmtpTemplateConvertHtmlRoute = createRoute({
+  method: 'post',
+  path: '/smtp/template/convert-html',
+  tags: ['Email editor'],
+  summary: 'Convert HTML into a drag-and-drop design',
+  description:
+    "Convert email HTML into a design for Brevo's drag-and-drop editor, to preview or inspect the design or the normalizer report before saving. Nothing is saved. To save email HTML as an editable template, prefer sending the HTML directly as `html` to `POST /smtp/template/user-templates` or `PUT /smtp/template/user-templates/{templateId}`; it is converted the same way in that one call, and the large design does not have to be copied back. If you do save the result of this endpoint, pass `design` unmodified as `newsletterContent`. By default the HTML is first rewritten into shapes the converter understands; `normalizer` lists the changes and `notKept` lists what the editor cannot hold. Check the reply before saving: an unclosed brace named in `notKept.styleRules.warning` or an image dropped from a button (`normalizer.dropped`, move it to its own row) are worth fixing in the HTML before converting again; when saving, set `notKept.hidden` text as `previewText`. Mobile or dark-mode styles are not supported yet, and Outlook-only content is not kept. Hover effects and font imports are expected to be dropped.",
+  operationId: 'convertHtml',
+  request: {
+    body: {
+      description: 'HTML to convert',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              html: z
+                .string()
+                .openapi({
+                  description:
+                    'The email HTML to convert. Must not be blank; at most 2 MiB. The whole request body is limited to 5 MiB.',
+                  example:
+                    '<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>',
+                }),
+              normalize: z
+                .boolean()
+                .default(true)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Rewrite the HTML into shapes the converter understands before converting it. Defaults to `true`; leave it on unless the HTML must be converted as written. HTML larger than 128 KiB is never normalized; `normalizer.warning` then says so.\n',
+                }),
+              format: z
+                .enum(['json', 'yaml'])
+                .default('json')
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Shape of `design` in the response. `json` (default) returns an object that can be passed unmodified as `newsletterContent` to `POST /smtp/template/user-templates` or `PUT /smtp/template/user-templates/{templateId}`. `yaml` returns the same design as a YAML string, easier to read but not accepted by those endpoints. To save HTML as a template, send it as `html` to those endpoints instead of copying `design`.\n',
+                }),
+              subject: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Email subject stored on the design',
+                  example: 'Welcome to Acme',
+                }),
+              name: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Template name stored on the design',
+                  example: 'Welcome email',
+                }),
+            })
+            .openapi({ required: ['html'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description:
+        'The converted design, the normalizer report when normalizing was on, and what the editor cannot hold (`notKept`)',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              format: z
+                .enum(['json', 'yaml'])
+                .exactOptional()
+                .openapi({ description: 'Format of `design`, as requested' }),
+              design: z
+                .any()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'The drag-and-drop design. An object when `format` is `json`; a YAML string when `format` is `yaml`.',
+                }),
+              normalizer: z
+                .object({
+                  applied: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({ description: 'The HTML was rewritten' }),
+                  changes: z
+                    .array(
+                      z
+                        .object({
+                          rule: z.string().exactOptional(),
+                          where: z
+                            .string()
+                            .exactOptional()
+                            .openapi({ description: 'Path to the element in the HTML' }),
+                          what: z.string().exactOptional(),
+                          dropped: z
+                            .boolean()
+                            .exactOptional()
+                            .openapi({
+                              description: 'Present and true when the rewrite removed content',
+                            }),
+                        })
+                        .openapi({ required: [] }),
+                    )
+                    .exactOptional()
+                    .openapi({ description: 'Every rewrite, in order' }),
+                  dropped: z
+                    .array(
+                      z
+                        .object({
+                          rule: z.string().exactOptional(),
+                          where: z.string().exactOptional(),
+                          what: z.string().exactOptional(),
+                        })
+                        .openapi({ required: [] }),
+                    )
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Content the normalizer removed while rewriting the HTML, such as an image or a second link inside a button. Only present when `normalize` is `true`. Change that part of the HTML, for example put the image in its own row next to the button, and convert again. What the editor cannot hold at all is in `notKept`.',
+                    }),
+                  remaining: z
+                    .array(
+                      z
+                        .object({
+                          rule: z.string().exactOptional(),
+                          where: z.string().exactOptional(),
+                          problem: z.string().exactOptional(),
+                        })
+                        .openapi({ required: [] }),
+                    )
+                    .exactOptional()
+                    .openapi({ description: 'Problems still found after rewriting' }),
+                  warning: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Why the original HTML was used (larger than 128 KiB, or the normalizer failed)',
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description: 'What the normalizer did. Left out when `normalize` is `false`.',
+                  required: [],
+                }),
+              notKept: z
+                .object({
+                  styleRules: z
+                    .object({
+                      notCopied: z
+                        .array(
+                          z
+                            .object({
+                              reason: z
+                                .enum([
+                                  'mobile',
+                                  'dark-mode',
+                                  'pseudo-class',
+                                  'font',
+                                  'other-at-rule',
+                                ])
+                                .openapi({
+                                  description:
+                                    "- `mobile`: an `@media` rule for a screen size or device (`max-width`, `orientation`, ...). Not supported yet: the mobile layout is not kept.\n- `dark-mode`: an `@media (prefers-color-scheme: dark)` rule, or an Outlook.com dark mode selector (`[data-ogsc]`, `[data-ogsb]`). Not supported yet: the dark mode colours are not kept.\n- `pseudo-class`: a rule for a state or a part of an element (`:hover`, `:focus`, `::before`, ...). Usually nothing to do.\n- `font`: an `@font-face` or `@import` rule. Usually nothing to do: the design uses the editor's fonts.\n- `other-at-rule`: any other `@` rule (`@keyframes`, `@supports`, `@page`, an `@media` for print or every screen).\n",
+                                }),
+                              count: z
+                                .int()
+                                .openapi({
+                                  description:
+                                    'Number of distinct rules. An at-rule counts once for all the rules inside it; each selector of a list counts on its own.',
+                                }),
+                              examples: z
+                                .array(z.string())
+                                .max(2)
+                                .openapi({
+                                  description:
+                                    'The first two rules seen, a selector (`.btn:hover`) or an at-rule with its condition (`@media (max-width:600px)`). An example longer than 80 characters is cut and ends with `…`.',
+                                }),
+                            })
+                            .openapi({ required: ['reason', 'count', 'examples'] }),
+                        )
+                        .openapi({
+                          description:
+                            'One group per reason, in the order of `reason`. A reason with no rule is left out.',
+                        }),
+                      warning: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Why no rule at all was copied, a fixed sentence; absent when rules were copied. "A <style> block has an unclosed brace, so its rules were not copied onto the elements." (`notCopied` is then empty): close the brace and send the HTML again. The other values say the HTML is larger than 128 KiB, or that the rules could not be copied.',
+                        }),
+                    })
+                    .openapi({
+                      description:
+                        '`<style>` rules that could not be copied onto the elements, when the reader can notice it. The converter reads only `style` attributes, so the rules of a `<style>` block are first copied onto the elements they match. Rules whose loss is not visible are never listed: resets (`*`), `:link`, `:visited` and `:root` rules, email client workarounds, and rules that style no element.',
+                      required: ['notCopied'],
+                    }),
+                  hidden: z
+                    .array(z.string())
+                    .openapi({
+                      description:
+                        "Hidden text, usually the inbox preview line (preheader); the converter removes elements hidden with `display:none`. Set it as the template's `previewText` instead. Whitespace is collapsed and template tags are kept as written. Elements without text, such as a tracking pixel, are not listed.",
+                    }),
+                  outlookOnly: z
+                    .array(z.string())
+                    .openapi({
+                      description:
+                        'Content shown only in Outlook, in conditional comments such as `<!--[if mso]>...<![endif]-->`; the converter removes every comment. If it matters, move it into the normal HTML and send it again. Content shown to other clients (`<!--[if !mso]><!-->...<!--<![endif]-->`) is kept. Blocks that hold only layout or repeat kept content (the VML copy of a button) are not listed; a block with images but no text is listed as `Outlook-only image: <src>`.',
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'What the drag-and-drop editor cannot hold, so the design leaves it out on purpose. Always returned, even when `normalize` is `false`. Content the normalizer removed while rewriting is in `normalizer.dropped`; anything missing from a saved template is in `conversion.lost` of the create or update template response. Each list is empty when there is nothing to report and holds at most 20 items, without duplicates, in the order they appear in the HTML.',
+                  required: ['styleRules', 'hidden', 'outlookOnly'],
+                }),
+            })
+            .openapi({ required: [] }),
+          examples: {
+            response: {
+              value: {
+                format: 'json',
+                design: { author: 'AI Content Generation', body: { content: [] } },
+                normalizer: {
+                  applied: true,
+                  changes: [
+                    {
+                      rule: 'buttons',
+                      where: 'body > table > tbody > tr > td > a',
+                      what: 'rebuilt a styled link as a button',
+                    },
+                  ],
+                  dropped: [],
+                  remaining: [],
+                },
+                notKept: {
+                  styleRules: {
+                    notCopied: [
+                      { reason: 'mobile', count: 1, examples: ['@media (max-width:600px)'] },
+                    ],
+                  },
+                  hidden: ['Preview: your order shipped'],
+                  outlookOnly: [],
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description:
+        'Bad request. The body is not valid JSON, `html` is missing or blank, or `format` is not `json` or `yaml`.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    413: {
+      description:
+        'Too large. The HTML is larger than 2 MiB, or the request body is larger than 5 MiB.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    422: {
+      description: 'The HTML could not be converted to a drag-and-drop design',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
 export const postSmtpTemplatePreviewRoute = createRoute({
   method: 'post',
   path: '/smtp/template/preview',
@@ -41625,6 +42329,765 @@ export const postSmtpTemplatePreviewRoute = createRoute({
       },
     },
     400: ErrorModelResponse,
+  },
+})
+
+export const postSmtpTemplateUserTemplatesRoute = createRoute({
+  method: 'post',
+  path: '/smtp/template/user-templates',
+  tags: ['Email editor'],
+  summary: 'Create a drag-and-drop email template',
+  description:
+    "Create an email template in Brevo's drag-and-drop editor. To save email HTML as an editable template, send the HTML in `html`; it is converted to a drag-and-drop design in the same call, exactly like `POST /smtp/template/convert-html`. There is no need to convert it first and copy the design back, which can cut off or alter a long design. Alternatively, send a design returned by the HTML conversion, unmodified, in `newsletterContent`. Send `html` or `newsletterContent`, not both; with neither, an empty template is created. Returns the ID of the new template, which can be opened and edited at `https://app.brevo.com/templates/email/edit/{id}`. When `html` was sent, the reply has `conversion` (`lost`, `normalizer`, `notKept`). Check it before relying on the template: simplify any part listed in `lost` (a URL that only gained `https://` is fine), close an unclosed brace named in `notKept.styleRules.warning`, move an image dropped from a button (`normalizer.dropped`) to its own row, and set `notKept.hidden` text as `previewText`, then update the template with `PUT /smtp/template/user-templates/{templateId}`. Mobile or dark-mode styles are not supported yet, and Outlook-only content is not kept. Hover effects and font imports are expected to be dropped. For a code-only template that keeps the HTML as written, use `POST /smtp/templates` instead.",
+  operationId: 'createTemplate',
+  request: {
+    body: {
+      description: 'Values to create the template',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              name: z
+                .string()
+                .openapi({
+                  description:
+                    'Name of the template, as shown in the templates list. Up to 100 characters, no HTML.',
+                  example: 'Welcome email',
+                }),
+              type: z
+                .enum(['template', 'automation_template'])
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Kind of template to create. `template` for a campaign template, `automation_template` for an automation template. Defaults to `automation_template` when omitted.\n',
+                  example: 'template',
+                }),
+              subject: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Subject line of the template',
+                  example: 'Welcome to Acme',
+                }),
+              previewText: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Preview text (pre-header) shown next to the subject in the inbox',
+                  example: 'Your account is ready',
+                }),
+              senderId: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description:
+                    'ID of a sender of the account (see `GET /senders`). When omitted, the sender is set later in the editor; a template needs a sender before it can be sent.\n',
+                  example: 3,
+                }),
+              senderName: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "Name shown as the sender. Defaults to the account's default sender name.",
+                  example: 'Acme',
+                }),
+              locale: z
+                .enum(['en', 'fr', 'de', 'it', 'pt'])
+                .exactOptional()
+                .openapi({
+                  description: 'Locale of the editor for this template. Defaults to `en`.',
+                  example: 'en',
+                }),
+              newsletterContent: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Design of the template in the drag-and-drop editor format, as returned by the HTML conversion. Pass it unmodified: the design is not validated or repaired. Cannot be sent with `html`; to save email HTML, send it in `html` instead. When both are omitted, an empty drag-and-drop template is created.\n',
+                }),
+              html: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Email HTML to save as the template design. It is converted to a drag-and-drop design exactly like the HTML conversion (`POST /smtp/template/convert-html`), then saved as if that design had been sent in `newsletterContent`. At most 2 MiB, and not only whitespace. Cannot be sent with `newsletterContent`. The reply then has `conversion`.\n',
+                  example:
+                    '<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>',
+                }),
+              normalize: z
+                .boolean()
+                .default(true)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Only used with `html`. Rewrite the HTML into shapes the converter understands before converting it, as the HTML conversion does. Defaults to `true`; leave it on unless the HTML must be converted as written.\n',
+                }),
+            })
+            .openapi({ required: ['name'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Template created',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z
+                .int()
+                .openapi({
+                  description:
+                    'ID of the created template. It opens in the editor at `https://app.brevo.com/templates/email/edit/{id}`',
+                  example: 42,
+                }),
+              thumbnailUrl: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'URL of the template thumbnail. Only returned for `automation_template`.',
+                  example: 'https://img.mailinblue.com/automation-templates/42/thumbnail.png',
+                }),
+              sender: z
+                .object({
+                  id: z
+                    .int()
+                    .exactOptional()
+                    .openapi({ description: 'ID of the sender', example: 3 }),
+                  name: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description: 'Name shown as the sender, as stored on the template',
+                      example: 'Acme',
+                    }),
+                  email: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description: 'Email address of the sender',
+                      example: 'hello@acme.com',
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Sender stored on the template. Only returned when the template has a sender.',
+                  required: [],
+                }),
+              conversion: z
+                .object({
+                  normalizer: z
+                    .object({
+                      applied: z
+                        .boolean()
+                        .exactOptional()
+                        .openapi({ description: 'The HTML was rewritten' }),
+                      changes: z
+                        .array(
+                          z
+                            .object({
+                              rule: z.string().exactOptional(),
+                              where: z
+                                .string()
+                                .exactOptional()
+                                .openapi({ description: 'Path to the element in the HTML' }),
+                              what: z.string().exactOptional(),
+                              dropped: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description: 'Present and true when the rewrite removed content',
+                                }),
+                            })
+                            .openapi({ required: [] }),
+                        )
+                        .exactOptional()
+                        .openapi({ description: 'Every rewrite, in order' }),
+                      dropped: z
+                        .array(
+                          z
+                            .object({
+                              rule: z.string().exactOptional(),
+                              where: z.string().exactOptional(),
+                              what: z.string().exactOptional(),
+                            })
+                            .openapi({ required: [] }),
+                        )
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Content the normalizer removed while rewriting the HTML, such as an image or a second link inside a button. Only present when `normalize` is `true`. Change that part of the HTML, for example put the image in its own row next to the button, and update the template with `html` again. What the editor cannot hold at all is in `notKept`; anything missing from the saved template is in `lost`.',
+                        }),
+                      remaining: z
+                        .array(
+                          z
+                            .object({
+                              rule: z.string().exactOptional(),
+                              where: z.string().exactOptional(),
+                              problem: z.string().exactOptional(),
+                            })
+                            .openapi({ required: [] }),
+                        )
+                        .exactOptional()
+                        .openapi({ description: 'Problems still found after rewriting' }),
+                      warning: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Why the original HTML was used (larger than 128 KiB, or the normalizer failed)',
+                        }),
+                    })
+                    .nullable()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'What the normalizer did, as in the HTML conversion. Null when `normalize` was `false`.',
+                      required: [],
+                    }),
+                  lost: z
+                    .object({
+                      texts: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Visible text, with whitespace collapsed. Text of one character or only punctuation is not checked.',
+                        }),
+                      links: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({ description: 'Link addresses (`href`)' }),
+                      images: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({ description: 'Image addresses (`src`)' }),
+                      tags: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Template tags such as `{{ params.NAME }}` or `{% if ... %}`, with inner whitespace collapsed',
+                        }),
+                    })
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Safety net: what the HTML sent has and the HTML saved does not, found by comparing the two. Fix that part of the HTML and update the template with `html`. A rewritten URL (`www.x.com` saved as `https://www.x.com`) can be a false alarm. Content the editor adds, such as the unsubscribe link, is never listed. Losses explained elsewhere are usually also in `notKept` or `normalizer.dropped`. Each list holds at most 20 items and is empty when nothing was lost.',
+                      required: [],
+                    }),
+                  notKept: z
+                    .object({
+                      styleRules: z
+                        .object({
+                          notCopied: z
+                            .array(
+                              z
+                                .object({
+                                  reason: z
+                                    .enum([
+                                      'mobile',
+                                      'dark-mode',
+                                      'pseudo-class',
+                                      'font',
+                                      'other-at-rule',
+                                    ])
+                                    .openapi({
+                                      description:
+                                        "- `mobile`: an `@media` rule for a screen size or device (`max-width`, `orientation`, ...). Not supported yet: the mobile layout is not kept.\n- `dark-mode`: an `@media (prefers-color-scheme: dark)` rule, or an Outlook.com dark mode selector (`[data-ogsc]`, `[data-ogsb]`). Not supported yet: the dark mode colours are not kept.\n- `pseudo-class`: a rule for a state or a part of an element (`:hover`, `:focus`, `::before`, ...). Usually nothing to do.\n- `font`: an `@font-face` or `@import` rule. Usually nothing to do: the design uses the editor's fonts.\n- `other-at-rule`: any other `@` rule (`@keyframes`, `@supports`, `@page`, an `@media` for print or every screen).\n",
+                                    }),
+                                  count: z
+                                    .int()
+                                    .openapi({
+                                      description:
+                                        'Number of distinct rules. An at-rule counts once for all the rules inside it; each selector of a list counts on its own.',
+                                    }),
+                                  examples: z
+                                    .array(z.string())
+                                    .max(2)
+                                    .openapi({
+                                      description:
+                                        'The first two rules seen, a selector (`.btn:hover`) or an at-rule with its condition (`@media (max-width:600px)`). An example longer than 80 characters is cut and ends with `…`.',
+                                    }),
+                                })
+                                .openapi({ required: ['reason', 'count', 'examples'] }),
+                            )
+                            .openapi({
+                              description:
+                                'One group per reason, in the order of `reason`. A reason with no rule is left out.',
+                            }),
+                          warning: z
+                            .string()
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'Why no rule at all was copied, a fixed sentence; absent when rules were copied. "A <style> block has an unclosed brace, so its rules were not copied onto the elements." (`notCopied` is then empty): close the brace and send the HTML again. The other values say the HTML is larger than 128 KiB, or that the rules could not be copied.',
+                            }),
+                        })
+                        .openapi({
+                          description:
+                            '`<style>` rules that could not be copied onto the elements, when the reader can notice it. The converter reads only `style` attributes, so the rules of a `<style>` block are first copied onto the elements they match. Rules whose loss is not visible are never listed: resets (`*`), `:link`, `:visited` and `:root` rules, email client workarounds, and rules that style no element.',
+                          required: ['notCopied'],
+                        }),
+                      hidden: z
+                        .array(z.string())
+                        .openapi({
+                          description:
+                            "Hidden text, usually the inbox preview line (preheader); the converter removes elements hidden with `display:none`. Set it as the template's `previewText` instead. Whitespace is collapsed and template tags are kept as written. Elements without text, such as a tracking pixel, are not listed.",
+                        }),
+                      outlookOnly: z
+                        .array(z.string())
+                        .openapi({
+                          description:
+                            'Content shown only in Outlook, in conditional comments such as `<!--[if mso]>...<![endif]-->`; the converter removes every comment. If it matters, move it into the normal HTML and send it again. Content shown to other clients (`<!--[if !mso]><!-->...<!--<![endif]-->`) is kept. Blocks that hold only layout or repeat kept content (the VML copy of a button) are not listed; a block with images but no text is listed as `Outlook-only image: <src>`.',
+                        }),
+                    })
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'What the drag-and-drop editor cannot hold, so the design leaves it out on purpose. Always returned, even when `normalize` is `false`. Content the normalizer removed while rewriting is in `normalizer.dropped`; anything missing from the saved template is in `lost`. Each list is empty when there is nothing to report and holds at most 20 items, without duplicates, in the order they appear in the HTML.',
+                      required: ['styleRules', 'hidden', 'outlookOnly'],
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'How `html` was converted. Only returned when `html` was sent. `normalizer.dropped` and `notKept` explain most of what was left out; `lost` is the safety net that catches anything else.',
+                  required: [],
+                }),
+            })
+            .openapi({ required: ['id'] }),
+          examples: {
+            response: {
+              value: {
+                id: 42,
+                thumbnailUrl: 'https://img.mailinblue.com/automation-templates/42/thumbnail.png',
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description:
+        "Bad request. Possible causes include a missing or invalid name, an unknown type or locale, HTML in a text field, a senderId that doesn't belong to the account, both `html` and `newsletterContent` sent, or `html` that is only whitespace.",
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    413: {
+      description: 'Too large. `html` is larger than 2 MiB.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    422: {
+      description:
+        '`html` could not be converted to a drag-and-drop design, for example when none of its content would be kept',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+  },
+})
+
+export const putSmtpTemplateUserTemplatesTemplateIdRoute = createRoute({
+  method: 'put',
+  path: '/smtp/template/user-templates/{templateId}',
+  tags: ['Email editor'],
+  summary: 'Update a drag-and-drop email template',
+  description:
+    'Update an existing drag-and-drop email template, for example one created with `POST /smtp/template/user-templates`. Only the fields sent are changed. To replace the design with email HTML, send the HTML in `html`; it is converted to a drag-and-drop design in the same call, exactly like `POST /smtp/template/convert-html`. There is no need to convert it first and copy the design back, which can cut off or alter a long design. Alternatively, send a design returned by the HTML conversion, unmodified, in `newsletterContent`. Send `html` or `newsletterContent`, not both. Either one replaces the whole design, the HTML is rebuilt from it, and it only works for drag-and-drop templates without an A/B test or multiple languages. When `html` was sent, the reply has `conversion` (`lost`, `normalizer`, `notKept`). Check it before relying on the template: simplify any part listed in `lost` (a URL that only gained `https://` is fine), close an unclosed brace named in `notKept.styleRules.warning`, move an image dropped from a button (`normalizer.dropped`) to its own row, and set `notKept.hidden` text as `previewText`, then update the template again with `html`. Mobile or dark-mode styles are not supported yet, and Outlook-only content is not kept. Hover effects and font imports are expected to be dropped. Use this to fix or iterate on a saved template instead of creating a new one each time; for a code-only template made with `POST /smtp/templates`, use `PUT /smtp/templates/{templateId}` instead.',
+  operationId: 'updateTemplate',
+  request: {
+    params: z.object({
+      templateId: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            description:
+              'ID of the drag-and-drop template to update, as returned by `POST /smtp/template/user-templates`',
+            in: 'path',
+            name: 'templateId',
+            required: true,
+            schema: { format: 'int64', type: 'integer' },
+          },
+        }),
+    }),
+    body: {
+      description: 'Values to update in the template',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              name: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'New name of the template, as shown in the templates list. Up to 100 characters, no HTML. Cannot be empty.',
+                  example: 'Welcome email v2',
+                }),
+              subject: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'New subject line of the template',
+                  example: 'Welcome to Acme',
+                }),
+              previewText: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'New preview text (pre-header) shown next to the subject in the inbox',
+                  example: 'Your account is ready',
+                }),
+              senderId: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description: 'ID of a sender of the account (see `GET /senders`)',
+                  example: 3,
+                }),
+              senderName: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "New name shown as the sender. An empty value resets it to the account's default sender name.",
+                  example: 'Acme',
+                }),
+              locale: z
+                .enum(['en', 'fr', 'de', 'it', 'pt'])
+                .exactOptional()
+                .openapi({ description: 'Locale of the editor for this template', example: 'en' }),
+              newsletterContent: z
+                .looseObject({})
+                .exactOptional()
+                .openapi({
+                  description:
+                    'New design of the template in the drag-and-drop editor format, as returned by the HTML conversion. It replaces the whole design, so send the complete design, not only the changed blocks. Pass it unmodified: the design is not validated or repaired. Only for drag-and-drop templates without an A/B test or multiple languages. Cannot be sent with `html`; to save email HTML, send it in `html` instead.\n',
+                }),
+              html: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Email HTML to save as the template design. It is converted to a drag-and-drop design exactly like the HTML conversion (`POST /smtp/template/convert-html`), and that design replaces the whole design exactly like `newsletterContent`, with the same restrictions. At most 2 MiB, and not only whitespace. Cannot be sent with `newsletterContent`. The reply then has `conversion`.\n',
+                  example:
+                    '<html><body><table><tr><td><h1>Welcome</h1><p>Thanks for joining.</p></td></tr></table></body></html>',
+                }),
+              normalize: z
+                .boolean()
+                .default(true)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Only used with `html`. Rewrite the HTML into shapes the converter understands before converting it, as the HTML conversion does. Defaults to `true`; leave it on unless the HTML must be converted as written.\n',
+                }),
+            })
+            .openapi({
+              description:
+                'Only the fields sent are changed; send at least one. The template type cannot be changed.',
+              required: [],
+            }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Template updated',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z
+                .int()
+                .openapi({
+                  description:
+                    'ID of the updated template. It opens in the editor at `https://app.brevo.com/templates/email/edit/{id}`',
+                  example: 42,
+                }),
+              thumbnailUrl: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'URL of the template thumbnail. Only returned for `automation_template`. When the design changed, the new thumbnail can take a minute to appear.',
+                  example: 'https://img.mailinblue.com/automation-templates/42/thumbnail.png',
+                }),
+              sender: z
+                .object({
+                  id: z
+                    .int()
+                    .exactOptional()
+                    .openapi({ description: 'ID of the sender', example: 3 }),
+                  name: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description: 'Name shown as the sender, as stored on the template',
+                      example: 'Acme',
+                    }),
+                  email: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description: 'Email address of the sender',
+                      example: 'hello@acme.com',
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Sender stored on the template. Only returned when the template has a sender.',
+                  required: [],
+                }),
+              conversion: z
+                .object({
+                  normalizer: z
+                    .object({
+                      applied: z
+                        .boolean()
+                        .exactOptional()
+                        .openapi({ description: 'The HTML was rewritten' }),
+                      changes: z
+                        .array(
+                          z
+                            .object({
+                              rule: z.string().exactOptional(),
+                              where: z
+                                .string()
+                                .exactOptional()
+                                .openapi({ description: 'Path to the element in the HTML' }),
+                              what: z.string().exactOptional(),
+                              dropped: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description: 'Present and true when the rewrite removed content',
+                                }),
+                            })
+                            .openapi({ required: [] }),
+                        )
+                        .exactOptional()
+                        .openapi({ description: 'Every rewrite, in order' }),
+                      dropped: z
+                        .array(
+                          z
+                            .object({
+                              rule: z.string().exactOptional(),
+                              where: z.string().exactOptional(),
+                              what: z.string().exactOptional(),
+                            })
+                            .openapi({ required: [] }),
+                        )
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Content the normalizer removed while rewriting the HTML, such as an image or a second link inside a button. Only present when `normalize` is `true`. Change that part of the HTML, for example put the image in its own row next to the button, and update the template with `html` again. What the editor cannot hold at all is in `notKept`; anything missing from the saved template is in `lost`.',
+                        }),
+                      remaining: z
+                        .array(
+                          z
+                            .object({
+                              rule: z.string().exactOptional(),
+                              where: z.string().exactOptional(),
+                              problem: z.string().exactOptional(),
+                            })
+                            .openapi({ required: [] }),
+                        )
+                        .exactOptional()
+                        .openapi({ description: 'Problems still found after rewriting' }),
+                      warning: z
+                        .string()
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Why the original HTML was used (larger than 128 KiB, or the normalizer failed)',
+                        }),
+                    })
+                    .nullable()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'What the normalizer did, as in the HTML conversion. Null when `normalize` was `false`.',
+                      required: [],
+                    }),
+                  lost: z
+                    .object({
+                      texts: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Visible text, with whitespace collapsed. Text of one character or only punctuation is not checked.',
+                        }),
+                      links: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({ description: 'Link addresses (`href`)' }),
+                      images: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({ description: 'Image addresses (`src`)' }),
+                      tags: z
+                        .array(z.string())
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            'Template tags such as `{{ params.NAME }}` or `{% if ... %}`, with inner whitespace collapsed',
+                        }),
+                    })
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Safety net: what the HTML sent has and the HTML saved does not, found by comparing the two. Fix that part of the HTML and update the template with `html`. A rewritten URL (`www.x.com` saved as `https://www.x.com`) can be a false alarm. Content the editor adds, such as the unsubscribe link, is never listed. Losses explained elsewhere are usually also in `notKept` or `normalizer.dropped`. Each list holds at most 20 items and is empty when nothing was lost.',
+                      required: [],
+                    }),
+                  notKept: z
+                    .object({
+                      styleRules: z
+                        .object({
+                          notCopied: z
+                            .array(
+                              z
+                                .object({
+                                  reason: z
+                                    .enum([
+                                      'mobile',
+                                      'dark-mode',
+                                      'pseudo-class',
+                                      'font',
+                                      'other-at-rule',
+                                    ])
+                                    .openapi({
+                                      description:
+                                        "- `mobile`: an `@media` rule for a screen size or device (`max-width`, `orientation`, ...). Not supported yet: the mobile layout is not kept.\n- `dark-mode`: an `@media (prefers-color-scheme: dark)` rule, or an Outlook.com dark mode selector (`[data-ogsc]`, `[data-ogsb]`). Not supported yet: the dark mode colours are not kept.\n- `pseudo-class`: a rule for a state or a part of an element (`:hover`, `:focus`, `::before`, ...). Usually nothing to do.\n- `font`: an `@font-face` or `@import` rule. Usually nothing to do: the design uses the editor's fonts.\n- `other-at-rule`: any other `@` rule (`@keyframes`, `@supports`, `@page`, an `@media` for print or every screen).\n",
+                                    }),
+                                  count: z
+                                    .int()
+                                    .openapi({
+                                      description:
+                                        'Number of distinct rules. An at-rule counts once for all the rules inside it; each selector of a list counts on its own.',
+                                    }),
+                                  examples: z
+                                    .array(z.string())
+                                    .max(2)
+                                    .openapi({
+                                      description:
+                                        'The first two rules seen, a selector (`.btn:hover`) or an at-rule with its condition (`@media (max-width:600px)`). An example longer than 80 characters is cut and ends with `…`.',
+                                    }),
+                                })
+                                .openapi({ required: ['reason', 'count', 'examples'] }),
+                            )
+                            .openapi({
+                              description:
+                                'One group per reason, in the order of `reason`. A reason with no rule is left out.',
+                            }),
+                          warning: z
+                            .string()
+                            .exactOptional()
+                            .openapi({
+                              description:
+                                'Why no rule at all was copied, a fixed sentence; absent when rules were copied. "A <style> block has an unclosed brace, so its rules were not copied onto the elements." (`notCopied` is then empty): close the brace and send the HTML again. The other values say the HTML is larger than 128 KiB, or that the rules could not be copied.',
+                            }),
+                        })
+                        .openapi({
+                          description:
+                            '`<style>` rules that could not be copied onto the elements, when the reader can notice it. The converter reads only `style` attributes, so the rules of a `<style>` block are first copied onto the elements they match. Rules whose loss is not visible are never listed: resets (`*`), `:link`, `:visited` and `:root` rules, email client workarounds, and rules that style no element.',
+                          required: ['notCopied'],
+                        }),
+                      hidden: z
+                        .array(z.string())
+                        .openapi({
+                          description:
+                            "Hidden text, usually the inbox preview line (preheader); the converter removes elements hidden with `display:none`. Set it as the template's `previewText` instead. Whitespace is collapsed and template tags are kept as written. Elements without text, such as a tracking pixel, are not listed.",
+                        }),
+                      outlookOnly: z
+                        .array(z.string())
+                        .openapi({
+                          description:
+                            'Content shown only in Outlook, in conditional comments such as `<!--[if mso]>...<![endif]-->`; the converter removes every comment. If it matters, move it into the normal HTML and send it again. Content shown to other clients (`<!--[if !mso]><!-->...<!--<![endif]-->`) is kept. Blocks that hold only layout or repeat kept content (the VML copy of a button) are not listed; a block with images but no text is listed as `Outlook-only image: <src>`.',
+                        }),
+                    })
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'What the drag-and-drop editor cannot hold, so the design leaves it out on purpose. Always returned, even when `normalize` is `false`. Content the normalizer removed while rewriting is in `normalizer.dropped`; anything missing from the saved template is in `lost`. Each list is empty when there is nothing to report and holds at most 20 items, without duplicates, in the order they appear in the HTML.',
+                      required: ['styleRules', 'hidden', 'outlookOnly'],
+                    }),
+                })
+                .exactOptional()
+                .openapi({
+                  description:
+                    'How `html` was converted. Only returned when `html` was sent. `normalizer.dropped` and `notKept` explain most of what was left out; `lost` is the safety net that catches anything else.',
+                  required: [],
+                }),
+            })
+            .openapi({ required: ['id'] }),
+          examples: {
+            response: {
+              value: {
+                id: 42,
+                thumbnailUrl: 'https://img.mailinblue.com/automation-templates/42/thumbnail.png',
+              },
+            },
+          },
+        },
+      },
+    },
+    400: {
+      description:
+        "Bad request. Possible causes include no field to update, an empty or invalid name, an unknown locale, HTML in a text field, a senderId that doesn't belong to the account, a design or `html` sent for a template that was not built in the drag-and-drop editor, both `html` and `newsletterContent` sent, or `html` that is only whitespace.",
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    403: {
+      description:
+        'The template is a campaign that is being sent or was already sent, so it cannot be changed.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    404: {
+      description: 'No template with this ID in the account',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    413: {
+      description: 'Too large. `html` is larger than 2 MiB.',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
+    422: {
+      description:
+        '`html` could not be converted to a drag-and-drop design, for example when none of its content would be kept',
+      content: { 'application/json': { schema: ErrorModelSchema } },
+    },
   },
 })
 

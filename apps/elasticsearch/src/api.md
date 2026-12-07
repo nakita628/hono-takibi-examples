@@ -2644,9 +2644,7 @@ The maximum allowed size for a stored async search response can be set by changi
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -2960,9 +2958,7 @@ The maximum allowed size for a stored async search response can be set by changi
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -3184,43 +3180,6 @@ The maximum allowed size for a stored async search response can be set by changi
 |search_type|dfs_query_then_fetch|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -3236,43 +3195,6 @@ The maximum allowed size for a stored async search response can be set by changi
 |» » » » *oneOf*|ALL|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -5804,9 +5726,7 @@ The maximum allowed size for a stored async search response can be set by changi
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -6120,9 +6040,7 @@ The maximum allowed size for a stored async search response can be set by changi
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -6344,43 +6262,6 @@ The maximum allowed size for a stored async search response can be set by changi
 |search_type|dfs_query_then_fetch|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -6396,43 +6277,6 @@ The maximum allowed size for a stored async search response can be set by changi
 |» » » » *oneOf*|ALL|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -11608,9 +11452,7 @@ This means that replicas increase the scalability of the count.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -11793,43 +11635,6 @@ This means that replicas increase the scalability of the count.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -12071,9 +11876,7 @@ This means that replicas increase the scalability of the count.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -12256,43 +12059,6 @@ This means that replicas increase the scalability of the count.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -12534,9 +12300,7 @@ This means that replicas increase the scalability of the count.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -12719,43 +12483,6 @@ This means that replicas increase the scalability of the count.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -12998,9 +12725,7 @@ This means that replicas increase the scalability of the count.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -13183,43 +12908,6 @@ This means that replicas increase the scalability of the count.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -13451,9 +13139,7 @@ It computes a score explanation for a query and a specific document.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -13636,43 +13322,6 @@ It computes a score explanation for a query and a specific document.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -13913,9 +13562,7 @@ It computes a score explanation for a query and a specific document.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -14098,43 +13745,6 @@ It computes a score explanation for a query and a specific document.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -14374,9 +13984,7 @@ For example, a runtime field with a type of keyword is returned the same as any 
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -14561,43 +14169,6 @@ For example, a runtime field with a type of keyword is returned the same as any 
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -14830,9 +14401,7 @@ For example, a runtime field with a type of keyword is returned the same as any 
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -15017,43 +14586,6 @@ For example, a runtime field with a type of keyword is returned the same as any 
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -15286,9 +14818,7 @@ For example, a runtime field with a type of keyword is returned the same as any 
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -15473,43 +15003,6 @@ For example, a runtime field with a type of keyword is returned the same as any 
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -15743,9 +15236,7 @@ For example, a runtime field with a type of keyword is returned the same as any 
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -15930,43 +15421,6 @@ For example, a runtime field with a type of keyword is returned the same as any 
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -21511,7 +20965,9 @@ curl 'http://localhost:9200/string/_pit?keep_alive=string' \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -22187,7 +21643,9 @@ You can check how many point-in-times (that is, search contexts) are open with t
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -22668,9 +22126,7 @@ You can check how many point-in-times (that is, search contexts) are open with t
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -22853,43 +22309,6 @@ You can check how many point-in-times (that is, search contexts) are open with t
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -24166,9 +23585,7 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -24482,9 +23899,7 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -24716,43 +24131,6 @@ This situation can occur because, by default, the splitting criterion is based o
 |search_type|dfs_query_then_fetch|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -24768,43 +24146,6 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|ALL|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -25105,9 +24446,7 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -25421,9 +24760,7 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -25655,43 +24992,6 @@ This situation can occur because, by default, the splitting criterion is based o
 |search_type|dfs_query_then_fetch|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -25707,43 +25007,6 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|ALL|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -26044,9 +25307,7 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -26360,9 +25621,7 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -26594,43 +25853,6 @@ This situation can occur because, by default, the splitting criterion is based o
 |search_type|dfs_query_then_fetch|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -26646,43 +25868,6 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|ALL|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -26984,9 +26169,7 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -27300,9 +26483,7 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -27534,43 +26715,6 @@ This situation can occur because, by default, the splitting criterion is based o
 |search_type|dfs_query_then_fetch|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -27586,43 +26730,6 @@ This situation can occur because, by default, the splitting criterion is based o
 |» » » » *oneOf*|ALL|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -27939,9 +27046,7 @@ Learn how to use the vector tile search API with practical examples in the [Vect
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -28134,43 +27239,6 @@ Learn how to use the vector tile search API with practical examples in the [Vect
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -28486,9 +27554,7 @@ Learn how to use the vector tile search API with practical examples in the [Vect
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -28681,43 +27747,6 @@ Learn how to use the vector tile search API with practical examples in the [Vect
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -32140,9 +31169,7 @@ This API is designed for low-latency look-ups used in auto-complete scenarios.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -32329,43 +31356,6 @@ This API is designed for low-latency look-ups used in auto-complete scenarios.
 |» » *oneOf*|0|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -32596,9 +31586,7 @@ This API is designed for low-latency look-ups used in auto-complete scenarios.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -32785,43 +31773,6 @@ This API is designed for low-latency look-ups used in auto-complete scenarios.
 |» » *oneOf*|0|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -34971,9 +33922,7 @@ The get task status API will continue to list the delete by query task until thi
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -35167,43 +34116,6 @@ The get task status API will continue to list the delete by query task until thi
 |search_type|dfs_query_then_fetch|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -36060,9 +34972,7 @@ Refer to the linked documentation for examples of how to reindex documents.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -36277,43 +35187,6 @@ Refer to the linked documentation for examples of how to reindex documents.
 |» » » *anyOf*|java|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -38699,9 +37572,7 @@ Refer to the linked documentation for examples of how to update documents using 
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -38903,43 +37774,6 @@ Refer to the linked documentation for examples of how to update documents using 
 |search_type|dfs_query_then_fetch|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -65828,7 +64662,9 @@ stream’s backing indices.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -66458,7 +65294,9 @@ stream’s backing indices.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -67810,7 +66648,9 @@ stream’s backing indices.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -68440,7 +67280,9 @@ stream’s backing indices.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -70493,7 +69335,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -71123,7 +69967,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -71757,7 +70603,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -72387,7 +71235,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -72938,9 +71788,7 @@ Adds a data stream or index to an alias.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -73127,43 +71975,6 @@ Adds a data stream or index to an alias.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -73376,9 +72187,7 @@ Adds a data stream or index to an alias.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -73565,43 +72374,6 @@ Adds a data stream or index to an alias.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -73907,9 +72679,7 @@ Adds a data stream or index to an alias.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -74096,43 +72866,6 @@ Adds a data stream or index to an alias.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -74345,9 +73078,7 @@ Adds a data stream or index to an alias.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -74534,43 +73265,6 @@ Adds a data stream or index to an alias.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -76304,7 +74998,9 @@ IMPORTANT: This documentation is about legacy index templates, which are depreca
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -76934,7 +75630,9 @@ IMPORTANT: This documentation is about legacy index templates, which are depreca
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -77750,7 +76448,9 @@ IMPORTANT: This documentation is about legacy index templates, which are depreca
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -78380,7 +77080,9 @@ IMPORTANT: This documentation is about legacy index templates, which are depreca
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -80440,7 +79142,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -81070,7 +79774,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -81704,7 +80410,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -82334,7 +81042,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -83744,7 +82454,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -84374,7 +83086,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -85008,7 +83722,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -85638,7 +84354,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -86346,7 +85064,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -86976,7 +85696,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -87610,7 +86332,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -88240,7 +86964,9 @@ Retrieves information for one or more data stream or index aliases.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -90879,7 +89605,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -91509,7 +90237,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -92861,7 +91591,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -93491,7 +92223,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -95405,7 +94139,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -96035,7 +94771,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -97387,7 +96125,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -98017,7 +96757,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -99933,7 +98675,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -100563,7 +99307,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -101915,7 +100661,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -102545,7 +101293,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -103958,7 +102708,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -104588,7 +103340,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -105940,7 +104694,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -106570,7 +105326,9 @@ For data streams, it returns setting information for the stream's backing indice
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -107985,7 +106743,9 @@ IMPORTANT: This documentation is about legacy index templates, which are depreca
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -108615,7 +107375,9 @@ IMPORTANT: This documentation is about legacy index templates, which are depreca
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -109431,7 +108193,9 @@ IMPORTANT: This documentation is about legacy index templates, which are depreca
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -110061,7 +108825,9 @@ IMPORTANT: This documentation is about legacy index templates, which are depreca
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -112844,7 +111610,9 @@ curl http://localhost:9200/_index_template/_simulate_index/string \
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -113474,7 +112242,9 @@ curl http://localhost:9200/_index_template/_simulate_index/string \
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -114606,7 +113376,9 @@ Get the index configuration that would be applied to the specified index from an
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -115236,7 +114008,9 @@ Get the index configuration that would be applied to the specified index from an
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -120177,7 +118951,9 @@ curl http://localhost:9200/_validate/query \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -120816,7 +119592,9 @@ Validates a query without running it.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -121302,9 +120080,7 @@ Validates a query without running it.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -121487,43 +120263,6 @@ Validates a query without running it.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -121918,7 +120657,9 @@ curl http://localhost:9200/_validate/query \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -122557,7 +121298,9 @@ Validates a query without running it.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -123043,9 +121786,7 @@ Validates a query without running it.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -123228,43 +121969,6 @@ Validates a query without running it.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -123658,7 +122362,9 @@ curl http://localhost:9200/string/_validate/query \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -124297,7 +123003,9 @@ Validates a query without running it.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -124784,9 +123492,7 @@ Validates a query without running it.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -124969,43 +123675,6 @@ Validates a query without running it.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -125400,7 +124069,9 @@ curl http://localhost:9200/string/_validate/query \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -126039,7 +124710,9 @@ Validates a query without running it.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -126526,9 +125199,7 @@ Validates a query without running it.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -126711,43 +125382,6 @@ Validates a query without running it.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -130121,9 +128755,7 @@ Each context requires a script, but additional parameters depend on the context 
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -130316,43 +128948,6 @@ Each context requires a script, but additional parameters depend on the context 
 |---|---|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -130573,9 +129168,7 @@ Each context requires a script, but additional parameters depend on the context 
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -130768,43 +129361,6 @@ Each context requires a script, but additional parameters depend on the context 
 |---|---|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -142110,7 +140666,9 @@ Returns information about an enrich policy.
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -142740,7 +141298,9 @@ Returns information about an enrich policy.
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -143276,9 +141836,7 @@ Creates an enrich policy.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -143601,9 +142159,7 @@ Creates an enrich policy.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -143926,9 +142482,7 @@ Creates an enrich policy.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -144113,43 +142667,6 @@ Creates an enrich policy.
 |---|---|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -144165,43 +142682,6 @@ Creates an enrich policy.
 |» » » » » *oneOf*|ALL|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -144217,43 +142697,6 @@ Creates an enrich policy.
 |» » » » » *oneOf*|ALL|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -144734,7 +143177,9 @@ Returns information about an enrich policy.
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -145364,7 +143809,9 @@ Returns information about an enrich policy.
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -146428,9 +144875,7 @@ The API accepts the same parameters and request body as the synchronous query AP
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -146656,43 +145101,6 @@ The API accepts the same parameters and request body as the synchronous query AP
 |format|arrow|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -148157,9 +146565,7 @@ Get search results for an ES|QL (Elasticsearch query language) query.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -148376,43 +146782,6 @@ Get search results for an ES|QL (Elasticsearch query language) query.
 |format|arrow|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -152399,7 +150768,9 @@ curl http://localhost:9200/string/_fleet/_fleet_search \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -153023,7 +151394,9 @@ curl http://localhost:9200/string/_fleet/_fleet_search \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -154482,7 +152855,9 @@ after the provided checkpoint has been processed and is visible for searches ins
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -155106,7 +153481,9 @@ after the provided checkpoint has been processed and is visible for searches ins
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -155708,9 +154085,7 @@ after the provided checkpoint has been processed and is visible for searches ins
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -156024,9 +154399,7 @@ after the provided checkpoint has been processed and is visible for searches ins
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -156255,43 +154628,6 @@ after the provided checkpoint has been processed and is visible for searches ins
 |suggest_mode|always|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -156307,43 +154643,6 @@ after the provided checkpoint has been processed and is visible for searches ins
 |» » » » *oneOf*|ALL|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -158098,7 +156397,9 @@ curl http://localhost:9200/string/_fleet/_fleet_search \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -158722,7 +157023,9 @@ curl http://localhost:9200/string/_fleet/_fleet_search \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -160181,7 +158484,9 @@ after the provided checkpoint has been processed and is visible for searches ins
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -160805,7 +159110,9 @@ after the provided checkpoint has been processed and is visible for searches ins
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -161407,9 +159714,7 @@ after the provided checkpoint has been processed and is visible for searches ins
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -161723,9 +160028,7 @@ after the provided checkpoint has been processed and is visible for searches ins
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -161954,43 +160257,6 @@ after the provided checkpoint has been processed and is visible for searches ins
 |suggest_mode|always|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -162006,43 +160272,6 @@ after the provided checkpoint has been processed and is visible for searches ins
 |» » » » *oneOf*|ALL|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -162924,9 +161153,7 @@ You can exclude vertices that have already been returned.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -163112,43 +161339,6 @@ You can exclude vertices that have already been returned.
 |» » » *oneOf*|0|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -163427,9 +161617,7 @@ You can exclude vertices that have already been returned.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -163615,43 +161803,6 @@ You can exclude vertices that have already been returned.
 |» » » *oneOf*|0|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -175298,7 +173449,7 @@ Create an inference endpoint to perform an inference task with the `openai` serv
 |» » scopes|body|[string]|false|For OAuth 2.0 authorization using the client credentials grant flow.<br>The resource identifier of the resource you want.<br>For example:<br>```<br>"scopes": [<br>  "scope1",<br>  "scope2"<br>]<br>```<br><br>IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together.<br>If one of the fields is missing, you will receive an error when you try to create your endpoint.|
 |» » similarity|body|object|false|For a `text_embedding` or `embedding` task, the similarity measure. One of `cosine`, `dot_product`, `l2_norm`. Defaults to `dot_product`.|
 |» » token_url|body|string|false|For OAuth 2.0 authorization using the client credentials grant flow.<br>An OAuth2 token endpoint where Elasticsearch sends a request to exchange client credentials for an access token.<br><br>IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together.<br>If one of the fields is missing, you will receive an error when you try to create your endpoint.|
-|» » url|body|string|false|The URL endpoint to use for the requests.<br>It can be changed for testing purposes.<br>Default value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,<br>`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.|
+|» » url|body|string|false|The URL endpoint to use for the requests.<br>You can use this setting to point the endpoint at another server that follows the OpenAI API shape, such as a locally hosted LLM or an OpenAI-compatible gateway.<br>Specify the full endpoint URL, including the path.<br>For an example, refer to [Using OpenAI compatible models with the Inference API](https://www.elastic.co/docs/solutions/search/semantic-search/using-openai-compatible-models).<br>Default value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,<br>`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.|
 |» task_settings|body|object|false|Settings to configure the inference task.<br>These settings are specific to the task type you specified.|
 |» » user|body|string|false|Specifies the user issuing the request.<br>This information can be used for abuse detection.|
 |» » headers|body|object|false|Specifies custom HTTP header parameters.<br>For example:<br>```<br>"headers": {<br>  "Custom-Header": "Some-Value",<br>  "Another-Custom-Header": "Another-Value"<br>}<br>```|
@@ -179246,7 +177397,9 @@ curl http://localhost:9200/_ml/trained_models/string \
                     "minimum_should_match": {},
                     "min_term_freq": 2,
                     "min_word_length": 0,
-                    "stop_words": {},
+                    "stop_words": [
+                      "string"
+                    ],
                     "unlike": "string"
                   },
                   "multi_match": {
@@ -179873,7 +178026,9 @@ curl http://localhost:9200/_ml/trained_models/string \
                     "minimum_should_match": {},
                     "min_term_freq": 2,
                     "min_word_length": 0,
-                    "stop_words": {},
+                    "stop_words": [
+                      "string"
+                    ],
                     "unlike": "string"
                   },
                   "multi_match": {
@@ -181080,7 +179235,9 @@ curl http://localhost:9200/_ml/trained_models/string \
                   "minimum_should_match": {},
                   "min_term_freq": 2,
                   "min_word_length": 0,
-                  "stop_words": {},
+                  "stop_words": [
+                    "string"
+                  ],
                   "unlike": "string"
                 },
                 "multi_match": {
@@ -181707,7 +179864,9 @@ curl http://localhost:9200/_ml/trained_models/string \
                   "minimum_should_match": {},
                   "min_term_freq": 2,
                   "min_word_length": 0,
-                  "stop_words": {},
+                  "stop_words": [
+                    "string"
+                  ],
                   "unlike": "string"
                 },
                 "multi_match": {
@@ -182822,7 +180981,9 @@ Enable you to supply a trained model that is not created by data frame analytics
                 "minimum_should_match": {},
                 "min_term_freq": 2,
                 "min_word_length": 0,
-                "stop_words": {},
+                "stop_words": [
+                  "string"
+                ],
                 "unlike": "string"
               },
               "multi_match": {
@@ -183449,7 +181610,9 @@ Enable you to supply a trained model that is not created by data frame analytics
                 "minimum_should_match": {},
                 "min_term_freq": 2,
                 "min_word_length": 0,
-                "stop_words": {},
+                "stop_words": [
+                  "string"
+                ],
                 "unlike": "string"
               },
               "multi_match": {
@@ -184860,7 +183023,9 @@ Enable you to supply a trained model that is not created by data frame analytics
                 "minimum_should_match": {},
                 "min_term_freq": 2,
                 "min_word_length": 0,
-                "stop_words": {},
+                "stop_words": [
+                  "string"
+                ],
                 "unlike": "string"
               },
               "multi_match": {
@@ -185487,7 +183652,9 @@ Enable you to supply a trained model that is not created by data frame analytics
                 "minimum_should_match": {},
                 "min_term_freq": 2,
                 "min_word_length": 0,
-                "stop_words": {},
+                "stop_words": [
+                  "string"
+                ],
                 "unlike": "string"
               },
               "multi_match": {
@@ -186830,7 +184997,9 @@ curl http://localhost:9200/_ml/trained_models \
                     "minimum_should_match": {},
                     "min_term_freq": 2,
                     "min_word_length": 0,
-                    "stop_words": {},
+                    "stop_words": [
+                      "string"
+                    ],
                     "unlike": "string"
                   },
                   "multi_match": {
@@ -187457,7 +185626,9 @@ curl http://localhost:9200/_ml/trained_models \
                     "minimum_should_match": {},
                     "min_term_freq": 2,
                     "min_word_length": 0,
-                    "stop_words": {},
+                    "stop_words": [
+                      "string"
+                    ],
                     "unlike": "string"
                   },
                   "multi_match": {
@@ -190769,7 +188940,9 @@ This API returns a maximum of 10,000 datafeeds.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -191365,9 +189538,7 @@ directly to the `.ml-config` index. Do not give users `write` privileges on the 
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -191579,43 +189750,6 @@ directly to the `.ml-config` index. Do not give users `write` privileges on the 
 |» » » *oneOf*|none|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -192693,7 +190827,9 @@ directly to the `.ml-config` index. Do not give users `write` privileges on the 
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -193229,10 +191365,7 @@ Status Code **200**
 |» » » *oneOf*|string|false|none|none|
 |» » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -193442,43 +191575,6 @@ Status Code **200**
 |» » *oneOf*|none|
 |» » » » » *oneOf*|-1|
 |» » » » » *oneOf*|0|
-|» » » *oneOf*|_arabic_|
-|» » » *oneOf*|_armenian_|
-|» » » *oneOf*|_basque_|
-|» » » *oneOf*|_bengali_|
-|» » » *oneOf*|_brazilian_|
-|» » » *oneOf*|_bulgarian_|
-|» » » *oneOf*|_catalan_|
-|» » » *oneOf*|_cjk_|
-|» » » *oneOf*|_czech_|
-|» » » *oneOf*|_danish_|
-|» » » *oneOf*|_dutch_|
-|» » » *oneOf*|_english_|
-|» » » *oneOf*|_estonian_|
-|» » » *oneOf*|_finnish_|
-|» » » *oneOf*|_french_|
-|» » » *oneOf*|_galician_|
-|» » » *oneOf*|_german_|
-|» » » *oneOf*|_greek_|
-|» » » *oneOf*|_hindi_|
-|» » » *oneOf*|_hungarian_|
-|» » » *oneOf*|_indonesian_|
-|» » » *oneOf*|_irish_|
-|» » » *oneOf*|_italian_|
-|» » » *oneOf*|_latvian_|
-|» » » *oneOf*|_lithuanian_|
-|» » » *oneOf*|_norwegian_|
-|» » » *oneOf*|_persian_|
-|» » » *oneOf*|_portuguese_|
-|» » » *oneOf*|_romanian_|
-|» » » *oneOf*|_russian_|
-|» » » *oneOf*|_serbian_|
-|» » » *oneOf*|_sorani_|
-|» » » *oneOf*|_spanish_|
-|» » » *oneOf*|_swedish_|
-|» » » *oneOf*|_thai_|
-|» » » *oneOf*|_turkish_|
-|» » » *oneOf*|_none_|
 |» » » *oneOf*|NONE|
 |» » » *oneOf*|AND|
 |» » » *oneOf*|NOT|
@@ -195261,7 +193357,9 @@ expression. You can get information for all anomaly detection jobs by using
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -195912,9 +194010,7 @@ If you include a `datafeed_config` but do not provide a query, the datafeed uses
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -196141,43 +194237,6 @@ If you include a `datafeed_config` but do not provide a query, the datafeed uses
 |» » » » *oneOf*|none|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -196423,10 +194482,7 @@ Status Code **200**
 |» » » » *oneOf*|string|false|none|none|
 |» » » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -196660,43 +194716,6 @@ Status Code **200**
 |» » *oneOf*|0|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -199718,7 +197737,9 @@ This API returns a maximum of 10,000 datafeeds.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -201839,7 +199860,9 @@ expression. You can get information for all anomaly detection jobs by using
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -204425,7 +202448,9 @@ curl http://localhost:9200/_ml/datafeeds/string/_preview \
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -205885,7 +203910,9 @@ curl http://localhost:9200/_ml/datafeeds/string/_preview \
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -207313,7 +205340,9 @@ You can also use secondary authorization headers to supply the credentials.
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -208773,7 +206802,9 @@ You can also use secondary authorization headers to supply the credentials.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -209314,9 +207345,7 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -209714,9 +207743,7 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » » *oneOf*|body|string|false|none|
 |» » » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » » *oneOf*|body|[string]|false|none|
+|» » » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -209935,43 +207962,6 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » *oneOf*|none|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -210013,43 +208003,6 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » *oneOf*|none|
 |» » » » » » » » *oneOf*|-1|
 |» » » » » » » » *oneOf*|0|
-|» » » » » » *oneOf*|_arabic_|
-|» » » » » » *oneOf*|_armenian_|
-|» » » » » » *oneOf*|_basque_|
-|» » » » » » *oneOf*|_bengali_|
-|» » » » » » *oneOf*|_brazilian_|
-|» » » » » » *oneOf*|_bulgarian_|
-|» » » » » » *oneOf*|_catalan_|
-|» » » » » » *oneOf*|_cjk_|
-|» » » » » » *oneOf*|_czech_|
-|» » » » » » *oneOf*|_danish_|
-|» » » » » » *oneOf*|_dutch_|
-|» » » » » » *oneOf*|_english_|
-|» » » » » » *oneOf*|_estonian_|
-|» » » » » » *oneOf*|_finnish_|
-|» » » » » » *oneOf*|_french_|
-|» » » » » » *oneOf*|_galician_|
-|» » » » » » *oneOf*|_german_|
-|» » » » » » *oneOf*|_greek_|
-|» » » » » » *oneOf*|_hindi_|
-|» » » » » » *oneOf*|_hungarian_|
-|» » » » » » *oneOf*|_indonesian_|
-|» » » » » » *oneOf*|_irish_|
-|» » » » » » *oneOf*|_italian_|
-|» » » » » » *oneOf*|_latvian_|
-|» » » » » » *oneOf*|_lithuanian_|
-|» » » » » » *oneOf*|_norwegian_|
-|» » » » » » *oneOf*|_persian_|
-|» » » » » » *oneOf*|_portuguese_|
-|» » » » » » *oneOf*|_romanian_|
-|» » » » » » *oneOf*|_russian_|
-|» » » » » » *oneOf*|_serbian_|
-|» » » » » » *oneOf*|_sorani_|
-|» » » » » » *oneOf*|_spanish_|
-|» » » » » » *oneOf*|_swedish_|
-|» » » » » » *oneOf*|_thai_|
-|» » » » » » *oneOf*|_turkish_|
-|» » » » » » *oneOf*|_none_|
 |» » » » » » *oneOf*|NONE|
 |» » » » » » *oneOf*|AND|
 |» » » » » » *oneOf*|NOT|
@@ -211150,7 +209103,9 @@ curl http://localhost:9200/_ml/datafeeds/string/_preview \
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -212610,7 +210565,9 @@ curl http://localhost:9200/_ml/datafeeds/string/_preview \
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -214038,7 +211995,9 @@ You can also use secondary authorization headers to supply the credentials.
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -215498,7 +213457,9 @@ You can also use secondary authorization headers to supply the credentials.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -216039,9 +214000,7 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -216439,9 +214398,7 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » » *oneOf*|body|string|false|none|
 |» » » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » » *oneOf*|body|[string]|false|none|
+|» » » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -216660,43 +214617,6 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » *oneOf*|none|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -216738,43 +214658,6 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » *oneOf*|none|
 |» » » » » » » » *oneOf*|-1|
 |» » » » » » » » *oneOf*|0|
-|» » » » » » *oneOf*|_arabic_|
-|» » » » » » *oneOf*|_armenian_|
-|» » » » » » *oneOf*|_basque_|
-|» » » » » » *oneOf*|_bengali_|
-|» » » » » » *oneOf*|_brazilian_|
-|» » » » » » *oneOf*|_bulgarian_|
-|» » » » » » *oneOf*|_catalan_|
-|» » » » » » *oneOf*|_cjk_|
-|» » » » » » *oneOf*|_czech_|
-|» » » » » » *oneOf*|_danish_|
-|» » » » » » *oneOf*|_dutch_|
-|» » » » » » *oneOf*|_english_|
-|» » » » » » *oneOf*|_estonian_|
-|» » » » » » *oneOf*|_finnish_|
-|» » » » » » *oneOf*|_french_|
-|» » » » » » *oneOf*|_galician_|
-|» » » » » » *oneOf*|_german_|
-|» » » » » » *oneOf*|_greek_|
-|» » » » » » *oneOf*|_hindi_|
-|» » » » » » *oneOf*|_hungarian_|
-|» » » » » » *oneOf*|_indonesian_|
-|» » » » » » *oneOf*|_irish_|
-|» » » » » » *oneOf*|_italian_|
-|» » » » » » *oneOf*|_latvian_|
-|» » » » » » *oneOf*|_lithuanian_|
-|» » » » » » *oneOf*|_norwegian_|
-|» » » » » » *oneOf*|_persian_|
-|» » » » » » *oneOf*|_portuguese_|
-|» » » » » » *oneOf*|_romanian_|
-|» » » » » » *oneOf*|_russian_|
-|» » » » » » *oneOf*|_serbian_|
-|» » » » » » *oneOf*|_sorani_|
-|» » » » » » *oneOf*|_spanish_|
-|» » » » » » *oneOf*|_swedish_|
-|» » » » » » *oneOf*|_thai_|
-|» » » » » » *oneOf*|_turkish_|
-|» » » » » » *oneOf*|_none_|
 |» » » » » » *oneOf*|NONE|
 |» » » » » » *oneOf*|AND|
 |» » » » » » *oneOf*|NOT|
@@ -217874,7 +215757,9 @@ curl http://localhost:9200/_ml/datafeeds/_preview \
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -219334,7 +217219,9 @@ curl http://localhost:9200/_ml/datafeeds/_preview \
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -220762,7 +218649,9 @@ You can also use secondary authorization headers to supply the credentials.
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -222222,7 +220111,9 @@ You can also use secondary authorization headers to supply the credentials.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -222762,9 +220653,7 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -223162,9 +221051,7 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » » *oneOf*|body|string|false|none|
 |» » » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » » *oneOf*|body|[string]|false|none|
+|» » » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -223383,43 +221270,6 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » *oneOf*|none|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -223461,43 +221311,6 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » *oneOf*|none|
 |» » » » » » » » *oneOf*|-1|
 |» » » » » » » » *oneOf*|0|
-|» » » » » » *oneOf*|_arabic_|
-|» » » » » » *oneOf*|_armenian_|
-|» » » » » » *oneOf*|_basque_|
-|» » » » » » *oneOf*|_bengali_|
-|» » » » » » *oneOf*|_brazilian_|
-|» » » » » » *oneOf*|_bulgarian_|
-|» » » » » » *oneOf*|_catalan_|
-|» » » » » » *oneOf*|_cjk_|
-|» » » » » » *oneOf*|_czech_|
-|» » » » » » *oneOf*|_danish_|
-|» » » » » » *oneOf*|_dutch_|
-|» » » » » » *oneOf*|_english_|
-|» » » » » » *oneOf*|_estonian_|
-|» » » » » » *oneOf*|_finnish_|
-|» » » » » » *oneOf*|_french_|
-|» » » » » » *oneOf*|_galician_|
-|» » » » » » *oneOf*|_german_|
-|» » » » » » *oneOf*|_greek_|
-|» » » » » » *oneOf*|_hindi_|
-|» » » » » » *oneOf*|_hungarian_|
-|» » » » » » *oneOf*|_indonesian_|
-|» » » » » » *oneOf*|_irish_|
-|» » » » » » *oneOf*|_italian_|
-|» » » » » » *oneOf*|_latvian_|
-|» » » » » » *oneOf*|_lithuanian_|
-|» » » » » » *oneOf*|_norwegian_|
-|» » » » » » *oneOf*|_persian_|
-|» » » » » » *oneOf*|_portuguese_|
-|» » » » » » *oneOf*|_romanian_|
-|» » » » » » *oneOf*|_russian_|
-|» » » » » » *oneOf*|_serbian_|
-|» » » » » » *oneOf*|_sorani_|
-|» » » » » » *oneOf*|_spanish_|
-|» » » » » » *oneOf*|_swedish_|
-|» » » » » » *oneOf*|_thai_|
-|» » » » » » *oneOf*|_turkish_|
-|» » » » » » *oneOf*|_none_|
 |» » » » » » *oneOf*|NONE|
 |» » » » » » *oneOf*|AND|
 |» » » » » » *oneOf*|NOT|
@@ -224598,7 +222411,9 @@ curl http://localhost:9200/_ml/datafeeds/_preview \
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -226058,7 +223873,9 @@ curl http://localhost:9200/_ml/datafeeds/_preview \
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -227486,7 +225303,9 @@ You can also use secondary authorization headers to supply the credentials.
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -228946,7 +226765,9 @@ You can also use secondary authorization headers to supply the credentials.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -229486,9 +227307,7 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -229886,9 +227705,7 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » » *oneOf*|body|string|false|none|
 |» » » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » » *oneOf*|body|[string]|false|none|
+|» » » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -230107,43 +227924,6 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » *oneOf*|none|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -230185,43 +227965,6 @@ You can also use secondary authorization headers to supply the credentials.
 |» » » » » *oneOf*|none|
 |» » » » » » » » *oneOf*|-1|
 |» » » » » » » » *oneOf*|0|
-|» » » » » » *oneOf*|_arabic_|
-|» » » » » » *oneOf*|_armenian_|
-|» » » » » » *oneOf*|_basque_|
-|» » » » » » *oneOf*|_bengali_|
-|» » » » » » *oneOf*|_brazilian_|
-|» » » » » » *oneOf*|_bulgarian_|
-|» » » » » » *oneOf*|_catalan_|
-|» » » » » » *oneOf*|_cjk_|
-|» » » » » » *oneOf*|_czech_|
-|» » » » » » *oneOf*|_danish_|
-|» » » » » » *oneOf*|_dutch_|
-|» » » » » » *oneOf*|_english_|
-|» » » » » » *oneOf*|_estonian_|
-|» » » » » » *oneOf*|_finnish_|
-|» » » » » » *oneOf*|_french_|
-|» » » » » » *oneOf*|_galician_|
-|» » » » » » *oneOf*|_german_|
-|» » » » » » *oneOf*|_greek_|
-|» » » » » » *oneOf*|_hindi_|
-|» » » » » » *oneOf*|_hungarian_|
-|» » » » » » *oneOf*|_indonesian_|
-|» » » » » » *oneOf*|_irish_|
-|» » » » » » *oneOf*|_italian_|
-|» » » » » » *oneOf*|_latvian_|
-|» » » » » » *oneOf*|_lithuanian_|
-|» » » » » » *oneOf*|_norwegian_|
-|» » » » » » *oneOf*|_persian_|
-|» » » » » » *oneOf*|_portuguese_|
-|» » » » » » *oneOf*|_romanian_|
-|» » » » » » *oneOf*|_russian_|
-|» » » » » » *oneOf*|_serbian_|
-|» » » » » » *oneOf*|_sorani_|
-|» » » » » » *oneOf*|_spanish_|
-|» » » » » » *oneOf*|_swedish_|
-|» » » » » » *oneOf*|_thai_|
-|» » » » » » *oneOf*|_turkish_|
-|» » » » » » *oneOf*|_none_|
 |» » » » » » *oneOf*|NONE|
 |» » » » » » *oneOf*|AND|
 |» » » » » » *oneOf*|NOT|
@@ -230859,9 +228602,7 @@ those credentials are used instead.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -231069,43 +228810,6 @@ those credentials are used instead.
 |» » » *oneOf*|none|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -232183,7 +229887,9 @@ those credentials are used instead.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -232719,10 +230425,7 @@ Status Code **200**
 |» » » *oneOf*|string|false|none|none|
 |» » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -232932,43 +230635,6 @@ Status Code **200**
 |» » *oneOf*|none|
 |» » » » » *oneOf*|-1|
 |» » » » » *oneOf*|0|
-|» » » *oneOf*|_arabic_|
-|» » » *oneOf*|_armenian_|
-|» » » *oneOf*|_basque_|
-|» » » *oneOf*|_bengali_|
-|» » » *oneOf*|_brazilian_|
-|» » » *oneOf*|_bulgarian_|
-|» » » *oneOf*|_catalan_|
-|» » » *oneOf*|_cjk_|
-|» » » *oneOf*|_czech_|
-|» » » *oneOf*|_danish_|
-|» » » *oneOf*|_dutch_|
-|» » » *oneOf*|_english_|
-|» » » *oneOf*|_estonian_|
-|» » » *oneOf*|_finnish_|
-|» » » *oneOf*|_french_|
-|» » » *oneOf*|_galician_|
-|» » » *oneOf*|_german_|
-|» » » *oneOf*|_greek_|
-|» » » *oneOf*|_hindi_|
-|» » » *oneOf*|_hungarian_|
-|» » » *oneOf*|_indonesian_|
-|» » » *oneOf*|_irish_|
-|» » » *oneOf*|_italian_|
-|» » » *oneOf*|_latvian_|
-|» » » *oneOf*|_lithuanian_|
-|» » » *oneOf*|_norwegian_|
-|» » » *oneOf*|_persian_|
-|» » » *oneOf*|_portuguese_|
-|» » » *oneOf*|_romanian_|
-|» » » *oneOf*|_russian_|
-|» » » *oneOf*|_serbian_|
-|» » » *oneOf*|_sorani_|
-|» » » *oneOf*|_spanish_|
-|» » » *oneOf*|_swedish_|
-|» » » *oneOf*|_thai_|
-|» » » *oneOf*|_turkish_|
-|» » » *oneOf*|_none_|
 |» » » *oneOf*|NONE|
 |» » » *oneOf*|AND|
 |» » » *oneOf*|NOT|
@@ -234266,7 +231932,9 @@ Updates certain properties of an anomaly detection job.
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -234862,10 +232530,7 @@ Status Code **200**
 |» » » » *oneOf*|string|false|none|none|
 |» » » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -235099,43 +232764,6 @@ Status Code **200**
 |» » *oneOf*|0|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -235883,7 +233511,9 @@ wildcard expression.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -236502,9 +234132,7 @@ If you supply only a subset of the regression or classification parameters, hype
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -236697,43 +234325,6 @@ If you supply only a subset of the regression or classification parameters, hype
 |---|---|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -237215,7 +234806,9 @@ If you supply only a subset of the regression or classification parameters, hype
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -237791,10 +235384,7 @@ Status Code **200**
 |» » » » *oneOf*|string|false|none|none|
 |» » » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -237985,43 +235575,6 @@ Status Code **200**
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -238304,9 +235857,7 @@ field and an analytics result field to be present.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -238489,43 +236040,6 @@ field and an analytics result field to be present.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -238779,9 +236293,7 @@ If you have object fields or fields that are excluded via source filtering, they
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -239033,43 +236545,6 @@ If you have object fields or fields that are excluded via source filtering, they
 |---|---|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -239293,9 +236768,7 @@ If you have object fields or fields that are excluded via source filtering, they
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -239547,43 +237020,6 @@ If you have object fields or fields that are excluded via source filtering, they
 |---|---|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -239807,9 +237243,7 @@ If you have object fields or fields that are excluded via source filtering, they
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -240061,43 +237495,6 @@ If you have object fields or fields that are excluded via source filtering, they
 |---|---|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -240322,9 +237719,7 @@ If you have object fields or fields that are excluded via source filtering, they
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -240576,43 +237971,6 @@ If you have object fields or fields that are excluded via source filtering, they
 |---|---|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -241153,7 +238511,9 @@ wildcard expression.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -242037,9 +239397,7 @@ Preview the extracted features used by a data frame analytics config.
 |» » » » » » *oneOf*|body|string|false|none|
 |» » » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » » *oneOf*|body|[string]|false|none|
+|» » » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -242286,43 +239644,6 @@ Preview the extracted features used by a data frame analytics config.
 |---|---|
 |» » » » » » » » *oneOf*|-1|
 |» » » » » » » » *oneOf*|0|
-|» » » » » » *oneOf*|_arabic_|
-|» » » » » » *oneOf*|_armenian_|
-|» » » » » » *oneOf*|_basque_|
-|» » » » » » *oneOf*|_bengali_|
-|» » » » » » *oneOf*|_brazilian_|
-|» » » » » » *oneOf*|_bulgarian_|
-|» » » » » » *oneOf*|_catalan_|
-|» » » » » » *oneOf*|_cjk_|
-|» » » » » » *oneOf*|_czech_|
-|» » » » » » *oneOf*|_danish_|
-|» » » » » » *oneOf*|_dutch_|
-|» » » » » » *oneOf*|_english_|
-|» » » » » » *oneOf*|_estonian_|
-|» » » » » » *oneOf*|_finnish_|
-|» » » » » » *oneOf*|_french_|
-|» » » » » » *oneOf*|_galician_|
-|» » » » » » *oneOf*|_german_|
-|» » » » » » *oneOf*|_greek_|
-|» » » » » » *oneOf*|_hindi_|
-|» » » » » » *oneOf*|_hungarian_|
-|» » » » » » *oneOf*|_indonesian_|
-|» » » » » » *oneOf*|_irish_|
-|» » » » » » *oneOf*|_italian_|
-|» » » » » » *oneOf*|_latvian_|
-|» » » » » » *oneOf*|_lithuanian_|
-|» » » » » » *oneOf*|_norwegian_|
-|» » » » » » *oneOf*|_persian_|
-|» » » » » » *oneOf*|_portuguese_|
-|» » » » » » *oneOf*|_romanian_|
-|» » » » » » *oneOf*|_russian_|
-|» » » » » » *oneOf*|_serbian_|
-|» » » » » » *oneOf*|_sorani_|
-|» » » » » » *oneOf*|_spanish_|
-|» » » » » » *oneOf*|_swedish_|
-|» » » » » » *oneOf*|_thai_|
-|» » » » » » *oneOf*|_turkish_|
-|» » » » » » *oneOf*|_none_|
 |» » » » » » *oneOf*|NONE|
 |» » » » » » *oneOf*|AND|
 |» » » » » » *oneOf*|NOT|
@@ -242547,9 +239868,7 @@ Preview the extracted features used by a data frame analytics config.
 |» » » » » » *oneOf*|body|string|false|none|
 |» » » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » » *oneOf*|body|[string]|false|none|
+|» » » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -242796,43 +240115,6 @@ Preview the extracted features used by a data frame analytics config.
 |---|---|
 |» » » » » » » » *oneOf*|-1|
 |» » » » » » » » *oneOf*|0|
-|» » » » » » *oneOf*|_arabic_|
-|» » » » » » *oneOf*|_armenian_|
-|» » » » » » *oneOf*|_basque_|
-|» » » » » » *oneOf*|_bengali_|
-|» » » » » » *oneOf*|_brazilian_|
-|» » » » » » *oneOf*|_bulgarian_|
-|» » » » » » *oneOf*|_catalan_|
-|» » » » » » *oneOf*|_cjk_|
-|» » » » » » *oneOf*|_czech_|
-|» » » » » » *oneOf*|_danish_|
-|» » » » » » *oneOf*|_dutch_|
-|» » » » » » *oneOf*|_english_|
-|» » » » » » *oneOf*|_estonian_|
-|» » » » » » *oneOf*|_finnish_|
-|» » » » » » *oneOf*|_french_|
-|» » » » » » *oneOf*|_galician_|
-|» » » » » » *oneOf*|_german_|
-|» » » » » » *oneOf*|_greek_|
-|» » » » » » *oneOf*|_hindi_|
-|» » » » » » *oneOf*|_hungarian_|
-|» » » » » » *oneOf*|_indonesian_|
-|» » » » » » *oneOf*|_irish_|
-|» » » » » » *oneOf*|_italian_|
-|» » » » » » *oneOf*|_latvian_|
-|» » » » » » *oneOf*|_lithuanian_|
-|» » » » » » *oneOf*|_norwegian_|
-|» » » » » » *oneOf*|_persian_|
-|» » » » » » *oneOf*|_portuguese_|
-|» » » » » » *oneOf*|_romanian_|
-|» » » » » » *oneOf*|_russian_|
-|» » » » » » *oneOf*|_serbian_|
-|» » » » » » *oneOf*|_sorani_|
-|» » » » » » *oneOf*|_spanish_|
-|» » » » » » *oneOf*|_swedish_|
-|» » » » » » *oneOf*|_thai_|
-|» » » » » » *oneOf*|_turkish_|
-|» » » » » » *oneOf*|_none_|
 |» » » » » » *oneOf*|NONE|
 |» » » » » » *oneOf*|AND|
 |» » » » » » *oneOf*|NOT|
@@ -243057,9 +240339,7 @@ Preview the extracted features used by a data frame analytics config.
 |» » » » » » *oneOf*|body|string|false|none|
 |» » » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » » *oneOf*|body|[string]|false|none|
+|» » » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -243306,43 +240586,6 @@ Preview the extracted features used by a data frame analytics config.
 |---|---|
 |» » » » » » » » *oneOf*|-1|
 |» » » » » » » » *oneOf*|0|
-|» » » » » » *oneOf*|_arabic_|
-|» » » » » » *oneOf*|_armenian_|
-|» » » » » » *oneOf*|_basque_|
-|» » » » » » *oneOf*|_bengali_|
-|» » » » » » *oneOf*|_brazilian_|
-|» » » » » » *oneOf*|_bulgarian_|
-|» » » » » » *oneOf*|_catalan_|
-|» » » » » » *oneOf*|_cjk_|
-|» » » » » » *oneOf*|_czech_|
-|» » » » » » *oneOf*|_danish_|
-|» » » » » » *oneOf*|_dutch_|
-|» » » » » » *oneOf*|_english_|
-|» » » » » » *oneOf*|_estonian_|
-|» » » » » » *oneOf*|_finnish_|
-|» » » » » » *oneOf*|_french_|
-|» » » » » » *oneOf*|_galician_|
-|» » » » » » *oneOf*|_german_|
-|» » » » » » *oneOf*|_greek_|
-|» » » » » » *oneOf*|_hindi_|
-|» » » » » » *oneOf*|_hungarian_|
-|» » » » » » *oneOf*|_indonesian_|
-|» » » » » » *oneOf*|_irish_|
-|» » » » » » *oneOf*|_italian_|
-|» » » » » » *oneOf*|_latvian_|
-|» » » » » » *oneOf*|_lithuanian_|
-|» » » » » » *oneOf*|_norwegian_|
-|» » » » » » *oneOf*|_persian_|
-|» » » » » » *oneOf*|_portuguese_|
-|» » » » » » *oneOf*|_romanian_|
-|» » » » » » *oneOf*|_russian_|
-|» » » » » » *oneOf*|_serbian_|
-|» » » » » » *oneOf*|_sorani_|
-|» » » » » » *oneOf*|_spanish_|
-|» » » » » » *oneOf*|_swedish_|
-|» » » » » » *oneOf*|_thai_|
-|» » » » » » *oneOf*|_turkish_|
-|» » » » » » *oneOf*|_none_|
 |» » » » » » *oneOf*|NONE|
 |» » » » » » *oneOf*|AND|
 |» » » » » » *oneOf*|NOT|
@@ -243568,9 +240811,7 @@ Preview the extracted features used by a data frame analytics config.
 |» » » » » » *oneOf*|body|string|false|none|
 |» » » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » » *oneOf*|body|[string]|false|none|
+|» » » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -243817,43 +241058,6 @@ Preview the extracted features used by a data frame analytics config.
 |---|---|
 |» » » » » » » » *oneOf*|-1|
 |» » » » » » » » *oneOf*|0|
-|» » » » » » *oneOf*|_arabic_|
-|» » » » » » *oneOf*|_armenian_|
-|» » » » » » *oneOf*|_basque_|
-|» » » » » » *oneOf*|_bengali_|
-|» » » » » » *oneOf*|_brazilian_|
-|» » » » » » *oneOf*|_bulgarian_|
-|» » » » » » *oneOf*|_catalan_|
-|» » » » » » *oneOf*|_cjk_|
-|» » » » » » *oneOf*|_czech_|
-|» » » » » » *oneOf*|_danish_|
-|» » » » » » *oneOf*|_dutch_|
-|» » » » » » *oneOf*|_english_|
-|» » » » » » *oneOf*|_estonian_|
-|» » » » » » *oneOf*|_finnish_|
-|» » » » » » *oneOf*|_french_|
-|» » » » » » *oneOf*|_galician_|
-|» » » » » » *oneOf*|_german_|
-|» » » » » » *oneOf*|_greek_|
-|» » » » » » *oneOf*|_hindi_|
-|» » » » » » *oneOf*|_hungarian_|
-|» » » » » » *oneOf*|_indonesian_|
-|» » » » » » *oneOf*|_irish_|
-|» » » » » » *oneOf*|_italian_|
-|» » » » » » *oneOf*|_latvian_|
-|» » » » » » *oneOf*|_lithuanian_|
-|» » » » » » *oneOf*|_norwegian_|
-|» » » » » » *oneOf*|_persian_|
-|» » » » » » *oneOf*|_portuguese_|
-|» » » » » » *oneOf*|_romanian_|
-|» » » » » » *oneOf*|_russian_|
-|» » » » » » *oneOf*|_serbian_|
-|» » » » » » *oneOf*|_sorani_|
-|» » » » » » *oneOf*|_spanish_|
-|» » » » » » *oneOf*|_swedish_|
-|» » » » » » *oneOf*|_thai_|
-|» » » » » » *oneOf*|_turkish_|
-|» » » » » » *oneOf*|_none_|
 |» » » » » » *oneOf*|NONE|
 |» » » » » » *oneOf*|AND|
 |» » » » » » *oneOf*|NOT|
@@ -244594,7 +241798,9 @@ curl http://localhost:9200/_ml/data_frame/analytics/string/_update \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -245168,10 +242374,7 @@ Status Code **200**
 |» » » » *oneOf*|string|false|none|none|
 |» » » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -245362,43 +242565,6 @@ Status Code **200**
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -245905,6 +243071,3049 @@ This operation does not require authentication
 </aside>
 
 <h1 id="elasticsearch-request-response-specification-prometheus">prometheus</h1>
+
+## Get Prometheus label values
+
+<a id="opIdprometheus-label-values"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/api/v1/label/string/values \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/api/v1/label/{name}/values`
+
+Get the sorted deduplicated values of one label on the matching time series.
+Label names can use the OpenMetrics `U__` encoding for characters that are not valid in Prometheus label names.
+An unknown label returns an empty list.
+The endpoint mirrors the Prometheus `/api/v1/label/{name}/values` endpoint.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="get-prometheus-label-values-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|path|string|true|The name of the label.|
+|match[]|query|[string]|false|Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of label values to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    \"api\",\n    \"prometheus\"\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="get-prometheus-label-values-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="get-prometheus-label-values-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[string]|true|none|The sorted label values.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Prometheus label values
+
+<a id="opIdprometheus-label-values-1"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/string/api/v1/label/string/values \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/{index}/api/v1/label/{name}/values`
+
+Get the sorted deduplicated values of one label on the matching time series.
+Label names can use the OpenMetrics `U__` encoding for characters that are not valid in Prometheus label names.
+An unknown label returns an empty list.
+The endpoint mirrors the Prometheus `/api/v1/label/{name}/values` endpoint.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="get-prometheus-label-values-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|name|path|string|true|The name of the label.|
+|match[]|query|[string]|false|Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of label values to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    \"api\",\n    \"prometheus\"\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="get-prometheus-label-values-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="get-prometheus-label-values-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[string]|true|none|The sorted label values.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Prometheus label names
+
+<a id="opIdprometheus-labels"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/api/v1/labels \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/api/v1/labels`
+
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus `/api/v1/labels` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="get-prometheus-label-names-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match[]|query|[string]|false|Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of label names to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    \"__name__\",\n    \"instance\",\n    \"job\"\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="get-prometheus-label-names-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="get-prometheus-label-names-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[string]|true|none|The sorted label names.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Prometheus label names
+
+<a id="opIdprometheus-labels-1"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/api/v1/labels \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/api/v1/labels`
+
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus `/api/v1/labels` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="get-prometheus-label-names-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match[]|query|[string]|false|Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of label names to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    \"__name__\",\n    \"instance\",\n    \"job\"\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="get-prometheus-label-names-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="get-prometheus-label-names-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[string]|true|none|The sorted label names.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Prometheus label names
+
+<a id="opIdprometheus-labels-2"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/string/api/v1/labels \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/{index}/api/v1/labels`
+
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus `/api/v1/labels` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="get-prometheus-label-names-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|match[]|query|[string]|false|Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of label names to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    \"__name__\",\n    \"instance\",\n    \"job\"\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="get-prometheus-label-names-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="get-prometheus-label-names-2-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[string]|true|none|The sorted label names.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Prometheus label names
+
+<a id="opIdprometheus-labels-3"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/string/api/v1/labels \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/{index}/api/v1/labels`
+
+Get the sorted names of the labels present on the matching time series.
+The endpoint mirrors the Prometheus `/api/v1/labels` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="get-prometheus-label-names-3-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|match[]|query|[string]|false|Repeated series selectors, for example `up{job="prometheus"}`. If you omit all of them, every series in the time range is considered.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of label names to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    \"__name__\",\n    \"instance\",\n    \"job\"\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="get-prometheus-label-names-3-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="get-prometheus-label-names-3-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[string]|true|none|The sorted label names.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Prometheus metric metadata
+
+<a id="opIdprometheus-metadata"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/api/v1/metadata \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/api/v1/metadata`
+
+Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+The `help` field is always an empty string.
+The endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="get-prometheus-metric-metadata-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|metric|query|string|false|Restricts the response to one metric name.|
+|limit|query|number|false|The maximum number of distinct metrics to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+|limit_per_metric|query|number|false|The maximum number of metadata entries to return for each metric.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"http_requests_total\": [\n      {\n        \"type\": \"counter\",\n        \"help\": \"\",\n        \"unit\": \"\"\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="get-prometheus-metric-metadata-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="get-prometheus-metric-metadata-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|The metadata entries, keyed by metric name.|
+|» **additionalProperties**|[[prometheus.metadata.MetricMetadata](#schemaprometheus.metadata.metricmetadata)]|false|none|none|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Get Prometheus metric metadata
+
+<a id="opIdprometheus-metadata-1"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/string/api/v1/metadata \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/{index}/api/v1/metadata`
+
+Get the type and unit of the metrics in time series data streams, over a fixed 24-hour lookback.
+The `help` field is always an empty string.
+The endpoint mirrors the Prometheus `/api/v1/metadata` endpoint, without `match[]`, `start` and `end`.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="get-prometheus-metric-metadata-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|metric|query|string|false|Restricts the response to one metric name.|
+|limit|query|number|false|The maximum number of distinct metrics to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+|limit_per_metric|query|number|false|The maximum number of metadata entries to return for each metric.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"http_requests_total\": [\n      {\n        \"type\": \"counter\",\n        \"help\": \"\",\n        \"unit\": \"\"\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="get-prometheus-metric-metadata-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters is the standard Elasticsearch `{ error, status }` body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="get-prometheus-metric-metadata-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|The metadata entries, keyed by metric name.|
+|» **additionalProperties**|[[prometheus.metadata.MetricMetadata](#schemaprometheus.metadata.metricmetadata)]|false|none|none|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Run a PromQL instant query
+
+<a id="opIdprometheus-query"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/api/v1/query?query=string' \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/api/v1/query`
+
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus `/api/v1/query` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="run-a-promql-instant-query-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|query|query|string|true|The PromQL expression to evaluate.|
+|time|query|string|false|The evaluation instant, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"vector\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"__name__\": \"up\",\n          \"job\": \"prometheus\",\n          \"instance\": \"localhost:9090\"\n        },\n        \"value\": [\n          1783635000,\n          \"1\"\n        ]\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="run-a-promql-instant-query-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="run-a-promql-instant-query-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|none|
+|» resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|» result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Run a PromQL instant query
+
+<a id="opIdprometheus-query-1"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/api/v1/query?query=string' \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/api/v1/query`
+
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus `/api/v1/query` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="run-a-promql-instant-query-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|query|query|string|true|The PromQL expression to evaluate.|
+|time|query|string|false|The evaluation instant, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"vector\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"__name__\": \"up\",\n          \"job\": \"prometheus\",\n          \"instance\": \"localhost:9090\"\n        },\n        \"value\": [\n          1783635000,\n          \"1\"\n        ]\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="run-a-promql-instant-query-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="run-a-promql-instant-query-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|none|
+|» resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|» result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Run a PromQL instant query
+
+<a id="opIdprometheus-query-2"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/string/api/v1/query?query=string' \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/{index}/api/v1/query`
+
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus `/api/v1/query` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="run-a-promql-instant-query-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|query|query|string|true|The PromQL expression to evaluate.|
+|time|query|string|false|The evaluation instant, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"vector\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"__name__\": \"up\",\n          \"job\": \"prometheus\",\n          \"instance\": \"localhost:9090\"\n        },\n        \"value\": [\n          1783635000,\n          \"1\"\n        ]\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="run-a-promql-instant-query-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="run-a-promql-instant-query-2-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|none|
+|» resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|» result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Run a PromQL instant query
+
+<a id="opIdprometheus-query-3"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/string/api/v1/query?query=string' \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/{index}/api/v1/query`
+
+Evaluate a PromQL expression at a single instant and return vector data.
+The endpoint mirrors the Prometheus `/api/v1/query` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="run-a-promql-instant-query-3-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|query|query|string|true|The PromQL expression to evaluate.|
+|time|query|string|false|The evaluation instant, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"vector\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"__name__\": \"up\",\n          \"job\": \"prometheus\",\n          \"instance\": \"localhost:9090\"\n        },\n        \"value\": [\n          1783635000,\n          \"1\"\n        ]\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="run-a-promql-instant-query-3-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="run-a-promql-instant-query-3-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|none|
+|» resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|» result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Query Prometheus exemplars
+
+<a id="opIdprometheus-query-exemplars"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/api/v1/query_exemplars?query=string&start=string&end=string' \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/api/v1/query_exemplars`
+
+Get the exemplars of the series selected by a PromQL expression over a time range.
+The endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.
+
+GET requests send parameters in the query string.
+POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="query-prometheus-exemplars-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|query|query|string|true|The PromQL expression that selects the series.|
+|start|query|string|true|The start of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|end|query|string|true|The end of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"seriesLabels\": {\n        \"__name__\": \"http_request_duration_seconds_bucket\",\n        \"job\": \"api\",\n        \"le\": \"0.5\"\n      },\n      \"exemplars\": [\n        {\n          \"labels\": {\n            \"trace_id\": \"4bf92f3577b34da6a3ce929d0e0e4736\"\n          },\n          \"value\": \"0.42\",\n          \"timestamp\": 1783634412.5\n        }\n      ]\n    }\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="query-prometheus-exemplars-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>Form-encoded POST is not accepted when security is disabled, HTTP TLS is not enabled on Elasticsearch, or the caller is anonymous.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="query-prometheus-exemplars-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[[prometheus.query_exemplars.ExemplarSeries](#schemaprometheus.query_exemplars.exemplarseries)]|true|none|The exemplars, grouped by series.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Query Prometheus exemplars
+
+<a id="opIdprometheus-query-exemplars-1"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/api/v1/query_exemplars?query=string&start=string&end=string' \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/api/v1/query_exemplars`
+
+Get the exemplars of the series selected by a PromQL expression over a time range.
+The endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.
+
+GET requests send parameters in the query string.
+POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="query-prometheus-exemplars-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|query|query|string|true|The PromQL expression that selects the series.|
+|start|query|string|true|The start of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|end|query|string|true|The end of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"seriesLabels\": {\n        \"__name__\": \"http_request_duration_seconds_bucket\",\n        \"job\": \"api\",\n        \"le\": \"0.5\"\n      },\n      \"exemplars\": [\n        {\n          \"labels\": {\n            \"trace_id\": \"4bf92f3577b34da6a3ce929d0e0e4736\"\n          },\n          \"value\": \"0.42\",\n          \"timestamp\": 1783634412.5\n        }\n      ]\n    }\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="query-prometheus-exemplars-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>Form-encoded POST is not accepted when security is disabled, HTTP TLS is not enabled on Elasticsearch, or the caller is anonymous.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="query-prometheus-exemplars-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[[prometheus.query_exemplars.ExemplarSeries](#schemaprometheus.query_exemplars.exemplarseries)]|true|none|The exemplars, grouped by series.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Query Prometheus exemplars
+
+<a id="opIdprometheus-query-exemplars-2"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/string/api/v1/query_exemplars?query=string&start=string&end=string' \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/{index}/api/v1/query_exemplars`
+
+Get the exemplars of the series selected by a PromQL expression over a time range.
+The endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.
+
+GET requests send parameters in the query string.
+POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="query-prometheus-exemplars-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which metrics indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.<br>The call also reads `exemplars-*` data streams derived from metrics data streams in that scope: for each `metrics-<name>` data stream, it reads `exemplars-<name>`.<br>A standalone time-series index, such as `metrics-prod`, has no matching exemplars data stream.<br>Privileges must cover those exemplars streams as well.|
+|query|query|string|true|The PromQL expression that selects the series.|
+|start|query|string|true|The start of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|end|query|string|true|The end of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"seriesLabels\": {\n        \"__name__\": \"http_request_duration_seconds_bucket\",\n        \"job\": \"api\",\n        \"le\": \"0.5\"\n      },\n      \"exemplars\": [\n        {\n          \"labels\": {\n            \"trace_id\": \"4bf92f3577b34da6a3ce929d0e0e4736\"\n          },\n          \"value\": \"0.42\",\n          \"timestamp\": 1783634412.5\n        }\n      ]\n    }\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="query-prometheus-exemplars-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>Form-encoded POST is not accepted when security is disabled, HTTP TLS is not enabled on Elasticsearch, or the caller is anonymous.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="query-prometheus-exemplars-2-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[[prometheus.query_exemplars.ExemplarSeries](#schemaprometheus.query_exemplars.exemplarseries)]|true|none|The exemplars, grouped by series.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Query Prometheus exemplars
+
+<a id="opIdprometheus-query-exemplars-3"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/string/api/v1/query_exemplars?query=string&start=string&end=string' \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/{index}/api/v1/query_exemplars`
+
+Get the exemplars of the series selected by a PromQL expression over a time range.
+The endpoint mirrors the Prometheus `/api/v1/query_exemplars` endpoint.
+
+GET requests send parameters in the query string.
+POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="query-prometheus-exemplars-3-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which metrics indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.<br>The call also reads `exemplars-*` data streams derived from metrics data streams in that scope: for each `metrics-<name>` data stream, it reads `exemplars-<name>`.<br>A standalone time-series index, such as `metrics-prod`, has no matching exemplars data stream.<br>Privileges must cover those exemplars streams as well.|
+|query|query|string|true|The PromQL expression that selects the series.|
+|start|query|string|true|The start of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|end|query|string|true|The end of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"seriesLabels\": {\n        \"__name__\": \"http_request_duration_seconds_bucket\",\n        \"job\": \"api\",\n        \"le\": \"0.5\"\n      },\n      \"exemplars\": [\n        {\n          \"labels\": {\n            \"trace_id\": \"4bf92f3577b34da6a3ce929d0e0e4736\"\n          },\n          \"value\": \"0.42\",\n          \"timestamp\": 1783634412.5\n        }\n      ]\n    }\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="query-prometheus-exemplars-3-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>Form-encoded POST is not accepted when security is disabled, HTTP TLS is not enabled on Elasticsearch, or the caller is anonymous.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="query-prometheus-exemplars-3-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[[prometheus.query_exemplars.ExemplarSeries](#schemaprometheus.query_exemplars.exemplarseries)]|true|none|The exemplars, grouped by series.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Run a PromQL range query
+
+<a id="opIdprometheus-query-range"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/api/v1/query_range?query=string&start=string&end=string&step=string' \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/api/v1/query_range`
+
+Evaluate a PromQL expression over a time range and return matrix data.
+The endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="run-a-promql-range-query-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|query|query|string|true|The PromQL expression to evaluate.|
+|start|query|string|true|The start of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|end|query|string|true|The end of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|step|query|string|true|The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.<br>If `(end - start) / step` is greater than 11,000, or the division overflows, the response is `400` with `errorType` `bad_data`.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"matrix\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"job\": \"api\",\n          \"instance\": \"api-1:8080\"\n        },\n        \"values\": [\n          [\n            1783634400,\n            \"0.5\"\n          ],\n          [\n            1783634415,\n            \"0.52\"\n          ],\n          [\n            1783634430,\n            \"0.51\"\n          ]\n        ]\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="run-a-promql-range-query-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A range whose `(end - start) / step` is greater than 11,000 points per series also returns this status.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="run-a-promql-range-query-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|none|
+|» resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|» result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Run a PromQL range query
+
+<a id="opIdprometheus-query-range-1"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/api/v1/query_range?query=string&start=string&end=string&step=string' \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/api/v1/query_range`
+
+Evaluate a PromQL expression over a time range and return matrix data.
+The endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="run-a-promql-range-query-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|query|query|string|true|The PromQL expression to evaluate.|
+|start|query|string|true|The start of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|end|query|string|true|The end of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|step|query|string|true|The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.<br>If `(end - start) / step` is greater than 11,000, or the division overflows, the response is `400` with `errorType` `bad_data`.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"matrix\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"job\": \"api\",\n          \"instance\": \"api-1:8080\"\n        },\n        \"values\": [\n          [\n            1783634400,\n            \"0.5\"\n          ],\n          [\n            1783634415,\n            \"0.52\"\n          ],\n          [\n            1783634430,\n            \"0.51\"\n          ]\n        ]\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="run-a-promql-range-query-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A range whose `(end - start) / step` is greater than 11,000 points per series also returns this status.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="run-a-promql-range-query-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|none|
+|» resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|» result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Run a PromQL range query
+
+<a id="opIdprometheus-query-range-2"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/string/api/v1/query_range?query=string&start=string&end=string&step=string' \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/{index}/api/v1/query_range`
+
+Evaluate a PromQL expression over a time range and return matrix data.
+The endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="run-a-promql-range-query-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|query|query|string|true|The PromQL expression to evaluate.|
+|start|query|string|true|The start of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|end|query|string|true|The end of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|step|query|string|true|The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.<br>If `(end - start) / step` is greater than 11,000, or the division overflows, the response is `400` with `errorType` `bad_data`.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"matrix\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"job\": \"api\",\n          \"instance\": \"api-1:8080\"\n        },\n        \"values\": [\n          [\n            1783634400,\n            \"0.5\"\n          ],\n          [\n            1783634415,\n            \"0.52\"\n          ],\n          [\n            1783634430,\n            \"0.51\"\n          ]\n        ]\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="run-a-promql-range-query-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A range whose `(end - start) / step` is greater than 11,000 points per series also returns this status.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="run-a-promql-range-query-2-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|none|
+|» resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|» result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Run a PromQL range query
+
+<a id="opIdprometheus-query-range-3"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/string/api/v1/query_range?query=string&start=string&end=string&step=string' \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/{index}/api/v1/query_range`
+
+Evaluate a PromQL expression over a time range and return matrix data.
+The endpoint mirrors the Prometheus `/api/v1/query_range` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="run-a-promql-range-query-3-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|query|query|string|true|The PromQL expression to evaluate.|
+|start|query|string|true|The start of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|end|query|string|true|The end of the range, as an RFC 3339 timestamp or Unix time in seconds.|
+|step|query|string|true|The resolution between samples, as a number of seconds or a duration such as `30s` or `1h30m`.<br>If `(end - start) / step` is greater than 11,000, or the division overflows, the response is `400` with `errorType` `bad_data`.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response at `esql.query.timeseries_result_truncation_max_size`.|
+|timeout|query|string|false|The evaluation timeout, as a number of seconds or a duration such as `30s`.<br>It must be positive: `0` is rejected with status code `400`.<br>The default and the maximum are the `xpack.prometheus.query.timeout` cluster setting.<br>A request can only lower that cap.<br>Set the cluster setting to `-1` to remove the default and the maximum; a positive `timeout` is then uncapped.<br>When the timeout elapses, the response is `503` with `errorType` `timeout`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": {\n    \"resultType\": \"matrix\",\n    \"result\": [\n      {\n        \"metric\": {\n          \"job\": \"api\",\n          \"instance\": \"api-1:8080\"\n        },\n        \"values\": [\n          [\n            1783634400,\n            \"0.5\"\n          ],\n          [\n            1783634415,\n            \"0.52\"\n          ],\n          [\n            1783634430,\n            \"0.51\"\n          ]\n        ]\n      }\n    ]\n  }\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="run-a-promql-range-query-3-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request or expression is not valid, including a non-positive `timeout`.<br>A range whose `(end - start) / step` is greater than 11,000 points per series also returns this status.<br>A form parameter that is also in the query string is the standard Elasticsearch error body instead.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|503|Service Unavailable|<br>The query timed out.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="run-a-promql-range-query-3-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|object|true|none|none|
+|» resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|» result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Ingest Prometheus remote write data
+
+<a id="opIdprometheus-remote-write"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/api/v1/write \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{}'
+```
+
+`POST /_prometheus/api/v1/write`
+
+Index Prometheus time series into metrics data streams.
+The request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).
+A message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.
+Samples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.
+In 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.
+The `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.
+
+## Required authorization
+
+* Index privileges: `create_doc`,`auto_configure`
+
+
+> Body parameter
+
+```json
+{}
+```
+
+<h3 id="ingest-prometheus-remote-write-data-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[prometheus.remote_write.PrometheusWriteMessage](#schemaprometheus.remote_write.prometheuswritemessage)|true|none|
+
+<h3 id="ingest-prometheus-remote-write-data-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||None|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Ingest Prometheus remote write data
+
+<a id="opIdprometheus-remote-write-1"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/metrics/generic/api/v1/write \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{}'
+```
+
+`POST /_prometheus/metrics/{dataset}/api/v1/write`
+
+Index Prometheus time series into metrics data streams.
+The request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).
+A message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.
+Samples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.
+In 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.
+The `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.
+
+## Required authorization
+
+* Index privileges: `create_doc`,`auto_configure`
+
+
+> Body parameter
+
+```json
+{}
+```
+
+<h3 id="ingest-prometheus-remote-write-data-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|dataset|path|string|true|The data stream dataset. The value is sanitized rather than rejected.|
+|body|body|[prometheus.remote_write.PrometheusWriteMessage](#schemaprometheus.remote_write.prometheuswritemessage)|true|none|
+
+<h3 id="ingest-prometheus-remote-write-data-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||None|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Ingest Prometheus remote write data
+
+<a id="opIdprometheus-remote-write-2"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:9200/_prometheus/metrics/generic/default/api/v1/write \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{}'
+```
+
+`POST /_prometheus/metrics/{dataset}/{namespace}/api/v1/write`
+
+Index Prometheus time series into metrics data streams.
+The request body is a Prometheus remote write 1.0 message: a protobuf `WriteRequest` sent with the content type `application/x-protobuf`, usually snappy-compressed (`Content-Encoding: snappy`).
+A message that declares another `proto` parameter in its content type is rejected with `415 Unsupported Media Type`, so that Prometheus can fall back to remote write 1.0.
+Samples go to the `metrics-{dataset}.prometheus-{namespace}` data stream.
+In 9.6 and later, exemplars go to the `exemplars-{dataset}.prometheus-{namespace}` data stream.
+The `data_stream_dataset` and `data_stream_namespace` labels of a time series override the dataset and namespace from the path.
+
+## Required authorization
+
+* Index privileges: `create_doc`,`auto_configure`
+
+
+> Body parameter
+
+```json
+{}
+```
+
+<h3 id="ingest-prometheus-remote-write-data-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|dataset|path|string|true|The data stream dataset. The value is sanitized rather than rejected.|
+|namespace|path|string|true|The data stream namespace. The value is sanitized rather than rejected.|
+|body|body|[prometheus.remote_write.PrometheusWriteMessage](#schemaprometheus.remote_write.prometheuswritemessage)|true|none|
+
+<h3 id="ingest-prometheus-remote-write-data-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||None|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Find Prometheus series
+
+<a id="opIdprometheus-series"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/api/v1/series?match%5B%5D=string' \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/api/v1/series`
+
+Get the time series that match the given selectors.
+The endpoint mirrors the Prometheus `/api/v1/series` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="find-prometheus-series-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match[]|query|[string]|true|Repeated series selectors, for example `up{job="prometheus"}`. At least one is required.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"__name__\": \"up\",\n      \"job\": \"prometheus\",\n      \"instance\": \"localhost:9090\"\n    }\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="find-prometheus-series-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters, such as a missing `match[]`, is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="find-prometheus-series-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[object]|true|none|The label sets of the matching series.|
+|» **additionalProperties**|string|false|none|none|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Find Prometheus series
+
+<a id="opIdprometheus-series-1"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/api/v1/series?match%5B%5D=string' \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/api/v1/series`
+
+Get the time series that match the given selectors.
+The endpoint mirrors the Prometheus `/api/v1/series` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="find-prometheus-series-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|match[]|query|[string]|true|Repeated series selectors, for example `up{job="prometheus"}`. At least one is required.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"__name__\": \"up\",\n      \"job\": \"prometheus\",\n      \"instance\": \"localhost:9090\"\n    }\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="find-prometheus-series-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters, such as a missing `match[]`, is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="find-prometheus-series-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[object]|true|none|The label sets of the matching series.|
+|» **additionalProperties**|string|false|none|none|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Find Prometheus series
+
+<a id="opIdprometheus-series-2"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/string/api/v1/series?match%5B%5D=string' \
+  -H 'Accept: application/json'
+```
+
+`GET /_prometheus/{index}/api/v1/series`
+
+Get the time series that match the given selectors.
+The endpoint mirrors the Prometheus `/api/v1/series` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="find-prometheus-series-2-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|match[]|query|[string]|true|Repeated series selectors, for example `up{job="prometheus"}`. At least one is required.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"__name__\": \"up\",\n      \"job\": \"prometheus\",\n      \"instance\": \"localhost:9090\"\n    }\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="find-prometheus-series-2-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters, such as a missing `match[]`, is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="find-prometheus-series-2-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[object]|true|none|The label sets of the matching series.|
+|» **additionalProperties**|string|false|none|none|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## Find Prometheus series
+
+<a id="opIdprometheus-series-3"></a>
+
+> Code samples
+
+```bash
+curl 'http://localhost:9200/_prometheus/string/api/v1/series?match%5B%5D=string' \
+  -X POST \
+  -H 'Accept: application/json'
+```
+
+`POST /_prometheus/{index}/api/v1/series`
+
+Get the time series that match the given selectors.
+The endpoint mirrors the Prometheus `/api/v1/series` endpoint.
+
+GET requests send parameters in the query string.
+On Serverless and on Elasticsearch 9.5.0 and later, POST requests send the same parameters as an `application/x-www-form-urlencoded` body.
+Form-encoded POST requests are accepted only on authenticated TLS connections.
+If you send the same parameter in both the query string and the form body, the API returns `400` with the standard Elasticsearch error body.
+
+## Required authorization
+
+* Index privileges: `read`
+
+
+<h3 id="find-prometheus-series-3-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|index|path|[_types.IndexName](#schema_types.indexname)|true|An index expression that restricts which indices are considered, for example `metrics-generic.prometheus-*`.<br>If you omit it, the default expression `metrics-*` is used.<br>Only indices with `index.mode: time_series` are considered.<br>An alias is accepted and index privileges are checked against that alias name.|
+|match[]|query|[string]|true|Repeated series selectors, for example `up{job="prometheus"}`. At least one is required.|
+|start|query|string|false|The start of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to 24 hours before `end`.|
+|end|query|string|false|The end of the time range, as an RFC 3339 timestamp or Unix time in seconds.<br>Defaults to the current time.|
+|limit|query|number|false|The maximum number of series to return.<br>`0` means no limit from the request.<br>The cluster can still truncate the response with the `esql.query.result_truncation_max_size` setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+"{\n  \"status\": \"success\",\n  \"data\": [\n    {\n      \"__name__\": \"up\",\n      \"job\": \"prometheus\",\n      \"instance\": \"localhost:9090\"\n    }\n  ]\n}"
+```
+
+> 400 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+> 406 Response
+
+```json
+{
+  "error": {
+    "type": "string",
+    "reason": "string",
+    "stack_trace": "string",
+    "caused_by": {},
+    "root_cause": [
+      {}
+    ],
+    "suppressed": [
+      {}
+    ]
+  },
+  "status": 0
+}
+```
+
+> 500 Response
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+<h3 id="find-prometheus-series-3-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK||Inline|
+|400|Bad Request|<br>The request is not valid after the handler has started.<br>A failure while reading parameters, such as a missing `match[]`, is the standard Elasticsearch `{ error, status }` body instead, including a form parameter that is also in the query string.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|403|Forbidden|<br>The caller is not allowed to run the query.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+|406|Not Acceptable|<br>On Serverless and on Elasticsearch 9.5.0 and later, form-encoded POST requests are accepted only on authenticated TLS connections.<br>Otherwise the response is `406` with the standard Elasticsearch error body.|[_types.ErrorResponseBase](#schema_types.errorresponsebase)|
+|500|Internal Server Error|<br>The query ran, but the response could not be written.|[prometheus._types.ErrorBody](#schemaprometheus._types.errorbody)|
+
+<h3 id="find-prometheus-series-3-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `success`.|
+|data|[object]|true|none|The label sets of the matching series.|
+|» **additionalProperties**|string|false|none|none|
+|warnings|[string]|false|none|Warnings, such as a notice that the results were truncated because of `limit`.|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
 
 ## Get Prometheus build information
 
@@ -247164,9 +247373,7 @@ For more detailed examples of using the rollup search API, including querying ro
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -247350,43 +247557,6 @@ For more detailed examples of using the rollup search API, including querying ro
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -247631,9 +247801,7 @@ For more detailed examples of using the rollup search API, including querying ro
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -247817,43 +247985,6 @@ For more detailed examples of using the rollup search API, including querying ro
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -253337,9 +253468,7 @@ Run an SQL request.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -253552,43 +253681,6 @@ Run an SQL request.
 |format|smile|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -253836,9 +253928,7 @@ Run an SQL request.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -254051,43 +254141,6 @@ Run an SQL request.
 |format|smile|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -254329,9 +254382,7 @@ It accepts the same request body parameters as the SQL search API, excluding `cu
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -254516,43 +254567,6 @@ It accepts the same request body parameters as the SQL search API, excluding `cu
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -255605,7 +255619,9 @@ It accepts the same request body parameters as the SQL search API, excluding `cu
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -256097,10 +256113,7 @@ Status Code **200**
 |» » » *oneOf*|string|false|none|none|
 |» » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -256292,43 +256305,6 @@ Status Code **200**
 |---|---|
 |» » » » » *oneOf*|-1|
 |» » » » » *oneOf*|0|
-|» » » *oneOf*|_arabic_|
-|» » » *oneOf*|_armenian_|
-|» » » *oneOf*|_basque_|
-|» » » *oneOf*|_bengali_|
-|» » » *oneOf*|_brazilian_|
-|» » » *oneOf*|_bulgarian_|
-|» » » *oneOf*|_catalan_|
-|» » » *oneOf*|_cjk_|
-|» » » *oneOf*|_czech_|
-|» » » *oneOf*|_danish_|
-|» » » *oneOf*|_dutch_|
-|» » » *oneOf*|_english_|
-|» » » *oneOf*|_estonian_|
-|» » » *oneOf*|_finnish_|
-|» » » *oneOf*|_french_|
-|» » » *oneOf*|_galician_|
-|» » » *oneOf*|_german_|
-|» » » *oneOf*|_greek_|
-|» » » *oneOf*|_hindi_|
-|» » » *oneOf*|_hungarian_|
-|» » » *oneOf*|_indonesian_|
-|» » » *oneOf*|_irish_|
-|» » » *oneOf*|_italian_|
-|» » » *oneOf*|_latvian_|
-|» » » *oneOf*|_lithuanian_|
-|» » » *oneOf*|_norwegian_|
-|» » » *oneOf*|_persian_|
-|» » » *oneOf*|_portuguese_|
-|» » » *oneOf*|_romanian_|
-|» » » *oneOf*|_russian_|
-|» » » *oneOf*|_serbian_|
-|» » » *oneOf*|_sorani_|
-|» » » *oneOf*|_spanish_|
-|» » » *oneOf*|_swedish_|
-|» » » *oneOf*|_thai_|
-|» » » *oneOf*|_turkish_|
-|» » » *oneOf*|_none_|
 |» » » *oneOf*|NONE|
 |» » » *oneOf*|AND|
 |» » » *oneOf*|NOT|
@@ -256520,9 +256496,7 @@ It accepts the same request body parameters as the SQL search API, excluding `cu
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -256707,43 +256681,6 @@ It accepts the same request body parameters as the SQL search API, excluding `cu
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -257796,7 +257733,9 @@ It accepts the same request body parameters as the SQL search API, excluding `cu
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -258288,10 +258227,7 @@ Status Code **200**
 |» » » *oneOf*|string|false|none|none|
 |» » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -258483,43 +258419,6 @@ Status Code **200**
 |---|---|
 |» » » » » *oneOf*|-1|
 |» » » » » *oneOf*|0|
-|» » » *oneOf*|_arabic_|
-|» » » *oneOf*|_armenian_|
-|» » » *oneOf*|_basque_|
-|» » » *oneOf*|_bengali_|
-|» » » *oneOf*|_brazilian_|
-|» » » *oneOf*|_bulgarian_|
-|» » » *oneOf*|_catalan_|
-|» » » *oneOf*|_cjk_|
-|» » » *oneOf*|_czech_|
-|» » » *oneOf*|_danish_|
-|» » » *oneOf*|_dutch_|
-|» » » *oneOf*|_english_|
-|» » » *oneOf*|_estonian_|
-|» » » *oneOf*|_finnish_|
-|» » » *oneOf*|_french_|
-|» » » *oneOf*|_galician_|
-|» » » *oneOf*|_german_|
-|» » » *oneOf*|_greek_|
-|» » » *oneOf*|_hindi_|
-|» » » *oneOf*|_hungarian_|
-|» » » *oneOf*|_indonesian_|
-|» » » *oneOf*|_irish_|
-|» » » *oneOf*|_italian_|
-|» » » *oneOf*|_latvian_|
-|» » » *oneOf*|_lithuanian_|
-|» » » *oneOf*|_norwegian_|
-|» » » *oneOf*|_persian_|
-|» » » *oneOf*|_portuguese_|
-|» » » *oneOf*|_romanian_|
-|» » » *oneOf*|_russian_|
-|» » » *oneOf*|_serbian_|
-|» » » *oneOf*|_sorani_|
-|» » » *oneOf*|_spanish_|
-|» » » *oneOf*|_swedish_|
-|» » » *oneOf*|_thai_|
-|» » » *oneOf*|_turkish_|
-|» » » *oneOf*|_none_|
 |» » » *oneOf*|NONE|
 |» » » *oneOf*|AND|
 |» » » *oneOf*|NOT|
@@ -260880,9 +260779,7 @@ give users any privileges on `.data-frame-internal*` indices.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -261078,43 +260975,6 @@ give users any privileges on `.data-frame-internal*` indices.
 |» » » » *oneOf*|0|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -261552,9 +261412,7 @@ types of the source index and the transform aggregations.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -261770,43 +261628,6 @@ types of the source index and the transform aggregations.
 |» » *oneOf*|0|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -262890,9 +262711,7 @@ types of the source index and the transform aggregations.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -263108,43 +262927,6 @@ types of the source index and the transform aggregations.
 |» » *oneOf*|0|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -264226,9 +264008,7 @@ types of the source index and the transform aggregations.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -264444,43 +264224,6 @@ types of the source index and the transform aggregations.
 |» » *oneOf*|0|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -265563,9 +265306,7 @@ types of the source index and the transform aggregations.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -265781,43 +265522,6 @@ types of the source index and the transform aggregations.
 |» » *oneOf*|0|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -267171,9 +266875,7 @@ time of update and runs with those privileges.
 |» » » » » *oneOf*|body|string|false|none|
 |» » » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » » *oneOf*|body|[string]|false|none|
+|» » » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -267382,43 +267084,6 @@ time of update and runs with those privileges.
 |» » *oneOf*|0|
 |» » » » » » » *oneOf*|-1|
 |» » » » » » » *oneOf*|0|
-|» » » » » *oneOf*|_arabic_|
-|» » » » » *oneOf*|_armenian_|
-|» » » » » *oneOf*|_basque_|
-|» » » » » *oneOf*|_bengali_|
-|» » » » » *oneOf*|_brazilian_|
-|» » » » » *oneOf*|_bulgarian_|
-|» » » » » *oneOf*|_catalan_|
-|» » » » » *oneOf*|_cjk_|
-|» » » » » *oneOf*|_czech_|
-|» » » » » *oneOf*|_danish_|
-|» » » » » *oneOf*|_dutch_|
-|» » » » » *oneOf*|_english_|
-|» » » » » *oneOf*|_estonian_|
-|» » » » » *oneOf*|_finnish_|
-|» » » » » *oneOf*|_french_|
-|» » » » » *oneOf*|_galician_|
-|» » » » » *oneOf*|_german_|
-|» » » » » *oneOf*|_greek_|
-|» » » » » *oneOf*|_hindi_|
-|» » » » » *oneOf*|_hungarian_|
-|» » » » » *oneOf*|_indonesian_|
-|» » » » » *oneOf*|_irish_|
-|» » » » » *oneOf*|_italian_|
-|» » » » » *oneOf*|_latvian_|
-|» » » » » *oneOf*|_lithuanian_|
-|» » » » » *oneOf*|_norwegian_|
-|» » » » » *oneOf*|_persian_|
-|» » » » » *oneOf*|_portuguese_|
-|» » » » » *oneOf*|_romanian_|
-|» » » » » *oneOf*|_russian_|
-|» » » » » *oneOf*|_serbian_|
-|» » » » » *oneOf*|_sorani_|
-|» » » » » *oneOf*|_spanish_|
-|» » » » » *oneOf*|_swedish_|
-|» » » » » *oneOf*|_thai_|
-|» » » » » *oneOf*|_turkish_|
-|» » » » » *oneOf*|_none_|
 |» » » » » *oneOf*|NONE|
 |» » » » » *oneOf*|AND|
 |» » » » » *oneOf*|NOT|
@@ -267644,10 +267309,7 @@ Status Code **200**
 |» » » » *oneOf*|string|false|none|none|
 |» » » min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|» » » stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|» » » » *oneOf*|[string]|false|none|none|
-|*anonymous*|[string]|false|none|none|
+|» » » stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|none|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|none|
@@ -267875,43 +267537,6 @@ Status Code **200**
 |» » » *oneOf*|0|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -273326,7 +272951,9 @@ curl http://localhost:9200/_watcher/_query/watches \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -273971,7 +273598,9 @@ Note that only the `_id` and `metadata.*` fields are queryable or sortable.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -274448,9 +274077,7 @@ Note that only the `_id` and `metadata.*` fields are queryable or sortable.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -274637,43 +274264,6 @@ Note that only the `_id` and `metadata.*` fields are queryable or sortable.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -275024,7 +274614,9 @@ curl http://localhost:9200/_watcher/_query/watches \
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -275669,7 +275261,9 @@ Note that only the `_id` and `metadata.*` fields are queryable or sortable.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -276146,9 +275740,7 @@ Note that only the `_id` and `metadata.*` fields are queryable or sortable.
 |» » » » *oneOf*|body|string|false|none|
 |» » » min_term_freq|body|number|false|The minimum term frequency below which the terms are ignored from the input document.|
 |» » » min_word_length|body|number|false|The minimum word length below which the terms are ignored.|
-|» » » stop_words|body|object|false|An array of stop words.<br>Any word in this set is ignored.|
-|» » » » *oneOf*|body|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|
-|» » » » *oneOf*|body|[string]|false|none|
+|» » » stop_words|body|[string]|false|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |» » » unlike|body|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|Used in combination with `like` to exclude documents that match a set of terms.|
 |» » » » *oneOf*|body|[_types.query_dsl.Like](#schema_types.query_dsl.like)|false|Text that we want similar documents for or a lookup to a document's field for the text.|
 |» » » » *oneOf*|body|[[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|
@@ -276335,43 +275927,6 @@ Note that only the `_id` and `metadata.*` fields are queryable or sortable.
 |---|---|
 |» » » » » » *oneOf*|-1|
 |» » » » » » *oneOf*|0|
-|» » » » *oneOf*|_arabic_|
-|» » » » *oneOf*|_armenian_|
-|» » » » *oneOf*|_basque_|
-|» » » » *oneOf*|_bengali_|
-|» » » » *oneOf*|_brazilian_|
-|» » » » *oneOf*|_bulgarian_|
-|» » » » *oneOf*|_catalan_|
-|» » » » *oneOf*|_cjk_|
-|» » » » *oneOf*|_czech_|
-|» » » » *oneOf*|_danish_|
-|» » » » *oneOf*|_dutch_|
-|» » » » *oneOf*|_english_|
-|» » » » *oneOf*|_estonian_|
-|» » » » *oneOf*|_finnish_|
-|» » » » *oneOf*|_french_|
-|» » » » *oneOf*|_galician_|
-|» » » » *oneOf*|_german_|
-|» » » » *oneOf*|_greek_|
-|» » » » *oneOf*|_hindi_|
-|» » » » *oneOf*|_hungarian_|
-|» » » » *oneOf*|_indonesian_|
-|» » » » *oneOf*|_irish_|
-|» » » » *oneOf*|_italian_|
-|» » » » *oneOf*|_latvian_|
-|» » » » *oneOf*|_lithuanian_|
-|» » » » *oneOf*|_norwegian_|
-|» » » » *oneOf*|_persian_|
-|» » » » *oneOf*|_portuguese_|
-|» » » » *oneOf*|_romanian_|
-|» » » » *oneOf*|_russian_|
-|» » » » *oneOf*|_serbian_|
-|» » » » *oneOf*|_sorani_|
-|» » » » *oneOf*|_spanish_|
-|» » » » *oneOf*|_swedish_|
-|» » » » *oneOf*|_thai_|
-|» » » » *oneOf*|_turkish_|
-|» » » » *oneOf*|_none_|
 |» » » » *oneOf*|NONE|
 |» » » » *oneOf*|AND|
 |» » » » *oneOf*|NOT|
@@ -277025,8 +276580,9 @@ Status Code **200**
 |» num_docs|number|true|none|The number of documents in the indices in this index mode.|
 |» size_in_bytes|number|true|none|The size of the indices in this index mode, in bytes.|
 |» data_streams_count|number|true|none|The number of data streams in this index mode.|
-|» data_streams_managed_by_ilm|number|true|none|The number of data streams in this index mode that are managed by index lifecycle management.|
+|» data_streams_managed_by_ilm|number|false|none|The number of data streams in this index mode that are managed by index lifecycle management.|
 |» data_streams_managed_by_dlm|number|true|none|The number of data streams in this index mode that are managed by data stream lifecycle.|
+|» data_streams_managed_by_minimum_lifecycle|number|false|none|The number of data streams in this index mode that are managed by the minimum lifecycle. These are also included in `data_streams_managed_by_dlm`.<br>Not reported when index lifecycle management is unavailable.|
 |data_frame|object|false|none|none|
 |» available|boolean|true|none|none|
 |» enabled|boolean|true|none|none|
@@ -277062,6 +276618,7 @@ Status Code **200**
 |» » » defined|boolean|true|none|Whether this global retention is defined for the cluster.|
 |» » » affected_data_streams|number|false|none|The number of data streams affected by this global retention.|
 |» » » retention_millis|number|false|none|The global retention period in milliseconds.|
+|» minimum_lifecycle_count|number|false|none|The number of time series data streams without a configured lifecycle that are managed by the minimum lifecycle.<br>Not reported in serverless.|
 |data_streams|object|false|none|none|
 |» available|boolean|true|none|none|
 |» enabled|boolean|true|none|none|
@@ -277159,6 +276716,36 @@ Status Code **200**
 |» » » sequence_maxspan|object|true|none|none|
 |» queries|object|true|none|none|
 |» » **additionalProperties**|[xpack.usage.Query](#schemaxpack.usage.query)|false|none|none|
+|esql|object|true|none|none|
+|» available|boolean|true|none|none|
+|» enabled|boolean|true|none|none|
+|» features|object|true|none|Per-feature usage counters, keyed by ES\|QL source command or language<br>feature (for example `where`, `sort`, `stats`, `lookup_join`). Each value<br>counts how many queries used that feature. Every known feature has an<br>entry; unused features report 0.|
+|» » **additionalProperties**|number|false|none|none|
+|» queries|object|true|none|Query counters keyed by client type, plus an `_all` entry that aggregates<br>every client type. Currently all queries are recorded under `rest`, so<br>`kibana` is always 0; `_all` holds the total.|
+|» » **additionalProperties**|[xpack.usage.EsqlQueries](#schemaxpack.usage.esqlqueries)|false|none|none|
+|» functions|object|true|none|Per-function usage counters, keyed by ES\|QL function name (for example<br>`max`, `coalesce`, `to_long`). Each value counts how many queries used that<br>function. Every registered function has an entry; unused functions report<br>0.|
+|» » **additionalProperties**|number|false|none|none|
+|» settings|object|true|none|Per-setting usage counters, keyed by ES\|QL query setting name (for example<br>`time_zone`, `unmapped_fields`). Each value counts how many queries<br>supplied that setting, either in the request body or with `SET` in the<br>query. A setting supplied both ways is counted once.|
+|» » **additionalProperties**|number|false|none|none|
+|» took|object|true|none|Histogram of query execution times. Each query is counted in exactly one<br>bucket, the one its `took` time falls in.|
+|» » lt_10ms|number|true|none|Queries that took less than 10 milliseconds.|
+|» » lt_100ms|number|true|none|Queries that took at least 10 milliseconds and less than 100 milliseconds.|
+|» » lt_1s|number|true|none|Queries that took at least 100 milliseconds and less than 1 second.|
+|» » lt_10s|number|true|none|Queries that took at least 1 second and less than 10 seconds.|
+|» » lt_1m|number|true|none|Queries that took at least 10 seconds and less than 1 minute.|
+|» » lt_10m|number|true|none|Queries that took at least 1 minute and less than 10 minutes.|
+|» » lt_1h|number|true|none|Queries that took at least 10 minutes and less than 1 hour.|
+|» » lt_10h|number|true|none|Queries that took at least 1 hour and less than 10 hours.|
+|» » lt_1d|number|true|none|Queries that took at least 10 hours and less than 1 day.|
+|» » gt_1d|number|true|none|Queries that took 1 day or more.|
+|» resolved_settings|object|true|none|Per-setting usage counters broken down by the setting's effective value in<br>each query, whether the query supplied it or used the default. Keyed by<br>ES\|QL query setting name. Each value maps a value category to a count.|
+|» » **additionalProperties**|object|false|none|none|
+|» » » **additionalProperties**|number|false|none|none|
+|» view_settings|object|true|none|Like `settings`, but counts the settings set inside the definitions of the<br>views a query uses. Counted separately from the query's own settings.|
+|» » **additionalProperties**|number|false|none|none|
+|» view_resolved_settings|object|true|none|Like `resolved_settings`, but for the views a query uses: counts the<br>effective value of each setting in the view definitions, whether a view set<br>it or used the default. Counted separately from the query's own settings.|
+|» » **additionalProperties**|object|false|none|none|
+|» » » **additionalProperties**|number|false|none|none|
 |flattened|object|false|none|none|
 |» available|boolean|true|none|none|
 |» enabled|boolean|true|none|none|
@@ -277202,8 +276789,9 @@ Status Code **200**
 |» num_docs|number|true|none|The number of documents in the indices in this index mode.|
 |» size_in_bytes|number|true|none|The size of the indices in this index mode, in bytes.|
 |» data_streams_count|number|true|none|The number of data streams in this index mode.|
-|» data_streams_managed_by_ilm|number|true|none|The number of data streams in this index mode that are managed by index lifecycle management.|
+|» data_streams_managed_by_ilm|number|false|none|The number of data streams in this index mode that are managed by index lifecycle management.|
 |» data_streams_managed_by_dlm|number|true|none|The number of data streams in this index mode that are managed by data stream lifecycle.|
+|» data_streams_managed_by_minimum_lifecycle|number|false|none|The number of data streams in this index mode that are managed by the minimum lifecycle. These are also included in `data_streams_managed_by_dlm`.<br>Not reported when index lifecycle management is unavailable.|
 |logstash|object|true|none|none|
 |» available|boolean|true|none|none|
 |» enabled|boolean|true|none|none|
@@ -288793,7 +288381,9 @@ Introduced in Elasticsearch 9.5; omitted when the cluster contains mixed-version
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -289417,7 +289007,9 @@ Introduced in Elasticsearch 9.5; omitted when the cluster contains mixed-version
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -291096,7 +290688,9 @@ Introduced in Elasticsearch 9.5; omitted when the cluster contains mixed-version
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -292296,7 +291890,9 @@ Introduced in Elasticsearch 9.5; omitted when the cluster contains mixed-version
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -292919,7 +292515,9 @@ Introduced in Elasticsearch 9.5; omitted when the cluster contains mixed-version
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -293720,7 +293318,9 @@ Introduced in Elasticsearch 9.5; omitted when the cluster contains mixed-version
     "minimum_should_match": {},
     "min_term_freq": 2,
     "min_word_length": 0,
-    "stop_words": {},
+    "stop_words": [
+      "string"
+    ],
     "unlike": "string"
   },
   "multi_match": {
@@ -294575,7 +294175,9 @@ An Elasticsearch Query DSL (Domain Specific Language) object that defines a quer
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -295199,7 +294801,9 @@ An Elasticsearch Query DSL (Domain Specific Language) object that defines a quer
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -295822,7 +295426,9 @@ An Elasticsearch Query DSL (Domain Specific Language) object that defines a quer
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -296445,7 +296051,9 @@ An Elasticsearch Query DSL (Domain Specific Language) object that defines a quer
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -297115,7 +296723,9 @@ The minimum number of terms that should match as integer, percentage or range
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -297738,7 +297348,9 @@ The minimum number of terms that should match as integer, percentage or range
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -298486,7 +298098,9 @@ The minimum number of terms that should match as integer, percentage or range
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -299404,7 +299018,9 @@ Either a string, an object or array of objects
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -300320,7 +299936,9 @@ Either a string, an object or array of objects
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -300980,7 +300598,9 @@ Either a string, an object or array of objects
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -302282,7 +301902,9 @@ Either a string, an object or array of objects
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -303298,7 +302920,9 @@ A reference to a field with formatting instructions on how to return the value
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -304244,7 +303868,9 @@ A reference to a field with formatting instructions on how to return the value
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -305056,7 +304682,9 @@ Defines how to fetch a source. Fetching can be disabled entirely, or the source 
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -306562,7 +306190,9 @@ Defines how to fetch a source. Fetching can be disabled entirely, or the source 
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -307200,7 +306830,9 @@ The expression is parsed and rewritten into standard Query DSL.
   "minimum_should_match": {},
   "min_term_freq": 2,
   "min_word_length": 0,
-  "stop_words": {},
+  "stop_words": [
+    "string"
+  ],
   "unlike": "string"
 }
 ```
@@ -307224,7 +306856,7 @@ The expression is parsed and rewritten into standard Query DSL.
 |minimum_should_match|object|false|none|After the disjunctive query has been formed, this parameter controls the number of terms that must match.|
 |min_term_freq|number|false|none|The minimum term frequency below which the terms are ignored from the input document.|
 |min_word_length|number|false|none|The minimum word length below which the terms are ignored.|
-|stop_words|object|false|none|An array of stop words.<br>Any word in this set is ignored.|
+|stop_words|[string]|false|none|An array of stop words.<br>Any word in this set is ignored.<br>Predefined stop word lists such as `_english_` aren't expanded.|
 |unlike|[_types.query_dsl.Like](#schema_types.query_dsl.like) \| [[_types.query_dsl.Like](#schema_types.query_dsl.like)]|false|none|Used in combination with `like` to exclude documents that match a set of terms.|
 
 <h2 id="tocS__types.query_dsl.Like">_types.query_dsl.Like</h2>
@@ -307294,81 +306926,6 @@ Text that we want similar documents for or a lookup to a document's field for th
 
 ```json
 "internal"
-```
-
-<h2 id="tocS__types.analysis.StopWords">_types.analysis.StopWords</h2>
-<!-- backwards compatibility -->
-<a id="schema_types.analysis.stopwords"></a>
-<a id="schema__types.analysis.StopWords"></a>
-<a id="tocS_types.analysis.stopwords"></a>
-<a id="tocs_types.analysis.stopwords"></a>
-
-```json
-"_arabic_"
-```
-
-Language value, such as _arabic_ or _thai_. Defaults to _english_.
-Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.
-Also accepts an array of stop words.
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|*oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
-|*oneOf*|[string]|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|*oneOf*|_arabic_|
-|*oneOf*|_armenian_|
-|*oneOf*|_basque_|
-|*oneOf*|_bengali_|
-|*oneOf*|_brazilian_|
-|*oneOf*|_bulgarian_|
-|*oneOf*|_catalan_|
-|*oneOf*|_cjk_|
-|*oneOf*|_czech_|
-|*oneOf*|_danish_|
-|*oneOf*|_dutch_|
-|*oneOf*|_english_|
-|*oneOf*|_estonian_|
-|*oneOf*|_finnish_|
-|*oneOf*|_french_|
-|*oneOf*|_galician_|
-|*oneOf*|_german_|
-|*oneOf*|_greek_|
-|*oneOf*|_hindi_|
-|*oneOf*|_hungarian_|
-|*oneOf*|_indonesian_|
-|*oneOf*|_irish_|
-|*oneOf*|_italian_|
-|*oneOf*|_latvian_|
-|*oneOf*|_lithuanian_|
-|*oneOf*|_norwegian_|
-|*oneOf*|_persian_|
-|*oneOf*|_portuguese_|
-|*oneOf*|_romanian_|
-|*oneOf*|_russian_|
-|*oneOf*|_serbian_|
-|*oneOf*|_sorani_|
-|*oneOf*|_spanish_|
-|*oneOf*|_swedish_|
-|*oneOf*|_thai_|
-|*oneOf*|_turkish_|
-|*oneOf*|_none_|
-
-<h2 id="tocS__types.analysis.StopWordLanguage">_types.analysis.StopWordLanguage</h2>
-<!-- backwards compatibility -->
-<a id="schema_types.analysis.stopwordlanguage"></a>
-<a id="schema__types.analysis.StopWordLanguage"></a>
-<a id="tocS_types.analysis.stopwordlanguage"></a>
-<a id="tocs_types.analysis.stopwordlanguage"></a>
-
-```json
-"_arabic_"
 ```
 
 <h2 id="tocS__types.query_dsl.MultiMatchQuery">_types.query_dsl.MultiMatchQuery</h2>
@@ -307781,7 +307338,9 @@ Also accepts an array of stop words.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -308499,7 +308058,9 @@ Also accepts an array of stop words.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -309797,7 +309358,9 @@ Also accepts an array of stop words.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -310484,7 +310047,9 @@ Also accepts an array of stop words.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -311626,7 +311191,9 @@ Can only be used as a clause in a span_near query.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -314327,7 +313894,9 @@ according to the target field's precision.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -315081,7 +314650,9 @@ according to the target field's precision.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -315704,7 +315275,9 @@ according to the target field's precision.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -318128,7 +317701,9 @@ A precision that can be expressed as a geohash length between 1 and 12, or a dis
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -318947,7 +318522,9 @@ A precision that can be expressed as a geohash length between 1 and 12, or a dis
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -319947,7 +319524,9 @@ A precision that can be expressed as a geohash length between 1 and 12, or a dis
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -320845,7 +320424,9 @@ Defaults to 10,000 hits.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -321630,7 +321211,9 @@ Defaults to 10,000 hits.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -322100,6 +321683,7 @@ Defaults to 10,000 hits.
     "inference_id": "string",
     "inference_text": "string",
     "field": "string",
+    "allow_rerank_failures": false,
     "chunk_rescorer": {
       "size": 0,
       "chunking_settings": {
@@ -322498,7 +322082,9 @@ Defaults to 10,000 hits.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -323154,7 +322740,9 @@ Defaults to 10,000 hits.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -323679,6 +323267,7 @@ Wraps a retriever with an optional weight for RRF scoring.
   "inference_id": "string",
   "inference_text": "string",
   "field": "string",
+  "allow_rerank_failures": false,
   "chunk_rescorer": {
     "size": 0,
     "chunking_settings": {
@@ -323707,6 +323296,7 @@ Wraps a retriever with an optional weight for RRF scoring.
 |inference_id|string|false|none|Unique identifier of the inference endpoint created using the inference API.|
 |inference_text|string|true|none|The text snippet used as the basis for similarity comparison.|
 |field|string|true|none|The document field to be used for text similarity comparisons. This field should contain the text that will be evaluated against the inference_text.|
+|allow_rerank_failures|boolean|false|none|Whether to return the documents from the nested retriever as they are, without reranking them, if the reranking fails.<br>If `false`, a reranking failure fails the request.|
 |chunk_rescorer|object|false|none|Whether to rescore on only the best matching chunks.|
 
 <h2 id="tocS__types.ChunkRescorer">_types.ChunkRescorer</h2>
@@ -323763,7 +323353,7 @@ Wraps a retriever with an optional weight for RRF scoring.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|max_chunk_size|number|true|none|The maximum size of a chunk in words.<br>This value cannot be lower than `20` (for `sentence` strategy) or `10` (for `word` strategy).<br>This value should not exceed the window size for the associated model.|
+|max_chunk_size|number|false|none|The maximum size of a chunk in words.<br>It is required for the `sentence`, `word` and `recursive` strategies, and not allowed for the `none` strategy.<br>If it is the only setting, the documents are chunked by sentence, without overlap.<br>If no chunking settings are given, the documents are chunked by sentence, without overlap, and the maximum size of a chunk is the window size of the reranking model.|
 |overlap|number|false|none|The number of overlapping words for chunks.<br>It is applicable only to a `word` chunking strategy.<br>This value cannot be higher than half the `max_chunk_size` value.|
 |sentence_overlap|number|false|none|The number of overlapping sentences for chunks.<br>It is applicable only for a `sentence` chunking strategy.<br>It can be either `1` or `0`.|
 |separator_group|string|false|none|Only applicable to the `recursive` strategy and required when using it.<br><br>Sets a predefined list of separators in the saved chunking settings based on the selected text type.<br>Values can be `markdown` or `plaintext`.<br><br>Using this parameter is an alternative to manually specifying a custom `separators` list.|
@@ -333119,7 +332709,9 @@ strings to the target type.
 |*oneOf*|[_types.analysis.StopAnalyzer](#schema_types.analysis.stopanalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.WhitespaceAnalyzer](#schema_types.analysis.whitespaceanalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.IcuAnalyzer](#schema_types.analysis.icuanalyzer)|false|none|none|
+|*oneOf*|[_types.analysis.PolishAnalyzer](#schema_types.analysis.polishanalyzer)|false|none|An analyzer for Polish text, provided by the `analysis-stempel` plugin.<br>The analyzer is not configurable.|
 |*oneOf*|[_types.analysis.KuromojiAnalyzer](#schema_types.analysis.kuromojianalyzer)|false|none|none|
+|*oneOf*|[_types.analysis.SmartcnAnalyzer](#schema_types.analysis.smartcnanalyzer)|false|none|An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin.<br>It uses probabilistic knowledge to find the optimal word segmentation.<br>The analyzer is not configurable.|
 |*oneOf*|[_types.analysis.SnowballAnalyzer](#schema_types.analysis.snowballanalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.ArabicAnalyzer](#schema_types.analysis.arabicanalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.ArmenianAnalyzer](#schema_types.analysis.armeniananalyzer)|false|none|none|
@@ -333128,7 +332720,7 @@ strings to the target type.
 |*oneOf*|[_types.analysis.BrazilianAnalyzer](#schema_types.analysis.braziliananalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.BulgarianAnalyzer](#schema_types.analysis.bulgariananalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.CatalanAnalyzer](#schema_types.analysis.catalananalyzer)|false|none|none|
-|*oneOf*|[_types.analysis.ChineseAnalyzer](#schema_types.analysis.chineseanalyzer)|false|none|none|
+|*oneOf*|[_types.analysis.ChineseAnalyzer](#schema_types.analysis.chineseanalyzer)|false|none|A legacy analyzer that Elasticsearch keeps for backward compatibility.<br>It behaves like the `standard` analyzer with English stop words and ignores its settings.|
 |*oneOf*|[_types.analysis.CjkAnalyzer](#schema_types.analysis.cjkanalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.CzechAnalyzer](#schema_types.analysis.czechanalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.DanishAnalyzer](#schema_types.analysis.danishanalyzer)|false|none|none|
@@ -333158,6 +332750,7 @@ strings to the target type.
 |*oneOf*|[_types.analysis.SwedishAnalyzer](#schema_types.analysis.swedishanalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.TurkishAnalyzer](#schema_types.analysis.turkishanalyzer)|false|none|none|
 |*oneOf*|[_types.analysis.ThaiAnalyzer](#schema_types.analysis.thaianalyzer)|false|none|none|
+|*oneOf*|[_types.analysis.UkrainianAnalyzer](#schema_types.analysis.ukrainiananalyzer)|false|none|An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin.|
 
 <h2 id="tocS__types.analysis.CustomAnalyzer">_types.analysis.CustomAnalyzer</h2>
 <!-- backwards compatibility -->
@@ -333208,7 +332801,8 @@ strings to the target type.
   "max_output_size": 255,
   "separator": "string",
   "stopwords": "_none_",
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -333222,12 +332816,94 @@ strings to the target type.
 |separator|string|false|none|The character to use to concatenate the terms.<br>Defaults to a space.|
 |stopwords|object|false|none|A pre-defined stop words list like `_english_` or an array containing a list of stop words.<br>Defaults to `_none_`.|
 |stopwords_path|string|false|none|The path to a file containing stop words.|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
 |type|fingerprint|
+
+<h2 id="tocS__types.analysis.StopWords">_types.analysis.StopWords</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.stopwords"></a>
+<a id="schema__types.analysis.StopWords"></a>
+<a id="tocS_types.analysis.stopwords"></a>
+<a id="tocs_types.analysis.stopwords"></a>
+
+```json
+"_arabic_"
+```
+
+Language value, such as _arabic_ or _thai_. Defaults to _english_.
+Each language value corresponds to a predefined list of stop words in Lucene. See Stop words by language for supported language values and their stop words.
+Also accepts a single custom stop word, or an array of stop words that can include predefined lists.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|[_types.analysis.StopWordLanguage](#schema_types.analysis.stopwordlanguage)|false|none|none|
+|*oneOf*|[string]|false|none|none|
+
+<h2 id="tocS__types.analysis.StopWordLanguage">_types.analysis.StopWordLanguage</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.stopwordlanguage"></a>
+<a id="schema__types.analysis.StopWordLanguage"></a>
+<a id="tocS_types.analysis.stopwordlanguage"></a>
+<a id="tocs_types.analysis.stopwordlanguage"></a>
+
+```json
+"_arabic_"
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|string|false|none|none|
+|*anyOf*|string|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|*anyOf*|_arabic_|
+|*anyOf*|_armenian_|
+|*anyOf*|_basque_|
+|*anyOf*|_bengali_|
+|*anyOf*|_brazilian_|
+|*anyOf*|_bulgarian_|
+|*anyOf*|_catalan_|
+|*anyOf*|_czech_|
+|*anyOf*|_danish_|
+|*anyOf*|_dutch_|
+|*anyOf*|_english_|
+|*anyOf*|_estonian_|
+|*anyOf*|_finnish_|
+|*anyOf*|_french_|
+|*anyOf*|_galician_|
+|*anyOf*|_german_|
+|*anyOf*|_greek_|
+|*anyOf*|_hindi_|
+|*anyOf*|_hungarian_|
+|*anyOf*|_indonesian_|
+|*anyOf*|_irish_|
+|*anyOf*|_italian_|
+|*anyOf*|_latvian_|
+|*anyOf*|_lithuanian_|
+|*anyOf*|_norwegian_|
+|*anyOf*|_persian_|
+|*anyOf*|_portuguese_|
+|*anyOf*|_romanian_|
+|*anyOf*|_russian_|
+|*anyOf*|_serbian_|
+|*anyOf*|_sorani_|
+|*anyOf*|_spanish_|
+|*anyOf*|_swedish_|
+|*anyOf*|_thai_|
+|*anyOf*|_turkish_|
+|*anyOf*|_none_|
 
 <h2 id="tocS__types.analysis.KeywordAnalyzer">_types.analysis.KeywordAnalyzer</h2>
 <!-- backwards compatibility -->
@@ -333317,7 +332993,8 @@ strings to the target type.
   "lowercase": true,
   "pattern": "\\W+",
   "stopwords": "_none_",
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -333332,6 +333009,7 @@ strings to the target type.
 |pattern|string|false|none|A Java regular expression.<br>Defaults to `\W+`.|
 |stopwords|object|false|none|A pre-defined stop words list like `_english_` or an array containing a list of stop words.<br>Defaults to `_none_`.|
 |stopwords_path|string|false|none|The path to a file containing stop words.|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -333378,7 +333056,8 @@ strings to the target type.
   "type": "standard",
   "max_token_length": 255,
   "stopwords": "_none_",
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -333390,6 +333069,7 @@ strings to the target type.
 |max_token_length|number|false|none|The maximum token length. If a token is seen that exceeds this length then it is split at `max_token_length` intervals.<br>Defaults to `255`.|
 |stopwords|object|false|none|A pre-defined stop words list like `_english_` or an array containing a list of stop words.<br>Defaults to `_none_`.|
 |stopwords_path|string|false|none|The path to a file containing stop words.|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -333409,7 +333089,8 @@ strings to the target type.
   "type": "stop",
   "version": {},
   "stopwords": "_none_",
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -333421,6 +333102,7 @@ strings to the target type.
 |version|object|false|none|**Deprecated.**|
 |stopwords|object|false|none|A pre-defined stop words list like `_english_` or an array containing a list of stop words.<br>Defaults to `_none_`.|
 |stopwords_path|string|false|none|The path to a file containing stop words.|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -333506,6 +333188,34 @@ strings to the target type.
 "decompose"
 ```
 
+<h2 id="tocS__types.analysis.PolishAnalyzer">_types.analysis.PolishAnalyzer</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.polishanalyzer"></a>
+<a id="schema__types.analysis.PolishAnalyzer"></a>
+<a id="tocS_types.analysis.polishanalyzer"></a>
+<a id="tocs_types.analysis.polishanalyzer"></a>
+
+```json
+{
+  "type": "polish"
+}
+```
+
+An analyzer for Polish text, provided by the `analysis-stempel` plugin.
+The analyzer is not configurable.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|polish|
+
 <h2 id="tocS__types.analysis.KuromojiAnalyzer">_types.analysis.KuromojiAnalyzer</h2>
 <!-- backwards compatibility -->
 <a id="schema_types.analysis.kuromojianalyzer"></a>
@@ -333516,8 +333226,15 @@ strings to the target type.
 ```json
 {
   "type": "kuromoji",
+  "user_dictionary_rules": [
+    "string"
+  ],
+  "lenient": false,
   "mode": {},
-  "user_dictionary": "string"
+  "user_dictionary": "string",
+  "stopwords": {},
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -333526,8 +333243,13 @@ strings to the target type.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|true|none|none|
+|user_dictionary_rules|[string]|false|none|User dictionary rules, as an inline alternative to `user_dictionary`. The two can't be used together.|
+|lenient|boolean|false|none|If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.|
 |mode|object|false|none|none|
 |user_dictionary|string|false|none|none|
+|stopwords|object|false|none|A predefined stop words list like `_english_`, or an array of stop words.<br>Defaults to the Japanese stop words from the Lucene `JapaneseAnalyzer`.<br>The `_japanese_` list is only available on the `ja_stop` token filter.|
+|stopwords_path|string|false|none|The path to a file that contains a list of stop words to remove.<br>This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -333546,6 +333268,35 @@ strings to the target type.
 "normal"
 ```
 
+<h2 id="tocS__types.analysis.SmartcnAnalyzer">_types.analysis.SmartcnAnalyzer</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.smartcnanalyzer"></a>
+<a id="schema__types.analysis.SmartcnAnalyzer"></a>
+<a id="tocS_types.analysis.smartcnanalyzer"></a>
+<a id="tocs_types.analysis.smartcnanalyzer"></a>
+
+```json
+{
+  "type": "smartcn"
+}
+```
+
+An analyzer for Simplified Chinese or mixed Chinese-English text, provided by the `analysis-smartcn` plugin.
+It uses probabilistic knowledge to find the optimal word segmentation.
+The analyzer is not configurable.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|smartcn|
+
 <h2 id="tocS__types.analysis.SnowballAnalyzer">_types.analysis.SnowballAnalyzer</h2>
 <!-- backwards compatibility -->
 <a id="schema_types.analysis.snowballanalyzer"></a>
@@ -333558,7 +333309,8 @@ strings to the target type.
   "type": "snowball",
   "version": {},
   "language": {},
-  "stopwords": {}
+  "stopwords": {},
+  "stopwords_case": false
 }
 ```
 
@@ -333570,6 +333322,7 @@ strings to the target type.
 |version|object|false|none|**Deprecated.**|
 |language|object|true|none|none|
 |stopwords|object|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -333600,6 +333353,7 @@ strings to the target type.
   "type": "arabic",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333613,6 +333367,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -333633,6 +333388,7 @@ strings to the target type.
   "type": "armenian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333646,6 +333402,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -333666,6 +333423,7 @@ strings to the target type.
   "type": "basque",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333679,6 +333437,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -333699,6 +333458,7 @@ strings to the target type.
   "type": "bengali",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333712,6 +333472,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -333731,7 +333492,8 @@ strings to the target type.
 {
   "type": "brazilian",
   "stopwords": {},
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -333742,6 +333504,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -333761,6 +333524,7 @@ strings to the target type.
   "type": "bulgarian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333774,6 +333538,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -333794,6 +333559,7 @@ strings to the target type.
   "type": "catalan",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333807,6 +333573,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -333830,13 +333597,16 @@ strings to the target type.
 }
 ```
 
+A legacy analyzer that Elasticsearch keeps for backward compatibility.
+It behaves like the `standard` analyzer with English stop words and ignores its settings.
+
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|true|none|none|
-|stopwords|object|false|none|none|
-|stopwords_path|string|false|none|none|
+|stopwords|object|false|none|Ignored by Elasticsearch. The analyzer always uses the English stop words.|
+|stopwords_path|string|false|none|Ignored by Elasticsearch. The analyzer always uses the English stop words.|
 
 #### Enumerated Values
 
@@ -333855,7 +333625,8 @@ strings to the target type.
 {
   "type": "cjk",
   "stopwords": {},
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -333866,6 +333637,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -333885,6 +333657,7 @@ strings to the target type.
   "type": "czech",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333898,6 +333671,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -333917,7 +333691,8 @@ strings to the target type.
 {
   "type": "danish",
   "stopwords": {},
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -333928,6 +333703,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -333947,6 +333723,7 @@ strings to the target type.
   "type": "dutch",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333960,6 +333737,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -333980,6 +333758,7 @@ strings to the target type.
   "type": "english",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -333993,6 +333772,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334012,7 +333792,8 @@ strings to the target type.
 {
   "type": "estonian",
   "stopwords": {},
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -334023,6 +333804,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -334042,6 +333824,7 @@ strings to the target type.
   "type": "finnish",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334055,6 +333838,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334075,6 +333859,7 @@ strings to the target type.
   "type": "french",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334088,6 +333873,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334108,6 +333894,7 @@ strings to the target type.
   "type": "galician",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334121,6 +333908,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334141,6 +333929,7 @@ strings to the target type.
   "type": "german",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334154,6 +333943,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334173,7 +333963,8 @@ strings to the target type.
 {
   "type": "greek",
   "stopwords": {},
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -334184,6 +333975,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -334203,6 +333995,7 @@ strings to the target type.
   "type": "hindi",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334216,6 +334009,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334236,6 +334030,7 @@ strings to the target type.
   "type": "hungarian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334249,6 +334044,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334269,6 +334065,7 @@ strings to the target type.
   "type": "indonesian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334282,6 +334079,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334302,6 +334100,7 @@ strings to the target type.
   "type": "irish",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334315,6 +334114,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334335,6 +334135,7 @@ strings to the target type.
   "type": "italian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334348,6 +334149,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334368,6 +334170,7 @@ strings to the target type.
   "type": "latvian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334381,6 +334184,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334401,6 +334205,7 @@ strings to the target type.
   "type": "lithuanian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334414,6 +334219,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334434,6 +334240,7 @@ strings to the target type.
   "type": "norwegian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334447,6 +334254,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334466,7 +334274,8 @@ strings to the target type.
 {
   "type": "persian",
   "stopwords": {},
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -334477,6 +334286,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
@@ -334496,6 +334306,7 @@ strings to the target type.
   "type": "portuguese",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334509,6 +334320,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334529,6 +334341,7 @@ strings to the target type.
   "type": "romanian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334542,6 +334355,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334562,6 +334376,7 @@ strings to the target type.
   "type": "russian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334575,6 +334390,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334595,6 +334411,7 @@ strings to the target type.
   "type": "serbian",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334608,6 +334425,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334628,6 +334446,7 @@ strings to the target type.
   "type": "sorani",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334641,6 +334460,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334661,6 +334481,7 @@ strings to the target type.
   "type": "spanish",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334674,6 +334495,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334694,6 +334516,7 @@ strings to the target type.
   "type": "swedish",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334707,6 +334530,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334727,6 +334551,7 @@ strings to the target type.
   "type": "turkish",
   "stopwords": {},
   "stopwords_path": "string",
+  "stopwords_case": false,
   "stem_exclusion": [
     "string"
   ]
@@ -334740,6 +334565,7 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 |stem_exclusion|[string]|false|none|none|
 
 #### Enumerated Values
@@ -334759,7 +334585,8 @@ strings to the target type.
 {
   "type": "thai",
   "stopwords": {},
-  "stopwords_path": "string"
+  "stopwords_path": "string",
+  "stopwords_case": false
 }
 ```
 
@@ -334770,12 +334597,50 @@ strings to the target type.
 |type|string|true|none|none|
 |stopwords|object|false|none|none|
 |stopwords_path|string|false|none|none|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
 |type|thai|
+
+<h2 id="tocS__types.analysis.UkrainianAnalyzer">_types.analysis.UkrainianAnalyzer</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.ukrainiananalyzer"></a>
+<a id="schema__types.analysis.UkrainianAnalyzer"></a>
+<a id="tocS_types.analysis.ukrainiananalyzer"></a>
+<a id="tocs_types.analysis.ukrainiananalyzer"></a>
+
+```json
+{
+  "type": "ukrainian",
+  "stopwords": {},
+  "stopwords_path": "string",
+  "stopwords_case": false,
+  "stem_exclusion": [
+    "string"
+  ]
+}
+```
+
+An analyzer for Ukrainian text that uses the Morfologik stemmer, provided by the `analysis-ukrainian` plugin.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|stopwords|object|false|none|A predefined stop words list like `_english_`, or an array of stop words.<br>Defaults to the Ukrainian stop words from the Lucene `UkrainianMorfologikAnalyzer`.|
+|stopwords_path|string|false|none|The path to a file that contains a list of stop words to remove.<br>This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.|
+|stopwords_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
+|stem_exclusion|[string]|false|none|Words that aren't stemmed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|ukrainian|
 
 <h2 id="tocS__types.analysis.CharFilter">_types.analysis.CharFilter</h2>
 <!-- backwards compatibility -->
@@ -335111,7 +334976,11 @@ strings to the target type.
 |*oneOf*|[_types.analysis.IcuNormalizationTokenFilter](#schema_types.analysis.icunormalizationtokenfilter)|false|none|none|
 |*oneOf*|[_types.analysis.IcuTransformTokenFilter](#schema_types.analysis.icutransformtokenfilter)|false|none|none|
 |*oneOf*|[_types.analysis.PhoneticTokenFilter](#schema_types.analysis.phonetictokenfilter)|false|none|none|
+|*oneOf*|[_types.analysis.PolishStemTokenFilter](#schema_types.analysis.polishstemtokenfilter)|false|none|Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin.<br>The token filter is not configurable.|
+|*oneOf*|[_types.analysis.PolishStopTokenFilter](#schema_types.analysis.polishstoptokenfilter)|false|none|Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin.|
 |*oneOf*|[_types.analysis.DictionaryDecompounderTokenFilter](#schema_types.analysis.dictionarydecompoundertokenfilter)|false|none|none|
+|*oneOf*|[_types.analysis.SmartcnStopTokenFilter](#schema_types.analysis.smartcnstoptokenfilter)|false|none|Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin.|
+|*oneOf*|[_types.analysis.SmartcnWordTokenFilter](#schema_types.analysis.smartcnwordtokenfilter)|false|none|Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility.|
 
 <h2 id="tocS__types.analysis.ApostropheTokenFilter">_types.analysis.ApostropheTokenFilter</h2>
 <!-- backwards compatibility -->
@@ -335409,9 +335278,7 @@ strings to the target type.
 {
   "version": {},
   "type": "common_grams",
-  "common_words": [
-    "string"
-  ],
+  "common_words": "string",
   "common_words_path": "string",
   "ignore_case": true,
   "query_mode": true
@@ -335424,7 +335291,7 @@ strings to the target type.
 |---|---|---|---|---|
 |version|object|false|none|none|
 |type|string|true|none|none|
-|common_words|[string]|false|none|A list of tokens. The filter generates bigrams for these tokens.<br>Either this or the `common_words_path` parameter is required.|
+|common_words|string \| [string]|false|none|A list of tokens. The filter generates bigrams for these tokens.<br>Also accepts a single token, or a predefined stop words list like `_english_`.<br>Either this or the `common_words_path` parameter is required.|
 |common_words_path|string|false|none|Path to a file containing a list of tokens. The filter generates bigrams for these tokens.<br>This path must be absolute or relative to the `config` location. The file must be UTF-8 encoded. Each token in the file must be separated by a line break.<br>Either this or the `common_words` parameter is required.|
 |ignore_case|boolean|false|none|If `true`, matches for common words matching are case-insensitive. Defaults to `false`.|
 |query_mode|boolean|false|none|If `true`, the filter excludes the following tokens from the output:<br>- Unigrams for common words<br>- Unigrams for terms followed by common words<br>Defaults to `false`. We recommend enabling this parameter for search analyzers.|
@@ -335660,9 +335527,7 @@ strings to the target type.
 {
   "version": {},
   "type": "elision",
-  "articles": [
-    "string"
-  ],
+  "articles": "string",
   "articles_path": "string",
   "articles_case": {}
 }
@@ -335674,7 +335539,7 @@ strings to the target type.
 |---|---|---|---|---|
 |version|object|false|none|none|
 |type|string|true|none|none|
-|articles|[string]|false|none|List of elisions to remove.<br>To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.<br>For custom `elision` filters, either this parameter or `articles_path` must be specified.|
+|articles|string \| [string]|false|none|List of elisions to remove.<br>To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.<br>Also accepts a single elision.<br>For custom `elision` filters, either this parameter or `articles_path` must be specified.|
 |articles_path|string|false|none|Path to a file that contains a list of elisions to remove.<br>This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each elision in the file must be separated by a line break.<br>To be removed, the elision must be at the beginning of a token and be immediately followed by an apostrophe. Both the elision and apostrophe are removed.<br>For custom `elision` filters, either this parameter or `articles` must be specified.|
 |articles_case|object|false|none|If `true`, elision matching is case insensitive. If `false`, elision matching is case sensitive. Defaults to `false`.|
 
@@ -337751,6 +337616,73 @@ strings to the target type.
 "approx"
 ```
 
+<h2 id="tocS__types.analysis.PolishStemTokenFilter">_types.analysis.PolishStemTokenFilter</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.polishstemtokenfilter"></a>
+<a id="schema__types.analysis.PolishStemTokenFilter"></a>
+<a id="tocS_types.analysis.polishstemtokenfilter"></a>
+<a id="tocs_types.analysis.polishstemtokenfilter"></a>
+
+```json
+{
+  "version": {},
+  "type": "polish_stem"
+}
+```
+
+Stems Polish words with the Stempel stemmer, provided by the `analysis-stempel` plugin.
+The token filter is not configurable.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|version|object|false|none|none|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|polish_stem|
+
+<h2 id="tocS__types.analysis.PolishStopTokenFilter">_types.analysis.PolishStopTokenFilter</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.polishstoptokenfilter"></a>
+<a id="schema__types.analysis.PolishStopTokenFilter"></a>
+<a id="tocS_types.analysis.polishstoptokenfilter"></a>
+<a id="tocs_types.analysis.polishstoptokenfilter"></a>
+
+```json
+{
+  "version": {},
+  "type": "polish_stop",
+  "stopwords": "_polish_",
+  "stopwords_path": "string",
+  "ignore_case": false,
+  "remove_trailing": true
+}
+```
+
+Removes Polish stop words, along with any custom stop words, provided by the `analysis-stempel` plugin.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|version|object|false|none|none|
+|type|string|true|none|none|
+|stopwords|object|false|none|The stop words to remove.<br>This filter supports only the `_polish_` predefined list. Use `_none_` for no stop words, or an array of stop words<br>that can include `_polish_` to add the predefined list to custom stop words.<br>Defaults to `_polish_`.|
+|stopwords_path|string|false|none|The path to a file that contains a list of stop words to remove.<br>This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.|
+|ignore_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
+|remove_trailing|boolean|false|none|If `true`, the last token of a stream is removed if it's a stop word.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|polish_stop|
+
 <h2 id="tocS__types.analysis.DictionaryDecompounderTokenFilter">_types.analysis.DictionaryDecompounderTokenFilter</h2>
 <!-- backwards compatibility -->
 <a id="schema_types.analysis.dictionarydecompoundertokenfilter"></a>
@@ -337791,6 +337723,72 @@ strings to the target type.
 |Property|Value|
 |---|---|
 |type|dictionary_decompounder|
+
+<h2 id="tocS__types.analysis.SmartcnStopTokenFilter">_types.analysis.SmartcnStopTokenFilter</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.smartcnstoptokenfilter"></a>
+<a id="schema__types.analysis.SmartcnStopTokenFilter"></a>
+<a id="tocS_types.analysis.smartcnstoptokenfilter"></a>
+<a id="tocs_types.analysis.smartcnstoptokenfilter"></a>
+
+```json
+{
+  "version": {},
+  "type": "smartcn_stop",
+  "stopwords": "_smartcn_",
+  "stopwords_path": "string",
+  "ignore_case": false,
+  "remove_trailing": true
+}
+```
+
+Removes the stop words that the `smartcn` analyzer uses, along with any custom stop words, provided by the `analysis-smartcn` plugin.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|version|object|false|none|none|
+|type|string|true|none|none|
+|stopwords|object|false|none|The stop words to remove.<br>This filter supports only the `_smartcn_` predefined list. Use `_none_` for no stop words, or an array of stop words<br>that can include `_smartcn_` to add the predefined list to custom stop words.<br>Defaults to `_smartcn_`.|
+|stopwords_path|string|false|none|The path to a file that contains a list of stop words to remove.<br>This path must be absolute or relative to the `config` location, and the file must be UTF-8 encoded. Each stop word in the file must be separated by a line break.|
+|ignore_case|boolean|false|none|If `true`, stop word matching is case insensitive.|
+|remove_trailing|boolean|false|none|If `true`, the last token of a stream is removed if it's a stop word.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|smartcn_stop|
+
+<h2 id="tocS__types.analysis.SmartcnWordTokenFilter">_types.analysis.SmartcnWordTokenFilter</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.smartcnwordtokenfilter"></a>
+<a id="schema__types.analysis.SmartcnWordTokenFilter"></a>
+<a id="tocS_types.analysis.smartcnwordtokenfilter"></a>
+<a id="tocs_types.analysis.smartcnwordtokenfilter"></a>
+
+```json
+{
+  "version": {},
+  "type": "smartcn_word"
+}
+```
+
+Legacy no-op token filter that returns tokens unchanged, kept for backward compatibility.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|version|object|false|none|none|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|smartcn_word|
 
 <h2 id="tocS__types.analysis.Normalizer">_types.analysis.Normalizer</h2>
 <!-- backwards compatibility -->
@@ -337928,6 +337926,8 @@ strings to the target type.
 |*oneOf*|[_types.analysis.IcuTokenizer](#schema_types.analysis.icutokenizer)|false|none|none|
 |*oneOf*|[_types.analysis.KuromojiTokenizer](#schema_types.analysis.kuromojitokenizer)|false|none|none|
 |*oneOf*|[_types.analysis.NoriTokenizer](#schema_types.analysis.noritokenizer)|false|none|none|
+|*oneOf*|[_types.analysis.SmartcnTokenizer](#schema_types.analysis.smartcntokenizer)|false|none|Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin.<br>The tokenizer is not configurable.|
+|*oneOf*|[_types.analysis.SmartcnSentenceTokenizer](#schema_types.analysis.smartcnsentencetokenizer)|false|none|Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility.<br>Use `smartcn_tokenizer` instead.|
 
 <h2 id="tocS__types.analysis.CharGroupTokenizer">_types.analysis.CharGroupTokenizer</h2>
 <!-- backwards compatibility -->
@@ -338476,7 +338476,8 @@ strings to the target type.
   "user_dictionary_rules": [
     "string"
   ],
-  "discard_compound_token": true
+  "discard_compound_token": true,
+  "lenient": false
 }
 ```
 
@@ -338493,6 +338494,7 @@ strings to the target type.
 |user_dictionary|string|false|none|none|
 |user_dictionary_rules|[string]|false|none|none|
 |discard_compound_token|boolean|false|none|none|
+|lenient|boolean|false|none|If `true`, duplicate entries in the user dictionary are removed. If `false`, duplicates cause an error.|
 
 #### Enumerated Values
 
@@ -338536,6 +338538,66 @@ strings to the target type.
 |Property|Value|
 |---|---|
 |type|nori_tokenizer|
+
+<h2 id="tocS__types.analysis.SmartcnTokenizer">_types.analysis.SmartcnTokenizer</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.smartcntokenizer"></a>
+<a id="schema__types.analysis.SmartcnTokenizer"></a>
+<a id="tocS_types.analysis.smartcntokenizer"></a>
+<a id="tocs_types.analysis.smartcntokenizer"></a>
+
+```json
+{
+  "version": {},
+  "type": "smartcn_tokenizer"
+}
+```
+
+Splits Simplified Chinese text into sentences and then into words, provided by the `analysis-smartcn` plugin.
+The tokenizer is not configurable.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|version|object|false|none|none|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|smartcn_tokenizer|
+
+<h2 id="tocS__types.analysis.SmartcnSentenceTokenizer">_types.analysis.SmartcnSentenceTokenizer</h2>
+<!-- backwards compatibility -->
+<a id="schema_types.analysis.smartcnsentencetokenizer"></a>
+<a id="schema__types.analysis.SmartcnSentenceTokenizer"></a>
+<a id="tocS_types.analysis.smartcnsentencetokenizer"></a>
+<a id="tocs_types.analysis.smartcnsentencetokenizer"></a>
+
+```json
+{
+  "version": {},
+  "type": "smartcn_sentence"
+}
+```
+
+Legacy alias of the `smartcn_tokenizer` tokenizer, kept for backward compatibility.
+Use `smartcn_tokenizer` instead.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|version|object|false|none|none|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|smartcn_sentence|
 
 <h2 id="tocS_indices._types.IndexSettingsTimeSeries">indices._types.IndexSettingsTimeSeries</h2>
 <!-- backwards compatibility -->
@@ -341359,7 +341421,9 @@ Mapping Limit Settings
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -341989,7 +342053,9 @@ Mapping Limit Settings
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -343398,7 +343464,9 @@ Mapping Limit Settings
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -344028,7 +344096,9 @@ Mapping Limit Settings
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -345441,7 +345511,9 @@ Mapping Limit Settings
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -346071,7 +346143,9 @@ Mapping Limit Settings
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -350549,7 +350623,9 @@ rectangles and polygons.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -352279,7 +352355,9 @@ The failure store lifecycle configures the data stream lifecycle configuration f
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -352909,7 +352987,9 @@ The failure store lifecycle configures the data stream lifecycle configuration f
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -354022,7 +354102,9 @@ The failure store lifecycle configures the data stream lifecycle configuration f
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -361969,7 +362051,9 @@ Slices configuration used to parallelize a process.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -362599,7 +362683,9 @@ Slices configuration used to parallelize a process.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -363247,7 +363333,9 @@ Slices configuration used to parallelize a process.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -366320,7 +366408,7 @@ Contains parameters used to limit or change the subsequent search body request.
 |_scroll_id|object|false|none|The identifier for the search and its search context.<br>You can use this scroll ID with the scroll API to retrieve the next batch of search results for the request.<br>This property is returned only if the `scroll` query parameter is specified in the request.|
 |suggest|object|false|none|none|
 |terminated_early|boolean|false|none|none|
-|status|number|false|none|none|
+|status|number|true|none|none|
 
 <h2 id="tocS__global.search.ResponseBody">_global.search.ResponseBody</h2>
 <!-- backwards compatibility -->
@@ -367382,7 +367470,9 @@ Contains parameters used to limit or change the subsequent search body request.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -370786,7 +370876,8 @@ Indices with a running transition are making progress and are not counted as ove
 ```json
 {
   "index": {},
-  "managed": "false"
+  "managed": "false",
+  "unmanaged_reason": "string"
 }
 ```
 
@@ -370796,6 +370887,7 @@ Indices with a running transition are making progress and are not counted as ove
 |---|---|---|---|---|
 |index|object|true|none|none|
 |managed|string|true|none|none|
+|unmanaged_reason|string|false|none|The reason why the index is not managed by index lifecycle management.|
 
 #### Enumerated Values
 
@@ -373009,7 +373101,8 @@ Indices with a running transition are making progress and are not counted as ove
   "frozen_transition_status": "string",
   "tail_merge_date_millis": {},
   "tail_merge_date": {},
-  "unmanaged_reason": "string"
+  "unmanaged_reason": "string",
+  "minimum_lifecycle_enabled": true
 }
 ```
 
@@ -373030,6 +373123,7 @@ Indices with a running transition are making progress and are not counted as ove
 |tail_merge_date_millis|object|false|none|The date the index tail was last merged, in milliseconds since the epoch.|
 |tail_merge_date|object|false|none|The date the index tail was last merged. Only returned if the `human` query parameter is `true`.|
 |unmanaged_reason|string|false|none|none|
+|minimum_lifecycle_enabled|boolean|false|none|none|
 
 <h2 id="tocS_indices.field_usage_stats.FieldsUsageBody">indices.field_usage_stats.FieldsUsageBody</h2>
 <!-- backwards compatibility -->
@@ -373469,7 +373563,9 @@ Indices with a running transition are making progress and are not counted as ove
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -374099,7 +374195,9 @@ Indices with a running transition are making progress and are not counted as ove
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -375472,7 +375570,9 @@ Indices with a running transition are making progress and are not counted as ove
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -376102,7 +376202,9 @@ Indices with a running transition are making progress and are not counted as ove
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -376502,7 +376604,8 @@ Indices with a running transition are making progress and are not counted as ove
       "min_primary_shard_docs": 0,
       "max_primary_shard_docs": 0
     }
-  }
+  },
+  "minimum_lifecycle_enabled": true
 }
 ```
 
@@ -376512,6 +376615,7 @@ Indices with a running transition are making progress and are not counted as ove
 |---|---|---|---|---|
 |name|object|true|none|none|
 |lifecycle|object|false|none|none|
+|minimum_lifecycle_enabled|boolean|false|none|If `true`, the data stream is managed by the minimum data stream lifecycle. Only present when `true`.|
 
 <h2 id="tocS_indices.get_data_lifecycle._types.GlobalRetention">indices.get_data_lifecycle._types.GlobalRetention</h2>
 <!-- backwards compatibility -->
@@ -376626,6 +376730,7 @@ Indices with a running transition are making progress and are not counted as ove
       "max_primary_shard_docs": 0
     }
   },
+  "minimum_lifecycle_enabled": true,
   "name": {},
   "replicated": true,
   "rollover_on_write": true,
@@ -377091,6 +377196,7 @@ Indices with a running transition are making progress and are not counted as ove
 |prefer_ilm|boolean|true|none|Indicates if ILM should take precedence over DSL in case both are configured to managed this data stream.|
 |indices|[[indices._types.DataStreamIndex](#schemaindices._types.datastreamindex)]|true|none|Array of objects containing information about the data stream’s backing indices.<br>The last item in this array contains information about the stream’s current write index.|
 |lifecycle|object|false|none|Contains the configuration for the data stream lifecycle of this data stream.|
+|minimum_lifecycle_enabled|boolean|false|none|If `true`, the data stream is managed by the minimum data stream lifecycle, because it is a time series data stream<br>without a configured lifecycle and the minimum lifecycle is enabled. Only present when `true`.|
 |name|object|true|none|Name of the data stream.|
 |replicated|boolean|false|none|If `true`, the data stream is created and managed by cross-cluster replication and the local cluster can not write into this data stream or change its mappings.|
 |rollover_on_write|boolean|true|none|If `true`, the next write to this data stream will trigger a rollover first and the document will be indexed in the new backing index. If the rollover fails the indexing request will fail too.|
@@ -378544,7 +378650,9 @@ Indices with a running transition are making progress and are not counted as ove
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -379174,7 +379282,9 @@ Indices with a running transition are making progress and are not counted as ove
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -380323,7 +380433,9 @@ Indices with a running transition are making progress and are not counted as ove
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -380953,7 +381065,9 @@ Indices with a running transition are making progress and are not counted as ove
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -382113,7 +382227,9 @@ Indices with a running transition are making progress and are not counted as ove
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -382743,7 +382859,9 @@ Indices with a running transition are making progress and are not counted as ove
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -384274,7 +384392,9 @@ Indices with a running transition are making progress and are not counted as ove
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -384904,7 +385024,9 @@ Indices with a running transition are making progress and are not counted as ove
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -388481,7 +388603,9 @@ The shape of `parameters` depends on the quantization method of the field.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -389111,7 +389235,9 @@ The shape of `parameters` depends on the quantization method of the field.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -390253,7 +390379,9 @@ The shape of `parameters` depends on the quantization method of the field.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -390883,7 +391011,9 @@ The shape of `parameters` depends on the quantization method of the field.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -392021,7 +392151,9 @@ The shape of `parameters` depends on the quantization method of the field.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -392651,7 +392783,9 @@ The shape of `parameters` depends on the quantization method of the field.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -397215,7 +397349,9 @@ The shape of `parameters` depends on the quantization method of the field.
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -397881,7 +398017,9 @@ The shape of `parameters` depends on the quantization method of the field.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -404149,7 +404287,7 @@ This setting helps to minimize the number of rate limit errors returned from the
 |scopes|[string]|false|none|For OAuth 2.0 authorization using the client credentials grant flow.<br>The resource identifier of the resource you want.<br>For example:<br>```<br>"scopes": [<br>  "scope1",<br>  "scope2"<br>]<br>```<br><br>IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together.<br>If one of the fields is missing, you will receive an error when you try to create your endpoint.|
 |similarity|object|false|none|For a `text_embedding` or `embedding` task, the similarity measure. One of `cosine`, `dot_product`, `l2_norm`. Defaults to `dot_product`.|
 |token_url|string|false|none|For OAuth 2.0 authorization using the client credentials grant flow.<br>An OAuth2 token endpoint where Elasticsearch sends a request to exchange client credentials for an access token.<br><br>IMPORTANT: To configure OAuth 2.0, you must specify `client_id`, `scopes`, `token_url`, and `client_secret` together.<br>If one of the fields is missing, you will receive an error when you try to create your endpoint.|
-|url|string|false|none|The URL endpoint to use for the requests.<br>It can be changed for testing purposes.<br>Default value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,<br>`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.|
+|url|string|false|none|The URL endpoint to use for the requests.<br>You can use this setting to point the endpoint at another server that follows the OpenAI API shape, such as a locally hosted LLM or an OpenAI-compatible gateway.<br>Specify the full endpoint URL, including the path.<br>For an example, refer to [Using OpenAI compatible models with the Inference API](https://www.elastic.co/docs/solutions/search/semantic-search/using-openai-compatible-models).<br>Default value is `https://api.openai.com/v1/embeddings` for a `text_embedding` or `embedding` task,<br>`https://api.openai.com/v1/chat/completions` for a `completion` or `chat_completion` task.|
 
 <h2 id="tocS_inference._types.OpenAISimilarityType">inference._types.OpenAISimilarityType</h2>
 <!-- backwards compatibility -->
@@ -410562,7 +410700,9 @@ Information about a single parent reindex task, as returned by the reindex manag
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -412368,7 +412508,9 @@ Information about a single parent reindex task, as returned by the reindex manag
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -414604,7 +414746,9 @@ Time unit for fractional milliseconds
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -416631,7 +416775,9 @@ to actual indices (all, closed or open indices) and how to deal with wildcard ex
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -418353,7 +418499,9 @@ Custom metadata about the job
                 "minimum_should_match": {},
                 "min_term_freq": 2,
                 "min_word_length": 0,
-                "stop_words": {},
+                "stop_words": [
+                  "string"
+                ],
                 "unlike": "string"
               },
               "multi_match": {
@@ -418980,7 +419128,9 @@ Custom metadata about the job
                 "minimum_should_match": {},
                 "min_term_freq": 2,
                 "min_word_length": 0,
-                "stop_words": {},
+                "stop_words": [
+                  "string"
+                ],
                 "unlike": "string"
               },
               "multi_match": {
@@ -420131,7 +420281,9 @@ Custom metadata about the job
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -420758,7 +420910,9 @@ Custom metadata about the job
               "minimum_should_match": {},
               "min_term_freq": 2,
               "min_word_length": 0,
-              "stop_words": {},
+              "stop_words": [
+                "string"
+              ],
               "unlike": "string"
             },
             "multi_match": {
@@ -422062,7 +422216,9 @@ Fill mask inference options
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -422689,7 +422845,9 @@ Fill mask inference options
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -423338,7 +423496,9 @@ Fill mask inference options
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -423983,7 +424143,9 @@ Fill mask inference options
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -426427,7 +426589,9 @@ Question answering inference options
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -427975,7 +428139,9 @@ Question answering inference options
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -429465,7 +429631,9 @@ Question answering inference options
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -441038,6 +441206,166 @@ Question answering inference options
 |timestamp|object|true|none|The timestamp for when these statistics were collected.|
 |aggregations|object|true|none|The total number of times search aggregations have been called on this node since the last restart.|
 
+<h2 id="tocS_prometheus._types.ErrorBody">prometheus._types.ErrorBody</h2>
+<!-- backwards compatibility -->
+<a id="schemaprometheus._types.errorbody"></a>
+<a id="schema_prometheus._types.ErrorBody"></a>
+<a id="tocSprometheus._types.errorbody"></a>
+<a id="tocsprometheus._types.errorbody"></a>
+
+```json
+{
+  "status": "error",
+  "errorType": {},
+  "error": "string"
+}
+```
+
+The Prometheus error body written by a handler or listener that calls `PrometheusErrorResponse.send`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|string|true|none|The status of the request: `error`.|
+|errorType|object|true|none|The Prometheus error type, from the HTTP status: `400` is `bad_data`; `503`, `408`, and `504` are `timeout`; every other status is `execution`.|
+|error|string|true|none|The error message.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|error|
+
+<h2 id="tocS_prometheus._types.ErrorType">prometheus._types.ErrorType</h2>
+<!-- backwards compatibility -->
+<a id="schemaprometheus._types.errortype"></a>
+<a id="schema_prometheus._types.ErrorType"></a>
+<a id="tocSprometheus._types.errortype"></a>
+<a id="tocsprometheus._types.errortype"></a>
+
+```json
+"bad_data"
+```
+
+<h2 id="tocS_prometheus.metadata.MetricMetadata">prometheus.metadata.MetricMetadata</h2>
+<!-- backwards compatibility -->
+<a id="schemaprometheus.metadata.metricmetadata"></a>
+<a id="schema_prometheus.metadata.MetricMetadata"></a>
+<a id="tocSprometheus.metadata.metricmetadata"></a>
+<a id="tocsprometheus.metadata.metricmetadata"></a>
+
+```json
+{
+  "type": "string",
+  "help": "string",
+  "unit": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|The metric type, such as `counter`, `gauge` or `histogram`.|
+|help|string|true|none|The help text. It is always an empty string.|
+|unit|string|true|none|The metric unit, or an empty string if there is none.|
+
+<h2 id="tocS_prometheus._types.QueryResult">prometheus._types.QueryResult</h2>
+<!-- backwards compatibility -->
+<a id="schemaprometheus._types.queryresult"></a>
+<a id="schema_prometheus._types.QueryResult"></a>
+<a id="tocSprometheus._types.queryresult"></a>
+<a id="tocsprometheus._types.queryresult"></a>
+
+```json
+{
+  "resultType": "string",
+  "result": [
+    {}
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|resultType|string|true|none|The type of the result: `vector` for an instant query, `matrix` for a range query.|
+|result|[object]|true|none|The result series. Sample values are JSON strings, including `NaN`, `+Inf` and `-Inf`.|
+
+<h2 id="tocS_prometheus.query_exemplars.ExemplarSeries">prometheus.query_exemplars.ExemplarSeries</h2>
+<!-- backwards compatibility -->
+<a id="schemaprometheus.query_exemplars.exemplarseries"></a>
+<a id="schema_prometheus.query_exemplars.ExemplarSeries"></a>
+<a id="tocSprometheus.query_exemplars.exemplarseries"></a>
+<a id="tocsprometheus.query_exemplars.exemplarseries"></a>
+
+```json
+{
+  "seriesLabels": {
+    "property1": "string",
+    "property2": "string"
+  },
+  "exemplars": [
+    {
+      "labels": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "value": "string",
+      "timestamp": 0
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|seriesLabels|object|true|none|The labels of the series that the exemplars belong to.|
+|exemplars|[[prometheus.query_exemplars.Exemplar](#schemaprometheus.query_exemplars.exemplar)]|true|none|none|
+
+<h2 id="tocS_prometheus.query_exemplars.Exemplar">prometheus.query_exemplars.Exemplar</h2>
+<!-- backwards compatibility -->
+<a id="schemaprometheus.query_exemplars.exemplar"></a>
+<a id="schema_prometheus.query_exemplars.Exemplar"></a>
+<a id="tocSprometheus.query_exemplars.exemplar"></a>
+<a id="tocsprometheus.query_exemplars.exemplar"></a>
+
+```json
+{
+  "labels": {
+    "property1": "string",
+    "property2": "string"
+  },
+  "value": "string",
+  "timestamp": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|labels|object|true|none|The labels of the exemplar, such as `trace_id`.|
+|value|string|true|none|The exemplar value, as a string.|
+|timestamp|number|true|none|The exemplar timestamp, in Unix seconds.|
+
+<h2 id="tocS_prometheus.remote_write.PrometheusWriteMessage">prometheus.remote_write.PrometheusWriteMessage</h2>
+<!-- backwards compatibility -->
+<a id="schemaprometheus.remote_write.prometheuswritemessage"></a>
+<a id="schema_prometheus.remote_write.PrometheusWriteMessage"></a>
+<a id="tocSprometheus.remote_write.prometheuswritemessage"></a>
+<a id="tocsprometheus.remote_write.prometheuswritemessage"></a>
+
+```json
+{}
+```
+
+A Prometheus remote write 1.0 `WriteRequest` protobuf message, usually snappy-compressed.
+
 <h2 id="tocS_prometheus.status_buildinfo.BuildInfo">prometheus.status_buildinfo.BuildInfo</h2>
 <!-- backwards compatibility -->
 <a id="schemaprometheus.status_buildinfo.buildinfo"></a>
@@ -441584,7 +441912,9 @@ Question answering inference options
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -442243,7 +442573,9 @@ Question answering inference options
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -443289,7 +443621,9 @@ Expected Reciprocal Rank (ERR)
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -445157,7 +445491,9 @@ Expected Reciprocal Rank (ERR)
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -446153,7 +446489,9 @@ Expected Reciprocal Rank (ERR)
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -454822,7 +455160,9 @@ the different buckets, the result is a dictionary.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -455452,7 +455792,9 @@ the different buckets, the result is a dictionary.
             "minimum_should_match": {},
             "min_term_freq": 2,
             "min_word_length": 0,
-            "stop_words": {},
+            "stop_words": [
+              "string"
+            ],
             "unlike": "string"
           },
           "multi_match": {
@@ -456853,7 +457195,9 @@ the different buckets, the result is a dictionary.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -457483,7 +457827,9 @@ the different buckets, the result is a dictionary.
           "minimum_should_match": {},
           "min_term_freq": 2,
           "min_word_length": 0,
-          "stop_words": {},
+          "stop_words": [
+            "string"
+          ],
           "unlike": "string"
         },
         "multi_match": {
@@ -462275,7 +462621,9 @@ Source repositories can use `settings` properties for its delegated repository t
         "minimum_should_match": {},
         "min_term_freq": 2,
         "min_word_length": 0,
-        "stop_words": {},
+        "stop_words": [
+          "string"
+        ],
         "unlike": "string"
       },
       "multi_match": {
@@ -464156,7 +464504,9 @@ The source of the data for the transform.
       "minimum_should_match": {},
       "min_term_freq": 2,
       "min_word_length": 0,
-      "stop_words": {},
+      "stop_words": [
+        "string"
+      ],
       "unlike": "string"
     },
     "multi_match": {
@@ -476817,7 +477167,8 @@ are present in both. Failed items appear when a bulk index action ends in
   "size_in_bytes": 0,
   "data_streams_count": 0,
   "data_streams_managed_by_ilm": 0,
-  "data_streams_managed_by_dlm": 0
+  "data_streams_managed_by_dlm": 0,
+  "data_streams_managed_by_minimum_lifecycle": 0
 }
 ```
 
@@ -476834,8 +477185,9 @@ Usage of the indices with a given `index.mode`.
 |num_docs|number|true|none|The number of documents in the indices in this index mode.|
 |size_in_bytes|number|true|none|The size of the indices in this index mode, in bytes.|
 |data_streams_count|number|true|none|The number of data streams in this index mode.|
-|data_streams_managed_by_ilm|number|true|none|The number of data streams in this index mode that are managed by index lifecycle management.|
+|data_streams_managed_by_ilm|number|false|none|The number of data streams in this index mode that are managed by index lifecycle management.|
 |data_streams_managed_by_dlm|number|true|none|The number of data streams in this index mode that are managed by data stream lifecycle.|
+|data_streams_managed_by_minimum_lifecycle|number|false|none|The number of data streams in this index mode that are managed by the minimum lifecycle. These are also included in `data_streams_managed_by_dlm`.<br>Not reported when index lifecycle management is unavailable.|
 
 <h2 id="tocS_xpack.usage.DataStreamLifecycleUsage">xpack.usage.DataStreamLifecycleUsage</h2>
 <!-- backwards compatibility -->
@@ -476879,7 +477231,8 @@ Usage of the indices with a given `index.mode`.
       "affected_data_streams": 0,
       "retention_millis": 0
     }
-  }
+  },
+  "minimum_lifecycle_count": 0
 }
 ```
 
@@ -476898,6 +477251,7 @@ Besides `available` and `enabled`, all the following statistics are only present
 |effective_retention|object|false|none|Statistics about the effective retention (configured or derived from global retention) across data streams.|
 |frozen_after|object|false|none|Statistics about the configured `frozen_after` (searchable snapshot) tier threshold across data streams.|
 |global_retention|object|false|none|Statistics about the cluster's global default and maximum retention settings.|
+|minimum_lifecycle_count|number|false|none|The number of time series data streams without a configured lifecycle that are managed by the minimum lifecycle.<br>Not reported in serverless.|
 
 <h2 id="tocS_xpack.usage.DataStreamLifecycleRetentionStats">xpack.usage.DataStreamLifecycleRetentionStats</h2>
 <!-- backwards compatibility -->
@@ -477425,6 +477779,151 @@ The `affected_data_streams` and `retention_millis` fields are only present when 
 |failed|number|false|none|none|
 |paging|number|false|none|none|
 |total|number|false|none|none|
+
+<h2 id="tocS_xpack.usage.Esql">xpack.usage.Esql</h2>
+<!-- backwards compatibility -->
+<a id="schemaxpack.usage.esql"></a>
+<a id="schema_xpack.usage.Esql"></a>
+<a id="tocSxpack.usage.esql"></a>
+<a id="tocsxpack.usage.esql"></a>
+
+```json
+{
+  "available": true,
+  "enabled": true,
+  "features": {
+    "property1": 0,
+    "property2": 0
+  },
+  "queries": {
+    "property1": {
+      "total": 0,
+      "failed": 0
+    },
+    "property2": {
+      "total": 0,
+      "failed": 0
+    }
+  },
+  "functions": {
+    "property1": 0,
+    "property2": 0
+  },
+  "settings": {
+    "property1": 0,
+    "property2": 0
+  },
+  "took": {
+    "lt_10ms": 0,
+    "lt_100ms": 0,
+    "lt_1s": 0,
+    "lt_10s": 0,
+    "lt_1m": 0,
+    "lt_10m": 0,
+    "lt_1h": 0,
+    "lt_10h": 0,
+    "lt_1d": 0,
+    "gt_1d": 0
+  },
+  "resolved_settings": {
+    "property1": {
+      "property1": 0,
+      "property2": 0
+    },
+    "property2": {
+      "property1": 0,
+      "property2": 0
+    }
+  },
+  "view_settings": {
+    "property1": 0,
+    "property2": 0
+  },
+  "view_resolved_settings": {
+    "property1": {
+      "property1": 0,
+      "property2": 0
+    },
+    "property2": {
+      "property1": 0,
+      "property2": 0
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|available|boolean|true|none|none|
+|enabled|boolean|true|none|none|
+|features|object|true|none|Per-feature usage counters, keyed by ES\|QL source command or language<br>feature (for example `where`, `sort`, `stats`, `lookup_join`). Each value<br>counts how many queries used that feature. Every known feature has an<br>entry; unused features report 0.|
+|queries|object|true|none|Query counters keyed by client type, plus an `_all` entry that aggregates<br>every client type. Currently all queries are recorded under `rest`, so<br>`kibana` is always 0; `_all` holds the total.|
+|functions|object|true|none|Per-function usage counters, keyed by ES\|QL function name (for example<br>`max`, `coalesce`, `to_long`). Each value counts how many queries used that<br>function. Every registered function has an entry; unused functions report<br>0.|
+|settings|object|true|none|Per-setting usage counters, keyed by ES\|QL query setting name (for example<br>`time_zone`, `unmapped_fields`). Each value counts how many queries<br>supplied that setting, either in the request body or with `SET` in the<br>query. A setting supplied both ways is counted once.|
+|took|object|true|none|Histogram of query execution times. Each query is counted in exactly one<br>bucket, the one its `took` time falls in.|
+|resolved_settings|object|true|none|Per-setting usage counters broken down by the setting's effective value in<br>each query, whether the query supplied it or used the default. Keyed by<br>ES\|QL query setting name. Each value maps a value category to a count.|
+|view_settings|object|true|none|Like `settings`, but counts the settings set inside the definitions of the<br>views a query uses. Counted separately from the query's own settings.|
+|view_resolved_settings|object|true|none|Like `resolved_settings`, but for the views a query uses: counts the<br>effective value of each setting in the view definitions, whether a view set<br>it or used the default. Counted separately from the query's own settings.|
+
+<h2 id="tocS_xpack.usage.EsqlQueries">xpack.usage.EsqlQueries</h2>
+<!-- backwards compatibility -->
+<a id="schemaxpack.usage.esqlqueries"></a>
+<a id="schema_xpack.usage.EsqlQueries"></a>
+<a id="tocSxpack.usage.esqlqueries"></a>
+<a id="tocsxpack.usage.esqlqueries"></a>
+
+```json
+{
+  "total": 0,
+  "failed": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|total|number|true|none|Number of queries run by this client type.|
+|failed|number|true|none|Number of queries from this client type that failed.|
+
+<h2 id="tocS_xpack.usage.EsqlTook">xpack.usage.EsqlTook</h2>
+<!-- backwards compatibility -->
+<a id="schemaxpack.usage.esqltook"></a>
+<a id="schema_xpack.usage.EsqlTook"></a>
+<a id="tocSxpack.usage.esqltook"></a>
+<a id="tocsxpack.usage.esqltook"></a>
+
+```json
+{
+  "lt_10ms": 0,
+  "lt_100ms": 0,
+  "lt_1s": 0,
+  "lt_10s": 0,
+  "lt_1m": 0,
+  "lt_10m": 0,
+  "lt_1h": 0,
+  "lt_10h": 0,
+  "lt_1d": 0,
+  "gt_1d": 0
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|lt_10ms|number|true|none|Queries that took less than 10 milliseconds.|
+|lt_100ms|number|true|none|Queries that took at least 10 milliseconds and less than 100 milliseconds.|
+|lt_1s|number|true|none|Queries that took at least 100 milliseconds and less than 1 second.|
+|lt_10s|number|true|none|Queries that took at least 1 second and less than 10 seconds.|
+|lt_1m|number|true|none|Queries that took at least 10 seconds and less than 1 minute.|
+|lt_10m|number|true|none|Queries that took at least 1 minute and less than 10 minutes.|
+|lt_1h|number|true|none|Queries that took at least 10 minutes and less than 1 hour.|
+|lt_10h|number|true|none|Queries that took at least 1 hour and less than 10 hours.|
+|lt_1d|number|true|none|Queries that took at least 10 hours and less than 1 day.|
+|gt_1d|number|true|none|Queries that took 1 day or more.|
 
 <h2 id="tocS_xpack.usage.Flattened">xpack.usage.Flattened</h2>
 <!-- backwards compatibility -->

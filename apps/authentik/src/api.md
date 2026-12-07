@@ -635,7 +635,7 @@ Settings view
 |» default_user_change_name|body|boolean|false|Enable the ability for users to change their name.|
 |» default_user_change_email|body|boolean|false|Enable the ability for users to change their email address.|
 |» default_user_change_username|body|boolean|false|Enable the ability for users to change their username.|
-|» event_retention|body|string|false|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).|
+|» event_retention|body|string|false|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).|
 |» reputation_lower_limit|body|integer|false|Reputation cannot decrease lower than this value. Zero or negative.|
 |» reputation_upper_limit|body|integer|false|Reputation cannot increase higher than this value. Zero or positive.|
 |» footer_links|body|object|false|none|
@@ -799,7 +799,7 @@ Settings view
 |» default_user_change_name|body|boolean|false|Enable the ability for users to change their name.|
 |» default_user_change_email|body|boolean|false|Enable the ability for users to change their email address.|
 |» default_user_change_username|body|boolean|false|Enable the ability for users to change their username.|
-|» event_retention|body|string|false|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).|
+|» event_retention|body|string|false|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).|
 |» reputation_lower_limit|body|integer|false|Reputation cannot decrease lower than this value. Zero or negative.|
 |» reputation_upper_limit|body|integer|false|Reputation cannot increase higher than this value. Zero or positive.|
 |» footer_links|body|object|false|none|
@@ -29792,7 +29792,7 @@ Get event stats for specified filters and count steps
 |context_model_app|query|string|false|Context Model App|
 |context_model_name|query|string|false|Context Model Name|
 |context_model_pk|query|string|false|Context Model Primary Key|
-|count_steps|query|[string]|true|Timedelta, format of 'weeks=3;days=2;hours=3,seconds=2'|
+|count_steps|query|[string]|true|Timedelta, format of 'weeks=3;days=2;hours=3;seconds=2'|
 |ordering|query|string|false|Which field to use when ordering the results.|
 |search|query|string|false|A search term.|
 |username|query|string|false|Username|
@@ -31106,7 +31106,7 @@ NotificationRule Viewset
 |---|---|---|---|---|
 |body|body|[NotificationRuleRequest](#schemanotificationrulerequest)|true|none|
 |» name|body|string|true|none|
-|» transports|body|[string(uuid)]|false|Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.|
+|» transports|body|[string(uuid)]|false|Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.|
 |» severity|body|object|false|Controls which severity level the created notifications will have.|
 |» destination_group|body|string(uuid) \| null|false|Define which group of users this notification should be sent and shown to. If left empty, Notification won't ben sent.|
 |» destination_event_user|body|boolean|false|When enabled, notification will be sent to user the user that triggered the event.When destination_group is configured, notification is sent to both.|
@@ -31431,7 +31431,7 @@ NotificationRule Viewset
 |pbm_uuid|path|string(uuid)|true|A UUID string identifying this Notification Rule.|
 |body|body|[NotificationRuleRequest](#schemanotificationrulerequest)|true|none|
 |» name|body|string|true|none|
-|» transports|body|[string(uuid)]|false|Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.|
+|» transports|body|[string(uuid)]|false|Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.|
 |» severity|body|object|false|Controls which severity level the created notifications will have.|
 |» destination_group|body|string(uuid) \| null|false|Define which group of users this notification should be sent and shown to. If left empty, Notification won't ben sent.|
 |» destination_event_user|body|boolean|false|When enabled, notification will be sent to user the user that triggered the event.When destination_group is configured, notification is sent to both.|
@@ -31669,7 +31669,7 @@ NotificationRule Viewset
 |pbm_uuid|path|string(uuid)|true|A UUID string identifying this Notification Rule.|
 |body|body|[PatchedNotificationRuleRequest](#schemapatchednotificationrulerequest)|false|none|
 |» name|body|string|false|none|
-|» transports|body|[string(uuid)]|false|Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.|
+|» transports|body|[string(uuid)]|false|Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.|
 |» severity|body|object|false|Controls which severity level the created notifications will have.|
 |» destination_group|body|string(uuid) \| null|false|Define which group of users this notification should be sent and shown to. If left empty, Notification won't ben sent.|
 |» destination_event_user|body|boolean|false|When enabled, notification will be sent to user the user that triggered the event.When destination_group is configured, notification is sent to both.|
@@ -106681,7 +106681,7 @@ AuthenticatorEmailStage Viewset
 |» timeout|body|integer|false|none|
 |» from_address|body|string(email)|false|none|
 |» subject|body|string|false|none|
-|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |» template|body|string|false|none|
 
 > Example responses
@@ -106940,7 +106940,7 @@ AuthenticatorEmailStage Viewset
 |» timeout|body|integer|false|none|
 |» from_address|body|string(email)|false|none|
 |» subject|body|string|false|none|
-|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |» template|body|string|false|none|
 
 > Example responses
@@ -107158,7 +107158,7 @@ AuthenticatorEmailStage Viewset
 |» timeout|body|integer|false|none|
 |» from_address|body|string(email)|false|none|
 |» subject|body|string|false|none|
-|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |» template|body|string|false|none|
 
 > Example responses
@@ -115428,7 +115428,7 @@ EmailStage Viewset
 |» use_ssl|body|boolean|false|none|
 |» timeout|body|integer|false|none|
 |» from_address|body|string(email)|false|none|
-|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |» subject|body|string|false|none|
 |» template|body|string|false|none|
 |» activate_user_on_success|body|boolean|false|Activate users upon completion of stage.|
@@ -115692,7 +115692,7 @@ EmailStage Viewset
 |» use_ssl|body|boolean|false|none|
 |» timeout|body|integer|false|none|
 |» from_address|body|string(email)|false|none|
-|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |» subject|body|string|false|none|
 |» template|body|string|false|none|
 |» activate_user_on_success|body|boolean|false|Activate users upon completion of stage.|
@@ -115914,7 +115914,7 @@ EmailStage Viewset
 |» use_ssl|body|boolean|false|none|
 |» timeout|body|integer|false|none|
 |» from_address|body|string(email)|false|none|
-|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|» token_expiry|body|string|false|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |» subject|body|string|false|none|
 |» template|body|string|false|none|
 |» activate_user_on_success|body|boolean|false|Activate users upon completion of stage.|
@@ -129729,7 +129729,7 @@ AuthenticatorEmailStage Serializer
 |timeout|integer|false|none|none|
 |from_address|string(email)|false|none|none|
 |subject|string|false|none|none|
-|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |template|string|false|none|none|
 
 <h2 id="tocS_AuthenticatorEmailStageRequest">AuthenticatorEmailStageRequest</h2>
@@ -129778,7 +129778,7 @@ AuthenticatorEmailStage Serializer
 |timeout|integer|false|none|none|
 |from_address|string(email)|false|none|none|
 |subject|string|false|none|none|
-|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |template|string|false|none|none|
 
 <h2 id="tocS_AuthenticatorEndpointGDTCStage">AuthenticatorEndpointGDTCStage</h2>
@@ -134609,7 +134609,7 @@ EmailStage Serializer
 |use_ssl|boolean|false|none|none|
 |timeout|integer|false|none|none|
 |from_address|string(email)|false|none|none|
-|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |subject|string|false|none|none|
 |template|string|false|none|none|
 |activate_user_on_success|boolean|false|none|Activate users upon completion of stage.|
@@ -134660,7 +134660,7 @@ EmailStage Serializer
 |use_ssl|boolean|false|none|none|
 |timeout|integer|false|none|none|
 |from_address|string(email)|false|none|none|
-|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |subject|string|false|none|none|
 |template|string|false|none|none|
 |activate_user_on_success|boolean|false|none|Activate users upon completion of stage.|
@@ -142915,7 +142915,7 @@ NotificationRule Serializer
 |---|---|---|---|---|
 |pk|string(uuid)|true|read-only|none|
 |name|string|true|none|none|
-|transports|[string(uuid)]|false|none|Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.|
+|transports|[string(uuid)]|false|none|Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.|
 |severity|object|false|none|Controls which severity level the created notifications will have.|
 |destination_group|string(uuid) \| null|false|none|Define which group of users this notification should be sent and shown to. If left empty, Notification won't ben sent.|
 |destination_group_obj|object \| null|true|read-only|none|
@@ -142947,7 +142947,7 @@ NotificationRule Serializer
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|true|none|none|
-|transports|[string(uuid)]|false|none|Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.|
+|transports|[string(uuid)]|false|none|Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.|
 |severity|object|false|none|Controls which severity level the created notifications will have.|
 |destination_group|string(uuid) \| null|false|none|Define which group of users this notification should be sent and shown to. If left empty, Notification won't ben sent.|
 |destination_event_user|boolean|false|none|When enabled, notification will be sent to user the user that triggered the event.When destination_group is configured, notification is sent to both.|
@@ -156146,7 +156146,7 @@ AuthenticatorEmailStage Serializer
 |timeout|integer|false|none|none|
 |from_address|string(email)|false|none|none|
 |subject|string|false|none|none|
-|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |template|string|false|none|none|
 
 <h2 id="tocS_PatchedAuthenticatorEndpointGDTCStageRequest">PatchedAuthenticatorEndpointGDTCStageRequest</h2>
@@ -156928,7 +156928,7 @@ EmailStage Serializer
 |use_ssl|boolean|false|none|none|
 |timeout|integer|false|none|none|
 |from_address|string(email)|false|none|none|
-|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3,minutes=17,seconds=300).|
+|token_expiry|string|false|none|Time the token sent is valid (Format: hours=3;minutes=17;seconds=300).|
 |subject|string|false|none|none|
 |template|string|false|none|none|
 |activate_user_on_success|boolean|false|none|Activate users upon completion of stage.|
@@ -158771,7 +158771,7 @@ NotificationRule Serializer
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|false|none|none|
-|transports|[string(uuid)]|false|none|Select which transports should be used to notify the user. If none are selected, the notification will only be shown in the authentik UI.|
+|transports|[string(uuid)]|false|none|Select which transports should be used to notify the user. Select a transport in Local mode to show the notification in the authentik UI. If none are selected, no notification is created.|
 |severity|object|false|none|Controls which severity level the created notifications will have.|
 |destination_group|string(uuid) \| null|false|none|Define which group of users this notification should be sent and shown to. If left empty, Notification won't ben sent.|
 |destination_event_user|boolean|false|none|When enabled, notification will be sent to user the user that triggered the event.When destination_group is configured, notification is sent to both.|
@@ -160801,7 +160801,7 @@ Settings Serializer
 |default_user_change_name|boolean|false|none|Enable the ability for users to change their name.|
 |default_user_change_email|boolean|false|none|Enable the ability for users to change their email address.|
 |default_user_change_username|boolean|false|none|Enable the ability for users to change their username.|
-|event_retention|string|false|none|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).|
+|event_retention|string|false|none|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).|
 |reputation_lower_limit|integer|false|none|Reputation cannot decrease lower than this value. Zero or negative.|
 |reputation_upper_limit|integer|false|none|Reputation cannot increase higher than this value. Zero or positive.|
 |footer_links|object|false|none|none|
@@ -167135,7 +167135,7 @@ Settings Serializer
 |default_user_change_name|boolean|false|none|Enable the ability for users to change their name.|
 |default_user_change_email|boolean|false|none|Enable the ability for users to change their email address.|
 |default_user_change_username|boolean|false|none|Enable the ability for users to change their username.|
-|event_retention|string|false|none|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).|
+|event_retention|string|false|none|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).|
 |reputation_lower_limit|integer|false|none|Reputation cannot decrease lower than this value. Zero or negative.|
 |reputation_upper_limit|integer|false|none|Reputation cannot increase higher than this value. Zero or positive.|
 |footer_links|object|false|none|none|
@@ -167193,7 +167193,7 @@ Settings Serializer
 |default_user_change_name|boolean|false|none|Enable the ability for users to change their name.|
 |default_user_change_email|boolean|false|none|Enable the ability for users to change their email address.|
 |default_user_change_username|boolean|false|none|Enable the ability for users to change their username.|
-|event_retention|string|false|none|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3,seconds=2).|
+|event_retention|string|false|none|Events will be deleted after this duration.(Format: weeks=3;days=2;hours=3;seconds=2).|
 |reputation_lower_limit|integer|false|none|Reputation cannot decrease lower than this value. Zero or negative.|
 |reputation_upper_limit|integer|false|none|Reputation cannot increase higher than this value. Zero or positive.|
 |footer_links|object|false|none|none|

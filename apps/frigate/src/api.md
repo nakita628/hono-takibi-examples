@@ -2236,7 +2236,7 @@ curl http://localhost:5000/api/faces/string/register \
   -X POST \
   -H 'Accept: application/json' \
   -H "Cookie: frigate_token=${API_KEY}" \
-  -F 'file=string'
+  -F 'file=@/path/to/file'
 ```
 
 `POST /faces/{name}/register`
@@ -2260,7 +2260,7 @@ file: string
 |---|---|---|---|---|
 |name|path|string|true|none|
 |body|body|[Body_register_face_faces__name__register_post](#schemabody_register_face_faces__name__register_post)|true|none|
-|» file|body|string|true|none|
+|» file|body|string(binary)|true|none|
 
 > Example responses
 
@@ -2314,7 +2314,7 @@ curl http://localhost:5000/api/faces/recognize \
   -X POST \
   -H 'Accept: application/json' \
   -H "Cookie: frigate_token=${API_KEY}" \
-  -F 'file=string'
+  -F 'file=@/path/to/file'
 ```
 
 `POST /faces/recognize`
@@ -2336,7 +2336,7 @@ file: string
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[Body_recognize_face_faces_recognize_post](#schemabody_recognize_face_faces_recognize_post)|true|none|
-|» file|body|string|true|none|
+|» file|body|string(binary)|true|none|
 
 > Example responses
 
@@ -3814,6 +3814,7 @@ curl http://localhost:5000/api/review \
 |severity|query|[SeverityEnum](#schemaseverityenum)|false|none|
 |before|query|number|false|none|
 |after|query|number|false|none|
+|sort|query|string|false|none|
 
 #### Enumerated Values
 
@@ -4305,7 +4306,7 @@ curl http://localhost:5000/api/review/event/string \
 
 `GET /review/event/{event_id}`
 
-**Access:** Authenticated user with access to the referenced camera.
+**Access:** Any authenticated user.
 
 <h3 id="get-review-from-event-parameters">Parameters</h3>
 
@@ -4817,7 +4818,7 @@ curl http://localhost:5000/api/metrics \
 
 `GET /metrics`
 
-**Access:** Any authenticated user.
+**Access:** Admin role required.
 
 Expose Prometheus metrics endpoint and update metrics with latest stats
 
@@ -4837,7 +4838,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-frigateUserAuth
+frigateAdminAuth
 </aside>
 
 ## List available GenAI models
@@ -8603,18 +8604,22 @@ frigateAdminAuth
 
 ## Acknowledge Notice
 
-<a id="opIdacknowledge_notice_notices__notice_id__acknowledge_post"></a>
+<a id="opIdacknowledge_notice_notices_acknowledge_post"></a>
 
 > Code samples
 
 ```bash
-curl http://localhost:5000/api/notices/string/acknowledge \
+curl http://localhost:5000/api/notices/acknowledge \
   -X POST \
+  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Cookie: frigate_token=${API_KEY}"
+  -H "Cookie: frigate_token=${API_KEY}" \
+  -d '{
+    "id": "string"
+  }'
 ```
 
-`POST /notices/{notice_id}/acknowledge`
+`POST /notices/acknowledge`
 
 **Access:** Admin role required.
 
@@ -8623,11 +8628,20 @@ Hide a notice until it happens again.
 Config and stream check rows and the update notice never repeat, so they
 can only be muted.
 
+> Body parameter
+
+```json
+{
+  "id": "string"
+}
+```
+
 <h3 id="acknowledge-notice-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|notice_id|path|string|true|none|
+|body|body|[NoticeIdBody](#schemanoticeidbody)|true|none|
+|» id|body|string|true|none|
 
 > Example responses
 
@@ -8669,28 +8683,41 @@ frigateAdminAuth
 
 ## Mute Notice
 
-<a id="opIdmute_notice_notices__notice_id__mute_post"></a>
+<a id="opIdmute_notice_notices_mute_post"></a>
 
 > Code samples
 
 ```bash
-curl http://localhost:5000/api/notices/string/mute \
+curl http://localhost:5000/api/notices/mute \
   -X POST \
+  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Cookie: frigate_token=${API_KEY}"
+  -H "Cookie: frigate_token=${API_KEY}" \
+  -d '{
+    "id": "string"
+  }'
 ```
 
-`POST /notices/{notice_id}/mute`
+`POST /notices/mute`
 
 **Access:** Admin role required.
 
 Hide a notice or a config or stream check row for good.
 
+> Body parameter
+
+```json
+{
+  "id": "string"
+}
+```
+
 <h3 id="mute-notice-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|notice_id|path|string|true|none|
+|body|body|[NoticeIdBody](#schemanoticeidbody)|true|none|
+|» id|body|string|true|none|
 
 > Example responses
 
@@ -8732,28 +8759,41 @@ frigateAdminAuth
 
 ## Unhide Notice
 
-<a id="opIdunhide_notice_notices__notice_id__hidden_delete"></a>
+<a id="opIdunhide_notice_notices_unhide_post"></a>
 
 > Code samples
 
 ```bash
-curl http://localhost:5000/api/notices/string/hidden \
-  -X DELETE \
+curl http://localhost:5000/api/notices/unhide \
+  -X POST \
+  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Cookie: frigate_token=${API_KEY}"
+  -H "Cookie: frigate_token=${API_KEY}" \
+  -d '{
+    "id": "string"
+  }'
 ```
 
-`DELETE /notices/{notice_id}/hidden`
+`POST /notices/unhide`
 
 **Access:** Admin role required.
 
 Show an acknowledged or muted notice or check row again.
 
+> Body parameter
+
+```json
+{
+  "id": "string"
+}
+```
+
 <h3 id="unhide-notice-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|notice_id|path|string|true|none|
+|body|body|[NoticeIdBody](#schemanoticeidbody)|true|none|
+|» id|body|string|true|none|
 
 > Example responses
 
@@ -8835,7 +8875,6 @@ Returns a list of events.
 |has_snapshot|query|integer \| null|false|none|
 |in_progress|query|integer \| null|false|none|
 |include_thumbnails|query|integer \| null|false|none|
-|favorites|query|integer \| null|false|none|
 |min_score|query|number \| null|false|none|
 |max_score|query|number \| null|false|none|
 |min_speed|query|number \| null|false|none|
@@ -8868,7 +8907,6 @@ Returns a list of events.
     "thumbnail": "string",
     "has_clip": true,
     "has_snapshot": true,
-    "retain_indefinitely": true,
     "plus_id": "string",
     "model_hash": "string",
     "detector_type": "string",
@@ -8961,7 +8999,6 @@ Gets a summary of objects from the database.
     "thumbnail": "string",
     "has_clip": true,
     "has_snapshot": true,
-    "retain_indefinitely": true,
     "plus_id": "string",
     "model_hash": "string",
     "detector_type": "string",
@@ -9054,7 +9091,6 @@ Gets events by a list of ids.
     "thumbnail": "string",
     "has_clip": true,
     "has_snapshot": true,
-    "retain_indefinitely": true,
     "plus_id": "string",
     "model_hash": "string",
     "detector_type": "string",
@@ -9293,7 +9329,6 @@ Gets an event by its id.
   "thumbnail": "string",
   "has_clip": true,
   "has_snapshot": true,
-  "retain_indefinitely": true,
   "plus_id": "string",
   "model_hash": "string",
   "detector_type": "string",
@@ -9388,142 +9423,6 @@ Deletes an event from the database.
 ```
 
 <h3 id="delete-event-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Successful Response|[GenericResponse](#schemagenericresponse)|
-|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-frigateAdminAuth
-</aside>
-
-## Set event retain indefinitely.
-
-<a id="opIdset_retain_events__event_id__retain_post"></a>
-
-> Code samples
-
-```bash
-curl http://localhost:5000/api/events/string/retain \
-  -X POST \
-  -H 'Accept: application/json' \
-  -H "Cookie: frigate_token=${API_KEY}"
-```
-
-`POST /events/{event_id}/retain`
-
-**Access:** Admin role required.
-
-Sets an event to retain indefinitely.
-    Returns a success message or an error if the event is not found.
-    NOTE: This is a legacy endpoint and is not supported in the frontend.
-
-<h3 id="set-event-retain-indefinitely-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|event_id|path|string|true|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "success": true,
-  "message": "string"
-}
-```
-
-> 422 Response
-
-```json
-{
-  "detail": [
-    {
-      "loc": [
-        "string"
-      ],
-      "msg": "string",
-      "type": "string",
-      "input": null,
-      "ctx": {}
-    }
-  ]
-}
-```
-
-<h3 id="set-event-retain-indefinitely-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Successful Response|[GenericResponse](#schemagenericresponse)|
-|422|Unprocessable Entity|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-frigateAdminAuth
-</aside>
-
-## Stop event from being retained indefinitely
-
-<a id="opIddelete_retain_events__event_id__retain_delete"></a>
-
-> Code samples
-
-```bash
-curl http://localhost:5000/api/events/string/retain \
-  -X DELETE \
-  -H 'Accept: application/json' \
-  -H "Cookie: frigate_token=${API_KEY}"
-```
-
-`DELETE /events/{event_id}/retain`
-
-**Access:** Admin role required.
-
-Stops an event from being retained indefinitely.
-    Returns a success message or an error if the event is not found.
-    NOTE: This is a legacy endpoint and is not supported in the frontend.
-
-<h3 id="stop-event-from-being-retained-indefinitely-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|event_id|path|string|true|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "success": true,
-  "message": "string"
-}
-```
-
-> 422 Response
-
-```json
-{
-  "detail": [
-    {
-      "loc": [
-        "string"
-      ],
-      "msg": "string",
-      "type": "string",
-      "input": null,
-      "ctx": {}
-    }
-  ]
-}
-```
-
-<h3 id="stop-event-from-being-retained-indefinitely-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -11077,13 +10976,13 @@ curl http://localhost:5000/api/string/plus/string \
 
 `POST /{camera_name}/plus/{frame_time}`
 
-**Access:** Authenticated user with access to the referenced camera.
+**Access:** Admin role required.
 
 <h3 id="submit-recording-snapshot-to-plus-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|camera_name|path|string \| null|true|none|
+|camera_name|path|string|true|none|
 |frame_time|path|string|true|none|
 
 > Example responses
@@ -11121,7 +11020,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-frigateUserAuth
+frigateAdminAuth
 </aside>
 
 ## Recording Clip
@@ -13655,7 +13554,7 @@ Per-item result for a batch export request.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|file|string|true|none|none|
+|file|string(binary)|true|none|none|
 
 <h2 id="tocS_Body_register_face_faces__name__register_post">Body_register_face_faces__name__register_post</h2>
 <!-- backwards compatibility -->
@@ -13674,7 +13573,7 @@ Per-item result for a batch export request.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|file|string|true|none|none|
+|file|string(binary)|true|none|none|
 
 <h2 id="tocS_CameraSetBody">CameraSetBody</h2>
 <!-- backwards compatibility -->
@@ -14063,7 +13962,6 @@ A kind of detection hardware, and every unit of it that was found.
   "thumbnail": "string",
   "has_clip": true,
   "has_snapshot": true,
-  "retain_indefinitely": true,
   "plus_id": "string",
   "model_hash": "string",
   "detector_type": "string",
@@ -14087,7 +13985,6 @@ A kind of detection hardware, and every unit of it that was found.
 |thumbnail|string \| null|true|none|none|
 |has_clip|boolean|true|none|none|
 |has_snapshot|boolean|true|none|none|
-|retain_indefinitely|boolean|true|none|none|
 |plus_id|string \| null|true|none|none|
 |model_hash|string \| null|true|none|none|
 |detector_type|string \| null|true|none|none|
@@ -15116,6 +15013,25 @@ Response containing job status and results.
 |metrics|[MotionSearchMetricsResponse](#schemamotionsearchmetricsresponse) \| null|false|none|none|
 |scanning_timestamp|number \| null|false|none|none|
 |progress|number \| null|false|none|none|
+
+<h2 id="tocS_NoticeIdBody">NoticeIdBody</h2>
+<!-- backwards compatibility -->
+<a id="schemanoticeidbody"></a>
+<a id="schema_NoticeIdBody"></a>
+<a id="tocSnoticeidbody"></a>
+<a id="tocsnoticeidbody"></a>
+
+```json
+{
+  "id": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
 
 <h2 id="tocS_PlaybackSourceEnum">PlaybackSourceEnum</h2>
 <!-- backwards compatibility -->

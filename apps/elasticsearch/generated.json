@@ -1,14 +1,14 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.35.6",
-    "date": "2026-11-24",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "659b6e6d2291a82669021d49be7f1b1b7c984fd598cd622a92869f338523d306",
     "sources": {
       "https://raw.githubusercontent.com/elastic/elasticsearch-specification/main/output/openapi/elasticsearch-openapi.json": {
-        "etag": "W/\"211abd37f74c29419133b453e3ffb61609afb4c039ed75b65e51189227d116cd\"",
-        "sha256": "2b33de5926e0e59f3d3f623df8601734ff2581630fea27d1dd2e1723093d546d",
-        "canonical": "18806ef80c61418ac397a227c90d1b5875e982934a5c0663859901cf9af06e8e"
+        "etag": "W/\"4f651286ae0c3bc463134ccf7e6b919e8fb1c3fd3deee832cdc1610cf876c27e\"",
+        "sha256": "1a5a40288a03c52696ef9bbf0336d5c58fd825557c9999d5d6423589d24dd75d",
+        "canonical": "f53f1f77c09383ac423aa290e66c549b24dfa6a397b91bf49d945862a09994f4"
       }
     },
     "typecheck": {

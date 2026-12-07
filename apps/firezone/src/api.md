@@ -4191,6 +4191,7 @@ curl https://api.firezone.dev/policies/00000000-0000-0000-0000-000000000000 \
       }
     ],
     "description": "Policy to allow something",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
     "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
@@ -4332,6 +4333,7 @@ curl https://api.firezone.dev/policies/00000000-0000-0000-0000-000000000000 \
         }
       ],
       "description": "Updated description",
+      "device_trust": "none",
       "flow_log_uploads_enabled": true,
       "group_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "is_disabled": false,
@@ -4417,6 +4419,7 @@ interrupting affected connections until they are reauthorized.
       }
     ],
     "description": "Updated description",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "is_disabled": false,
@@ -4488,6 +4491,7 @@ interrupting affected connections until they are reauthorized.
       }
     ],
     "description": "Policy to allow something",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
     "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
@@ -4661,6 +4665,7 @@ curl https://api.firezone.dev/policies/00000000-0000-0000-0000-000000000000 \
       }
     ],
     "description": "Policy to allow something",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
     "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
@@ -4802,6 +4807,7 @@ curl https://api.firezone.dev/policies/00000000-0000-0000-0000-000000000000 \
         }
       ],
       "description": "Updated description",
+      "device_trust": "none",
       "flow_log_uploads_enabled": true,
       "group_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
       "is_disabled": false,
@@ -4887,6 +4893,7 @@ interrupting affected connections until they are reauthorized.
       }
     ],
     "description": "Updated description",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "is_disabled": false,
@@ -4958,6 +4965,7 @@ interrupting affected connections until they are reauthorized.
       }
     ],
     "description": "Policy to allow something",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
     "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
@@ -5134,6 +5142,7 @@ curl https://api.firezone.dev/policies \
         }
       ],
       "description": "Policy to allow something",
+      "device_trust": "none",
       "flow_log_uploads_enabled": true,
       "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
       "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
@@ -5271,6 +5280,7 @@ curl https://api.firezone.dev/policies \
         }
       ],
       "description": "Policy to allow something",
+      "device_trust": "none",
       "flow_log_uploads_enabled": true,
       "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
       "is_disabled": false,
@@ -5360,6 +5370,7 @@ complete field catalog, operator types, platform behavior, and limits.
       }
     ],
     "description": "Policy to allow something",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
     "is_disabled": false,
@@ -5430,6 +5441,7 @@ complete field catalog, operator types, platform behavior, and limits.
       }
     ],
     "description": "Policy to allow something",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
     "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
@@ -11270,111 +11282,6 @@ curl https://api.firezone.dev/intune_posture_providers \
 |400|Bad Request|Bad Request|[ProblemDetails](#schemaproblemdetails)|
 |401|Unauthorized|Unauthorized|[ProblemDetails](#schemaproblemdetails)|
 |403|Forbidden|Forbidden|[ProblemDetails](#schemaproblemdetails)|
-|429|Too Many Requests|Too Many Requests|[ProblemDetails](#schemaproblemdetails)|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-authorization
-</aside>
-
-<h1 id="firezone-api-x509-auth-providers">X.509 Auth Providers</h1>
-
-## Show X.509 Auth Provider
-
-<a id="opIdPortalAPI.X509AuthProviderController.show"></a>
-
-> Code samples
-
-```bash
-curl https://api.firezone.dev/x509_auth_provider \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
-```
-
-`GET /x509_auth_provider`
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "data": {
-    "account_id": "5e6f7d8c-9b0a-1c2d-3e4f-5a6b7c8d9e0f",
-    "context": "clients_only",
-    "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
-    "inserted_at": "2025-01-01T00:00:00Z",
-    "is_disabled": true,
-    "name": "X.509",
-    "updated_at": "2025-01-15T10:30:00Z"
-  }
-}
-```
-
-> 400 Response
-
-```json
-{
-  "detail": "The request could not be processed.",
-  "status": 400,
-  "title": "Bad Request",
-  "type": "about:blank"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "detail": "Authentication credentials were missing or invalid.",
-  "status": 401,
-  "title": "Unauthorized",
-  "type": "about:blank"
-}
-```
-
-> 403 Response
-
-```json
-{
-  "detail": "You do not have permission to perform this action.",
-  "status": 403,
-  "title": "Forbidden",
-  "type": "about:blank"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "detail": "The requested resource could not be found.",
-  "status": 404,
-  "title": "Not Found",
-  "type": "about:blank"
-}
-```
-
-> 429 Response
-
-```json
-{
-  "detail": "Rate limit exceeded. Retry after the time indicated in the Retry-After header.",
-  "status": 429,
-  "title": "Too Many Requests",
-  "type": "about:blank"
-}
-```
-
-<h3 id="show-x509-auth-provider-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|X.509 Auth Provider Response|[X509AuthProviderResponse](#schemax509authproviderresponse)|
-|400|Bad Request|Bad Request|[ProblemDetails](#schemaproblemdetails)|
-|401|Unauthorized|Unauthorized|[ProblemDetails](#schemaproblemdetails)|
-|403|Forbidden|Forbidden|[ProblemDetails](#schemaproblemdetails)|
-|404|Not Found|Not Found|[ProblemDetails](#schemaproblemdetails)|
 |429|Too Many Requests|Too Many Requests|[ProblemDetails](#schemaproblemdetails)|
 
 <aside class="warning">
@@ -18959,6 +18866,7 @@ The Clients of every Actor in one Group
     }
   ],
   "description": "Policy to allow something",
+  "device_trust": "none",
   "flow_log_uploads_enabled": true,
   "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
   "is_disabled": false,
@@ -19011,12 +18919,20 @@ Policy attributes accepted when creating a Policy
 |---|---|---|---|---|
 |conditions|[[PolicyCondition](#schemapolicycondition)]|false|none|Conditions that must be satisfied for the Policy to grant access|
 |description|string \| null|false|none|Policy Description|
+|device_trust|string|false|none|The certificate the Client must present on its current connection. `none` asks for none. `organization` asks for one that chains to one of the account's trust anchors, and returns 422 when the account has no trust anchors.|
 |flow_log_uploads_enabled|boolean|false|none|Whether flow logs are reported for connections authorized by this Policy. Defaults to true. Always false for Internet Resource policies.|
 |group_id|string(uuid)|true|none|Group ID|
 |is_disabled|boolean|false|none|Whether the Policy is disabled. A disabled Policy grants no access but is otherwise retained. Defaults to false.|
 |postures|[PolicyPostureNode](#schemapolicyposturenode) \| object \| null|false|none|Device posture expression required in addition to every entry in conditions. Omit or set to null for no posture requirement. A non-null expression requires the account's device_posture entitlement (Enterprise); otherwise returns HTTP 403. See PolicyPostureNode for fields, operators, platform behavior, and limits.|
-|require_attestation|boolean|false|none|Whether the Client must present a valid X.509 certificate from one of the account's trust anchors on its current connection. Device posture checks then match only on the identifiers that certificate proves. Defaults to false. Setting it to true returns 422 when the account has no trust anchors.|
+|require_attestation|boolean|false|none|**Deprecated.** Deprecated: use `device_trust`. `true` is `organization` and `false` is `none`. Ignored when `device_trust` is also given.|
 |resource_id|string(uuid)|true|none|Resource ID|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|device_trust|none|
+|device_trust|organization|
 
 <h2 id="tocS_string list provider comparison">string list provider comparison</h2>
 <!-- backwards compatibility -->
@@ -23226,6 +23142,7 @@ PUT/PATCH body for updating an Iru posture provider. All fields are optional; om
       }
     ],
     "description": "Policy to allow something",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
     "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
@@ -24486,6 +24403,7 @@ Response schema for multiple Gateways
       }
     ],
     "description": "Policy to allow something",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
     "is_disabled": false,
@@ -25607,45 +25525,6 @@ Response schema for a newly provisioned Gateway. Includes the one-time token sec
 |rows|any|
 |rows|all|
 
-<h2 id="tocS_X509AuthProvider">X509AuthProvider</h2>
-<!-- backwards compatibility -->
-<a id="schemax509authprovider"></a>
-<a id="schema_X509AuthProvider"></a>
-<a id="tocSx509authprovider"></a>
-<a id="tocsx509authprovider"></a>
-
-```json
-{
-  "account_id": "5e6f7d8c-9b0a-1c2d-3e4f-5a6b7c8d9e0f",
-  "context": "clients_only",
-  "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
-  "inserted_at": "2025-01-01T00:00:00Z",
-  "is_disabled": true,
-  "name": "X.509",
-  "updated_at": "2025-01-15T10:30:00Z"
-}
-```
-
-X.509 Auth Provider
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|account_id|string(uuid)|true|none|Account ID|
-|context|string|true|none|Context|
-|id|string(uuid)|true|none|Provider ID|
-|inserted_at|string(date-time)|true|none|Creation timestamp|
-|is_disabled|boolean|true|none|Whether provider is disabled|
-|name|string|true|none|Provider name|
-|updated_at|string(date-time)|true|none|Update timestamp|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|context|clients_only|
-
 <h2 id="tocS_ActorsResponse">ActorsResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemaactorsresponse"></a>
@@ -26104,6 +25983,7 @@ Response schema for deleted Gateway Tokens
     }
   ],
   "description": "Updated description",
+  "device_trust": "none",
   "flow_log_uploads_enabled": true,
   "group_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
   "is_disabled": false,
@@ -26156,12 +26036,20 @@ Policy attributes accepted when updating a Policy. All fields are optional; omit
 |---|---|---|---|---|
 |conditions|[[PolicyCondition](#schemapolicycondition)]|false|none|Conditions that must be satisfied for the Policy to grant access|
 |description|string \| null|false|none|Policy Description|
+|device_trust|string|false|none|The certificate the Client must present on its current connection. `none` asks for none. `organization` asks for one that chains to one of the account's trust anchors, and returns 422 when the account has no trust anchors.|
 |flow_log_uploads_enabled|boolean|false|none|Whether flow logs are reported for connections authorized by this Policy. Always false for Internet Resource policies.|
 |group_id|string(uuid)|false|none|Group ID|
 |is_disabled|boolean|false|none|Whether the Policy is disabled. A disabled Policy grants no access but is otherwise retained.|
 |postures|[PolicyPostureNode](#schemapolicyposturenode) \| object \| null|false|none|Replaces the entire device posture expression; it is not merged. Omit to preserve existing postures, or set to null to remove them. A non-null expression requires the account's device_posture entitlement (Enterprise); otherwise returns HTTP 403. Clearing postures remains allowed after downgrade. Conditions and postures must both hold. Changing postures revokes this policy's active authorizations and interrupts affected connections until they are reauthorized. See PolicyPostureNode for fields, operators, platform behavior, and limits.|
-|require_attestation|boolean|false|none|Whether the Client must present a valid X.509 certificate from one of the account's trust anchors on its current connection. Setting it to true returns 422 when the account has no trust anchors.|
+|require_attestation|boolean|false|none|**Deprecated.** Deprecated: use `device_trust`. `true` is `organization` and `false` is `none`. Ignored when `device_trust` is also given.|
 |resource_id|string(uuid)|false|none|Resource ID|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|device_trust|none|
+|device_trust|organization|
 
 <h2 id="tocS_ClientTokenShowResponse">ClientTokenShowResponse</h2>
 <!-- backwards compatibility -->
@@ -26642,35 +26530,6 @@ Resource
 |field|firezone.last_attested_at|
 |op|before|
 |op|after|
-
-<h2 id="tocS_X509AuthProviderResponse">X509AuthProviderResponse</h2>
-<!-- backwards compatibility -->
-<a id="schemax509authproviderresponse"></a>
-<a id="schema_X509AuthProviderResponse"></a>
-<a id="tocSx509authproviderresponse"></a>
-<a id="tocsx509authproviderresponse"></a>
-
-```json
-{
-  "data": {
-    "account_id": "5e6f7d8c-9b0a-1c2d-3e4f-5a6b7c8d9e0f",
-    "context": "clients_only",
-    "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
-    "inserted_at": "2025-01-01T00:00:00Z",
-    "is_disabled": true,
-    "name": "X.509",
-    "updated_at": "2025-01-15T10:30:00Z"
-  }
-}
-```
-
-Response schema for a single X.509 Auth Provider
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|data|[X509AuthProvider](#schemax509authprovider)|false|none|X.509 Auth Provider|
 
 <h2 id="tocS_ClientTokenCreate">ClientTokenCreate</h2>
 <!-- backwards compatibility -->
@@ -27600,6 +27459,7 @@ Microsoft Intune posture provider
       }
     ],
     "description": "Updated description",
+    "device_trust": "none",
     "flow_log_uploads_enabled": true,
     "group_id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
     "is_disabled": false,
@@ -28717,6 +28577,7 @@ A Client a device pool Resource names as a member
     }
   ],
   "description": "Policy to allow something",
+  "device_trust": "none",
   "flow_log_uploads_enabled": true,
   "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
   "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",
@@ -28770,13 +28631,21 @@ Policy
 |---|---|---|---|---|
 |conditions|[[PolicyCondition](#schemapolicycondition)]|true|none|Conditions that must be satisfied for the Policy to grant access|
 |description|string \| null|true|none|Policy Description|
+|device_trust|string|true|none|The certificate the Client must present on its current connection|
 |flow_log_uploads_enabled|boolean|true|none|Whether flow logs are reported for connections authorized by this Policy|
 |group_id|string(uuid) \| null|true|none|Group ID. Null if the Group was deleted during directory sync; it is relinked automatically if the Group reappears on a subsequent sync.|
 |id|string(uuid)|true|none|Policy ID|
 |is_disabled|boolean|true|none|Whether the Policy is disabled. A disabled Policy grants no access but is otherwise retained.|
 |postures|[PolicyPostureNode](#schemapolicyposturenode) \| object \| null|true|none|The stored device posture expression, or null when none is required. The connecting device must satisfy this expression and every entry in conditions. Returned on create, update, show, and list, including after an account downgrade.|
-|require_attestation|boolean|true|none|Whether the Client must present a valid X.509 certificate from one of the account's trust anchors|
+|require_attestation|boolean|true|none|**Deprecated.** Deprecated: use `device_trust`. True when `device_trust` is `organization`.|
 |resource_id|string(uuid)|true|none|Resource ID|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|device_trust|none|
+|device_trust|organization|
 
 <h2 id="tocS_AccountResponse">AccountResponse</h2>
 <!-- backwards compatibility -->
@@ -30014,6 +29883,7 @@ Response schema for multiple Sites
         }
       ],
       "description": "Policy to allow something",
+      "device_trust": "none",
       "flow_log_uploads_enabled": true,
       "group_id": "88eae9ce-9179-48c6-8430-770e38dd4775",
       "id": "42a7f82f-831a-4a9d-8f17-c66c2bb6e205",

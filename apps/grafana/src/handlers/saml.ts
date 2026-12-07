@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postSamlAcsRoute,
   getSamlMetadataRoute,
   getSamlSloRoute,
-  postSamlAcsRoute,
   postSamlSloRoute,
 } from '../routes'
 

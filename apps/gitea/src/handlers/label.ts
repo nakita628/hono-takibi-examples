@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getLabelTemplatesNameRoute, getLabelTemplatesRoute } from '../routes'
+import type { getLabelTemplatesRoute, getLabelTemplatesNameRoute } from '../routes'
 
 export const getLabelTemplatesRouteHandler: RouteHandler<typeof getLabelTemplatesRoute> = async (
   c,

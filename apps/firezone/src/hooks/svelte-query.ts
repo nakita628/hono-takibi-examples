@@ -129,10 +129,6 @@ export function getSophosPostureProvidersKey() {
   return ['sophos_posture_providers'] as const
 }
 
-export function getX509AuthProviderKey() {
-  return ['x509_auth_provider'] as const
-}
-
 export function getGroupsQueryKey(args: InferRequestType<typeof client.groups.$get>) {
   return ['groups', '/groups', args] as const
 }
@@ -3162,66 +3158,6 @@ export function createPatchIntunePostureProvidersId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, queryClient)
-}
-
-export function getX509AuthProviderQueryKey() {
-  return ['x509_auth_provider', '/x509_auth_provider'] as const
-}
-
-export function getX509AuthProviderQueryOptions<
-  TData = Awaited<
-    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-  >,
-  TError = DefaultError,
->(options?: ClientRequestOptions) {
-  return queryOptions<
-    Awaited<
-      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-    >,
-    TError,
-    TData,
-    ReturnType<typeof getX509AuthProviderQueryKey>
-  >({
-    queryKey: getX509AuthProviderQueryKey(),
-    queryFn({ signal }) {
-      return parseResponse(
-        client.x509_auth_provider.$get(undefined, {
-          ...options,
-          init: { ...options?.init, signal },
-        }),
-      )
-    },
-  })
-}
-
-export function createX509AuthProvider<
-  TData = Awaited<
-    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>>
-  >,
-  TError = DefaultError,
->(
-  options?: () => {
-    query?: Omit<
-      CreateQueryOptions<
-        Awaited<
-          ReturnType<
-            typeof parseResponse<Awaited<ReturnType<typeof client.x509_auth_provider.$get>>>
-          >
-        >,
-        TError,
-        TData,
-        ReturnType<typeof getX509AuthProviderQueryKey>
-      >,
-      'queryKey' | 'queryFn'
-    >
-    options?: ClientRequestOptions
-  },
-  queryClient?: () => QueryClient,
-) {
-  return createQuery(() => {
-    const { query, options: clientOptions } = options?.() ?? {}
-    return { ...getX509AuthProviderQueryOptions<TData, TError>(clientOptions), ...query }
   }, queryClient)
 }
 

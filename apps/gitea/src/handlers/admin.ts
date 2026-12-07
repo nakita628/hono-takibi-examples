@@ -1,32 +1,37 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAdminActionsRunnersRunnerIdRoute,
-  deleteAdminHooksIdRoute,
-  deleteAdminUsersUsernameBadgesRoute,
-  deleteAdminUsersUsernameKeysIdRoute,
-  deleteAdminUsersUsernameRoute,
   getAdminActionsJobsRoute,
   getAdminActionsRunnersRoute,
+  postAdminActionsRunnersRegistrationTokenRoute,
+  deleteAdminActionsRunnersRunnerIdRoute,
   getAdminActionsRunnersRunnerIdRoute,
+  patchAdminActionsRunnersRunnerIdRoute,
   getAdminActionsRunsRoute,
+  getAdminActionsVariablesRoute,
+  deleteAdminActionsVariablesVariablenameRoute,
+  getAdminActionsVariablesVariablenameRoute,
+  postAdminActionsVariablesVariablenameRoute,
+  putAdminActionsVariablesVariablenameRoute,
   getAdminCronRoute,
+  postAdminCronTaskRoute,
   getAdminEmailsRoute,
   getAdminEmailsSearchRoute,
-  getAdminHooksIdRoute,
   getAdminHooksRoute,
+  postAdminHooksRoute,
+  deleteAdminHooksIdRoute,
+  getAdminHooksIdRoute,
+  patchAdminHooksIdRoute,
   getAdminOrgsRoute,
   getAdminPackagesRoute,
   getAdminUsersRoute,
-  getAdminUsersUsernameBadgesRoute,
-  patchAdminActionsRunnersRunnerIdRoute,
-  patchAdminHooksIdRoute,
-  patchAdminUsersUsernameRoute,
-  postAdminActionsRunnersRegistrationTokenRoute,
-  postAdminCronTaskRoute,
-  postAdminHooksRoute,
   postAdminUsersRoute,
+  deleteAdminUsersUsernameRoute,
+  patchAdminUsersUsernameRoute,
+  deleteAdminUsersUsernameBadgesRoute,
+  getAdminUsersUsernameBadgesRoute,
   postAdminUsersUsernameBadgesRoute,
   postAdminUsersUsernameKeysRoute,
+  deleteAdminUsersUsernameKeysIdRoute,
   postAdminUsersUsernameOrgsRoute,
   postAdminUsersUsernameRenameRoute,
   postAdminUsersUsernameReposRoute,
@@ -70,6 +75,36 @@ export const patchAdminActionsRunnersRunnerIdRouteHandler: RouteHandler<
 
 export const getAdminActionsRunsRouteHandler: RouteHandler<
   typeof getAdminActionsRunsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAdminActionsVariablesRouteHandler: RouteHandler<
+  typeof getAdminActionsVariablesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteAdminActionsVariablesVariablenameRouteHandler: RouteHandler<
+  typeof deleteAdminActionsVariablesVariablenameRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getAdminActionsVariablesVariablenameRouteHandler: RouteHandler<
+  typeof getAdminActionsVariablesVariablenameRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postAdminActionsVariablesVariablenameRouteHandler: RouteHandler<
+  typeof postAdminActionsVariablesVariablenameRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putAdminActionsVariablesVariablenameRouteHandler: RouteHandler<
+  typeof putAdminActionsVariablesVariablenameRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

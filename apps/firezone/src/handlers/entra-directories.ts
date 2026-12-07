@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getEntraDirectoriesIdRoute, getEntraDirectoriesRoute } from '../routes'
+import type { getEntraDirectoriesRoute, getEntraDirectoriesIdRoute } from '../routes'
 
 export const getEntraDirectoriesRouteHandler: RouteHandler<
   typeof getEntraDirectoriesRoute

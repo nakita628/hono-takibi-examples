@@ -1,0 +1,53 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
+    "generated": true,
+    "config": "1d80262d219c352c18cde34cac6b53798a725bc935e7fda873f813bbbb4833f9",
+    "sources": {
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/authentication.yml": {
+        "etag": "W/\"388d94fc574f72ab7e5bd93330a06f8f0ae45c40fcdf72b5c5f14b836659a175\"",
+        "sha256": "444570640010265df4fb5bc09ff1e3d8e924c8eccc2727c8d76060d581236c37"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/cert-auth.yml": {
+        "etag": "W/\"834a94791b0bfb4d44244c25ebb28471ccb1abd04f63ac3d285c7d5c84a1476e\"",
+        "sha256": "e9425b8a02548506d3ec4b9c98ae38b65bba00d06be19052b2a9ef2f226f55e7"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/host-factory.yml": {
+        "etag": "W/\"cf4b90ee8b03fa613f86d13ebe5fbfd45857d5753cc0d5cd937346657a284431\"",
+        "sha256": "a5911c175fdd10f4b7382acc5d8bfc7c9d59409e59c64a70db8c0aea29048d00"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/openapi.yml": {
+        "etag": "W/\"0d126c278e508a84045b6a04d07227a4c467edff9f6795ece25050b4391d986d\"",
+        "sha256": "68343f37a1e5e11ef0dbc4e1761e44f7531c557a35c429b17a4def56e104a294"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/policies.yml": {
+        "etag": "W/\"bc63496d2398951d4bcb937729c8274d5937d814950b565ff66944f1fa9a81af\"",
+        "sha256": "24e267d4ddf3771ae0f09297440f09b0843cec9de82f462dbba60a81d78e2f83"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/public-keys.yml": {
+        "etag": "W/\"cbfa12473126a01b1d18b392273f725b20f264fdba2be849891ba25f1e256974\"",
+        "sha256": "a5a7b60e9e1c9959fd6f6b3a6bd5d9cd7fdee6caeb8d5f19cac9377e43254a58"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/resources.yml": {
+        "etag": "W/\"f37295c1c6871c3ef2f6bed7c351df15081a3f43c086b73eee03422a183c85cf\"",
+        "sha256": "898f4063d0bdacff3cedf23fbff512efe0268dbf066f29f79f0907ef9095d755"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/roles.yml": {
+        "etag": "W/\"aed30e15fce2440f4762e65a00336e31bb78f30e0720f8da6143eac115861174\"",
+        "sha256": "2ed9b06dd9409367ee8d88a1b8d662651fd3933fe61a41a52879095eb31a1132"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/secrets.yml": {
+        "etag": "W/\"4f4ba0727a6154c6b1b67c6c5028d9d1519829f73df09443ea31212045a99fc2\"",
+        "sha256": "3fa1d14b5e6246afb26ceac2ed5214af5b85666856862dffaffd8ee142c6c07d"
+      },
+      "https://raw.githubusercontent.com/cyberark/conjur-openapi-spec/main/spec/status.yml": {
+        "etag": "W/\"1c313c4aab6104a4725fe05eaa406f9c4fe6896697b789f34cbd8cebef94a8d6\"",
+        "sha256": "4b3cac4dfc27bfe557e77231446e9e5da633ba85f1932f4e1dfb762224eee067"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

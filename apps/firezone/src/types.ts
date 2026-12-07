@@ -16,17 +16,17 @@ type PaginationMetadata = {
   next_page: string | null
   prev_page: string | null
 }
-type GroupListResponse = { data?: Group[] | undefined; metadata?: PaginationMetadata | undefined }
-type ProblemDetails = { detail?: string | undefined; status: number; title: string; type: string }
+type GroupListResponse = { data?: Group[]; metadata?: PaginationMetadata }
+type ProblemDetails = { detail?: string; status: number; title: string; type: string }
 type GroupCreateRequest = { group: { name: string } }
-type GroupResponse = { data?: Group | undefined }
-type ValidationErrors = { [x: string]: string[] | ValidationErrors[] | ValidationErrors }
+type GroupResponse = { data?: Group }
+type ValidationErrors = { [key: string]: string[] | ValidationErrors[] | ValidationErrors }
 type ValidationProblemDetails = {
-  detail?: string | undefined
+  detail?: string
   status: number
   title: string
   type: string
-  validation_errors?: ValidationErrors | undefined
+  validation_errors?: ValidationErrors
 }
 type ExternalIdentity = {
   account_id: string
@@ -48,10 +48,7 @@ type ExternalIdentity = {
   profile: string | null
   synced_at: string | null
 }
-type ExternalIdentityListResponse = {
-  data?: ExternalIdentity[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type ExternalIdentityListResponse = { data?: ExternalIdentity[]; metadata?: PaginationMetadata }
 type Client = {
   actor_id: string
   created_at: string
@@ -85,8 +82,8 @@ type Client = {
   updated_at: string
   verified_at: string | null
 }
-type ClientResponse = { data?: Client | undefined }
-type ClientPut = { name: string; slug?: string | undefined }
+type ClientResponse = { data?: Client }
+type ClientPut = { name: string; slug?: string }
 type ClientPutRequest = { client: ClientPut }
 type Gateway = {
   gateway_token_id: string | null
@@ -106,7 +103,7 @@ type Gateway = {
   public_key: string | null
   rotated_at: string | null
 }
-type GatewayResponse = { data?: Gateway | undefined }
+type GatewayResponse = { data?: Gateway }
 type GatewayUpdate = { name: string }
 type GatewayUpdateRequest = { gateway: GatewayUpdate }
 type SantaPostureProvider = {
@@ -125,8 +122,8 @@ type SantaPostureProvider = {
   updated_at: string
 }
 type SantaPostureProviderListResponse = {
-  data?: SantaPostureProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
+  data?: SantaPostureProvider[]
+  metadata?: PaginationMetadata
 }
 type GitHubAuthProvider = {
   account_id: string
@@ -142,7 +139,7 @@ type GitHubAuthProvider = {
   portal_session_lifetime_secs: number | null
   updated_at: string
 }
-type GitHubAuthProviderResponse = { data?: GitHubAuthProvider | undefined }
+type GitHubAuthProviderResponse = { data?: GitHubAuthProvider }
 type PostureField = {
   field: string
   operators: (
@@ -209,11 +206,8 @@ type OIDCAuthProvider = {
   portal_session_lifetime_secs: number | null
   updated_at: string
 }
-type OIDCAuthProviderListResponse = {
-  data?: OIDCAuthProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type DeletedGatewayTokenResponse = { data?: { id: string } | undefined }
+type OIDCAuthProviderListResponse = { data?: OIDCAuthProvider[]; metadata?: PaginationMetadata }
+type DeletedGatewayTokenResponse = { data?: { id: string } }
 type SentinelOnePostureProvider = {
   account_id: string
   disabled_reason: string | null
@@ -230,8 +224,8 @@ type SentinelOnePostureProvider = {
   updated_at: string
 }
 type SentinelOnePostureProviderListResponse = {
-  data?: SentinelOnePostureProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
+  data?: SentinelOnePostureProvider[]
+  metadata?: PaginationMetadata
 }
 type Actor = {
   allow_email_otp_sign_in: boolean
@@ -246,17 +240,17 @@ type Actor = {
   type: 'account_admin_user' | 'account_user' | 'api_client' | 'service_account'
   updated_at: string
 }
-type ActorResponse = { data?: Actor | undefined }
+type ActorResponse = { data?: Actor }
 type ActorUpdateRequest = {
   actor: {
-    allow_email_otp_sign_in?: boolean | undefined
-    email?: (string | null) | undefined
-    is_disabled?: boolean | undefined
-    name?: string | undefined
-    type?: 'account_user' | 'service_account' | undefined
+    allow_email_otp_sign_in?: boolean
+    email?: string | null
+    is_disabled?: boolean
+    name?: string
+    type?: 'account_user' | 'service_account'
   }
 }
-type DeletedClientTokensResponse = { data?: { deleted_count: number } | undefined }
+type DeletedClientTokensResponse = { data?: { deleted_count: number } }
 type ClientToken = {
   actor_id: string
   expires_at: string
@@ -264,10 +258,7 @@ type ClientToken = {
   inserted_at: string
   updated_at: string
 }
-type ClientTokenListResponse = {
-  data?: ClientToken[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type ClientTokenListResponse = { data?: ClientToken[]; metadata?: PaginationMetadata }
 type ClientTokenCreate = { expires_at: string }
 type ClientTokenRequest = { client_token: ClientTokenCreate }
 type ClientTokenWithSecret = {
@@ -278,9 +269,9 @@ type ClientTokenWithSecret = {
   token: string
   updated_at: string
 }
-type ClientTokenCreateResponse = { data?: ClientTokenWithSecret | undefined }
-type DeletedClientTokenResponse = { data?: { id: string } | undefined }
-type ClientTokenShowResponse = { data?: ClientToken | undefined }
+type ClientTokenCreateResponse = { data?: ClientTokenWithSecret }
+type DeletedClientTokenResponse = { data?: { id: string } }
+type ClientTokenShowResponse = { data?: ClientToken }
 type EmailOTPAuthProvider = {
   account_id: string
   client_session_lifetime_secs: number | null
@@ -294,8 +285,8 @@ type EmailOTPAuthProvider = {
   updated_at: string
 }
 type EmailOTPAuthProviderListResponse = {
-  data?: EmailOTPAuthProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
+  data?: EmailOTPAuthProvider[]
+  metadata?: PaginationMetadata
 }
 type EntraAuthProvider = {
   account_id: string
@@ -312,10 +303,7 @@ type EntraAuthProvider = {
   tenant_ids: string[]
   updated_at: string
 }
-type EntraAuthProviderListResponse = {
-  data?: EntraAuthProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type EntraAuthProviderListResponse = { data?: EntraAuthProvider[]; metadata?: PaginationMetadata }
 type IruPostureProvider = {
   account_id: string
   disabled_reason: string | null
@@ -332,15 +320,15 @@ type IruPostureProvider = {
   type: 'iru'
   updated_at: string
 }
-type IruPostureProviderResponse = { data?: IruPostureProvider | undefined }
+type IruPostureProviderResponse = { data?: IruPostureProvider }
 type IruPostureProviderUpdateRequest = {
-  iru_posture_provider: { is_disabled?: boolean | undefined; name?: string | undefined }
+  iru_posture_provider: { is_disabled?: boolean; name?: string }
 }
 type Site = { id: string; name: string }
-type SiteListResponse = { data?: Site[] | undefined; metadata?: PaginationMetadata | undefined }
+type SiteListResponse = { data?: Site[]; metadata?: PaginationMetadata }
 type SiteCreateRequest = { site: { name: string } }
-type SiteResponse = { data?: Site | undefined }
-type SiteUpdateRequest = { site: { name?: string | undefined } }
+type SiteResponse = { data?: Site }
+type SiteUpdateRequest = { site: { name?: string } }
 type GoogleAuthProvider = {
   account_id: string
   client_session_lifetime_secs: number | null
@@ -355,10 +343,7 @@ type GoogleAuthProvider = {
   updated_at: string
   workspace_domains: string[]
 }
-type GoogleAuthProviderListResponse = {
-  data?: GoogleAuthProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type GoogleAuthProviderListResponse = { data?: GoogleAuthProvider[]; metadata?: PaginationMetadata }
 type PolicyCondition = {
   operator:
     | 'is_in'
@@ -481,8 +466,8 @@ type PolicyPostureLeaf =
         | 'sophos.tamper_protection_enabled'
         | 'sophos.tamper_protection_supported'
       op: 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field:
@@ -586,7 +571,7 @@ type PolicyPostureLeaf =
         | 'sophos.tamper_protection_enabled'
         | 'sophos.tamper_protection_supported'
       op: 'is'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: boolean
     }
   | {
@@ -632,7 +617,7 @@ type PolicyPostureLeaf =
         | 'sophos.last_os_update_at'
         | 'sophos.last_seen_at'
       op: 'within_last' | 'not_within_last'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string
     }
   | {
@@ -678,8 +663,8 @@ type PolicyPostureLeaf =
         | 'sophos.last_os_update_at'
         | 'sophos.last_seen_at'
       op: 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field:
@@ -724,15 +709,11 @@ type PolicyPostureLeaf =
         | 'sophos.last_os_update_at'
         | 'sophos.last_seen_at'
       op: 'before' | 'after'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string
     }
   | { field: 'firezone.last_attested_at'; op: 'within_last' | 'not_within_last'; value: string }
-  | {
-      field: 'firezone.last_attested_at'
-      op: 'exists' | 'does_not_exist'
-      value?: null | undefined
-    }
+  | { field: 'firezone.last_attested_at'; op: 'exists' | 'does_not_exist'; value?: null }
   | { field: 'firezone.last_attested_at'; op: 'before' | 'after'; value: string }
   | {
       field:
@@ -793,7 +774,7 @@ type PolicyPostureLeaf =
         | 'sophos.os_platform'
         | 'sophos.type'
       op: 'is_in' | 'is_not_in'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string[]
     }
   | {
@@ -855,8 +836,8 @@ type PolicyPostureLeaf =
         | 'sophos.os_platform'
         | 'sophos.type'
       op: 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field:
@@ -917,7 +898,7 @@ type PolicyPostureLeaf =
         | 'sophos.os_platform'
         | 'sophos.type'
       op: 'matches' | 'does_not_match'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string
     }
   | {
@@ -979,19 +960,19 @@ type PolicyPostureLeaf =
         | 'sophos.os_platform'
         | 'sophos.type'
       op: 'is' | 'is_not' | 'contains' | 'does_not_contain' | 'starts_with' | 'ends_with'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string
     }
   | {
       field: 'iru.device_capacity_gb'
       op: 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field: 'iru.device_capacity_gb'
       op: 'eq' | 'ne' | 'gt' | 'gte' | 'lt' | 'lte'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: number
     }
   | {
@@ -1015,8 +996,8 @@ type PolicyPostureLeaf =
         | 'sophos.os_major_version'
         | 'sophos.os_minor_version'
       op: 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field:
@@ -1039,7 +1020,7 @@ type PolicyPostureLeaf =
         | 'sophos.os_major_version'
         | 'sophos.os_minor_version'
       op: 'eq' | 'ne' | 'gt' | 'gte' | 'lt' | 'lte'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: number
     }
   | {
@@ -1050,7 +1031,7 @@ type PolicyPostureLeaf =
         | 'sentinelone.external_ip'
         | 'sentinelone.last_ip_to_management'
       op: 'is_in_cidr' | 'is_not_in_cidr'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string[]
     }
   | {
@@ -1061,13 +1042,13 @@ type PolicyPostureLeaf =
         | 'sentinelone.external_ip'
         | 'sentinelone.last_ip_to_management'
       op: 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | { field: 'firezone.ipv4'; op: 'is_in_cidr' | 'is_not_in_cidr'; value: string[] }
-  | { field: 'firezone.ipv4'; op: 'exists' | 'does_not_exist'; value?: null | undefined }
+  | { field: 'firezone.ipv4'; op: 'exists' | 'does_not_exist'; value?: null }
   | { field: 'firezone.ipv6'; op: 'is_in_cidr' | 'is_not_in_cidr'; value: string[] }
-  | { field: 'firezone.ipv6'; op: 'exists' | 'does_not_exist'; value?: null | undefined }
+  | { field: 'firezone.ipv6'; op: 'exists' | 'does_not_exist'; value?: null }
   | {
       field:
         | 'defender.ip_addresses'
@@ -1083,8 +1064,8 @@ type PolicyPostureLeaf =
         | 'sophos.packages'
         | 'sophos.tags'
       op: 'is_empty' | 'is_not_empty' | 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field:
@@ -1190,7 +1171,7 @@ type PolicyPostureLeaf =
         | 'sophos.serial_number'
         | 'sophos.sophos_id'
       op: 'is_in' | 'is_not_in'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string[]
     }
   | {
@@ -1297,8 +1278,8 @@ type PolicyPostureLeaf =
         | 'sophos.serial_number'
         | 'sophos.sophos_id'
       op: 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field:
@@ -1404,7 +1385,7 @@ type PolicyPostureLeaf =
         | 'sophos.serial_number'
         | 'sophos.sophos_id'
       op: 'matches' | 'does_not_match'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string
     }
   | {
@@ -1511,7 +1492,7 @@ type PolicyPostureLeaf =
         | 'sophos.serial_number'
         | 'sophos.sophos_id'
       op: 'is' | 'is_not' | 'contains' | 'does_not_contain' | 'starts_with' | 'ends_with'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string
     }
   | {
@@ -1546,7 +1527,7 @@ type PolicyPostureLeaf =
         | 'firezone.last_seen_user_agent'
         | 'firezone.name'
       op: 'exists' | 'does_not_exist'
-      value?: null | undefined
+      value?: null
     }
   | {
       field:
@@ -1597,7 +1578,7 @@ type PolicyPostureLeaf =
         | 'sophos.ipv6_addresses'
         | 'sophos.mac_addresses'
       op: 'contains_any_of' | 'contains_all_of'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string[]
     }
   | {
@@ -1615,8 +1596,8 @@ type PolicyPostureLeaf =
         | 'sophos.ipv6_addresses'
         | 'sophos.mac_addresses'
       op: 'is_empty' | 'is_not_empty' | 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field:
@@ -1633,7 +1614,7 @@ type PolicyPostureLeaf =
         | 'sophos.ipv6_addresses'
         | 'sophos.mac_addresses'
       op: 'contains' | 'does_not_contain'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string
     }
   | {
@@ -1662,8 +1643,8 @@ type PolicyPostureLeaf =
         | 'sentinelone.os_revision'
         | 'sentinelone.ranger_version'
       op: 'exists' | 'does_not_exist'
-      rows?: 'any' | 'all' | undefined
-      value?: null | undefined
+      rows?: 'any' | 'all'
+      value?: null
     }
   | {
       field:
@@ -1691,14 +1672,10 @@ type PolicyPostureLeaf =
         | 'sentinelone.os_revision'
         | 'sentinelone.ranger_version'
       op: 'is' | 'is_not' | 'gt' | 'gte' | 'lt' | 'lte'
-      rows?: 'any' | 'all' | undefined
+      rows?: 'any' | 'all'
       value: string
     }
-  | {
-      field: 'firezone.last_seen_version'
-      op: 'exists' | 'does_not_exist'
-      value?: null | undefined
-    }
+  | { field: 'firezone.last_seen_version'; op: 'exists' | 'does_not_exist'; value?: null }
   | {
       field: 'firezone.last_seen_version'
       op: 'is' | 'is_not' | 'gt' | 'gte' | 'lt' | 'lte'
@@ -1708,24 +1685,26 @@ type PolicyPostureNode = PolicyPostureAnd | PolicyPostureOr | PolicyPostureNot |
 type Policy = {
   conditions: PolicyCondition[]
   description: string | null
+  device_trust: 'none' | 'organization'
   flow_log_uploads_enabled: boolean
   group_id: string | null
   id: string
   is_disabled: boolean
-  postures: PolicyPostureNode | null
+  postures: (PolicyPostureNode | null) | null
   require_attestation: boolean
   resource_id: string
 }
-type PolicyResponse = { data?: Policy | undefined }
+type PolicyResponse = { data?: Policy }
 type PolicyUpdateParams = {
-  conditions?: PolicyCondition[] | undefined
-  description?: (string | null) | undefined
-  flow_log_uploads_enabled?: boolean | undefined
-  group_id?: string | undefined
-  is_disabled?: boolean | undefined
-  postures?: PolicyPostureNode | null | undefined
-  require_attestation?: boolean | undefined
-  resource_id?: string | undefined
+  conditions?: PolicyCondition[]
+  description?: string | null
+  device_trust?: 'none' | 'organization'
+  flow_log_uploads_enabled?: boolean
+  group_id?: string
+  is_disabled?: boolean
+  postures?: (PolicyPostureNode | null) | null
+  require_attestation?: boolean
+  resource_id?: string
 }
 type PolicyUpdateRequest = { policy: PolicyUpdateParams }
 type IntunePostureProvider = {
@@ -1743,55 +1722,42 @@ type IntunePostureProvider = {
   type: 'intune'
   updated_at: string
 }
-type IntunePostureProviderResponse = { data?: IntunePostureProvider | undefined }
+type IntunePostureProviderResponse = { data?: IntunePostureProvider }
 type IntunePostureProviderUpdateRequest = {
-  intune_posture_provider: { is_disabled?: boolean | undefined; name?: string | undefined }
+  intune_posture_provider: { is_disabled?: boolean; name?: string }
 }
-type X509AuthProvider = {
-  account_id: string
-  context: 'clients_only'
-  id: string
-  inserted_at: string
-  is_disabled: boolean
-  name: string
-  updated_at: string
-}
-type X509AuthProviderResponse = { data?: X509AuthProvider | undefined }
 type DeviceMembershipCriteria =
   | { device: { field: 'id'; op: 'in'; value: string[] } }
   | { device: { field: 'actor_id'; op: 'eq'; value: { subject: 'actor_id' } } }
   | { device: { field: 'account_id'; op: 'eq'; value: { subject: 'account_id' } } }
   | { actor_group: { field: 'id'; op: 'eq'; value: string } }
-type ResourceFilter = { ports?: string[] | undefined; protocol: 'tcp' | 'udp' | 'icmp' }
+type ResourceFilter = { ports?: string[]; protocol: 'tcp' | 'udp' | 'icmp' }
 type Resource = {
   address: string | null
   address_description: string | null
-  device_membership_criteria?: DeviceMembershipCriteria | undefined
+  device_membership_criteria?: DeviceMembershipCriteria
   filters: ResourceFilter[]
   id: string
-  ip_stack?: 'ipv4_only' | 'ipv6_only' | 'dual' | undefined
+  ip_stack?: 'ipv4_only' | 'ipv6_only' | 'dual'
   name: string
-  site_id?: string | undefined
+  site_id?: string
   type: 'cidr' | 'ip' | 'dns' | 'internet' | 'device_pool'
 }
-type ResourceListResponse = {
-  data?: Resource[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type ResourceListResponse = { data?: Resource[]; metadata?: PaginationMetadata }
 type ResourceCreateRequest = {
   resource: {
-    address?: (string | null) | undefined
-    address_description?: (string | null) | undefined
-    device_membership_criteria?: DeviceMembershipCriteria | undefined
-    filters?: ResourceFilter[] | undefined
-    ip_stack?: 'ipv4_only' | 'ipv6_only' | 'dual' | undefined
+    address?: string | null
+    address_description?: string | null
+    device_membership_criteria?: DeviceMembershipCriteria
+    filters?: ResourceFilter[]
+    ip_stack?: 'ipv4_only' | 'ipv6_only' | 'dual' | null
     name: string
-    site_id?: (string | null) | undefined
+    site_id?: string | null
     type: 'cidr' | 'ip' | 'dns' | 'internet' | 'device_pool'
   }
 }
-type ResourceResponse = { data?: Resource | undefined }
-type ExternalIdentityResponse = { data?: ExternalIdentity | undefined }
+type ResourceResponse = { data?: Resource }
+type ExternalIdentityResponse = { data?: ExternalIdentity }
 type SentinelOneDevice = {
   last_logged_in_user_name: string | null
   sentinelone_id: string | null
@@ -1827,13 +1793,13 @@ type SentinelOneDevice = {
   remote_profiling_state_expires_at: string | null
   group_name: string | null
   allow_remote_shell: boolean | null
-  tags: { [x: string]: unknown }[] | null
+  tags: { [key: string]: unknown }[] | null
   protected_pods_count: number | null
   os_type: string | null
   proxy_pac_file_usage: boolean | null
   serial_number: string | null
   ad_computer_member_of: string[] | null
-  locations: { [x: string]: unknown }[] | null
+  locations: { [key: string]: unknown }[] | null
   installer_type: string | null
   last_active_at: string | null
   is_ad_connector: boolean | null
@@ -1882,19 +1848,16 @@ type SentinelOneDevice = {
   ranger_version: string | null
   mitigation_mode: string | null
   operational_state_expires_at: string | null
-  network_interfaces: { [x: string]: unknown }[] | null
+  network_interfaces: { [key: string]: unknown }[] | null
   full_disk_scan_updated_at: string | null
-  cloud_providers: { [x: string]: unknown } | null
+  cloud_providers: { [key: string]: unknown } | null
   posture_provider_id: string
   scan_started_at: string | null
   protected_containers_count: number | null
   cpu_id: string | null
   location_type: string | null
 }
-type SentinelOneDeviceListResponse = {
-  data?: SentinelOneDevice[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type SentinelOneDeviceListResponse = { data?: SentinelOneDevice[]; metadata?: PaginationMetadata }
 type OktaAuthProvider = {
   account_id: string
   client_id: string
@@ -1910,10 +1873,7 @@ type OktaAuthProvider = {
   portal_session_lifetime_secs: number | null
   updated_at: string
 }
-type OktaAuthProviderListResponse = {
-  data?: OktaAuthProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type OktaAuthProviderListResponse = { data?: OktaAuthProvider[]; metadata?: PaginationMetadata }
 type IntuneDevice = {
   device_registration_state: string | null
   attestation_operating_system_rev_list_info: string | null
@@ -2007,7 +1967,7 @@ type IntuneDevice = {
   posture_provider_id: string
   config_manager_resource_access: boolean | null
 }
-type IntuneDeviceResponse = { data?: IntuneDevice | undefined }
+type IntuneDeviceResponse = { data?: IntuneDevice }
 type SophosPostureProvider = {
   account_id: string
   client_id: string
@@ -2026,8 +1986,8 @@ type SophosPostureProvider = {
   updated_at: string
 }
 type SophosPostureProviderListResponse = {
-  data?: SophosPostureProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
+  data?: SophosPostureProvider[]
+  metadata?: PaginationMetadata
 }
 type DefenderPostureProvider = {
   account_id: string
@@ -2044,13 +2004,13 @@ type DefenderPostureProvider = {
   type: 'defender'
   updated_at: string
 }
-type DefenderPostureProviderResponse = { data?: DefenderPostureProvider | undefined }
+type DefenderPostureProviderResponse = { data?: DefenderPostureProvider }
 type DefenderPostureProviderUpdateRequest = {
-  defender_posture_provider: { is_disabled?: boolean | undefined; name?: string | undefined }
+  defender_posture_provider: { is_disabled?: boolean; name?: string }
 }
 type IntunePostureProviderListResponse = {
-  data?: IntunePostureProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
+  data?: IntunePostureProvider[]
+  metadata?: PaginationMetadata
 }
 type Membership = {
   email: string | null
@@ -2058,15 +2018,10 @@ type Membership = {
   name: string
   type: 'account_admin_user' | 'account_user' | 'api_client' | 'service_account'
 }
-type MembershipListResponse = {
-  data?: Membership[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type MembershipPatchRequest = {
-  memberships: { add?: string[] | undefined; remove?: string[] | undefined }
-}
-type MembershipResponse = { data?: { actor_ids?: string[] | undefined } | undefined }
-type MembershipPutRequest = { memberships: { actor_id?: string | undefined }[] }
+type MembershipListResponse = { data?: Membership[]; metadata?: PaginationMetadata }
+type MembershipPatchRequest = { memberships: { add?: string[]; remove?: string[] } }
+type MembershipResponse = { data?: { actor_ids?: string[] } }
+type MembershipPutRequest = { memberships: { actor_id?: string }[] }
 type GoogleDirectory = {
   account_id: string
   disabled_reason: string | null
@@ -2083,16 +2038,13 @@ type GoogleDirectory = {
   synced_at: string | null
   updated_at: string
 }
-type GoogleDirectoryListResponse = {
-  data?: GoogleDirectory[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type SentinelOneDeviceResponse = { data?: SentinelOneDevice | undefined }
-type SantaPostureProviderResponse = { data?: SantaPostureProvider | undefined }
+type GoogleDirectoryListResponse = { data?: GoogleDirectory[]; metadata?: PaginationMetadata }
+type SentinelOneDeviceResponse = { data?: SentinelOneDevice }
+type SantaPostureProviderResponse = { data?: SantaPostureProvider }
 type SantaPostureProviderUpdateRequest = {
-  santa_posture_provider: { is_disabled?: boolean | undefined; name?: string | undefined }
+  santa_posture_provider: { is_disabled?: boolean; name?: string }
 }
-type GoogleDirectoryResponse = { data?: GoogleDirectory | undefined }
+type GoogleDirectoryResponse = { data?: GoogleDirectory }
 type SantaDevice = {
   account_id: string
   configured_client_mode: string | null
@@ -2124,20 +2076,17 @@ type SantaDevice = {
   temporary_monitor_mode_ends_at: string | null
   updated_at: string | null
 }
-type SantaDeviceListResponse = {
-  data?: SantaDevice[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type SantaDeviceListResponse = { data?: SantaDevice[]; metadata?: PaginationMetadata }
 type ResourceUpdateRequest = {
   resource: {
-    address?: (string | null) | undefined
-    address_description?: (string | null) | undefined
-    device_membership_criteria?: DeviceMembershipCriteria | undefined
-    filters?: ResourceFilter[] | undefined
-    ip_stack?: 'ipv4_only' | 'ipv6_only' | 'dual' | undefined
-    name?: string | undefined
-    site_id?: (string | null) | undefined
-    type?: 'cidr' | 'ip' | 'dns' | 'internet' | 'device_pool' | undefined
+    address?: string | null
+    address_description?: string | null
+    device_membership_criteria?: DeviceMembershipCriteria
+    filters?: ResourceFilter[]
+    ip_stack?: 'ipv4_only' | 'ipv6_only' | 'dual' | null
+    name?: string
+    site_id?: string | null
+    type?: 'cidr' | 'ip' | 'dns' | 'internet' | 'device_pool'
   }
 }
 type EntraDirectory = {
@@ -2155,20 +2104,17 @@ type EntraDirectory = {
   tenant_id: string
   updated_at: string
 }
-type EntraDirectoryListResponse = {
-  data?: EntraDirectory[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type EntraAuthProviderResponse = { data?: EntraAuthProvider | undefined }
-type ClientsResponse = { data?: Client[] | undefined; metadata?: PaginationMetadata | undefined }
+type EntraDirectoryListResponse = { data?: EntraDirectory[]; metadata?: PaginationMetadata }
+type EntraAuthProviderResponse = { data?: EntraAuthProvider }
+type ClientsResponse = { data?: Client[]; metadata?: PaginationMetadata }
 type AccountLimit = { available: number; total: number; used: number }
 type AccountLimits = {
-  account_admin_users?: AccountLimit | undefined
-  adhoc_service_accounts?: AccountLimit | undefined
-  monthly_active_users?: AccountLimit | undefined
-  service_accounts?: AccountLimit | undefined
-  sites?: AccountLimit | undefined
-  users?: AccountLimit | undefined
+  account_admin_users?: AccountLimit
+  adhoc_service_accounts?: AccountLimit
+  monthly_active_users?: AccountLimit
+  service_accounts?: AccountLimit
+  sites?: AccountLimit
+  users?: AccountLimit
 }
 type Account = {
   id: string
@@ -2195,13 +2141,13 @@ type SophosDevice = {
   sophos_tenant_id: string | null
   group_id: string | null
   group_name: string | null
-  tags: { [x: string]: unknown }[] | null
+  tags: { [key: string]: unknown }[] | null
   serial_number: string | null
   isolation_admin_isolated: boolean | null
-  group_hierarchy: { [x: string]: unknown }[] | null
+  group_hierarchy: { [key: string]: unknown }[] | null
   health_threats_status: string | null
   account_id: string
-  encryption_volumes: { [x: string]: unknown }[] | null
+  encryption_volumes: { [key: string]: unknown }[] | null
   type: string | null
   cloud_instance_id: string | null
   associated_person_id: string | null
@@ -2209,18 +2155,18 @@ type SophosDevice = {
   encryption_overall_status: string | null
   associated_person_name: string | null
   health_overall: string | null
-  assigned_products: { [x: string]: unknown }[] | null
+  assigned_products: { [key: string]: unknown }[] | null
   cloud_provider: string | null
-  packages: { [x: string]: unknown } | null
+  packages: { [key: string]: unknown } | null
   os_build: number | null
   os_is_server: boolean | null
   health_services_status: string | null
   isolation_status: string | null
-  device_software: { [x: string]: unknown } | null
+  device_software: { [key: string]: unknown } | null
   cloned: boolean | null
   lockdown_status: string | null
   ipv4_addresses: string[] | null
-  health_service_details: { [x: string]: unknown }[] | null
+  health_service_details: { [key: string]: unknown }[] | null
   tamper_protection_enabled: boolean | null
   online: boolean | null
   sophos_id: string
@@ -2229,10 +2175,10 @@ type SophosDevice = {
   posture_provider_id: string
   hostname: string | null
 }
-type SophosDeviceResponse = { data?: SophosDevice | undefined }
-type DeletedGatewayTokensResponse = { data?: { deleted_count: number } | undefined }
+type SophosDeviceResponse = { data?: SophosDevice }
+type DeletedGatewayTokensResponse = { data?: { deleted_count: number } }
 type GatewayToken = { id: string; token: string }
-type GatewayTokenResponse = { data?: GatewayToken | undefined }
+type GatewayTokenResponse = { data?: GatewayToken }
 type IruDevice = {
   host_name: string | null
   gatekeeper_trusted_developers: boolean | null
@@ -2320,31 +2266,20 @@ type IruDevice = {
   device_name: string | null
   posture_provider_id: string
 }
-type IruDeviceResponse = { data?: IruDevice | undefined }
-type IntuneDeviceListResponse = {
-  data?: IntuneDevice[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
+type IruDeviceResponse = { data?: IruDevice }
+type IntuneDeviceListResponse = { data?: IntuneDevice[]; metadata?: PaginationMetadata }
 type PoolMember = { id: string; last_seen_at: string | null; name: string }
-type PoolMemberListResponse = {
-  data?: PoolMember[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type PoolMemberPatchRequest = {
-  pool_members: { add?: string[] | undefined; remove?: string[] | undefined }
-}
-type PoolMemberResponse = { data?: { device_ids?: string[] | undefined } | undefined }
+type PoolMemberListResponse = { data?: PoolMember[]; metadata?: PaginationMetadata }
+type PoolMemberPatchRequest = { pool_members: { add?: string[]; remove?: string[] } }
+type PoolMemberResponse = { data?: { device_ids?: string[] } }
 type PoolMemberPutRequest = { pool_members: { device_id: string }[] }
-type GitHubAuthProviderListResponse = {
-  data?: GitHubAuthProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type EntraDirectoryResponse = { data?: EntraDirectory | undefined }
-type SentinelOnePostureProviderResponse = { data?: SentinelOnePostureProvider | undefined }
+type GitHubAuthProviderListResponse = { data?: GitHubAuthProvider[]; metadata?: PaginationMetadata }
+type EntraDirectoryResponse = { data?: EntraDirectory }
+type SentinelOnePostureProviderResponse = { data?: SentinelOnePostureProvider }
 type SentinelOnePostureProviderUpdateRequest = {
-  sentinelone_posture_provider: { is_disabled?: boolean | undefined; name?: string | undefined }
+  sentinelone_posture_provider: { is_disabled?: boolean; name?: string }
 }
-type EmailOTPAuthProviderResponse = { data?: EmailOTPAuthProvider | undefined }
+type EmailOTPAuthProviderResponse = { data?: EmailOTPAuthProvider }
 type OktaDirectory = {
   account_id: string
   client_id: string
@@ -2360,35 +2295,32 @@ type OktaDirectory = {
   synced_at: string | null
   updated_at: string
 }
-type OktaDirectoryResponse = { data?: OktaDirectory | undefined }
-type IruDeviceListResponse = {
-  data?: IruDevice[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type GroupUpdateRequest = { group: { name?: string | undefined } }
+type OktaDirectoryResponse = { data?: OktaDirectory }
+type IruDeviceListResponse = { data?: IruDevice[]; metadata?: PaginationMetadata }
+type GroupUpdateRequest = { group: { name?: string } }
 type Subject = {
-  actor_email?: (string | null) | undefined
-  actor_id?: string | undefined
-  actor_name?: string | undefined
-  actor_type?: 'account_user' | 'account_admin_user' | 'service_account' | 'api_client' | undefined
-  attested_at?: string | undefined
-  attested_cert_fingerprint?: string | undefined
-  attested_cert_issuer?: string | undefined
-  attested_cert_serial?: string | undefined
-  attested_device_serial?: string | undefined
-  attested_device_uuid?: string | undefined
-  attested_mdm_device_id?: string | undefined
-  auth_provider_id?: (string | null) | undefined
-  ip?: (string | null) | undefined
-  ip_city?: (string | null) | undefined
-  ip_lat?: (number | null) | undefined
-  ip_lon?: (number | null) | undefined
-  ip_region?: (string | null) | undefined
-  user_agent?: (string | null) | undefined
+  actor_email?: string | null
+  actor_id?: string
+  actor_name?: string
+  actor_type?: 'account_user' | 'account_admin_user' | 'service_account' | 'api_client'
+  attested_at?: string
+  attested_cert_fingerprint?: string
+  attested_cert_issuer?: string
+  attested_cert_serial?: string
+  attested_device_serial?: string
+  attested_device_uuid?: string
+  attested_mdm_device_id?: string
+  auth_provider_id?: string | null
+  ip?: string | null
+  ip_city?: string | null
+  ip_lat?: number | null
+  ip_lon?: number | null
+  ip_region?: string | null
+  user_agent?: string | null
 } | null
 type ChangeLog = {
-  after: { [x: string]: unknown } | null
-  before: { [x: string]: unknown } | null
+  after: { [key: string]: unknown } | null
+  before: { [key: string]: unknown } | null
   log_id: string
   object: string
   operation: 'insert' | 'update' | 'delete'
@@ -2401,13 +2333,13 @@ type ClientSessionSubject = {
   actor_id: string
   actor_name: string
   actor_type: 'account_user' | 'account_admin_user' | 'service_account' | 'api_client'
-  attested_at?: string | undefined
-  attested_cert_fingerprint?: string | undefined
-  attested_cert_issuer?: string | undefined
-  attested_cert_serial?: string | undefined
-  attested_device_serial?: string | undefined
-  attested_device_uuid?: string | undefined
-  attested_mdm_device_id?: string | undefined
+  attested_at?: string
+  attested_cert_fingerprint?: string
+  attested_cert_issuer?: string
+  attested_cert_serial?: string
+  attested_device_serial?: string
+  attested_device_uuid?: string
+  attested_mdm_device_id?: string
   auth_provider_id: string | null
   device_id: string | null
   ip: string | null
@@ -2464,9 +2396,9 @@ type FlowLog = {
     | {
         dst_ip: string
         dst_port: number
-        path_activated_at?: (string | null) | undefined
-        src_ip?: (string | null) | undefined
-        src_port?: (number | null) | undefined
+        path_activated_at?: string | null
+        src_ip?: string | null
+        src_port?: number | null
       }[]
     | null
   resource_id: string
@@ -2493,7 +2425,7 @@ type APIRequestLog = {
   ip_lon: number | null
   ip_region: string | null
   log_id: string
-  mcp: { [x: string]: unknown } | null
+  mcp: { [key: string]: unknown } | null
   method: string
   path: string
   request_id: string
@@ -2502,37 +2434,12 @@ type APIRequestLog = {
   user_agent: string | null
 }
 type Log = ChangeLog | SessionLog | FlowLog | APIRequestLog
-type LogResponse = { data?: Log | undefined }
-type OIDCAuthProviderResponse = { data?: OIDCAuthProvider | undefined }
-type GatewaysResponse = { data?: Gateway[] | undefined; metadata?: PaginationMetadata | undefined }
-type GatewayCreate = { name?: string | undefined }
-type GatewayCreateRequest = {
-  gateway?: GatewayCreate | undefined
-  issue_token?: boolean | undefined
-}
-type GatewayProvisionResponse = {
-  data?:
-    | {
-        gateway_token_id: string | null
-        id: string
-        ipv4: string
-        ipv6: string
-        last_seen_at: string | null
-        last_seen_remote_ip: string | null
-        last_seen_remote_ip_location_city: string | null
-        last_seen_remote_ip_location_lat: number | null
-        last_seen_remote_ip_location_lon: number | null
-        last_seen_remote_ip_location_region: string | null
-        last_seen_user_agent: string | null
-        last_seen_version: string | null
-        name: string
-        online: boolean
-        public_key: string | null
-        rotated_at: string | null
-        token?: string | undefined
-      }
-    | undefined
-}
+type LogResponse = { data?: Log }
+type OIDCAuthProviderResponse = { data?: OIDCAuthProvider }
+type GatewaysResponse = { data?: Gateway[]; metadata?: PaginationMetadata }
+type GatewayCreate = { name?: string }
+type GatewayCreateRequest = { gateway?: GatewayCreate; issue_token?: boolean }
+type GatewayProvisionResponse = { data?: Gateway & { token?: string } }
 type DefenderDevice = {
   last_seen_at: string | null
   machine_tags: string[] | null
@@ -2566,62 +2473,51 @@ type DefenderDevice = {
   agent_version: string | null
   rbac_group_id: number | null
   version: string | null
-  ip_addresses: { [x: string]: unknown }[] | null
+  ip_addresses: { [key: string]: unknown }[] | null
   onboarding_status: string | null
   computer_dns_name: string | null
   first_seen_at: string | null
   posture_provider_id: string
 }
-type DefenderDeviceListResponse = {
-  data?: DefenderDevice[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type PolicyListResponse = { data?: Policy[] | undefined; metadata?: PaginationMetadata | undefined }
+type DefenderDeviceListResponse = { data?: DefenderDevice[]; metadata?: PaginationMetadata }
+type PolicyListResponse = { data?: Policy[]; metadata?: PaginationMetadata }
 type PolicyCreateParams = {
-  conditions?: PolicyCondition[] | undefined
-  description?: (string | null) | undefined
-  flow_log_uploads_enabled?: boolean | undefined
+  conditions?: PolicyCondition[]
+  description?: string | null
+  device_trust?: 'none' | 'organization'
+  flow_log_uploads_enabled?: boolean
   group_id: string
-  is_disabled?: boolean | undefined
-  postures?: PolicyPostureNode | null | undefined
-  require_attestation?: boolean | undefined
+  is_disabled?: boolean
+  postures?: (PolicyPostureNode | null) | null
+  require_attestation?: boolean
   resource_id: string
 }
 type PolicyCreateRequest = { policy: PolicyCreateParams }
-type LogsResponse = { data?: Log[] | undefined; metadata?: { [x: string]: unknown } | undefined }
-type SophosDeviceListResponse = {
-  data?: SophosDevice[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type ActorsResponse = { data?: Actor[] | undefined; metadata?: PaginationMetadata | undefined }
+type LogsResponse = { data?: Log[]; metadata?: { [key: string]: unknown } }
+type SophosDeviceListResponse = { data?: SophosDevice[]; metadata?: PaginationMetadata }
+type ActorsResponse = { data?: Actor[]; metadata?: PaginationMetadata }
 type ActorCreateRequest = {
   actor: {
-    allow_email_otp_sign_in?: boolean | undefined
-    email?: (string | null) | undefined
+    allow_email_otp_sign_in?: boolean
+    email?: string | null
     name: string
     type: 'account_user' | 'service_account'
   }
 }
-type OktaDirectoryListResponse = {
-  data?: OktaDirectory[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type SantaDeviceResponse = { data?: SantaDevice | undefined }
-type IruPostureProviderListResponse = {
-  data?: IruPostureProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
-}
-type OktaAuthProviderResponse = { data?: OktaAuthProvider | undefined }
-type DefenderDeviceResponse = { data?: DefenderDevice | undefined }
-type SophosPostureProviderResponse = { data?: SophosPostureProvider | undefined }
+type OktaDirectoryListResponse = { data?: OktaDirectory[]; metadata?: PaginationMetadata }
+type SantaDeviceResponse = { data?: SantaDevice }
+type IruPostureProviderListResponse = { data?: IruPostureProvider[]; metadata?: PaginationMetadata }
+type OktaAuthProviderResponse = { data?: OktaAuthProvider }
+type DefenderDeviceResponse = { data?: DefenderDevice }
+type SophosPostureProviderResponse = { data?: SophosPostureProvider }
 type SophosPostureProviderUpdateRequest = {
-  sophos_posture_provider: { is_disabled?: boolean | undefined; name?: string | undefined }
+  sophos_posture_provider: { is_disabled?: boolean; name?: string }
 }
 type DefenderPostureProviderListResponse = {
-  data?: DefenderPostureProvider[] | undefined
-  metadata?: PaginationMetadata | undefined
+  data?: DefenderPostureProvider[]
+  metadata?: PaginationMetadata
 }
-type GoogleAuthProviderResponse = { data?: GoogleAuthProvider | undefined }
+type GoogleAuthProviderResponse = { data?: GoogleAuthProvider }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -2630,11 +2526,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                directory_id?: string | undefined
-                entity_type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                directory_id?: string
+                entity_type?: string
               }
             }
             output: GroupListResponse
@@ -2644,11 +2540,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                directory_id?: string | undefined
-                entity_type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                directory_id?: string
+                entity_type?: string
               }
             }
             output: ProblemDetails
@@ -2658,11 +2554,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                directory_id?: string | undefined
-                entity_type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                directory_id?: string
+                entity_type?: string
               }
             }
             output: ProblemDetails
@@ -2672,11 +2568,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                directory_id?: string | undefined
-                entity_type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                directory_id?: string
+                entity_type?: string
               }
             }
             output: ProblemDetails
@@ -2686,11 +2582,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                directory_id?: string | undefined
-                entity_type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                directory_id?: string
+                entity_type?: string
               }
             }
             output: ProblemDetails
@@ -2740,7 +2636,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ExternalIdentityListResponse
             outputFormat: 'json'
@@ -2748,7 +2644,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -2756,7 +2652,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -2764,7 +2660,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -2772,7 +2668,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -2780,7 +2676,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -3117,31 +3013,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/santa_posture_providers': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: SantaPostureProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -3201,7 +3097,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'santa'
                   | 'sentinelone'
                   | 'sophos'
-                  | undefined
               }
             }
             output: PostureFieldListResponse
@@ -3219,7 +3114,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'santa'
                   | 'sentinelone'
                   | 'sophos'
-                  | undefined
               }
             }
             output: ProblemDetails
@@ -3237,7 +3131,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'santa'
                   | 'sentinelone'
                   | 'sophos'
-                  | undefined
               }
             }
             output: ProblemDetails
@@ -3255,7 +3148,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'santa'
                   | 'sentinelone'
                   | 'sophos'
-                  | undefined
               }
             }
             output: ProblemDetails
@@ -3273,7 +3165,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'santa'
                   | 'sentinelone'
                   | 'sophos'
-                  | undefined
               }
             }
             output: ProblemDetails
@@ -3285,61 +3176,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/oidc_auth_providers': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: OIDCAuthProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -3389,31 +3250,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sentinelone_posture_providers': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: SentinelOnePostureProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -3664,7 +3525,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ClientTokenListResponse
             outputFormat: 'json'
@@ -3672,7 +3533,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -3680,7 +3541,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -3688,7 +3549,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -3696,7 +3557,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -3704,7 +3565,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { actor_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -3835,61 +3696,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/email_otp_auth_providers': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: EmailOTPAuthProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -3899,61 +3730,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/entra_auth_providers': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: EntraAuthProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -4126,61 +3927,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sites': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: SiteListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -4390,61 +4161,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/google_auth_providers': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: GoogleAuthProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -4777,28 +4518,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
-    '/x509_auth_provider': {
-      $get:
-        | { input: {}; output: X509AuthProviderResponse; outputFormat: 'json'; status: 200 }
-        | { input: {}; output: ProblemDetails; outputFormat: 'json'; status: 400 }
-        | { input: {}; output: ProblemDetails; outputFormat: 'json'; status: 401 }
-        | { input: {}; output: ProblemDetails; outputFormat: 'json'; status: 403 }
-        | { input: {}; output: ProblemDetails; outputFormat: 'json'; status: 404 }
-        | { input: {}; output: ProblemDetails; outputFormat: 'json'; status: 429 }
-    }
-  } & {
     '/resources': {
       $get:
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                type?: string | undefined
-                site_id?: string | undefined
-                address?: string | undefined
-                ip_stack?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                type?: string
+                site_id?: string
+                address?: string
+                ip_stack?: string
               }
             }
             output: ResourceListResponse
@@ -4808,13 +4539,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                type?: string | undefined
-                site_id?: string | undefined
-                address?: string | undefined
-                ip_stack?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                type?: string
+                site_id?: string
+                address?: string
+                ip_stack?: string
               }
             }
             output: ProblemDetails
@@ -4824,13 +4555,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                type?: string | undefined
-                site_id?: string | undefined
-                address?: string | undefined
-                ip_stack?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                type?: string
+                site_id?: string
+                address?: string
+                ip_stack?: string
               }
             }
             output: ProblemDetails
@@ -4840,13 +4571,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                type?: string | undefined
-                site_id?: string | undefined
-                address?: string | undefined
-                ip_stack?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                type?: string
+                site_id?: string
+                address?: string
+                ip_stack?: string
               }
             }
             output: ProblemDetails
@@ -4856,13 +4587,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                type?: string | undefined
-                site_id?: string | undefined
-                address?: string | undefined
-                ip_stack?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                type?: string
+                site_id?: string
+                address?: string
+                ip_stack?: string
               }
             }
             output: ProblemDetails
@@ -4988,31 +4719,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sentinelone_devices': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: SentinelOneDeviceListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -5022,61 +4753,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/okta_auth_providers': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: OktaAuthProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -5126,31 +4827,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sophos_posture_providers': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: SophosPostureProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -5323,31 +5024,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/intune_posture_providers': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: IntunePostureProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -5358,7 +5059,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: MembershipListResponse
             outputFormat: 'json'
@@ -5366,7 +5067,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -5374,7 +5075,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -5382,7 +5083,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -5390,7 +5091,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -5398,7 +5099,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { group_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -5495,61 +5196,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/google_directories': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: GoogleDirectoryListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -5802,31 +5473,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/santa_devices': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: SantaDeviceListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -6039,61 +5710,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/entra_directories': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: EntraDirectoryListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -6145,15 +5786,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                firezone_id?: string | undefined
-                actor_id?: string | undefined
-                online?: boolean | undefined
-                last_seen_before?: string | undefined
-                last_seen_after?: string | undefined
-                client_type?: 'headless' | 'gui' | 'apple' | 'android' | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                firezone_id?: string
+                actor_id?: string
+                online?: string
+                last_seen_before?: string
+                last_seen_after?: string
+                client_type?: 'headless' | 'gui' | 'apple' | 'android'
               }
             }
             output: ClientsResponse
@@ -6163,15 +5804,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                firezone_id?: string | undefined
-                actor_id?: string | undefined
-                online?: boolean | undefined
-                last_seen_before?: string | undefined
-                last_seen_after?: string | undefined
-                client_type?: 'headless' | 'gui' | 'apple' | 'android' | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                firezone_id?: string
+                actor_id?: string
+                online?: string
+                last_seen_before?: string
+                last_seen_after?: string
+                client_type?: 'headless' | 'gui' | 'apple' | 'android'
               }
             }
             output: ProblemDetails
@@ -6181,15 +5822,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                firezone_id?: string | undefined
-                actor_id?: string | undefined
-                online?: boolean | undefined
-                last_seen_before?: string | undefined
-                last_seen_after?: string | undefined
-                client_type?: 'headless' | 'gui' | 'apple' | 'android' | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                firezone_id?: string
+                actor_id?: string
+                online?: string
+                last_seen_before?: string
+                last_seen_after?: string
+                client_type?: 'headless' | 'gui' | 'apple' | 'android'
               }
             }
             output: ProblemDetails
@@ -6199,15 +5840,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                firezone_id?: string | undefined
-                actor_id?: string | undefined
-                online?: boolean | undefined
-                last_seen_before?: string | undefined
-                last_seen_after?: string | undefined
-                client_type?: 'headless' | 'gui' | 'apple' | 'android' | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                firezone_id?: string
+                actor_id?: string
+                online?: string
+                last_seen_before?: string
+                last_seen_after?: string
+                client_type?: 'headless' | 'gui' | 'apple' | 'android'
               }
             }
             output: ProblemDetails
@@ -6217,15 +5858,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                firezone_id?: string | undefined
-                actor_id?: string | undefined
-                online?: boolean | undefined
-                last_seen_before?: string | undefined
-                last_seen_after?: string | undefined
-                client_type?: 'headless' | 'gui' | 'apple' | 'android' | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                firezone_id?: string
+                actor_id?: string
+                online?: string
+                last_seen_before?: string
+                last_seen_after?: string
+                client_type?: 'headless' | 'gui' | 'apple' | 'android'
               }
             }
             output: ProblemDetails
@@ -6403,31 +6044,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/intune_devices': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: IntuneDeviceListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -6438,7 +6079,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { resource_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: PoolMemberListResponse
             outputFormat: 'json'
@@ -6446,7 +6087,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { resource_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -6454,7 +6095,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { resource_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -6462,7 +6103,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { resource_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -6470,7 +6111,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { resource_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -6478,7 +6119,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { resource_id: string } } & {
-              query: { limit?: number | undefined; page_cursor?: string | undefined }
+              query: { limit?: unknown; page_cursor?: string }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -6575,61 +6216,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/github_auth_providers': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: GitHubAuthProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -6922,31 +6533,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/iru_devices': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: IruDeviceListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -7201,11 +6812,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                ipv4?: string | undefined
-                ipv6?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                ipv4?: string
+                ipv6?: string
               }
             }
             output: GatewaysResponse
@@ -7215,11 +6826,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                ipv4?: string | undefined
-                ipv6?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                ipv4?: string
+                ipv6?: string
               }
             }
             output: ProblemDetails
@@ -7229,11 +6840,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                ipv4?: string | undefined
-                ipv6?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                ipv4?: string
+                ipv6?: string
               }
             }
             output: ProblemDetails
@@ -7243,11 +6854,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                ipv4?: string | undefined
-                ipv6?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                ipv4?: string
+                ipv6?: string
               }
             }
             output: ProblemDetails
@@ -7257,11 +6868,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                ipv4?: string | undefined
-                ipv6?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                ipv4?: string
+                ipv6?: string
               }
             }
             output: ProblemDetails
@@ -7271,11 +6882,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                ipv4?: string | undefined
-                ipv6?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                ipv4?: string
+                ipv6?: string
               }
             }
             output: ProblemDetails
@@ -7330,31 +6941,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/defender_devices': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: DefenderDeviceListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -7366,10 +6977,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                group_id?: string | undefined
-                resource_id?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                group_id?: string
+                resource_id?: string
               }
             }
             output: PolicyListResponse
@@ -7379,10 +6990,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                group_id?: string | undefined
-                resource_id?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                group_id?: string
+                resource_id?: string
               }
             }
             output: ProblemDetails
@@ -7392,10 +7003,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                group_id?: string | undefined
-                resource_id?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                group_id?: string
+                resource_id?: string
               }
             }
             output: ProblemDetails
@@ -7405,10 +7016,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                group_id?: string | undefined
-                resource_id?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                group_id?: string
+                resource_id?: string
               }
             }
             output: ProblemDetails
@@ -7418,10 +7029,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                group_id?: string | undefined
-                resource_id?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                group_id?: string
+                resource_id?: string
               }
             }
             output: ProblemDetails
@@ -7479,12 +7090,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 type: string
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                begin?: string | undefined
-                end?: string | undefined
-                actor_id?: string | undefined
-                actor_email?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                begin?: string
+                end?: string
+                actor_id?: string
+                actor_email?: string
               }
             }
             output: LogsResponse
@@ -7495,12 +7106,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 type: string
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                begin?: string | undefined
-                end?: string | undefined
-                actor_id?: string | undefined
-                actor_email?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                begin?: string
+                end?: string
+                actor_id?: string
+                actor_email?: string
               }
             }
             output: ProblemDetails
@@ -7511,12 +7122,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 type: string
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                begin?: string | undefined
-                end?: string | undefined
-                actor_id?: string | undefined
-                actor_email?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                begin?: string
+                end?: string
+                actor_id?: string
+                actor_email?: string
               }
             }
             output: ProblemDetails
@@ -7527,12 +7138,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 type: string
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                begin?: string | undefined
-                end?: string | undefined
-                actor_id?: string | undefined
-                actor_email?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                begin?: string
+                end?: string
+                actor_id?: string
+                actor_email?: string
               }
             }
             output: ProblemDetails
@@ -7543,12 +7154,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 type: string
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                begin?: string | undefined
-                end?: string | undefined
-                actor_id?: string | undefined
-                actor_email?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                begin?: string
+                end?: string
+                actor_id?: string
+                actor_email?: string
               }
             }
             output: ProblemDetails
@@ -7560,31 +7171,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sophos_devices': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: SophosDeviceListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -7596,11 +7207,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                email?: string | undefined
-                type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                email?: string
+                type?: string
               }
             }
             output: ActorsResponse
@@ -7610,11 +7221,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                email?: string | undefined
-                type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                email?: string
+                type?: string
               }
             }
             output: ProblemDetails
@@ -7624,11 +7235,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                email?: string | undefined
-                type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                email?: string
+                type?: string
               }
             }
             output: ProblemDetails
@@ -7638,11 +7249,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                email?: string | undefined
-                type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                email?: string
+                type?: string
               }
             }
             output: ProblemDetails
@@ -7652,11 +7263,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-                email?: string | undefined
-                type?: string | undefined
+                limit?: unknown
+                page_cursor?: string
+                name?: string
+                email?: string
+                type?: string
               }
             }
             output: ProblemDetails
@@ -7705,61 +7316,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/okta_directories': {
       $get:
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: OktaDirectoryListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: {
-              query: {
-                limit?: number | undefined
-                page_cursor?: string | undefined
-                name?: string | undefined
-              }
-            }
+            input: { query: { limit?: unknown; page_cursor?: string; name?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -7809,31 +7390,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/iru_posture_providers': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: IruPostureProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429
@@ -8172,31 +7753,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/defender_posture_providers': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: DefenderPostureProviderListResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { limit?: number | undefined; page_cursor?: string | undefined } }
+            input: { query: { limit?: unknown; page_cursor?: string } }
             output: ProblemDetails
             outputFormat: 'json'
             status: 429

@@ -1148,6 +1148,27 @@ type RepositoryType = {
   website?: string
 }
 
+const APIErrorSchema = z
+  .object({
+    message: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Message contains the error description', 'x-go-name': 'Message' }),
+    url: z
+      .url()
+      .exactOptional()
+      .openapi({
+        description: 'URL contains the documentation URL for this error',
+        'x-go-name': 'URL',
+      }),
+  })
+  .openapi({
+    description: 'APIError is an api error with a message',
+    'x-go-package': 'gitea.dev/modules/structs',
+    required: [],
+  })
+  .openapi('APIError')
+
 const AccessTokenSchema = z
   .object({
     created_at: z.iso
@@ -2107,6 +2128,31 @@ const AddTimeOptionSchema = z
   })
   .openapi('AddTimeOption')
 
+const AddToMergeQueueOptionSchema = z
+  .object({
+    head_commit_id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Only add the pull request if its head is still this commit',
+        'x-go-name': 'HeadCommitID',
+      }),
+    jump: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Put the pull request at the front of the queue, even if already queued, requires repository admin',
+        'x-go-name': 'Jump',
+      }),
+  })
+  .openapi({
+    description: 'AddToMergeQueueOption options for adding a pull request to the merge queue',
+    'x-go-package': 'gitea.dev/modules/structs',
+    required: [],
+  })
+  .openapi('AddToMergeQueueOption')
+
 const AnnotatedTagObjectSchema = z
   .object({
     sha: z
@@ -2381,6 +2427,7 @@ const PayloadCommitSchema = z
       .datetime({ offset: true })
       .exactOptional()
       .openapi({ description: 'The timestamp when the commit was made', 'x-go-name': 'Timestamp' }),
+    tree_id: z.string().exactOptional().openapi({ 'x-go-name': 'TreeID' }),
     url: z
       .url()
       .exactOptional()
@@ -2468,6 +2515,117 @@ const BranchSchema = z
     required: [],
   })
   .openapi('Branch')
+
+const MergeQueueGroupingStrategySchema = z
+  .enum(['ALLGREEN', 'HEADGREEN'])
+  .openapi('MergeQueueGroupingStrategy')
+
+const MergeQueueMergeMethodSchema = z
+  .enum(['merge', 'rebase', 'rebase-merge', 'squash'])
+  .openapi('MergeQueueMergeMethod')
+
+const BranchProtectionMergeQueueSchema = z
+  .object({
+    check_response_timeout_minutes: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Minutes after which required checks that did not report count as failed',
+        'x-go-name': 'CheckResponseTimeoutMinutes',
+      }),
+    grouping_strategy: MergeQueueGroupingStrategySchema.exactOptional().openapi({
+      description:
+        'ALLGREEN requires every entry to pass, HEADGREEN only the last entry of a group',
+    }),
+    max_entries_to_build: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description:
+          'Maximum number of queue entries built and tested at the same time, 0 pauses new builds',
+        'x-go-name': 'MaxEntriesToBuild',
+      }),
+    max_entries_to_merge: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Maximum number of pull requests merged together',
+        'x-go-name': 'MaxEntriesToMerge',
+      }),
+    merge_method: MergeQueueMergeMethodSchema.exactOptional().openapi({
+      description: 'merge, rebase, rebase-merge or squash',
+    }),
+    min_entries_to_merge: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Minimum number of pull requests merged together',
+        'x-go-name': 'MinEntriesToMerge',
+      }),
+    min_entries_to_merge_wait_minutes: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Minutes to wait for the minimum group size before merging anyway',
+        'x-go-name': 'MinEntriesToMergeWaitMinutes',
+      }),
+  })
+  .openapi({
+    description: 'BranchProtectionMergeQueue holds the merge queue settings of a branch protection',
+    'x-go-package': 'gitea.dev/modules/structs',
+    required: [],
+  })
+  .openapi('BranchProtectionMergeQueue')
 
 const BranchProtectionSchema = z
   .object({
@@ -2571,6 +2729,7 @@ const BranchProtectionSchema = z
       .boolean()
       .exactOptional()
       .openapi({ 'x-go-name': 'IgnoreStaleApprovals' }),
+    merge_queue: BranchProtectionMergeQueueSchema.exactOptional(),
     merge_whitelist_teams: z
       .array(z.string())
       .exactOptional()
@@ -2612,6 +2771,7 @@ const BranchProtectionSchema = z
       .array(z.string())
       .exactOptional()
       .openapi({ 'x-go-name': 'PushWhitelistUsernames' }),
+    require_merge_queue: z.boolean().exactOptional().openapi({ 'x-go-name': 'RequireMergeQueue' }),
     require_signed_commits: z
       .boolean()
       .exactOptional()
@@ -2654,6 +2814,110 @@ const BranchProtectionSchema = z
     required: [],
   })
   .openapi('BranchProtection')
+
+const BranchProtectionMergeQueueOptionSchema = z
+  .object({
+    check_response_timeout_minutes: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Minutes after which required checks that did not report count as failed',
+        'x-go-name': 'CheckResponseTimeoutMinutes',
+      }),
+    grouping_strategy: MergeQueueGroupingStrategySchema.exactOptional().openapi({
+      description:
+        'ALLGREEN requires every entry to pass, HEADGREEN only the last entry of a group',
+    }),
+    max_entries_to_build: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description:
+          'Maximum number of queue entries built and tested at the same time, 0 pauses new builds',
+        'x-go-name': 'MaxEntriesToBuild',
+      }),
+    max_entries_to_merge: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Maximum number of pull requests merged together',
+        'x-go-name': 'MaxEntriesToMerge',
+      }),
+    merge_method: MergeQueueMergeMethodSchema.exactOptional().openapi({
+      description: 'merge, rebase, rebase-merge or squash',
+    }),
+    min_entries_to_merge: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Minimum number of pull requests merged together',
+        'x-go-name': 'MinEntriesToMerge',
+      }),
+    min_entries_to_merge_wait_minutes: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Minutes to wait for the minimum group size before merging anyway',
+        'x-go-name': 'MinEntriesToMergeWaitMinutes',
+      }),
+  })
+  .openapi({
+    description:
+      'BranchProtectionMergeQueueOption sets merge queue settings of a branch protection, unset fields are kept',
+    'x-go-package': 'gitea.dev/modules/structs',
+    required: [],
+  })
+  .openapi('BranchProtectionMergeQueueOption')
 
 const ChangeFileOperationSchema = z
   .object({
@@ -3175,6 +3439,7 @@ const CommitSchema = z
 const CompareSchema = z
   .object({
     commits: z.array(CommitSchema).exactOptional().openapi({ 'x-go-name': 'Commits' }),
+    merge_base_commit: CommitSchema.exactOptional(),
     total_commits: z
       .preprocess(
         (val) =>
@@ -3535,6 +3800,7 @@ const CreateBranchProtectionOptionSchema = z
       .boolean()
       .exactOptional()
       .openapi({ 'x-go-name': 'IgnoreStaleApprovals' }),
+    merge_queue: BranchProtectionMergeQueueOptionSchema.exactOptional(),
     merge_whitelist_teams: z
       .array(z.string())
       .exactOptional()
@@ -3571,6 +3837,7 @@ const CreateBranchProtectionOptionSchema = z
       .array(z.string())
       .exactOptional()
       .openapi({ 'x-go-name': 'PushWhitelistUsernames' }),
+    require_merge_queue: z.boolean().exactOptional().openapi({ 'x-go-name': 'RequireMergeQueue' }),
     require_signed_commits: z
       .boolean()
       .exactOptional()
@@ -3988,6 +4255,14 @@ const CreateOAuth2ApplicationOptionsSchema = z
       .openapi({
         description: 'Whether the client is confidential',
         'x-go-name': 'ConfidentialClient',
+      }),
+    enable_device_flow: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether the client may use the device authorization flow (RFC 8628). Only public clients can.',
+        'x-go-name': 'EnableDeviceFlow',
       }),
     name: z
       .string()
@@ -5280,6 +5555,7 @@ const EditBranchProtectionOptionSchema = z
       .boolean()
       .exactOptional()
       .openapi({ 'x-go-name': 'IgnoreStaleApprovals' }),
+    merge_queue: BranchProtectionMergeQueueOptionSchema.exactOptional(),
     merge_whitelist_teams: z
       .array(z.string())
       .exactOptional()
@@ -5316,6 +5592,7 @@ const EditBranchProtectionOptionSchema = z
       .array(z.string())
       .exactOptional()
       .openapi({ 'x-go-name': 'PushWhitelistUsernames' }),
+    require_merge_queue: z.boolean().exactOptional().openapi({ 'x-go-name': 'RequireMergeQueue' }),
     require_signed_commits: z
       .boolean()
       .exactOptional()
@@ -8175,7 +8452,11 @@ const MergePullRequestOptionSchema = z
     merge_when_checks_succeed: z
       .boolean()
       .exactOptional()
-      .openapi({ 'x-go-name': 'MergeWhenChecksSucceed' }),
+      .openapi({
+        description:
+          'Merge once branch protection requirements like required status checks and approvals are met. Other checks are not awaited.',
+        'x-go-name': 'MergeWhenChecksSucceed',
+      }),
   })
   .openapi({
     description: 'MergePullRequestForm form for merging Pull Request',
@@ -8184,6 +8465,96 @@ const MergePullRequestOptionSchema = z
     'x-go-package': 'gitea.dev/services/forms',
   })
   .openapi('MergePullRequestOption')
+
+const MergeQueueEntrySchema = z
+  .object({
+    base_branch: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Branch the pull request merges into', 'x-go-name': 'BaseBranch' }),
+    enqueued_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ 'x-go-name': 'EnqueuedAt' }),
+    enqueuer: UserSchema.exactOptional(),
+    head_sha: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Head commit of the pull request when it was added',
+        'x-go-name': 'HeadSHA',
+      }),
+    jump: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether the pull request jumped to the front of the queue',
+        'x-go-name': 'Jump',
+      }),
+    merge_group_head_ref: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Ref of the queue commit, empty until it is built',
+        'x-go-name': 'MergeGroupHeadRef',
+      }),
+    merge_group_head_sha: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Queue commit testing the pull request, empty until it is built',
+        'x-go-name': 'MergeGroupHeadSHA',
+      }),
+    position: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Position in the queue, starting at 1',
+        'x-go-name': 'Position',
+      }),
+    pull_request_index: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Index of the pull request',
+        'x-go-name': 'PullRequestIndex',
+      }),
+    state: z
+      .enum(['queued', 'awaiting_checks', 'mergeable', 'unmergeable'])
+      .exactOptional()
+      .openapi({
+        description: 'queued, awaiting_checks, mergeable or unmergeable',
+        'x-go-enum-desc':
+          'queued MergeQueueStateQueued\nawaiting_checks MergeQueueStateAwaitingChecks\nmergeable MergeQueueStateMergeable\nunmergeable MergeQueueStateUnmergeable',
+        'x-go-name': 'State',
+      }),
+  })
+  .openapi({
+    description: 'MergeQueueEntry is a pull request waiting in a merge queue',
+    'x-go-package': 'gitea.dev/modules/structs',
+    required: [],
+  })
+  .openapi('MergeQueueEntry')
 
 const MergeUpstreamRequestSchema = z
   .object({
@@ -8547,6 +8918,13 @@ const OAuth2ApplicationSchema = z
       .openapi({
         description: 'The timestamp when the application was created',
         'x-go-name': 'Created',
+      }),
+    enable_device_flow: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: 'Whether the client may use the device authorization flow (RFC 8628)',
+        'x-go-name': 'EnableDeviceFlow',
       }),
     id: z
       .preprocess(
@@ -10448,6 +10826,16 @@ const UpdateFileOptionsSchema = z
   })
   .openapi('UpdateFileOptions')
 
+const UpdatePullReviewOptionsSchema = z
+  .object({ body: z.string().openapi({ 'x-go-name': 'Body' }) })
+  .openapi({
+    description:
+      'UpdatePullReviewOptions are options to update the body of a submitted pull request review',
+    required: ['body'],
+    'x-go-package': 'gitea.dev/modules/structs',
+  })
+  .openapi('UpdatePullReviewOptions')
+
 const UpdateRepoAvatarOptionSchema = z
   .object({
     image: z
@@ -11257,6 +11645,16 @@ const MarkupRenderResponse = {
   content: { 'application/json': { schema: z.string() } },
 }
 
+const MergeQueueEntryResponse = {
+  description: 'MergeQueueEntry',
+  content: { 'application/json': { schema: MergeQueueEntrySchema } },
+}
+
+const MergeQueueEntryListResponse = {
+  description: 'MergeQueueEntryList',
+  content: { 'application/json': { schema: z.array(MergeQueueEntrySchema) } },
+}
+
 const MergeUpstreamResponseResponse = {
   description: '',
   content: { 'application/json': { schema: MergeUpstreamResponseSchema } },
@@ -11638,16 +12036,7 @@ const EmptyResponse = { description: 'APIEmpty is an empty response' }
 
 const ErrorResponse = {
   description: 'APIError is error format response',
-  headers: z.object({
-    message: z
-      .string()
-      .exactOptional()
-      .openapi({ param: { required: false } }),
-    url: z
-      .string()
-      .exactOptional()
-      .openapi({ param: { required: false } }),
-  }),
+  content: { 'application/json': { schema: APIErrorSchema } },
 }
 
 const StringResponse = {
@@ -11657,7 +12046,7 @@ const StringResponse = {
 
 const AccessTokenSecurityScheme = {
   description:
-    'This authentication option is deprecated for removal in Gitea 1.23. Please use AuthorizationHeaderToken instead.',
+    'This authentication option is deprecated and disabled by default. Set DISABLE_QUERY_AUTH_TOKEN=false temporarily to restore it. Please use AuthorizationHeaderToken instead.',
   in: 'query',
   name: 'access_token',
   type: 'apiKey',
@@ -11696,7 +12085,7 @@ const TOTPHeaderSecurityScheme = {
 
 const TokenSecurityScheme = {
   description:
-    'This authentication option is deprecated for removal in Gitea 1.23. Please use AuthorizationHeaderToken instead.',
+    'This authentication option is deprecated and disabled by default. Set DISABLE_QUERY_AUTH_TOKEN=false temporarily to restore it. Please use AuthorizationHeaderToken instead.',
   in: 'query',
   name: 'token',
   type: 'apiKey',
@@ -12012,6 +12401,166 @@ export const getAdminActionsRunsRoute = createRoute({
     }),
   },
   responses: { 200: WorkflowRunsListResponse, default: ErrorResponse },
+})
+
+export const getAdminActionsVariablesRoute = createRoute({
+  method: 'get',
+  path: '/admin/actions/variables',
+  tags: ['admin'],
+  summary: 'Get the instance-level variables list',
+  operationId: 'getAdminVariablesList',
+  request: {
+    query: z.object({
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'page number of results to return (1-based)',
+            in: 'query',
+            name: 'page',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'page size of results',
+            in: 'query',
+            name: 'limit',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: { 200: VariableListResponse, default: ErrorResponse },
+})
+
+export const getAdminActionsVariablesVariablenameRoute = createRoute({
+  method: 'get',
+  path: '/admin/actions/variables/{variablename}',
+  tags: ['admin'],
+  summary: 'Get an instance-level variable',
+  operationId: 'getAdminVariable',
+  request: {
+    params: z.object({
+      variablename: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the variable',
+            in: 'path',
+            name: 'variablename',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: { 200: ActionVariableResponse, default: ErrorResponse },
+})
+
+export const putAdminActionsVariablesVariablenameRoute = createRoute({
+  method: 'put',
+  path: '/admin/actions/variables/{variablename}',
+  tags: ['admin'],
+  summary: 'Update an instance-level variable',
+  operationId: 'updateAdminVariable',
+  request: {
+    params: z.object({
+      variablename: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the variable',
+            in: 'path',
+            name: 'variablename',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: UpdateVariableOptionSchema } } },
+  },
+  responses: {
+    204: { description: 'response when updating an instance-level variable' },
+    default: ErrorResponse,
+  },
+})
+
+export const postAdminActionsVariablesVariablenameRoute = createRoute({
+  method: 'post',
+  path: '/admin/actions/variables/{variablename}',
+  tags: ['admin'],
+  summary: 'Create an instance-level variable',
+  operationId: 'createAdminVariable',
+  request: {
+    params: z.object({
+      variablename: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the variable',
+            in: 'path',
+            name: 'variablename',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: CreateVariableOptionSchema } } },
+  },
+  responses: {
+    201: { description: 'successfully created the instance-level variable' },
+    default: ErrorResponse,
+  },
+})
+
+export const deleteAdminActionsVariablesVariablenameRoute = createRoute({
+  method: 'delete',
+  path: '/admin/actions/variables/{variablename}',
+  tags: ['admin'],
+  summary: 'Delete an instance-level variable',
+  operationId: 'deleteAdminVariable',
+  request: {
+    params: z.object({
+      variablename: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the variable',
+            in: 'path',
+            name: 'variablename',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'response when deleting an instance-level variable' },
+    default: ErrorResponse,
+  },
 })
 
 export const getAdminCronRoute = createRoute({
@@ -20983,7 +21532,17 @@ export const getReposOwnerRepoArchiveArchiveRoute = createRoute({
         }),
     }),
   },
-  responses: { 200: { description: 'success' }, default: ErrorResponse },
+  responses: {
+    200: {
+      description: 'success',
+      content: {
+        'application/octet-stream': {
+          schema: z.file().openapi({ type: 'string', format: 'binary' }),
+        },
+      },
+    },
+    default: ErrorResponse,
+  },
 })
 
 export const getReposOwnerRepoAssigneesRoute = createRoute({
@@ -22564,7 +23123,7 @@ export const getReposOwnerRepoCompareBaseheadRoute = createRoute({
         .openapi({
           param: {
             description:
-              "include a list of affected files for every commit (disable for speedup, default 'true')",
+              "include a list of affected files for every commit in `commits` (disable for speedup, default 'true')",
             in: 'query',
             name: 'files',
             schema: { type: 'boolean' },
@@ -29252,6 +29811,140 @@ export const getReposOwnerRepoMediaFilepathRoute = createRoute({
   },
 })
 
+export const getReposOwnerRepoMergeQueueBranchRoute = createRoute({
+  method: 'get',
+  path: '/repos/{owner}/{repo}/merge-queue/{branch}',
+  tags: ['repository'],
+  summary: 'List the merge queue of a branch in merge order',
+  operationId: 'repoListMergeQueue',
+  request: {
+    params: z.object({
+      owner: z
+        .string()
+        .openapi({
+          param: {
+            description: 'owner of the repo',
+            in: 'path',
+            name: 'owner',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      repo: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the repo',
+            in: 'path',
+            name: 'repo',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      branch: z
+        .string()
+        .openapi({
+          param: {
+            description: 'base branch of the queue',
+            in: 'path',
+            name: 'branch',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'page number of results to return (1-based)',
+            in: 'query',
+            name: 'page',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'page size of results',
+            in: 'query',
+            name: 'limit',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: { 200: MergeQueueEntryListResponse, default: ErrorResponse },
+})
+
+export const deleteReposOwnerRepoMergeQueueBranchRoute = createRoute({
+  method: 'delete',
+  path: '/repos/{owner}/{repo}/merge-queue/{branch}',
+  tags: ['repository'],
+  summary: 'Remove all pull requests from the merge queue of a branch',
+  operationId: 'repoClearMergeQueue',
+  request: {
+    params: z.object({
+      owner: z
+        .string()
+        .openapi({
+          param: {
+            description: 'owner of the repo',
+            in: 'path',
+            name: 'owner',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      repo: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the repo',
+            in: 'path',
+            name: 'repo',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      branch: z
+        .string()
+        .openapi({
+          param: {
+            description: 'base branch of the queue',
+            in: 'path',
+            name: 'branch',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: { 204: EmptyResponse, default: ErrorResponse },
+})
+
 export const postReposOwnerRepoMergeUpstreamRoute = createRoute({
   method: 'post',
   path: '/repos/{owner}/{repo}/merge-upstream',
@@ -32433,6 +33126,163 @@ export const deleteReposOwnerRepoPullsIndexMergeRoute = createRoute({
   responses: { 204: EmptyResponse, default: ErrorResponse },
 })
 
+export const getReposOwnerRepoPullsIndexMergeQueueRoute = createRoute({
+  method: 'get',
+  path: '/repos/{owner}/{repo}/pulls/{index}/merge-queue',
+  tags: ['repository'],
+  summary: 'Get the merge queue entry of a pull request',
+  operationId: 'repoGetPullRequestMergeQueueEntry',
+  request: {
+    params: z.object({
+      owner: z
+        .string()
+        .openapi({
+          param: {
+            description: 'owner of the repo',
+            in: 'path',
+            name: 'owner',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      repo: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the repo',
+            in: 'path',
+            name: 'repo',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      index: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            description: 'index of the pull request',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { format: 'int64', type: 'integer' },
+          },
+        }),
+    }),
+  },
+  responses: { 200: MergeQueueEntryResponse, default: ErrorResponse },
+})
+
+export const postReposOwnerRepoPullsIndexMergeQueueRoute = createRoute({
+  method: 'post',
+  path: '/repos/{owner}/{repo}/pulls/{index}/merge-queue',
+  tags: ['repository'],
+  summary: 'Add a pull request to the merge queue of its base branch',
+  operationId: 'repoAddPullRequestToMergeQueue',
+  request: {
+    params: z.object({
+      owner: z
+        .string()
+        .openapi({
+          param: {
+            description: 'owner of the repo',
+            in: 'path',
+            name: 'owner',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      repo: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the repo',
+            in: 'path',
+            name: 'repo',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      index: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            description: 'index of the pull request',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { format: 'int64', type: 'integer' },
+          },
+        }),
+    }),
+    body: { content: { 'application/json': { schema: AddToMergeQueueOptionSchema } } },
+  },
+  responses: { 200: MergeQueueEntryResponse, 201: MergeQueueEntryResponse, default: ErrorResponse },
+})
+
+export const deleteReposOwnerRepoPullsIndexMergeQueueRoute = createRoute({
+  method: 'delete',
+  path: '/repos/{owner}/{repo}/pulls/{index}/merge-queue',
+  tags: ['repository'],
+  summary: 'Remove a pull request from the merge queue',
+  operationId: 'repoRemovePullRequestFromMergeQueue',
+  request: {
+    params: z.object({
+      owner: z
+        .string()
+        .openapi({
+          param: {
+            description: 'owner of the repo',
+            in: 'path',
+            name: 'owner',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      repo: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the repo',
+            in: 'path',
+            name: 'repo',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      index: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            description: 'index of the pull request',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { format: 'int64', type: 'integer' },
+          },
+        }),
+    }),
+  },
+  responses: { 204: EmptyResponse, default: ErrorResponse },
+})
+
 export const postReposOwnerRepoPullsIndexRequestedReviewersRoute = createRoute({
   method: 'post',
   path: '/repos/{owner}/{repo}/pulls/{index}/requested_reviewers',
@@ -32760,6 +33610,79 @@ export const getReposOwnerRepoPullsIndexReviewsIdRoute = createRoute({
           },
         }),
     }),
+  },
+  responses: { 200: PullReviewResponse, default: ErrorResponse },
+})
+
+export const putReposOwnerRepoPullsIndexReviewsIdRoute = createRoute({
+  method: 'put',
+  path: '/repos/{owner}/{repo}/pulls/{index}/reviews/{id}',
+  tags: ['repository'],
+  summary: 'Update the body of a submitted review',
+  operationId: 'repoUpdatePullReview',
+  request: {
+    params: z.object({
+      owner: z
+        .string()
+        .openapi({
+          param: {
+            description: 'owner of the repo',
+            in: 'path',
+            name: 'owner',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      repo: z
+        .string()
+        .openapi({
+          param: {
+            description: 'name of the repo',
+            in: 'path',
+            name: 'repo',
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+      index: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            description: 'index of the pull request',
+            in: 'path',
+            name: 'index',
+            required: true,
+            schema: { format: 'int64', type: 'integer' },
+          },
+        }),
+      id: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .openapi({
+          param: {
+            description: 'id of the review',
+            in: 'path',
+            name: 'id',
+            required: true,
+            schema: { format: 'int64', type: 'integer' },
+          },
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: UpdatePullReviewOptionsSchema } },
+      required: true,
+    },
   },
   responses: { 200: PullReviewResponse, default: ErrorResponse },
 })

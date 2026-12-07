@@ -582,6 +582,47 @@ const FieldSchema = z
   })
   .openapi('Field')
 
+const FrameContinuationSchema = z
+  .object({
+    fields: z
+      .array(
+        z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({ type: 'integer', format: 'int64' }),
+      )
+      .exactOptional()
+      .openapi({
+        description:
+          'Fields has one entry for each field of the frame that continues. The entry is the index of the\nsame field in the earlier frame, or -1 for a new field. Each field of the earlier frame must have\nexactly one entry.',
+      }),
+    fillValue: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description:
+          'FillValue is the value of the new fields in the rows of the earlier frame. When it is nil, these\nrows keep the zero value of the field type, which is null for a nullable field. LongToWide gives\nthe same values to the earlier rows of a series that starts late.',
+      }),
+    frameId: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'FrameID is the frame ID of the earlier frame, in the same refId.' }),
+  })
+  .openapi({
+    description:
+      'A later chunk of a frame in a chunked response has only data, so a producer cannot add fields to a\nframe that it already sent. When a wide time series gets a new series after its first chunk, the\nproducer starts a new frame with all the fields, and sets FrameMeta.Continues on its first chunk.\nA receiver that builds the full response joins the two frames with JoinContinuation, so that the\nresponse has the frame that one conversion of all rows gives. A frame can be continued only once,\nand its frame ID takes no more chunks after that.',
+    title: 'Experimental: FrameContinuation is the value of FrameMeta.Continues.',
+    required: [],
+  })
+  .openapi('FrameContinuation')
+
 const DataTopicSchema = z
   .string()
   .openapi({ title: 'DataTopic is used to identify which topic the frame should be assigned to.' })
@@ -753,7 +794,8 @@ const FrameTypeVersionSchema = z
 
 type FrameMetaType = {
   channel?: string
-  custom?: unknown
+  continues?: z.infer<typeof FrameContinuationSchema>
+  custom?: any
   dataTopic?: z.infer<typeof DataTopicSchema>
   executedQueryString?: string
   notices?: z.infer<typeof NoticeSchema>[]
@@ -776,6 +818,7 @@ const FrameMetaSchema: z.ZodType<FrameMetaType> = z
         description:
           'Channel is the path to a stream in grafana live that has real-time updates for this data.',
       }),
+    continues: FrameContinuationSchema.exactOptional(),
     custom: z.any().exactOptional().openapi({ description: 'Custom datasource specific values.' }),
     dataTopic: DataTopicSchema.exactOptional(),
     executedQueryString: z
@@ -13050,20 +13093,9 @@ export const deleteAdminUsersUserIdRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },
@@ -13089,20 +13121,9 @@ export const getAdminUsersUserIdAuthTokensRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },
@@ -13126,20 +13147,9 @@ export const postAdminUsersUserIdDisableRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },
@@ -13164,20 +13174,9 @@ export const postAdminUsersUserIdEnableRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },
@@ -13203,20 +13202,9 @@ export const postAdminUsersUserIdLogoutRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },
@@ -13242,20 +13230,9 @@ export const putAdminUsersUserIdPasswordRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
     body: {
@@ -13284,20 +13261,9 @@ export const putAdminUsersUserIdPermissionsRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
     body: {
@@ -13407,20 +13373,9 @@ export const postAdminUsersUserIdRevokeAuthTokenRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
     body: { content: { 'application/json': { schema: RevokeAuthTokenCmdSchema } }, required: true },
@@ -17330,6 +17285,36 @@ export const getOrgUsersRoute = createRoute({
   operationId: 'getOrgUsersForCurrentOrg',
   request: {
     query: z.object({
+      userUid: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Filter by the exact user UID within the current organization.',
+            in: 'query',
+            name: 'userUid',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      userId: z
+        .preprocess((val) => {
+          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+            return val
+          if (/^-?\d+$/.test(val)) return BigInt(val)
+          const num = Number(val)
+          return Number.isSafeInteger(num) ? BigInt(num) : val
+        }, z.int64())
+        .exactOptional()
+        .openapi({
+          param: {
+            description: 'Filter by the exact numerical user ID within the current organization.',
+            in: 'query',
+            name: 'userId',
+            schema: { format: 'int64', type: 'integer' },
+            required: false,
+          },
+        }),
       query: z
         .string()
         .exactOptional()
@@ -17993,20 +17978,9 @@ export const deleteOrgsOrgIdUsersUserIdRoute = createRoute({
           },
         }),
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },
@@ -18046,20 +18020,9 @@ export const patchOrgsOrgIdUsersUserIdRoute = createRoute({
           },
         }),
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
     body: {
@@ -20950,20 +20913,9 @@ export const getUsersUserIdRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },
@@ -20986,20 +20938,9 @@ export const putUsersUserIdRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
     body: {
@@ -21028,20 +20969,9 @@ export const getUsersUserIdOrgsRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },
@@ -21064,20 +20994,9 @@ export const getUsersUserIdTeamsRoute = createRoute({
   request: {
     params: z.object({
       user_id: z
-        .preprocess((val) => {
-          if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-            return val
-          if (/^-?\d+$/.test(val)) return BigInt(val)
-          const num = Number(val)
-          return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        .string()
         .openapi({
-          param: {
-            in: 'path',
-            name: 'user_id',
-            required: true,
-            schema: { format: 'int64', type: 'integer' },
-          },
+          param: { in: 'path', name: 'user_id', required: true, schema: { type: 'string' } },
         }),
     }),
   },

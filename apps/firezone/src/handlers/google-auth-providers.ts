@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getGoogleAuthProvidersIdRoute, getGoogleAuthProvidersRoute } from '../routes'
+import type { getGoogleAuthProvidersRoute, getGoogleAuthProvidersIdRoute } from '../routes'
 
 export const getGoogleAuthProvidersRouteHandler: RouteHandler<
   typeof getGoogleAuthProvidersRoute

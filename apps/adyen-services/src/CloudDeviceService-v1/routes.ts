@@ -4,20 +4,19 @@ const ConnectedDevicesResponseSchema = z
   .object({
     uniqueDeviceIds: z
       .array(z.string())
-      .exactOptional()
       .openapi({
         description:
           'A list of the unique IDs of the devices that have an active cloud connection. \nThe IDs are payment terminal IDs in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or SDK installation IDs as used in Mobile solutions. ',
       }),
   })
-  .openapi({ required: [] })
+  .openapi({ required: ['uniqueDeviceIds'] })
   .openapi('ConnectedDevicesResponse')
 
 const InvalidFieldSchema = z
   .object({
+    message: z.string().openapi({ description: 'Description of the validation error.' }),
     name: z.string().openapi({ description: 'The field that has an invalid value.' }),
     value: z.string().openapi({ description: 'The invalid value.' }),
-    message: z.string().openapi({ description: 'Description of the validation error.' }),
   })
   .openapi({ required: ['message', 'name', 'value'] })
   .openapi('InvalidField')
@@ -76,6 +75,14 @@ const DeviceStatusResponseSchema = z
         description:
           'The unique identification of the device. \nThis can be a payment terminal ID in the format _[terminal model]-[serial number]_ (for example, P400‑123456789), or an SDK installation ID as used in Mobile solutions. ',
       }),
+    lastSeenOnlineAt: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'The date and time when the device last had an active cloud connection, in ISO 8601 format. \nOnly returned when the device is **OFFLINE** and we have a record of the device being connected before. ',
+        example: '2025-11-05T14:32:11.812Z',
+      }),
     status: DeviceStatusSchema.exactOptional().openapi({
       description:
         'Indicates if the device has an active cloud connection. Possible values: \n* **ONLINE** \n* **OFFLINE** ',
@@ -106,6 +113,8 @@ export const getMerchantsMerchantAccountConnectedDevicesRoute = createRoute({
             in: 'path',
             description: 'The unique identifier of the merchant account.',
             required: true,
+            style: 'simple',
+            explode: false,
             schema: { type: 'string' },
           },
         }),
@@ -120,15 +129,17 @@ export const getMerchantsMerchantAccountConnectedDevicesRoute = createRoute({
             in: 'query',
             description:
               'The store ID of the store belonging to the merchant account specified in the path. ',
-            schema: { type: 'string' },
             required: false,
+            style: 'form',
+            explode: true,
+            schema: { type: 'string' },
           },
         }),
     }),
   },
   responses: {
     200: {
-      description: 'Successful operation',
+      description: 'OK - the request has succeeded.',
       content: {
         'application/json': {
           schema: ConnectedDevicesResponseSchema,
@@ -152,8 +163,20 @@ export const getMerchantsMerchantAccountConnectedDevicesRoute = createRoute({
         },
       },
     },
+    308: {
+      description: 'Redirection - the resource is located in a different region',
+      headers: z.object({
+        Location: z
+          .any()
+          .exactOptional()
+          .openapi({
+            description: 'The URL to redirect the request to the correct region.',
+            param: { required: false },
+          }),
+      }),
+    },
     401: {
-      description: 'Unauthorized',
+      description: 'Unauthorized - Authentication required.',
       content: {
         'application/json': {
           schema: DefaultErrorResponseEntitySchema,
@@ -173,7 +196,7 @@ export const getMerchantsMerchantAccountConnectedDevicesRoute = createRoute({
       },
     },
     403: {
-      description: 'Forbidden',
+      description: 'Forbidden - insufficient permissions to process the request.',
       content: {
         'application/json': {
           schema: DefaultErrorResponseEntitySchema,
@@ -216,6 +239,8 @@ export const postMerchantsMerchantAccountDevicesDeviceIdAsyncRoute = createRoute
             in: 'path',
             description: 'The unique identifier of the merchant account.',
             required: true,
+            style: 'simple',
+            explode: false,
             schema: { type: 'string' },
           },
         }),
@@ -228,6 +253,8 @@ export const postMerchantsMerchantAccountDevicesDeviceIdAsyncRoute = createRoute
             description:
               'The unique identifier of the payment device that you send this request to. Must be the same as the `POIID` in the `MessageHeader` of the Terminal API request. \n\nIn an integration with payment terminals, use the terminal ID in the format _[terminal model]-[serial number]_, for example, **P400‑123456789**. In a Mobile solution, use the installation ID of the SDK.\n ',
             required: true,
+            style: 'simple',
+            explode: false,
             schema: { type: 'string' },
           },
         }),
@@ -238,6 +265,18 @@ export const postMerchantsMerchantAccountDevicesDeviceIdAsyncRoute = createRoute
     200: {
       description: 'OK - the request has succeeded.',
       content: { 'application/json': { schema: z.string() } },
+    },
+    308: {
+      description: 'Redirection - the resource is located in a different region',
+      headers: z.object({
+        Location: z
+          .any()
+          .exactOptional()
+          .openapi({
+            description: 'The URL to redirect the request to the correct region.',
+            param: { required: false },
+          }),
+      }),
     },
   },
 })
@@ -260,6 +299,8 @@ export const getMerchantsMerchantAccountDevicesDeviceIdStatusRoute = createRoute
             in: 'path',
             description: 'The unique identifier of the merchant account.',
             required: true,
+            style: 'simple',
+            explode: false,
             schema: { type: 'string' },
           },
         }),
@@ -272,6 +313,8 @@ export const getMerchantsMerchantAccountDevicesDeviceIdStatusRoute = createRoute
             description:
               'The unique identifier of the device. \n\nFor a payment terminal, use the terminal ID in the format _[terminal model]-[serial number]_, for example, **P400‑123456789**. \nIn a Mobile solution, use the installation ID of the SDK.\n ',
             required: true,
+            style: 'simple',
+            explode: false,
             schema: { type: 'string' },
           },
         }),
@@ -279,7 +322,7 @@ export const getMerchantsMerchantAccountDevicesDeviceIdStatusRoute = createRoute
   },
   responses: {
     200: {
-      description: 'Successful operation',
+      description: 'OK - the request has succeeded.',
       content: {
         'application/json': {
           schema: DeviceStatusResponseSchema,
@@ -294,8 +337,20 @@ export const getMerchantsMerchantAccountDevicesDeviceIdStatusRoute = createRoute
         },
       },
     },
+    308: {
+      description: 'Redirection - the resource is located in a different region',
+      headers: z.object({
+        Location: z
+          .any()
+          .exactOptional()
+          .openapi({
+            description: 'The URL to redirect the request to the correct region.',
+            param: { required: false },
+          }),
+      }),
+    },
     401: {
-      description: 'Unauthorized',
+      description: 'Unauthorized - authentication required.',
       content: {
         'application/json': {
           schema: DefaultErrorResponseEntitySchema,
@@ -315,7 +370,7 @@ export const getMerchantsMerchantAccountDevicesDeviceIdStatusRoute = createRoute
       },
     },
     403: {
-      description: 'Forbidden',
+      description: 'Forbidden - insufficient permissions to process the request.',
       content: {
         'application/json': {
           schema: DefaultErrorResponseEntitySchema,
@@ -358,6 +413,8 @@ export const postMerchantsMerchantAccountDevicesDeviceIdSyncRoute = createRoute(
             in: 'path',
             description: 'The unique identifier of the merchant account.',
             required: true,
+            style: 'simple',
+            explode: false,
             schema: { type: 'string' },
           },
         }),
@@ -370,6 +427,8 @@ export const postMerchantsMerchantAccountDevicesDeviceIdSyncRoute = createRoute(
             description:
               'The unique identifier of the payment device that you send this request to. Must be the same as the `POIID` in the `MessageHeader` of the Terminal API request. \n\nIn an integration with payment terminals, use the terminal ID in the format _[terminal model]-[serial number]_, for example, **P400‑123456789**. In a Mobile solution, use the installation ID of the SDK.\n ',
             required: true,
+            style: 'simple',
+            explode: false,
             schema: { type: 'string' },
           },
         }),
@@ -380,6 +439,18 @@ export const postMerchantsMerchantAccountDevicesDeviceIdSyncRoute = createRoute(
     200: {
       description: 'OK - the request has succeeded.',
       content: { 'application/json': { schema: z.string() } },
+    },
+    308: {
+      description: 'Redirection - the resource is located in a different region',
+      headers: z.object({
+        Location: z
+          .any()
+          .exactOptional()
+          .openapi({
+            description: 'The URL to redirect the request to the correct region.',
+            param: { required: false },
+          }),
+      }),
     },
   },
 })

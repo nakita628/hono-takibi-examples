@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getHardwareHwaccelRoute, getHardwareProbeRoute } from '../routes'
+import type { getHardwareProbeRoute, getHardwareHwaccelRoute } from '../routes'
 
 export const getHardwareProbeRouteHandler: RouteHandler<typeof getHardwareProbeRoute> = async (
   c,

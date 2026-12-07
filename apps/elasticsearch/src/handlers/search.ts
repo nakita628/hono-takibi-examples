@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getSearchScrollRoute,
+  postSearchScrollRoute,
   deleteSearchScrollRoute,
+  getSearchScrollScrollIdRoute,
+  postSearchScrollScrollIdRoute,
   deleteSearchScrollScrollIdRoute,
   getSearchRoute,
-  getSearchScrollRoute,
-  getSearchScrollScrollIdRoute,
-  getSearchTemplateRoute,
   postSearchRoute,
-  postSearchScrollRoute,
-  postSearchScrollScrollIdRoute,
+  getSearchTemplateRoute,
   postSearchTemplateRoute,
 } from '../routes'
 

@@ -50,6 +50,41 @@ export async function getAdminActionsRuns(
   return await parseResponse(client.admin.actions.runs.$get(args, options))
 }
 
+export async function getAdminActionsVariables(
+  args: InferRequestType<typeof client.admin.actions.variables.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.admin.actions.variables.$get(args, options))
+}
+
+export async function getAdminActionsVariablesVariablename(
+  args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.admin.actions.variables[':variablename'].$get(args, options))
+}
+
+export async function putAdminActionsVariablesVariablename(
+  args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.admin.actions.variables[':variablename'].$put(args, options))
+}
+
+export async function postAdminActionsVariablesVariablename(
+  args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.admin.actions.variables[':variablename'].$post(args, options))
+}
+
+export async function deleteAdminActionsVariablesVariablename(
+  args: InferRequestType<(typeof client.admin.actions.variables)[':variablename']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.admin.actions.variables[':variablename'].$delete(args, options))
+}
+
 export async function getAdminCron(
   args: InferRequestType<typeof client.admin.cron.$get>,
   options?: ClientRequestOptions,
@@ -2770,6 +2805,28 @@ export async function getReposOwnerRepoMediaFilepath(
   return await parseResponse(client.repos[':owner'][':repo'].media[':filepath'].$get(args, options))
 }
 
+export async function getReposOwnerRepoMergeQueueBranch(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.repos[':owner'][':repo']['merge-queue'][':branch'].$get(args, options),
+  )
+}
+
+export async function deleteReposOwnerRepoMergeQueueBranch(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['merge-queue'][':branch']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.repos[':owner'][':repo']['merge-queue'][':branch'].$delete(args, options),
+  )
+}
+
 export async function postReposOwnerRepoMergeUpstream(
   args: InferRequestType<(typeof client.repos)[':owner'][':repo']['merge-upstream']['$post']>,
   options?: ClientRequestOptions,
@@ -3214,6 +3271,39 @@ export async function deleteReposOwnerRepoPullsIndexMerge(
   )
 }
 
+export async function getReposOwnerRepoPullsIndexMergeQueue(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$get(args, options),
+  )
+}
+
+export async function postReposOwnerRepoPullsIndexMergeQueue(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$post(args, options),
+  )
+}
+
+export async function deleteReposOwnerRepoPullsIndexMergeQueue(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['merge-queue']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.repos[':owner'][':repo'].pulls[':index']['merge-queue'].$delete(args, options),
+  )
+}
+
 export async function postReposOwnerRepoPullsIndexRequestedReviewers(
   args: InferRequestType<
     (typeof client.repos)[':owner'][':repo']['pulls'][':index']['requested_reviewers']['$post']
@@ -3266,6 +3356,17 @@ export async function getReposOwnerRepoPullsIndexReviewsId(
 ) {
   return await parseResponse(
     client.repos[':owner'][':repo'].pulls[':index'].reviews[':id'].$get(args, options),
+  )
+}
+
+export async function putReposOwnerRepoPullsIndexReviewsId(
+  args: InferRequestType<
+    (typeof client.repos)[':owner'][':repo']['pulls'][':index']['reviews'][':id']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.repos[':owner'][':repo'].pulls[':index'].reviews[':id'].$put(args, options),
   )
 }
 

@@ -900,6 +900,136 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/branding/account/website': {
+      $put:
+        | {
+            input: { json: { website: string } }
+            output: { message?: string }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { json: { website: string } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+    }
+  } & {
+    '/branding/brand': {
+      $get: {
+        input: {}
+        output: {
+          website?: string
+          branding?: {
+            name?: string
+            domain?: string
+            description?: string
+            logo?: string
+            colors?: string[]
+            fonts?: {
+              name?: string
+              role?: 'paragraph' | 'headings'
+              type?: 'standard' | 'webfont' | 'custom'
+              fallback?: string
+              id?: string
+            }[]
+            socialMediaLinks?: {
+              id?: string
+              name?: string
+              url?: string
+              title?: string
+              thumbnailUrl?: string
+            }[]
+            socialMediaIcons?: { id?: string; title?: string; thumbnailUrl?: string }[]
+            fetched?: boolean
+            updatedAt?: string
+          }
+        }
+        outputFormat: 'json'
+        status: 200
+      }
+      $post:
+        | {
+            input: {
+              json: {
+                partialUpdateField?: 'logo' | 'colors' | 'socialMediaLinks' | 'fonts'
+                logo?: string
+                colors?: string[]
+                fonts?: {
+                  name: string
+                  role: 'paragraph' | 'headings'
+                  type: 'standard' | 'webfont' | 'custom'
+                  fallback?: string
+                  id?: string
+                }[]
+                socialMediaLinks?: { id?: string; name: string; url: string }[]
+              }
+            }
+            output: { message?: string }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              json: {
+                partialUpdateField?: 'logo' | 'colors' | 'socialMediaLinks' | 'fonts'
+                logo?: string
+                colors?: string[]
+                fonts?: {
+                  name: string
+                  role: 'paragraph' | 'headings'
+                  type: 'standard' | 'webfont' | 'custom'
+                  fallback?: string
+                  id?: string
+                }[]
+                socialMediaLinks?: { id?: string; name: string; url: string }[]
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+    }
+  } & {
+    '/branding/brand-fetch': {
+      $post:
+        | {
+            input: { json: { website: string } }
+            output: { domain?: string; branding?: { [key: string]: unknown } }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { json: { website: string } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+    }
+  } & {
+    '/branding/social-icons': {
+      $get: {
+        input: {}
+        output: { socialMediaIcons?: { id?: string; title?: string; thumbnailUrl?: string }[] }
+        outputFormat: 'json'
+        status: 200
+      }
+      $post:
+        | {
+            input: { json: { id?: string; title: string; thumbnailUrl: string } }
+            output: { id?: string; title?: string; thumbnailUrl?: string }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { json: { id?: string; title: string; thumbnailUrl: string } }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+    }
+  } & {
     '/corporate/group': {
       $post:
         | {
@@ -24669,6 +24799,88 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/smtp/template/convert-html': {
+      $post:
+        | {
+            input: {
+              json: {
+                html: string
+                normalize?: boolean
+                format?: 'json' | 'yaml'
+                subject?: string
+                name?: string
+              }
+            }
+            output: {
+              format?: 'json' | 'yaml'
+              design?: any
+              normalizer?: {
+                applied?: boolean
+                changes?: { rule?: string; where?: string; what?: string; dropped?: boolean }[]
+                dropped?: { rule?: string; where?: string; what?: string }[]
+                remaining?: { rule?: string; where?: string; problem?: string }[]
+                warning?: string
+              }
+              notKept?: {
+                styleRules: {
+                  notCopied: {
+                    reason: 'mobile' | 'dark-mode' | 'pseudo-class' | 'font' | 'other-at-rule'
+                    count: number
+                    examples: string[]
+                  }[]
+                  warning?: string
+                }
+                hidden: string[]
+                outlookOnly: string[]
+              }
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              json: {
+                html: string
+                normalize?: boolean
+                format?: 'json' | 'yaml'
+                subject?: string
+                name?: string
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              json: {
+                html: string
+                normalize?: boolean
+                format?: 'json' | 'yaml'
+                subject?: string
+                name?: string
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: {
+              json: {
+                html: string
+                normalize?: boolean
+                format?: 'json' | 'yaml'
+                subject?: string
+                name?: string
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
     '/smtp/template/preview': {
       $post:
         | {
@@ -24728,6 +24940,250 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             }
             outputFormat: 'json'
             status: 400
+          }
+    }
+  } & {
+    '/smtp/template/user-templates': {
+      $post:
+        | {
+            input: {
+              json: {
+                name: string
+                type?: 'template' | 'automation_template'
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: {
+              id: number
+              thumbnailUrl?: string
+              sender?: { id?: number; name?: string; email?: string }
+              conversion?: {
+                normalizer?: {
+                  applied?: boolean
+                  changes?: { rule?: string; where?: string; what?: string; dropped?: boolean }[]
+                  dropped?: { rule?: string; where?: string; what?: string }[]
+                  remaining?: { rule?: string; where?: string; problem?: string }[]
+                  warning?: string
+                } | null
+                lost?: { texts?: string[]; links?: string[]; images?: string[]; tags?: string[] }
+                notKept?: {
+                  styleRules: {
+                    notCopied: {
+                      reason: 'mobile' | 'dark-mode' | 'pseudo-class' | 'font' | 'other-at-rule'
+                      count: number
+                      examples: string[]
+                    }[]
+                    warning?: string
+                  }
+                  hidden: string[]
+                  outlookOnly: string[]
+                }
+              }
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                type?: 'template' | 'automation_template'
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                type?: 'template' | 'automation_template'
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                type?: 'template' | 'automation_template'
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/smtp/template/user-templates/:templateId': {
+      $put:
+        | {
+            input: { param: { templateId: unknown } } & {
+              json: {
+                name?: string
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: {
+              id: number
+              thumbnailUrl?: string
+              sender?: { id?: number; name?: string; email?: string }
+              conversion?: {
+                normalizer?: {
+                  applied?: boolean
+                  changes?: { rule?: string; where?: string; what?: string; dropped?: boolean }[]
+                  dropped?: { rule?: string; where?: string; what?: string }[]
+                  remaining?: { rule?: string; where?: string; problem?: string }[]
+                  warning?: string
+                } | null
+                lost?: { texts?: string[]; links?: string[]; images?: string[]; tags?: string[] }
+                notKept?: {
+                  styleRules: {
+                    notCopied: {
+                      reason: 'mobile' | 'dark-mode' | 'pseudo-class' | 'font' | 'other-at-rule'
+                      count: number
+                      examples: string[]
+                    }[]
+                    warning?: string
+                  }
+                  hidden: string[]
+                  outlookOnly: string[]
+                }
+              }
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { templateId: unknown } } & {
+              json: {
+                name?: string
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { templateId: unknown } } & {
+              json: {
+                name?: string
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { templateId: unknown } } & {
+              json: {
+                name?: string
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { templateId: unknown } } & {
+              json: {
+                name?: string
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 413
+          }
+        | {
+            input: { param: { templateId: unknown } } & {
+              json: {
+                name?: string
+                subject?: string
+                previewText?: string
+                senderId?: bigint
+                senderName?: string
+                locale?: 'en' | 'fr' | 'de' | 'it' | 'pt'
+                newsletterContent?: { [key: string]: unknown }
+                html?: string
+                normalize?: boolean
+              }
+            }
+            output: ErrorModel
+            outputFormat: 'json'
+            status: 422
           }
     }
   } & {

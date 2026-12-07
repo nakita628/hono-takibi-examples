@@ -2410,6 +2410,13 @@ you need to have a permission with action: `datasources:query`.
           ],
           "Meta": {
             "channel": "string",
+            "continues": {
+              "fields": [
+                0
+              ],
+              "fillValue": 0,
+              "frameId": "string"
+            },
             "custom": null,
             "dataTopic": "string",
             "executedQueryString": "string",
@@ -2608,6 +2615,13 @@ you need to have a permission with action: `datasources:query`.
           ],
           "Meta": {
             "channel": "string",
+            "continues": {
+              "fields": [
+                0
+              ],
+              "fillValue": 0,
+              "frameId": "string"
+            },
             "custom": null,
             "dataTopic": "string",
             "executedQueryString": "string",
@@ -2815,6 +2829,13 @@ you need to have a permission with action: `datasources:query`.
           ],
           "Meta": {
             "channel": "string",
+            "continues": {
+              "fields": [
+                0
+              ],
+              "fillValue": 0,
+              "frameId": "string"
+            },
             "custom": null,
             "dataTopic": "string",
             "executedQueryString": "string",
@@ -3013,6 +3034,13 @@ you need to have a permission with action: `datasources:query`.
           ],
           "Meta": {
             "channel": "string",
+            "continues": {
+              "fields": [
+                0
+              ],
+              "fillValue": 0,
+              "frameId": "string"
+            },
             "custom": null,
             "dataTopic": "string",
             "executedQueryString": "string",
@@ -7839,7 +7867,7 @@ basic
 > Code samples
 
 ```bash
-curl https://grafana.example.com/orgs/0/users/0 \
+curl https://grafana.example.com/orgs/0/users/string \
   -X DELETE \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -7855,7 +7883,7 @@ you need to have a permission with action: `org.users:remove` with scope `users:
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |org_id|path|integer(int64)|true|none|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -7929,7 +7957,7 @@ basic, api_key
 > Code samples
 
 ```bash
-curl https://grafana.example.com/orgs/0/users/0 \
+curl https://grafana.example.com/orgs/0/users/string \
   -X PATCH \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -7957,7 +7985,7 @@ you need to have a permission with action: `org.users.role:update` with scope `u
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |org_id|path|integer(int64)|true|none|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 |body|body|[UpdateOrgUserCommand](#schemaupdateorgusercommand)|true|none|
 |» role|body|string|false|none|
 
@@ -9034,6 +9062,8 @@ you need to have a permission with action: `org.users:read` with scope `users:*`
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|userUid|query|string|false|Filter by the exact user UID within the current organization.|
+|userId|query|integer(int64)|false|Filter by the exact numerical user ID within the current organization.|
 |query|query|string|false|none|
 |limit|query|integer(int64)|false|none|
 
@@ -18150,7 +18180,7 @@ basic
 > Code samples
 
 ```bash
-curl https://grafana.example.com/admin/users/0 \
+curl https://grafana.example.com/admin/users/string \
   -X DELETE \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -18164,7 +18194,7 @@ If you are running Grafana Enterprise and have Fine-grained access control enabl
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -18238,7 +18268,7 @@ basic
 > Code samples
 
 ```bash
-curl https://grafana.example.com/admin/users/0/auth-tokens \
+curl https://grafana.example.com/admin/users/string/auth-tokens \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -18251,7 +18281,7 @@ If you are running Grafana Enterprise and have Fine-grained access control enabl
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -18337,7 +18367,7 @@ basic
 > Code samples
 
 ```bash
-curl https://grafana.example.com/admin/users/0/disable \
+curl https://grafana.example.com/admin/users/string/disable \
   -X POST \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -18351,7 +18381,7 @@ If you are running Grafana Enterprise and have Fine-grained access control enabl
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -18425,7 +18455,7 @@ basic
 > Code samples
 
 ```bash
-curl https://grafana.example.com/admin/users/0/enable \
+curl https://grafana.example.com/admin/users/string/enable \
   -X POST \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -18439,7 +18469,7 @@ If you are running Grafana Enterprise and have Fine-grained access control enabl
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -18513,7 +18543,7 @@ basic
 > Code samples
 
 ```bash
-curl https://grafana.example.com/admin/users/0/logout \
+curl https://grafana.example.com/admin/users/string/logout \
   -X POST \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
@@ -18527,7 +18557,7 @@ If you are running Grafana Enterprise and have Fine-grained access control enabl
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -18612,7 +18642,7 @@ basic
 > Code samples
 
 ```bash
-curl https://grafana.example.com/admin/users/0/password \
+curl https://grafana.example.com/admin/users/string/password \
   -X PUT \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -18638,7 +18668,7 @@ If you are running Grafana Enterprise and have Fine-grained access control enabl
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 |body|body|[AdminUpdateUserPasswordForm](#schemaadminupdateuserpasswordform)|true|none|
 |» password|body|[Password](#schemapassword)|false|none|
 
@@ -18714,7 +18744,7 @@ basic
 > Code samples
 
 ```bash
-curl https://grafana.example.com/admin/users/0/permissions \
+curl https://grafana.example.com/admin/users/string/permissions \
   -X PUT \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -18741,7 +18771,7 @@ If you are running Grafana Enterprise and have Fine-grained access control enabl
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 |body|body|[AdminUpdateUserPermissionsForm](#schemaadminupdateuserpermissionsform)|true|none|
 |» isGrafanaAdmin|body|boolean|false|none|
 
@@ -18817,7 +18847,7 @@ basic, api_key
 > Code samples
 
 ```bash
-curl https://grafana.example.com/admin/users/0/revoke-auth-token \
+curl https://grafana.example.com/admin/users/string/revoke-auth-token \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -18844,7 +18874,7 @@ If you are running Grafana Enterprise and have Fine-grained access control enabl
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 |body|body|[RevokeAuthTokenCmd](#schemarevokeauthtokencmd)|true|none|
 |» authTokenId|body|integer(int64)|false|none|
 
@@ -22262,9 +22292,9 @@ Get list of public dashboards
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|(empty)|[PublicDashboardListResponseWithPagination](#schemapublicdashboardlistresponsewithpagination)|
-|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError2](#schemapublicerror2)|
-|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError2](#schemapublicerror2)|
-|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError2](#schemapublicerror2)|
+|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError](#schemapublicerror-1)|
+|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError](#schemapublicerror-1)|
+|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError](#schemapublicerror-1)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22466,11 +22496,11 @@ Get public dashboard by dashboardUid
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|(empty)|[PublicDashboard](#schemapublicdashboard)|
-|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError2](#schemapublicerror2)|
-|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError2](#schemapublicerror2)|
-|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError2](#schemapublicerror2)|
-|404|Not Found|NotFoundPublicError is returned when the requested resource was not found.|[publicError2](#schemapublicerror2)|
-|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError2](#schemapublicerror2)|
+|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError](#schemapublicerror-1)|
+|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError](#schemapublicerror-1)|
+|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError](#schemapublicerror-1)|
+|404|Not Found|NotFoundPublicError is returned when the requested resource was not found.|[publicError](#schemapublicerror-1)|
+|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError](#schemapublicerror-1)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22616,10 +22646,10 @@ Create public dashboard for a dashboard
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|(empty)|[PublicDashboard](#schemapublicdashboard)|
-|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError2](#schemapublicerror2)|
-|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError2](#schemapublicerror2)|
-|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError2](#schemapublicerror2)|
-|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError2](#schemapublicerror2)|
+|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError](#schemapublicerror-1)|
+|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError](#schemapublicerror-1)|
+|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError](#schemapublicerror-1)|
+|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError](#schemapublicerror-1)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22721,10 +22751,10 @@ Delete public dashboard for a dashboard
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|An OKResponse is returned if the request was successful.|[SuccessResponseBody](#schemasuccessresponsebody)|
-|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError2](#schemapublicerror2)|
-|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError2](#schemapublicerror2)|
-|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError2](#schemapublicerror2)|
-|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError2](#schemapublicerror2)|
+|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError](#schemapublicerror-1)|
+|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError](#schemapublicerror-1)|
+|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError](#schemapublicerror-1)|
+|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError](#schemapublicerror-1)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -22871,10 +22901,10 @@ Update public dashboard for a dashboard
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|(empty)|[PublicDashboard](#schemapublicdashboard)|
-|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError2](#schemapublicerror2)|
-|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError2](#schemapublicerror2)|
-|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError2](#schemapublicerror2)|
-|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError2](#schemapublicerror2)|
+|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError](#schemapublicerror-1)|
+|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError](#schemapublicerror-1)|
+|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError](#schemapublicerror-1)|
+|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError](#schemapublicerror-1)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -23866,11 +23896,11 @@ Get public dashboard for view
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|(empty)|[DashboardFullWithMeta](#schemadashboardfullwithmeta)|
-|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError2](#schemapublicerror2)|
-|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError2](#schemapublicerror2)|
-|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError2](#schemapublicerror2)|
-|404|Not Found|NotFoundPublicError is returned when the requested resource was not found.|[publicError2](#schemapublicerror2)|
-|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError2](#schemapublicerror2)|
+|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError](#schemapublicerror-1)|
+|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError](#schemapublicerror-1)|
+|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError](#schemapublicerror-1)|
+|404|Not Found|NotFoundPublicError is returned when the requested resource was not found.|[publicError](#schemapublicerror-1)|
+|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError](#schemapublicerror-1)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -24024,11 +24054,11 @@ Get annotations for a public dashboard
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|(empty)|Inline|
-|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError2](#schemapublicerror2)|
-|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError2](#schemapublicerror2)|
-|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError2](#schemapublicerror2)|
-|404|Not Found|NotFoundPublicError is returned when the requested resource was not found.|[publicError2](#schemapublicerror2)|
-|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError2](#schemapublicerror2)|
+|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError](#schemapublicerror-1)|
+|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError](#schemapublicerror-1)|
+|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError](#schemapublicerror-1)|
+|404|Not Found|NotFoundPublicError is returned when the requested resource was not found.|[publicError](#schemapublicerror-1)|
+|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError](#schemapublicerror-1)|
 
 <h3 id="getpublicannotations-responseschema">Response Schema</h3>
 
@@ -24166,6 +24196,13 @@ Get results for a given panel on a public dashboard
           ],
           "Meta": {
             "channel": "string",
+            "continues": {
+              "fields": [
+                0
+              ],
+              "fillValue": 0,
+              "frameId": "string"
+            },
             "custom": null,
             "dataTopic": "string",
             "executedQueryString": "string",
@@ -24364,6 +24401,13 @@ Get results for a given panel on a public dashboard
           ],
           "Meta": {
             "channel": "string",
+            "continues": {
+              "fields": [
+                0
+              ],
+              "fillValue": 0,
+              "frameId": "string"
+            },
             "custom": null,
             "dataTopic": "string",
             "executedQueryString": "string",
@@ -24549,11 +24593,11 @@ Get results for a given panel on a public dashboard
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|(empty)|[QueryDataResponse](#schemaquerydataresponse)|
-|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError2](#schemapublicerror2)|
-|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError2](#schemapublicerror2)|
-|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError2](#schemapublicerror2)|
-|404|Not Found|NotFoundPublicError is returned when the requested resource was not found.|[publicError2](#schemapublicerror2)|
-|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError2](#schemapublicerror2)|
+|400|Bad Request|BadRequestPublicError is returned when the request is invalid and it cannot be processed.|[publicError](#schemapublicerror-1)|
+|401|Unauthorized|UnauthorisedPublicError is returned when the request is not authenticated.|[publicError](#schemapublicerror-1)|
+|403|Forbidden|ForbiddenPublicError is returned if the user/token has insufficient permissions to access the requested resource.|[publicError](#schemapublicerror-1)|
+|404|Not Found|NotFoundPublicError is returned when the requested resource was not found.|[publicError](#schemapublicerror-1)|
+|500|Internal Server Error|InternalServerPublicError is a general error indicating something went wrong internally.|[publicError](#schemapublicerror-1)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -29986,7 +30030,7 @@ basic, api_key
 > Code samples
 
 ```bash
-curl https://grafana.example.com/users/0 \
+curl https://grafana.example.com/users/string \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -29997,7 +30041,7 @@ curl https://grafana.example.com/users/0 \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -30093,7 +30137,7 @@ basic, api_key
 > Code samples
 
 ```bash
-curl https://grafana.example.com/users/0 \
+curl https://grafana.example.com/users/string \
   -X PUT \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
@@ -30125,7 +30169,7 @@ Update the user identified by id.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 |body|body|[UpdateUserCommand](#schemaupdateusercommand)|true|To change the email, name, login, theme, provide another one.|
 |» email|body|string|false|none|
 |» login|body|string|false|none|
@@ -30215,7 +30259,7 @@ basic, api_key
 > Code samples
 
 ```bash
-curl https://grafana.example.com/users/0/orgs \
+curl https://grafana.example.com/users/string/orgs \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -30228,7 +30272,7 @@ Get organizations for user identified by id.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -30314,7 +30358,7 @@ basic, api_key
 > Code samples
 
 ```bash
-curl https://grafana.example.com/users/0/teams \
+curl https://grafana.example.com/users/string/teams \
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}"
 ```
@@ -30327,7 +30371,7 @@ Get teams for user identified by id.
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|user_id|path|integer(int64)|true|none|
+|user_id|path|string|true|none|
 
 > Example responses
 
@@ -37959,6 +38003,13 @@ NumericString, BMPString, T61String, or UTF8String;
   ],
   "Meta": {
     "channel": "string",
+    "continues": {
+      "fields": [
+        0
+      ],
+      "fillValue": 0,
+      "frameId": "string"
+    },
     "custom": null,
     "dataTopic": "string",
     "executedQueryString": "string",
@@ -40310,6 +40361,13 @@ DataLink define what
       ],
       "Meta": {
         "channel": "string",
+        "continues": {
+          "fields": [
+            0
+          ],
+          "fillValue": 0,
+          "frameId": "string"
+        },
         "custom": null,
         "dataTopic": "string",
         "executedQueryString": "string",
@@ -43650,6 +43708,13 @@ generalized representation.
   ],
   "Meta": {
     "channel": "string",
+    "continues": {
+      "fields": [
+        0
+      ],
+      "fillValue": 0,
+      "frameId": "string"
+    },
     "custom": null,
     "dataTopic": "string",
     "executedQueryString": "string",
@@ -43769,6 +43834,38 @@ or time series data depending on its content and field types.
 |Name|string|false|none|Name is used in some Grafana visualizations.|
 |RefID|string|false|none|RefID is a property that can be set to match a Frame to its originating query.|
 
+<h2 id="tocS_FrameContinuation">FrameContinuation</h2>
+<!-- backwards compatibility -->
+<a id="schemaframecontinuation"></a>
+<a id="schema_FrameContinuation"></a>
+<a id="tocSframecontinuation"></a>
+<a id="tocsframecontinuation"></a>
+
+```json
+{
+  "fields": [
+    0
+  ],
+  "fillValue": 0,
+  "frameId": "string"
+}
+```
+
+A later chunk of a frame in a chunked response has only data, so a producer cannot add fields to a
+frame that it already sent. When a wide time series gets a new series after its first chunk, the
+producer starts a new frame with all the fields, and sets FrameMeta.Continues on its first chunk.
+A receiver that builds the full response joins the two frames with JoinContinuation, so that the
+response has the frame that one conversion of all rows gives. A frame can be continued only once,
+and its frame ID takes no more chunks after that.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|fields|[integer(int64)]|false|none|Fields has one entry for each field of the frame that continues. The entry is the index of the<br>same field in the earlier frame, or -1 for a new field. Each field of the earlier frame must have<br>exactly one entry.|
+|fillValue|number(double)|false|none|FillValue is the value of the new fields in the rows of the earlier frame. When it is nil, these<br>rows keep the zero value of the field type, which is null for a nullable field. LongToWide gives<br>the same values to the earlier rows of a series that starts late.|
+|frameId|string|false|none|FrameID is the frame ID of the earlier frame, in the same refId.|
+
 <h2 id="tocS_FrameLabels">FrameLabels</h2>
 <!-- backwards compatibility -->
 <a id="schemaframelabels"></a>
@@ -43801,6 +43898,13 @@ Labels are used to add metadata to an object.  The JSON will always be sorted ke
 ```json
 {
   "channel": "string",
+  "continues": {
+    "fields": [
+      0
+    ],
+    "fillValue": 0,
+    "frameId": "string"
+  },
   "custom": null,
   "dataTopic": "string",
   "executedQueryString": "string",
@@ -43912,6 +44016,7 @@ this interface only exposes the values we want to be exposed
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |channel|string|false|none|Channel is the path to a stream in grafana live that has real-time updates for this data.|
+|continues|[FrameContinuation](#schemaframecontinuation)|false|none|A later chunk of a frame in a chunked response has only data, so a producer cannot add fields to a<br>frame that it already sent. When a wide time series gets a new series after its first chunk, the<br>producer starts a new frame with all the fields, and sets FrameMeta.Continues on its first chunk.<br>A receiver that builds the full response joins the two frames with JoinContinuation, so that the<br>response has the frame that one conversion of all rows gives. A frame can be continued only once,<br>and its frame ID takes no more chunks after that.|
 |custom|object|false|none|Custom datasource specific values.|
 |dataTopic|[DataTopic](#schemadatatopic)|false|none|none|
 |executedQueryString|string|false|none|ExecutedQueryString is the raw query sent to the underlying system. All macros and templating<br>have been applied.  When metadata contains this value, it will be shown in the query inspector.|
@@ -44051,6 +44156,13 @@ the Frame correspond to a defined FrameType.
     ],
     "Meta": {
       "channel": "string",
+      "continues": {
+        "fields": [
+          0
+        ],
+        "fillValue": 0,
+        "frameId": "string"
+      },
       "custom": null,
       "dataTopic": "string",
       "executedQueryString": "string",
@@ -60472,6 +60584,13 @@ available to the end user.
           ],
           "Meta": {
             "channel": "string",
+            "continues": {
+              "fields": [
+                0
+              ],
+              "fillValue": 0,
+              "frameId": "string"
+            },
             "custom": null,
             "dataTopic": "string",
             "executedQueryString": "string",
@@ -60670,6 +60789,13 @@ available to the end user.
           ],
           "Meta": {
             "channel": "string",
+            "continues": {
+              "fields": [
+                0
+              ],
+              "fillValue": 0,
+              "frameId": "string"
+            },
             "custom": null,
             "dataTopic": "string",
             "executedQueryString": "string",
@@ -63961,6 +64087,13 @@ RenameResources describes which resources were renamed to avoid conflicts
         ],
         "Meta": {
           "channel": "string",
+          "continues": {
+            "fields": [
+              0
+            ],
+            "fillValue": 0,
+            "frameId": "string"
+          },
           "custom": null,
           "dataTopic": "string",
           "executedQueryString": "string",
@@ -64159,6 +64292,13 @@ RenameResources describes which resources were renamed to avoid conflicts
         ],
         "Meta": {
           "channel": "string",
+          "continues": {
+            "fields": [
+              0
+            ],
+            "fillValue": 0,
+            "frameId": "string"
+          },
           "custom": null,
           "dataTopic": "string",
           "executedQueryString": "string",
@@ -69587,12 +69727,12 @@ in a Vector, all Samples have the same timestamp.
 |to_tag|string|false|none|none|
 |to_user|string|false|none|none|
 
-<h2 id="tocS_alert2">alert2</h2>
+<h2 id="tocS_alert">alert</h2>
 <!-- backwards compatibility -->
-<a id="schemaalert2"></a>
-<a id="schema_alert2"></a>
-<a id="tocSalert2"></a>
-<a id="tocsalert2"></a>
+<a id="schemaalert-1"></a>
+<a id="schema_alert"></a>
+<a id="tocSalert-1"></a>
+<a id="tocsalert-1"></a>
 
 ```json
 {
@@ -69671,7 +69811,7 @@ AlertGroup alert group
 |---|---|---|---|---|
 |alerts|[[gettableAlert](#schemagettablealert)]|true|none|alerts|
 |labels|[labelSet](#schemalabelset)|true|none|LabelSet label set|
-|receiver|[receiver2](#schemareceiver2)|true|none|Receiver receiver|
+|receiver|[receiver](#schemareceiver-1)|true|none|Receiver receiver|
 
 <h2 id="tocS_alertGroups">alertGroups</h2>
 <!-- backwards compatibility -->
@@ -69945,7 +70085,7 @@ GettableAlert gettable alert
 |fingerprint|string|true|none|fingerprint|
 |generatorURL|string|false|none|generator URL<br>Format: uri|
 |labels|[labelSet](#schemalabelset)|true|none|LabelSet label set|
-|receivers|[[receiver2](#schemareceiver2)]|true|none|receivers|
+|receivers|[[receiver](#schemareceiver-1)]|true|none|receivers|
 |startsAt|string|true|none|starts at|
 |status|[alertStatus](#schemaalertstatus)|true|none|AlertStatus alert status|
 |updatedAt|string|true|none|updated at|
@@ -70041,7 +70181,7 @@ GettableAlerts gettable alerts
 |createdBy|string|true|none|created by|
 |endsAt|string|true|none|ends at|
 |id|string|true|none|id|
-|matchers|[matchers2](#schemamatchers2)|true|none|Matchers matchers|
+|matchers|[matchers](#schemamatchers-1)|true|none|Matchers matchers|
 |metadata|[SilenceMetadata](#schemasilencemetadata)|false|none|none|
 |startsAt|string|true|none|starts at|
 |status|[silenceStatus](#schemasilencestatus)|true|none|SilenceStatus silence status|
@@ -70127,7 +70267,7 @@ GettableSilence gettable silence
 |createdBy|string|true|none|created by|
 |endsAt|string|true|none|ends at|
 |id|string|true|none|id|
-|matchers|[matchers2](#schemamatchers2)|true|none|Matchers matchers|
+|matchers|[matchers](#schemamatchers-1)|true|none|Matchers matchers|
 |startsAt|string|true|none|starts at|
 |status|[silenceStatus](#schemasilencestatus)|true|none|SilenceStatus silence status|
 |updatedAt|string|true|none|updated at|
@@ -70214,12 +70354,12 @@ LabelSet label set
 |---|---|---|---|---|
 |**additionalProperties**|string|false|none|none|
 
-<h2 id="tocS_matcher2">matcher2</h2>
+<h2 id="tocS_matcher">matcher</h2>
 <!-- backwards compatibility -->
-<a id="schemamatcher2"></a>
-<a id="schema_matcher2"></a>
-<a id="tocSmatcher2"></a>
-<a id="tocsmatcher2"></a>
+<a id="schemamatcher-1"></a>
+<a id="schema_matcher"></a>
+<a id="tocSmatcher-1"></a>
+<a id="tocsmatcher-1"></a>
 
 ```json
 {
@@ -70241,12 +70381,12 @@ Matcher matcher
 |name|string|true|none|name|
 |value|string|true|none|value|
 
-<h2 id="tocS_matchers2">matchers2</h2>
+<h2 id="tocS_matchers">matchers</h2>
 <!-- backwards compatibility -->
-<a id="schemamatchers2"></a>
-<a id="schema_matchers2"></a>
-<a id="tocSmatchers2"></a>
-<a id="tocsmatchers2"></a>
+<a id="schemamatchers-1"></a>
+<a id="schema_matchers"></a>
+<a id="tocSmatchers-1"></a>
+<a id="tocsmatchers-1"></a>
 
 ```json
 [
@@ -70400,15 +70540,15 @@ PostableSilence postable silence
 |createdBy|string|true|none|created by|
 |endsAt|string|true|none|ends at|
 |id|string|false|none|id|
-|matchers|[matchers2](#schemamatchers2)|true|none|Matchers matchers|
+|matchers|[matchers](#schemamatchers-1)|true|none|Matchers matchers|
 |startsAt|string|true|none|starts at|
 
-<h2 id="tocS_publicError2">publicError2</h2>
+<h2 id="tocS_publicError">publicError</h2>
 <!-- backwards compatibility -->
-<a id="schemapublicerror2"></a>
-<a id="schema_publicError2"></a>
-<a id="tocSpublicerror2"></a>
-<a id="tocspublicerror2"></a>
+<a id="schemapublicerror-1"></a>
+<a id="schema_publicError"></a>
+<a id="tocSpublicerror-1"></a>
+<a id="tocspublicerror-1"></a>
 
 ```json
 {
@@ -70434,12 +70574,12 @@ available to the end user.
 |messageId|string|true|none|MessageID A unique identifier for the error|
 |statusCode|integer(int64)|true|none|StatusCode The HTTP status code returned|
 
-<h2 id="tocS_receiver2">receiver2</h2>
+<h2 id="tocS_receiver">receiver</h2>
 <!-- backwards compatibility -->
-<a id="schemareceiver2"></a>
-<a id="schema_receiver2"></a>
-<a id="tocSreceiver2"></a>
-<a id="tocsreceiver2"></a>
+<a id="schemareceiver-1"></a>
+<a id="schema_receiver"></a>
+<a id="tocSreceiver-1"></a>
+<a id="tocsreceiver-1"></a>
 
 ```json
 {
@@ -70584,7 +70724,7 @@ Silence silence
 |comment|string|true|none|comment|
 |createdBy|string|true|none|created by|
 |endsAt|string|true|none|ends at|
-|matchers|[matchers2](#schemamatchers2)|true|none|Matchers matchers|
+|matchers|[matchers](#schemamatchers-1)|true|none|Matchers matchers|
 |startsAt|string|true|none|starts at|
 
 <h2 id="tocS_silenceStatus">silenceStatus</h2>

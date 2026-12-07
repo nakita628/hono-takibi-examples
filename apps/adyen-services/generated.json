@@ -301,14 +301,15 @@
     }
   },
   "configs/CloudDeviceService-v1.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "3cba65cc98ad788a7c69afe41ca21897d525fd3e959e0473c2d0fcab69e18a01",
     "sources": {
       "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/CloudDeviceService-v1.json": {
-        "etag": "W/\"c89c4ac4b97d46056b59d52f972d891e1cfdbfcb93af118267fb64144e2c329b\"",
-        "sha256": "0971b53339fcfbac57983d81d83bd18f728b7c61293c1dd6758f2e817c9b0966"
+        "etag": "W/\"f989fb50487b930a6c859db968ca100b873ac819c6dd5b192fb0c89b5bb16b52\"",
+        "sha256": "a0ab4ff833fd5134f36ed29b0ea5b0d842035835d57c9bca7b19e4031f9e9288",
+        "canonical": "83607d6b8b67b643ab9ae7cd235b560d651f12a5214fa9e5e5c378b0e29d32ca"
       }
     },
     "typecheck": {
@@ -361,14 +362,15 @@
     }
   },
   "configs/ForeignExchangeService-v1.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-07",
     "generated": true,
     "config": "483169b7d0cf48d38e58f3fdce4f54fcef98dce7714e060f5d127b8f2b26e00c",
     "sources": {
       "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/ForeignExchangeService-v1.json": {
-        "etag": "W/\"e1af85e8344c119832290ca9ed2ccd0e234f0911a1006725dc79ff0e1eefc7e9\"",
-        "sha256": "ee079efed5ade31ddc5b9a5c8aa86e4100113ee1c72fbe450b3e0f0f0b022493"
+        "etag": "W/\"1b8e20f79dd734288240075690104809348ed459b46f90c07a9c821e8b2e22b0\"",
+        "sha256": "46c704bf15aae39af224e92ed93cd430f868fb3f8c8b58b8b3b5949bb7271b00",
+        "canonical": "e6ea61bad2319117b6c588c8847c8ebe1983560dfc9dcbfdae74586e249b1837"
       }
     },
     "typecheck": {
@@ -742,9 +744,15 @@
     "config": "829675cc338257ca5199949d163af5c936101caf5bd5958bed43d20b00baf16b",
     "sources": {
       "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/Webhooks-v1.json": {
-        "etag": "W/\"be5b76393586715759a703f0ecc149e3314c5bdba0f8c98aa9a98b7c0f7ae2fd\"",
-        "sha256": "aca870ca131548a751bd857796455e43b8a051702c290ab62c6a4afb72efa63f"
+        "etag": "W/\"f65dbfb47d0580b289d5450678c52f21a3e4d2f96b5494076d89fca2ac49824d\"",
+        "sha256": "e5cf75399fa081423bd54c185b2c17dcb139c86ed9b56046229c6c9217712a2d",
+        "canonical": "78062cbf7a1d13fa4a48eafeb2dc717d5b81378d4662dabe9f58d3ce12689945"
       }
+    },
+    "failed": {
+      "hono-takibi": "0.35.25",
+      "date": "2026-12-07",
+      "error": "[00:25:47.327] ERROR (#1): TypeError: Cannot convert undefined or null to object"
     },
     "typecheck": {
       "errors": 0

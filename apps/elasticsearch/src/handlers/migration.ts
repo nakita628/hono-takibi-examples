@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getMigrationDeprecationsRoute,
-  getMigrationReindexIndexStatusRoute,
-  getMigrationSystemFeaturesRoute,
   postMigrationReindexIndexCancelRoute,
+  getMigrationReindexIndexStatusRoute,
   postMigrationReindexRoute,
+  getMigrationDeprecationsRoute,
+  getMigrationSystemFeaturesRoute,
   postMigrationSystemFeaturesRoute,
 } from '../routes'
 

@@ -6883,110 +6883,88 @@ export function useDeleteNoticesHidden<TError = unknown>(options?: {
   }
 }
 
-export function getPostNoticesNoticeIdAcknowledgeKey() {
-  return ['notices', '/notices/:notice_id/acknowledge', 'POST'] as const
+export function getPostNoticesAcknowledgeKey() {
+  return ['notices', '/notices/acknowledge', 'POST'] as const
 }
 
-export function usePostNoticesNoticeIdAcknowledge<TError = unknown>(options?: {
+export function usePostNoticesAcknowledge<TError = unknown>(options?: {
   mutation?: SWRMutationConfiguration<
     Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.notices)[':notice_id']['acknowledge']['$post']>>
-        >
-      >
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.notices.acknowledge.$post>>>>
     >,
     TError,
     Key,
-    InferRequestType<(typeof client.notices)[':notice_id']['acknowledge']['$post']>
+    InferRequestType<typeof client.notices.acknowledge.$post>
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPostNoticesNoticeIdAcknowledgeKey()
+  const swrKey = customKey ?? getPostNoticesAcknowledgeKey()
   return {
     swrKey,
     ...useSWRMutation(
       swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: { arg: InferRequestType<(typeof client.notices)[':notice_id']['acknowledge']['$post']> },
-      ) => parseResponse(client.notices[':notice_id'].acknowledge.$post(arg, clientOptions)),
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.notices.acknowledge.$post> }) =>
+        parseResponse(client.notices.acknowledge.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
 }
 
-export function getPostNoticesNoticeIdMuteKey() {
-  return ['notices', '/notices/:notice_id/mute', 'POST'] as const
+export function getPostNoticesMuteKey() {
+  return ['notices', '/notices/mute', 'POST'] as const
 }
 
-export function usePostNoticesNoticeIdMute<TError = unknown>(options?: {
+export function usePostNoticesMute<TError = unknown>(options?: {
   mutation?: SWRMutationConfiguration<
     Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.notices)[':notice_id']['mute']['$post']>>
-        >
-      >
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.notices.mute.$post>>>>
     >,
     TError,
     Key,
-    InferRequestType<(typeof client.notices)[':notice_id']['mute']['$post']>
+    InferRequestType<typeof client.notices.mute.$post>
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPostNoticesNoticeIdMuteKey()
+  const swrKey = customKey ?? getPostNoticesMuteKey()
   return {
     swrKey,
     ...useSWRMutation(
       swrKey,
-      async (
-        _: Key,
-        { arg }: { arg: InferRequestType<(typeof client.notices)[':notice_id']['mute']['$post']> },
-      ) => parseResponse(client.notices[':notice_id'].mute.$post(arg, clientOptions)),
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.notices.mute.$post> }) =>
+        parseResponse(client.notices.mute.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
 }
 
-export function getDeleteNoticesNoticeIdHiddenKey() {
-  return ['notices', '/notices/:notice_id/hidden', 'DELETE'] as const
+export function getPostNoticesUnhideKey() {
+  return ['notices', '/notices/unhide', 'POST'] as const
 }
 
-export function useDeleteNoticesNoticeIdHidden<TError = unknown>(options?: {
+export function usePostNoticesUnhide<TError = unknown>(options?: {
   mutation?: SWRMutationConfiguration<
     Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.notices)[':notice_id']['hidden']['$delete']>>
-        >
-      >
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.notices.unhide.$post>>>>
     >,
     TError,
     Key,
-    InferRequestType<(typeof client.notices)[':notice_id']['hidden']['$delete']>
+    InferRequestType<typeof client.notices.unhide.$post>
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getDeleteNoticesNoticeIdHiddenKey()
+  const swrKey = customKey ?? getPostNoticesUnhideKey()
   return {
     swrKey,
     ...useSWRMutation(
       swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: { arg: InferRequestType<(typeof client.notices)[':notice_id']['hidden']['$delete']> },
-      ) => parseResponse(client.notices[':notice_id'].hidden.$delete(arg, clientOptions)),
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.notices.unhide.$post> }) =>
+        parseResponse(client.notices.unhide.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
@@ -7402,78 +7380,6 @@ export function useDeleteEventsEventId<TError = unknown>(options?: {
         _: Key,
         { arg }: { arg: InferRequestType<(typeof client.events)[':event_id']['$delete']> },
       ) => parseResponse(client.events[':event_id'].$delete(arg, clientOptions)),
-      restMutationOptions,
-    ),
-  }
-}
-
-export function getPostEventsEventIdRetainKey() {
-  return ['events', '/events/:event_id/retain', 'POST'] as const
-}
-
-export function usePostEventsEventIdRetain<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.events)[':event_id']['retain']['$post']>>
-        >
-      >
-    >,
-    TError,
-    Key,
-    InferRequestType<(typeof client.events)[':event_id']['retain']['$post']>
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getPostEventsEventIdRetainKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        { arg }: { arg: InferRequestType<(typeof client.events)[':event_id']['retain']['$post']> },
-      ) => parseResponse(client.events[':event_id'].retain.$post(arg, clientOptions)),
-      restMutationOptions,
-    ),
-  }
-}
-
-export function getDeleteEventsEventIdRetainKey() {
-  return ['events', '/events/:event_id/retain', 'DELETE'] as const
-}
-
-export function useDeleteEventsEventIdRetain<TError = unknown>(options?: {
-  mutation?: SWRMutationConfiguration<
-    Awaited<
-      ReturnType<
-        typeof parseResponse<
-          Awaited<ReturnType<(typeof client.events)[':event_id']['retain']['$delete']>>
-        >
-      >
-    >,
-    TError,
-    Key,
-    InferRequestType<(typeof client.events)[':event_id']['retain']['$delete']>
-  > & { swrKey?: Key; throwOnError?: boolean }
-  options?: ClientRequestOptions
-}) {
-  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
-  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
-  const swrKey = customKey ?? getDeleteEventsEventIdRetainKey()
-  return {
-    swrKey,
-    ...useSWRMutation(
-      swrKey,
-      async (
-        _: Key,
-        {
-          arg,
-        }: { arg: InferRequestType<(typeof client.events)[':event_id']['retain']['$delete']> },
-      ) => parseResponse(client.events[':event_id'].retain.$delete(arg, clientOptions)),
       restMutationOptions,
     ),
   }

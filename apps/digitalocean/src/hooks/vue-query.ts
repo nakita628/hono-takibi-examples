@@ -36029,6 +36029,1064 @@ export function useDeleteV2InsightsDashboardsUuid<TError = DefaultError, TOnMuta
   )
 }
 
+export function getV2InsightsLogExportDestinationsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$get']>
+  >,
+) {
+  return ['v2', '/v2/insights/log-export/destinations', toValue(args)] as const
+}
+
+export function getV2InsightsLogExportDestinationsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2InsightsLogExportDestinationsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.insights['log-export'].destinations.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2InsightsLogExportDestinations<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV2InsightsLogExportDestinationsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2InsightsLogExportDestinationsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2InsightsLogExportDestinationsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.insights['log-export'].destinations.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2InsightsLogExportDestinationsMutationKey() {
+  return ['v2', '/v2/insights/log-export/destinations', 'POST'] as const
+}
+
+export function getPostV2InsightsLogExportDestinationsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2InsightsLogExportDestinationsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$post']>,
+    ) {
+      return parseResponse(client.v2.insights['log-export'].destinations.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2InsightsLogExportDestinations<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.insights)['log-export']['destinations']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2InsightsLogExportDestinationsMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2InsightsLogExportDestinationsTestMutationKey() {
+  return ['v2', '/v2/insights/log-export/destinations/test', 'POST'] as const
+}
+
+export function getPostV2InsightsLogExportDestinationsTestMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['destinations']['test']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations']['test']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2InsightsLogExportDestinationsTestMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.insights)['log-export']['destinations']['test']['$post']
+      >,
+    ) {
+      return parseResponse(client.v2.insights['log-export'].destinations.test.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2InsightsLogExportDestinationsTest<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.insights)['log-export']['destinations']['test']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.insights)['log-export']['destinations']['test']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2InsightsLogExportDestinationsTestMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV2InsightsLogExportDestinationsUuidQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+  >,
+) {
+  return ['v2', '/v2/insights/log-export/destinations/:uuid', toValue(args)] as const
+}
+
+export function getV2InsightsLogExportDestinationsUuidQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2InsightsLogExportDestinationsUuidQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.insights['log-export'].destinations[':uuid'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2InsightsLogExportDestinationsUuid<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV2InsightsLogExportDestinationsUuidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2InsightsLogExportDestinationsUuidQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2InsightsLogExportDestinationsUuidQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.insights['log-export'].destinations[':uuid'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutV2InsightsLogExportDestinationsUuidMutationKey() {
+  return ['v2', '/v2/insights/log-export/destinations/:uuid', 'PUT'] as const
+}
+
+export function getPutV2InsightsLogExportDestinationsUuidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutV2InsightsLogExportDestinationsUuidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.v2.insights['log-export'].destinations[':uuid'].$put(args, options),
+      )
+    },
+  })
+}
+
+export function usePutV2InsightsLogExportDestinationsUuid<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutV2InsightsLogExportDestinationsUuidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV2InsightsLogExportDestinationsUuidMutationKey() {
+  return ['v2', '/v2/insights/log-export/destinations/:uuid', 'DELETE'] as const
+}
+
+export function getDeleteV2InsightsLogExportDestinationsUuidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.insights)['log-export']['destinations'][':uuid']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2InsightsLogExportDestinationsUuidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.v2.insights['log-export'].destinations[':uuid'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteV2InsightsLogExportDestinationsUuid<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$delete']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.insights)['log-export']['destinations'][':uuid']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV2InsightsLogExportDestinationsUuidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2InsightsLogExportDestinationsUuidTestMutationKey() {
+  return ['v2', '/v2/insights/log-export/destinations/:uuid/test', 'POST'] as const
+}
+
+export function getPostV2InsightsLogExportDestinationsUuidTestMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.insights)['log-export']['destinations'][':uuid']['test']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2.insights)['log-export']['destinations'][':uuid']['test']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2InsightsLogExportDestinationsUuidTestMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.insights)['log-export']['destinations'][':uuid']['test']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v2.insights['log-export'].destinations[':uuid'].test.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV2InsightsLogExportDestinationsUuidTest<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.insights)['log-export']['destinations'][':uuid']['test']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.insights)['log-export']['destinations'][':uuid']['test']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2InsightsLogExportDestinationsUuidTestMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV2InsightsLogExportPoliciesQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$get']>
+  >,
+) {
+  return ['v2', '/v2/insights/log-export/policies', toValue(args)] as const
+}
+
+export function getV2InsightsLogExportPoliciesQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2InsightsLogExportPoliciesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.insights['log-export'].policies.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2InsightsLogExportPolicies<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getV2InsightsLogExportPoliciesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2InsightsLogExportPoliciesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2InsightsLogExportPoliciesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.insights['log-export'].policies.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2InsightsLogExportPoliciesMutationKey() {
+  return ['v2', '/v2/insights/log-export/policies', 'POST'] as const
+}
+
+export function getPostV2InsightsLogExportPoliciesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2InsightsLogExportPoliciesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$post']>,
+    ) {
+      return parseResponse(client.v2.insights['log-export'].policies.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2InsightsLogExportPolicies<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies']['$post']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.insights)['log-export']['policies']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2InsightsLogExportPoliciesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV2InsightsLogExportPoliciesUuidQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+  >,
+) {
+  return ['v2', '/v2/insights/log-export/policies/:uuid', toValue(args)] as const
+}
+
+export function getV2InsightsLogExportPoliciesUuidQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2InsightsLogExportPoliciesUuidQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.insights['log-export'].policies[':uuid'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2InsightsLogExportPoliciesUuid<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV2InsightsLogExportPoliciesUuidQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2InsightsLogExportPoliciesUuidQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2InsightsLogExportPoliciesUuidQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.insights['log-export'].policies[':uuid'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutV2InsightsLogExportPoliciesUuidMutationKey() {
+  return ['v2', '/v2/insights/log-export/policies/:uuid', 'PUT'] as const
+}
+
+export function getPutV2InsightsLogExportPoliciesUuidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutV2InsightsLogExportPoliciesUuidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.insights)['log-export']['policies'][':uuid']['$put']
+      >,
+    ) {
+      return parseResponse(client.v2.insights['log-export'].policies[':uuid'].$put(args, options))
+    },
+  })
+}
+
+export function usePutV2InsightsLogExportPoliciesUuid<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$put']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$put']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutV2InsightsLogExportPoliciesUuidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV2InsightsLogExportPoliciesUuidMutationKey() {
+  return ['v2', '/v2/insights/log-export/policies/:uuid', 'DELETE'] as const
+}
+
+export function getDeleteV2InsightsLogExportPoliciesUuidMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$delete']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.insights)['log-export']['policies'][':uuid']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2InsightsLogExportPoliciesUuidMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.insights)['log-export']['policies'][':uuid']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.v2.insights['log-export'].policies[':uuid'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteV2InsightsLogExportPoliciesUuid<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.insights)['log-export']['policies'][':uuid']['$delete']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.insights)['log-export']['policies'][':uuid']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV2InsightsLogExportPoliciesUuidMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getV2InsightsNotificationChannelsQueryKey(
   args: MaybeRefOrGetter<
     InferRequestType<(typeof client.v2.insights)['notification-channels']['$get']>
@@ -60199,6 +61257,328 @@ export function usePostV2Sandboxes<TError = DefaultError, TOnMutateResult = unkn
   )
 }
 
+export function getV2SandboxesWorkspacesQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v2.sandboxes.workspaces.$get>>,
+) {
+  return ['v2', '/v2/sandboxes/workspaces', toValue(args)] as const
+}
+
+export function getV2SandboxesWorkspacesQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v2.sandboxes.workspaces.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2SandboxesWorkspacesQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.sandboxes.workspaces.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2SandboxesWorkspaces<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v2.sandboxes.workspaces.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$get>>>
+            >
+          >,
+          ReturnType<typeof getV2SandboxesWorkspacesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2SandboxesWorkspacesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2SandboxesWorkspacesQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.sandboxes.workspaces.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesWorkspacesMutationKey() {
+  return ['v2', '/v2/sandboxes/workspaces', 'POST'] as const
+}
+
+export function getPostV2SandboxesWorkspacesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$post>>>
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.v2.sandboxes.workspaces.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesWorkspacesMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.sandboxes.workspaces.$post>) {
+      return parseResponse(client.v2.sandboxes.workspaces.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2SandboxesWorkspaces<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.workspaces.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.v2.sandboxes.workspaces.$post>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesWorkspacesMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV2SandboxesWorkspacesWorkspaceIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>
+  >,
+) {
+  return ['v2', '/v2/sandboxes/workspaces/:workspace_id', toValue(args)] as const
+}
+
+export function getV2SandboxesWorkspacesWorkspaceIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2SandboxesWorkspacesWorkspaceIdQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.sandboxes.workspaces[':workspace_id'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2SandboxesWorkspacesWorkspaceId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV2SandboxesWorkspacesWorkspaceIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2SandboxesWorkspacesWorkspaceIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2SandboxesWorkspacesWorkspaceIdQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.sandboxes.workspaces[':workspace_id'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV2SandboxesWorkspacesWorkspaceIdMutationKey() {
+  return ['v2', '/v2/sandboxes/workspaces/:workspace_id', 'DELETE'] as const
+}
+
+export function getDeleteV2SandboxesWorkspacesWorkspaceIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2SandboxesWorkspacesWorkspaceIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$delete']>,
+    ) {
+      return parseResponse(client.v2.sandboxes.workspaces[':workspace_id'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteV2SandboxesWorkspacesWorkspaceId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$delete']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes.workspaces)[':workspace_id']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV2SandboxesWorkspacesWorkspaceIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getV2SandboxesTemplatesQueryKey(
   args: MaybeRefOrGetter<InferRequestType<typeof client.v2.sandboxes.templates.$get>>,
 ) {
@@ -60818,6 +62198,261 @@ export function useV2SandboxesTemplatesTemplateIdBuildsBuildId<
   )
 }
 
+export function getV2SandboxesSnapshotsQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v2.sandboxes.snapshots.$get>>,
+) {
+  return ['v2', '/v2/sandboxes/snapshots', toValue(args)] as const
+}
+
+export function getV2SandboxesSnapshotsQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v2.sandboxes.snapshots.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2SandboxesSnapshotsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.sandboxes.snapshots.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2SandboxesSnapshots<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.snapshots.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v2.sandboxes.snapshots.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.snapshots.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.snapshots.$get>>>
+            >
+          >,
+          ReturnType<typeof getV2SandboxesSnapshotsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.sandboxes.snapshots.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2SandboxesSnapshotsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2SandboxesSnapshotsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.sandboxes.snapshots.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getV2SandboxesSnapshotsSnapshotIdQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>
+  >,
+) {
+  return ['v2', '/v2/sandboxes/snapshots/:snapshot_id', toValue(args)] as const
+}
+
+export function getV2SandboxesSnapshotsSnapshotIdQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2SandboxesSnapshotsSnapshotIdQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.sandboxes.snapshots[':snapshot_id'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2SandboxesSnapshotsSnapshotId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getV2SandboxesSnapshotsSnapshotIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2SandboxesSnapshotsSnapshotIdQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2SandboxesSnapshotsSnapshotIdQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.sandboxes.snapshots[':snapshot_id'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV2SandboxesSnapshotsSnapshotIdMutationKey() {
+  return ['v2', '/v2/sandboxes/snapshots/:snapshot_id', 'DELETE'] as const
+}
+
+export function getDeleteV2SandboxesSnapshotsSnapshotIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$delete']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2SandboxesSnapshotsSnapshotIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$delete']>,
+    ) {
+      return parseResponse(client.v2.sandboxes.snapshots[':snapshot_id'].$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteV2SandboxesSnapshotsSnapshotId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$delete']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes.snapshots)[':snapshot_id']['$delete']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV2SandboxesSnapshotsSnapshotIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getV2SandboxesSandboxIdQueryKey(
   args: MaybeRefOrGetter<InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['$get']>>,
 ) {
@@ -61098,6 +62733,219 @@ export function usePostV2SandboxesSandboxIdResume<TError = DefaultError, TOnMuta
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults = getPostV2SandboxesSandboxIdResumeMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdForkMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/fork', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdForkMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['fork']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['fork']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdForkMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['fork']['$post']>,
+    ) {
+      return parseResponse(client.v2.sandboxes[':sandbox_id'].fork.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdFork<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['fork']['$post']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['fork']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdForkMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdRollbackMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/rollback', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdRollbackMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['rollback']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['rollback']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdRollbackMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['rollback']['$post']>,
+    ) {
+      return parseResponse(client.v2.sandboxes[':sandbox_id'].rollback.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdRollback<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['rollback']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['rollback']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdRollbackMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdSnapshotsMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/snapshots', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdSnapshotsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['snapshots']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['snapshots']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdSnapshotsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['snapshots']['$post']>,
+    ) {
+      return parseResponse(client.v2.sandboxes[':sandbox_id'].snapshots.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdSnapshots<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['snapshots']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['snapshots']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdSnapshotsMutationOptions<
     TError,
     TOnMutateResult
   >(clientOptions)
@@ -61573,6 +63421,987 @@ export function useV2SandboxesSandboxIdCommandsPidStream<
           }),
         )
       },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdExecMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/exec', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdExecMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['exec']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['exec']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdExecMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['exec']['$post']>,
+    ) {
+      return parseResponse(client.v2.sandboxes[':sandbox_id'].exec.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdExec<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['exec']['$post']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['exec']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdExecMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdExecExecIdResizeMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/exec/:exec_id/resize', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdExecExecIdResizeMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['resize']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['resize']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdExecExecIdResizeMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['resize']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v2.sandboxes[':sandbox_id'].exec[':exec_id'].resize.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdExecExecIdResize<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['resize']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['resize']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdExecExecIdResizeMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdExecExecIdStdinMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/exec/:exec_id/stdin', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdExecExecIdStdinMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['stdin']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['stdin']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdExecExecIdStdinMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['stdin']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v2.sandboxes[':sandbox_id'].exec[':exec_id'].stdin.$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdExecExecIdStdin<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['stdin']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['exec'][':exec_id']['stdin']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdExecExecIdStdinMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV2SandboxesSandboxIdFilesDownloadQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+  >,
+) {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/download', toValue(args)] as const
+}
+
+export function getV2SandboxesSandboxIdFilesDownloadQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2SandboxesSandboxIdFilesDownloadQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.sandboxes[':sandbox_id'].files.download.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2SandboxesSandboxIdFilesDownload<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']
+                  >
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV2SandboxesSandboxIdFilesDownloadQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['download']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2SandboxesSandboxIdFilesDownloadQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2SandboxesSandboxIdFilesDownloadQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.sandboxes[':sandbox_id'].files.download.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getV2SandboxesSandboxIdFilesExistsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+  >,
+) {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/exists', toValue(args)] as const
+}
+
+export function getV2SandboxesSandboxIdFilesExistsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2SandboxesSandboxIdFilesExistsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.sandboxes[':sandbox_id'].files.exists.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2SandboxesSandboxIdFilesExists<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV2SandboxesSandboxIdFilesExistsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['exists']['$get']>
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2SandboxesSandboxIdFilesExistsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2SandboxesSandboxIdFilesExistsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.sandboxes[':sandbox_id'].files.exists.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getV2SandboxesSandboxIdFilesInfoQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+  >,
+) {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/info', toValue(args)] as const
+}
+
+export function getV2SandboxesSandboxIdFilesInfoQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2SandboxesSandboxIdFilesInfoQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.sandboxes[':sandbox_id'].files.info.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2SandboxesSandboxIdFilesInfo<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV2SandboxesSandboxIdFilesInfoQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['info']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2SandboxesSandboxIdFilesInfoQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2SandboxesSandboxIdFilesInfoQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.sandboxes[':sandbox_id'].files.info.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getV2SandboxesSandboxIdFilesListQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+  >,
+) {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/list', toValue(args)] as const
+}
+
+export function getV2SandboxesSandboxIdFilesListQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2SandboxesSandboxIdFilesListQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.sandboxes[':sandbox_id'].files.list.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2SandboxesSandboxIdFilesList<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getV2SandboxesSandboxIdFilesListQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['list']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2SandboxesSandboxIdFilesListQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2SandboxesSandboxIdFilesListQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.sandboxes[':sandbox_id'].files.list.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdFilesMakeDirectoryMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/make-directory', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdFilesMakeDirectoryMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.sandboxes)[':sandbox_id']['files']['make-directory']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2.sandboxes)[':sandbox_id']['files']['make-directory']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdFilesMakeDirectoryMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.sandboxes)[':sandbox_id']['files']['make-directory']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.v2.sandboxes[':sandbox_id'].files['make-directory'].$post(args, options),
+      )
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdFilesMakeDirectory<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.sandboxes)[':sandbox_id']['files']['make-directory']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.sandboxes)[':sandbox_id']['files']['make-directory']['$post']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdFilesMakeDirectoryMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdFilesMoveMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/move', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdFilesMoveMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['move']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['move']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdFilesMoveMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['move']['$post']>,
+    ) {
+      return parseResponse(client.v2.sandboxes[':sandbox_id'].files.move.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdFilesMove<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['move']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['move']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdFilesMoveMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdFilesRemoveMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/remove', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdFilesRemoveMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['remove']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['remove']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdFilesRemoveMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.sandboxes)[':sandbox_id']['files']['remove']['$post']
+      >,
+    ) {
+      return parseResponse(client.v2.sandboxes[':sandbox_id'].files.remove.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdFilesRemove<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.sandboxes)[':sandbox_id']['files']['remove']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['remove']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdFilesRemoveMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2SandboxesSandboxIdFilesUploadMutationKey() {
+  return ['v2', '/v2/sandboxes/:sandbox_id/files/upload', 'POST'] as const
+}
+
+export function getPostV2SandboxesSandboxIdFilesUploadMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['upload']['$post']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['upload']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2SandboxesSandboxIdFilesUploadMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.sandboxes)[':sandbox_id']['files']['upload']['$post']
+      >,
+    ) {
+      return parseResponse(client.v2.sandboxes[':sandbox_id'].files.upload.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2SandboxesSandboxIdFilesUpload<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.sandboxes)[':sandbox_id']['files']['upload']['$post']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.sandboxes)[':sandbox_id']['files']['upload']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2SandboxesSandboxIdFilesUploadMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
     },
     queryClient,
   )

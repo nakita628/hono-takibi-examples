@@ -1,19 +1,19 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteConvertApiPromRulesNamespaceTitleGroupRoute,
-  deleteConvertApiPromRulesNamespaceTitleRoute,
-  deleteConvertPrometheusConfigV1RulesNamespaceTitleGroupRoute,
-  deleteConvertPrometheusConfigV1RulesNamespaceTitleRoute,
-  getConvertApiPromRulesNamespaceTitleGroupRoute,
-  getConvertApiPromRulesNamespaceTitleRoute,
   getConvertApiPromRulesRoute,
-  getConvertPrometheusConfigV1RulesNamespaceTitleGroupRoute,
-  getConvertPrometheusConfigV1RulesNamespaceTitleRoute,
-  getConvertPrometheusConfigV1RulesRoute,
-  postConvertApiPromRulesNamespaceTitleRoute,
   postConvertApiPromRulesRoute,
-  postConvertPrometheusConfigV1RulesNamespaceTitleRoute,
+  deleteConvertApiPromRulesNamespaceTitleRoute,
+  getConvertApiPromRulesNamespaceTitleRoute,
+  postConvertApiPromRulesNamespaceTitleRoute,
+  deleteConvertApiPromRulesNamespaceTitleGroupRoute,
+  getConvertApiPromRulesNamespaceTitleGroupRoute,
+  getConvertPrometheusConfigV1RulesRoute,
   postConvertPrometheusConfigV1RulesRoute,
+  deleteConvertPrometheusConfigV1RulesNamespaceTitleRoute,
+  getConvertPrometheusConfigV1RulesNamespaceTitleRoute,
+  postConvertPrometheusConfigV1RulesNamespaceTitleRoute,
+  deleteConvertPrometheusConfigV1RulesNamespaceTitleGroupRoute,
+  getConvertPrometheusConfigV1RulesNamespaceTitleGroupRoute,
 } from '../routes'
 
 export const getConvertApiPromRulesRouteHandler: RouteHandler<

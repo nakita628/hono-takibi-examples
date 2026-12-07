@@ -1,14 +1,14 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
 import {
   getMerchantsMerchantAccountConnectedDevicesRoute,
-  getMerchantsMerchantAccountDevicesDeviceIdStatusRoute,
   postMerchantsMerchantAccountDevicesDeviceIdAsyncRoute,
+  getMerchantsMerchantAccountDevicesDeviceIdStatusRoute,
   postMerchantsMerchantAccountDevicesDeviceIdSyncRoute,
 } from './routes'
 import {
   getMerchantsMerchantAccountConnectedDevicesRouteHandler,
-  getMerchantsMerchantAccountDevicesDeviceIdStatusRouteHandler,
   postMerchantsMerchantAccountDevicesDeviceIdAsyncRouteHandler,
+  getMerchantsMerchantAccountDevicesDeviceIdStatusRouteHandler,
   postMerchantsMerchantAccountDevicesDeviceIdSyncRouteHandler,
 } from './handlers'
 

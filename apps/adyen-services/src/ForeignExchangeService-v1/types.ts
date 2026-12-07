@@ -1,6 +1,6 @@
 type ExchangeSide = 'buy' | 'sell'
 type Amount = { currency: string; value: bigint }
-type RateType = 'splitPayment' | 'balanceConversion' | 'transfer' | 'splitRefund'
+type RateType = 'splitPayment' | 'balanceConversion' | 'transfer' | 'splitRefund' | 'mcpDirect'
 type CalculateRateRequestItem = {
   exchangeSide: ExchangeSide
   sourceAmount: Amount
@@ -9,23 +9,23 @@ type CalculateRateRequestItem = {
 }
 type CalculateRateRequest = { exchangeCalculations: CalculateRateRequestItem[] }
 type CalculateRateResponseItem = {
-  appliedExchangeRate?: number | undefined
-  exchangeSide?: string | undefined
-  sourceAmount?: Amount | undefined
-  targetAmount?: Amount | undefined
-  type?: string | undefined
+  appliedExchangeRate?: number
+  exchangeSide?: string
+  sourceAmount?: Amount
+  targetAmount?: Amount
+  type?: string
 }
-type CalculateRateResponse = { exchangeCalculations?: CalculateRateResponseItem[] | undefined }
-type InvalidField = { name: string; value: string; message: string }
+type CalculateRateResponse = { exchangeCalculations?: CalculateRateResponseItem[] }
+type InvalidField = { message: string; name: string; value: string }
 type DefaultErrorResponseEntity = {
-  detail?: string | undefined
-  errorCode?: string | undefined
-  instance?: string | undefined
-  invalidFields?: InvalidField[] | undefined
-  requestId?: string | undefined
-  status?: number | undefined
-  title?: string | undefined
-  type?: string | undefined
+  detail?: string
+  errorCode?: string
+  instance?: string
+  invalidFields?: InvalidField[]
+  requestId?: string
+  status?: number
+  title?: string
+  type?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,

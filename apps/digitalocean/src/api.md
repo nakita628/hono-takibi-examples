@@ -63557,8 +63557,8 @@ Creates a persistent workspace with a fixed size limit. A workspace is a set of 
 |400|Bad Request|Invalid body, such as a missing or out-of-range size_limit_gib, a name longer than 255 characters, or an unknown field.|[error](#schemaerror)|
 |401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
 |403|Forbidden|The request has no user identity, the team's account has been cleaned up, or persistent workspaces are not enabled for this team.|[error](#schemaerror)|
-|409|Conflict|The team's workspace count or total size limit is reached, or a create with this Idempotency-Key is still in progress or created a workspace that is being deleted.|[error](#schemaerror)|
-|422|Unprocessable Entity|The Idempotency-Key was already used with a different body.|[error](#schemaerror)|
+|409|Conflict|Branch on the error `id`. Permanent until the team frees capacity: `workspace_quota_exceeded` (the team's workspace count or total size limit is reached; the message says which). Transient, retry in a moment with the same Idempotency-Key: `idempotency_in_progress` (the first request with this key is still running) or `idempotency_resource_deleting` (the key belongs to a workspace that is being deleted).|[error](#schemaerror)|
+|422|Unprocessable Entity|`idempotency_key_reused`: the Idempotency-Key was already used with a different body. Permanent for this key; send the new request with a new key.|[error](#schemaerror)|
 |429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
 |500|Internal Server Error|There was a server error.|[error](#schemaerror)|
 |501|Not Implemented|Persistent workspaces are not available yet.|[error](#schemaerror)|
@@ -87640,11 +87640,10 @@ Note: Caching cluster creates are no longer supported as of 2025-04-30T00:00:00Z
 |» project_id|body|string(uuid)|false|The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster, it will be assigned to your default project.<br><br>Requires `project:assign_resource` scope.|
 |» rules|body|[[firewall_rule](#schemafirewall_rule)]|false|none|
 |» storage_size_mib|body|integer|false|Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.|
-|» autoscale|body|object|false|Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster.|
-|» » storage|body|object|false|none|
-|» » » enabled|body|boolean|true|Whether storage autoscaling is enabled for the cluster|
-|» » » threshold_percent|body|integer|false|The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.|
-|» » » increment_gib|body|integer|false|The amount of additional storage to add (in GiB) when autoscaling is triggered|
+|» storage_autoscale|body|object|false|Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.|
+|» » enabled|body|boolean|true|Whether storage autoscaling is enabled for the cluster|
+|» » threshold_percent|body|integer|false|The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage, additional storage will be added automatically.|
+|» » increment_gib|body|integer|false|The amount of additional storage to add (in GiB) when autoscaling is triggered|
 |» do_settings|body|object|false|none|
 |» » service_cnames|body|[string]|false|An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g., "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.|
 |» backup_restore|body|[database_backup](#schemadatabase_backup)|false|none|
@@ -93936,12 +93935,10 @@ The response will be a JSON object with autoscaling configuration details.
 
 ```json
 {
-  "autoscale": {
-    "storage": {
-      "enabled": true,
-      "threshold_percent": 80,
-      "increment_gib": 10
-    }
+  "storage": {
+    "enabled": true,
+    "threshold_percent": 80,
+    "increment_gib": 10
   }
 }
 ```
@@ -93995,20 +93992,12 @@ The response will be a JSON object with autoscaling configuration details.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|A JSON object with autoscale configuration details.|Inline|
+|200|OK|A JSON object with autoscale configuration details.|[database_autoscale_params](#schemadatabase_autoscale_params)|
 |401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
 |404|Not Found|The resource was not found.|[error](#schemaerror)|
 |429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
 |500|Internal Server Error|There was a server error.|[error](#schemaerror)|
 |default|Default|There was an unexpected error.|[error](#schemaerror)|
-
-<h3 id="retrieve-autoscale-configuration-for-a-database-cluster-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|autoscale|[database_autoscale_params](#schemadatabase_autoscale_params)|false|none|Contains all autoscaling configuration for a database cluster|
 
 ### Response Headers
 
@@ -116556,6 +116545,2088 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearer_auth
 </aside>
 
+## List Log Export Destinations
+
+<a id="opIdinsights_list_logExportDestinations"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/destinations \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/insights/log-export/destinations`
+
+To list the log export destinations in your team, send a GET request to
+`/v2/insights/log-export/destinations`.
+
+Results are paginated with `pagination.page` and `pagination.per_page`
+(default `20`, maximum `200`) and can be sorted with `pagination.sort`
+(`name`, `created_at`, or `updated_at`) and `pagination.sort_direction`.
+Optionally filter by `name` (substring match) and `enabled`.
+
+
+<h3 id="list-log-export-destinations-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|pagination.page|query|integer|false|Which 'page' of paginated results to return.|
+|pagination.per_page|query|integer|false|Number of items returned per page.|
+|pagination.sort|query|string|false|Field to sort by. Matched case-insensitively. Any other value is rejected with `400`.|
+|pagination.sort_direction|query|string|false|Sort direction.|
+|name|query|string|false|Only return destinations whose name contains this value.|
+|enabled|query|boolean|false|Only return items with this enabled state.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|pagination.sort|name|
+|pagination.sort|created_at|
+|pagination.sort|updated_at|
+|pagination.sort_direction|asc|
+|pagination.sort_direction|desc|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "destinations": [
+    {
+      "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "name": "Production OTLP collector",
+      "endpoint": "https://otlp.example.com/otlp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "secret": true,
+          "secret_configured": true
+        },
+        {
+          "name": "X-Scope-OrgID",
+          "value": "tenant-1"
+        }
+      ],
+      "enabled": true,
+      "status": {
+        "delivery_status": "DELIVERY_STATUS_ACTIVE",
+        "regions": [
+          {
+            "region": "nyc1",
+            "delivery_status": "DELIVERY_STATUS_ACTIVE",
+            "last_success_at": "2026-11-20T10:15:00Z",
+            "last_report_at": "2026-11-20T10:16:00Z"
+          }
+        ]
+      },
+      "created_at": "2026-11-20T09:30:00Z",
+      "updated_at": "2026-11-20T09:30:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pages": 1,
+    "per_page": 20,
+    "total": 1
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="list-log-export-destinations-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A paginated list of log export destinations.|[log_export_list_destinations_response](#schemalog_export_list_destinations_response)|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Create a Log Export Destination
+
+<a id="opIdinsights_create_logExportDestination"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/destinations \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "name": "Production OTLP collector",
+    "endpoint": "https://otlp.example.com/otlp",
+    "headers": [
+      {
+        "name": "Authorization",
+        "value": "Bearer example-token",
+        "secret": true
+      },
+      {
+        "name": "X-Scope-OrgID",
+        "value": "tenant-1"
+      }
+    ],
+    "enabled": true
+  }'
+```
+
+`POST /v2/insights/log-export/destinations`
+
+To create a log export destination, send a POST request to
+`/v2/insights/log-export/destinations` with a `name` and an `endpoint`. A
+destination is an OTLP/HTTP endpoint that receives exported logs; add a
+log export policy to choose which logs are sent to it.
+
+Header values marked `secret` are write-only. Subsequent reads never return
+secret values; they report `secret_configured` instead.
+
+Destination names and endpoints are unique within a team; reusing either
+returns `409`. Reaching the team's destination limit returns `429` with
+error `id` `log_export_destination_limit_reached`. Temporary header-
+encryption failures return `503`.
+
+The response status is `200` and the body contains the created destination.
+
+
+> Body parameter
+
+```json
+{
+  "name": "Production OTLP collector",
+  "endpoint": "https://otlp.example.com/otlp",
+  "headers": [
+    {
+      "name": "Authorization",
+      "value": "Bearer example-token",
+      "secret": true
+    },
+    {
+      "name": "X-Scope-OrgID",
+      "value": "tenant-1"
+    }
+  ],
+  "enabled": true
+}
+```
+
+<h3 id="create-a-log-export-destination-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[log_export_destination_create_request](#schemalog_export_destination_create_request)|true|none|
+|» name|body|string|true|The destination's display name, unique within the team.|
+|» endpoint|body|string|true|The HTTPS OTLP/HTTP base URL. The exporter appends `/v1/logs`, so the<br>URL must not include it. The scheme must be `https`, the URL must not<br>carry a user name or password, and the host must not be localhost, a<br>cluster-internal or DigitalOcean name, or a private, loopback,<br>link-local, or otherwise reserved IP address. Do not put credentials or<br>tokens in the URL; it is stored and returned in plaintext. Use headers<br>instead.<br>|
+|» headers|body|[[log_export_header_write](#schemalog_export_header_write)]|false|The headers to send with each export request.|
+|» enabled|body|boolean|false|Whether logs are sent to this destination.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "destination": {
+    "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "name": "Production OTLP collector",
+    "endpoint": "https://otlp.example.com/otlp",
+    "headers": [
+      {
+        "name": "Authorization",
+        "secret": true,
+        "secret_configured": true
+      },
+      {
+        "name": "X-Scope-OrgID",
+        "value": "tenant-1"
+      }
+    ],
+    "enabled": true,
+    "status": {
+      "delivery_status": "DELIVERY_STATUS_ACTIVE",
+      "regions": [
+        {
+          "region": "nyc1",
+          "delivery_status": "DELIVERY_STATUS_ACTIVE",
+          "last_success_at": "2026-11-20T10:15:00Z",
+          "last_report_at": "2026-11-20T10:16:00Z"
+        }
+      ]
+    },
+    "created_at": "2026-11-20T09:30:00Z",
+    "updated_at": "2026-11-20T09:30:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you were accessing could not be found.",
+  "request_id": "4d9d8375-3c56-4925-a3e7-eb137fed17e9"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="create-a-log-export-destination-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A single log export destination.|Inline|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|409|Conflict|The request could not be completed due to a conflict.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|503|Service Unavailable|Header encryption is temporarily unavailable. Retry the request.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="create-a-log-export-destination-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|destination|[log_export_destination](#schemalog_export_destination)|true|none|A log export destination: an OTLP/HTTP endpoint that receives exported logs.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|503|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Test a Log Export Destination Configuration
+
+<a id="opIdinsights_validate_logExportDestinationConfig"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/destinations/test \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "destination_config": {
+      "endpoint": "https://otlp.example.com/otlp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer example-token",
+          "secret": true
+        }
+      ]
+    }
+  }'
+```
+
+`POST /v2/insights/log-export/destinations/test`
+
+To send a test payload to a destination that has not been created yet, send
+a POST request to `/v2/insights/log-export/destinations/test` with a
+`destination_config`. The endpoint and headers are used for the test and are
+not stored. The scope required is `insights:update`.
+
+The endpoint must pass the same rules as the `endpoint` of a create request,
+or the request returns `400`. A successful test does not guarantee that
+creating the destination will succeed: the name is required, the team's
+destination limit may be reached, and the endpoint must be unique among the
+team's destinations.
+
+A failed delivery is reported in the response body (often without a
+`success` key, with `error` set); the HTTP status is still `200`. Treat a
+missing `success` as `false`. Tests are rate limited per team and return
+`429` when the limit is reached.
+
+
+> Body parameter
+
+```json
+{
+  "destination_config": {
+    "endpoint": "https://otlp.example.com/otlp",
+    "headers": [
+      {
+        "name": "Authorization",
+        "value": "Bearer example-token",
+        "secret": true
+      }
+    ]
+  }
+}
+```
+
+<h3 id="test-a-log-export-destination-configuration-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[log_export_destination_test_request](#schemalog_export_destination_test_request)|true|none|
+|» destination_config|body|[log_export_destination_config](#schemalog_export_destination_config)|true|A destination configuration to test before the destination is created.<br>Only `endpoint` and `headers` are used to send the test payload; `name` and<br>`enabled` are accepted for parity with a destination and have no effect.<br>|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="test-a-log-export-destination-configuration-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The result of the test. A failed delivery is reported in the body (often without a `success` key, with `error` set), not with an HTTP error status. Treat a missing `success` as `false`.|[log_export_test_result](#schemalog_export_test_result)|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Retrieve a Log Export Destination
+
+<a id="opIdinsights_get_logExportDestination"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/destinations/7c9e6679-7425-40de-944b-e07fc1f90ae7 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/insights/log-export/destinations/{uuid}`
+
+To retrieve a log export destination, send a GET request to
+`/v2/insights/log-export/destinations/{uuid}`. Secret header values are never
+returned.
+
+
+<h3 id="retrieve-a-log-export-destination-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|uuid|path|string(uuid)|true|A unique identifier for a log export destination.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "destination": {
+    "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "name": "Production OTLP collector",
+    "endpoint": "https://otlp.example.com/otlp",
+    "headers": [
+      {
+        "name": "Authorization",
+        "secret": true,
+        "secret_configured": true
+      },
+      {
+        "name": "X-Scope-OrgID",
+        "value": "tenant-1"
+      }
+    ],
+    "enabled": true,
+    "status": {
+      "delivery_status": "DELIVERY_STATUS_ACTIVE",
+      "regions": [
+        {
+          "region": "nyc1",
+          "delivery_status": "DELIVERY_STATUS_ACTIVE",
+          "last_success_at": "2026-11-20T10:15:00Z",
+          "last_report_at": "2026-11-20T10:16:00Z"
+        }
+      ]
+    },
+    "created_at": "2026-11-20T09:30:00Z",
+    "updated_at": "2026-11-20T09:30:00Z"
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you requested could not be found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="retrieve-a-log-export-destination-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A single log export destination.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|404|Not Found|The resource was not found.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="retrieve-a-log-export-destination-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|destination|[log_export_destination](#schemalog_export_destination)|true|none|A log export destination: an OTLP/HTTP endpoint that receives exported logs.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Update a Log Export Destination
+
+<a id="opIdinsights_update_logExportDestination"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/destinations/7c9e6679-7425-40de-944b-e07fc1f90ae7 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "name": "Production OTLP collector",
+    "enabled": true,
+    "headers": [
+      {
+        "name": "Authorization",
+        "secret": true
+      },
+      {
+        "name": "X-Scope-OrgID",
+        "value": "tenant-2"
+      }
+    ]
+  }'
+```
+
+`PUT /v2/insights/log-export/destinations/{uuid}`
+
+To update a log export destination, send a PUT request to
+`/v2/insights/log-export/destinations/{uuid}`.
+
+Omitted `name`, `endpoint`, and `enabled` keep their stored values.
+
+`headers` always replaces the stored list. A null, omitted, or empty
+`headers` value clears every header, including secrets. On every update that
+should keep headers, send the full list again. To keep a secret header,
+include it with its `name` and `secret` set to `true` and omit `value`.
+
+Changing the name or endpoint to one already used by another destination in
+your team returns `409`. A concurrent header update may also return `409`
+(retry). Temporary header-encryption failures return `503`.
+
+
+> Body parameter
+
+```json
+{
+  "name": "Production OTLP collector",
+  "enabled": true,
+  "headers": [
+    {
+      "name": "Authorization",
+      "secret": true
+    },
+    {
+      "name": "X-Scope-OrgID",
+      "value": "tenant-2"
+    }
+  ]
+}
+```
+
+<h3 id="update-a-log-export-destination-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|uuid|path|string(uuid)|true|A unique identifier for a log export destination.|
+|body|body|[log_export_destination_update_request](#schemalog_export_destination_update_request)|true|none|
+|» name|body|string|false|The new display name, unique within the team.|
+|» endpoint|body|string|false|The HTTPS OTLP/HTTP base URL. The exporter appends `/v1/logs`, so the<br>URL must not include it. The scheme must be `https`, the URL must not<br>carry a user name or password, and the host must not be localhost, a<br>cluster-internal or DigitalOcean name, or a private, loopback,<br>link-local, or otherwise reserved IP address. Do not put credentials or<br>tokens in the URL; it is stored and returned in plaintext. Use headers<br>instead.<br>|
+|» enabled|body|boolean|false|The new enabled state.|
+|» headers|body|[[log_export_header_write](#schemalog_export_header_write)]|false|Replaces all headers. A null, omitted, or empty value clears the list (including secrets). For a secret header you intend to keep, omit `value`.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "destination": {
+    "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "name": "Production OTLP collector",
+    "endpoint": "https://otlp.example.com/otlp",
+    "headers": [
+      {
+        "name": "Authorization",
+        "secret": true,
+        "secret_configured": true
+      },
+      {
+        "name": "X-Scope-OrgID",
+        "value": "tenant-1"
+      }
+    ],
+    "enabled": true,
+    "status": {
+      "delivery_status": "DELIVERY_STATUS_ACTIVE",
+      "regions": [
+        {
+          "region": "nyc1",
+          "delivery_status": "DELIVERY_STATUS_ACTIVE",
+          "last_success_at": "2026-11-20T10:15:00Z",
+          "last_report_at": "2026-11-20T10:16:00Z"
+        }
+      ]
+    },
+    "created_at": "2026-11-20T09:30:00Z",
+    "updated_at": "2026-11-20T09:30:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you requested could not be found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you were accessing could not be found.",
+  "request_id": "4d9d8375-3c56-4925-a3e7-eb137fed17e9"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="update-a-log-export-destination-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A single log export destination.|Inline|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|404|Not Found|The resource was not found.|[error](#schemaerror)|
+|409|Conflict|The request could not be completed due to a conflict.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|503|Service Unavailable|Header encryption is temporarily unavailable. Retry the request.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="update-a-log-export-destination-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|destination|[log_export_destination](#schemalog_export_destination)|true|none|A log export destination: an OTLP/HTTP endpoint that receives exported logs.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|503|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Delete a Log Export Destination
+
+<a id="opIdinsights_delete_logExportDestination"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/destinations/7c9e6679-7425-40de-944b-e07fc1f90ae7 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /v2/insights/log-export/destinations/{uuid}`
+
+To delete a log export destination, send a DELETE request to
+`/v2/insights/log-export/destinations/{uuid}`.
+
+A destination that is still referenced by a log export policy, enabled or
+disabled, cannot be deleted and the request returns `400`. Delete the policies
+or point them at another destination first.
+
+A successful request returns `200` with an empty JSON object as the body.
+
+
+<h3 id="delete-a-log-export-destination-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|uuid|path|string(uuid)|true|A unique identifier for a log export destination.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you requested could not be found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="delete-a-log-export-destination-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The resource was deleted. The body is an empty JSON object.|Inline|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|404|Not Found|The resource was not found.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Test a Log Export Destination
+
+<a id="opIdinsights_validate_logExportDestination"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/destinations/7c9e6679-7425-40de-944b-e07fc1f90ae7/test \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /v2/insights/log-export/destinations/{uuid}/test`
+
+To send a test payload to an existing log export destination, send a POST
+request to `/v2/insights/log-export/destinations/{uuid}/test`. The test uses
+the stored endpoint and headers, including secret headers, so it requires
+the `insights:update` scope.
+
+The test never changes the destination's delivery status. A failed delivery
+is reported in the response body (often without a `success` key, with
+`error` set); the HTTP status is still `200`. Treat a missing `success` as
+`false`. A stored endpoint that no longer passes egress validation returns
+`400`. Tests are rate limited per team and return `429` when the limit is
+reached.
+
+
+<h3 id="test-a-log-export-destination-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|uuid|path|string(uuid)|true|A unique identifier for a log export destination.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "success": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you requested could not be found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="test-a-log-export-destination-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The result of the test. A failed delivery is reported in the body (often without a `success` key, with `error` set), not with an HTTP error status. Treat a missing `success` as `false`.|[log_export_test_result](#schemalog_export_test_result)|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|404|Not Found|The resource was not found.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## List Log Export Policies
+
+<a id="opIdinsights_list_logExportPolicies"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/policies \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/insights/log-export/policies`
+
+To list the log export policies in your team, send a GET request to
+`/v2/insights/log-export/policies`.
+
+Results are paginated with `pagination.page` and `pagination.per_page`
+(default `20`, maximum `200`) and can be sorted with `pagination.sort`
+(`name`, `region`, `created_at`, or `updated_at`) and
+`pagination.sort_direction`. Optionally filter by `name` (substring match),
+`destination_uuid`, `region`, and `enabled`.
+
+
+<h3 id="list-log-export-policies-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|pagination.page|query|integer|false|Which 'page' of paginated results to return.|
+|pagination.per_page|query|integer|false|Number of items returned per page.|
+|pagination.sort|query|string|false|Field to sort by. Matched case-insensitively. Any other value is rejected with `400`.|
+|pagination.sort_direction|query|string|false|Sort direction.|
+|name|query|string|false|Only return policies whose name contains this value.|
+|destination_uuid|query|string(uuid)|false|Only return policies that send to this destination.|
+|region|query|string|false|Only return policies for this region.|
+|enabled|query|boolean|false|Only return items with this enabled state.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|pagination.sort|name|
+|pagination.sort|region|
+|pagination.sort|created_at|
+|pagination.sort|updated_at|
+|pagination.sort_direction|asc|
+|pagination.sort_direction|desc|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "policies": [
+    {
+      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+      "name": "Production Droplet logs",
+      "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "resource_urns": [
+        "do:droplet:12345"
+      ],
+      "region": "nyc1",
+      "enabled": true,
+      "created_at": "2026-11-20T09:45:00Z",
+      "updated_at": "2026-11-20T09:45:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pages": 1,
+    "per_page": 20,
+    "total": 1
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="list-log-export-policies-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A paginated list of log export policies.|[log_export_list_policies_response](#schemalog_export_list_policies_response)|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Create a Log Export Policy
+
+<a id="opIdinsights_create_logExportPolicy"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/policies \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "name": "Production Droplet logs",
+    "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "region": "nyc1",
+    "resource_urns": [
+      "do:droplet:12345"
+    ],
+    "enabled": true
+  }'
+```
+
+`POST /v2/insights/log-export/policies`
+
+To create a log export policy, send a POST request to
+`/v2/insights/log-export/policies` with a `name`, a `destination_uuid`, and a
+`region`. A policy selects your team's logs in one region and sends them to a
+destination. When `resource_urns` is empty, all of the team's logs in the
+region are exported.
+
+Policy names are unique within a team; reusing one returns `409`. An unknown
+destination, or one owned by another team, returns `404`. Reaching the team's
+policy limit returns `429` with error `id` `log_export_policy_limit_reached`.
+Reaching the destination's per-destination policy limit returns `429` with
+error `id` `log_export_policies_per_destination_limit_reached`.
+
+The response status is `200` and the body contains the created policy.
+
+
+> Body parameter
+
+```json
+{
+  "name": "Production Droplet logs",
+  "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "region": "nyc1",
+  "resource_urns": [
+    "do:droplet:12345"
+  ],
+  "enabled": true
+}
+```
+
+<h3 id="create-a-log-export-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[log_export_policy_create_request](#schemalog_export_policy_create_request)|true|none|
+|» name|body|string|true|The policy's display name, unique within the team.|
+|» destination_uuid|body|string(uuid)|true|The unique identifier of a destination in your team.|
+|» resource_urns|body|[string]|false|The resource URNs whose logs are exported. Empty selects all logs of the team in the region.|
+|» region|body|string|true|The region whose logs are exported. It cannot be changed later.|
+|» enabled|body|boolean|false|Whether logs are exported by this policy.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "policy": {
+    "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+    "name": "Production Droplet logs",
+    "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "resource_urns": [
+      "do:droplet:12345"
+    ],
+    "region": "nyc1",
+    "enabled": true,
+    "created_at": "2026-11-20T09:45:00Z",
+    "updated_at": "2026-11-20T09:45:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you requested could not be found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="create-a-log-export-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A single log export policy.|Inline|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|404|Not Found|The resource was not found.|[error](#schemaerror)|
+|409|Conflict|The request could not be completed due to a conflict.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="create-a-log-export-policy-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|policy|[log_export_policy](#schemalog_export_policy)|true|none|A log export policy. A policy selects a team's logs in one region and sends them to a destination. A policy has no status of its own; see the status of its destination.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Retrieve a Log Export Policy
+
+<a id="opIdinsights_get_logExportPolicy"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/policies/3f2504e0-4f89-41d3-9a0c-0305e82c3301 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/insights/log-export/policies/{uuid}`
+
+To retrieve a log export policy, send a GET request to
+`/v2/insights/log-export/policies/{uuid}`.
+
+
+<h3 id="retrieve-a-log-export-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|uuid|path|string(uuid)|true|A unique identifier for a log export policy.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "policy": {
+    "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+    "name": "Production Droplet logs",
+    "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "resource_urns": [
+      "do:droplet:12345"
+    ],
+    "region": "nyc1",
+    "enabled": true,
+    "created_at": "2026-11-20T09:45:00Z",
+    "updated_at": "2026-11-20T09:45:00Z"
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you requested could not be found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="retrieve-a-log-export-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A single log export policy.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|404|Not Found|The resource was not found.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="retrieve-a-log-export-policy-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|policy|[log_export_policy](#schemalog_export_policy)|true|none|A log export policy. A policy selects a team's logs in one region and sends them to a destination. A policy has no status of its own; see the status of its destination.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Update a Log Export Policy
+
+<a id="opIdinsights_update_logExportPolicy"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/policies/3f2504e0-4f89-41d3-9a0c-0305e82c3301 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "name": "Production Droplet logs",
+    "enabled": false,
+    "resource_urns": [
+      "do:droplet:12345",
+      "do:droplet:67890"
+    ]
+  }'
+```
+
+`PUT /v2/insights/log-export/policies/{uuid}`
+
+To update a log export policy, send a PUT request to
+`/v2/insights/log-export/policies/{uuid}`.
+
+Omitted `name`, `destination_uuid`, and `enabled` keep their stored values.
+The region cannot be changed. `resource_urns` always replaces the stored list;
+a null or empty value selects all of the team's logs in the policy's region.
+
+Changing the name to one already used by another policy in your team returns
+`409`. An unknown destination, or one owned by another team, returns `404`.
+
+
+> Body parameter
+
+```json
+{
+  "name": "Production Droplet logs",
+  "enabled": false,
+  "resource_urns": [
+    "do:droplet:12345",
+    "do:droplet:67890"
+  ]
+}
+```
+
+<h3 id="update-a-log-export-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|uuid|path|string(uuid)|true|A unique identifier for a log export policy.|
+|body|body|[log_export_policy_update_request](#schemalog_export_policy_update_request)|true|none|
+|» name|body|string|false|The new display name, unique within the team.|
+|» destination_uuid|body|string(uuid)|false|The unique identifier of a new destination in your team.|
+|» enabled|body|boolean|false|The new enabled state.|
+|» resource_urns|body|[string]|false|Replaces all resource URNs. A null or empty value selects all logs of the team in the policy's region.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "policy": {
+    "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+    "name": "Production Droplet logs",
+    "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "resource_urns": [
+      "do:droplet:12345"
+    ],
+    "region": "nyc1",
+    "enabled": true,
+    "created_at": "2026-11-20T09:45:00Z",
+    "updated_at": "2026-11-20T09:45:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "error parsing request body",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you requested could not be found."
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="update-a-log-export-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A single log export policy.|Inline|
+|400|Bad Request|There was an error parsing the request body.|[error](#schemaerror)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|404|Not Found|The resource was not found.|[error](#schemaerror)|
+|409|Conflict|The request could not be completed due to a conflict.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="update-a-log-export-policy-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|policy|[log_export_policy](#schemalog_export_policy)|true|none|A log export policy. A policy selects a team's logs in one region and sends them to a destination. A policy has no status of its own; see the status of its destination.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Delete a Log Export Policy
+
+<a id="opIdinsights_delete_logExportPolicy"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/insights/log-export/policies/3f2504e0-4f89-41d3-9a0c-0305e82c3301 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /v2/insights/log-export/policies/{uuid}`
+
+To delete a log export policy, send a DELETE request to
+`/v2/insights/log-export/policies/{uuid}`.
+
+A successful request returns `200` with an empty JSON object as the body.
+
+
+<h3 id="delete-a-log-export-policy-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|uuid|path|string(uuid)|true|A unique identifier for a log export policy.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "The resource you requested could not be found."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="delete-a-log-export-policy-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The resource was deleted. The body is an empty JSON object.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|404|Not Found|The resource was not found.|[error](#schemaerror)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
 ## List Notification Channels
 
 <a id="opIdinsights_list_notificationChannels"></a>
@@ -128132,7 +130203,9 @@ To create a MicroVM, send a POST request to `/v2/microvms`.
 
 `name` and `source` are required. Set `source.oci_ref` to create the MicroVM from a
 `linux/amd64` container image, or `source.checkpoint_id` to create it from a checkpoint.
-With `oci_ref`, `region` and `size` are also required.
+With `oci_ref`, `region` and `size` are also required. For a private image in a
+registry other than DigitalOcean Container Registry, also set
+`source.registry_credential`.
 
 A MicroVM created from an image is returned with `state` set to `creating`. Poll
 `GET /v2/microvms/{microvm_id}` until `state` is `running`. A MicroVM created from a
@@ -128186,6 +130259,8 @@ All settings are fixed at creation. There is no update endpoint.
 |» ports|body|[integer]|false|The guest ports to declare, up to five. Must include `http_port`. Defaults to only the HTTP port. During the public preview, only the HTTP port is reachable through the MicroVM's endpoint.|
 |» environment|body|object|false|Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned in responses.|
 |» » **additionalProperties**|body|string|false|none|
+|» entrypoint|body|[string]|false|Replaces the container image's `ENTRYPOINT`. Only valid with `source.oci_ref` and fixed at create. Rejected with `source.checkpoint_id`, because a restored MicroVM keeps its origin's entrypoint. Setting `entrypoint` without `command` also drops the image's `CMD`, as with `docker run --entrypoint`. Up to 128 non-empty elements, each up to 4096 bytes and 64 KiB in total. Not returned in responses. Do not put secrets here; use `environment` instead.|
+|» command|body|[string]|false|Replaces the container image's `CMD`, the arguments passed to the entrypoint. Set it alone to keep the image's `ENTRYPOINT`. Follows the same rules and limits as `entrypoint`.|
 |» tags|body|[string]|false|Tags to apply to the MicroVM.|
 
 #### Enumerated Values
@@ -149551,9 +151626,14 @@ bearer_auth
 
 Sandboxes are isolated microVMs that run your code. By sending requests
 to the `/v2/sandboxes` endpoints, you can create, list, retrieve, pause,
-resume, and delete sandboxes; start, list, signal, write stdin to, and
-attach to commands inside a sandbox; and create, list, update, and delete
-team custom templates and poll their builds.
+resume, fork, roll back, and delete sandboxes; start, list, signal,
+write stdin to, and attach to commands inside a sandbox; start exec
+sessions with streaming output, resize, and stdin; upload, download,
+list, and manage files;
+create, list, update, and delete team custom templates and poll their
+builds; create, list, retrieve, and delete sandbox snapshots; and create,
+list, retrieve, and delete persistent workspaces that outlive any one
+sandbox and attach to a sandbox on create.
 
 ## List Sandboxes
 
@@ -149759,25 +151839,14 @@ with `Location` set to the new sandbox.
 |body|body|[sandbox_create](#schemasandbox_create)|true|none|
 |» template|body|string|true|The name of the template to create the sandbox from.|
 |» size_slug|body|string|true|The size of the sandbox, as a size slug. It must be an enabled size.|
-|» allow_internet_access|body|boolean|false|Let the sandbox reach the internet. When unset or true, egress is unrestricted. When false, the sandbox can reach only the platform file-transfer host. Allow-lists of hosts and IPs are not part of this contract yet.|
+|» allow_internet_access|body|boolean|false|Let the sandbox reach the internet. When unset or true and `network` is omitted, egress is unrestricted. When false and `network` is omitted, the sandbox can reach only the platform file-transfer host. It cannot be false when `network.allow_hosts`, `network.allow_ips`, or `network.vpc_uuid` is set.|
 |» env_vars|body|object|false|Environment variables for the sandbox. The values are secrets.|
 |» » **additionalProperties**|body|string|false|none|
+|» restore_from_snapshot_id|body|string|false|Start the sandbox from a `COMPLETE` snapshot of your team (see the sandbox snapshot endpoints). The sandbox resumes the captured memory and boot disk. `size_slug` must match the snapshot's source sandbox. `env_vars` must be empty: the snapshot keeps its environment.|
+|» network|body|[sandbox_network](#schemasandbox_network)|false|Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.|
+|» workspace_id|body|string|false|The ID of a persistent workspace to attach to the sandbox. The workspace must be `WORKSPACE_STATE_AVAILABLE`. Create one with `POST /v2/sandboxes/workspaces`.|
 
 > Example responses
-
-> 200 Response
-
-```json
-{
-  "sandbox": {
-    "sandbox_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
-    "template": "base",
-    "state": "SANDBOX_STATE_RUNNING",
-    "size_slug": "s-1vcpu-2gb",
-    "created_at": "2026-11-20T12:00:00Z"
-  }
-}
-```
 
 > 201 Response
 
@@ -149884,7 +151953,6 @@ with `Location` set to the new sandbox.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|The response is a JSON object with a `sandbox` key holding the sandbox.|Inline|
 |201|Created|The sandbox was created and is running. `Location` is set to the new sandbox.|Inline|
 |400|Bad Request|The body is not valid JSON, or it contains an unknown field.|[error-2](#schemaerror-2)|
 |401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
@@ -149898,12 +151966,6 @@ with `Location` set to the new sandbox.
 
 <h3 id="create-a-sandbox-responseschema">Response Schema</h3>
 
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|sandbox|[sandbox](#schemasandbox)|false|none|A sandbox.|
-
 Status Code **201**
 
 |Name|Type|Required|Restrictions|Description|
@@ -149914,9 +151976,6 @@ Status Code **201**
 
 |Status|Header|Type|Format|Description|
 |---|---|---|---|---|
-|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
-|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
-|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |201|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
 |201|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |201|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
@@ -149939,6 +151998,647 @@ Status Code **201**
 |422|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
 |422|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |422|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## List Workspaces
+
+<a id="opIdsandboxes_list_workspaces"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/workspaces \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/sandboxes/workspaces`
+
+List your team's persistent workspaces, optionally filtered by state.
+
+
+<h3 id="list-workspaces-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page_size|query|integer(int32)|false|The maximum number of sandboxes to return.|
+|page_token|query|string|false|The `next_page_token` of the previous page. Empty starts from the beginning.|
+|state|query|[workspace_state-2](#schemaworkspace_state-2)|false|Return only workspaces in this state. When unset, return workspaces in any state.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|state|WORKSPACE_STATE_UNSPECIFIED|
+|state|WORKSPACE_STATE_CREATING|
+|state|WORKSPACE_STATE_AVAILABLE|
+|state|WORKSPACE_STATE_ATTACHING|
+|state|WORKSPACE_STATE_ATTACHED|
+|state|WORKSPACE_STATE_RELEASING|
+|state|WORKSPACE_STATE_DELETING|
+|state|WORKSPACE_STATE_FAILED|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "workspaces": [
+    {
+      "workspace_id": "44444444-5555-4666-8777-888888888888",
+      "name": "my-workspace",
+      "size_limit_gib": 10,
+      "state": "WORKSPACE_STATE_AVAILABLE",
+      "last_saved_at": "2026-11-20T12:30:00Z",
+      "created_at": "2026-11-20T12:00:00Z"
+    }
+  ],
+  "next_page_token": ""
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="list-workspaces-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The response is a JSON object with a `workspaces` array and an optional `next_page_token` for cursor pagination.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="list-workspaces-1-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workspaces|[[workspace-2](#schemaworkspace-2)]|false|none|none|
+|next_page_token|string|false|none|The token for the next page. Empty on the last page.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Create a Workspace
+
+<a id="opIdsandboxes_create_workspace"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/workspaces \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "name": "my-workspace",
+    "size_limit_gib": 10
+  }'
+```
+
+`POST /v2/sandboxes/workspaces`
+
+Create a persistent workspace of the given size. A workspace is a durable
+disk that outlives any one sandbox. A successful create responds
+`201 Created`, with `Location` set to the new workspace. Attach it to a
+sandbox by passing its ID as `workspace_id` when you create the sandbox.
+
+
+> Body parameter
+
+```json
+{
+  "name": "my-workspace",
+  "size_limit_gib": 10
+}
+```
+
+<h3 id="create-a-workspace-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[workspace_create](#schemaworkspace_create)|true|none|
+|» name|body|string|false|An optional label for the workspace.|
+|» size_limit_gib|body|integer(int64)|true|The size limit of the workspace, in GiB. At most 100.|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "workspace": {
+    "workspace_id": "44444444-5555-4666-8777-888888888888",
+    "name": "my-workspace",
+    "size_limit_gib": 10,
+    "state": "WORKSPACE_STATE_CREATING",
+    "created_at": "2026-11-20T12:00:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 422 Response
+
+```json
+{
+  "id": "unprocessable_entity",
+  "message": "A field is missing or not acceptable.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="create-a-workspace-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|The workspace was created. `Location` may be set to the new workspace.|Inline|
+|400|Bad Request|The body is not valid JSON, or it contains an unknown field.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|422|Unprocessable Entity|A field is missing or not acceptable.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="create-a-workspace-1-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workspace|[workspace-2](#schemaworkspace-2)|false|none|A persistent disk that outlives any one sandbox.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|201|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|201|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|201|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|201|Location|string||The URL of the newly created workspace.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|422|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|422|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|422|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Retrieve a Workspace
+
+<a id="opIdsandboxes_get_workspace"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/workspaces/44444444-5555-4666-8777-888888888888 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/sandboxes/workspaces/{workspace_id}`
+
+Retrieve a workspace by ID. The workspace must belong to your team.
+
+
+<h3 id="retrieve-a-workspace-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace_id|path|string|true|The unique ID of the workspace.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "workspace": {
+    "workspace_id": "44444444-5555-4666-8777-888888888888",
+    "name": "my-workspace",
+    "size_limit_gib": 10,
+    "state": "WORKSPACE_STATE_ATTACHED",
+    "attached_sandbox_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+    "last_saved_at": "2026-11-20T12:30:00Z",
+    "created_at": "2026-11-20T12:00:00Z"
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="retrieve-a-workspace-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A successful response with a single workspace.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="retrieve-a-workspace-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workspace|[workspace-2](#schemaworkspace-2)|false|none|A persistent disk that outlives any one sandbox.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Delete a Workspace
+
+<a id="opIdsandboxes_delete_workspace"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/workspaces/44444444-5555-4666-8777-888888888888 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /v2/sandboxes/workspaces/{workspace_id}`
+
+Delete a workspace and its data. Only a workspace that is not attached to a
+sandbox can be deleted.
+
+
+<h3 id="delete-a-workspace-1-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|workspace_id|path|string|true|The unique ID of the workspace.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="delete-a-workspace-1-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The sandbox was deleted. The response body is empty.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
 |429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
@@ -150149,28 +152849,6 @@ Dockerfile API.
 
 > Example responses
 
-> 200 Response
-
-```json
-{
-  "template": {
-    "template_id": "11111111-2222-4333-8444-555555555555",
-    "name": "my-custom-template",
-    "status": "TEMPLATE_STATUS_READY",
-    "spec": {
-      "base_template": "coding-base",
-      "image": {
-        "registry": "registry.digitalocean.com",
-        "repository": "my-team/my-image",
-        "tag": "v1"
-      }
-    },
-    "created_at": "2026-11-20T12:00:00Z",
-    "updated_at": "2026-11-20T12:05:00Z"
-  }
-}
-```
-
 > 201 Response
 
 ```json
@@ -150273,7 +152951,6 @@ Dockerfile API.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|A successful response with a single template.|Inline|
 |201|Created|The template was accepted and a build was started. `Location` may be set to the new template.|Inline|
 |400|Bad Request|The body is not valid JSON, or it contains an unknown field.|[error-2](#schemaerror-2)|
 |401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
@@ -150286,12 +152963,6 @@ Dockerfile API.
 
 <h3 id="create-a-template-responseschema">Response Schema</h3>
 
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|template|[template](#schematemplate)|false|none|A team custom sandbox template.|
-
 Status Code **201**
 
 |Name|Type|Required|Restrictions|Description|
@@ -150302,9 +152973,6 @@ Status Code **201**
 
 |Status|Header|Type|Format|Description|
 |---|---|---|---|---|
-|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
-|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
-|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |201|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
 |201|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |201|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
@@ -151154,6 +153822,441 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearer_auth
 </aside>
 
+## List Snapshots
+
+<a id="opIdsandboxes_list_snapshots"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/snapshots \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/sandboxes/snapshots`
+
+List your team's snapshots, newest first. Pass `sandbox_id` to list the
+snapshots of one sandbox.
+
+
+<h3 id="list-snapshots-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|query|string|false|Return only the snapshots of this sandbox. When unset, return every snapshot of your team.|
+|page_size|query|integer(int32)|false|The maximum number of sandboxes to return.|
+|page_token|query|string|false|The `next_page_token` of the previous page. Empty starts from the beginning.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "snapshots": [
+    {
+      "snapshot_id": "33333333-4444-4555-8666-777777777777",
+      "sandbox_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+      "name": "my-snapshot",
+      "state": "SNAPSHOT_STATE_COMPLETE",
+      "size_bytes": "1073741824",
+      "created_at": "2026-11-20T12:00:00Z",
+      "ttl": "168h"
+    }
+  ],
+  "next_page_token": ""
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="list-snapshots-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The response is a JSON object with a `snapshots` array and an optional `next_page_token` for cursor pagination.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The sandbox in `sandbox_id` was not found for your team.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="list-snapshots-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|snapshots|[[snapshot](#schemasnapshot)]|false|none|none|
+|next_page_token|string|false|none|Pass this as `page_token` to get the next page. Empty on the last page.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Retrieve a Snapshot
+
+<a id="opIdsandboxes_get_snapshot"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/snapshots/33333333-4444-4555-8666-777777777777 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/sandboxes/snapshots/{snapshot_id}`
+
+Retrieve a snapshot by its ID. Use it to poll a snapshot until it is
+`COMPLETE`. The snapshot must belong to your team.
+
+
+<h3 id="retrieve-a-snapshot-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|snapshot_id|path|string|true|The ID of the snapshot.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "snapshot": {
+    "snapshot_id": "33333333-4444-4555-8666-777777777777",
+    "sandbox_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+    "name": "my-snapshot",
+    "state": "SNAPSHOT_STATE_COMPLETE",
+    "size_bytes": "1073741824",
+    "created_at": "2026-11-20T12:00:00Z",
+    "ttl": "168h"
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="retrieve-a-snapshot-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A successful response with a single snapshot.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="retrieve-a-snapshot-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|snapshot|[snapshot](#schemasnapshot)|false|none|A snapshot of a sandbox.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Delete a Snapshot
+
+<a id="opIdsandboxes_delete_snapshot"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/snapshots/33333333-4444-4555-8666-777777777777 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /v2/sandboxes/snapshots/{snapshot_id}`
+
+Delete a snapshot. Sandboxes already started from it are not affected.
+
+
+<h3 id="delete-a-snapshot-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|snapshot_id|path|string|true|The ID of the snapshot.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="delete-a-snapshot-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The sandbox was deleted. The response body is empty.|Inline|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
 ## Retrieve an Existing Sandbox
 
 <a id="opIdsandboxes_get"></a>
@@ -151728,6 +154831,608 @@ Status Code **200**
 |200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
 |200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Fork a Sandbox
+
+<a id="opIdsandboxes_post_fork"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/fork \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "count": 2
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/fork`
+
+Start `count` new sandboxes from the current state of a ready or paused
+sandbox. Each fork starts from a snapshot, named by `snapshot_id` on every
+fork. The snapshot is yours: it counts against your snapshot quota until you
+delete it like any snapshot, and deleting it does not affect the forks. A
+fork request that starts no sandbox leaves no snapshot.
+
+Retries create new forks: there is no idempotency key. `count` is 1 to 4.
+The response is `201` when at least one fork started; a fork that failed to
+start is an `error` entry in its position in `forks`.
+
+The source sandbox must be ready or paused, must not be locked, must not
+have a workspace, and must have a network that can be copied to the forks. A sandbox that was not created through this API is
+reported as not found.
+
+
+> Body parameter
+
+```json
+{
+  "count": 2
+}
+```
+
+<h3 id="fork-a-sandbox-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|body|body|[sandbox_fork](#schemasandbox_fork)|true|none|
+|» count|body|integer(int32)|true|How many forks to start, 1 to 4.|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "forks": [
+    {
+      "sandbox": {
+        "sandbox_id": "02b1f02b-e984-7a4e-bf7b-6ee7340cf73b",
+        "state": "SANDBOX_STATE_RUNNING",
+        "size_slug": "s-1vcpu-2gb",
+        "created_at": "2026-11-20T12:00:00Z",
+        "snapshot_id": "33333333-4444-4555-8666-777777777777"
+      }
+    },
+    {
+      "error": {
+        "id": "too_many_requests",
+        "message": "The team is at its sandbox limit."
+      }
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "count must be between 1 and 4.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The sandbox cannot be forked in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "The team is at its sandbox limit.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="fork-a-sandbox-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|At least one fork started. The response is a JSON object with a `forks` array: one entry per requested fork, in order. Check each entry for an `error`.|Inline|
+|400|Bad Request|The request is invalid, for example `count` is missing or outside 1 to 4.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The sandbox cannot be forked in its current state: it is not ready or paused, is locked, has a workspace, or its network cannot be copied to the forks.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The team is at its sandbox limit.|[error-2](#schemaerror-2)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="fork-a-sandbox-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|forks|[[sandbox_fork_result](#schemasandbox_fork_result)]|false|none|One entry per requested fork, in order. Each entry is a sandbox or an error.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|201|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|201|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|201|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Roll Back a Sandbox
+
+<a id="opIdsandboxes_post_rollback"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/rollback \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "snapshot_id": "33333333-4444-4555-8666-777777777777"
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/rollback`
+
+Restore a ready or paused sandbox to one of its own `COMPLETE` snapshots.
+The sandbox keeps its ID and is running when the call returns. The boot disk
+and memory come from the snapshot; environment variables are the sandbox's
+current ones. Running commands end and in-flight file transfers are
+cancelled. A sandbox with a workspace cannot be rolled back.
+
+
+> Body parameter
+
+```json
+{
+  "snapshot_id": "33333333-4444-4555-8666-777777777777"
+}
+```
+
+<h3 id="roll-back-a-sandbox-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|body|body|[sandbox_rollback](#schemasandbox_rollback)|true|none|
+|» snapshot_id|body|string|true|The ID of a `COMPLETE` snapshot taken from this sandbox.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "sandbox": {
+    "sandbox_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+    "template": "base",
+    "state": "SANDBOX_STATE_RUNNING",
+    "size_slug": "s-1vcpu-2gb",
+    "created_at": "2026-11-20T12:00:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "snapshot was not taken from this sandbox",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "snapshot not found",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "Another operation on the sandbox is in progress.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "id": "service_unavailable",
+  "message": "rollback is temporarily unavailable for this sandbox; retry",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="roll-back-a-sandbox-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The response is a JSON object with a `sandbox` key holding the sandbox.|Inline|
+|400|Bad Request|The sandbox cannot be rolled back in its current state, or the snapshot cannot be used (not `COMPLETE`, expired, or taken from another sandbox).|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|Sandbox or snapshot not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|Another operation on the sandbox is in progress. Retry after it completes.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|503|Service Unavailable|The sandbox cannot be rolled back right now, for example while an earlier rollback is being cleaned up. Retry later.|[error-2](#schemaerror-2)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="roll-back-a-sandbox-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|sandbox|[sandbox](#schemasandbox)|false|none|A sandbox.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|503|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Create a Snapshot
+
+<a id="opIdsandboxes_create_snapshot"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/snapshots \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "name": "my-snapshot",
+    "ttl": "168h"
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/snapshots`
+
+Start a snapshot of a ready or paused sandbox. The snapshot is created
+asynchronously: the response is `202` with state `CREATING`. Poll retrieve
+a snapshot until the state is `COMPLETE` or `FAILED`. The sandbox must be
+on a microVM cell. The snapshot captures the boot disk and memory, not the
+workspace data disk.
+
+
+> Body parameter
+
+```json
+{
+  "name": "my-snapshot",
+  "ttl": "168h"
+}
+```
+
+<h3 id="create-a-snapshot-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|body|body|[snapshot_create](#schemasnapshot_create)|false|none|
+|» name|body|string|false|An optional name for the snapshot. 1 to 63 characters: lowercase letters, digits and hyphens.|
+|» ttl|body|string|false|How long to keep the snapshot. When unset, the platform default applies.|
+
+> Example responses
+
+> 202 Response
+
+```json
+{
+  "snapshot": {
+    "snapshot_id": "33333333-4444-4555-8666-777777777777",
+    "sandbox_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+    "name": "my-snapshot",
+    "state": "SNAPSHOT_STATE_CREATING",
+    "created_at": "2026-11-20T12:00:00Z",
+    "ttl": "168h"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="create-a-snapshot-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|202|Accepted|The snapshot was accepted and is being created. Its state is usually `CREATING`. Poll retrieve until `COMPLETE` or `FAILED`.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="create-a-snapshot-responseschema">Response Schema</h3>
+
+Status Code **202**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|snapshot|[snapshot](#schemasnapshot)|false|none|A snapshot of a sandbox.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|202|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|202|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
 |400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
@@ -152557,6 +156262,2100 @@ Status Code **200**
 |500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
 |500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Start a Sandbox Exec
+
+<a id="opIdsandboxes_create_exec"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/exec \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "argv": [
+      "bash",
+      "-lc",
+      "echo hello"
+    ],
+    "workdir": "/workspace"
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/exec`
+
+Start a command in a sandbox and stream output as Server-Sent Events. Set
+`pty` to allocate a pseudo-terminal. When `pty` or `keep_stdin_open` is set,
+the stream begins with event `started` containing `exec_id` for later
+resize and stdin writes.
+
+
+> Body parameter
+
+```json
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "echo hello"
+  ],
+  "workdir": "/workspace"
+}
+```
+
+<h3 id="start-a-sandbox-exec-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|body|body|[sandbox_exec_start](#schemasandbox_exec_start)|true|none|
+|» argv|body|[string]|false|`argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).|
+|» workdir|body|string|false|Working directory for the exec.|
+|» env_vars|body|object|false|Environment variables for the exec.|
+|» » **additionalProperties**|body|string|false|none|
+|» timeout_seconds|body|string(int64)|false|Zero means the service default stream timeout. Encoded as a string per protobuf JSON.|
+|» keep_stdin_open|body|boolean|false|When true, stdin stays open for later stdin writes after the start stream half-closes.|
+|» pty|body|object|false|When set, allocate a PTY. Optional fields default to 24x80 and `xterm-256color`.|
+|» » rows|body|integer(int64)|false|Terminal rows. Defaults to 24.|
+|» » cols|body|integer(int64)|false|Terminal columns. Defaults to 80.|
+|» » term|body|string|false|Terminal type. Defaults to `xterm-256color`.|
+|» stdin|body|string(byte)|false|Optional first stdin chunk sent with the start frame (base64 over HTTP).|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "result": {
+    "started": {
+      "exec_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+    }
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="start-a-sandbox-exec-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|A streaming response of exec events. Each chunk is a JSON object with either `result` (an exec event) or `error` (a stream transport error), matching the grpc-gateway stream envelope.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="start-a-sandbox-exec-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|result|[sandbox_exec_event](#schemasandbox_exec_event)|false|none|One event on the exec start stream. Exactly one of the fields is set per event.|
+|error|[stream_error](#schemastream_error)|false|none|A streaming transport error from the gateway.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Resize a Sandbox Exec PTY
+
+<a id="opIdsandboxes_post_exec_resize"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/exec/01a0ef1a-d873-793d-ae6a-5dd6239be62a/resize \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "rows": 40,
+    "cols": 120
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/exec/{exec_id}/resize`
+
+Change the window size of a PTY exec. `rows` and `cols` must be between 1
+and 1000. Returns `409` when the exec is not a PTY.
+
+
+> Body parameter
+
+```json
+{
+  "rows": 40,
+  "cols": 120
+}
+```
+
+<h3 id="resize-a-sandbox-exec-pty-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|exec_id|path|string|true|The ID of the exec session returned by the start stream.|
+|body|body|[sandbox_exec_resize](#schemasandbox_exec_resize)|true|none|
+|» rows|body|integer(int64)|true|Terminal rows. Must be between 1 and 1000.|
+|» cols|body|integer(int64)|true|Terminal columns. Must be between 1 and 1000.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="resize-a-sandbox-exec-pty-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The PTY was resized.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Write Sandbox Exec Stdin
+
+<a id="opIdsandboxes_post_exec_stdin"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/exec/01a0ef1a-d873-793d-ae6a-5dd6239be62a/stdin \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "data": "aGVsbG8K",
+    "offset": "0",
+    "eof": true
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/exec/{exec_id}/stdin`
+
+Write stdin bytes to a running exec. `offset` is the number of bytes the
+guest has already accepted. `eof` closes stdin on a pipe exec; on a PTY it
+sends VEOF (`0x04`).
+
+
+> Body parameter
+
+```json
+{
+  "data": "aGVsbG8K",
+  "offset": "0",
+  "eof": true
+}
+```
+
+<h3 id="write-sandbox-exec-stdin-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|exec_id|path|string|true|The ID of the exec session returned by the start stream.|
+|body|body|[sandbox_exec_stdin](#schemasandbox_exec_stdin)|true|none|
+|» data|body|string(byte)|false|Base64-encoded stdin bytes.|
+|» offset|body|string(int64)|false|Bytes the guest has already accepted. Zero is a valid first write. Encoded as a string per protobuf JSON.|
+|» eof|body|boolean|false|When true, close stdin on a pipe exec; on a PTY send VEOF (`0x04`).|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "offset": "6"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="write-sandbox-exec-stdin-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Stdin bytes were accepted.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="write-sandbox-exec-stdin-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|offset|string(int64)|false|none|Bytes the guest has accepted after this write. Encoded as a string per protobuf JSON.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Download a File
+
+<a id="opIdsandboxes_get_files_download"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/files/download?path=%2Fworkspace%2Fhello.txt' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/sandboxes/{sandbox_id}/files/download`
+
+Stream a file from the sandbox, or a directory as a tar archive when
+`as_archive` is set, up to 50 MiB. The `path` query parameter is required.
+
+The body is the payload followed by a 73-byte integrity footer: `DOWSSHA1`
+(8 bytes), the 64-character lowercase hex SHA-256 of the payload, and a
+newline. Strip the footer before you save the payload. Concurrent direct
+transfers are limited; over the limit the request answers `503`.
+
+
+<h3 id="download-a-file-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|path|query|string|true|A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.|
+|as_archive|query|boolean|false|When true, send the path as a tar archive. Required to download a directory.|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 413 Response
+
+```json
+{
+  "id": "payload_too_large",
+  "message": "The body is larger than 50 MiB.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "id": "service_unavailable",
+  "message": "Too many transfers are in progress. Retry later.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="download-a-file-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The raw payload (`application/octet-stream`), followed by a 73-byte integrity footer: `DOWSSHA1` (8 bytes), the 64-character lowercase hex SHA-256 of the payload, and a newline. Strip the footer before you save the payload. Headers: `X-Workspace-Is-Archive` is `"true"` when the payload is a tar archive. `X-Workspace-Size-Bytes` is the payload size in bytes as a progress hint; it is not `Content-Length` and does not count the footer.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|413|Payload Too Large|The request body is larger than 50 MiB.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|503|Service Unavailable|Too many transfers are in progress. Retry later.|[error-2](#schemaerror-2)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|X-Workspace-Is-Archive|string||`"true"` when the payload is a tar archive.|
+|200|X-Workspace-Size-Bytes|string||Payload size in bytes as a progress hint (excludes the footer).|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|413|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|413|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|413|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|503|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Check That a File Exists
+
+<a id="opIdsandboxes_get_files_exists"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/files/exists?path=%2Fworkspace%2Fhello.txt' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/sandboxes/{sandbox_id}/files/exists`
+
+Check whether a file, directory, or symlink exists at a path in the sandbox.
+A missing path answers `200` with `exists` false; `404` means the sandbox
+was not found. A false `exists` is omitted from the JSON body, so `{}`
+means the path does not exist.
+
+
+<h3 id="check-that-a-file-exists-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|path|query|string|true|A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "exists": true
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="check-that-a-file-exists-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Whether the path exists. A missing path answers `200` with `exists` false (omitted from the JSON body, so `{}` means the path does not exist). `404` means the sandbox was not found.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="check-that-a-file-exists-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|exists|boolean|false|none|True when a file, directory, or symlink exists at `path`. Omitted when false.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Retrieve File Information
+
+<a id="opIdsandboxes_get_file_info"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/files/info?path=%2Fworkspace%2Fhello.txt' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/sandboxes/{sandbox_id}/files/info`
+
+Retrieve the name, type, size, mode, owner, and modification time of a file,
+directory, or symlink in the sandbox. When the path is a symlink,
+`symlink_target` is where it points. A missing path answers `404`; to test
+for a path without an error, use the exists route.
+
+
+<h3 id="retrieve-file-information-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|path|query|string|true|A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "entry": {
+    "name": "hello.txt",
+    "type": "FILE_ENTRY_TYPE_FILE",
+    "path": "/workspace/hello.txt",
+    "size": "12",
+    "mode": 420,
+    "permissions": "-rw-r--r--",
+    "owner": "user",
+    "group": "user",
+    "modified_time": "2026-03-25T12:00:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="retrieve-file-information-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|File, directory, or symlink metadata at the requested path.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="retrieve-file-information-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|entry|[file_entry](#schemafile_entry)|false|none|A file, directory, or symlink in a sandbox workspace.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## List Files in a Directory
+
+<a id="opIdsandboxes_list_files"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/files/list?path=%2Fworkspace%2Fhello.txt' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/sandboxes/{sandbox_id}/files/list`
+
+List the files, directories, and symlinks in a directory of the sandbox.
+`depth` sets how many levels to list: `1`, the default, lists the
+directory's own entries; `2` also lists the entries of its subdirectories,
+and so on. Symlinks inside the directory are listed, not followed.
+
+
+<h3 id="list-files-in-a-directory-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|path|query|string|true|A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.|
+|depth|query|integer(int64)|false|How many levels to list. `0` or `1` lists the directory's own entries; `2` also lists the entries of its subdirectories, and so on.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "entries": [
+    {
+      "name": "hello.txt",
+      "type": "FILE_ENTRY_TYPE_FILE",
+      "path": "/workspace/hello.txt",
+      "size": "12",
+      "mode": 420,
+      "permissions": "-rw-r--r--",
+      "owner": "user",
+      "group": "user",
+      "modified_time": "2026-03-25T12:00:00Z"
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="list-files-in-a-directory-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The entries under the requested directory.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="list-files-in-a-directory-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|entries|[[file_entry](#schemafile_entry)]|false|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Create a Directory
+
+<a id="opIdsandboxes_post_files_make_directory"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/files/make-directory \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "path": "/workspace/outdir"
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/files/make-directory`
+
+Create a directory in the sandbox, with any missing parent directories. When
+the directory already exists, nothing changes: `created` is false, and is
+omitted from the JSON body. `entry` describes the directory in both cases.
+
+
+> Body parameter
+
+```json
+{
+  "path": "/workspace/outdir"
+}
+```
+
+<h3 id="create-a-directory-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|body|body|[file_make_directory](#schemafile_make_directory)|true|none|
+|» path|body|string|true|The directory to create.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "created": true,
+  "entry": {
+    "name": "outdir",
+    "type": "FILE_ENTRY_TYPE_DIRECTORY",
+    "path": "/workspace/outdir",
+    "size": "0",
+    "mode": 493,
+    "permissions": "drwxr-xr-x",
+    "owner": "user",
+    "group": "user",
+    "modified_time": "2026-03-25T12:00:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="create-a-directory-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The directory at `path`, whether it was created or already existed. `created` is false (and omitted) when the directory already existed.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="create-a-directory-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|created|boolean|false|none|False when the directory already existed. Omitted when false.|
+|entry|[file_entry](#schemafile_entry)|false|none|A file, directory, or symlink in a sandbox workspace.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Move or Rename a File
+
+<a id="opIdsandboxes_post_files_move"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/files/move \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "source": "/workspace/old.txt",
+    "destination": "/workspace/new.txt"
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/files/move`
+
+Move or rename a file, directory, or symlink in the sandbox. Both `source`
+and `destination` must be inside the workspace. Missing parent directories
+of the destination are created, and a file already at the destination is
+replaced. The response is the entry at its new path.
+
+
+> Body parameter
+
+```json
+{
+  "source": "/workspace/old.txt",
+  "destination": "/workspace/new.txt"
+}
+```
+
+<h3 id="move-or-rename-a-file-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|body|body|[file_move](#schemafile_move)|true|none|
+|» source|body|string|true|The file, directory, or symlink to move.|
+|» destination|body|string|true|The new path.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "entry": {
+    "name": "new.txt",
+    "type": "FILE_ENTRY_TYPE_FILE",
+    "path": "/workspace/new.txt",
+    "size": "12",
+    "mode": 420,
+    "permissions": "-rw-r--r--",
+    "owner": "user",
+    "group": "user",
+    "modified_time": "2026-03-25T12:00:00Z"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="move-or-rename-a-file-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The entry at its new path.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="move-or-rename-a-file-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|entry|[file_entry](#schemafile_entry)|false|none|A file, directory, or symlink in a sandbox workspace.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Remove a File
+
+<a id="opIdsandboxes_post_files_remove"></a>
+
+> Code samples
+
+```bash
+curl https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/files/remove \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "path": "/workspace/old.txt"
+  }'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/files/remove`
+
+Remove a file from the sandbox, or a directory with everything in it.
+Removing a path that does not exist succeeds and changes nothing.
+
+
+> Body parameter
+
+```json
+{
+  "path": "/workspace/old.txt"
+}
+```
+
+<h3 id="remove-a-file-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|body|body|[file_remove](#schemafile_remove)|true|none|
+|» path|body|string|true|The file or directory to remove.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="remove-a-file-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The path was removed, or it did not exist.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearer_auth
+</aside>
+
+## Upload a File
+
+<a id="opIdsandboxes_post_files_upload"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.digitalocean.com/v2/sandboxes/01a0ef1a-d873-793d-ae6a-5dd6239be62a/files/upload?path=%2Fworkspace%2Fhello.txt' \
+  -X POST \
+  -H 'Content-Type: application/octet-stream' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  --data-binary '@/path/to/file'
+```
+
+`POST /v2/sandboxes/{sandbox_id}/files/upload`
+
+Write the raw request body (`Content-Type: application/octet-stream`) to a
+path in the sandbox, up to 50 MiB.
+
+Query parameters: `path` (required) is where to write the file; with
+`is_archive`, the directory to extract into. `is_archive` means the body is
+a tar archive to extract at `path`.
+
+The optional `X-Content-Sha256` request header carries the lowercase hex
+SHA-256 of the body; the sandbox checks it after the write. Concurrent
+direct transfers are limited; over the limit the request answers `503`.
+
+
+<h3 id="upload-a-file-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|sandbox_id|path|string|true|The unique ID of the sandbox.|
+|path|query|string|true|A file or directory path inside the sandbox workspace. Relative paths are resolved from the workspace root.|
+|is_archive|query|boolean|false|When true, the request body is a tar archive to extract at `path`.|
+|X-Content-Sha256|header|string|false|Lowercase hex SHA-256 of the upload body. The sandbox checks it after the write.|
+|body|body|string(binary)|true|The raw file content, or a tar archive when `is_archive` is true.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "path": "/workspace/hello.txt",
+  "bytes_written": "12"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "id": "bad_request",
+  "message": "The sandbox cannot be paused in its current state.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "id": "unauthorized",
+  "message": "Unable to authenticate you."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "id": "forbidden",
+  "message": "You do not have permission to perform this action.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "id": "not_found",
+  "message": "Sandbox not found for your team.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "id": "conflict",
+  "message": "The request could not be completed due to a conflict.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 413 Response
+
+```json
+{
+  "id": "payload_too_large",
+  "message": "The body is larger than 50 MiB.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "API rate limit exceeded."
+}
+```
+
+> 500 Response
+
+```json
+{
+  "id": "server_error",
+  "message": "Unexpected server-side error"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "id": "service_unavailable",
+  "message": "Too many transfers are in progress. Retry later.",
+  "request_id": "4851a473-1621-42ea-b2f9-5071c0ea8414"
+}
+```
+
+> default Response
+
+```json
+{
+  "id": "example_error",
+  "message": "some error message"
+}
+```
+
+<h3 id="upload-a-file-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The file was written.|Inline|
+|400|Bad Request|The request is not valid, or the sandbox cannot be changed in its current state.|[error-2](#schemaerror-2)|
+|401|Unauthorized|Authentication failed due to invalid credentials.|[error](#schemaerror)|
+|403|Forbidden|The caller does not have the required permission.|[error-2](#schemaerror-2)|
+|404|Not Found|The requested sandbox or template was not found for your team.|[error-2](#schemaerror-2)|
+|409|Conflict|The request is valid, and this team cannot be given a sandbox right now.|[error-2](#schemaerror-2)|
+|413|Payload Too Large|The request body is larger than 50 MiB.|[error-2](#schemaerror-2)|
+|429|Too Many Requests|The API rate limit has been exceeded.|[error](#schemaerror)|
+|500|Internal Server Error|There was a server error.|[error](#schemaerror)|
+|503|Service Unavailable|Too many transfers are in progress. Retry later.|[error-2](#schemaerror-2)|
+|default|Default|There was an unexpected error.|[error](#schemaerror)|
+
+<h3 id="upload-a-file-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|path|string|false|none|The absolute path the file was written to.|
+|bytes_written|string(int64)|false|none|The number of bytes written. Encoded as a string per protobuf JSON.|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|200|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|200|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|400|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|400|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|401|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|401|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|403|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|403|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|404|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|404|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|409|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|409|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|413|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|413|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|413|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|429|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|429|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|500|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|500|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
+|503|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
+|503|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |default|ratelimit-limit|integer||The default limit on number of requests that can be made per hour and per minute. Current rate limits are 5000 requests per hour and 250 requests per minute.|
 |default|ratelimit-remaining|integer||The number of requests in your hourly quota that remain before you hit your request limit. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
 |default|ratelimit-reset|integer||The time when the oldest request will expire. The value is given in Unix epoch time. See https://developers.digitalocean.com/documentation/v2/#rate-limit for information about how requests expire.|
@@ -158028,7 +163827,7 @@ A status of 204 will be given. This indicates that the request was processed
 successfully, but that no response body is needed.
 
 
-<h3 id="delete-a-snapshot-parameters">Parameters</h3>
+<h3 id="delete-a-snapshot-1-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -158091,7 +163890,7 @@ successfully, but that no response body is needed.
 }
 ```
 
-<h3 id="delete-a-snapshot-responses">Responses</h3>
+<h3 id="delete-a-snapshot-1-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -208389,6 +214188,11 @@ Contains all autoscaling configuration for a database cluster
       "increment_gib": 10
     }
   },
+  "storage_autoscale": {
+    "enabled": true,
+    "threshold_percent": 80,
+    "increment_gib": 10
+  },
   "do_settings": {
     "service_cnames": [
       "db.example.com",
@@ -208429,7 +214233,8 @@ Contains all autoscaling configuration for a database cluster
 |version_end_of_availability|string|false|read-only|A timestamp referring to the date when the particular version will no longer be available for creating new clusters. If null, the version does not have an end of availability timeline.|
 |storage_size_mib|integer|false|none|Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond what is provided as a base amount from the 'size' and any previously added additional storage.|
 |metrics_endpoints|[[database_service_endpoint](#schemadatabase_service_endpoint)]|false|read-only|Public hostname and port of the cluster's metrics endpoint(s). Includes one record for the cluster's primary node and a second entry for the cluster's standby node(s).|
-|autoscale|object|false|none|Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster.|
+|autoscale|object|false|read-only|Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null, autoscaling is not configured for the cluster. To configure storage autoscaling when creating a cluster, use `storage_autoscale`.|
+|storage_autoscale|object|false|write-only|Storage autoscaling configuration to apply when creating the cluster. If omitted, storage autoscaling is not configured, except on Advanced Edition clusters (the `advanced_pg` and `advanced_mysql` engines), where it is enabled with an 80% threshold and 10 GiB increments. Responses return the configuration in `autoscale`. To change the configuration of an existing cluster, send a PUT request to `/v2/databases/$DATABASE_ID/autoscale`.|
 |do_settings|object|false|none|none|
 
 #### Enumerated Values
@@ -215401,6 +221206,704 @@ Request body for creating or updating a dashboard.
 |---|---|---|---|---|
 |spec|string|true|none|The dashboard definition as a JSON document serialized to a string. The document must have `kind` set to `Dashboard` and a `spec.display.name` between 1 and 255 characters. An empty value or a value that is not valid JSON is rejected with `400`. Retrieve the full JSON Schema from `GET /v2/insights/dashboards/schema`.|
 
+<h2 id="tocS_log_export_destination_header">log_export_destination_header</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_destination_header"></a>
+<a id="schema_log_export_destination_header"></a>
+<a id="tocSlog_export_destination_header"></a>
+<a id="tocslog_export_destination_header"></a>
+
+```json
+{
+  "name": "Authorization",
+  "value": "tenant-1",
+  "secret": true,
+  "secret_configured": true
+}
+```
+
+A header stored on a log export destination, as returned by the API.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|read-only|The header name.|
+|value|string|false|read-only|The header value. Returned only when `secret` is `false`; omitted for secret headers.|
+|secret|boolean|false|read-only|Whether the header was stored as a secret. The gateway may omit `false`; treat a missing value as `false`.|
+|secret_configured|boolean|false|read-only|`true` when `secret` is `true` and a value is stored. Absent or `false` when `secret` is `false` or no secret is stored. The gateway may omit `false`; treat a missing value as `false`.|
+
+<h2 id="tocS_log_export_delivery_status">log_export_delivery_status</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_delivery_status"></a>
+<a id="schema_log_export_delivery_status"></a>
+<a id="tocSlog_export_delivery_status"></a>
+<a id="tocslog_export_delivery_status"></a>
+
+```json
+"DELIVERY_STATUS_ACTIVE"
+```
+
+The delivery state of a log export destination.
+
+* `DELIVERY_STATUS_ACTIVE`: The last delivery succeeded.
+* `DELIVERY_STATUS_ERROR`: Delivery is failing; see `error` for the reason.
+  It stays until a delivery in the region succeeds.
+* `DELIVERY_STATUS_PENDING`: No delivery has been attempted in this region
+  yet. It stays pending until the first delivery.
+* `DELIVERY_STATUS_STALE`: The region has not reported for the destination
+  recently, so its last reported state is no longer shown.
+* `DELIVERY_STATUS_DISABLED`: The destination is disabled, or no region has
+  an enabled policy for it. Only returned as the overall destination status,
+  never for a single region.
+* `DELIVERY_STATUS_UNSPECIFIED`: The status is not set.
+
+<h2 id="tocS_log_export_error_code">log_export_error_code</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_error_code"></a>
+<a id="schema_log_export_error_code"></a>
+<a id="tocSlog_export_error_code"></a>
+<a id="tocslog_export_error_code"></a>
+
+```json
+"ERROR_CODE_AUTHENTICATION_FAILED"
+```
+
+Classifies a delivery or test failure.
+
+* `ERROR_CODE_AUTHENTICATION_FAILED`: The destination returned `401`.
+* `ERROR_CODE_FORBIDDEN`: The destination returned `403`.
+* `ERROR_CODE_TIMEOUT`: The destination did not respond in time.
+* `ERROR_CODE_DESTINATION_ERROR`: The destination returned another error
+  response.
+* `ERROR_CODE_TLS_ERROR`: The TLS handshake with the destination failed.
+* `ERROR_CODE_DNS_ERROR`: The destination hostname did not resolve.
+* `ERROR_CODE_CONNECTION_FAILED`: A connection to the destination could not
+  be established.
+* `ERROR_CODE_UNSPECIFIED`: The error code is not set.
+
+<h2 id="tocS_log_export_delivery_error">log_export_delivery_error</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_delivery_error"></a>
+<a id="schema_log_export_delivery_error"></a>
+<a id="tocSlog_export_delivery_error"></a>
+<a id="tocslog_export_delivery_error"></a>
+
+```json
+{
+  "code": "ERROR_CODE_AUTHENTICATION_FAILED",
+  "http_status": 401,
+  "message": "The destination rejected the credentials."
+}
+```
+
+Describes why delivery to a log export destination failed.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|code|[log_export_error_code](#schemalog_export_error_code)|false|none|Classifies a delivery or test failure.<br><br>* `ERROR_CODE_AUTHENTICATION_FAILED`: The destination returned `401`.<br>* `ERROR_CODE_FORBIDDEN`: The destination returned `403`.<br>* `ERROR_CODE_TIMEOUT`: The destination did not respond in time.<br>* `ERROR_CODE_DESTINATION_ERROR`: The destination returned another error<br>  response.<br>* `ERROR_CODE_TLS_ERROR`: The TLS handshake with the destination failed.<br>* `ERROR_CODE_DNS_ERROR`: The destination hostname did not resolve.<br>* `ERROR_CODE_CONNECTION_FAILED`: A connection to the destination could not<br>  be established.<br>* `ERROR_CODE_UNSPECIFIED`: The error code is not set.<br>|
+|http_status|integer(int32)|false|none|The HTTP status the destination returned. Absent or `0` when no response arrived. The gateway may omit `0`.|
+|message|string|false|none|A fixed message for the error code. The destination's response body is never exposed.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|code|ERROR_CODE_UNSPECIFIED|
+|code|ERROR_CODE_AUTHENTICATION_FAILED|
+|code|ERROR_CODE_FORBIDDEN|
+|code|ERROR_CODE_TIMEOUT|
+|code|ERROR_CODE_DESTINATION_ERROR|
+|code|ERROR_CODE_TLS_ERROR|
+|code|ERROR_CODE_DNS_ERROR|
+|code|ERROR_CODE_CONNECTION_FAILED|
+
+<h2 id="tocS_log_export_region_status">log_export_region_status</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_region_status"></a>
+<a id="schema_log_export_region_status"></a>
+<a id="tocSlog_export_region_status"></a>
+<a id="tocslog_export_region_status"></a>
+
+```json
+{
+  "region": "nyc1",
+  "delivery_status": "DELIVERY_STATUS_ACTIVE",
+  "error": {
+    "code": "ERROR_CODE_AUTHENTICATION_FAILED",
+    "http_status": 401,
+    "message": "The destination rejected the credentials."
+  },
+  "last_success_at": "2026-11-20T10:15:00Z",
+  "last_report_at": "2026-11-20T10:16:00Z"
+}
+```
+
+The delivery status of a log export destination in one region.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|region|string|false|none|The region slug.|
+|delivery_status|[log_export_delivery_status](#schemalog_export_delivery_status)|false|none|The delivery state of a log export destination.<br><br>* `DELIVERY_STATUS_ACTIVE`: The last delivery succeeded.<br>* `DELIVERY_STATUS_ERROR`: Delivery is failing; see `error` for the reason.<br>  It stays until a delivery in the region succeeds.<br>* `DELIVERY_STATUS_PENDING`: No delivery has been attempted in this region<br>  yet. It stays pending until the first delivery.<br>* `DELIVERY_STATUS_STALE`: The region has not reported for the destination<br>  recently, so its last reported state is no longer shown.<br>* `DELIVERY_STATUS_DISABLED`: The destination is disabled, or no region has<br>  an enabled policy for it. Only returned as the overall destination status,<br>  never for a single region.<br>* `DELIVERY_STATUS_UNSPECIFIED`: The status is not set.<br>|
+|error|[log_export_delivery_error](#schemalog_export_delivery_error)|false|none|Describes why delivery to a log export destination failed.|
+|last_success_at|string(date-time)|false|none|The time of the last successful delivery, at 1-minute resolution.|
+|last_report_at|string(date-time)|false|none|The time the region last reported for the destination. The region reports while it exports to the destination, even with no logs to send.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|delivery_status|DELIVERY_STATUS_UNSPECIFIED|
+|delivery_status|DELIVERY_STATUS_ACTIVE|
+|delivery_status|DELIVERY_STATUS_ERROR|
+|delivery_status|DELIVERY_STATUS_PENDING|
+|delivery_status|DELIVERY_STATUS_STALE|
+|delivery_status|DELIVERY_STATUS_DISABLED|
+
+<h2 id="tocS_log_export_destination_status">log_export_destination_status</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_destination_status"></a>
+<a id="schema_log_export_destination_status"></a>
+<a id="tocSlog_export_destination_status"></a>
+<a id="tocslog_export_destination_status"></a>
+
+```json
+{
+  "delivery_status": "DELIVERY_STATUS_ACTIVE",
+  "regions": [
+    {
+      "region": "nyc1",
+      "delivery_status": "DELIVERY_STATUS_ACTIVE",
+      "error": {
+        "code": "ERROR_CODE_AUTHENTICATION_FAILED",
+        "http_status": 401,
+        "message": "The destination rejected the credentials."
+      },
+      "last_success_at": "2026-11-20T10:15:00Z",
+      "last_report_at": "2026-11-20T10:16:00Z"
+    }
+  ]
+}
+```
+
+The delivery status of a log export destination across regions.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|delivery_status|[log_export_delivery_status](#schemalog_export_delivery_status)|false|none|The delivery state of a log export destination.<br><br>* `DELIVERY_STATUS_ACTIVE`: The last delivery succeeded.<br>* `DELIVERY_STATUS_ERROR`: Delivery is failing; see `error` for the reason.<br>  It stays until a delivery in the region succeeds.<br>* `DELIVERY_STATUS_PENDING`: No delivery has been attempted in this region<br>  yet. It stays pending until the first delivery.<br>* `DELIVERY_STATUS_STALE`: The region has not reported for the destination<br>  recently, so its last reported state is no longer shown.<br>* `DELIVERY_STATUS_DISABLED`: The destination is disabled, or no region has<br>  an enabled policy for it. Only returned as the overall destination status,<br>  never for a single region.<br>* `DELIVERY_STATUS_UNSPECIFIED`: The status is not set.<br>|
+|regions|[[log_export_region_status](#schemalog_export_region_status)]|false|none|The status in each region with an enabled policy for the destination. Empty when the overall `delivery_status` is `DELIVERY_STATUS_DISABLED`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|delivery_status|DELIVERY_STATUS_UNSPECIFIED|
+|delivery_status|DELIVERY_STATUS_ACTIVE|
+|delivery_status|DELIVERY_STATUS_ERROR|
+|delivery_status|DELIVERY_STATUS_PENDING|
+|delivery_status|DELIVERY_STATUS_STALE|
+|delivery_status|DELIVERY_STATUS_DISABLED|
+
+<h2 id="tocS_log_export_destination">log_export_destination</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_destination"></a>
+<a id="schema_log_export_destination"></a>
+<a id="tocSlog_export_destination"></a>
+<a id="tocslog_export_destination"></a>
+
+```json
+{
+  "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "name": "Production OTLP collector",
+  "endpoint": "https://otlp.example.com/otlp",
+  "headers": [
+    {
+      "name": "Authorization",
+      "value": "tenant-1",
+      "secret": true,
+      "secret_configured": true
+    }
+  ],
+  "enabled": true,
+  "status": {
+    "delivery_status": "DELIVERY_STATUS_ACTIVE",
+    "regions": [
+      {
+        "region": "nyc1",
+        "delivery_status": "DELIVERY_STATUS_ACTIVE",
+        "error": {
+          "code": "ERROR_CODE_AUTHENTICATION_FAILED",
+          "http_status": 401,
+          "message": "The destination rejected the credentials."
+        },
+        "last_success_at": "2026-11-20T10:15:00Z",
+        "last_report_at": "2026-11-20T10:16:00Z"
+      }
+    ]
+  },
+  "created_at": "2026-11-20T09:30:00Z",
+  "updated_at": "2026-11-20T09:30:00Z"
+}
+```
+
+A log export destination: an OTLP/HTTP endpoint that receives exported logs.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|uuid|string(uuid)|false|read-only|A unique identifier for the destination.|
+|name|string|true|none|The destination's display name, unique within the team.|
+|endpoint|string|true|none|The HTTPS OTLP/HTTP base URL. It is stored and returned in plaintext, so do not put credentials in it; use headers instead.|
+|headers|[[log_export_destination_header](#schemalog_export_destination_header)]|false|read-only|The headers sent with each export request. Secret values are never returned. When header decryption fails, the API returns an empty list without an error; treat that as unavailable, not as deliberately empty.|
+|enabled|boolean|false|none|Whether logs are sent to this destination. The gateway may omit `false`; treat a missing value as `false`.|
+|status|object|false|read-only|none|
+|created_at|string(date-time)|false|read-only|The time the destination was created.|
+|updated_at|string(date-time)|false|read-only|The time the destination was last updated.|
+
+<h2 id="tocS_log_export_pagination">log_export_pagination</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_pagination"></a>
+<a id="schema_log_export_pagination"></a>
+<a id="tocSlog_export_pagination"></a>
+<a id="tocslog_export_pagination"></a>
+
+```json
+{
+  "page": 1,
+  "pages": 3,
+  "per_page": 20,
+  "total": 42
+}
+```
+
+Page-based pagination metadata for a log export list.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|page|integer|true|none|The current page number.|
+|pages|integer|false|none|The total number of pages. Omitted when there are no results.|
+|per_page|integer|true|none|The number of items per page.|
+|total|integer|false|none|The total number of items across all pages. Omitted when there are no results.|
+
+<h2 id="tocS_log_export_list_destinations_response">log_export_list_destinations_response</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_list_destinations_response"></a>
+<a id="schema_log_export_list_destinations_response"></a>
+<a id="tocSlog_export_list_destinations_response"></a>
+<a id="tocslog_export_list_destinations_response"></a>
+
+```json
+{
+  "destinations": [
+    {
+      "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "name": "Production OTLP collector",
+      "endpoint": "https://otlp.example.com/otlp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "tenant-1",
+          "secret": true,
+          "secret_configured": true
+        }
+      ],
+      "enabled": true,
+      "status": {
+        "delivery_status": "DELIVERY_STATUS_ACTIVE",
+        "regions": [
+          {
+            "region": "nyc1",
+            "delivery_status": "DELIVERY_STATUS_ACTIVE",
+            "error": {
+              "code": "ERROR_CODE_AUTHENTICATION_FAILED",
+              "http_status": 401,
+              "message": "The destination rejected the credentials."
+            },
+            "last_success_at": "2026-11-20T10:15:00Z",
+            "last_report_at": "2026-11-20T10:16:00Z"
+          }
+        ]
+      },
+      "created_at": "2026-11-20T09:30:00Z",
+      "updated_at": "2026-11-20T09:30:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pages": 3,
+    "per_page": 20,
+    "total": 42
+  }
+}
+```
+
+Response body for listing log export destinations.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|destinations|[[log_export_destination](#schemalog_export_destination)]|false|none|The requested page of destinations. Omitted when the page is empty.|
+|pagination|[log_export_pagination](#schemalog_export_pagination)|true|none|Page-based pagination metadata for a log export list.|
+
+<h2 id="tocS_log_export_header_write">log_export_header_write</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_header_write"></a>
+<a id="schema_log_export_header_write"></a>
+<a id="tocSlog_export_header_write"></a>
+<a id="tocslog_export_header_write"></a>
+
+```json
+{
+  "name": "Authorization",
+  "value": "Bearer example-token",
+  "secret": true,
+  "secret_configured": true
+}
+```
+
+A header to send with each export request, used when creating, updating, or
+testing a destination.
+
+Names and values must not contain CR or LF, and names must be unique within
+a request, compared case-insensitively. Names must be valid HTTP tokens;
+reserved names such as `Content-Type`, `Host`, and `Connection` are
+rejected. A request may include at most 20 headers, and the JSON encoding
+of the headers, as stored, may not exceed 32768 bytes.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|The header name, such as `Authorization` or `X-Scope-OrgID`.|
+|value|string|false|none|The header value.<br><br>For a non-secret header, the value is stored and returned in plaintext.<br>On update, an omitted or empty value stores an empty string.<br><br>For a secret header, a non-empty value replaces the stored secret. On<br>update, an empty value keeps the existing secret with the same name, so<br>a header list read from the API can be edited and sent back without<br>losing credentials. An empty value is rejected on create, or on update<br>when the header name is new. The value `********` is always rejected.<br>|
+|secret|boolean|false|none|When `true`, the value is a credential and is never returned; reads report only `secret_configured`. Setting `secret` to `false` for a header that was previously secret replaces the stored secret with the provided value.|
+|secret_configured|boolean|false|none|Accepted and ignored on write, so a header list returned by the API can be sent back unchanged.|
+
+<h2 id="tocS_log_export_destination_create_request">log_export_destination_create_request</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_destination_create_request"></a>
+<a id="schema_log_export_destination_create_request"></a>
+<a id="tocSlog_export_destination_create_request"></a>
+<a id="tocslog_export_destination_create_request"></a>
+
+```json
+{
+  "name": "Production OTLP collector",
+  "endpoint": "https://otlp.example.com/otlp",
+  "headers": [
+    {
+      "name": "Authorization",
+      "value": "Bearer example-token",
+      "secret": true,
+      "secret_configured": true
+    }
+  ],
+  "enabled": true
+}
+```
+
+The request body for creating a log export destination.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|The destination's display name, unique within the team.|
+|endpoint|string|true|none|The HTTPS OTLP/HTTP base URL. The exporter appends `/v1/logs`, so the<br>URL must not include it. The scheme must be `https`, the URL must not<br>carry a user name or password, and the host must not be localhost, a<br>cluster-internal or DigitalOcean name, or a private, loopback,<br>link-local, or otherwise reserved IP address. Do not put credentials or<br>tokens in the URL; it is stored and returned in plaintext. Use headers<br>instead.<br>|
+|headers|[[log_export_header_write](#schemalog_export_header_write)]|false|none|The headers to send with each export request.|
+|enabled|boolean|false|none|Whether logs are sent to this destination.|
+
+<h2 id="tocS_log_export_destination_config">log_export_destination_config</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_destination_config"></a>
+<a id="schema_log_export_destination_config"></a>
+<a id="tocSlog_export_destination_config"></a>
+<a id="tocslog_export_destination_config"></a>
+
+```json
+{
+  "name": "Production OTLP collector",
+  "endpoint": "https://otlp.example.com/otlp",
+  "headers": [
+    {
+      "name": "Authorization",
+      "value": "Bearer example-token",
+      "secret": true,
+      "secret_configured": true
+    }
+  ],
+  "enabled": true
+}
+```
+
+A destination configuration to test before the destination is created.
+Only `endpoint` and `headers` are used to send the test payload; `name` and
+`enabled` are accepted for parity with a destination and have no effect.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|The destination's display name. Ignored by the test.|
+|endpoint|string|true|none|The HTTPS OTLP/HTTP endpoint URL to test. It is not stored. It is validated by the same rules as the `endpoint` of a create request.|
+|headers|[[log_export_header_write](#schemalog_export_header_write)]|false|none|The headers to send with the test request. They are not stored.|
+|enabled|boolean|false|none|Ignored by the test.|
+
+<h2 id="tocS_log_export_destination_test_request">log_export_destination_test_request</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_destination_test_request"></a>
+<a id="schema_log_export_destination_test_request"></a>
+<a id="tocSlog_export_destination_test_request"></a>
+<a id="tocslog_export_destination_test_request"></a>
+
+```json
+{
+  "destination_config": {
+    "name": "Production OTLP collector",
+    "endpoint": "https://otlp.example.com/otlp",
+    "headers": [
+      {
+        "name": "Authorization",
+        "value": "Bearer example-token",
+        "secret": true,
+        "secret_configured": true
+      }
+    ],
+    "enabled": true
+  }
+}
+```
+
+The request body for testing a destination configuration that has not been created.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|destination_config|[log_export_destination_config](#schemalog_export_destination_config)|true|none|A destination configuration to test before the destination is created.<br>Only `endpoint` and `headers` are used to send the test payload; `name` and<br>`enabled` are accepted for parity with a destination and have no effect.<br>|
+
+<h2 id="tocS_log_export_test_result">log_export_test_result</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_test_result"></a>
+<a id="schema_log_export_test_result"></a>
+<a id="tocSlog_export_test_result"></a>
+<a id="tocslog_export_test_result"></a>
+
+```json
+{
+  "success": true,
+  "error": {
+    "code": "ERROR_CODE_AUTHENTICATION_FAILED",
+    "http_status": 401,
+    "message": "The destination rejected the credentials."
+  }
+}
+```
+
+The result of sending a test payload to a destination.
+
+The gateway omits false and zero values. When the test fails, `success` is
+typically absent and `error` is set; treat a missing `success` as `false`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|success|boolean|false|none|Whether the destination accepted the test payload. Absent means `false`.|
+|error|[log_export_delivery_error](#schemalog_export_delivery_error)|false|none|Describes why delivery to a log export destination failed.|
+
+<h2 id="tocS_log_export_destination_update_request">log_export_destination_update_request</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_destination_update_request"></a>
+<a id="schema_log_export_destination_update_request"></a>
+<a id="tocSlog_export_destination_update_request"></a>
+<a id="tocslog_export_destination_update_request"></a>
+
+```json
+{
+  "name": "Production OTLP collector",
+  "endpoint": "https://otlp.example.com/otlp",
+  "enabled": true,
+  "headers": [
+    {
+      "name": "Authorization",
+      "value": "Bearer example-token",
+      "secret": true,
+      "secret_configured": true
+    }
+  ]
+}
+```
+
+The request body for updating a log export destination. Omitted `name`,
+`endpoint`, and `enabled` keep their stored values.
+
+`headers` always replaces the stored list. A null, omitted, or empty
+`headers` value clears every header, including secrets that cannot be
+recovered from a later read. On every update that should keep headers,
+send the full list again; for each secret, include `name` and
+`secret: true` and omit `value` to keep the stored credential.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|The new display name, unique within the team.|
+|endpoint|string|false|none|The HTTPS OTLP/HTTP base URL. The exporter appends `/v1/logs`, so the<br>URL must not include it. The scheme must be `https`, the URL must not<br>carry a user name or password, and the host must not be localhost, a<br>cluster-internal or DigitalOcean name, or a private, loopback,<br>link-local, or otherwise reserved IP address. Do not put credentials or<br>tokens in the URL; it is stored and returned in plaintext. Use headers<br>instead.<br>|
+|enabled|boolean|false|none|The new enabled state.|
+|headers|[[log_export_header_write](#schemalog_export_header_write)]|false|none|Replaces all headers. A null, omitted, or empty value clears the list (including secrets). For a secret header you intend to keep, omit `value`.|
+
+<h2 id="tocS_log_export_policy">log_export_policy</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_policy"></a>
+<a id="schema_log_export_policy"></a>
+<a id="tocSlog_export_policy"></a>
+<a id="tocslog_export_policy"></a>
+
+```json
+{
+  "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+  "name": "Production Droplet logs",
+  "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "resource_urns": [
+    "do:droplet:12345"
+  ],
+  "region": "nyc1",
+  "enabled": true,
+  "created_at": "2026-11-20T09:45:00Z",
+  "updated_at": "2026-11-20T09:45:00Z"
+}
+```
+
+A log export policy. A policy selects a team's logs in one region and sends them to a destination. A policy has no status of its own; see the status of its destination.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|uuid|string(uuid)|false|read-only|A unique identifier for the policy.|
+|name|string|true|none|The policy's display name, unique within the team.|
+|destination_uuid|string(uuid)|true|none|The unique identifier of a destination in your team.|
+|resource_urns|[string]|false|none|The resource URNs whose logs are exported. Empty selects all logs of the team in the region.|
+|region|string|true|none|The region whose logs are exported. It cannot be changed after creation.|
+|enabled|boolean|false|none|Whether logs are exported by this policy. The gateway may omit `false`; treat a missing value as `false`.|
+|created_at|string(date-time)|false|read-only|The time the policy was created.|
+|updated_at|string(date-time)|false|read-only|The time the policy was last updated.|
+
+<h2 id="tocS_log_export_list_policies_response">log_export_list_policies_response</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_list_policies_response"></a>
+<a id="schema_log_export_list_policies_response"></a>
+<a id="tocSlog_export_list_policies_response"></a>
+<a id="tocslog_export_list_policies_response"></a>
+
+```json
+{
+  "policies": [
+    {
+      "uuid": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+      "name": "Production Droplet logs",
+      "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "resource_urns": [
+        "do:droplet:12345"
+      ],
+      "region": "nyc1",
+      "enabled": true,
+      "created_at": "2026-11-20T09:45:00Z",
+      "updated_at": "2026-11-20T09:45:00Z"
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pages": 3,
+    "per_page": 20,
+    "total": 42
+  }
+}
+```
+
+Response body for listing log export policies.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|policies|[[log_export_policy](#schemalog_export_policy)]|false|none|The requested page of policies. Omitted when the page is empty.|
+|pagination|[log_export_pagination](#schemalog_export_pagination)|true|none|Page-based pagination metadata for a log export list.|
+
+<h2 id="tocS_log_export_policy_create_request">log_export_policy_create_request</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_policy_create_request"></a>
+<a id="schema_log_export_policy_create_request"></a>
+<a id="tocSlog_export_policy_create_request"></a>
+<a id="tocslog_export_policy_create_request"></a>
+
+```json
+{
+  "name": "Production Droplet logs",
+  "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "resource_urns": [
+    "do:droplet:12345"
+  ],
+  "region": "nyc1",
+  "enabled": true
+}
+```
+
+The request body for creating a log export policy.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|The policy's display name, unique within the team.|
+|destination_uuid|string(uuid)|true|none|The unique identifier of a destination in your team.|
+|resource_urns|[string]|false|none|The resource URNs whose logs are exported. Empty selects all logs of the team in the region.|
+|region|string|true|none|The region whose logs are exported. It cannot be changed later.|
+|enabled|boolean|false|none|Whether logs are exported by this policy.|
+
+<h2 id="tocS_log_export_policy_update_request">log_export_policy_update_request</h2>
+<!-- backwards compatibility -->
+<a id="schemalog_export_policy_update_request"></a>
+<a id="schema_log_export_policy_update_request"></a>
+<a id="tocSlog_export_policy_update_request"></a>
+<a id="tocslog_export_policy_update_request"></a>
+
+```json
+{
+  "name": "Production Droplet logs",
+  "destination_uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "enabled": true,
+  "resource_urns": [
+    "do:droplet:12345"
+  ]
+}
+```
+
+The request body for updating a log export policy. Omitted `name`,
+`destination_uuid`, and `enabled` keep their stored values. The region
+cannot be changed. `resource_urns` always replaces the stored list; a null
+or empty value selects all logs of the team in the policy's region.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|The new display name, unique within the team.|
+|destination_uuid|string(uuid)|false|none|The unique identifier of a new destination in your team.|
+|enabled|boolean|false|none|The new enabled state.|
+|resource_urns|[string]|false|none|Replaces all resource URNs. A null or empty value selects all logs of the team in the policy's region.|
+
 <h2 id="tocS_email_notification_config">email_notification_config</h2>
 <!-- backwards compatibility -->
 <a id="schemaemail_notification_config"></a>
@@ -221506,6 +228009,10 @@ The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/
 ```json
 {
   "oci_ref": "docker.io/library/nginx:latest",
+  "registry_credential": {
+    "username": "AWS",
+    "password": "example-registry-token"
+  },
   "checkpoint_id": "01a0ed98-0a74-75dd-a625-e4856adbc298"
 }
 ```
@@ -221516,7 +228023,8 @@ What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|oci_ref|string|false|none|A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The image can be public, such as an image on Docker Hub, or private in your team's DigitalOcean Container Registry.|
+|oci_ref|string|false|none|A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The image can be public, such as an image on Docker Hub, or private in your team's DigitalOcean Container Registry. A private image in any other registry needs `registry_credential`.|
+|registry_credential|object|false|write-only|The login for a private `oci_ref` image in a registry other than DigitalOcean Container Registry, for example Amazon ECR. Only valid with `oci_ref`, and rejected for a DigitalOcean Container Registry image. The image is pulled once, during the create. The login is held in a secrets vault for that pull, deleted when the create ends, and never returned by the API. Requires the `registry_credentials` feature.|
 |checkpoint_id|string(uuid)|false|none|The ID of a checkpoint to create the MicroVM from. The new MicroVM inherits the checkpoint's region, size, container image, and environment variables.|
 
 <h2 id="tocS_microvm_egress_policy">microvm_egress_policy</h2>
@@ -221641,6 +228149,10 @@ An HTTPS endpoint for one of the MicroVM's ports: the system default URL minted 
   },
   "source": {
     "oci_ref": "docker.io/library/nginx:latest",
+    "registry_credential": {
+      "username": "AWS",
+      "password": "example-registry-token"
+    },
     "checkpoint_id": "01a0ed98-0a74-75dd-a625-e4856adbc298"
   },
   "state": "running",
@@ -221744,6 +228256,10 @@ A MicroVM without its tags. Pause and resume return this shape; read tags with G
   },
   "source": {
     "oci_ref": "docker.io/library/nginx:latest",
+    "registry_credential": {
+      "username": "AWS",
+      "password": "example-registry-token"
+    },
     "checkpoint_id": "01a0ed98-0a74-75dd-a625-e4856adbc298"
   },
   "state": "running",
@@ -221844,6 +228360,10 @@ A MicroVM without its tags. Pause and resume return this shape; read tags with G
   "name": "example-microvm",
   "source": {
     "oci_ref": "docker.io/library/nginx:latest",
+    "registry_credential": {
+      "username": "AWS",
+      "password": "example-registry-token"
+    },
     "checkpoint_id": "01a0ed98-0a74-75dd-a625-e4856adbc298"
   },
   "region": "mkc1",
@@ -221886,6 +228406,13 @@ A MicroVM without its tags. Pause and resume return this shape; read tags with G
   "environment": {
     "APP_ENV": "production"
   },
+  "entrypoint": [
+    "/bin/sh",
+    "-c"
+  ],
+  "command": [
+    "exec nginx -g 'daemon off;'"
+  ],
   "tags": [
     "example"
   ]
@@ -221913,6 +228440,8 @@ The request body for creating a MicroVM. With `source.oci_ref`, `region` and `si
 |http_protocol|string|false|none|The protocol the HTTP port serves.|
 |ports|[integer]|false|none|The guest ports to declare, up to five. Must include `http_port`. Defaults to only the HTTP port. During the public preview, only the HTTP port is reachable through the MicroVM's endpoint.|
 |environment|object|false|none|Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned in responses.|
+|entrypoint|[string]|false|none|Replaces the container image's `ENTRYPOINT`. Only valid with `source.oci_ref` and fixed at create. Rejected with `source.checkpoint_id`, because a restored MicroVM keeps its origin's entrypoint. Setting `entrypoint` without `command` also drops the image's `CMD`, as with `docker run --entrypoint`. Up to 128 non-empty elements, each up to 4096 bytes and 64 KiB in total. Not returned in responses. Do not put secrets here; use `environment` instead.|
+|command|[string]|false|none|Replaces the container image's `CMD`, the arguments passed to the entrypoint. Set it alone to keep the image's `ENTRYPOINT`. Follows the same rules and limits as `entrypoint`.|
 |tags|[string]|false|none|Tags to apply to the MicroVM.|
 
 #### Enumerated Values
@@ -222003,7 +228532,7 @@ The default region, sizes, prices, account limits, and features available to you
 |sizes|[object]|false|none|The sizes available to your team.|
 |resource_pricing|object|false|none|Per-resource rates, in USD.|
 |account_limits|object|false|none|Your team's MicroVM limits.|
-|features|[object]|false|none|Features and whether they are enabled for your team. `exec_pty` gates `exec` and `console`; `port_forward` gates `port_forward`; `file_transfer` gates `files`; `egress_policy` gates `egress_policy` on create; `egress_credentials` gates `egress_policy.credentials` (requires `egress_policy`, and only in regions that support credential injection).|
+|features|[object]|false|none|Features and whether they are enabled for your team. `exec_pty` gates `exec` and `console`; `port_forward` gates `port_forward`; `file_transfer` gates `files`; `egress_policy` gates `egress_policy` on create; `egress_credentials` gates `egress_policy.credentials` (requires `egress_policy`, and only in regions that support credential injection); `registry_credentials` gates `source.registry_credential` on create.|
 
 <h2 id="tocS_checkpoint-2">checkpoint-2</h2>
 <!-- backwards compatibility -->
@@ -225573,6 +232102,38 @@ The DigitalOcean-standard error body (`id`, `message`, `request_id`). The gatewa
 |message|string|true|none|A message that explains the error.|
 |request_id|string|false|none|The ID of the request. Give it to support when you report a problem.|
 
+<h2 id="tocS_sandbox_network">sandbox_network</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_network"></a>
+<a id="schema_sandbox_network"></a>
+<a id="tocSsandbox_network"></a>
+<a id="tocssandbox_network"></a>
+
+```json
+{
+  "allow_hosts": [
+    "api.github.com",
+    "*.example.com"
+  ],
+  "allow_ips": [
+    "203.0.113.10"
+  ],
+  "vpc_uuid": "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+  "subnet_uuid": "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
+}
+```
+
+Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|allow_hosts|[string]|false|none|Domains allowed through the forward proxy, for example `api.github.com`, or `*.example.com` with a two-label base. Hostnames are lowercased. Do not use IP literals, URLs, or `host:port`; put IPs in `allow_ips`. A non-empty `allow_hosts` or `allow_ips` turns on a default-deny proxy. The platform file-transfer host stays allowed when the proxy is on.|
+|allow_ips|[string]|false|none|Exact IPv4 or IPv6 addresses only. CIDRs and hostnames are not accepted.|
+|vpc_uuid|string|false|none|The ID of a customer VPC to route the sandbox's egress through. When empty, egress uses shared public NAT. The VPC must belong to your team and be in the sandbox's region. Set at create time only.|
+|subnet_uuid|string|false|none|The ID of a subnet within `vpc_uuid`. When empty, the VPC's default subnet is used. It is invalid without `vpc_uuid`.|
+
 <h2 id="tocS_sandbox_create">sandbox_create</h2>
 <!-- backwards compatibility -->
 <a id="schemasandbox_create"></a>
@@ -225587,7 +232148,20 @@ The DigitalOcean-standard error body (`id`, `message`, `request_id`). The gatewa
   "allow_internet_access": true,
   "env_vars": {
     "MY_KEY": "my-value"
-  }
+  },
+  "restore_from_snapshot_id": "0192d8f5-3c1e-7b4a-9d2e-5a6f7c8b9e10",
+  "network": {
+    "allow_hosts": [
+      "api.github.com",
+      "*.example.com"
+    ],
+    "allow_ips": [
+      "203.0.113.10"
+    ],
+    "vpc_uuid": "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+    "subnet_uuid": "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
+  },
+  "workspace_id": "44444444-5555-4666-8777-888888888888"
 }
 ```
 
@@ -225599,8 +232173,98 @@ The body of a create-sandbox request.
 |---|---|---|---|---|
 |template|string|true|none|The name of the template to create the sandbox from.|
 |size_slug|string|true|none|The size of the sandbox, as a size slug. It must be an enabled size.|
-|allow_internet_access|boolean|false|none|Let the sandbox reach the internet. When unset or true, egress is unrestricted. When false, the sandbox can reach only the platform file-transfer host. Allow-lists of hosts and IPs are not part of this contract yet.|
+|allow_internet_access|boolean|false|none|Let the sandbox reach the internet. When unset or true and `network` is omitted, egress is unrestricted. When false and `network` is omitted, the sandbox can reach only the platform file-transfer host. It cannot be false when `network.allow_hosts`, `network.allow_ips`, or `network.vpc_uuid` is set.|
 |env_vars|object|false|none|Environment variables for the sandbox. The values are secrets.|
+|restore_from_snapshot_id|string|false|none|Start the sandbox from a `COMPLETE` snapshot of your team (see the sandbox snapshot endpoints). The sandbox resumes the captured memory and boot disk. `size_slug` must match the snapshot's source sandbox. `env_vars` must be empty: the snapshot keeps its environment.|
+|network|[sandbox_network](#schemasandbox_network)|false|none|Create-time egress for a sandbox: optional forward-proxy allow lists and an optional customer VPC attachment. It is applied when the sandbox is created and is not returned when you get the sandbox. There is no way to change it afterward. When `network` is set, at least one of `allow_hosts`, `allow_ips`, or `vpc_uuid` is required.|
+|workspace_id|string|false|none|The ID of a persistent workspace to attach to the sandbox. The workspace must be `WORKSPACE_STATE_AVAILABLE`. Create one with `POST /v2/sandboxes/workspaces`.|
+
+<h2 id="tocS_workspace_state-2">workspace_state-2</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkspace_state-2"></a>
+<a id="schema_workspace_state-2"></a>
+<a id="tocSworkspace_state-2"></a>
+<a id="tocsworkspace_state-2"></a>
+
+```json
+"WORKSPACE_STATE_AVAILABLE"
+```
+
+The state of a workspace.
+- `WORKSPACE_STATE_CREATING`: The workspace is being created. - `WORKSPACE_STATE_AVAILABLE`: The workspace is ready to attach to a sandbox. - `WORKSPACE_STATE_ATTACHING`: A sandbox is starting with the workspace
+  attached.
+- `WORKSPACE_STATE_ATTACHED`: The workspace is attached to a sandbox. - `WORKSPACE_STATE_RELEASING`: The workspace is being saved after its sandbox
+  went away.
+- `WORKSPACE_STATE_DELETING`: The workspace is being deleted. - `WORKSPACE_STATE_FAILED`: The workspace failed.
+
+<h2 id="tocS_workspace-2">workspace-2</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkspace-2"></a>
+<a id="schema_workspace-2"></a>
+<a id="tocSworkspace-2"></a>
+<a id="tocsworkspace-2"></a>
+
+```json
+{
+  "workspace_id": "44444444-5555-4666-8777-888888888888",
+  "name": "my-workspace",
+  "size_limit_gib": 10,
+  "state": "WORKSPACE_STATE_AVAILABLE",
+  "attached_sandbox_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+  "last_saved_at": "2026-11-20T12:30:00Z",
+  "created_at": "2026-11-20T12:00:00Z"
+}
+```
+
+A persistent disk that outlives any one sandbox.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workspace_id|string|true|read-only|The unique ID of the workspace.|
+|name|string|false|read-only|The name of the workspace. Empty when none was given.|
+|size_limit_gib|integer(int64)|true|read-only|The size limit of the workspace, in GiB.|
+|state|[workspace_state-2](#schemaworkspace_state-2)|true|none|The state of a workspace.<br>- `WORKSPACE_STATE_CREATING`: The workspace is being created. - `WORKSPACE_STATE_AVAILABLE`: The workspace is ready to attach to a sandbox. - `WORKSPACE_STATE_ATTACHING`: A sandbox is starting with the workspace<br>  attached.<br>- `WORKSPACE_STATE_ATTACHED`: The workspace is attached to a sandbox. - `WORKSPACE_STATE_RELEASING`: The workspace is being saved after its sandbox<br>  went away.<br>- `WORKSPACE_STATE_DELETING`: The workspace is being deleted. - `WORKSPACE_STATE_FAILED`: The workspace failed.|
+|attached_sandbox_id|string|false|read-only|The ID of the sandbox the workspace is attached to. Empty when it is not attached.|
+|last_saved_at|string(date-time)|false|read-only|The last time the workspace data was saved, in ISO 8601 format.|
+|created_at|string(date-time)|true|read-only|The time the workspace was created, in ISO 8601 format.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|state|WORKSPACE_STATE_UNSPECIFIED|
+|state|WORKSPACE_STATE_CREATING|
+|state|WORKSPACE_STATE_AVAILABLE|
+|state|WORKSPACE_STATE_ATTACHING|
+|state|WORKSPACE_STATE_ATTACHED|
+|state|WORKSPACE_STATE_RELEASING|
+|state|WORKSPACE_STATE_DELETING|
+|state|WORKSPACE_STATE_FAILED|
+
+<h2 id="tocS_workspace_create">workspace_create</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkspace_create"></a>
+<a id="schema_workspace_create"></a>
+<a id="tocSworkspace_create"></a>
+<a id="tocsworkspace_create"></a>
+
+```json
+{
+  "name": "my-workspace",
+  "size_limit_gib": 10
+}
+```
+
+The body of a create-workspace request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|An optional label for the workspace.|
+|size_limit_gib|integer(int64)|true|none|The size limit of the workspace, in GiB. At most 100.|
 
 <h2 id="tocS_image_source">image_source</h2>
 <!-- backwards compatibility -->
@@ -225832,6 +232496,227 @@ One rebase of a customer image onto a base template.
 |status|TEMPLATE_BUILD_STATUS_BUILDING|
 |status|TEMPLATE_BUILD_STATUS_SUCCEEDED|
 |status|TEMPLATE_BUILD_STATUS_FAILED|
+
+<h2 id="tocS_snapshot_state">snapshot_state</h2>
+<!-- backwards compatibility -->
+<a id="schemasnapshot_state"></a>
+<a id="schema_snapshot_state"></a>
+<a id="tocSsnapshot_state"></a>
+<a id="tocssnapshot_state"></a>
+
+```json
+"SNAPSHOT_STATE_COMPLETE"
+```
+
+Where a snapshot is in its life.
+
+- `SNAPSHOT_STATE_CREATING`: The capture is in progress.
+- `SNAPSHOT_STATE_UPLOADING`: The capture finished and the artifacts are uploading to storage.
+- `SNAPSHOT_STATE_COMPLETE`: The snapshot is ready. You can start sandboxes from it.
+- `SNAPSHOT_STATE_FAILED`: The snapshot failed. See `error_message`.
+
+<h2 id="tocS_snapshot">snapshot</h2>
+<!-- backwards compatibility -->
+<a id="schemasnapshot"></a>
+<a id="schema_snapshot"></a>
+<a id="tocSsnapshot"></a>
+<a id="tocssnapshot"></a>
+
+```json
+{
+  "snapshot_id": "33333333-4444-4555-8666-777777777777",
+  "sandbox_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+  "name": "my-snapshot",
+  "state": "SNAPSHOT_STATE_COMPLETE",
+  "size_bytes": "1073741824",
+  "created_at": "2026-11-20T12:00:00Z",
+  "error_message": "",
+  "ttl": "168h"
+}
+```
+
+A snapshot of a sandbox.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|snapshot_id|string|true|read-only|The ID of the snapshot.|
+|sandbox_id|string|true|read-only|The ID of the sandbox the snapshot was taken from.|
+|name|string|false|read-only|The name given when the snapshot was created, if any.|
+|state|[snapshot_state](#schemasnapshot_state)|true|none|Where a snapshot is in its life.<br><br>- `SNAPSHOT_STATE_CREATING`: The capture is in progress.<br>- `SNAPSHOT_STATE_UPLOADING`: The capture finished and the artifacts are uploading to storage.<br>- `SNAPSHOT_STATE_COMPLETE`: The snapshot is ready. You can start sandboxes from it.<br>- `SNAPSHOT_STATE_FAILED`: The snapshot failed. See `error_message`.|
+|size_bytes|string(uint64)|false|read-only|The size of the snapshot in bytes. Set when the snapshot is `COMPLETE`.|
+|created_at|string(date-time)|true|read-only|The time the snapshot was created, in ISO 8601 format.|
+|error_message|string|false|read-only|Why the snapshot failed. Set when the state is `FAILED`.|
+|ttl|string|false|read-only|How long the snapshot is kept. Unset when the platform default applies.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|state|SNAPSHOT_STATE_UNSPECIFIED|
+|state|SNAPSHOT_STATE_CREATING|
+|state|SNAPSHOT_STATE_UPLOADING|
+|state|SNAPSHOT_STATE_COMPLETE|
+|state|SNAPSHOT_STATE_FAILED|
+
+<h2 id="tocS_sandbox_fork">sandbox_fork</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_fork"></a>
+<a id="schema_sandbox_fork"></a>
+<a id="tocSsandbox_fork"></a>
+<a id="tocssandbox_fork"></a>
+
+```json
+{
+  "count": 2
+}
+```
+
+The body of a fork request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer(int32)|true|none|How many forks to start, 1 to 4.|
+
+<h2 id="tocS_forked_sandbox">forked_sandbox</h2>
+<!-- backwards compatibility -->
+<a id="schemaforked_sandbox"></a>
+<a id="schema_forked_sandbox"></a>
+<a id="tocSforked_sandbox"></a>
+<a id="tocsforked_sandbox"></a>
+
+```json
+{
+  "sandbox_id": "02b1f02b-e984-7a4e-bf7b-6ee7340cf73b",
+  "state": "SANDBOX_STATE_RUNNING",
+  "size_slug": "s-1vcpu-2gb",
+  "created_at": "2026-11-20T12:00:00Z",
+  "snapshot_id": "33333333-4444-4555-8666-777777777777"
+}
+```
+
+A sandbox that a fork started. It is shown once, when the fork starts. Read the sandbox itself with retrieve a sandbox.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|sandbox_id|string|true|read-only|The ID of the new sandbox.|
+|state|[sandbox_state](#schemasandbox_state)|true|none|The state of a sandbox. Destroying, destroyed, and failed sandboxes are not returned.<br>- `SANDBOX_STATE_RUNNING`: The sandbox is ready to use. - `SANDBOX_STATE_PAUSED`: The sandbox is paused. - `SANDBOX_STATE_CREATING`: The sandbox is still being created and cannot be<br>  used yet. CreateSandbox answers only after the sandbox is running, so only<br>  a concurrent get or list sees this state.|
+|size_slug|string|false|read-only|The size of the new sandbox, as a size slug.|
+|created_at|string(date-time)|false|read-only|The time the new sandbox was created, in ISO 8601 format.|
+|snapshot_id|string|true|read-only|The snapshot every fork of this request started from. You own it: it counts against your snapshot quota until you delete it like any snapshot, and deleting it does not affect the forks.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|state|SANDBOX_STATE_UNSPECIFIED|
+|state|SANDBOX_STATE_RUNNING|
+|state|SANDBOX_STATE_PAUSED|
+|state|SANDBOX_STATE_CREATING|
+
+<h2 id="tocS_sandbox_fork_error">sandbox_fork_error</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_fork_error"></a>
+<a id="schema_sandbox_fork_error"></a>
+<a id="tocSsandbox_fork_error"></a>
+<a id="tocssandbox_fork_error"></a>
+
+```json
+{
+  "id": "too_many_requests",
+  "message": "The team is at its sandbox limit."
+}
+```
+
+Why one fork did not start. It has the same `id` and `message` as an error body.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|false|none|A short, stable ID for the error: `too_many_requests`, `not_found`, `conflict`, `timeout` or `internal`.|
+|message|string|false|none|A message that explains the error.|
+
+<h2 id="tocS_sandbox_fork_result">sandbox_fork_result</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_fork_result"></a>
+<a id="schema_sandbox_fork_result"></a>
+<a id="tocSsandbox_fork_result"></a>
+<a id="tocssandbox_fork_result"></a>
+
+```json
+{
+  "sandbox": {
+    "sandbox_id": "02b1f02b-e984-7a4e-bf7b-6ee7340cf73b",
+    "state": "SANDBOX_STATE_RUNNING",
+    "size_slug": "s-1vcpu-2gb",
+    "created_at": "2026-11-20T12:00:00Z",
+    "snapshot_id": "33333333-4444-4555-8666-777777777777"
+  },
+  "error": {
+    "id": "too_many_requests",
+    "message": "The team is at its sandbox limit."
+  }
+}
+```
+
+The outcome of one fork: the new sandbox, or why it did not start. Exactly one of `sandbox` and `error` is set.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|sandbox|[forked_sandbox](#schemaforked_sandbox)|false|none|A sandbox that a fork started. It is shown once, when the fork starts. Read the sandbox itself with retrieve a sandbox.|
+|error|[sandbox_fork_error](#schemasandbox_fork_error)|false|none|Why one fork did not start. It has the same `id` and `message` as an error body.|
+
+<h2 id="tocS_sandbox_rollback">sandbox_rollback</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_rollback"></a>
+<a id="schema_sandbox_rollback"></a>
+<a id="tocSsandbox_rollback"></a>
+<a id="tocssandbox_rollback"></a>
+
+```json
+{
+  "snapshot_id": "33333333-4444-4555-8666-777777777777"
+}
+```
+
+The body of a rollback request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|snapshot_id|string|true|none|The ID of a `COMPLETE` snapshot taken from this sandbox.|
+
+<h2 id="tocS_snapshot_create">snapshot_create</h2>
+<!-- backwards compatibility -->
+<a id="schemasnapshot_create"></a>
+<a id="schema_snapshot_create"></a>
+<a id="tocSsnapshot_create"></a>
+<a id="tocssnapshot_create"></a>
+
+```json
+{
+  "name": "my-snapshot",
+  "ttl": "168h"
+}
+```
+
+The body of a create-snapshot request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|none|An optional name for the snapshot. 1 to 63 characters: lowercase letters, digits and hyphens.|
+|ttl|string|false|none|How long to keep the snapshot. When unset, the platform default applies.|
 
 <h2 id="tocS_sandbox_command">sandbox_command</h2>
 <!-- backwards compatibility -->
@@ -226082,6 +232967,341 @@ A streaming transport error from the gateway.
 |message|string|false|none|none|
 |http_status|string|false|none|none|
 |details|[object]|false|none|none|
+
+<h2 id="tocS_sandbox_exec_pty">sandbox_exec_pty</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_exec_pty"></a>
+<a id="schema_sandbox_exec_pty"></a>
+<a id="tocSsandbox_exec_pty"></a>
+<a id="tocssandbox_exec_pty"></a>
+
+```json
+{
+  "rows": 24,
+  "cols": 80,
+  "term": "xterm-256color"
+}
+```
+
+PTY options for a start-sandbox-exec request. Presence turns the PTY on; omitted fields default to 24x80 and `xterm-256color`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|rows|integer(int64)|false|none|Terminal rows. Defaults to 24.|
+|cols|integer(int64)|false|none|Terminal columns. Defaults to 80.|
+|term|string|false|none|Terminal type. Defaults to `xterm-256color`.|
+
+<h2 id="tocS_sandbox_exec_start">sandbox_exec_start</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_exec_start"></a>
+<a id="schema_sandbox_exec_start"></a>
+<a id="tocSsandbox_exec_start"></a>
+<a id="tocssandbox_exec_start"></a>
+
+```json
+{
+  "argv": [
+    "bash",
+    "-lc",
+    "echo hello"
+  ],
+  "workdir": "/workspace",
+  "env_vars": {
+    "MY_KEY": "my-value"
+  },
+  "timeout_seconds": "0",
+  "keep_stdin_open": false,
+  "pty": {
+    "rows": 24,
+    "cols": 80,
+    "term": "xterm-256color"
+  },
+  "stdin": ""
+}
+```
+
+The body of a start-sandbox-exec request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|argv|[string]|false|none|`argv[0]` is the executable. Empty `argv` is allowed only when `pty` is set (guest default shell, typically `/bin/bash -l`).|
+|workdir|string|false|none|Working directory for the exec.|
+|env_vars|object|false|none|Environment variables for the exec.|
+|timeout_seconds|string(int64)|false|none|Zero means the service default stream timeout. Encoded as a string per protobuf JSON.|
+|keep_stdin_open|boolean|false|none|When true, stdin stays open for later stdin writes after the start stream half-closes.|
+|pty|object|false|none|When set, allocate a PTY. Optional fields default to 24x80 and `xterm-256color`.|
+|stdin|string(byte)|false|none|Optional first stdin chunk sent with the start frame (base64 over HTTP).|
+
+<h2 id="tocS_sandbox_exec_started">sandbox_exec_started</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_exec_started"></a>
+<a id="schema_sandbox_exec_started"></a>
+<a id="tocSsandbox_exec_started"></a>
+<a id="tocssandbox_exec_started"></a>
+
+```json
+{
+  "exec_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|exec_id|string|false|none|The ID of the started exec session.|
+
+<h2 id="tocS_sandbox_exec_exit">sandbox_exec_exit</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_exec_exit"></a>
+<a id="schema_sandbox_exec_exit"></a>
+<a id="tocSsandbox_exec_exit"></a>
+<a id="tocssandbox_exec_exit"></a>
+
+```json
+{
+  "exit_code": 0,
+  "duration_ms": "120",
+  "status": "exited",
+  "error": ""
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|exit_code|integer(int32)|false|none|Process exit code.|
+|duration_ms|string(int64)|false|none|How long the process ran, in milliseconds. Encoded as a string per protobuf JSON.|
+|status|string|false|none|Exit status string from the guest.|
+|error|string|false|none|Error message when the process did not exit cleanly.|
+
+<h2 id="tocS_sandbox_exec_keepalive">sandbox_exec_keepalive</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_exec_keepalive"></a>
+<a id="schema_sandbox_exec_keepalive"></a>
+<a id="tocSsandbox_exec_keepalive"></a>
+<a id="tocssandbox_exec_keepalive"></a>
+
+```json
+{}
+```
+
+An empty keepalive event on the exec stream.
+
+<h2 id="tocS_sandbox_exec_event">sandbox_exec_event</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_exec_event"></a>
+<a id="schema_sandbox_exec_event"></a>
+<a id="tocSsandbox_exec_event"></a>
+<a id="tocssandbox_exec_event"></a>
+
+```json
+{
+  "started": {
+    "exec_id": "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+  },
+  "stdout": "aGVsbG8K",
+  "stderr": "",
+  "exit": {
+    "exit_code": 0,
+    "duration_ms": "120",
+    "status": "exited",
+    "error": ""
+  },
+  "keepalive": {}
+}
+```
+
+One event on the exec start stream. Exactly one of the fields is set per event.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|started|[sandbox_exec_started](#schemasandbox_exec_started)|false|none|none|
+|stdout|string(byte)|false|none|Base64-encoded stdout chunk.|
+|stderr|string(byte)|false|none|Base64-encoded stderr chunk.|
+|exit|[sandbox_exec_exit](#schemasandbox_exec_exit)|false|none|none|
+|keepalive|[sandbox_exec_keepalive](#schemasandbox_exec_keepalive)|false|none|An empty keepalive event on the exec stream.|
+
+<h2 id="tocS_sandbox_exec_resize">sandbox_exec_resize</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_exec_resize"></a>
+<a id="schema_sandbox_exec_resize"></a>
+<a id="tocSsandbox_exec_resize"></a>
+<a id="tocssandbox_exec_resize"></a>
+
+```json
+{
+  "rows": 40,
+  "cols": 120
+}
+```
+
+The body of a resize-sandbox-exec request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|rows|integer(int64)|true|none|Terminal rows. Must be between 1 and 1000.|
+|cols|integer(int64)|true|none|Terminal columns. Must be between 1 and 1000.|
+
+<h2 id="tocS_sandbox_exec_stdin">sandbox_exec_stdin</h2>
+<!-- backwards compatibility -->
+<a id="schemasandbox_exec_stdin"></a>
+<a id="schema_sandbox_exec_stdin"></a>
+<a id="tocSsandbox_exec_stdin"></a>
+<a id="tocssandbox_exec_stdin"></a>
+
+```json
+{
+  "data": "aGVsbG8K",
+  "offset": "0",
+  "eof": false
+}
+```
+
+The body of a write-sandbox-exec-stdin request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|string(byte)|false|none|Base64-encoded stdin bytes.|
+|offset|string(int64)|false|none|Bytes the guest has already accepted. Zero is a valid first write. Encoded as a string per protobuf JSON.|
+|eof|boolean|false|none|When true, close stdin on a pipe exec; on a PTY send VEOF (`0x04`).|
+
+<h2 id="tocS_file_entry_type">file_entry_type</h2>
+<!-- backwards compatibility -->
+<a id="schemafile_entry_type"></a>
+<a id="schema_file_entry_type"></a>
+<a id="tocSfile_entry_type"></a>
+<a id="tocsfile_entry_type"></a>
+
+```json
+"FILE_ENTRY_TYPE_FILE"
+```
+
+The type of a file system entry.
+
+<h2 id="tocS_file_entry">file_entry</h2>
+<!-- backwards compatibility -->
+<a id="schemafile_entry"></a>
+<a id="schema_file_entry"></a>
+<a id="tocSfile_entry"></a>
+<a id="tocsfile_entry"></a>
+
+```json
+{
+  "name": "hello.txt",
+  "type": "FILE_ENTRY_TYPE_FILE",
+  "path": "/workspace/hello.txt",
+  "size": "12",
+  "mode": 420,
+  "permissions": "-rw-r--r--",
+  "owner": "user",
+  "group": "user",
+  "modified_time": "2026-03-25T12:00:00Z",
+  "symlink_target": ""
+}
+```
+
+A file, directory, or symlink in a sandbox workspace.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|false|read-only|The base name of the entry.|
+|type|[file_entry_type](#schemafile_entry_type)|false|none|The type of a file system entry.|
+|path|string|false|read-only|The absolute path of the entry in the sandbox.|
+|size|string(int64)|false|read-only|The size in bytes. Encoded as a string per protobuf JSON.|
+|mode|integer(int64)|false|read-only|The Unix file mode bits, for example `420` (`0644`).|
+|permissions|string|false|read-only|The permissions in `ls` form, for example `-rw-r--r--`.|
+|owner|string|false|read-only|The user that owns the entry.|
+|group|string|false|read-only|The group that owns the entry.|
+|modified_time|string(date-time)|false|read-only|When the entry was last modified.|
+|symlink_target|string|false|read-only|Symlink only. The path the symlink points to. Empty unless `type` is `FILE_ENTRY_TYPE_SYMLINK`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|FILE_ENTRY_TYPE_UNSPECIFIED|
+|type|FILE_ENTRY_TYPE_FILE|
+|type|FILE_ENTRY_TYPE_DIRECTORY|
+|type|FILE_ENTRY_TYPE_SYMLINK|
+
+<h2 id="tocS_file_make_directory">file_make_directory</h2>
+<!-- backwards compatibility -->
+<a id="schemafile_make_directory"></a>
+<a id="schema_file_make_directory"></a>
+<a id="tocSfile_make_directory"></a>
+<a id="tocsfile_make_directory"></a>
+
+```json
+{
+  "path": "/workspace/outdir"
+}
+```
+
+The body of a make-directory request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|path|string|true|none|The directory to create.|
+
+<h2 id="tocS_file_move">file_move</h2>
+<!-- backwards compatibility -->
+<a id="schemafile_move"></a>
+<a id="schema_file_move"></a>
+<a id="tocSfile_move"></a>
+<a id="tocsfile_move"></a>
+
+```json
+{
+  "source": "/workspace/old.txt",
+  "destination": "/workspace/new.txt"
+}
+```
+
+The body of a move-file request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|source|string|true|none|The file, directory, or symlink to move.|
+|destination|string|true|none|The new path.|
+
+<h2 id="tocS_file_remove">file_remove</h2>
+<!-- backwards compatibility -->
+<a id="schemafile_remove"></a>
+<a id="schema_file_remove"></a>
+<a id="tocSfile_remove"></a>
+<a id="tocsfile_remove"></a>
+
+```json
+{
+  "path": "/workspace/old.txt"
+}
+```
+
+The body of a remove-file request.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|path|string|true|none|The file or directory to remove.|
 
 <h2 id="tocS_scan">scan</h2>
 <!-- backwards compatibility -->

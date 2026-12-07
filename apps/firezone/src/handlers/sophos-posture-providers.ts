@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getSophosPostureProvidersRoute,
   deleteSophosPostureProvidersIdRoute,
   getSophosPostureProvidersIdRoute,
-  getSophosPostureProvidersRoute,
   patchSophosPostureProvidersIdRoute,
   putSophosPostureProvidersIdRoute,
 } from '../routes'

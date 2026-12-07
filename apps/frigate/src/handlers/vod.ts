@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getVodCameraNameStartStartTsEndEndTsRoute,
-  getVodCameraNameStreamStartStartTsEndEndTsRoute,
-  getVodClipCameraNameStartStartTsEndEndTsRoute,
-  getVodEventEventIdRoute,
   getVodYearMonthDayHourCameraNameRoute,
   getVodYearMonthDayHourCameraNameTzNameRoute,
+  getVodEventEventIdRoute,
+  getVodClipCameraNameStartStartTsEndEndTsRoute,
+  getVodCameraNameStreamStartStartTsEndEndTsRoute,
 } from '../routes'
 
 export const getVodCameraNameStartStartTsEndEndTsRouteHandler: RouteHandler<

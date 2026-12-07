@@ -1,20 +1,20 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteClusterVotingConfigExclusionsRoute,
   getClusterAllocationExplainRoute,
-  getClusterHealthIndexRoute,
-  getClusterHealthRoute,
-  getClusterPendingTasksRoute,
-  getClusterSettingsRoute,
-  getClusterStateMetricIndexRoute,
-  getClusterStateMetricRoute,
-  getClusterStateRoute,
-  getClusterStatsNodesNodeIdRoute,
-  getClusterStatsRoute,
   postClusterAllocationExplainRoute,
-  postClusterRerouteRoute,
   postClusterVotingConfigExclusionsRoute,
+  deleteClusterVotingConfigExclusionsRoute,
+  getClusterSettingsRoute,
   putClusterSettingsRoute,
+  getClusterHealthRoute,
+  getClusterHealthIndexRoute,
+  getClusterPendingTasksRoute,
+  postClusterRerouteRoute,
+  getClusterStateRoute,
+  getClusterStateMetricRoute,
+  getClusterStateMetricIndexRoute,
+  getClusterStatsRoute,
+  getClusterStatsNodesNodeIdRoute,
 } from '../routes'
 
 export const getClusterAllocationExplainRouteHandler: RouteHandler<

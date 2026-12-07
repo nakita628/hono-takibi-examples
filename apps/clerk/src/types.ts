@@ -548,6 +548,7 @@ type User = {
   last_active_at: bigint | null
   legal_accepted_at: bigint | null
   bypass_client_trust?: boolean
+  app_review_account?: boolean
   directories?: SCIMUserMetadata[]
   directory?: SCIMUserMetadata
   scim?: SCIMUserMetadata | null
@@ -923,6 +924,7 @@ type OAuthApplicationSettings = {
   aud_claim_enabled: boolean
   aud_claim_refresh_backfill_enabled: boolean
   pkce_required: boolean
+  refresh_token_rotation_grace_period: number
   revoke_oauth_grants_on_session_end: boolean
   revoke_oauth_grants_on_password_change: boolean
   client_id_metadata_documents_advertised: boolean
@@ -3221,6 +3223,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 provider?: string
                 provider_user_id?: unknown
                 metadata?: unknown
+                include_directory_data?: string
                 limit?: unknown
                 offset?: unknown
                 starting_after?: string
@@ -3260,6 +3263,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 provider?: string
                 provider_user_id?: unknown
                 metadata?: unknown
+                include_directory_data?: string
                 limit?: unknown
                 offset?: unknown
                 starting_after?: string
@@ -3299,6 +3303,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 provider?: string
                 provider_user_id?: unknown
                 metadata?: unknown
+                include_directory_data?: string
                 limit?: unknown
                 offset?: unknown
                 starting_after?: string
@@ -3338,6 +3343,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 provider?: string
                 provider_user_id?: unknown
                 metadata?: unknown
+                include_directory_data?: string
                 limit?: unknown
                 offset?: unknown
                 starting_after?: string
@@ -3377,6 +3383,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 provider?: string
                 provider_user_id?: unknown
                 metadata?: unknown
+                include_directory_data?: string
                 limit?: unknown
                 offset?: unknown
                 starting_after?: string
@@ -3416,6 +3423,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 provider?: string
                 provider_user_id?: unknown
                 metadata?: unknown
+                include_directory_data?: string
                 limit?: unknown
                 offset?: unknown
                 starting_after?: string
@@ -3463,6 +3471,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
                 banned?: boolean | null
                 locked?: boolean | null
               }
@@ -3504,6 +3513,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
                 banned?: boolean | null
                 locked?: boolean | null
               }
@@ -3545,6 +3555,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
                 banned?: boolean | null
                 locked?: boolean | null
               }
@@ -3586,6 +3597,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
                 banned?: boolean | null
                 locked?: boolean | null
               }
@@ -3627,6 +3639,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
                 banned?: boolean | null
                 locked?: boolean | null
               }
@@ -3668,6 +3681,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
                 banned?: boolean | null
                 locked?: boolean | null
               }
@@ -3746,24 +3760,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/users/:user_id': {
       $get:
-        | { input: { param: { user_id: string } }; output: User; outputFormat: 'json'; status: 200 }
         | {
-            input: { param: { user_id: string } }
+            input: { param: { user_id: string } } & { query: { include_directory_data?: string } }
+            output: User
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { user_id: string } } & { query: { include_directory_data?: string } }
             output: ClerkErrors
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: string } }
+            input: { param: { user_id: string } } & { query: { include_directory_data?: string } }
             output: ClerkErrors
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { user_id: string } }
+            input: { param: { user_id: string } } & { query: { include_directory_data?: string } }
             output: ClerkErrors
             outputFormat: 'json'
             status: 404
+          }
+        | {
+            input: { param: { user_id: string } } & { query: { include_directory_data?: string } }
+            output: ClerkErrors
+            outputFormat: 'json'
+            status: 422
           }
       $patch:
         | {
@@ -3799,6 +3824,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
               }
             }
             output: User
@@ -3838,6 +3864,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
               }
             }
             output: ClerkErrors
@@ -3877,6 +3904,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
               }
             }
             output: ClerkErrors
@@ -3916,6 +3944,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
               }
             }
             output: ClerkErrors
@@ -3955,6 +3984,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
               }
             }
             output: ClerkErrors
@@ -3994,6 +4024,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 create_organizations_limit?: number | null
                 created_at?: string | null
                 bypass_client_trust?: boolean | null
+                app_review_account?: boolean | null
               }
             }
             output: ClerkErrors
@@ -5743,6 +5774,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 aud_claim_enabled?: boolean | null
                 aud_claim_refresh_backfill_enabled?: boolean | null
                 pkce_required?: boolean | null
+                refresh_token_rotation_grace_period?: number
                 revoke_oauth_grants_on_session_end?: boolean | null
                 revoke_oauth_grants_on_password_change?: boolean | null
                 client_id_metadata_documents_advertised?: boolean | null
@@ -5764,6 +5796,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 aud_claim_enabled?: boolean | null
                 aud_claim_refresh_backfill_enabled?: boolean | null
                 pkce_required?: boolean | null
+                refresh_token_rotation_grace_period?: number
                 revoke_oauth_grants_on_session_end?: boolean | null
                 revoke_oauth_grants_on_password_change?: boolean | null
                 client_id_metadata_documents_advertised?: boolean | null
