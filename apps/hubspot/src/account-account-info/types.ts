@@ -3,34 +3,18 @@ type ApiUsage = {
   currentUsage: number
   fetchStatus: 'CACHED' | 'FAILURE' | 'NOTFOUND' | 'SUCCESS' | 'TIMEOUT'
   name: string
-  resetsAt?: string | undefined
+  resetsAt?: string
   usageLimit: number
 }
 type CollectionResponseApiUsageNoPaging = { results: ApiUsage[] }
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
-}
 type PortalInformationResponseSeptember2026 = {
   accountType: 'APP_DEVELOPER' | 'DEVELOPER_TEST' | 'SANDBOX' | 'STANDARD'
   additionalCurrencies: string[]
   companyCurrency: string
-  createdAt?: bigint | undefined
+  createdAt?: bigint
   dataHostingLocation: string
   portalId: number
-  portalName?: string | undefined
+  portalName?: string
   timeZone: string
   uiDomain: string
   utcOffset: string
@@ -47,7 +31,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: {}; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/account-info/2026-09/details': {
@@ -58,7 +42,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: {}; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: {}; output: {}; outputFormat: string; status: 200 }
     }
   },
   '/'

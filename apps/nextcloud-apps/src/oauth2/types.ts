@@ -9,11 +9,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 client_id: string
                 state: string
                 response_type: string
-                redirect_uri?: string | undefined
+                redirect_uri?: string
               }
             }
-            output: string
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -22,7 +22,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 client_id: string
                 state: string
                 response_type: string
-                redirect_uri?: string | undefined
+                redirect_uri?: string
               }
             }
             output: {}
@@ -37,10 +37,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 grant_type: 'authorization_code' | 'refresh_token'
-                code?: (string | null) | undefined
-                refresh_token?: (string | null) | undefined
-                client_id?: (string | null) | undefined
-                client_secret?: (string | null) | undefined
+                code?: string | null
+                refresh_token?: string | null
+                client_id?: string | null
+                client_secret?: string | null
               }
             }
             output: {
@@ -49,7 +49,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               expires_in: bigint
               refresh_token: string
               user_id: string
-              'x.nc-gss.secondary_url'?: (string | null) | undefined
+              'x.nc-gss.secondary_url'?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -58,10 +58,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 grant_type: 'authorization_code' | 'refresh_token'
-                code?: (string | null) | undefined
-                refresh_token?: (string | null) | undefined
-                client_id?: (string | null) | undefined
-                client_secret?: (string | null) | undefined
+                code?: string | null
+                refresh_token?: string | null
+                client_id?: string | null
+                client_secret?: string | null
               }
             }
             output: { error: string }
@@ -72,10 +72,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 grant_type: 'authorization_code' | 'refresh_token'
-                code?: (string | null) | undefined
-                refresh_token?: (string | null) | undefined
-                client_id?: (string | null) | undefined
-                client_secret?: (string | null) | undefined
+                code?: string | null
+                refresh_token?: string | null
+                client_id?: string | null
+                client_secret?: string | null
               }
             }
             output: string

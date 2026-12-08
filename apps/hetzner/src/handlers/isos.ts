@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getIsosIdRoute, getIsosRoute } from '../routes'
+import type { getIsosRoute, getIsosIdRoute } from '../routes'
 
 export const getIsosRouteHandler: RouteHandler<typeof getIsosRoute> = async (c) => {
   throw new Error('Not implemented')

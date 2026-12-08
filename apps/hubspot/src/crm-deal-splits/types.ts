@@ -1,68 +1,59 @@
 type PublicObjectId = { id: string }
 type BatchInputPublicObjectId = { inputs: PublicObjectId[] }
 type ValueWithTimestamp = {
-  sourceId?: string | undefined
-  sourceLabel?: string | undefined
+  sourceId?: string
+  sourceLabel?: string
   sourceType: string
   timestamp: string
-  updatedByUserId?: number | undefined
+  updatedByUserId?: number
   value: string
 }
 type SimplePublicObject = {
   archived: boolean
-  archivedAt?: string | undefined
+  archivedAt?: string
   createdAt: string
   id: string
-  objectWriteTraceId?: string | undefined
-  properties: { [x: string]: string }
-  propertiesWithHistory?: { [x: string]: ValueWithTimestamp[] } | undefined
+  objectWriteTraceId?: string
+  properties: { [key: string]: string }
+  propertiesWithHistory?: { [key: string]: ValueWithTimestamp[] }
   updatedAt: string
-  url?: string | undefined
+  url?: string
 }
 type DealToDealSplits = { id: string; splits: SimplePublicObject[] }
 type BatchResponseDealToDealSplits = {
   completedAt: string
-  links?: { [x: string]: string } | undefined
-  requestedAt?: string | undefined
+  links?: { [key: string]: string }
+  requestedAt?: string
   results: DealToDealSplits[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
 type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
+  code?: string
+  context?: { [key: string]: string[] }
+  in?: string
   message: string
-  subCategory?: string | undefined
+  subCategory?: string
 }
 type StandardError = {
   category: string
-  context: { [x: string]: string[] }
+  context: { [key: string]: string[] }
   errors: ErrorDetail[]
-  id?: string | undefined
-  links: { [x: string]: string }
+  id?: string
+  links: { [key: string]: string }
   message: string
   status: string
-  subCategory?: { [x: string]: unknown } | undefined
+  subCategory?: { [key: string]: unknown }
 }
 type BatchResponseDealToDealSplitsWithErrors = {
   completedAt: string
-  errors?: StandardError[] | undefined
-  links?: { [x: string]: string } | undefined
-  numErrors?: number | undefined
-  requestedAt?: string | undefined
+  errors?: StandardError[]
+  links?: { [key: string]: string }
+  numErrors?: number
+  requestedAt?: string
   results: DealToDealSplits[]
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
 }
 type PublicDealSplitInput = { ownerId: number; percentage: number }
 type PublicDealSplitsCreateRequest = { id: bigint; splits: PublicDealSplitInput[] }
@@ -86,8 +77,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: BatchInputPublicObjectId }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -108,8 +99,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: PublicDealSplitsBatchCreateRequest }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }

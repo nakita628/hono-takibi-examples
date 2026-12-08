@@ -1,5 +1,5 @@
-type NextPage = { after: string; link?: string | undefined }
-type ForwardPaging = { next?: NextPage | undefined }
+type NextPage = { after: string; link?: string }
+type ForwardPaging = { next?: NextPage }
 type PublicTaxRateGroup = {
   active: boolean
   createdAt: string
@@ -10,24 +10,8 @@ type PublicTaxRateGroup = {
   updatedAt: string
 }
 type CollectionResponsePublicTaxRateGroupForwardPaging = {
-  paging?: ForwardPaging | undefined
+  paging?: ForwardPaging
   results: PublicTaxRateGroup[]
-}
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -35,27 +19,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/tax-rates/2026-09/tax-rates': {
       $get:
         | {
-            input: {
-              query: {
-                active?: boolean | undefined
-                after?: string | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { active?: string; after?: string; limit?: unknown } }
             output: CollectionResponsePublicTaxRateGroupForwardPaging
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                active?: boolean | undefined
-                after?: string | undefined
-                limit?: number | undefined
-              }
-            }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { active?: string; after?: string; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -70,8 +42,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { taxRateGroupId: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }

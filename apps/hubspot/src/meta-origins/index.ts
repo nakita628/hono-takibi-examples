@@ -1,18 +1,18 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
 import {
-  deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdRoute,
   getMetaNetworkOrigins202609IpRangesRoute,
   getMetaNetworkOrigins202609IpRangesSimpleRoute,
   getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdRoute,
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdRoute,
+  deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdRoute,
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTestRoute,
 } from './routes'
 import {
-  deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdRouteHandler,
   getMetaNetworkOrigins202609IpRangesRouteHandler,
   getMetaNetworkOrigins202609IpRangesSimpleRouteHandler,
   getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdRouteHandler,
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdRouteHandler,
+  deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdRouteHandler,
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTestRouteHandler,
 } from './handlers'
 

@@ -2,7 +2,7 @@
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
-Allows OAuth2 compatible authentication from other web applications.
+Allows external applications to access Nextcloud using OAuth 2.0.
 
 License: agpl
 

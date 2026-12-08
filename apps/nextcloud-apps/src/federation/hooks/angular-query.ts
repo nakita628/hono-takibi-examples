@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -115,7 +107,6 @@ export function injectOcsV2PhpAppsFederationApiV1SharedSecret<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -126,7 +117,7 @@ export function injectOcsV2PhpAppsFederationApiV1SharedSecret<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpAppsFederationApiV1RequestSharedSecretMutationKey() {
@@ -196,7 +187,6 @@ export function injectPostOcsV2PhpAppsFederationApiV1RequestSharedSecret<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -209,7 +199,7 @@ export function injectPostOcsV2PhpAppsFederationApiV1RequestSharedSecret<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOcsV2PhpCloudSharedSecretQueryKey(
@@ -285,7 +275,6 @@ export function injectOcsV2PhpCloudSharedSecret<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -293,7 +282,7 @@ export function injectOcsV2PhpCloudSharedSecret<
       ...getOcsV2PhpCloudSharedSecretQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharedSecretMutationKey() {
@@ -347,7 +336,6 @@ export function injectPostOcsV2PhpCloudSharedSecret<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -360,7 +348,7 @@ export function injectPostOcsV2PhpCloudSharedSecret<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOcsV2PhpAppsFederationTrustedServersQueryKey(
@@ -454,7 +442,6 @@ export function injectOcsV2PhpAppsFederationTrustedServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -462,7 +449,7 @@ export function injectOcsV2PhpAppsFederationTrustedServers<
       ...getOcsV2PhpAppsFederationTrustedServersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpAppsFederationTrustedServersMutationKey() {
@@ -532,7 +519,6 @@ export function injectPostOcsV2PhpAppsFederationTrustedServers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -545,7 +531,7 @@ export function injectPostOcsV2PhpAppsFederationTrustedServers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteOcsV2PhpAppsFederationTrustedServersIdMutationKey() {
@@ -615,7 +601,6 @@ export function injectDeleteOcsV2PhpAppsFederationTrustedServersId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -628,5 +613,5 @@ export function injectDeleteOcsV2PhpAppsFederationTrustedServersId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

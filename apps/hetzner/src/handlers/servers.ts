@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteServersIdRoute,
-  getServersActionsIdRoute,
-  getServersActionsRoute,
-  getServersIdActionsActionIdRoute,
-  getServersIdActionsRoute,
-  getServersIdMetricsRoute,
-  getServersIdRoute,
   getServersRoute,
+  postServersRoute,
+  getServersActionsRoute,
+  getServersActionsIdRoute,
+  getServersIdRoute,
+  putServersIdRoute,
+  deleteServersIdRoute,
+  getServersIdActionsRoute,
   postServersIdActionsAddToPlacementGroupRoute,
   postServersIdActionsAttachIsoRoute,
   postServersIdActionsAttachToNetworkRoute,
@@ -28,11 +28,11 @@ import type {
   postServersIdActionsRebuildRoute,
   postServersIdActionsRemoveFromPlacementGroupRoute,
   postServersIdActionsRequestConsoleRoute,
-  postServersIdActionsResetPasswordRoute,
   postServersIdActionsResetRoute,
+  postServersIdActionsResetPasswordRoute,
   postServersIdActionsShutdownRoute,
-  postServersRoute,
-  putServersIdRoute,
+  getServersIdActionsActionIdRoute,
+  getServersIdMetricsRoute,
 } from '../routes'
 
 export const getServersRouteHandler: RouteHandler<typeof getServersRoute> = async (c) => {

@@ -1,5 +1,1136 @@
 import { createRoute, z } from '@hono/zod-openapi'
 
+const UserMigrationExecutionResultSchema = (() => {
+  const Schema = z
+    .xor([
+      (() => {
+        const Schema = z
+          .looseObject({
+            action: z.enum(['update', 'clone', 'merge', 'move_references']),
+            status: z.literal('completed').exactOptional(),
+            success: z.literal(true).exactOptional(),
+          })
+          .openapi({ required: ['action', 'brand_user_migration_id', 'migrated_user_id'] })
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              z
+                .looseObject({})
+                .openapi({ required: ['error'] })
+                .safeParse(val).success
+            ) {
+              ctx.issues.push({ code: 'custom', input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })().openapi({
+        required: ['action', 'brand_user_migration_id', 'migrated_user_id'],
+        not: { type: 'object', additionalProperties: true, required: ['error'] },
+      }),
+      (() => {
+        const Schema = z
+          .looseObject({
+            action: z.literal('conflict'),
+            status: z.literal('conflicted').exactOptional(),
+            success: z.literal(false).exactOptional(),
+          })
+          .openapi({ required: ['action', 'error'] })
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              z
+                .looseObject({})
+                .openapi({ required: ['migrated_user_id'] })
+                .safeParse(val).success
+            ) {
+              ctx.issues.push({ code: 'custom', input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })().openapi({
+        required: ['action', 'error'],
+        not: { type: 'object', additionalProperties: true, required: ['migrated_user_id'] },
+      }),
+      (() => {
+        const Schema = z
+          .looseObject({
+            action: z.literal('ignore'),
+            error: z
+              .looseObject({
+                code: z
+                  .enum([
+                    'already_at_target_scope',
+                    'user_not_found',
+                    'user_not_end_user',
+                    'user_not_in_source_scope',
+                  ])
+                  .exactOptional(),
+              })
+              .openapi({ required: [] }),
+            status: z.literal('ignored').exactOptional(),
+            success: z.literal(false).exactOptional(),
+          })
+          .openapi({ required: ['action', 'error'] })
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              z
+                .union([
+                  z.looseObject({}).openapi({ required: ['brand_user_migration_id'] }),
+                  z.looseObject({}).openapi({ required: ['migrated_user_id'] }),
+                ])
+                .safeParse(val).success
+            ) {
+              ctx.issues.push({ code: 'custom', input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })().openapi({
+        required: ['action', 'error'],
+        not: {
+          type: 'object',
+          anyOf: [
+            { type: 'object', additionalProperties: true, required: ['brand_user_migration_id'] },
+            { type: 'object', additionalProperties: true, required: ['migrated_user_id'] },
+          ],
+          additionalProperties: true,
+        },
+      }),
+      (() => {
+        const Schema = z
+          .looseObject({
+            action: z.literal('ignore'),
+            error: z
+              .looseObject({ code: z.literal('no_brand_interaction').exactOptional() })
+              .openapi({ required: [] }),
+            status: z.literal('ignored').exactOptional(),
+            success: z.literal(false).exactOptional(),
+          })
+          .openapi({ required: ['action', 'error'] })
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              z
+                .looseObject({})
+                .openapi({ required: ['migrated_user_id'] })
+                .safeParse(val).success
+            ) {
+              ctx.issues.push({ code: 'custom', input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })().openapi({
+        required: ['action', 'error'],
+        not: { type: 'object', additionalProperties: true, required: ['migrated_user_id'] },
+      }),
+      (() => {
+        const Schema = z
+          .looseObject({
+            error: z
+              .looseObject({ code: z.literal('migration_already_in_progress').exactOptional() })
+              .openapi({ required: [] }),
+            status: z.literal('already_in_flight').exactOptional(),
+            success: z.literal(false).exactOptional(),
+          })
+          .openapi({ required: ['error'] })
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              z
+                .union([
+                  z.looseObject({}).openapi({ required: ['action'] }),
+                  z.looseObject({}).openapi({ required: ['brand_user_migration_id'] }),
+                  z.looseObject({}).openapi({ required: ['migrated_user_id'] }),
+                ])
+                .safeParse(val).success
+            ) {
+              ctx.issues.push({ code: 'custom', input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })().openapi({
+        required: ['error'],
+        not: {
+          type: 'object',
+          anyOf: [
+            { type: 'object', additionalProperties: true, required: ['action'] },
+            { type: 'object', additionalProperties: true, required: ['brand_user_migration_id'] },
+            { type: 'object', additionalProperties: true, required: ['migrated_user_id'] },
+          ],
+          additionalProperties: true,
+        },
+      }),
+      (() => {
+        const Schema = z
+          .looseObject({
+            action: z.enum(['update', 'clone', 'merge', 'move_references']).exactOptional(),
+            status: z.literal('failed').exactOptional(),
+            success: z.literal(false).exactOptional(),
+          })
+          .openapi({ required: ['error'] })
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              z
+                .looseObject({})
+                .openapi({ required: ['migrated_user_id'] })
+                .safeParse(val).success
+            ) {
+              ctx.issues.push({ code: 'custom', input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })().openapi({
+        required: ['error'],
+        not: { type: 'object', additionalProperties: true, required: ['migrated_user_id'] },
+      }),
+    ])
+    .and(
+      z
+        .object({
+          action: z.string().exactOptional(),
+          brand_user_migration_id: z
+            .string()
+            .exactOptional()
+            .openapi({ description: 'Present only when the matching row records this outcome' }),
+          error: z
+            .strictObject({ code: z.string() })
+            .exactOptional()
+            .openapi({ required: ['code'] }),
+          id: z
+            .preprocess(
+              (val) =>
+                typeof val === 'number' && Number.isSafeInteger(val)
+                  ? BigInt(val)
+                  : typeof val === 'string' && /^-?\d+$/.test(val)
+                    ? BigInt(val)
+                    : val,
+              z.int64(),
+            )
+            .openapi({ type: 'integer', format: 'int64' }),
+          migrated_user_id: z
+            .preprocess(
+              (val) =>
+                typeof val === 'number' && Number.isSafeInteger(val)
+                  ? BigInt(val)
+                  : typeof val === 'string' && /^-?\d+$/.test(val)
+                    ? BigInt(val)
+                    : val,
+              z.int64(),
+            )
+            .exactOptional()
+            .openapi({ type: 'integer', format: 'int64' }),
+          status: z.string(),
+          success: z.boolean(),
+        })
+        .openapi({ required: ['id', 'success', 'status'] }),
+    )
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const o = ctx.value
+      if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+      for (const k of Object.keys(o)) {
+        if (
+          ![
+            'action',
+            'brand_user_migration_id',
+            'error',
+            'id',
+            'migrated_user_id',
+            'status',
+            'success',
+          ].includes(k)
+        ) {
+          ctx.issues.push({ code: 'custom', path: [k], input: o })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ additionalProperties: false })
+  .openapi({
+    description:
+      'Final per-user execution outcome from UserMigratorJob or a bulk migration.\nOptional attempt IDs identify a row only when that row records this outcome.\n',
+    required: ['id', 'success', 'status'],
+  })
+  .openapi('UserMigrationExecutionResult')
+
+const BrandUserMigrationPlaceholderUserSchema = z
+  .looseObject({
+    created_at: z.literal(null).nullable(),
+    email: z.literal(null).nullable(),
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64' }),
+    name: z.string().nullable().exactOptional(),
+    updated_at: z.literal(null).nullable(),
+    url: z.string().exactOptional(),
+  })
+  .openapi({
+    description:
+      "Placeholder presented only for an ignore decision when a bulk-preview user ID\ncannot be found in the account. It is not another account's user record.\nExamples are selected-field excerpts, not full presenter captures.\nAdditional standard user fields may appear. Email and timestamps are null\nwhen the requested user cannot be found in the account.\n",
+    required: ['id', 'email', 'created_at', 'updated_at'],
+  })
+  .openapi('BrandUserMigrationPlaceholderUser')
+
+const BrandUserMigrationScopeSchema = z
+  .xor([
+    z.object({ scope: z.literal('account') }).openapi({ required: ['scope'] }),
+    z
+      .object({
+        brand_id: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({ type: 'integer', format: 'int64' }),
+        scope: z.literal('brand'),
+      })
+      .openapi({ required: ['scope', 'brand_id'] }),
+  ])
+  .openapi({
+    description: 'Stored user or identity separation scope; account scope has no brand_id',
+  })
+  .openapi('BrandUserMigrationScope')
+
+const BrandUserMigrationUserSchema = z
+  .looseObject({
+    active: z.boolean().exactOptional().openapi({ description: 'Whether the user is active' }),
+    alias: z.string().nullable().exactOptional().openapi({ description: 'Display alias, if any' }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ description: 'When the persisted user was created' }),
+    custom_role_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .exactOptional()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        description: 'Custom role ID, if applicable',
+      }),
+    default_group_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .exactOptional()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        description: 'Default group ID, if any',
+      }),
+    details: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Additional user details, if any' }),
+    email: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Email address selected for display, or null when unavailable' }),
+    external_id: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'External identifier, if any' }),
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', description: 'ID of the user' }),
+    last_login_at: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Last sign-in time, or null if none is recorded' }),
+    locale: z.string().exactOptional().openapi({ description: 'User locale' }),
+    locale_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({ type: 'integer', format: 'int64', description: 'User locale ID' }),
+    name: z.string().openapi({ description: 'Display name of the user' }),
+    notes: z.string().nullable().exactOptional().openapi({ description: 'User notes, if any' }),
+    organization_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .exactOptional()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        description: 'Default organization ID, if any',
+      }),
+    phone: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Displayed phone number, or null when unavailable' }),
+    photo: z
+      .looseObject({})
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Profile photo attributes, or null when no photo is available' }),
+    role: z.string().nullable().exactOptional().openapi({ description: 'User role' }),
+    role_type: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Role type, if applicable' }),
+    separation: z
+      .union([BrandUserMigrationScopeSchema])
+      .exactOptional()
+      .openapi({ readOnly: true }),
+    shared_phone_number: z
+      .boolean()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Whether the phone number is shared' }),
+    signature: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Signature, or null when no signature is configured' }),
+    tags: z.array(z.string()).exactOptional().openapi({ description: 'User tags, when included' }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ description: 'When the persisted user was last updated' }),
+    url: z.string().exactOptional().openapi({ description: 'API URL of the user' }),
+    user_fields: z
+      .looseObject({})
+      .exactOptional()
+      .openapi({ description: 'Custom user field values, when included' }),
+    verified: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether the user has a verified identity' }),
+  })
+  .openapi({
+    description:
+      "The standard User JSON returned by the caller's normal user presenter\n(AgentPresenter for admin callers), not a minimal migration-specific user.\nCommon attributes are listed here; the full response also includes standard\nUser fields according to caller permissions and account configuration. See\nthe [Users JSON format](/api-reference/ticketing/users/users/#json-format).\nSynthetic migration examples show selected-field excerpts, not full captures.\nA user without an email address can have a null email value.\n",
+    required: ['id', 'name'],
+  })
+  .openapi('BrandUserMigrationUser')
+
+const UserIdentityObjectSchema = z
+  .object({
+    brand_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description:
+          'The brand ID associated with this identity. Only present when brand separation is enabled.',
+        readOnly: true,
+      }),
+    created_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ description: 'The time the identity was created', readOnly: true }),
+    deliverable_state: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Email identity type only. Indicates if Zendesk sends notifications to the email address. See [Deliverable state](#deliverable-state)',
+        readOnly: true,
+      }),
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Automatically assigned on creation',
+        readOnly: true,
+      }),
+    mixed_script: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Email identity type only. Indicates whether the email address mixes characters from more than one Unicode script, for example a Greek omicron in an otherwise Latin domain (UTS #39 §5.1). Advisory only. The identity remains deliverable and email is still sent. Only returned to non-end-user callers on accounts with the feature enabled.',
+        readOnly: true,
+      }),
+    ownership: z
+      .enum(['owned', 'shared'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Indicates whether the email identity is "owned" or "shared". Only returned to non-end-user callers. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
+        readOnly: true,
+      }),
+    primary: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'If the identity is the primary identity. *Writable only when creating, not when updating. Use the [Make Identity Primary](#make-identity-primary) endpoint instead',
+      }),
+    type: z
+      .enum([
+        'email',
+        'twitter',
+        'facebook',
+        'google',
+        'phone_number',
+        'agent_forwarding',
+        'any_channel',
+        'foreign',
+        'sdk',
+        'messaging',
+      ])
+      .openapi({ description: 'The type of this identity', readOnly: true }),
+    undeliverable_count: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'The number of times a soft-bounce response was received at that address',
+        readOnly: true,
+      }),
+    updated_at: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({ description: 'The time the identity was updated', readOnly: true }),
+    url: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The API url of this identity', readOnly: true }),
+    user_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'The id of the user',
+        readOnly: true,
+      }),
+    value: z
+      .string()
+      .openapi({
+        description: 'The identifier for this identity, such as an email address',
+        readOnly: true,
+      }),
+    verification_method: z
+      .enum(['none', 'low', 'sso', 'embed', 'full'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Indicates the state of user identity verification. See [Verification method](#verification-method).',
+      }),
+    verified: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "If the identity has been verified. Deprecated. Use `verification_method` as a more accurate representation of a user's state of verification.",
+        deprecated: true,
+      }),
+    verified_at: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'The last time a full verification flow was completed for the identity',
+        readOnly: true,
+      }),
+  })
+  .openapi({
+    example: {
+      created_at: '2011-07-20T22:55:29Z',
+      deliverable_state: 'deliverable',
+      id: 35436,
+      primary: true,
+      type: 'email',
+      updated_at: '2011-07-20T22:55:29Z',
+      url: 'https://company.zendesk.com/api/v2/users/135/identities/35436',
+      user_id: 135,
+      value: 'someone@example.com',
+      verification_method: 'full',
+      verified: true,
+      verified_at: '2011-07-20T22:55:29Z',
+    },
+    required: ['user_id', 'type', 'value'],
+  })
+  .openapi('UserIdentityObject')
+
+const BrandUserMigrationPreviewSchema = (() => {
+  const Schema = z
+    .union([
+      z.looseObject({ action: z.literal('ignore').exactOptional() }).openapi({ required: [] }),
+      z
+        .looseObject({
+          source_user: (() => {
+            const Schema = z.looseObject({})
+            return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+              ;((ctx) => {
+                const val = ctx.value
+                if (BrandUserMigrationPlaceholderUserSchema.safeParse(val).success) {
+                  ctx.issues.push({ code: 'custom', input: val })
+                }
+              })(ctx)
+              return val
+            }, Schema)
+          })()
+            .exactOptional()
+            .openapi({
+              not: {
+                type: 'object',
+                description:
+                  "Placeholder presented only for an ignore decision when a bulk-preview user ID\ncannot be found in the account. It is not another account's user record.\nExamples are selected-field excerpts, not full presenter captures.\nAdditional standard user fields may appear. Email and timestamps are null\nwhen the requested user cannot be found in the account.\n",
+                properties: {
+                  created_at: { type: 'string', enum: [null], nullable: true },
+                  email: { type: 'string', enum: [null], nullable: true },
+                  id: { type: 'integer', format: 'int64' },
+                  name: { type: 'string', nullable: true },
+                  updated_at: { type: 'string', enum: [null], nullable: true },
+                  url: { type: 'string' },
+                },
+                additionalProperties: true,
+                required: ['id', 'email', 'created_at', 'updated_at'],
+              },
+            }),
+        })
+        .openapi({ required: [] }),
+    ])
+    .and(
+      z
+        .object({
+          action: z.enum(['ignore', 'update', 'clone', 'merge', 'move_references', 'conflict']),
+          description: z
+            .string()
+            .openapi({ description: 'Human-readable description of the decision' }),
+          interacted_brands: z
+            .array(
+              z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .openapi({ type: 'integer', format: 'int64' }),
+            )
+            .max(2)
+            .exactOptional()
+            .openapi({
+              description:
+                'Non-exhaustive sample of confirmed brand interactions: the target brand\nfirst, followed by at most one additional brand. An absent brand does\nnot imply that the user has never interacted with it.\n',
+            }),
+          matching_users: z
+            .array(BrandUserMigrationUserSchema)
+            .exactOptional()
+            .openapi({
+              description: 'Matching users in the target scope; may be empty for a conflict',
+            }),
+          reason: z
+            .string()
+            .openapi({
+              description: 'Human-readable reason for the decision, not a stable error code',
+            }),
+          source_user: z.union([
+            BrandUserMigrationPlaceholderUserSchema,
+            BrandUserMigrationUserSchema,
+          ]),
+          user_identities: z
+            .array(UserIdentityObjectSchema)
+            .exactOptional()
+            .openapi({
+              description: 'Source user identities included for a conflict; may be empty',
+            }),
+        })
+        .openapi({ required: ['action', 'description', 'reason', 'source_user'] }),
+    )
+  return z
+    .transform((val: z.input<typeof Schema>) => val)
+    .check((ctx: z.core.ParsePayload) => {
+      const reported = ctx.issues.length
+      try {
+        return ((ctx) => {
+          const val = ctx.value
+          if (
+            (z
+              .looseObject({ action: z.enum(['ignore', 'update']).exactOptional() })
+              .openapi({ required: [] })
+              .safeParse(val).success
+              ? 1
+              : 0) +
+              (z
+                .looseObject({ action: z.literal('clone').exactOptional() })
+                .openapi({ required: ['interacted_brands'] })
+                .safeParse(val).success
+                ? 1
+                : 0) +
+              (z
+                .looseObject({ action: z.literal('merge').exactOptional() })
+                .openapi({ required: ['matching_users'] })
+                .safeParse(val).success
+                ? 1
+                : 0) +
+              (z
+                .looseObject({ action: z.literal('move_references').exactOptional() })
+                .openapi({ required: ['matching_users', 'interacted_brands'] })
+                .safeParse(val).success
+                ? 1
+                : 0) +
+              (z
+                .looseObject({ action: z.literal('conflict').exactOptional() })
+                .openapi({ required: ['matching_users', 'user_identities'] })
+                .safeParse(val).success
+                ? 1
+                : 0) !==
+            1
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+      } catch (error) {
+        if (!(error instanceof z.core.$ZodAsyncError)) throw error
+        ctx.issues.length = reported
+        return (async (ctx) => {
+          const val = ctx.value
+          if (
+            ((
+              await z
+                .looseObject({ action: z.enum(['ignore', 'update']).exactOptional() })
+                .openapi({ required: [] })
+                .safeParseAsync(val)
+            ).success
+              ? 1
+              : 0) +
+              ((
+                await z
+                  .looseObject({ action: z.literal('clone').exactOptional() })
+                  .openapi({ required: ['interacted_brands'] })
+                  .safeParseAsync(val)
+              ).success
+                ? 1
+                : 0) +
+              ((
+                await z
+                  .looseObject({ action: z.literal('merge').exactOptional() })
+                  .openapi({ required: ['matching_users'] })
+                  .safeParseAsync(val)
+              ).success
+                ? 1
+                : 0) +
+              ((
+                await z
+                  .looseObject({ action: z.literal('move_references').exactOptional() })
+                  .openapi({ required: ['matching_users', 'interacted_brands'] })
+                  .safeParseAsync(val)
+              ).success
+                ? 1
+                : 0) +
+              ((
+                await z
+                  .looseObject({ action: z.literal('conflict').exactOptional() })
+                  .openapi({ required: ['matching_users', 'user_identities'] })
+                  .safeParseAsync(val)
+              ).success
+                ? 1
+                : 0) !==
+            1
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+      }
+    })
+    .pipe(Schema)
+})()
+  .openapi({
+    oneOf: [
+      {
+        type: 'object',
+        properties: { action: { type: 'string', enum: ['ignore', 'update'] } },
+        additionalProperties: true,
+      },
+      {
+        type: 'object',
+        properties: { action: { type: 'string', enum: ['clone'] } },
+        additionalProperties: true,
+        required: ['interacted_brands'],
+      },
+      {
+        type: 'object',
+        properties: { action: { type: 'string', enum: ['merge'] } },
+        additionalProperties: true,
+        required: ['matching_users'],
+      },
+      {
+        type: 'object',
+        properties: { action: { type: 'string', enum: ['move_references'] } },
+        additionalProperties: true,
+        required: ['matching_users', 'interacted_brands'],
+      },
+      {
+        type: 'object',
+        properties: { action: { type: 'string', enum: ['conflict'] } },
+        additionalProperties: true,
+        required: ['matching_users', 'user_identities'],
+      },
+    ],
+  })
+  .openapi({
+    description:
+      'A read-only migration decision. The action determines the additional fields:\n`ignore` and `update` have only the common fields; `clone` adds\n`interacted_brands`; `merge` adds `matching_users`; `move_references` adds\nboth; `conflict` adds `matching_users` and `user_identities`.\n',
+    required: ['action', 'description', 'reason', 'source_user'],
+  })
+  .openapi('BrandUserMigrationPreview')
+
+const BrandUserMigrationPreviewJobResultSchema = z
+  .xor([
+    z
+      .strictObject({
+        id: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({ type: 'integer', format: 'int64' }),
+        success: z.literal(true),
+        user_migration: BrandUserMigrationPreviewSchema,
+      })
+      .openapi({ required: ['id', 'success', 'user_migration'] }),
+    (() => {
+      const Schema = z
+        .strictObject({
+          error: z.strictObject({ code: z.string() }).openapi({ required: ['code'] }),
+          id: z
+            .preprocess(
+              (val) =>
+                typeof val === 'number' && Number.isSafeInteger(val)
+                  ? BigInt(val)
+                  : typeof val === 'string' && /^-?\d+$/.test(val)
+                    ? BigInt(val)
+                    : val,
+              z.int64(),
+            )
+            .openapi({ type: 'integer', format: 'int64' }),
+          success: z.literal(false),
+        })
+        .openapi({ required: ['id', 'success', 'error'] })
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .union([
+                z.looseObject({}).openapi({ required: ['status'] }),
+                z.looseObject({}).openapi({ required: ['action'] }),
+                z.looseObject({}).openapi({ required: ['brand_user_migration_id'] }),
+                z.looseObject({}).openapi({ required: ['migrated_user_id'] }),
+              ])
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      required: ['id', 'success', 'error'],
+      not: {
+        type: 'object',
+        anyOf: [
+          { type: 'object', additionalProperties: true, required: ['status'] },
+          { type: 'object', additionalProperties: true, required: ['action'] },
+          { type: 'object', additionalProperties: true, required: ['brand_user_migration_id'] },
+          { type: 'object', additionalProperties: true, required: ['migrated_user_id'] },
+        ],
+        additionalProperties: true,
+      },
+    }),
+  ])
+  .openapi({
+    description:
+      'A read-only bulk preview result; ignore and conflict decisions are successful previews',
+  })
+  .openapi('BrandUserMigrationPreviewJobResult')
+
+const BrandUserMigrationJobResultSchema = z
+  .union([UserMigrationExecutionResultSchema, BrandUserMigrationPreviewJobResultSchema])
+  .openapi({ description: 'A per-user result from a bulk migration or bulk preview job' })
+  .openapi('BrandUserMigrationJobResult')
+
+const BrandUserMigrationValidationResultSchema = (() => {
+  const Schema = z
+    .xor([
+      (() => {
+        const Schema = z
+          .looseObject({
+            status: z.literal('users_migrations_complete').exactOptional(),
+            success: z.literal(true).exactOptional(),
+          })
+          .openapi({ required: [] })
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              z
+                .looseObject({})
+                .openapi({ required: ['inconsistencies_count'] })
+                .safeParse(val).success
+            ) {
+              ctx.issues.push({ code: 'custom', input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })().openapi({
+        not: { type: 'object', additionalProperties: true, required: ['inconsistencies_count'] },
+      }),
+      (() => {
+        const Schema = z
+          .looseObject({
+            next_job_id: z.literal(null).nullable().exactOptional(),
+            status: z
+              .enum(['users_migrations_incomplete', 'invalid_migration_status', 'job_disabled'])
+              .exactOptional(),
+            success: z.literal(false).exactOptional(),
+          })
+          .openapi({ required: [] })
+        return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+          ;((ctx) => {
+            const val = ctx.value
+            if (
+              z
+                .looseObject({})
+                .openapi({ required: ['inconsistencies_count'] })
+                .safeParse(val).success
+            ) {
+              ctx.issues.push({ code: 'custom', input: val })
+            }
+          })(ctx)
+          return val
+        }, Schema)
+      })().openapi({
+        not: { type: 'object', additionalProperties: true, required: ['inconsistencies_count'] },
+      }),
+      z
+        .looseObject({
+          inconsistencies_count: z.literal(0),
+          next_job_id: z.literal(null).nullable().exactOptional(),
+          status: z.literal('no_inconsistencies_detected').exactOptional(),
+          success: z.literal(true).exactOptional(),
+        })
+        .openapi({ required: ['inconsistencies_count'] }),
+      z
+        .looseObject({
+          inconsistencies_count: z.int().min(1),
+          next_job_id: z.literal(null).nullable().exactOptional(),
+          status: z.literal('inconsistencies_detected').exactOptional(),
+          success: z.literal(false).exactOptional(),
+        })
+        .openapi({ required: ['inconsistencies_count'] }),
+    ])
+    .and(
+      z
+        .object({
+          id: z.string(),
+          inconsistencies_count: z.int().exactOptional(),
+          next_job_id: z.string().nullable(),
+          status: z.enum([
+            'users_migrations_complete',
+            'users_migrations_incomplete',
+            'invalid_migration_status',
+            'inconsistencies_detected',
+            'no_inconsistencies_detected',
+            'job_disabled',
+          ]),
+          success: z.boolean(),
+        })
+        .openapi({ required: ['id', 'success', 'status', 'next_job_id'] }),
+    )
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const o = ctx.value
+      if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+      for (const k of Object.keys(o)) {
+        if (!['id', 'inconsistencies_count', 'next_job_id', 'status', 'success'].includes(k)) {
+          ctx.issues.push({ code: 'custom', path: [k], input: o })
+        }
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ additionalProperties: false })
+  .openapi({
+    description:
+      'Result of user or reference validation, not a per-user execution result.\nThe ID is the parent migration ULID. Reference validation includes\ninconsistencies_count only when findings were evaluated.\n',
+    required: ['id', 'success', 'status', 'next_job_id'],
+  })
+  .openapi('BrandUserMigrationValidationResult')
+
+const UserMigrationJobStatusSchema = z
+  .strictObject({
+    id: z
+      .string()
+      .openapi({
+        description: 'Job ID, distinct from the parent migration and individual attempt IDs',
+        readOnly: true,
+      }),
+    job_type: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Localized job type label', readOnly: true }),
+    message: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Worker message, or the completion timestamp when no worker message exists',
+        readOnly: true,
+      }),
+    progress: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Completed bulk tasks; null while queued and for non-bulk jobs',
+        readOnly: true,
+      }),
+    results: z
+      .union([
+        z.array(BrandUserMigrationJobResultSchema).nullable(),
+        UserMigrationExecutionResultSchema,
+        BrandUserMigrationValidationResultSchema,
+      ])
+      .exactOptional()
+      .openapi({
+        description:
+          'Bulk preview and execution jobs return arrays. Individual execution and\nvalidation jobs return a single object. Results are null before any result\nis available; a completed outer status does not imply every item succeeded.\n',
+        readOnly: true,
+      }),
+    status: z.enum(['queued', 'working', 'failed', 'completed']).openapi({ readOnly: true }),
+    total: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Number of tasks for a bulk job; null for a non-bulk job',
+        readOnly: true,
+      }),
+    url: z
+      .string()
+      .openapi({ description: 'URL to poll for progress and results', readOnly: true }),
+  })
+  .openapi({
+    description:
+      'Job status for a user migration or brand-migration validation job. This\nmigration-specific view does not extend the shared schema used by unrelated\njobs. Poll the returned URL and inspect results as well as the outer status.\n',
+    required: ['id', 'url', 'status'],
+  })
+  .openapi('UserMigrationJobStatus')
+
+type AdHocUserMigrationResponseType = {
+  brand_user_migration: {
+    id: string
+    job_status: z.infer<typeof UserMigrationJobStatusSchema>
+    migration_action: 'clone'
+    migration_id: null
+    source_user: z.infer<typeof BrandUserMigrationUserSchema>
+    status: 'in_progress' | 'completed' | 'failed'
+  }
+}
+
 const ErrorSchema = z
   .object({
     code: z.string(),
@@ -851,27 +1982,33 @@ const TicketObjectSchema = z
       .array(
         z.xor([
           TicketFieldValueInputSchema,
-          z
-            .looseObject({})
-            .refine((val) => Object.keys(val).length >= 1)
-            .refine(
-              (val) =>
-                !z
-                  .unknown()
-                  .superRefine((val, ctx) => {
-                    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                      if (!Object.hasOwn(val, 'id')) {
-                        ctx.addIssue({ code: 'custom' })
+          (() => {
+            const Schema = z.looseObject({}).refine((val) => Object.keys(val).length >= 1)
+            return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+              ;((ctx) => {
+                const val = ctx.value
+                if (
+                  z
+                    .unknown()
+                    .superRefine((val, ctx) => {
+                      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                        if (!Object.hasOwn(val, 'id')) {
+                          ctx.addIssue({ code: 'custom' })
+                        }
                       }
-                    }
-                  })
-                  .openapi({ required: ['id'] })
-                  .safeParse(val).success,
-            )
-            .openapi({
-              description: 'Alternative format using field ID as key, e.g. {"123": "value"}',
-              not: { required: ['id'] },
-            }),
+                    })
+                    .openapi({ required: ['id'] })
+                    .safeParse(val).success
+                ) {
+                  ctx.issues.push({ code: 'custom', input: val })
+                }
+              })(ctx)
+              return val
+            }, Schema)
+          })().openapi({
+            description: 'Alternative format using field ID as key, e.g. {"123": "value"}',
+            not: { required: ['id'] },
+          }),
         ]),
       )
       .exactOptional()
@@ -959,27 +2096,33 @@ const TicketObjectSchema = z
       .array(
         z.xor([
           TicketFieldValueInputSchema,
-          z
-            .looseObject({})
-            .refine((val) => Object.keys(val).length >= 1)
-            .refine(
-              (val) =>
-                !z
-                  .unknown()
-                  .superRefine((val, ctx) => {
-                    if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-                      if (!Object.hasOwn(val, 'id')) {
-                        ctx.addIssue({ code: 'custom' })
+          (() => {
+            const Schema = z.looseObject({}).refine((val) => Object.keys(val).length >= 1)
+            return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+              ;((ctx) => {
+                const val = ctx.value
+                if (
+                  z
+                    .unknown()
+                    .superRefine((val, ctx) => {
+                      if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+                        if (!Object.hasOwn(val, 'id')) {
+                          ctx.addIssue({ code: 'custom' })
+                        }
                       }
-                    }
-                  })
-                  .openapi({ required: ['id'] })
-                  .safeParse(val).success,
-            )
-            .openapi({
-              description: 'Alternative format using field ID as key, e.g. {"123": "value"}',
-              not: { required: ['id'] },
-            }),
+                    })
+                    .openapi({ required: ['id'] })
+                    .safeParse(val).success
+                ) {
+                  ctx.issues.push({ code: 'custom', input: val })
+                }
+              })(ctx)
+              return val
+            }, Schema)
+          })().openapi({
+            description: 'Alternative format using field ID as key, e.g. {"123": "value"}',
+            not: { required: ['id'] },
+          }),
         ]),
       )
       .exactOptional()
@@ -1874,6 +3017,26 @@ type BookmarksResponseType = z.infer<typeof OffsetPaginationObjectSchema> & {
   bookmarks?: z.infer<typeof BookmarkObjectSchema>[]
 }
 
+type BrandUserMigrationResultResponseType = {
+  brand_user_migration:
+    | {
+        id: string
+        migrated_user: z.infer<typeof BrandUserMigrationUserSchema>
+        migration_action: 'update' | 'clone' | 'merge' | 'move_references' | null
+        migration_id: string
+        source_user: z.infer<typeof BrandUserMigrationUserSchema>
+        status: 'completed'
+      }
+    | (
+        | {
+            migration_action?: 'update' | 'clone' | 'merge' | 'move_references' | null
+            status?: 'in_progress' | 'completed'
+          }
+        | { status?: 'failed' }
+        | { migration_action?: null; status?: 'conflicted' | 'ignored' }
+      )
+}
+
 type CursorBasedExportIncrementalTicketsResponseType = {
   after_cursor?: string | null
   after_url?: string | null
@@ -1899,25 +3062,32 @@ const CustomObjectRecordFilteredSearchConditionSchema = z
 
 const CustomObjectRecordFilterExpressionLevel1Schema =
   CustomObjectRecordFilteredSearchConditionSchema.and(
-    z
-      .looseObject({})
-      .refine(
-        (val) =>
-          !z
-            .union([
-              z.looseObject({}).openapi({ required: ['$and'] }),
-              z.looseObject({}).openapi({ required: ['$or'] }),
-            ])
-            .safeParse(val).success,
-      )
-      .openapi({
-        not: {
-          anyOf: [
-            { type: 'object', required: ['$and'] },
-            { type: 'object', required: ['$or'] },
-          ],
-        },
-      }),
+    (() => {
+      const Schema = z.looseObject({})
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            z
+              .union([
+                z.looseObject({}).openapi({ required: ['$and'] }),
+                z.looseObject({}).openapi({ required: ['$or'] }),
+              ])
+              .safeParse(val).success
+          ) {
+            ctx.issues.push({ code: 'custom', input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({
+      not: {
+        anyOf: [
+          { type: 'object', required: ['$and'] },
+          { type: 'object', required: ['$or'] },
+        ],
+      },
+    }),
   ).openapi('CustomObjectRecordFilterExpressionLevel1')
 
 const CustomObjectRecordFilterExpressionLevel2Schema = z
@@ -4132,6 +5302,21 @@ type TriggerRevisionsResponseType = {
     }
   })[]
   users?: z.infer<typeof UserObjectSchema>[]
+}
+
+type UserMigrationJobStatusResponseType = {
+  job_status: z.infer<typeof UserMigrationJobStatusSchema>
+}
+
+type UserMoveReferencesResponseType = {
+  brand_user_migration: {
+    id: string
+    job_status: z.infer<typeof UserMigrationJobStatusSchema>
+    migration_action: 'move_references'
+    migration_id: null
+    source_user: z.infer<typeof BrandUserMigrationUserSchema>
+    status: 'in_progress' | 'completed' | 'failed'
+  }
 }
 
 const ConditionObjectSchema = z
@@ -7347,6 +8532,7 @@ const AcknowledgedRiskSettingCodeSchema = z
     'delete-pii',
     'security-email',
     'email-notifications',
+    'maximum-session-duration-agent',
   ])
   .openapi({ description: 'The code of a security setting that can be acknowledged' })
   .openapi('AcknowledgedRiskSettingCode')
@@ -8036,6 +9222,26 @@ const ActivityResponseSchema = z
     required: [],
   })
   .openapi('ActivityResponse')
+
+const AdHocUserMigrationResponseSchema: z.ZodType<AdHocUserMigrationResponseType> = z
+  .object({
+    brand_user_migration: z
+      .strictObject({
+        id: z.string(),
+        job_status: UserMigrationJobStatusSchema,
+        migration_action: z.literal('clone'),
+        migration_id: z.literal(null).nullable(),
+        source_user: BrandUserMigrationUserSchema,
+        status: z.enum(['in_progress', 'completed', 'failed']),
+      })
+      .openapi({
+        description:
+          'An asynchronous ad-hoc Clone, independent of a brand migration run.\nmigration_id is null and the recorded action remains clone. Normal\nacceptance is in_progress; because the row is reloaded after enqueue,\na fast worker may already have completed or failed it. The response\nincludes job_status instead of migrated_user regardless of this snapshot.\n',
+        required: ['id', 'migration_id', 'migration_action', 'status', 'source_user', 'job_status'],
+      }),
+  })
+  .openapi({ required: ['brand_user_migration'] })
+  .openapi('AdHocUserMigrationResponse')
 
 const AiAgentChannelCodedErrorSchema = z
   .object({ description: z.string(), error: z.string() })
@@ -9275,6 +10481,7 @@ const ApprovalRequestShowResponseSchema = z
                     'UI_ORIGINATION',
                     'API_ORIGINATION',
                     'SLACK_ORIGINATION',
+                    'EMAIL_ORIGINATION',
                     'ACTION_FLOW_ORIGINATION',
                     'UNKNOWN_ORIGINATION',
                   ])
@@ -9626,6 +10833,7 @@ const ApprovalRequestsListResponseSchema = z
                         'UI_ORIGINATION',
                         'API_ORIGINATION',
                         'SLACK_ORIGINATION',
+                        'EMAIL_ORIGINATION',
                         'ACTION_FLOW_ORIGINATION',
                         'UNKNOWN_ORIGINATION',
                       ])
@@ -9932,6 +11140,7 @@ const ApprovalWorkflowInstanceWithdrawResponseSchema = z
                         'UI_ORIGINATION',
                         'API_ORIGINATION',
                         'SLACK_ORIGINATION',
+                        'EMAIL_ORIGINATION',
                         'ACTION_FLOW_ORIGINATION',
                         'UNKNOWN_ORIGINATION',
                       ])
@@ -11448,6 +12657,48 @@ const BrandUserMigrationSchema = z
   .openapi({ required: [] })
   .openapi('BrandUserMigration')
 
+const BrandUserMigrationBatchRequestSchema = z
+  .object({
+    user_ids: z
+      .array(
+        z.xor([
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'number' && Number.isSafeInteger(val)
+                  ? BigInt(val)
+                  : typeof val === 'string' && /^-?\d+$/.test(val)
+                    ? BigInt(val)
+                    : val,
+              z.int64().max(9223372036854775807n),
+            )
+            .openapi({ type: 'integer', format: 'int64', maximum: 9223372036854776000 }),
+          z
+            .string()
+            .regex(/^\s*(?:[0-9]+|-0+)\s*$/)
+            .openapi({
+              description: 'Numeric string; the same integer bounds are enforced after coercion',
+            }),
+        ]),
+      )
+      .min(1)
+      .max(100)
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .openapi({
+        description:
+          'One to 100 source user IDs, as integers or numeric strings. After numeric\nconversion, each ID must be between 0 and 9223372036854775807 and unique\nwithin the request. For example, [1, "01"] contains duplicate IDs and returns\n422. Missing, empty, malformed, or oversized lists return 400.\n',
+      }),
+  })
+  .openapi({ required: ['user_ids'] })
+  .openapi('BrandUserMigrationBatchRequest')
+
 const BrandUserMigrationCreateRequestSchema = z
   .object({
     user_migration: z
@@ -11457,10 +12708,430 @@ const BrandUserMigrationCreateRequestSchema = z
   .openapi({ required: ['user_migration'] })
   .openapi('BrandUserMigrationCreateRequest')
 
+const BrandUserMigrationErrorResponseSchema = z
+  .union([
+    z
+      .object({
+        error: z
+          .object({ code: z.string().exactOptional(), message: z.string(), title: z.string() })
+          .openapi({ required: ['title', 'message'] }),
+      })
+      .openapi({ required: ['error'] }),
+    z
+      .object({
+        current_job_ids: z
+          .array(z.string())
+          .exactOptional()
+          .openapi({
+            description: 'Included for TooManyJobs; identifies jobs already queued or running',
+          }),
+        description: z.string(),
+        details: z
+          .record(
+            z.string(),
+            z.array(
+              z
+                .object({ description: z.string(), error: z.string().exactOptional() })
+                .openapi({ required: ['description'] }),
+            ),
+          )
+          .exactOptional()
+          .openapi({
+            description: 'Included for RecordInvalid validation errors; keys are attribute names',
+          }),
+        error: z.string(),
+      })
+      .openapi({ required: ['error', 'description'] }),
+  ])
+  .openapi({
+    description:
+      "Error shape depends on the handler, not just the HTTP status. Missing\ncredentials, regular access denial, StrongerParameters failures, and migration\npreconditions use a nested error with title and message. V2 RecordNotFound\nuses flat error: RecordNotFound and description: Not found. OAuth scope denial\nalso uses a flat error: Forbidden and a description listing required scopes.\nRecord validation, pagination, and job-enqueue failures can use a flat error\nand description. Feature-disabled validation and ad-hoc endpoints can return\nan empty 404. Merge's dedicated 422 can instead contain only an error string.\n",
+    example: { description: 'Not found', error: 'RecordNotFound' },
+  })
+  .openapi('BrandUserMigrationErrorResponse')
+
+const BrandUserMigrationInconsistenciesResponseSchema = CursorPaginationMetaSchema.and(
+  z
+    .object({
+      inconsistencies: z.array(
+        z
+          .xor([
+            z
+              .looseObject({
+                reference_type: z.enum(['ticket_requester', 'ticket_collaborator']).exactOptional(),
+              })
+              .openapi({
+                required: [
+                  'reference_brand_id',
+                  'reference_brand_user_separation',
+                  'suggested_user_id',
+                ],
+              }),
+            z
+              .looseObject({ reference_type: z.literal('identity').exactOptional() })
+              .openapi({ required: ['reference_scope', 'identity_type'] }),
+          ])
+          .and(
+            z
+              .object({
+                identity_type: z
+                  .string()
+                  .nullable()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Public identity type, or null if unavailable; present only for identities',
+                  }),
+                reference_brand_id: z
+                  .preprocess(
+                    (val) =>
+                      typeof val === 'number' && Number.isSafeInteger(val)
+                        ? BigInt(val)
+                        : typeof val === 'string' && /^-?\d+$/.test(val)
+                          ? BigInt(val)
+                          : val,
+                    z.int64(),
+                  )
+                  .exactOptional()
+                  .openapi({
+                    type: 'integer',
+                    format: 'int64',
+                    description: 'Stored ticket brand ID; present only for ticket references',
+                  }),
+                reference_brand_user_separation: z
+                  .union([z.literal('account'), z.literal('brand'), z.literal(null)])
+                  .nullable()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Current ticket brand separation; null when the brand cannot be resolved',
+                  }),
+                reference_id: z
+                  .preprocess(
+                    (val) =>
+                      typeof val === 'number' && Number.isSafeInteger(val)
+                        ? BigInt(val)
+                        : typeof val === 'string' && /^-?\d+$/.test(val)
+                          ? BigInt(val)
+                          : val,
+                    z.int64(),
+                  )
+                  .openapi({
+                    type: 'integer',
+                    format: 'int64',
+                    description: 'Ticket API ID or identity ID, according to reference_type',
+                  }),
+                reference_scope: BrandUserMigrationScopeSchema.exactOptional(),
+                reference_type: z.enum(['ticket_requester', 'ticket_collaborator', 'identity']),
+                suggested_user_id: z
+                  .preprocess(
+                    (val) =>
+                      typeof val === 'number' && Number.isSafeInteger(val)
+                        ? BigInt(val)
+                        : typeof val === 'string' && /^-?\d+$/.test(val)
+                          ? BigInt(val)
+                          : val,
+                    z.int64(),
+                  )
+                  .nullable()
+                  .exactOptional()
+                  .openapi({
+                    type: ['integer', 'null'],
+                    format: 'int64',
+                    description:
+                      'Stored suggested user, if any; present only for ticket references',
+                  }),
+                user_id: z
+                  .preprocess(
+                    (val) =>
+                      typeof val === 'number' && Number.isSafeInteger(val)
+                        ? BigInt(val)
+                        : typeof val === 'string' && /^-?\d+$/.test(val)
+                          ? BigInt(val)
+                          : val,
+                    z.int64(),
+                  )
+                  .openapi({ type: 'integer', format: 'int64' }),
+                user_separation: BrandUserMigrationScopeSchema,
+              })
+              .openapi({
+                required: ['reference_type', 'reference_id', 'user_id', 'user_separation'],
+              }),
+          )
+          .openapi({ required: ['reference_type', 'reference_id', 'user_id', 'user_separation'] }),
+      ),
+    })
+    .openapi({ required: ['inconsistencies'] }),
+).openapi('BrandUserMigrationInconsistenciesResponse')
+
+const BrandUserMigrationPreviewResponseSchema = z
+  .object({ user_migration: BrandUserMigrationPreviewSchema })
+  .openapi({ required: ['user_migration'] })
+  .openapi('BrandUserMigrationPreviewResponse')
+
 const BrandUserMigrationResponseSchema = z
   .object({ user_migration: BrandUserMigrationSchema.exactOptional() })
   .openapi({ required: [] })
   .openapi('BrandUserMigrationResponse')
+
+const BrandUserMigrationResultResponseSchema: z.ZodType<BrandUserMigrationResultResponseType> = z
+  .object({
+    brand_user_migration: z
+      .xor([
+        z
+          .strictObject({
+            id: z.string(),
+            migrated_user: BrandUserMigrationUserSchema,
+            migration_action: z.enum(['update', 'clone', 'merge', 'move_references']).nullable(),
+            migration_id: z.string(),
+            source_user: BrandUserMigrationUserSchema,
+            status: z.literal('completed'),
+          })
+          .openapi({
+            required: [
+              'id',
+              'migration_id',
+              'migration_action',
+              'status',
+              'source_user',
+              'migrated_user',
+            ],
+          }),
+        (() => {
+          const Schema = z
+            .xor([
+              z
+                .looseObject({
+                  migration_action: z
+                    .enum(['update', 'clone', 'merge', 'move_references'])
+                    .nullable()
+                    .exactOptional(),
+                  status: z.enum(['in_progress', 'completed']).exactOptional(),
+                })
+                .openapi({ required: [] }),
+              z
+                .looseObject({ status: z.literal('failed').exactOptional() })
+                .openapi({ required: [] }),
+              z
+                .looseObject({
+                  migration_action: z.literal(null).nullable().exactOptional(),
+                  status: z.enum(['conflicted', 'ignored']).exactOptional(),
+                })
+                .openapi({ required: [] }),
+            ])
+            .and(
+              z
+                .object({
+                  id: z.string(),
+                  job_status: UserMigrationJobStatusSchema,
+                  migration_action: z
+                    .union([
+                      z.literal('update'),
+                      z.literal('clone'),
+                      z.literal('merge'),
+                      z.literal('move_references'),
+                      z.literal(null),
+                    ])
+                    .nullable(),
+                  migration_id: z.string(),
+                  source_user: BrandUserMigrationUserSchema,
+                  status: z.enum(['in_progress', 'completed', 'failed', 'conflicted', 'ignored']),
+                })
+                .openapi({
+                  required: [
+                    'id',
+                    'migration_id',
+                    'migration_action',
+                    'status',
+                    'source_user',
+                    'job_status',
+                  ],
+                }),
+            )
+          return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+            ;((ctx) => {
+              const o = ctx.value
+              if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+              for (const k of Object.keys(o)) {
+                if (
+                  ![
+                    'id',
+                    'job_status',
+                    'migration_action',
+                    'migration_id',
+                    'source_user',
+                    'status',
+                  ].includes(k)
+                ) {
+                  ctx.issues.push({ code: 'custom', path: [k], input: o })
+                }
+              }
+            })(ctx)
+            return val
+          }, Schema)
+        })()
+          .openapi({ additionalProperties: false })
+          .openapi({
+            required: [
+              'id',
+              'migration_id',
+              'migration_action',
+              'status',
+              'source_user',
+              'job_status',
+            ],
+          }),
+      ])
+      .openapi({
+        description:
+          'A per-user attempt, distinct from the parent user_migration. Completed\nreplay or inline Update returns migrated_user without a job. Asynchronous\nacceptance returns job_status without migrated_user, normally in_progress\nwith an executable action. The row is reloaded after enqueue: a fast\nworker may already have advanced its status or finalized a different\naction, including a null action for an ignored/conflicted outcome or a\nfailed reselected Update. Poll the job for the final outcome.\n',
+      }),
+  })
+  .openapi({ required: ['brand_user_migration'] })
+  .openapi('BrandUserMigrationResultResponse')
+
+const BrandUserMigrationUserStatusResponseSchema = z
+  .object({
+    user_migration: z
+      .object({
+        matching_users: z
+          .array(
+            z
+              .object({
+                id: z
+                  .preprocess(
+                    (val) =>
+                      typeof val === 'number' && Number.isSafeInteger(val)
+                        ? BigInt(val)
+                        : typeof val === 'string' && /^-?\d+$/.test(val)
+                          ? BigInt(val)
+                          : val,
+                    z.int64(),
+                  )
+                  .openapi({ type: 'integer', format: 'int64' }),
+              })
+              .openapi({ required: ['id'] }),
+          )
+          .exactOptional()
+          .openapi({ description: 'Present only for conflicted users; may be empty' }),
+        migrated_user: z
+          .object({
+            id: z
+              .preprocess(
+                (val) =>
+                  typeof val === 'number' && Number.isSafeInteger(val)
+                    ? BigInt(val)
+                    : typeof val === 'string' && /^-?\d+$/.test(val)
+                      ? BigInt(val)
+                      : val,
+                z.int64(),
+              )
+              .openapi({
+                type: 'integer',
+                format: 'int64',
+                description: 'ID of the migrated user; the merge winner for a merge',
+              }),
+          })
+          .exactOptional()
+          .openapi({ description: 'Present only for completed users', required: ['id'] }),
+        migration_action: z
+          .enum(['update', 'clone', 'merge', 'move_references'])
+          .exactOptional()
+          .openapi({ description: 'Present for in_progress, completed, and failed users' }),
+        status: z.enum([
+          'not_started',
+          'in_progress',
+          'completed',
+          'failed',
+          'conflicted',
+          'ignored',
+          'not_in_migration',
+        ]),
+        status_info: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'Present for failed users, and for conflicted and ignored users when a\nreason was recorded. Failed users carry a stable failure code such as\n`user_tickets_exceeded` or `unexpected_error`. Conflicted users carry\nthe reason, such as `multiple_target_matches`. Ignored users carry the\nreason, such as `no_brand_interaction`.\n',
+          }),
+        user_id: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({ type: 'integer', format: 'int64', description: 'ID of the source user' }),
+      })
+      .openapi({ required: ['user_id', 'status'] }),
+  })
+  .openapi({ required: ['user_migration'] })
+  .openapi('BrandUserMigrationUserStatusResponse')
+
+const BrandUserMigrationUsersResponseSchema = CursorPaginationMetaSchema.and(
+  z
+    .object({
+      remaining_users: z.array(
+        z
+          .object({
+            matching_users: z
+              .array(
+                z
+                  .object({
+                    id: z
+                      .preprocess(
+                        (val) =>
+                          typeof val === 'number' && Number.isSafeInteger(val)
+                            ? BigInt(val)
+                            : typeof val === 'string' && /^-?\d+$/.test(val)
+                              ? BigInt(val)
+                              : val,
+                        z.int64(),
+                      )
+                      .openapi({ type: 'integer', format: 'int64' }),
+                  })
+                  .openapi({ required: ['id'] }),
+              )
+              .exactOptional()
+              .openapi({ description: 'Present only for conflicted entries; may be empty' }),
+            migration_action: z
+              .enum(['update', 'clone', 'merge', 'move_references'])
+              .exactOptional()
+              .openapi({ description: 'Present only when an executable action has been recorded' }),
+            migration_id: z
+              .string()
+              .exactOptional()
+              .openapi({
+                description: 'Parent migration ULID; present once a migration attempt exists',
+              }),
+            status: z.enum(['not_started', 'in_progress', 'failed', 'conflicted', 'completed']),
+            status_info: z
+              .string()
+              .exactOptional()
+              .openapi({
+                description:
+                  'Present for failed entries, and for conflicted entries when a\nreason was recorded. Failed entries contain a stable failure code\nsuch as `user_tickets_exceeded` or `unexpected_error`. Conflicted\nentries contain the stored reason such as `multiple_target_matches`.\n',
+              }),
+            user_id: z
+              .preprocess(
+                (val) =>
+                  typeof val === 'number' && Number.isSafeInteger(val)
+                    ? BigInt(val)
+                    : typeof val === 'string' && /^-?\d+$/.test(val)
+                      ? BigInt(val)
+                      : val,
+                z.int64(),
+              )
+              .openapi({ type: 'integer', format: 'int64' }),
+          })
+          .openapi({ required: ['user_id', 'status'] }),
+      ),
+    })
+    .openapi({ required: ['remaining_users'] }),
+).openapi('BrandUserMigrationUsersResponse')
 
 const BrandUserMigrationsResponseSchema = z
   .object({ user_migrations: z.array(BrandUserMigrationSchema).exactOptional() })
@@ -12155,6 +13826,124 @@ const CreateGroupRequestSchema = z
   .openapi({ required: ['group'] })
   .openapi('CreateGroupRequest')
 
+const OrganizationCreateInputSchema = z
+  .object({
+    details: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Any details about the organization, such as the address. `null` is accepted and leaves the stored value empty.',
+      }),
+    domain_names: z
+      .xor([z.array(z.string()), z.string()])
+      .exactOptional()
+      .openapi({
+        description:
+          'Domain names and email addresses to associate with this organization. Accepts either an array of values or a single string of values separated by commas, semicolons or spaces.',
+      }),
+    external_id: z
+      .xor([z.string().nullable(), z.int()])
+      .exactOptional()
+      .openapi({
+        description:
+          'A unique external id to associate the organization to an external record. The id is case-insensitive — "company1" and "Company1" are considered the same. A value already used by another organization fails with 422.',
+      }),
+    group_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .exactOptional()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        description:
+          'New tickets from users in this organization are automatically put in this group. `null` unassigns the group.',
+      }),
+    name: z
+      .string()
+      .openapi({
+        description:
+          'A unique name for the organization. Cannot contain the `|` character and must be unique within the account; a duplicate fails with 422. Cannot be cleared — an empty string or `null` fails the presence validation with 422.',
+      }),
+    notes: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Any notes you have about the organization. `null` is accepted and leaves the stored value empty.',
+      }),
+    organization_fields: z
+      .looseObject({})
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Custom organization field values, keyed by field key. See [Custom organization fields](/api-reference/ticketing/organizations/organizations/#custom-organization-fields). Only keys matching an existing organization field take effect; unknown keys are silently ignored. Requires the `user_and_organization_fields` account feature; without it the whole map is silently ignored.',
+      }),
+    shared_comments: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "End users in this organization are able to comment on each other's tickets. Only takes effect when `shared_tickets` is `true`.",
+      }),
+    shared_tickets: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "End users in this organization are able to see each other's tickets. Deprecated in favor of `ticket_restriction`, which takes precedence when both are sent in the same request.",
+      }),
+    tags: z
+      .xor([z.array(z.string()), z.string()])
+      .exactOptional()
+      .openapi({
+        description:
+          'The tags of the organization. Accepts either an array of tags or a single string of space-separated tags. Requires the `user_and_organization_tags` account feature; without it the value is accepted and silently ignored.',
+      }),
+    ticket_restriction: z
+      .enum(['restricted', 'organization', 'organization_and_descendants'])
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "Which tickets end users in this organization can see. `restricted` hides each end user's tickets from the other end users in the organization; `organization` lets them see each other's tickets; `organization_and_descendants` extends that to end users in descendant organizations and requires the organization hierarchy to be enabled on the account, otherwise it is rejected with 422. `null` is accepted and leaves the restriction derived from `shared_tickets`. Takes precedence over `shared_tickets`.",
+      }),
+  })
+  .openapi({
+    description:
+      'Organization attributes to create. Modeled on the parameters the create endpoints accept; response-only attributes such as `url`, `created_at`, `updated_at`, and `children_count` are not part of the request body. Every property other than `name` is optional.',
+    required: ['name'],
+  })
+  .openapi('OrganizationCreateInput')
+
+const CreateManyOrganizationsRequestSchema = z
+  .object({
+    organizations: z
+      .array(OrganizationCreateInputSchema)
+      .min(1)
+      .max(100)
+      .openapi({
+        description:
+          'The organizations to create. Each item is an organization input object with the same writable attributes as creating a single organization. The `name` property is the only required property for each item.',
+      }),
+  })
+  .openapi({
+    description: 'Accepts an array of up to 100 organization objects.',
+    required: ['organizations'],
+  })
+  .openapi('CreateManyOrganizationsRequest')
+
 const OrganizationCreateOrUpdateInputSchema = z
   .object({
     details: z
@@ -12282,145 +14071,8 @@ const CreateOrUpdateOrganizationRequestSchema = z
   .openapi({ required: ['organization'] })
   .openapi('CreateOrUpdateOrganizationRequest')
 
-const OrganizationObjectSchema = z
-  .object({
-    children_count: z
-      .int()
-      .exactOptional()
-      .openapi({
-        description:
-          'Number of direct children when organization hierarchy is enabled, 0 otherwise',
-        readOnly: true,
-      }),
-    created_at: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The time the organization was created', readOnly: true }),
-    details: z
-      .string()
-      .nullable()
-      .exactOptional()
-      .openapi({ description: 'Any details obout the organization, such as the address' }),
-    domain_names: z
-      .array(z.string())
-      .exactOptional()
-      .openapi({ description: 'An array of domain names associated with this organization' }),
-    external_id: z
-      .string()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'A unique external id to associate organizations to an external record. The id is case-insensitive. For example, "company1" and "Company1" are considered the same',
-      }),
-    group_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .nullable()
-      .exactOptional()
-      .openapi({
-        type: ['integer', 'null'],
-        format: 'int64',
-        description:
-          'New tickets from users in this organization are automatically put in this group',
-      }),
-    id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Automatically assigned when the organization is created',
-      }),
-    name: z.string().openapi({ description: 'A unique name for the organization' }),
-    notes: z
-      .string()
-      .nullable()
-      .exactOptional()
-      .openapi({ description: 'Any notes you have about the organization' }),
-    organization_fields: z
-      .record(
-        z.string(),
-        z.xor([z.string(), z.number(), z.boolean(), z.array(z.string()), z.null().nullable()]),
-      )
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Custom fields for this organization. See [Custom organization fields](/api-reference/ticketing/organizations/organizations/#custom-organization-fields)',
-      }),
-    shared_comments: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description: "End users in this organization are able to comment on each other's tickets",
-      }),
-    shared_tickets: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          "End users in this organization are able to see each other's tickets. This property will be deprecated in the future. Use `ticket_restriction` instead.",
-      }),
-    tags: z
-      .array(z.string())
-      .exactOptional()
-      .openapi({ description: 'The tags of the organization' }),
-    ticket_restriction: z
-      .enum(['restricted', 'organization'])
-      .exactOptional()
-      .openapi({
-        description:
-          'Which tickets end users in this organization can see. Possible values are "restricted" or "organization". Takes precedence over the `shared_tickets` property.',
-      }),
-    updated_at: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The time of the last update of the organization', readOnly: true }),
-    url: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The API url of this organization', readOnly: true }),
-  })
-  .openapi({
-    example: {
-      created_at: '2009-07-20T22:55:29Z',
-      details: 'This is a kind of organization',
-      domain_names: ['example.com', 'test.com'],
-      external_id: 'ABC123',
-      group_id: null,
-      id: 35436,
-      name: 'One Organization',
-      notes: '',
-      organization_fields: { org_decimal: 5.2, org_dropdown: 'option_1' },
-      shared_comments: true,
-      shared_tickets: true,
-      tags: ['enterprise', 'other_tag'],
-      ticket_restriction: 'organization',
-      updated_at: '2011-05-05T10:38:52Z',
-      url: 'https://company.zendesk.com/api/v2/organizations/35436',
-    },
-    required: ['name'],
-  })
-  .openapi('OrganizationObject')
-
 const CreateOrganizationRequestSchema = z
-  .object({ organization: OrganizationObjectSchema })
+  .object({ organization: OrganizationCreateInputSchema })
   .openapi({ required: ['organization'] })
   .openapi('CreateOrganizationRequest')
 
@@ -15846,92 +17498,99 @@ const EmailSettingsResponseSchema = z
   .openapi({ required: [] })
   .openapi('EmailSettingsResponse')
 
-const EndUserIdentityCreateInputSchema = z
-  .object({
-    auto_ownership: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'When true, creates the email identity as "owned", or as "shared" if another user owns the address. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
-      }),
-    ownership: z
-      .union([z.literal('owned'), z.literal('shared'), z.literal(null)])
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Sets the email identity to "owned" or "shared". Defaults to "owned". See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
-      }),
-    primary: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Makes the new identity the primary one. null is accepted and ignored. Only takes effect for `email` identities. For a verified\nemail identity (`verified: true` or `verification_method: low`) the identity becomes primary\nimmediately; for an unverified one the promotion is deferred - the verification email link carries\n`make_primary=true`, so the identity becomes primary (and the former primary is removed) when the\nrecipient verifies. Ignored for non-email identity types, including `google`.\n\nTo promote an identity that already exists, use the\n[Make Identity Primary](#make-identity-primary) endpoint instead.\n',
-      }),
-    type: z
-      .enum([
-        'email',
-        'twitter',
-        'facebook',
-        'google',
-        'agent_forwarding',
-        'phone_number',
-        'messaging',
-        'slack',
-      ])
-      .exactOptional()
-      .openapi({
-        description:
-          'The type of identity to create.\n\nOnly the types listed here can be created through this endpoint. The remaining identity types\n(`any_channel`, `foreign`, `sdk`, `microsoft`) are created by internal systems only, and a request\nfor one of them is rejected with a `400`.\n\n`messaging` and `slack` back internal channel integrations. `slack` additionally requires the\nSlack identity feature to be enabled on the account.\n',
-      }),
-    value: z
-      .string()
-      .max(255)
-      .exactOptional()
-      .openapi({
-        description:
-          'The identifier for this identity. An email address for `email` and `google`, the screen name for\n`twitter`, the Facebook user id for `facebook`, and an E.164 phone number for `phone_number` and\n`agent_forwarding`. Phone numbers are validated unless the account has phone number validation\nturned off.\n',
-      }),
-    verification_method: z
-      .union([z.literal('none'), z.literal('low'), z.literal(null)])
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'The verification state to create the identity with. `low` creates a verified identity and\nsuppresses the verification email. Only `none` and `low` are accepted here; the higher methods\n(`sso`, `embed`, `full`) are set by the corresponding authentication flows.\n\nHas no effect for `phone_number` and `agent_forwarding` identities, which are always verified, nor\nfor `slack`. Also ignored when creating an email identity (including `google`) for the account owner: that identity is\nalways created unverified and a verification email is sent.\n\nnull is accepted and treated exactly like `none`. Because this property wins over `verified`,\nsending `verified: true` alongside `verification_method: null` creates an unverified identity.\n',
-      }),
-    verified: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Creates the identity already verified, equivalent to `verification_method: low`. Deprecated - use\n`verification_method` instead. Ignored when `verification_method` is also sent - that property\nwins. null is accepted and treated exactly like `false`.\n\nHas no effect for `phone_number` and `agent_forwarding` identities, which are always verified, nor\nfor `slack`. Also ignored when creating an email identity (including `google`) for the account owner: that identity is\nalways created unverified and a verification email is sent.\n',
-        deprecated: true,
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .unknown()
-        .superRefine((val, ctx) => {
-          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-            if (!Object.hasOwn(val, 'ownership')) {
-              ctx.addIssue({ code: 'custom' })
+const EndUserIdentityCreateInputSchema = (() => {
+  const Schema = z
+    .object({
+      auto_ownership: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'When true, creates the email identity as "owned", or as "shared" if another user owns the address. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
+        }),
+      ownership: z
+        .union([z.literal('owned'), z.literal('shared'), z.literal(null)])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Sets the email identity to "owned" or "shared". Defaults to "owned". See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
+        }),
+      primary: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Makes the new identity the primary one. null is accepted and ignored. Only takes effect for `email` identities. For a verified\nemail identity (`verified: true` or `verification_method: low`) the identity becomes primary\nimmediately; for an unverified one the promotion is deferred - the verification email link carries\n`make_primary=true`, so the identity becomes primary (and the former primary is removed) when the\nrecipient verifies. Ignored for non-email identity types, including `google`.\n\nTo promote an identity that already exists, use the\n[Make Identity Primary](#make-identity-primary) endpoint instead.\n',
+        }),
+      type: z
+        .enum([
+          'email',
+          'twitter',
+          'facebook',
+          'google',
+          'agent_forwarding',
+          'phone_number',
+          'messaging',
+          'slack',
+        ])
+        .openapi({
+          description:
+            'The type of identity to create.\n\nOnly the types listed here can be created through this endpoint. The remaining identity types\n(`any_channel`, `foreign`, `sdk`, `microsoft`) are created by internal systems only, and a request\nfor one of them is rejected with a `400`.\n\n`messaging` and `slack` back internal channel integrations. `slack` additionally requires the\nSlack identity feature to be enabled on the account.\n',
+        }),
+      value: z
+        .string()
+        .max(255)
+        .openapi({
+          description:
+            'The identifier for this identity. An email address for `email` and `google`, the screen name for\n`twitter`, the Facebook user id for `facebook`, and an E.164 phone number for `phone_number` and\n`agent_forwarding`. Phone numbers are validated unless the account has phone number validation\nturned off.\n',
+        }),
+      verification_method: z
+        .union([z.literal('none'), z.literal('low'), z.literal(null)])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'The verification state to create the identity with. `low` creates a verified identity and\nsuppresses the verification email. Only `none` and `low` are accepted here; the higher methods\n(`sso`, `embed`, `full`) are set by the corresponding authentication flows.\n\nHas no effect for `phone_number` and `agent_forwarding` identities, which are always verified, nor\nfor `slack`. Also ignored when creating an email identity (including `google`) for the account owner: that identity is\nalways created unverified and a verification email is sent.\n\nnull is accepted and treated exactly like `none`. Because this property wins over `verified`,\nsending `verified: true` alongside `verification_method: null` creates an unverified identity.\n',
+        }),
+      verified: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Creates the identity already verified, equivalent to `verification_method: low`. Deprecated - use\n`verification_method` instead. Ignored when `verification_method` is also sent - that property\nwins. null is accepted and treated exactly like `false`.\n\nHas no effect for `phone_number` and `agent_forwarding` identities, which are always verified, nor\nfor `slack`. Also ignored when creating an email identity (including `google`) for the account owner: that identity is\nalways created unverified and a verification email is sent.\n',
+          deprecated: true,
+        }),
+    })
+    .openapi({ required: ['type', 'value'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .unknown()
+          .superRefine((val, ctx) => {
+            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+              if (!Object.hasOwn(val, 'ownership')) {
+                ctx.addIssue({ code: 'custom' })
+              }
+              if (!Object.hasOwn(val, 'auto_ownership')) {
+                ctx.addIssue({ code: 'custom' })
+              }
             }
-            if (!Object.hasOwn(val, 'auto_ownership')) {
-              ctx.addIssue({ code: 'custom' })
-            }
-          }
-        })
-        .openapi({ required: ['ownership', 'auto_ownership'] })
-        .safeParse(val).success,
-  )
+          })
+          .openapi({ required: ['ownership', 'auto_ownership'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({ required: ['type', 'value'], not: { required: ['ownership', 'auto_ownership'] } })
   .openapi('EndUserIdentityCreateInput')
 
@@ -16169,6 +17828,143 @@ const EssentialsCardsResponseSchema = z
   .object({ object_layouts: z.array(EssentialsCardObjectSchema).exactOptional() })
   .openapi({ required: [] })
   .openapi('EssentialsCardsResponse')
+
+const OrganizationObjectSchema = z
+  .object({
+    children_count: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'Number of direct children when organization hierarchy is enabled, 0 otherwise',
+        readOnly: true,
+      }),
+    created_at: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The time the organization was created', readOnly: true }),
+    details: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Any details obout the organization, such as the address' }),
+    domain_names: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({ description: 'An array of domain names associated with this organization' }),
+    external_id: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'A unique external id to associate organizations to an external record. The id is case-insensitive. For example, "company1" and "Company1" are considered the same',
+      }),
+    group_id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .nullable()
+      .exactOptional()
+      .openapi({
+        type: ['integer', 'null'],
+        format: 'int64',
+        description:
+          'New tickets from users in this organization are automatically put in this group',
+      }),
+    id: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Automatically assigned when the organization is created',
+      }),
+    name: z.string().openapi({ description: 'A unique name for the organization' }),
+    notes: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Any notes you have about the organization' }),
+    organization_fields: z
+      .record(
+        z.string(),
+        z.xor([z.string(), z.number(), z.boolean(), z.array(z.string()), z.null().nullable()]),
+      )
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Custom fields for this organization. See [Custom organization fields](/api-reference/ticketing/organizations/organizations/#custom-organization-fields)',
+      }),
+    shared_comments: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description: "End users in this organization are able to comment on each other's tickets",
+      }),
+    shared_tickets: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "End users in this organization are able to see each other's tickets. This property will be deprecated in the future. Use `ticket_restriction` instead.",
+      }),
+    tags: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({ description: 'The tags of the organization' }),
+    ticket_restriction: z
+      .enum(['restricted', 'organization'])
+      .exactOptional()
+      .openapi({
+        description:
+          'Which tickets end users in this organization can see. Possible values are "restricted" or "organization". Takes precedence over the `shared_tickets` property.',
+      }),
+    updated_at: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The time of the last update of the organization', readOnly: true }),
+    url: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The API url of this organization', readOnly: true }),
+  })
+  .openapi({
+    example: {
+      created_at: '2009-07-20T22:55:29Z',
+      details: 'This is a kind of organization',
+      domain_names: ['example.com', 'test.com'],
+      external_id: 'ABC123',
+      group_id: null,
+      id: 35436,
+      name: 'One Organization',
+      notes: '',
+      organization_fields: { org_decimal: 5.2, org_dropdown: 'option_1' },
+      shared_comments: true,
+      shared_tickets: true,
+      tags: ['enterprise', 'other_tag'],
+      ticket_restriction: 'organization',
+      updated_at: '2011-05-05T10:38:52Z',
+      url: 'https://company.zendesk.com/api/v2/organizations/35436',
+    },
+    required: ['name'],
+  })
+  .openapi('OrganizationObject')
 
 const ExportIncrementalOrganizationsResponseSchema = z
   .object({
@@ -24197,63 +25993,65 @@ const RequestInputSchema = z
       }),
     comment: (() => {
       const Schema = RequestCommentInputSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              !(
-                z
-                  .looseObject({})
-                  .openapi({ required: ['body'] })
-                  .safeParse(val).success ||
-                z
-                  .looseObject({})
-                  .openapi({ required: ['html_body'] })
-                  .safeParse(val).success ||
-                z
-                  .looseObject({})
-                  .openapi({ required: ['value'] })
-                  .safeParse(val).success
-              )
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              !(
-                (
-                  await z
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                !(
+                  z
                     .looseObject({})
                     .openapi({ required: ['body'] })
-                    .safeParseAsync(val)
-                ).success ||
-                (
-                  await z
+                    .safeParse(val).success ||
+                  z
                     .looseObject({})
                     .openapi({ required: ['html_body'] })
-                    .safeParseAsync(val)
-                ).success ||
-                (
-                  await z
+                    .safeParse(val).success ||
+                  z
                     .looseObject({})
                     .openapi({ required: ['value'] })
-                    .safeParseAsync(val)
-                ).success
-              )
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+                    .safeParse(val).success
+                )
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                !(
+                  (
+                    await z
+                      .looseObject({})
+                      .openapi({ required: ['body'] })
+                      .safeParseAsync(val)
+                  ).success ||
+                  (
+                    await z
+                      .looseObject({})
+                      .openapi({ required: ['html_body'] })
+                      .safeParseAsync(val)
+                  ).success ||
+                  (
+                    await z
+                      .looseObject({})
+                      .openapi({ required: ['value'] })
+                      .safeParseAsync(val)
+                  ).success
+                )
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })().openapi({
       anyOf: [
         { type: 'object', additionalProperties: true, required: ['body'] },
@@ -31444,6 +33242,61 @@ const TimeBasedExportIncrementalUsersResponseSchema = z
   })
   .openapi('TimeBasedExportIncrementalUsersResponse')
 
+const TimeZoneObjectSchema = z
+  .object({
+    formatted_offset: z
+      .string()
+      .openapi({
+        description: "The time zone's current UTC offset, formatted for display",
+        example: 'GMT+01:00',
+      }),
+    iana_name: z
+      .string()
+      .openapi({
+        description: "The time zone's full identifier in the IANA Time Zone Database",
+        example: 'Europe/Copenhagen',
+      }),
+    moment_packed: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "A packed string containing time zone abbreviations, UTC offsets, and transition times.\nOnly present in the response when the request's `moment` query parameter is true.",
+        example:
+          'Europe/Copenhagen|CET CEST|-10 -20|010101010101010101010101010|1BWm0 ko0 dA0 iO0 e00 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0',
+      }),
+    name: z
+      .string()
+      .openapi({
+        description: "The time zone's name in ActiveSupport (Rails) short-name format",
+        example: 'Copenhagen',
+      }),
+    offset: z
+      .int()
+      .openapi({
+        description:
+          "The time zone's current UTC offset, in minutes. Reflects daylight-savings time if currently in effect.",
+        example: 60,
+      }),
+    translated_name: z
+      .string()
+      .openapi({
+        description: "The time zone's short name, translated into the requester's locale",
+        example: 'Copenhagen',
+      }),
+    url: z
+      .string()
+      .openapi({
+        description: 'The API url of this time zone',
+        example: 'https://company.zendesk.com/api/v2/time_zones/Copenhagen.json',
+      }),
+  })
+  .openapi({
+    required: ['name', 'iana_name', 'translated_name', 'url', 'offset', 'formatted_offset'],
+  })
+  .openapi('TimeZoneObject')
+
 const TokenRequestSchema = z
   .object({
     auth_origin: z
@@ -31922,27 +33775,29 @@ const TriggerCategoriesResponseSchema = z
       .array(
         (() => {
           const Schema = TriggerCategorySchema
-          return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-            const reported = ctx.issues.length
-            try {
-              ;((ctx) => {
-                const val = ctx.value
-                if (!TriggerCategoryRuleCountsSchema.safeParse(val).success) {
-                  ctx.issues.push({ code: 'custom', input: val })
-                }
-              })(ctx)
-            } catch (error) {
-              if (!(error instanceof z.core.$ZodAsyncError)) throw error
-              ctx.issues.length = reported
-              return (async (ctx) => {
-                const val = ctx.value
-                if (!(await TriggerCategoryRuleCountsSchema.safeParseAsync(val)).success) {
-                  ctx.issues.push({ code: 'custom', input: val })
-                }
-              })(ctx).then(() => val)
-            }
-            return val
-          }, Schema)
+          return z
+            .transform((val: z.input<typeof Schema>) => val)
+            .check((ctx: z.core.ParsePayload) => {
+              const reported = ctx.issues.length
+              try {
+                return ((ctx) => {
+                  const val = ctx.value
+                  if (!TriggerCategoryRuleCountsSchema.safeParse(val).success) {
+                    ctx.issues.push({ code: 'custom', input: val })
+                  }
+                })(ctx)
+              } catch (error) {
+                if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                ctx.issues.length = reported
+                return (async (ctx) => {
+                  const val = ctx.value
+                  if (!(await TriggerCategoryRuleCountsSchema.safeParseAsync(val)).success) {
+                    ctx.issues.push({ code: 'custom', input: val })
+                  }
+                })(ctx)
+              }
+            })
+            .pipe(Schema)
         })().openapi({
           anyOf: [
             {
@@ -32621,6 +34476,45 @@ const UrlObjectSchema = z
   .object({ url: z.string().exactOptional().openapi({ readOnly: true }) })
   .openapi({ required: [] })
   .openapi('UrlObject')
+
+const UserBrandSeparationInputSchema = z
+  .object({
+    brand_id: z.xor([
+      z
+        .preprocess(
+          (val) =>
+            typeof val === 'number' && Number.isSafeInteger(val)
+              ? BigInt(val)
+              : typeof val === 'string' && /^-?\d+$/.test(val)
+                ? BigInt(val)
+                : val,
+          z.int64().max(9223372036854775807n),
+        )
+        .openapi({ type: 'integer', format: 'int64', maximum: 9223372036854776000 }),
+      z
+        .string()
+        .regex(/^\s*(?:[0-9]+|-0+)\s*$/)
+        .openapi({
+          description: 'The same non-negative signed 64-bit bounds apply after integer coercion',
+        }),
+    ]),
+    scope: z.literal('brand').exactOptional(),
+  })
+  .openapi({
+    description:
+      'A destination brand scope. The brand must be active and currently accept\nusers into its separated scope. Supplying brand_id without scope infers\nscope: brand. Numeric-string IDs are coerced to integers by the API.\n',
+    required: ['brand_id'],
+  })
+  .openapi('UserBrandSeparationInput')
+
+const UserCloneRequestSchema = z
+  .object({
+    user: z
+      .object({ separation: UserBrandSeparationInputSchema })
+      .openapi({ required: ['separation'] }),
+  })
+  .openapi({ required: ['user'] })
+  .openapi('UserCloneRequest')
 
 const UserIdentityInputSchema = z
   .object({
@@ -33582,265 +35476,114 @@ const UserFieldsResponseSchema = z
   .openapi({ required: [] })
   .openapi('UserFieldsResponse')
 
-const UserIdentityObjectSchema = z
-  .object({
-    brand_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description:
-          'The brand ID associated with this identity. Only present when brand separation is enabled.',
-        readOnly: true,
-      }),
-    created_at: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({ description: 'The time the identity was created', readOnly: true }),
-    deliverable_state: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'Email identity type only. Indicates if Zendesk sends notifications to the email address. See [Deliverable state](#deliverable-state)',
-        readOnly: true,
-      }),
-    id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .exactOptional()
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'Automatically assigned on creation',
-        readOnly: true,
-      }),
-    ownership: z
-      .enum(['owned', 'shared'])
-      .exactOptional()
-      .openapi({
-        description:
-          'Indicates whether the email identity is "owned" or "shared". Only returned to non-end-user callers. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
-        readOnly: true,
-      }),
-    primary: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          'If the identity is the primary identity. *Writable only when creating, not when updating. Use the [Make Identity Primary](#make-identity-primary) endpoint instead',
-      }),
-    type: z
-      .enum([
-        'email',
-        'twitter',
-        'facebook',
-        'google',
-        'phone_number',
-        'agent_forwarding',
-        'any_channel',
-        'foreign',
-        'sdk',
-        'messaging',
-      ])
-      .openapi({ description: 'The type of this identity', readOnly: true }),
-    undeliverable_count: z
-      .int()
-      .exactOptional()
-      .openapi({
-        description: 'The number of times a soft-bounce response was received at that address',
-        readOnly: true,
-      }),
-    updated_at: z.iso
-      .datetime({ offset: true })
-      .exactOptional()
-      .openapi({ description: 'The time the identity was updated', readOnly: true }),
-    url: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The API url of this identity', readOnly: true }),
-    user_id: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({
-        type: 'integer',
-        format: 'int64',
-        description: 'The id of the user',
-        readOnly: true,
-      }),
-    value: z
-      .string()
-      .openapi({
-        description: 'The identifier for this identity, such as an email address',
-        readOnly: true,
-      }),
-    verification_method: z
-      .enum(['none', 'low', 'sso', 'embed', 'full'])
-      .exactOptional()
-      .openapi({
-        description:
-          'Indicates the state of user identity verification. See [Verification method](#verification-method).',
-      }),
-    verified: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          "If the identity has been verified. Deprecated. Use `verification_method` as a more accurate representation of a user's state of verification.",
-        deprecated: true,
-      }),
-    verified_at: z.iso
-      .datetime({ offset: true })
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description: 'The last time a full verification flow was completed for the identity',
-        readOnly: true,
-      }),
-  })
-  .openapi({
-    example: {
-      created_at: '2011-07-20T22:55:29Z',
-      deliverable_state: 'deliverable',
-      id: 35436,
-      primary: true,
-      type: 'email',
-      updated_at: '2011-07-20T22:55:29Z',
-      url: 'https://company.zendesk.com/api/v2/users/135/identities/35436',
-      user_id: 135,
-      value: 'someone@example.com',
-      verification_method: 'full',
-      verified: true,
-      verified_at: '2011-07-20T22:55:29Z',
-    },
-    required: ['user_id', 'type', 'value'],
-  })
-  .openapi('UserIdentityObject')
-
 const UserIdentitiesResponseSchema = z
   .object({ identities: z.array(UserIdentityObjectSchema).exactOptional() })
   .openapi({ required: [] })
   .openapi('UserIdentitiesResponse')
 
-const UserIdentityCreateInputSchema = z
-  .object({
-    auto_ownership: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'When true, creates the email identity as "owned", or as "shared" if another user owns the address. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
-        writeOnly: true,
-      }),
-    ownership: z
-      .union([z.literal('owned'), z.literal('shared'), z.literal(null)])
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Sets the email identity to "owned" or "shared". Defaults to "owned". See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
-        writeOnly: true,
-      }),
-    primary: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Makes the new identity the primary one. null is accepted and ignored. Only takes effect for `email` identities. For a verified\nemail identity (`verified: true` or `verification_method: low`) the identity becomes primary\nimmediately; for an unverified one the promotion is deferred - the verification email link carries\n`make_primary=true`, so the identity becomes primary (and the former primary is removed) when the\nrecipient verifies. Ignored for non-email identity types, including `google`.\n\nTo promote an identity that already exists, use the\n[Make Identity Primary](#make-identity-primary) endpoint instead.\n',
-      }),
-    skip_verify_email: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Suppresses the verification or welcome email for the new identity. null is accepted and treated\nexactly like `false`. Only effective when an agent\ncreates an identity for a different user - it is ignored when adding an identity to your own\nprofile.\n',
-      }),
-    type: z
-      .enum([
-        'email',
-        'twitter',
-        'facebook',
-        'google',
-        'agent_forwarding',
-        'phone_number',
-        'messaging',
-        'slack',
-      ])
-      .exactOptional()
-      .openapi({
-        description:
-          'The type of identity to create.\n\nOnly the types listed here can be created through this endpoint. The remaining identity types\n(`any_channel`, `foreign`, `sdk`, `microsoft`) are created by internal systems only, and a request\nfor one of them is rejected with a `400`. The deprecated `phone` alias is likewise rejected\nhere - use `phone_number`.\n\n`messaging` and `slack` back internal channel integrations. `slack` additionally requires the\nSlack identity feature to be enabled on the account.\n',
-      }),
-    value: z
-      .string()
-      .max(255)
-      .exactOptional()
-      .openapi({
-        description:
-          'The identifier for this identity. An email address for `email` and `google`, the screen name for\n`twitter`, the Facebook user id for `facebook`, and an E.164 phone number for `phone_number` and\n`agent_forwarding`. Phone numbers are validated unless the account has phone number validation\nturned off.\n',
-      }),
-    verification_method: z
-      .union([z.literal('none'), z.literal('low'), z.literal(null)])
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'The verification state to create the identity with. `low` creates a verified identity and\nsuppresses the verification email. Only `none` and `low` are accepted here; the higher methods\n(`sso`, `embed`, `full`) are set by the corresponding authentication flows.\n\nHas no effect for `phone_number` and `agent_forwarding` identities, which are always verified, nor\nfor `slack`. Also ignored when creating an email identity (including `google`) for the account owner: that identity is\nalways created unverified and a verification email is sent.\n\nnull is accepted and treated exactly like `none`. Because this property wins over `verified`,\nsending `verified: true` alongside `verification_method: null` creates an unverified identity.\n',
-      }),
-    verified: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Creates the identity already verified, equivalent to `verification_method: low`. Deprecated - use\n`verification_method` instead. Ignored when `verification_method` is also sent - that property\nwins. null is accepted and treated exactly like `false`.\n\nHas no effect for `phone_number` and `agent_forwarding` identities, which are always verified, nor\nfor `slack`. Also ignored when creating an email identity (including `google`) for the account owner: that identity is\nalways created unverified and a verification email is sent.\n',
-        deprecated: true,
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .unknown()
-        .superRefine((val, ctx) => {
-          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-            if (!Object.hasOwn(val, 'ownership')) {
-              ctx.addIssue({ code: 'custom' })
+const UserIdentityCreateInputSchema = (() => {
+  const Schema = z
+    .object({
+      auto_ownership: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'When true, creates the email identity as "owned", or as "shared" if another user owns the address. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
+          writeOnly: true,
+        }),
+      ownership: z
+        .union([z.literal('owned'), z.literal('shared'), z.literal(null)])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Sets the email identity to "owned" or "shared". Defaults to "owned". See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
+          writeOnly: true,
+        }),
+      primary: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Makes the new identity the primary one. null is accepted and ignored. Only takes effect for `email` identities. For a verified\nemail identity (`verified: true` or `verification_method: low`) the identity becomes primary\nimmediately; for an unverified one the promotion is deferred - the verification email link carries\n`make_primary=true`, so the identity becomes primary (and the former primary is removed) when the\nrecipient verifies. Ignored for non-email identity types, including `google`.\n\nTo promote an identity that already exists, use the\n[Make Identity Primary](#make-identity-primary) endpoint instead.\n',
+        }),
+      skip_verify_email: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Suppresses the verification or welcome email for the new identity. null is accepted and treated\nexactly like `false`. Only effective when an agent\ncreates an identity for a different user - it is ignored when adding an identity to your own\nprofile.\n',
+        }),
+      type: z
+        .enum([
+          'email',
+          'twitter',
+          'facebook',
+          'google',
+          'agent_forwarding',
+          'phone_number',
+          'messaging',
+          'slack',
+        ])
+        .openapi({
+          description:
+            'The type of identity to create.\n\nOnly the types listed here can be created through this endpoint. The remaining identity types\n(`any_channel`, `foreign`, `sdk`, `microsoft`) are created by internal systems only, and a request\nfor one of them is rejected with a `400`. The deprecated `phone` alias is likewise rejected\nhere - use `phone_number`.\n\n`messaging` and `slack` back internal channel integrations. `slack` additionally requires the\nSlack identity feature to be enabled on the account.\n',
+        }),
+      value: z
+        .string()
+        .max(255)
+        .openapi({
+          description:
+            'The identifier for this identity. An email address for `email` and `google`, the screen name for\n`twitter`, the Facebook user id for `facebook`, and an E.164 phone number for `phone_number` and\n`agent_forwarding`. Phone numbers are validated unless the account has phone number validation\nturned off.\n',
+        }),
+      verification_method: z
+        .union([z.literal('none'), z.literal('low'), z.literal(null)])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'The verification state to create the identity with. `low` creates a verified identity and\nsuppresses the verification email. Only `none` and `low` are accepted here; the higher methods\n(`sso`, `embed`, `full`) are set by the corresponding authentication flows.\n\nHas no effect for `phone_number` and `agent_forwarding` identities, which are always verified, nor\nfor `slack`. Also ignored when creating an email identity (including `google`) for the account owner: that identity is\nalways created unverified and a verification email is sent.\n\nnull is accepted and treated exactly like `none`. Because this property wins over `verified`,\nsending `verified: true` alongside `verification_method: null` creates an unverified identity.\n',
+        }),
+      verified: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Creates the identity already verified, equivalent to `verification_method: low`. Deprecated - use\n`verification_method` instead. Ignored when `verification_method` is also sent - that property\nwins. null is accepted and treated exactly like `false`.\n\nHas no effect for `phone_number` and `agent_forwarding` identities, which are always verified, nor\nfor `slack`. Also ignored when creating an email identity (including `google`) for the account owner: that identity is\nalways created unverified and a verification email is sent.\n',
+          deprecated: true,
+        }),
+    })
+    .openapi({ required: ['type', 'value'] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .unknown()
+          .superRefine((val, ctx) => {
+            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+              if (!Object.hasOwn(val, 'ownership')) {
+                ctx.addIssue({ code: 'custom' })
+              }
+              if (!Object.hasOwn(val, 'auto_ownership')) {
+                ctx.addIssue({ code: 'custom' })
+              }
             }
-            if (!Object.hasOwn(val, 'auto_ownership')) {
-              ctx.addIssue({ code: 'custom' })
-            }
-          }
-        })
-        .openapi({ required: ['ownership', 'auto_ownership'] })
-        .safeParse(val).success,
-  )
+          })
+          .openapi({ required: ['ownership', 'auto_ownership'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({ required: ['type', 'value'], not: { required: ['ownership', 'auto_ownership'] } })
   .openapi('UserIdentityCreateInput')
 
@@ -33854,79 +35597,88 @@ const UserIdentityResponseSchema = z
   .openapi({ required: [] })
   .openapi('UserIdentityResponse')
 
-const UserIdentityUpdateInputSchema = z
-  .object({
-    auto_ownership: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'When true, sets the email identity to "owned", or to "shared" if another user owns the address. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
-        writeOnly: true,
-      }),
-    deliverable_state: z
-      .union([z.literal('deliverable'), z.literal(null)])
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Clears the undeliverable state of an email identity, so that Zendesk resumes sending to it. `deliverable` is the only value that has any effect, and only on an `email` identity that is currently undeliverable. Every other value, including null, is ignored.',
-      }),
-    ownership: z
-      .union([z.literal('owned'), z.literal('shared'), z.literal(null)])
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Sets the email identity to "owned" or "shared". See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
-        writeOnly: true,
-      }),
-    value: z
-      .string()
-      .max(255)
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'The new identifier for this identity.\n\nChanging the value resets `verification_method` to `none`, so the identity becomes unverified\nunless the same request also sets `verified` or `verification_method`.\n\nnull is accepted and ignored - the current value is kept. It does not clear the value.\n',
-      }),
-    verification_method: z
-      .union([z.literal('none'), z.literal('low'), z.literal(null)])
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Verifies (`low`) or unverifies (`none`) the identity. Only `none` and `low` are accepted here; the\nhigher methods (`sso`, `embed`, `full`) are set by the corresponding authentication flows.\n\nIgnored for identities that belong to the account owner. `phone_number` and `agent_forwarding`\nidentities are re-verified on every save, so `none` has no effect on them.\n\nnull is **not** ignored here: it is treated like `none` and unverifies the identity. Because this\nproperty wins over `verified`, sending `verified: true` alongside `verification_method: null`\nunverifies it.\n',
-      }),
-    verified: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'Verifies (`true`) or unverifies (`false`) the identity. null is **not** ignored here: it is\ntreated like `false` and unverifies the identity. Equivalent to setting\n`verification_method` to `low` or `none`. Deprecated - use `verification_method` instead. Ignored\nwhen `verification_method` is also sent - that property wins.\n\nIgnored for identities that belong to the account owner. `phone_number` and `agent_forwarding`\nidentities are re-verified on every save, so they cannot be unverified through this endpoint.\n',
-        deprecated: true,
-      }),
-  })
-  .openapi({ required: [] })
-  .refine(
-    (val) =>
-      !z
-        .unknown()
-        .superRefine((val, ctx) => {
-          if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
-            if (!Object.hasOwn(val, 'ownership')) {
-              ctx.addIssue({ code: 'custom' })
+const UserIdentityUpdateInputSchema = (() => {
+  const Schema = z
+    .object({
+      auto_ownership: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'When true, sets the email identity to "owned", or to "shared" if another user owns the address. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
+          writeOnly: true,
+        }),
+      deliverable_state: z
+        .union([z.literal('deliverable'), z.literal(null)])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Clears the undeliverable state of an email identity, so that Zendesk resumes sending to it. `deliverable` is the only value that has any effect, and only on an `email` identity that is currently undeliverable. Every other value, including null, is ignored.',
+        }),
+      ownership: z
+        .union([z.literal('owned'), z.literal('shared'), z.literal(null)])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Sets the email identity to "owned" or "shared". See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).',
+          writeOnly: true,
+        }),
+      value: z
+        .string()
+        .max(255)
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'The new identifier for this identity.\n\nChanging the value resets `verification_method` to `none`, so the identity becomes unverified\nunless the same request also sets `verified` or `verification_method`.\n\nnull is accepted and ignored - the current value is kept. It does not clear the value.\n',
+        }),
+      verification_method: z
+        .union([z.literal('none'), z.literal('low'), z.literal(null)])
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Verifies (`low`) or unverifies (`none`) the identity. Only `none` and `low` are accepted here; the\nhigher methods (`sso`, `embed`, `full`) are set by the corresponding authentication flows.\n\nIgnored for identities that belong to the account owner. `phone_number` and `agent_forwarding`\nidentities are re-verified on every save, so `none` has no effect on them.\n\nnull is **not** ignored here: it is treated like `none` and unverifies the identity. Because this\nproperty wins over `verified`, sending `verified: true` alongside `verification_method: null`\nunverifies it.\n',
+        }),
+      verified: z
+        .boolean()
+        .nullable()
+        .exactOptional()
+        .openapi({
+          description:
+            'Verifies (`true`) or unverifies (`false`) the identity. null is **not** ignored here: it is\ntreated like `false` and unverifies the identity. Equivalent to setting\n`verification_method` to `low` or `none`. Deprecated - use `verification_method` instead. Ignored\nwhen `verification_method` is also sent - that property wins.\n\nIgnored for identities that belong to the account owner. `phone_number` and `agent_forwarding`\nidentities are re-verified on every save, so they cannot be unverified through this endpoint.\n',
+          deprecated: true,
+        }),
+    })
+    .openapi({ required: [] })
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const val = ctx.value
+      if (
+        z
+          .unknown()
+          .superRefine((val, ctx) => {
+            if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
+              if (!Object.hasOwn(val, 'ownership')) {
+                ctx.addIssue({ code: 'custom' })
+              }
+              if (!Object.hasOwn(val, 'auto_ownership')) {
+                ctx.addIssue({ code: 'custom' })
+              }
             }
-            if (!Object.hasOwn(val, 'auto_ownership')) {
-              ctx.addIssue({ code: 'custom' })
-            }
-          }
-        })
-        .openapi({ required: ['ownership', 'auto_ownership'] })
-        .safeParse(val).success,
-  )
+          })
+          .openapi({ required: ['ownership', 'auto_ownership'] })
+          .safeParse(val).success
+      ) {
+        ctx.issues.push({ code: 'custom', input: val })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
   .openapi({
     description:
       'A partial update. Only the properties listed here can be changed on an existing identity - `type` and\n`primary` cannot, and are ignored if sent. Omitting a property leaves it unchanged.\n\nOne exception to "leaves it unchanged": if the identity is a non-primary email identity of the account\nowner, sending an `identity` object unverifies the identity and sends a verification email. The\ntrigger is the presence of the object - its contents make no difference, and `verified: true` or\n`verification_method: low` does not prevent it. Sending `"identity": null` instead of an object is the\none way to avoid it, because the whole update branch is then skipped. The account owner\'s primary\nemail identity cannot be updated at all.\n',
@@ -34127,6 +35879,110 @@ const UserMergeInputSchema = z
   .openapi('UserMergeInput')
 
 const UserInputSchema = z.union([UserCreateInputSchema, UserMergeInputSchema]).openapi('UserInput')
+
+const UserMigrationEligibilityResponseSchema = z
+  .object({
+    clone: z
+      .boolean()
+      .openapi({
+        description: 'Whether the source user is eligible to be cloned into the requested scope',
+      }),
+    merge: z
+      .boolean()
+      .openapi({
+        description:
+          'Whether the source user can be merged into the target user. Always false when no target user is supplied.',
+      }),
+    move_references: z
+      .boolean()
+      .openapi({
+        description:
+          "Whether the source user's references can be moved to the target user. Always false when no target user is supplied.",
+      }),
+    update: z
+      .boolean()
+      .openapi({
+        description:
+          'Whether the source user is eligible to be moved in place into the requested scope',
+      }),
+  })
+  .openapi({ required: ['clone', 'update', 'move_references', 'merge'] })
+  .openapi('UserMigrationEligibilityResponse')
+
+const UserMigrationJobStatusResponseSchema: z.ZodType<UserMigrationJobStatusResponseType> = z
+  .object({ job_status: UserMigrationJobStatusSchema })
+  .openapi({ required: ['job_status'] })
+  .openapi('UserMigrationJobStatusResponse')
+
+const UserMoveReferencesRequestSchema = z
+  .object({
+    brand: z
+      .object({
+        id: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .exactOptional()
+          .openapi({
+            type: 'integer',
+            format: 'int64',
+            description: 'ID of an active brand in the account, not the account-scope ID zero',
+          }),
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'Selects the brand whose references move. Explicit selection is recommended.\nIf brand.id is omitted, the API uses the source brand for a brand-to-account\nmove, otherwise the destination brand. When the destination is brand-scoped,\nthis must identify that same brand.\n',
+        required: [],
+      }),
+    user: z
+      .object({
+        id: z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({
+            type: 'integer',
+            format: 'int64',
+            description: 'ID of the existing destination user in the account',
+          }),
+      })
+      .openapi({ required: ['id'] }),
+  })
+  .openapi({ required: ['user'] })
+  .openapi('UserMoveReferencesRequest')
+
+const UserMoveReferencesResponseSchema: z.ZodType<UserMoveReferencesResponseType> = z
+  .object({
+    brand_user_migration: z
+      .strictObject({
+        id: z.string(),
+        job_status: UserMigrationJobStatusSchema,
+        migration_action: z.literal('move_references'),
+        migration_id: z.literal(null).nullable(),
+        source_user: BrandUserMigrationUserSchema,
+        status: z.enum(['in_progress', 'completed', 'failed']),
+      })
+      .openapi({
+        description:
+          'An asynchronous ad-hoc reference move, independent of a brand migration\nrun. migration_id is null and the recorded action remains move_references.\nNormal acceptance is in_progress; because the row is reloaded after\nenqueue, a fast worker may already have completed or failed it. The\nresponse includes job_status instead of migrated_user in every case.\n',
+        required: ['id', 'migration_id', 'migration_action', 'status', 'source_user', 'job_status'],
+      }),
+  })
+  .openapi({ required: ['brand_user_migration'] })
+  .openapi('UserMoveReferencesResponse')
 
 const UserOrganizationMembershipInputSchema = z
   .object({
@@ -34620,6 +36476,49 @@ const UserUpdateRequestSchema = z
   .openapi({ required: ['user'] })
   .openapi('UserUpdateRequest')
 
+const UserUpdateWithSeparationRequestSchema = z
+  .object({
+    user: UserUpdateInputSchema.and(
+      z
+        .looseObject({
+          separation: z
+            .xor([
+              UserBrandSeparationInputSchema,
+              (() => {
+                const Schema = z
+                  .object({ scope: z.literal('account') })
+                  .openapi({ required: ['scope'] })
+                return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                  ;((ctx) => {
+                    const val = ctx.value
+                    if (
+                      z
+                        .looseObject({})
+                        .openapi({ required: ['brand_id'] })
+                        .safeParse(val).success
+                    ) {
+                      ctx.issues.push({ code: 'custom', input: val })
+                    }
+                  })(ctx)
+                  return val
+                }, Schema)
+              })().openapi({
+                required: ['scope'],
+                not: { type: 'object', additionalProperties: true, required: ['brand_id'] },
+              }),
+            ])
+            .exactOptional()
+            .openapi({
+              description:
+                'Requested separation scope for single-user Update only. Requires full\nbrand user separation and customer-directed migrations. The source\nmust be an active account-scoped end user with no confirmed brand\ninteractions, including with the destination; comment interactions\ncan also prevent a move. The destination must be active and accept\nseparated users. Identity and external-ID ownership must not conflict\nwith the proposed values, including other changes in this request.\nThe caller needs edit permission in both scopes. The update preserves\nthe user ID, finishes synchronously, and returns the normal user, not\na migration or job. No migration_id is needed. Brand-to-account and\nbrand-to-brand moves are unsupported. Repeating the current scope is\nan ordinary update. Supplying brand_id can infer scope: brand.\nIneligible moves return 422; permission failures return 403. If Search\nor side conversations cannot check eligibility, retry after 503.\nOrdinary updates remain available independently of this capability.\n',
+            }),
+        })
+        .openapi({ required: [] }),
+    ),
+  })
+  .openapi({ required: ['user'] })
+  .openapi('UserUpdateWithSeparationRequest')
+
 const UserViewExportResponseSchema = z
   .object({
     export: z
@@ -34870,6 +36769,39 @@ const ViewCategoryResponseSchema = z
   .openapi({ required: [] })
   .openapi('ViewCategoryResponse')
 
+const ViewConditionInputSchema = z
+  .object({
+    field: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The ticket property the condition tests, for example "status", "priority", "group_id" or "current_tags".\nUse "custom_fields_{id}" (or "ticket_fields_{id}") for a custom field. A condition object with no `field`\nis silently discarded instead of returning an error, and so is one whose `field` is null.\n',
+      }),
+    operator: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The comparison operator, for example "is", "is_not", "less_than", "greater_than" or "includes". Defaults to "is" when omitted or null',
+      }),
+    value: z
+      .xor([z.string().nullable(), z.array(z.string())])
+      .exactOptional()
+      .openapi({
+        description:
+          'The value the condition compares against. A scalar and a single-element array are equivalent - the value is\nalways wrapped in an array before it is stored. null is normalized to an empty value, which is what\nvalue-less conditions such as "group_is_set_with_no_assignee" expect. Numbers must be sent as strings on\nthis endpoint.\n',
+      }),
+  })
+  .openapi({
+    description:
+      'A single view condition. See the [Conditions reference](/documentation/ticketing/reference-guides/conditions-reference)\nfor the fields, operators and values a view accepts.\n',
+    required: [],
+  })
+  .openapi('ViewConditionInput')
+
 const ViewCountObjectSchema = z
   .object({
     active: z
@@ -34961,6 +36893,217 @@ const ViewExportResponseSchema = z
   })
   .openapi({ required: [] })
   .openapi('ViewExportResponse')
+
+const ViewOutputInputSchema = z
+  .object({
+    columns: z
+      .array(
+        z.xor([
+          z.string(),
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'number' && Number.isSafeInteger(val)
+                  ? BigInt(val)
+                  : typeof val === 'string' && /^-?\d+$/.test(val)
+                    ? BigInt(val)
+                    : val,
+              z.int64(),
+            )
+            .openapi({ type: 'integer', format: 'int64' }),
+        ]),
+      )
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The columns to display, in order. System columns are given by name (see [View columns](#view-columns));\ncustom fields by their numeric id or by their title. Entries that resolve to no field, and the "score"\ncolumn, are silently dropped rather than rejected. A maximum of 15 columns is enforced after that filtering -\nmore than that fails validation. null and an empty array differ, and neither matches omitting the property:\n`[]` is a real empty column set, while null falls back to "satisfaction_score", "description", "requester",\n"created", "status", "assignee" - not to the "description", "requester", "created", "updated", "group",\n"assignee" set an omitted `columns` produces. On the `id` form of `POST /api/v2/views/preview/count` null\nkeeps the referenced view\'s columns instead\n',
+      }),
+    group_by: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The column the tickets are grouped by. Unrecognised values are stored without error and simply do not group\nthe view. An explicit null is accepted and leaves the view ungrouped\n',
+      }),
+    group_order: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The direction the groups are ordered in. "asc" (case-insensitive) orders ascending and any other value,\nincluding null, orders descending. Leaving it out orders descending when the output is built from scratch; on\nthe `id` form of `POST /api/v2/views/preview/count` the existing view\'s grouping direction is kept\n',
+      }),
+    sort_by: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The column the tickets are sorted by. "id" is stored as "nice_id". An explicit null is accepted and leaves\nthe view unsorted, which on the `id` form of `POST /api/v2/views/preview/count` clears the referenced view\'s\nsort rather than keeping it\n',
+      }),
+    sort_order: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The direction the tickets are sorted in. Send it explicitly, because the two paths disagree on the fallback:\nwhen the output is built from scratch only "asc" (case-insensitive) sorts ascending, but on the `id` form of\n`POST /api/v2/views/preview/count` anything other than "desc", including an absent or null value, sorts\nascending\n',
+      }),
+  })
+  .nullable()
+  .openapi({
+    description:
+      'The columns, grouping and sorting used when the view is rendered in the agent interface.',
+    required: [],
+  })
+  .openapi('ViewOutputInput')
+
+const ViewRestrictionInputSchema = z
+  .object({
+    id: z
+      .xor([
+        z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({ type: 'integer', format: 'int64' }),
+        z.string(),
+      ])
+      .exactOptional()
+      .openapi({
+        description:
+          'The id of the single group or user the view is restricted to. Ignored when `ids` is present. A numeric string\nis accepted and coerced, as in the example request body on the Create View endpoint\n',
+      }),
+    ids: z
+      .array(
+        z.xor([
+          z
+            .preprocess(
+              (val) =>
+                typeof val === 'number' && Number.isSafeInteger(val)
+                  ? BigInt(val)
+                  : typeof val === 'string' && /^-?\d+$/.test(val)
+                    ? BigInt(val)
+                    : val,
+              z.int64(),
+            )
+            .openapi({ type: 'integer', format: 'int64' }),
+          z.string(),
+        ]),
+      )
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The ids of the groups the view is restricted to, and the preferred form for `type` "Group". All of them\nbecome the view\'s groups. For `type` "User" only the first id is used. Either `id` or `ids` must resolve to\nan existing group or user, otherwise the request fails validation. null, like an empty array, falls back to\n`id`\n',
+      }),
+    type: z
+      .string()
+      .openapi({
+        description:
+          'Whether the view is restricted to a user ("User") or to one or more groups ("Group"). The value is\nnormalized before it is checked, so lower case and plural spellings are accepted too. "Account" is also\nvalid, but it requires the account\'s own id in `id`, so sending `restriction: null` is the usual way to make\na view account-wide. Any other value, for example "Role" or "Actor", is rejected with a 400 on\n`restriction.type`. Omitting `type` still raises a server error rather than returning a 400\n',
+      }),
+  })
+  .nullable()
+  .openapi({
+    description:
+      'Who may access the view. Send null to remove any restriction and give every agent in the account access.\nOmitting the property on an update leaves the current restriction untouched.\n',
+    required: ['type'],
+  })
+  .openapi('ViewRestrictionInput')
+
+const ViewInputSchema = z
+  .object({
+    active: z
+      .boolean()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether the view is displayed. null is accepted and ignored, leaving the view active',
+      }),
+    all: z
+      .array(ViewConditionInputSchema)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The conditions a ticket must all meet to be included in the view. Required in practice: at least one `all`\ncondition must be on "status", "type", "group_id", "assignee_id", "requester_id", "organization_id",\n"due_date", "support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD", "CLOSED") or, on\naccounts with custom statuses, "custom_status_id", otherwise the request fails validation. May also be\nsupplied as `conditions.all`. null is accepted and ignored, exactly as if the property were left out, while an\nempty array is a real empty condition set and fails that validation. A form-urlencoded client may send the\narray as an indexed hash (`all[0][field]=status`), which is accepted like the JSON array form - also for\n`any` and the nested `conditions` arrays\n',
+      }),
+    any: z
+      .array(ViewConditionInputSchema)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The conditions a ticket must meet at least one of to be included in the view. May also be supplied as\n`conditions.any`. null is accepted and ignored, exactly as if the property were left out; an empty array is a\nreal empty condition set\n',
+      }),
+    conditions: z
+      .object({
+        all: z
+          .array(ViewConditionInputSchema)
+          .nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              'See the top-level `all` property. Unlike the top-level property, null here is not ignored: it is treated\nas an empty condition set, the same as leaving it out of the `conditions` object\n',
+          }),
+        any: z
+          .array(ViewConditionInputSchema)
+          .nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              'See the top-level `any` property. Unlike the top-level property, null here is not ignored: it is treated\nas an empty condition set, the same as leaving it out of the `conditions` object\n',
+          }),
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'An alternative way of supplying `all` and `any`, mirroring the `conditions` object of the response. The\ntop-level `all` and `any` properties take precedence when both forms are sent. null is accepted and ignored,\nexactly as if the property were left out\n',
+        required: [],
+      }),
+    description: z
+      .string()
+      .max(512)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The description of the view. Must not exceed 512 characters. null is accepted and leaves the description empty',
+      }),
+    output: ViewOutputInputSchema.exactOptional().openapi({
+      description:
+        'The columns, grouping and sorting of the view. The object is not partial: of its properties only `columns`\nfalls back to the default column set when it is left out. `group_by`, `group_order`, `sort_by` and\n`sort_order` are left unset instead of taking their system defaults, so send the complete object if you care\nhow the view is rendered. Omit `output` altogether, or send null, to get the default output\n',
+    }),
+    position: z
+      .int()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The position of the view relative to the other views. null is accepted and behaves exactly like leaving the\nproperty out, which places the view last\n',
+      }),
+    restriction: ViewRestrictionInputSchema.exactOptional(),
+    title: z
+      .string()
+      .max(255)
+      .openapi({ description: 'The title of the view. Must not exceed 255 characters' }),
+  })
+  .openapi({
+    description: 'The writable attributes accepted when creating a view.',
+    required: ['title'],
+  })
+  .openapi('ViewInput')
 
 const ViewObjectSchema = z
   .object({
@@ -35112,6 +37255,154 @@ const ViewPreviewConditionInputSchema = z
   })
   .openapi('ViewPreviewConditionInput')
 
+const ViewPreviewCountConditionInputSchema = z
+  .object({
+    field: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The ticket property the condition tests, for example "status", "priority", "group_id" or "current_tags".\nUse "custom_fields_{id}" (or "ticket_fields_{id}") for a custom field. A condition object with no `field`\nis silently discarded instead of returning an error, and so is one whose `field` is null.\n',
+      }),
+    operator: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The comparison operator, for example "is", "is_not", "less_than", "greater_than" or "includes". Defaults to "is" when omitted or null',
+      }),
+    value: z
+      .xor([
+        z.string().nullable(),
+        z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({ type: 'integer', format: 'int64' }),
+        z.array(
+          z.xor([
+            z.string(),
+            z
+              .preprocess(
+                (val) =>
+                  typeof val === 'number' && Number.isSafeInteger(val)
+                    ? BigInt(val)
+                    : typeof val === 'string' && /^-?\d+$/.test(val)
+                      ? BigInt(val)
+                      : val,
+                z.int64(),
+              )
+              .openapi({ type: 'integer', format: 'int64' }),
+          ]),
+        ),
+      ])
+      .exactOptional()
+      .openapi({
+        description:
+          'The value the condition compares against. A scalar and a single-element array are equivalent - the value is\nalways wrapped in an array before it is used. null is normalized to an empty value, which is what\nvalue-less conditions such as "group_is_set_with_no_assignee" expect\n',
+      }),
+  })
+  .openapi({
+    description:
+      'A single condition of the previewed view definition. See the\n[Conditions reference](/documentation/ticketing/reference-guides/conditions-reference).\n',
+    required: [],
+  })
+  .openapi('ViewPreviewCountConditionInput')
+
+const ViewPreviewCountInputSchema = z
+  .object({
+    all: z
+      .array(ViewPreviewCountConditionInputSchema)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The conditions a ticket must all meet to be counted. May also be supplied as `conditions.all`',
+      }),
+    any: z
+      .array(ViewPreviewCountConditionInputSchema)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The conditions a ticket must meet at least one of to be counted. May also be supplied as `conditions.any`',
+      }),
+    conditions: z
+      .object({
+        all: z
+          .array(ViewPreviewCountConditionInputSchema)
+          .nullable()
+          .exactOptional()
+          .openapi({ description: 'See the top-level `all` property' }),
+        any: z
+          .array(ViewPreviewCountConditionInputSchema)
+          .nullable()
+          .exactOptional()
+          .openapi({ description: 'See the top-level `any` property' }),
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'An alternative way of supplying `all` and `any`, mirroring the `conditions` object of the response. The\ntop-level `all` and `any` properties take precedence when both forms are sent\n',
+        required: [],
+      }),
+    id: z
+      .xor([
+        z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .nullable()
+          .openapi({ type: ['integer', 'null'], format: 'int64' }),
+        z.string(),
+      ])
+      .exactOptional()
+      .openapi({
+        description:
+          'An existing active view to base the preview on, or the string alias "incoming" for the built-in incoming\nview. The conditions supplied here are then merged into that view\'s own conditions rather than replacing\nthem. Inactive views cannot be previewed. A numeric string is accepted for the id and coerced. null is\naccepted and previews a view built from scratch, the same as leaving the property out\n',
+      }),
+    output: ViewOutputInputSchema.exactOptional().openapi({
+      description:
+        "The columns, grouping and sorting of the previewed view. It does not change the returned count, but it is\nstill validated, so more than 15 columns fails the request. When `id` is given the supplied properties are\nmerged into that view's own output; otherwise the object is built from scratch, where only `columns` falls\nback to the default column set and the grouping and sorting properties are left unset\n",
+    }),
+  })
+  .openapi({
+    description:
+      'The view definition to count tickets for. Nothing is persisted. Unless `id` is given, at least one `all`\ncondition must be on "status", "type", "group_id", "assignee_id", "requester_id", "organization_id", "due_date",\n"support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD", "CLOSED") or, on accounts with\ncustom statuses, "custom_status_id", otherwise the definition is rejected as invalid. With `id` the referenced\nview\'s own conditions are merged in first and can satisfy the requirement on their own. Each of the properties\nbelow accepts an explicit null, which behaves exactly like leaving that property out.\n',
+    required: [],
+  })
+  .openapi('ViewPreviewCountInput')
+
+const ViewPreviewCountRequestSchema = z
+  .object({
+    _include_archive: z
+      .boolean()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Internal. Whether archived tickets are included in the count. Defaults to false, and an explicit null is treated as false',
+      }),
+    view: ViewPreviewCountInputSchema,
+  })
+  .openapi({ required: ['view'] })
+  .openapi('ViewPreviewCountRequest')
+
 const ViewPreviewOutputInputSchema = z
   .object({
     columns: z
@@ -35250,6 +37541,11 @@ const ViewPreviewRequestSchema = z
   .openapi({ required: ['view'] })
   .openapi('ViewPreviewRequest')
 
+const ViewRequestSchema = z
+  .object({ view: ViewInputSchema })
+  .openapi({ required: ['view'] })
+  .openapi('ViewRequest')
+
 const ViewResponseSchema = z
   .object({
     columns: z.array(z.looseObject({})).exactOptional(),
@@ -35259,6 +37555,90 @@ const ViewResponseSchema = z
   })
   .openapi({ required: [] })
   .openapi('ViewResponse')
+
+const ViewUpdateInputSchema = z
+  .object({
+    active: z
+      .boolean()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether the view is displayed. null is accepted and ignored, leaving the current value unchanged',
+      }),
+    all: z
+      .array(ViewConditionInputSchema)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The conditions a ticket must all meet to be included in the view. The whole condition set is replaced, so\nsend every condition you want to keep: sending `all` on its own **also clears the view\'s `any` conditions**.\nAt least one `all` condition must be on "status", "type", "group_id", "assignee_id", "requester_id",\n"organization_id", "due_date", "support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD",\n"CLOSED") or, on accounts with custom statuses, "custom_status_id", otherwise the request fails validation -\nwhich is why sending `any` on its own always fails. May also be supplied as `conditions.all`. **null and an\nempty array are not the same thing here**: null is accepted and ignored, leaving the view\'s conditions\nuntouched, while `[]` is a real replacement with an empty condition set and fails the validation above. There\nis no way to clear a view\'s conditions. A form-urlencoded client may send the array as an indexed hash\n(`all[0][field]=status`), which is accepted like the JSON array form - also for `any` and the nested\n`conditions` arrays\n',
+      }),
+    any: z
+      .array(ViewConditionInputSchema)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "The conditions a ticket must meet at least one of to be included in the view. The whole condition set is\nreplaced, so send every condition you want to keep, together with the `all` conditions. May also be supplied\nas `conditions.any`. **null and an empty array are not the same thing here**: null is accepted and ignored,\nleaving the view's conditions untouched, while `[]` replaces the `any` set with an empty one\n",
+      }),
+    conditions: z
+      .object({
+        all: z
+          .array(ViewConditionInputSchema)
+          .nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              'See the top-level `all` property. Unlike the top-level property, null here is not ignored: it is treated\nas an empty condition set, the same as leaving it out of the `conditions` object\n',
+          }),
+        any: z
+          .array(ViewConditionInputSchema)
+          .nullable()
+          .exactOptional()
+          .openapi({
+            description:
+              'See the top-level `any` property. Unlike the top-level property, null here is not ignored: it is treated\nas an empty condition set, the same as leaving it out of the `conditions` object\n',
+          }),
+      })
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "An alternative way of supplying `all` and `any`, mirroring the `conditions` object of the response. The\ntop-level `all` and `any` properties take precedence when both forms are sent. Supplying only one of\n`conditions.all` or `conditions.any` clears the other one. null is accepted and ignored, leaving the view's\nconditions untouched\n",
+        required: [],
+      }),
+    description: z
+      .string()
+      .max(512)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The description of the view. Must not exceed 512 characters. Send null to clear the description',
+      }),
+    output: ViewOutputInputSchema.exactOptional().openapi({
+      description:
+        "The columns, grouping and sorting of the view. **This object is not merged into the current one.** Anything\nyou leave out is discarded: only `columns` falls back to the default column set, while `group_by`,\n`group_order`, `sort_by` and `sort_order` are cleared rather than defaulted. So sending `output` with only\n`columns` clears the view's grouping and sorting, and sending it with only `group_by` resets the view's\ncolumns to the default set. Send the complete `output` object on every update. Leaving it out keeps the\nview's current output, and so does sending null - an explicit null is accepted but changes nothing on this\nendpoint, it does not reset the output\n",
+    }),
+    restriction: ViewRestrictionInputSchema.exactOptional(),
+    title: z
+      .string()
+      .max(255)
+      .exactOptional()
+      .openapi({ description: 'The title of the view. Must not exceed 255 characters' }),
+  })
+  .openapi({
+    description:
+      'The writable attributes accepted when updating a view. Every property is optional and anything left out is\nleft unchanged, with the exception of the condition and `output` properties noted below.\n',
+    required: [],
+  })
+  .openapi('ViewUpdateInput')
+
+const ViewUpdateRequestSchema = z
+  .object({ view: ViewUpdateInputSchema })
+  .openapi({ required: ['view'] })
+  .openapi('ViewUpdateRequest')
 
 const ViewsCountResponseSchema = z
   .object({
@@ -35539,6 +37919,318 @@ const WorkspaceResponseSchema: z.ZodType<WorkspaceResponseType> = z
   .openapi({ required: [] })
   .and(OffsetPaginationObjectSchema)
   .openapi('WorkspaceResponse')
+
+const UserMigrationTooManyJobsExampleExample = {
+  value: {
+    current_job_ids: ['V3-existing-example'],
+    description: 'Too many UserMigratorJob jobs are currently queued or running. Try again later.',
+    error: 'TooManyJobs',
+  },
+}
+
+const AdHocUserMigrationTooManyRequestsResponse = {
+  description:
+    'Too many jobs are queued/running, or a user-write/merge rate limit was\nexceeded. Job admission returns the JSON TooManyJobs format; Users API\nrequest throttles can instead return localized text/plain messages.\n',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: { default: UserMigrationTooManyJobsExampleExample },
+    },
+    'text/plain': { schema: z.string() },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({ description: 'Seconds to wait before retrying', param: { required: false } }),
+    'Zendesk-RateLimit-Inflight-Jobs': z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Present for job admission failures when limit metadata is available',
+        param: { required: false },
+      }),
+  }),
+}
+
+const BrandUserMigrationEnqueueFailedExampleExample = {
+  value: {
+    description: 'An error occurred while enqueuing BrandUserMigrationBatchJobV3. Try again later.',
+    error: 'EnqueueFailed',
+  },
+}
+
+const BrandUserMigrationEnqueueFailedResponse = {
+  description: 'Job enqueue failed; unexpected server errors can have a different response body',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: { default: BrandUserMigrationEnqueueFailedExampleExample },
+    },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'Seconds to wait before retrying an EnqueueFailed response',
+        param: { required: false },
+        example: 60,
+      }),
+  }),
+}
+
+const BrandUserMigrationPreviewEnqueueFailedExampleExample = {
+  value: {
+    description:
+      'An error occurred while enqueuing BrandUserMigrationPreviewJobV3. Try again later.',
+    error: 'EnqueueFailed',
+  },
+}
+
+const BrandUserMigrationPreviewEnqueueFailedResponse = {
+  description: 'Preview job enqueue failed; unexpected errors can have a different body',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: { default: BrandUserMigrationPreviewEnqueueFailedExampleExample },
+    },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'Seconds to wait before retrying an EnqueueFailed response',
+        param: { required: false },
+      }),
+  }),
+}
+
+const BrandUserMigrationPreviewTooManyJobsExampleExample = {
+  value: {
+    current_job_ids: ['V3-existing-example'],
+    description:
+      'Too many BrandUserMigrationPreviewJobV3 jobs are currently queued or running. Try again later.',
+    error: 'TooManyJobs',
+  },
+}
+
+const UserMigrationInflightJobsHeaderSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    description:
+      "Present only when job admission metadata is available. Reports the\naccount's in-flight job limit, remaining capacity, and reset interval\nin seconds. It is not emitted for synchronous execution or replay.\n",
+    param: { required: false },
+    example: 'total=10; remaining=9; resets=60',
+  })
+
+const BrandUserMigrationPreviewTooManyJobsResponse = {
+  description: 'Too many preview jobs are queued or running for the account',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: { default: BrandUserMigrationPreviewTooManyJobsExampleExample },
+    },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({ description: 'Seconds to wait before retrying', param: { required: false } }),
+    'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+  }),
+}
+
+const BrandUserMigrationTooManyJobsExampleExample = {
+  value: {
+    current_job_ids: ['V3-existing-example'],
+    description:
+      'Too many BrandUserMigrationBatchJobV3 jobs are currently queued or running. Try again later.',
+    error: 'TooManyJobs',
+  },
+}
+
+const BrandUserMigrationTooManyJobsResponse = {
+  description: 'Too many jobs are queued or running for the account',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: { default: BrandUserMigrationTooManyJobsExampleExample },
+    },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'Seconds to wait before retrying',
+        param: { required: false },
+        example: 60,
+      }),
+    'Zendesk-RateLimit-Inflight-Jobs': z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Present when admission-limit metadata is available',
+        param: { required: false },
+        example: 'total=10; remaining=0; resets=60',
+      }),
+  }),
+}
+
+const BrandUserMigrationUsersValidationEnqueueFailedExampleExample = {
+  value: {
+    description:
+      'An error occurred while enqueuing BrandMigrationUsersValidationJob. Try again later.',
+    error: 'EnqueueFailed',
+  },
+}
+
+const BrandUserMigrationReferencesValidationEnqueueFailedExampleExample = {
+  value: {
+    description:
+      'An error occurred while enqueuing BrandMigrationUserReferencesValidationJob. Try again later.',
+    error: 'EnqueueFailed',
+  },
+}
+
+const BrandUserMigrationValidationEnqueueFailedResponse = {
+  description: 'Validation job enqueue failed; the job class depends on the migration phase',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: {
+        default: BrandUserMigrationUsersValidationEnqueueFailedExampleExample,
+        reconciling: BrandUserMigrationReferencesValidationEnqueueFailedExampleExample,
+      },
+    },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'Seconds to wait before retrying an EnqueueFailed response',
+        param: { required: false },
+      }),
+  }),
+}
+
+const BrandUserMigrationUsersValidationTooManyJobsExampleExample = {
+  value: {
+    current_job_ids: ['V3-existing-example'],
+    description:
+      'Too many BrandMigrationUsersValidationJob jobs are currently queued or running. Try again later.',
+    error: 'TooManyJobs',
+  },
+}
+
+const BrandUserMigrationReferencesValidationTooManyJobsExampleExample = {
+  value: {
+    current_job_ids: ['V3-existing-example'],
+    description:
+      'Too many BrandMigrationUserReferencesValidationJob jobs are currently queued or running. Try again later.',
+    error: 'TooManyJobs',
+  },
+}
+
+const BrandUserMigrationValidationTooManyJobsResponse = {
+  description:
+    'Too many validation jobs are queued or running; the job class depends on the migration phase',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: {
+        default: BrandUserMigrationUsersValidationTooManyJobsExampleExample,
+        reconciling: BrandUserMigrationReferencesValidationTooManyJobsExampleExample,
+      },
+    },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({ description: 'Seconds to wait before retrying', param: { required: false } }),
+    'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+  }),
+}
+
+const UserMigrationEnqueueFailedExampleExample = {
+  value: {
+    description: 'An error occurred while enqueuing UserMigratorJob. Try again later.',
+    error: 'EnqueueFailed',
+  },
+}
+
+const UserMigrationEnqueueFailedResponse = {
+  description: 'User migration job enqueue failed; unexpected errors can have a different body',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: { default: UserMigrationEnqueueFailedExampleExample },
+    },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'Seconds to wait before retrying an EnqueueFailed response',
+        param: { required: false },
+        example: 60,
+      }),
+  }),
+}
+
+const UserMigrationUnavailableExampleExample = {
+  value: {
+    error: {
+      message:
+        "The user's interactions could not be checked because a service is temporarily unavailable. Try again in a moment.",
+      title: 'User interactions unavailable',
+    },
+  },
+}
+
+const UserMigrationInteractionLookupUnavailableResponse = {
+  description:
+    'User interactions could not be checked because a service is temporarily unavailable. Retry the request in a moment.',
+  content: {
+    'application/json': {
+      schema: z
+        .object({
+          error: z
+            .object({ message: z.string(), title: z.string() })
+            .openapi({ required: ['title', 'message'] }),
+        })
+        .openapi({ required: ['error'] }),
+      examples: { default: UserMigrationUnavailableExampleExample },
+    },
+  },
+}
+
+const UserMigrationTooManyJobsResponse = {
+  description: 'Too many user migration jobs are queued or running for the account',
+  content: {
+    'application/json': {
+      schema: BrandUserMigrationErrorResponseSchema,
+      examples: { default: UserMigrationTooManyJobsExampleExample },
+    },
+  },
+  headers: z.object({
+    'Retry-After': z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'Seconds to wait before retrying',
+        param: { required: false },
+        example: 60,
+      }),
+    'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+  }),
+}
 
 const ActivityIdParamsSchema = z
   .preprocess((val) => {
@@ -35821,6 +38513,19 @@ const BrandIdParamsSchema = z
       required: true,
       schema: { type: 'integer', format: 'int64' },
       example: 360002783572,
+    },
+  })
+
+const BrandUserMigrationIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      name: 'migration_id',
+      in: 'path',
+      description: 'ULID of the parent brand user migration',
+      required: true,
+      schema: { type: 'string' },
+      example: '01J8X4Q3Z9K7M2N5P8R6T0V1WY',
     },
   })
 
@@ -36873,6 +39578,47 @@ const LocaleIdParamsSchema = z
     },
   })
 
+const LookupRelationshipAutocompleteAssigneeIdFragmentParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'assignee_id',
+      in: 'query',
+      description:
+        'The id of the selected ticket assignee. Used to resolve the assignee in dynamic filters.\nFor use with `field_id` and `source`.\n',
+      schema: { type: 'integer', format: 'int64' },
+      example: 7334148660734,
+      required: false,
+    },
+  })
+
+const LookupRelationshipAutocompleteDynamicValuesFragmentParamsSchema = z
+  .record(z.string(), z.string())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'filter[dynamic_values]',
+      in: 'query',
+      description:
+        'Provided values to be used with [dynamic filters](/api-reference/ticketing/lookup_relationships/lookup_relationships/#using-dynamic-filters).\nFor use with `field_id` and `source`.\n',
+      style: 'deepObject',
+      explode: true,
+      schema: {
+        type: 'object',
+        additionalProperties: { type: 'string' },
+        example: { ticket_brand_id: '456', ticket_fields_123: '123' },
+      },
+      required: false,
+    },
+    example: { ticket_brand_id: '456', ticket_fields_123: '123' },
+  })
+
 const LookupRelationshipAutocompleteFieldIdFragmentParamsSchema = z
   .string()
   .exactOptional()
@@ -36883,6 +39629,46 @@ const LookupRelationshipAutocompleteFieldIdFragmentParamsSchema = z
       description:
         'The id of a lookup relationship field.  The type of field is determined\nby the `source` param\n',
       schema: { type: 'string' },
+      required: false,
+    },
+  })
+
+const LookupRelationshipAutocompleteOrganizationIdFragmentParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'organization_id',
+      in: 'query',
+      description:
+        'The id of the organization the requester belongs to. Used to resolve the organization in dynamic filters.\nFor use with `field_id` and `source`.\n',
+      schema: { type: 'integer', format: 'int64' },
+      example: 5633330889598,
+      required: false,
+    },
+  })
+
+const LookupRelationshipAutocompleteRequesterIdFragmentParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'requester_id',
+      in: 'query',
+      description:
+        'The id of the ticket requester. Used to resolve the requester in dynamic filters.\nFor use with `field_id` and `source`.\n',
+      schema: { type: 'integer', format: 'int64' },
+      example: 264817272,
       required: false,
     },
   })
@@ -36902,6 +39688,21 @@ const LookupRelationshipAutocompleteSourceFragmentParamsSchema = z
         ticket: { summary: 'A reference to a ticket', value: 'zen:ticket' },
         user: { summary: 'A reference to a user', value: 'zen:user' },
       },
+      required: false,
+    },
+  })
+
+const LookupRelationshipAutocompleteTicketIdFragmentParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'ticket_id',
+      in: 'query',
+      description:
+        'The id of the ticket being edited. For a ticket that is not yet saved, the id of the new ticket form.\nUsed to resolve ticket values in dynamic filters. For use with `field_id` and `source`.\n',
+      schema: { type: 'string' },
+      example: '1234',
       required: false,
     },
   })
@@ -40918,6 +43719,102 @@ const BrandUpdateRequestExampleExample = {
   },
 }
 
+const BrandUserMigrationBatchJobExampleExample = {
+  value: {
+    job_status: {
+      id: 'V3-batch-example',
+      job_type: 'Bulk Brand User Migration',
+      message: null,
+      progress: null,
+      results: null,
+      status: 'queued',
+      total: 2,
+      url: 'https://example.zendesk.com/api/v2/job_statuses/V3-batch-example.json',
+    },
+  },
+}
+
+const BrandUserMigrationBatchRequestExampleExample = { value: { user_ids: [101, 102] } }
+
+const BrandUserMigrationCompletedBatchJobExampleExample = {
+  description:
+    'The completed-message fallback is shown; a preexisting worker message takes precedence.',
+  value: {
+    job_status: {
+      id: 'V3-migrate-example',
+      job_type: 'Bulk Brand User Migration',
+      message: 'Completed at 2026-11-19 10:00:00 +0000',
+      progress: 3,
+      results: [
+        {
+          action: 'update',
+          brand_user_migration_id: '01J8X4Q3Z9K7M2N5P8R6T0V1WY',
+          id: 101,
+          migrated_user_id: 101,
+          status: 'completed',
+          success: true,
+        },
+        {
+          error: { code: 'migration_already_in_progress' },
+          id: 102,
+          status: 'already_in_flight',
+          success: false,
+        },
+        { error: { code: 'unexpected_error' }, id: 103, status: 'failed', success: false },
+      ],
+      status: 'completed',
+      total: 3,
+      url: 'https://example.zendesk.com/api/v2/job_statuses/V3-migrate-example.json',
+    },
+  },
+}
+
+const BrandUserMigrationCompletedPreviewJobExampleExample = {
+  summary:
+    'Completed preview job with selected-field user excerpts, including a missing-user placeholder',
+  description:
+    'The completed-message fallback is shown; a preexisting worker message takes precedence.',
+  value: {
+    job_status: {
+      id: 'V3-preview-example',
+      job_type: 'Bulk Brand User Migration Preview',
+      message: 'Completed at 2026-11-19 10:00:00 +0000',
+      progress: 3,
+      results: [
+        {
+          id: 101,
+          success: true,
+          user_migration: {
+            action: 'update',
+            description: 'Migrating this user will update their record to the target scope.',
+            reason: 'No matching user was found in the target scope.',
+            source_user: {
+              email: 'alex@example.com',
+              id: 101,
+              name: 'Alex Example',
+              role: 'end-user',
+            },
+          },
+        },
+        {
+          id: 102,
+          success: true,
+          user_migration: {
+            action: 'ignore',
+            description: 'Migrating this user will have no effect.',
+            reason: 'The user was not found or is deleted.',
+            source_user: { created_at: null, email: null, id: 102, name: null, updated_at: null },
+          },
+        },
+        { error: { code: 'preview_result_too_large' }, id: 103, success: false },
+      ],
+      status: 'completed',
+      total: 3,
+      url: 'https://example.zendesk.com/api/v2/job_statuses/V3-preview-example.json',
+    },
+  },
+}
+
 const BrandUserMigrationConflictExampleExample = {
   value: {
     description: 'an active migration already exists for this account',
@@ -40952,6 +43849,134 @@ const BrandUserMigrationExampleExample = {
   },
 }
 
+const BrandUserMigrationInconsistenciesExampleExample = {
+  value: {
+    inconsistencies: [
+      {
+        reference_brand_id: 360002783572,
+        reference_brand_user_separation: 'brand',
+        reference_id: 42,
+        reference_type: 'ticket_requester',
+        suggested_user_id: null,
+        user_id: 101,
+        user_separation: { scope: 'account' },
+      },
+      {
+        identity_type: 'email',
+        reference_id: 301,
+        reference_scope: { scope: 'account' },
+        reference_type: 'identity',
+        user_id: 102,
+        user_separation: { brand_id: 360002783572, scope: 'brand' },
+      },
+    ],
+    links: {
+      next: 'https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/inconsistent?page%5Bsize%5D=100&page%5Bafter%5D=example-after-cursor',
+      prev: 'https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/inconsistent?page%5Bsize%5D=100&page%5Bbefore%5D=example-before-cursor',
+    },
+    meta: {
+      after_cursor: 'example-after-cursor',
+      before_cursor: 'example-before-cursor',
+      has_more: false,
+    },
+  },
+}
+
+const BrandUserMigrationParameterErrorExampleExample = {
+  value: {
+    error: {
+      message:
+        'You passed an invalid value for the user_ids attribute. Invalid parameter: user_ids must have between 1 and 100 elements from api/v2/brands/user_migrations/perform_many',
+      title: 'Invalid attribute',
+    },
+  },
+}
+
+const BrandUserMigrationPreviewExampleExample = {
+  summary: 'Offboarding Update preview with a selected-field user excerpt',
+  value: {
+    user_migration: {
+      action: 'update',
+      description: 'Migrating this user will update their record to the target scope.',
+      reason: 'No matching user was found in the target scope.',
+      source_user: {
+        created_at: '2026-11-01T10:00:00Z',
+        default_group_id: null,
+        email: null,
+        id: 101,
+        last_login_at: null,
+        name: 'Alex Example',
+        organization_id: null,
+        phone: '+12025550101',
+        photo: null,
+        role: 'end-user',
+        signature: null,
+        updated_at: '2026-11-19T10:00:00Z',
+      },
+    },
+  },
+}
+
+const BrandUserMigrationPreviewJobExampleExample = {
+  value: {
+    job_status: {
+      id: 'V3-preview-example',
+      job_type: 'Bulk Brand User Migration Preview',
+      message: null,
+      progress: null,
+      results: null,
+      status: 'queued',
+      total: 2,
+      url: 'https://example.zendesk.com/api/v2/job_statuses/V3-preview-example.json',
+    },
+  },
+}
+
+const BrandUserMigrationQueuedResultExampleExample = {
+  summary: 'Normal asynchronous acceptance with a selected-field user excerpt',
+  value: {
+    brand_user_migration: {
+      id: '01J8X4Q3Z9K7M2N5P8R6T0V1WZ',
+      job_status: {
+        id: 'V3-user-migration-example',
+        job_type: 'Brand User Migration',
+        message: null,
+        progress: null,
+        results: null,
+        status: 'queued',
+        total: null,
+        url: 'https://example.zendesk.com/api/v2/job_statuses/V3-user-migration-example.json',
+      },
+      migration_action: 'merge',
+      migration_id: '01J8X4Q3Z9K7M2N5P8R6T0V1WY',
+      source_user: { email: 'alex@example.com', id: 101, name: 'Alex Example', role: 'end-user' },
+      status: 'in_progress',
+    },
+  },
+}
+
+const BrandUserMigrationRecordInvalidExampleExample = {
+  value: {
+    description: 'Record validation errors',
+    details: { base: [{ description: 'The user could not be updated' }] },
+    error: 'RecordInvalid',
+  },
+}
+
+const BrandUserMigrationResultExampleExample = {
+  summary: 'Completed attempt with selected-field user excerpts',
+  value: {
+    brand_user_migration: {
+      id: '01J8X4Q3Z9K7M2N5P8R6T0V1WZ',
+      migrated_user: { email: 'alex@example.com', id: 101, name: 'Alex Example', role: 'end-user' },
+      migration_action: 'update',
+      migration_id: '01J8X4Q3Z9K7M2N5P8R6T0V1WY',
+      source_user: { email: 'alex@example.com', id: 101, name: 'Alex Example', role: 'end-user' },
+      status: 'completed',
+    },
+  },
+}
+
 const BrandUserMigrationUnprocessableEntityExampleExample = {
   value: {
     description: 'Record validation errors',
@@ -40962,6 +43987,64 @@ const BrandUserMigrationUnprocessableEntityExampleExample = {
       ],
     },
     error: 'RecordInvalid',
+  },
+}
+
+const BrandUserMigrationUserStatusExampleExample = {
+  value: {
+    user_migration: {
+      migrated_user: { id: 201 },
+      migration_action: 'merge',
+      status: 'completed',
+      user_id: 101,
+    },
+  },
+}
+
+const BrandUserMigrationUsersExampleExample = {
+  value: {
+    links: {
+      next: 'https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users?status=all&page%5Bsize%5D=100&page%5Bafter%5D=example-after-cursor',
+      prev: 'https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users?status=all&page%5Bsize%5D=100&page%5Bbefore%5D=example-before-cursor',
+    },
+    meta: {
+      after_cursor: 'example-after-cursor',
+      before_cursor: 'example-before-cursor',
+      has_more: false,
+    },
+    remaining_users: [
+      { status: 'not_started', user_id: 101 },
+      {
+        matching_users: [{ id: 201 }, { id: 202 }],
+        migration_id: '01J8X4Q3Z9K7M2N5P8R6T0V1WY',
+        status: 'conflicted',
+        status_info: 'multiple_target_matches',
+        user_id: 102,
+      },
+    ],
+  },
+}
+
+const BrandUserMigrationValidationConflictExampleExample = {
+  value: {
+    description:
+      'A validation is already queued or running for this migration. Try again after it finishes.',
+    error: 'ValidationAlreadyActive',
+  },
+}
+
+const BrandUserMigrationValidationJobExampleExample = {
+  value: {
+    job_status: {
+      id: 'V3-validation-example',
+      job_type: 'Brand Migration Users Validation',
+      message: null,
+      progress: null,
+      results: null,
+      status: 'queued',
+      total: null,
+      url: 'https://example.zendesk.com/api/v2/job_statuses/V3-validation-example.json',
+    },
   },
 }
 
@@ -41275,6 +44358,10 @@ const CreateMacroResponseExampleExample = {
       title: 'Roger Wilco',
     },
   },
+}
+
+const CreateManyOrganizationsRequestExampleExample = {
+  value: { organizations: [{ name: 'Org1' }, { name: 'Org2' }] },
 }
 
 const CreateOrUpdateOrganizationRequestExampleExample = {
@@ -50695,6 +53782,59 @@ const UpdateUserResponseExampleExample = {
   value: { user: { id: 9873843, name: 'Roger Wilco II' } },
 }
 
+const UpdateUserSeparationRequestExampleExample = {
+  value: { user: { separation: { brand_id: 1001, scope: 'brand' } } },
+}
+
+const UpdateUserSeparationResponseExampleExample = {
+  value: {
+    user: {
+      email: 'alex@example.com',
+      id: 101,
+      name: 'Alex Example',
+      separation: { brand_id: 1001, scope: 'brand' },
+    },
+  },
+}
+
+const UserCloneRequestExampleExample = {
+  value: { user: { separation: { brand_id: 1001, scope: 'brand' } } },
+}
+
+const UserCloneResponseExampleExample = {
+  summary: 'Normal Clone acceptance with a selected-field user excerpt',
+  value: {
+    brand_user_migration: {
+      id: '01J8X4Q3Z9K7M2N5P8R6T0V1WY',
+      job_status: {
+        id: 'V3-clone-example',
+        job_type: 'Brand User Migration',
+        message: null,
+        progress: null,
+        results: null,
+        status: 'queued',
+        total: null,
+        url: 'https://example.zendesk.com/api/v2/job_statuses/V3-clone-example.json',
+      },
+      migration_action: 'clone',
+      migration_id: null,
+      source_user: {
+        created_at: '2026-11-01T10:00:00Z',
+        default_group_id: null,
+        email: 'alex@example.com',
+        id: 101,
+        last_login_at: null,
+        name: 'Alex Example',
+        organization_id: null,
+        photo: null,
+        signature: null,
+        updated_at: '2026-11-19T10:00:00Z',
+      },
+      status: 'in_progress',
+    },
+  },
+}
+
 const UserCountResponseExampleExample = {
   value: { count: { refreshed_at: '2020-04-06T02:18:17Z', value: 102 } },
 }
@@ -50926,6 +54066,82 @@ const UserIdentityUpdateResponseExampleExample = {
   },
 }
 
+const UserMigrationEligibilityResponseExampleExample = {
+  value: { clone: true, merge: false, move_references: false, update: true },
+}
+
+const UserMigrationForbiddenExampleExample = {
+  value: {
+    error: {
+      message:
+        'You do not have access to this page. Please contact the account owner of this help desk for further help.',
+      title: 'Forbidden',
+    },
+  },
+}
+
+const UserMigrationInProgressExampleExample = {
+  value: {
+    error: {
+      message: 'A migration for this user is already in progress. Try again later.',
+      title: 'Migration in progress',
+    },
+  },
+}
+
+const UserMigrationInactiveExampleExample = {
+  value: {
+    error: {
+      message: 'The migration is not active or the migration ID is invalid.',
+      title: 'Inactive migration',
+    },
+  },
+}
+
+const UserMigrationNotFoundExampleExample = {
+  value: { description: 'Not found', error: 'RecordNotFound' },
+}
+
+const UserMigrationOAuthForbiddenExampleExample = {
+  value: { description: 'You are missing the following required scopes: read', error: 'Forbidden' },
+}
+
+const UserMigrationUnauthorizedExampleExample = {
+  value: {
+    error: {
+      message: 'You must supply credentials to complete this request',
+      title: 'Unauthorized',
+    },
+  },
+}
+
+const UserMoveReferencesRequestExampleExample = {
+  value: { brand: { id: 1001 }, user: { id: 202 } },
+}
+
+const UserMoveReferencesResponseExampleExample = {
+  summary: 'Normal reference-move acceptance with a selected-field user excerpt',
+  value: {
+    brand_user_migration: {
+      id: '01J8X4Q7H2F5D8C6B9A4E3R1TY',
+      job_status: {
+        id: 'V3-move-references-example',
+        job_type: 'Brand User Migration',
+        message: null,
+        progress: null,
+        results: null,
+        status: 'queued',
+        total: null,
+        url: 'https://example.zendesk.com/api/v2/job_statuses/V3-move-references-example.json',
+      },
+      migration_action: 'move_references',
+      migration_id: null,
+      source_user: { email: 'alex@example.com', id: 101, name: 'Alex Example' },
+      status: 'in_progress',
+    },
+  },
+}
+
 const UserOrganizationMembershipCreateRequestExampleExample = {
   value: { organization_membership: { organization_id: 88 } },
 }
@@ -51131,6 +54347,19 @@ const ViewCountsResponseExampleExample = {
   },
 }
 
+const ViewCreateRequestExampleExample = {
+  value: {
+    view: {
+      all: [
+        { field: 'status', operator: 'is', value: 'open' },
+        { field: 'priority', operator: 'less_than', value: 'high' },
+      ],
+      any: [{ field: 'current_tags', operator: 'includes', value: 'hello' }],
+      title: 'Roger Wilco',
+    },
+  },
+}
+
 const ViewCreateResponseExampleExample = {
   value: {
     view: {
@@ -51171,6 +54400,10 @@ const ViewListTicketsResponseEXampleExample = {
   },
 }
 
+const ViewPreviewCountRequestExampleExample = {
+  value: { view: { all: [{ field: 'status', operator: 'is', value: 'open' }] } },
+}
+
 const ViewPreviewRequestExampleExample = {
   value: {
     view: {
@@ -51201,6 +54434,8 @@ const ViewResponseExampleExample = {
     },
   },
 }
+
+const ViewUpdateRequestExampleExample = { value: { view: { title: 'Roger Wilco II' } } }
 
 const ViewUpdateResponseExampleExample = {
   value: {
@@ -55189,6 +58424,605 @@ export const getApiV2BrandsBrandIdUserMigrationsMigrationIdRoute = createRoute({
   security: [{ oauth2: ['brands:read'] }],
 })
 
+export const getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/brands/{brand_id}/user_migrations/{migration_id}/users',
+  tags: ['Brand User Migrations', 'Brands'],
+  summary: 'List Brand User Migration Users',
+  description:
+    'Lists users for an `in_progress` migration, ordered by user ID. The default\n`not_started` filter lists active end users in the source scope without an\nattempt for this migration. Attempted statuses include users that have since\nmoved scope or become inactive. Users ignored for no brand interaction are\nnot listed, including with `status=all`.\n\nFor account-to-brand migrations, the initial list uses recorded brand\ninteractions, without confirming them in Search. A migration attempt confirms\ninteraction; users without it are recorded as ignored and drop off the list.\nBrand-to-account migrations list source users assigned to the brand.\n\nEach entry has `user_id` and `status`. Attempted entries also include\n`migration_id`, and `migration_action` when recorded. Failed entries include\n`status_info`, as do conflicted entries when a reason was recorded; conflicted\nentries also include `matching_users`.\n\n#### Pagination\n\n* Cursor pagination only; default and maximum page size is 100.\n* Use `page[size]`, and either `page[after]` or `page[before]`, not both cursors.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand and brand user migration enabled for the account. Onboarding into an inactive brand is not allowed;\noffboarding from one is allowed.\n',
+  operationId: 'ListBrandUserMigrationUsers',
+  request: {
+    params: z.object({
+      brand_id: BrandIdParamsSchema,
+      migration_id: BrandUserMigrationIdParamsSchema,
+    }),
+    query: z
+      .looseObject({})
+      .transform((val) => {
+        const rest: [string, unknown][] = []
+        const groups = new Map<string, Record<string, unknown>>()
+        const group = (name: string) => {
+          const found = groups.get(name)
+          if (found !== undefined) return found
+          const made: Record<string, unknown> = Object.create(null)
+          groups.set(name, made)
+          return made
+        }
+        const isGroup = (item: unknown): item is Record<string, unknown> =>
+          typeof item === 'object' && item !== null && !Array.isArray(item)
+        const lists = new WeakSet<object>()
+        const isIndex = (part: string | undefined) => part !== undefined && /^\d*$/.test(part)
+        const child = (target: Record<string, unknown>, key: string, asList: boolean) => {
+          const held = target[key]
+          if (isGroup(held)) return held
+          const made: Record<string, unknown> = Object.create(null)
+          if (asList) lists.add(made)
+          target[key] = made
+          return made
+        }
+        const set = (
+          root: Record<string, unknown>,
+          path: readonly string[],
+          item: unknown,
+        ): void => {
+          const work: [Record<string, unknown>, number, unknown, boolean][] = [
+            [root, 0, item, false],
+          ]
+          for (let job = work.pop(); job !== undefined; job = work.pop()) {
+            const [target, at, value, split] = job
+            const head = path[at]
+            if (head === undefined) continue
+            const next = path[at + 1]
+            if (head === '') {
+              if (!split && Array.isArray(value)) {
+                for (let i = value.length - 1; i >= 0; i -= 1)
+                  work.push([target, at, value[i], true])
+                continue
+              }
+              const size = Object.keys(target).length
+              if (next === undefined) {
+                target[String(size)] = value
+                continue
+              }
+              const free =
+                next === ''
+                  ? -1
+                  : Object.values(target).findIndex((held) => isGroup(held) && !(next in held))
+              work.push([
+                child(target, String(free < 0 ? size : free), isIndex(next)),
+                at + 1,
+                value,
+                false,
+              ])
+              continue
+            }
+            if (next === undefined) {
+              target[head] = value
+              continue
+            }
+            work.push([child(target, head, isIndex(next)), at + 1, value, false])
+          }
+        }
+        const settle = (root: unknown): unknown => {
+          if (!isGroup(root)) return root
+          const found: [Record<string, unknown>, string, Record<string, unknown>][] = []
+          const queue: Record<string, unknown>[] = [root]
+          for (const node of queue) {
+            for (const [key, inner] of Object.entries(node)) {
+              if (isGroup(inner)) {
+                found.push([node, key, inner])
+                queue.push(inner)
+              }
+            }
+          }
+          const finish = (group: Record<string, unknown>): unknown =>
+            lists.has(group)
+              ? Object.entries(group)
+                  .sort((a, b) => Number(a[0]) - Number(b[0]))
+                  .map(([, inner]) => inner)
+              : Object.assign(Object.create(null), group)
+          for (const [parent, key, group] of found.reverse()) {
+            parent[key] = finish(group)
+          }
+          return finish(root)
+        }
+        const deep: string[] = ['page']
+        for (const [key, item] of Object.entries(val)) {
+          const match = /^([^\[\]]+)((?:\[[^\[\]]*\])+)$/.exec(key)
+          const name = match?.[1]
+          const path = match?.[2]
+          if (name !== undefined && path !== undefined && deep.includes(name)) {
+            const parts = path.slice(1, -1).split('][')
+            set(group(name), parts, item)
+            continue
+          }
+          rest.push([key, item])
+        }
+        return Object.fromEntries([
+          ...rest,
+          ...[...groups].map(([name, held]) => [name, settle(held)] as const),
+        ])
+      })
+      .pipe(
+        z.object({
+          page: CursorPaginationPageParamsSchema,
+          status: z
+            .enum(['not_started', 'in_progress', 'failed', 'conflicted', 'completed', 'all'])
+            .default('not_started')
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'status',
+                in: 'query',
+                description:
+                  'User migration status to list; all includes every listed status, not ignored users',
+                schema: {
+                  type: 'string',
+                  enum: ['not_started', 'in_progress', 'failed', 'conflicted', 'completed', 'all'],
+                  default: 'not_started',
+                },
+                required: false,
+              },
+            }),
+        }),
+      ),
+  },
+  responses: {
+    200: {
+      description: 'Cursor-paginated user migration entries',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationUsersResponseSchema,
+          examples: { default: BrandUserMigrationUsersExampleExample },
+        },
+      },
+    },
+    422: {
+      description: 'Migration is not in_progress, or onboarding targets an inactive brand',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: UserMigrationInactiveExampleExample },
+        },
+      },
+    },
+  },
+  security: [{ oauth2: ['users:read'] }, { oauth2: ['read'] }],
+})
+
+export const getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/{user_id}',
+  tags: ['Brand User Migrations', 'Brands'],
+  summary: 'Show Brand User Migration User',
+  description:
+    "Returns where one user stands in the migration. Read-only; no records are\nchanged.\n\n| status             | Meaning\n| ------------------ | -------\n| `not_started`      | An active end user in the source scope, with no attempt yet, while the migration is `in_progress`\n| `in_progress`      | An attempt is running\n| `completed`        | Migrated\n| `failed`           | The attempt failed; retryable while the source user is active\n| `conflicted`       | No single target-scope match could be chosen\n| `ignored`          | The attempt found nothing to migrate\n| `not_in_migration` | No attempt, and not a user the migration will attempt\n\n`migration_action` is present for `in_progress`, `completed`, and `failed`.\n`migrated_user` (its `id` only) is present for `completed`. `status_info` is\npresent for `failed`, and for `conflicted` and `ignored` when a reason was\nrecorded; `matching_users` is present for `conflicted`.\n\nAttempted users are read from the migration's own records, so a user that\nhas since moved scope, been deactivated, or been merged away still answers;\na merged user reports `completed` with the winner as `migrated_user`.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand and brand user migration enabled for the account.\nUnlike the preview and migrate endpoints, this answers for a migration that\nis no longer `in_progress`, and for an inactive brand.\n",
+  operationId: 'ShowBrandUserMigrationUser',
+  request: {
+    params: z.object({
+      brand_id: BrandIdParamsSchema,
+      migration_id: BrandUserMigrationIdParamsSchema,
+      user_id: UserIdParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: "The user's status in the migration",
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationUserStatusResponseSchema,
+          examples: { default: BrandUserMigrationUserStatusExampleExample },
+        },
+      },
+    },
+    404: {
+      description: 'The brand, migration, or user was not found in the account',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ description: z.string().exactOptional(), error: z.string() })
+            .openapi({ required: ['error'] }),
+          examples: { default: UserMigrationNotFoundExampleExample },
+        },
+      },
+    },
+  },
+  security: [{ oauth2: ['users:read'] }, { oauth2: ['read'] }],
+})
+
+export const getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/{user_id}/migrate',
+  tags: ['Brand User Migrations', 'Brands'],
+  summary: 'Preview Brand User Migration',
+  description:
+    'Returns a read-only preview of the migration action for the source user.\nNo request body is required and no records are changed. The decision is\n`ignore`, `update`, `clone`, `merge`, `move_references`, or `conflict`.\nIgnore and conflict decisions are successful previews, not HTTP errors.\nExecution may differ if the underlying data changes after the preview.\n`source_user` uses the standard [User JSON format](/api-reference/ticketing/users/users/#json-format).\nResponse examples below show selected user fields, not the complete user object.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand, brand user migration enabled, and an `in_progress`\nmigration. Onboarding into an inactive brand is not allowed;\noffboarding from one is allowed.\n',
+  operationId: 'PreviewBrandUserMigration',
+  request: {
+    params: z.object({
+      brand_id: BrandIdParamsSchema,
+      migration_id: BrandUserMigrationIdParamsSchema,
+      user_id: UserIdParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Read-only migration decision',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationPreviewResponseSchema,
+          examples: { default: BrandUserMigrationPreviewExampleExample },
+        },
+      },
+    },
+    422: {
+      description: 'Migration is not in_progress, or onboarding targets an inactive brand',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: UserMigrationInactiveExampleExample },
+        },
+      },
+    },
+    503: UserMigrationInteractionLookupUnavailableResponse,
+  },
+  security: [{ oauth2: ['users:read'] }, { oauth2: ['read'] }],
+})
+
+export const postApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/{user_id}/migrate',
+  tags: ['Brand User Migrations', 'Brands'],
+  summary: 'Migrate Brand User',
+  description:
+    "Migrates the source user using the server-selected action. No request body\nis required. An `update` runs synchronously and returns a completed per-user\nmigration with `migrated_user`. A `clone`, `merge`, or `move_references` runs\nasynchronously and returns `job_status` instead of `migrated_user`, normally\nwith an `in_progress` row. The row is reloaded after enqueue, so a fast worker\ncan already have advanced its status or changed its action before the response.\nProvisional brand-run heavy decisions are durably finalized when work starts;\nretries execute the saved final outcome. A final ignore/conflict, or a failed\nreselected Update, can leave a null recorded action. Use the completed job\nresult for the final outcome, not the submission snapshot.\n`source_user` and, when returned, `migrated_user` use the standard\n[User JSON format](/api-reference/ticketing/users/users/#json-format).\nResponse examples below show selected user fields, not complete user objects.\n\nPoll `GET /api/v2/job_statuses/{id}` using the job ID or URL. The completed\njob's `results` is a single object, not an array. It has source user `id`,\n`success`, `status`, and optional `action`, `brand_user_migration_id`,\n`migrated_user_id`, or `error` containing a stable `code`.\n\nA completed attempt is immutable and returned as-is on retry while the source\nuser is still active. A merged, now inactive source user returns 404.\nConflicted, failed, and no-brand-interaction ignored outcomes are persisted\nand may be retried using the same attempt while the source user is active.\nIn-flight attempts return 409. Ignore and conflict decisions return 422 with\nthe preview response shape. Other rejections return an error response.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand, brand user migration enabled, and an `in_progress`\nmigration. Onboarding into an inactive brand is not allowed;\noffboarding from one is allowed.\n",
+  operationId: 'MigrateBrandUser',
+  request: {
+    params: z.object({
+      brand_id: BrandIdParamsSchema,
+      migration_id: BrandUserMigrationIdParamsSchema,
+      user_id: UserIdParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description:
+        'Completed synchronous attempt or asynchronous acceptance with a current row snapshot',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationResultResponseSchema,
+          examples: {
+            default: BrandUserMigrationResultExampleExample,
+            queued: BrandUserMigrationQueuedResultExampleExample,
+          },
+        },
+      },
+      headers: z.object({
+        'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+      }),
+    },
+    409: {
+      description: 'Another migration attempt for this user is in progress',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: UserMigrationInProgressExampleExample },
+        },
+      },
+    },
+    422: {
+      description:
+        'Ignore or conflict decision (returns the preview response shape), rejected\naction, migration not in_progress, or onboarding into an inactive brand.\nValidation failures can also return `error: RecordInvalid`, with\n`description` and `details` fields. A failure response does not include\nthe brand_user_migration resource.\n',
+      content: {
+        'application/json': {
+          schema: z.union([
+            BrandUserMigrationPreviewResponseSchema,
+            BrandUserMigrationErrorResponseSchema,
+          ]),
+          examples: { default: BrandUserMigrationRecordInvalidExampleExample },
+        },
+      },
+    },
+    429: UserMigrationTooManyJobsResponse,
+    503: UserMigrationInteractionLookupUnavailableResponse,
+  },
+  security: [{ oauth2: ['users:write'] }, { oauth2: ['write'] }],
+})
+
+export const getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/inconsistent',
+  tags: ['Brand User Migrations', 'Brands'],
+  summary: 'List Migration Inconsistencies',
+  description:
+    'Returns persisted migration validation findings, ordered by finding ID.\nA reference is a ticket requester, ticket collaborator, or identity.\n`reference_id` is the ticket API ID or identity ID, respectively.\n\nUser and identity separation scopes are stored with each finding. Ticket\nbrand separation reflects the current brand setting and may be null if the\nbrand cannot be resolved. Ticket references include a nullable stored\n`suggested_user_id`; identity references instead include `reference_scope`\nand a nullable public `identity_type`.\n\nThis endpoint does not start validation or require an `in_progress` migration.\nResults may be partial while detection runs or capped by the detector. An\nempty page does not prove validation succeeded. Restart pagination after\nrequesting validation again. The same reference ID can occur in multiple\nfindings.\n\n#### Pagination\n\n* Cursor pagination only; default and maximum page size is 100.\n* Use `page[size]`, and either `page[after]` or `page[before]`, not both cursors.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand and brand user migration enabled for the account. Stored findings remain readable for reconciling,\ncompleted, and aborted migrations.\n',
+  operationId: 'ListBrandUserMigrationInconsistencies',
+  request: {
+    params: z.object({
+      brand_id: BrandIdParamsSchema,
+      migration_id: BrandUserMigrationIdParamsSchema,
+    }),
+    query: z
+      .looseObject({})
+      .transform((val) => {
+        const rest: [string, unknown][] = []
+        const groups = new Map<string, Record<string, unknown>>()
+        const group = (name: string) => {
+          const found = groups.get(name)
+          if (found !== undefined) return found
+          const made: Record<string, unknown> = Object.create(null)
+          groups.set(name, made)
+          return made
+        }
+        const isGroup = (item: unknown): item is Record<string, unknown> =>
+          typeof item === 'object' && item !== null && !Array.isArray(item)
+        const lists = new WeakSet<object>()
+        const isIndex = (part: string | undefined) => part !== undefined && /^\d*$/.test(part)
+        const child = (target: Record<string, unknown>, key: string, asList: boolean) => {
+          const held = target[key]
+          if (isGroup(held)) return held
+          const made: Record<string, unknown> = Object.create(null)
+          if (asList) lists.add(made)
+          target[key] = made
+          return made
+        }
+        const set = (
+          root: Record<string, unknown>,
+          path: readonly string[],
+          item: unknown,
+        ): void => {
+          const work: [Record<string, unknown>, number, unknown, boolean][] = [
+            [root, 0, item, false],
+          ]
+          for (let job = work.pop(); job !== undefined; job = work.pop()) {
+            const [target, at, value, split] = job
+            const head = path[at]
+            if (head === undefined) continue
+            const next = path[at + 1]
+            if (head === '') {
+              if (!split && Array.isArray(value)) {
+                for (let i = value.length - 1; i >= 0; i -= 1)
+                  work.push([target, at, value[i], true])
+                continue
+              }
+              const size = Object.keys(target).length
+              if (next === undefined) {
+                target[String(size)] = value
+                continue
+              }
+              const free =
+                next === ''
+                  ? -1
+                  : Object.values(target).findIndex((held) => isGroup(held) && !(next in held))
+              work.push([
+                child(target, String(free < 0 ? size : free), isIndex(next)),
+                at + 1,
+                value,
+                false,
+              ])
+              continue
+            }
+            if (next === undefined) {
+              target[head] = value
+              continue
+            }
+            work.push([child(target, head, isIndex(next)), at + 1, value, false])
+          }
+        }
+        const settle = (root: unknown): unknown => {
+          if (!isGroup(root)) return root
+          const found: [Record<string, unknown>, string, Record<string, unknown>][] = []
+          const queue: Record<string, unknown>[] = [root]
+          for (const node of queue) {
+            for (const [key, inner] of Object.entries(node)) {
+              if (isGroup(inner)) {
+                found.push([node, key, inner])
+                queue.push(inner)
+              }
+            }
+          }
+          const finish = (group: Record<string, unknown>): unknown =>
+            lists.has(group)
+              ? Object.entries(group)
+                  .sort((a, b) => Number(a[0]) - Number(b[0]))
+                  .map(([, inner]) => inner)
+              : Object.assign(Object.create(null), group)
+          for (const [parent, key, group] of found.reverse()) {
+            parent[key] = finish(group)
+          }
+          return finish(root)
+        }
+        const deep: string[] = ['page']
+        for (const [key, item] of Object.entries(val)) {
+          const match = /^([^\[\]]+)((?:\[[^\[\]]*\])+)$/.exec(key)
+          const name = match?.[1]
+          const path = match?.[2]
+          if (name !== undefined && path !== undefined && deep.includes(name)) {
+            const parts = path.slice(1, -1).split('][')
+            set(group(name), parts, item)
+            continue
+          }
+          rest.push([key, item])
+        }
+        return Object.fromEntries([
+          ...rest,
+          ...[...groups].map(([name, held]) => [name, settle(held)] as const),
+        ])
+      })
+      .pipe(z.object({ page: CursorPaginationPageParamsSchema })),
+  },
+  responses: {
+    200: {
+      description: 'Cursor-paginated persisted findings',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationInconsistenciesResponseSchema,
+          examples: { default: BrandUserMigrationInconsistenciesExampleExample },
+        },
+      },
+    },
+  },
+  security: [{ oauth2: ['users:read'] }, { oauth2: ['read'] }],
+})
+
+export const postApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateManyRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/migrate_many',
+  tags: ['Brand User Migrations', 'Brands'],
+  summary: 'Migrate Many Brand Users',
+  description:
+    'Enqueues migration for 1 to 100 source user IDs and returns a job status.\nThe batch waits for any per-user background jobs before recording final\noutcomes. Poll `GET /api/v2/job_statuses/{id}` using the returned ID or URL.\nAn accepted batch does not mean every user migrated successfully.\n\nEach entry in the completed job\'s `results` array has source user `id`,\n`success`, and `status`: `completed`, `conflicted`, `ignored`,\n`already_in_flight`, or `failed`. Entries may also have `action`,\n`brand_user_migration_id`, and `migrated_user_id` when available. Unsuccessful\nentries have an `error` object containing a stable `code`.\n\nExample completed polling response (excerpt, not the initial submission\nresponse; other job-status fields are omitted). A completed job can contain\nan unsuccessful migration outcome:\n\n```json\n{\n  "job_status": {\n    "status": "completed",\n    "results": [\n      {\n        "id": 102,\n        "success": false,\n        "status": "already_in_flight",\n        "error": { "code": "migration_already_in_progress" }\n      }\n    ]\n  }\n}\n```\n\nThe response uses the standard Job Status API. OAuth polling requires a\ntoken with the global `read` scope in addition to the scope needed to submit\nthis request.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand, brand user migration enabled, and an `in_progress` migration. Onboarding into an inactive brand is not allowed;\noffboarding from one is allowed. Returns 403 when bulk migration is disabled.\n',
+  operationId: 'MigrateManyBrandUsers',
+  request: {
+    params: z.object({
+      brand_id: BrandIdParamsSchema,
+      migration_id: BrandUserMigrationIdParamsSchema,
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationBatchRequestSchema,
+          examples: { default: BrandUserMigrationBatchRequestExampleExample },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Migration job queued; poll its URL for per-user outcomes',
+      content: {
+        'application/json': {
+          schema: UserMigrationJobStatusResponseSchema,
+          examples: { default: BrandUserMigrationBatchJobExampleExample },
+        },
+      },
+      headers: z.object({
+        'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+      }),
+    },
+    422: {
+      description:
+        'Duplicate coerced user IDs, migration not in_progress, or onboarding into an inactive brand; nothing is enqueued',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: UserMigrationInactiveExampleExample },
+        },
+      },
+    },
+    429: BrandUserMigrationTooManyJobsResponse,
+  },
+  security: [{ oauth2: ['users:write'] }, { oauth2: ['write'] }],
+})
+
+export const postApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewManyRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/preview_many',
+  tags: ['Brand User Migrations', 'Brands'],
+  summary: 'Preview Many Brand User Migrations',
+  description:
+    'Enqueues read-only migration previews for 1 to 100 source user IDs. No users\nor migration attempt records are changed. Poll `GET /api/v2/job_statuses/{id}`\nusing the returned ID or URL. Results reflect data when each item is processed.\nUnlike the single-user preview endpoint, a missing or foreign-account user\nproduces a successful `ignore` preview with a placeholder source user\ncontaining the requested ID, without exposing another account\'s user data.\nSource users use the standard [User JSON format](/api-reference/ticketing/users/users/#json-format);\nthe polling example below shows selected fields, not complete user objects.\n\nEach entry in the completed job\'s `results` array has source user `id` and\n`success`. Successful entries have `user_migration`, with the same payload as\nPreview Brand User Migration. Ignore and conflict are successful preview\ndecisions. Processing failures instead have `error` containing a stable\n`code`. A serialized per-user result larger than 100 KiB returns\n`success: false` and error code `preview_result_too_large`, rather than a\npartial preview.\n\nExample completed polling response (excerpt, not the initial submission\nresponse; other job-status and User fields are omitted). An ignore decision is a\nsuccessful preview, while a processing failure is not:\n\n```json\n{\n  "job_status": {\n    "status": "completed",\n    "results": [\n      {\n        "id": 101,\n        "success": true,\n        "user_migration": {\n          "action": "ignore",\n          "description": "Migrating this user will have no effect.",\n          "reason": "The user has not interacted with the target brand.",\n          "source_user": { "id": 101, "name": "Alex Example", "email": "alex@example.com" }\n        }\n      },\n      { "id": 102, "success": false, "error": { "code": "preview_result_too_large" } }\n    ]\n  }\n}\n```\n\nOAuth requires the global `read` scope for both submission and polling;\n`users:read` alone is not sufficient. Account agents can retrieve job statuses\nand preview results through the standard job status API, even though only\nadmins can submit this request.\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires multibrand, brand user migration enabled, and an `in_progress` migration. Onboarding into an inactive brand is not allowed;\noffboarding from one is allowed. Returns 403 when bulk preview is disabled.\n',
+  operationId: 'PreviewManyBrandUserMigrations',
+  request: {
+    params: z.object({
+      brand_id: BrandIdParamsSchema,
+      migration_id: BrandUserMigrationIdParamsSchema,
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationBatchRequestSchema,
+          examples: { default: BrandUserMigrationBatchRequestExampleExample },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Preview job queued; poll its URL for per-user results',
+      content: {
+        'application/json': {
+          schema: UserMigrationJobStatusResponseSchema,
+          examples: { default: BrandUserMigrationPreviewJobExampleExample },
+        },
+      },
+      headers: z.object({
+        'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+      }),
+    },
+    422: {
+      description:
+        'Duplicate coerced user IDs, migration not in_progress, or onboarding into an inactive brand; nothing is enqueued',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: UserMigrationInactiveExampleExample },
+        },
+      },
+    },
+    429: BrandUserMigrationPreviewTooManyJobsResponse,
+  },
+  security: [{ oauth2: ['read'] }],
+})
+
+export const postApiV2BrandsBrandIdUserMigrationsMigrationIdValidationsRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/brands/{brand_id}/user_migrations/{migration_id}/validations',
+  tags: ['Brand User Migrations', 'Brands'],
+  summary: 'Validate Brand User Migration',
+  description:
+    'Enqueues user validation for an `in_progress` migration or user references\nvalidation for a `reconciling` migration. Submission itself does not change\nthe migration status, but the background jobs can advance it.\nNo request body is required. Poll `GET /api/v2/job_statuses/{id}` using the\nreturned job ID or URL.\n\nSuccessful user validation moves the migration to `reconciling` and attempts\nto queue reference validation. If `results.next_job_id` is non-null, poll\nthat job too. Scheduling can fail even after user validation succeeds: if\nno reference-validation job is queued or running, retry this endpoint while\nthe migration is `reconciling`.\n\nResults contain the parent migration `id`, `success`, `status`, and nullable\n`next_job_id`. User validation reports `users_migrations_complete`,\n`users_migrations_incomplete`, or `invalid_migration_status`. Reference\nvalidation reports `inconsistencies_detected`, `no_inconsistencies_detected`,\n`job_disabled`, or `invalid_migration_status`, and includes\n`inconsistencies_count` when findings were evaluated.\n\nReference validation completes the migration when no stored findings remain;\notherwise it stays `reconciling`. Validation coverage depends on the checks\navailable for your account: success alone does not guarantee a new or\nexhaustive scan. `job_disabled` means the job did not validate or complete\nthe migration. Inspect the result and current migration status, not just\nwhether the job completed. Findings can be read with List Migration Inconsistencies.\n\nFor example, polling a completed user-validation job can return the following\nexcerpt. The migration is now `reconciling`; poll `next_job_id` for the next phase.\nOther job-status fields are omitted:\n\n```json\n{\n  "job_status": {\n    "status": "completed",\n    "results": {\n      "id": "01J8X4Q3Z9K7M2N5P8R6T0V1WY",\n      "success": true,\n      "status": "users_migrations_complete",\n      "next_job_id": "V3-references-example"\n    }\n  }\n}\n```\n\n#### Allowed For\n\n* Admins\n\n#### Availability\n\nRequires brand user migration enabled for the account.\nReturns 404 when brand user migration is disabled.\n',
+  operationId: 'ValidateBrandUserMigration',
+  request: {
+    params: z.object({
+      brand_id: BrandIdParamsSchema,
+      migration_id: BrandUserMigrationIdParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Validation queued',
+      content: {
+        'application/json': {
+          schema: UserMigrationJobStatusResponseSchema,
+          examples: { default: BrandUserMigrationValidationJobExampleExample },
+        },
+      },
+    },
+    400: {
+      description:
+        'The migration is neither in_progress nor reconciling, so validation cannot start',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ description: z.string(), error: z.literal('Invalid migration status') })
+            .openapi({ required: ['error', 'description'] }),
+          example: {
+            description:
+              'Validation is only allowed when the migration status is in_progress or reconciling. Current status: completed.',
+            error: 'Invalid migration status',
+          },
+        },
+      },
+    },
+    409: {
+      description:
+        'A validation is already queued or running for this migration. Returns\n`error` set to `ValidationAlreadyActive` and a `description` string.\n',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: BrandUserMigrationValidationConflictExampleExample },
+        },
+      },
+    },
+    429: BrandUserMigrationValidationTooManyJobsResponse,
+  },
+  security: [{ oauth2: ['brands:write'] }, { oauth2: ['write'] }],
+})
+
 export const getApiV2BrandsCheckHostMappingRoute = createRoute({
   method: 'get',
   path: '/api/v2/brands/check_host_mapping',
@@ -56383,27 +60217,36 @@ export const postApiV2ChannelsVoiceTicketsRoute = createRoute({
                               ),
                               schema,
                             ]))(
-                            z
-                              .looseObject({})
-                              .refine((val) => Object.keys(val).length >= 1)
-                              .refine(
-                                (val) =>
-                                  !z
-                                    .unknown()
-                                    .superRefine((val, ctx) => {
-                                      if (
-                                        typeof val === 'object' &&
-                                        val !== null &&
-                                        !Array.isArray(val)
-                                      ) {
-                                        if (!Object.hasOwn(val, 'id')) {
-                                          ctx.addIssue({ code: 'custom' })
+                            (() => {
+                              const Schema = z
+                                .looseObject({})
+                                .refine((val) => Object.keys(val).length >= 1)
+                              return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                                ;((ctx) => {
+                                  const val = ctx.value
+                                  if (
+                                    z
+                                      .unknown()
+                                      .superRefine((val, ctx) => {
+                                        if (
+                                          typeof val === 'object' &&
+                                          val !== null &&
+                                          !Array.isArray(val)
+                                        ) {
+                                          if (!Object.hasOwn(val, 'id')) {
+                                            ctx.addIssue({ code: 'custom' })
+                                          }
                                         }
-                                      }
-                                    })
-                                    .openapi({ required: ['id'] })
-                                    .safeParse(val).success,
-                              ),
+                                      })
+                                      .openapi({ required: ['id'] })
+                                      .safeParse(val).success
+                                  ) {
+                                    ctx.issues.push({ code: 'custom', input: val })
+                                  }
+                                })(ctx)
+                                return val
+                              }, Schema)
+                            })(),
                           ).openapi({
                             description:
                               'Alternative format using field ID as key, e.g. {"123": "value"}',
@@ -56650,27 +60493,36 @@ export const postApiV2ChannelsVoiceTicketsRoute = createRoute({
                               ),
                               schema,
                             ]))(
-                            z
-                              .looseObject({})
-                              .refine((val) => Object.keys(val).length >= 1)
-                              .refine(
-                                (val) =>
-                                  !z
-                                    .unknown()
-                                    .superRefine((val, ctx) => {
-                                      if (
-                                        typeof val === 'object' &&
-                                        val !== null &&
-                                        !Array.isArray(val)
-                                      ) {
-                                        if (!Object.hasOwn(val, 'id')) {
-                                          ctx.addIssue({ code: 'custom' })
+                            (() => {
+                              const Schema = z
+                                .looseObject({})
+                                .refine((val) => Object.keys(val).length >= 1)
+                              return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+                                ;((ctx) => {
+                                  const val = ctx.value
+                                  if (
+                                    z
+                                      .unknown()
+                                      .superRefine((val, ctx) => {
+                                        if (
+                                          typeof val === 'object' &&
+                                          val !== null &&
+                                          !Array.isArray(val)
+                                        ) {
+                                          if (!Object.hasOwn(val, 'id')) {
+                                            ctx.addIssue({ code: 'custom' })
+                                          }
                                         }
-                                      }
-                                    })
-                                    .openapi({ required: ['id'] })
-                                    .safeParse(val).success,
-                              ),
+                                      })
+                                      .openapi({ required: ['id'] })
+                                      .safeParse(val).success
+                                  ) {
+                                    ctx.issues.push({ code: 'custom', input: val })
+                                  }
+                                })(ctx)
+                                return val
+                              }, Schema)
+                            })(),
                           ).openapi({
                             description:
                               'Alternative format using field ID as key, e.g. {"123": "value"}',
@@ -60830,6 +64682,7 @@ export const getApiV2CustomObjectsCustomObjectKeyRecordsAutocompleteRoute = crea
                 required: false,
               },
             }),
+          ticket_id: LookupRelationshipAutocompleteTicketIdFragmentParamsSchema,
         }),
       ),
   },
@@ -63010,6 +66863,961 @@ export const getApiV2DynamicContentItemsShowManyRoute = createRoute({
     },
   },
   security: [{ oauth2: ['dynamic_content:read'] }],
+})
+
+export const getApiV2EmailNotificationTemplatesRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/email_notification_templates',
+  tags: ['Email Notification Templates'],
+  summary: 'List Email Notification Templates',
+  description:
+    'Lists the account\'s email notification templates.\n\nThe unsaved default template, id `0`, is included on the first page unless a saved template is already the default. Filtering by brand still includes that unsaved default when no saved default exists. When a saved default exists, it is omitted from a brand filter that does not match it, and id `0` is not added.\n\nSaved templates are ordered by `created_at` descending unless `sort` says otherwise. Pages contain up to 100 saved templates. The unsaved default is not part of the cursor page, so the first page can contain one more record than `page[size]`. Later pages omit it.\n\n`meta` and `links` are included when the request sends `page[size]`, `page[after]`, or `page[before]`.\n\n#### Pagination\n\nCursor pagination only. `page[after]` and `page[before]` cannot be used together. `page[size]` must be from 1 to 100.\n\n#### Sorting\n\n`created_at`, `-created_at` (default), `updated_at`, or `-updated_at`. Any other value uses the default order.\n\n#### Allowed For\n\n* Admins\n\nRequires the "read" OAuth scope.\n\nReturns 404 when the email AI agents feature is not available.\n',
+  operationId: 'ListEmailNotificationTemplates',
+  request: {
+    query: z
+      .looseObject({})
+      .transform((val) => {
+        const rest: [string, unknown][] = []
+        const groups = new Map<string, Record<string, unknown>>()
+        const group = (name: string) => {
+          const found = groups.get(name)
+          if (found !== undefined) return found
+          const made: Record<string, unknown> = Object.create(null)
+          groups.set(name, made)
+          return made
+        }
+        const isGroup = (item: unknown): item is Record<string, unknown> =>
+          typeof item === 'object' && item !== null && !Array.isArray(item)
+        const lists = new WeakSet<object>()
+        const isIndex = (part: string | undefined) => part !== undefined && /^\d*$/.test(part)
+        const child = (target: Record<string, unknown>, key: string, asList: boolean) => {
+          const held = target[key]
+          if (isGroup(held)) return held
+          const made: Record<string, unknown> = Object.create(null)
+          if (asList) lists.add(made)
+          target[key] = made
+          return made
+        }
+        const set = (
+          root: Record<string, unknown>,
+          path: readonly string[],
+          item: unknown,
+        ): void => {
+          const work: [Record<string, unknown>, number, unknown, boolean][] = [
+            [root, 0, item, false],
+          ]
+          for (let job = work.pop(); job !== undefined; job = work.pop()) {
+            const [target, at, value, split] = job
+            const head = path[at]
+            if (head === undefined) continue
+            const next = path[at + 1]
+            if (head === '') {
+              if (!split && Array.isArray(value)) {
+                for (let i = value.length - 1; i >= 0; i -= 1)
+                  work.push([target, at, value[i], true])
+                continue
+              }
+              const size = Object.keys(target).length
+              if (next === undefined) {
+                target[String(size)] = value
+                continue
+              }
+              const free =
+                next === ''
+                  ? -1
+                  : Object.values(target).findIndex((held) => isGroup(held) && !(next in held))
+              work.push([
+                child(target, String(free < 0 ? size : free), isIndex(next)),
+                at + 1,
+                value,
+                false,
+              ])
+              continue
+            }
+            if (next === undefined) {
+              target[head] = value
+              continue
+            }
+            work.push([child(target, head, isIndex(next)), at + 1, value, false])
+          }
+        }
+        const settle = (root: unknown): unknown => {
+          if (!isGroup(root)) return root
+          const found: [Record<string, unknown>, string, Record<string, unknown>][] = []
+          const queue: Record<string, unknown>[] = [root]
+          for (const node of queue) {
+            for (const [key, inner] of Object.entries(node)) {
+              if (isGroup(inner)) {
+                found.push([node, key, inner])
+                queue.push(inner)
+              }
+            }
+          }
+          const finish = (group: Record<string, unknown>): unknown =>
+            lists.has(group)
+              ? Object.entries(group)
+                  .sort((a, b) => Number(a[0]) - Number(b[0]))
+                  .map(([, inner]) => inner)
+              : Object.assign(Object.create(null), group)
+          for (const [parent, key, group] of found.reverse()) {
+            parent[key] = finish(group)
+          }
+          return finish(root)
+        }
+        const deep: string[] = ['filter', 'page']
+        for (const [key, item] of Object.entries(val)) {
+          const match = /^([^\[\]]+)((?:\[[^\[\]]*\])+)$/.exec(key)
+          const name = match?.[1]
+          const path = match?.[2]
+          if (name !== undefined && path !== undefined && deep.includes(name)) {
+            const parts = path.slice(1, -1).split('][')
+            set(group(name), parts, item)
+            continue
+          }
+          rest.push([key, item])
+        }
+        return Object.fromEntries([
+          ...rest,
+          ...[...groups].map(([name, held]) => [name, settle(held)] as const),
+        ])
+      })
+      .pipe(
+        z.object({
+          filter: z
+            .object({
+              brand_ids: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Comma-separated active brand ids.',
+                  example: '123456,654321',
+                }),
+            })
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'filter',
+                in: 'query',
+                description: 'Limits the saved templates to those assigned to the given brands.',
+                style: 'deepObject',
+                explode: true,
+                schema: {
+                  type: 'object',
+                  properties: {
+                    brand_ids: {
+                      type: 'string',
+                      description: 'Comma-separated active brand ids.',
+                      example: '123456,654321',
+                    },
+                  },
+                },
+                required: false,
+              },
+              required: [],
+            }),
+          sort: z
+            .enum(['created_at', '-created_at', 'updated_at', '-updated_at'])
+            .default('-created_at')
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'sort',
+                in: 'query',
+                description:
+                  'Sort field. Prefix with `-` for descending order.\nSupported values are `created_at`, `-created_at`, `updated_at`, and `-updated_at`.\n',
+                schema: {
+                  type: 'string',
+                  enum: ['created_at', '-created_at', 'updated_at', '-updated_at'],
+                  default: '-created_at',
+                },
+                example: '-created_at',
+                required: false,
+              },
+            }),
+          page: z
+            .object({
+              after: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Cursor for the next page',
+                  example: 'eyJvIjoiLWNyZWF0ZWRfYXQsaWQiLCJ2IjoiYVFFIn0=',
+                }),
+              before: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'Cursor for the previous page',
+                  example: 'eyJvIjoiLWNyZWF0ZWRfYXQsaWQiLCJ2IjoiYVFFIn0=',
+                }),
+              size: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int().min(1).max(100),
+                )
+                .exactOptional()
+                .openapi({ description: 'Number of saved templates per page', example: 100 }),
+            })
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'page',
+                in: 'query',
+                description:
+                  'Cursor pagination parameters.\n\n* `page[size]` — number of saved templates per page, from 1 to 100\n* `page[after]` — cursor from a previous `meta.after_cursor`\n* `page[before]` — cursor from a previous `meta.before_cursor`\n',
+                style: 'deepObject',
+                explode: true,
+                schema: {
+                  type: 'object',
+                  properties: {
+                    after: {
+                      type: 'string',
+                      description: 'Cursor for the next page',
+                      example: 'eyJvIjoiLWNyZWF0ZWRfYXQsaWQiLCJ2IjoiYVFFIn0=',
+                    },
+                    before: {
+                      type: 'string',
+                      description: 'Cursor for the previous page',
+                      example: 'eyJvIjoiLWNyZWF0ZWRfYXQsaWQiLCJ2IjoiYVFFIn0=',
+                    },
+                    size: {
+                      type: 'integer',
+                      description: 'Number of saved templates per page',
+                      example: 100,
+                      minimum: 1,
+                      maximum: 100,
+                    },
+                  },
+                },
+                required: false,
+              },
+              required: [],
+            }),
+        }),
+      ),
+  },
+  responses: {
+    200: {
+      description: 'The email notification templates for this page',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplatesResponseSchema,
+          examples: { default: EmailNotificationTemplatesResponseExampleExample },
+        },
+      },
+    },
+    400: {
+      description:
+        '`page[after]` and `page[before]` were both sent, or `page[size]` is outside 1 to 100.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateRequestErrorSchema,
+          examples: {
+            bothCursors: {
+              summary: 'Both cursors were sent',
+              value: {
+                description: 'Pass either `page[after]` or `page[before]`, not both',
+                error: 'InvalidPaginationParameter',
+              },
+            },
+            default: {
+              summary: 'Invalid page size',
+              value: {
+                description: 'page[size] must be between 1 and 100',
+                error: 'InvalidPaginationParameter',
+              },
+            },
+          },
+        },
+      },
+    },
+    404: {
+      description: 'The email AI agents feature is not available.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateNotFoundErrorSchema,
+          examples: { default: EmailNotificationTemplateNotFoundErrorExampleExample },
+        },
+      },
+    },
+  },
+  security: [{ oauth2: ['read'] }],
+})
+
+export const postApiV2EmailNotificationTemplatesRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/email_notification_templates',
+  tags: ['Email Notification Templates'],
+  summary: 'Create Email Notification Template',
+  description:
+    'Creates an email notification template.\n\n`template_name`, `subject`, and `body` are required. `brand_ids` is optional. Each id must be an active brand on the account, and a brand can belong to only one template.\n\n#### reassign_brands\n\nOptional query parameter, separate from the `email_notification_template` object. Send `reassign_brands=true` to move brands.\n\nWhen true, each brand in `brand_ids` that already belongs to another template is removed from that template and assigned to this one. Brands on the source template that are not in `brand_ids` stay assigned to it.\n\nWhen false or omitted, a brand that already belongs to another template is rejected.\n\nMissing, inactive, and deleted brands are rejected either way.\n\nAn account can store 50 templates. The subject is limited to 255 characters and the body to 5000 characters.\n\n#### Allowed For\n\n* Admins\n\nRequires the "write" OAuth scope.\n\n#### Rate limit\n\n40 write requests per minute for each account. A limited request returns 429 and a `Retry-After` header.\n\nReturns 404 when the email AI agents feature is not available.\n',
+  operationId: 'CreateEmailNotificationTemplate',
+  request: {
+    query: z.object({
+      reassign_brands: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'reassign_brands',
+            in: 'query',
+            description:
+              'When true, brands in `brand_ids` that already belong to another template are moved onto this template.\nWhen false or omitted, those brands are rejected.\nMissing, inactive, and deleted brands are rejected either way.\n',
+            schema: { type: 'boolean', default: false },
+            example: true,
+            required: false,
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateCreateRequestSchema,
+          examples: { default: EmailNotificationTemplateCreateRequestExampleExample },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'The template was created',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateResponseSchema,
+          examples: { default: EmailNotificationTemplateCreateResponseExampleExample },
+        },
+      },
+    },
+    404: {
+      description: 'The email AI agents feature is not available.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateNotFoundErrorSchema,
+          examples: { default: EmailNotificationTemplateNotFoundErrorExampleExample },
+        },
+      },
+    },
+    422: {
+      description:
+        'The template is invalid, a brand id does not exist or is inactive, a brand is already assigned to another template, or the account already has 50 templates.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateRecordInvalidErrorSchema,
+          examples: {
+            brandAlreadyAssigned: {
+              summary: 'Brand already assigned',
+              value: {
+                description: 'Record validation errors',
+                details: {
+                  brand_ids: [
+                    'One or more brands are already assigned to another email notification template.',
+                  ],
+                },
+                error: 'RecordInvalid',
+              },
+            },
+            default: {
+              summary: 'Subject is too long',
+              value: {
+                description: 'Record validation errors',
+                details: { base: ['Invalid subject. Subject must not exceed 255 characters.'] },
+                error: 'RecordInvalid',
+              },
+            },
+            invalidBrand: {
+              summary: 'Brand is missing or inactive',
+              value: {
+                description: 'Record validation errors',
+                details: { brand_ids: ['One or more brands are invalid or do not exist.'] },
+                error: 'RecordInvalid',
+              },
+            },
+            recordLimit: {
+              summary: 'Account template limit reached',
+              value: {
+                description: 'Record validation errors',
+                details: { base: ['You cannot create more than 50 Email Template records'] },
+                error: 'RecordInvalid',
+              },
+            },
+          },
+        },
+      },
+    },
+    429: {
+      description: 'The account exceeded 40 write requests in a minute',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateRequestErrorSchema,
+          examples: {
+            default: {
+              value: {
+                description:
+                  'Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded',
+                error: 'TooManyRequests',
+              },
+            },
+          },
+        },
+      },
+      headers: z.object({
+        'Retry-After': z
+          .int()
+          .exactOptional()
+          .openapi({
+            description: 'Seconds to wait before retrying the request',
+            param: { required: false },
+          }),
+      }),
+    },
+  },
+  security: [{ oauth2: ['write'] }],
+})
+
+export const getApiV2EmailNotificationTemplatesEmailNotificationTemplateIdRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/email_notification_templates/{email_notification_template_id}',
+  tags: ['Email Notification Templates'],
+  summary: 'Show Email Notification Template',
+  description:
+    'Returns one email notification template.\n\n#### Allowed For\n\n* Admins\n\nRequires the "read" OAuth scope.\n\nA missing id returns 404 with an empty body. When the email AI agents feature is not available, the response includes an error object.\n',
+  operationId: 'ShowEmailNotificationTemplate',
+  request: {
+    params: z.object({
+      email_notification_template_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'email_notification_template_id',
+            in: 'path',
+            description:
+              "The template id. Use `0` for the account default.\n\nBefore the default is saved, `0` returns the built-in template and the response id is `0`.\nAfter it is saved, `0` still addresses that template and the response id is the saved template's id.\n",
+            required: true,
+            schema: { type: 'string' },
+            example: '01HQ6Z3DE28F34XBFCYH0SRM94',
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'The email notification template',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateResponseSchema,
+          examples: {
+            default: EmailNotificationTemplateResponseExampleExample,
+            unsavedDefault: EmailNotificationTemplateDefaultResponseExampleExample,
+          },
+        },
+      },
+    },
+    404: {
+      description:
+        'The template does not exist, or the email AI agents feature is not available.\n\nA missing id has an empty body. When the feature is not available, the response includes an error object.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateNotFoundErrorSchema,
+          examples: { default: EmailNotificationTemplateNotFoundErrorExampleExample },
+        },
+      },
+    },
+  },
+  security: [{ oauth2: ['read'] }],
+})
+
+export const putApiV2EmailNotificationTemplatesEmailNotificationTemplateIdRoute = createRoute({
+  method: 'put',
+  path: '/api/v2/email_notification_templates/{email_notification_template_id}',
+  tags: ['Email Notification Templates'],
+  summary: 'Update Email Notification Template',
+  description:
+    'Updates an email notification template. Omitted `template_name`, `subject`, and `body` values stay as they are.\n\nOmit `brand_ids` to keep the current brand assignments. Send an empty array or null to remove every brand.\n\n#### reassign_brands\n\nOptional query parameter, separate from the `email_notification_template` object. Send `reassign_brands=true` to move brands.\n\nWhen true, each brand in `brand_ids` that already belongs to another template is removed from that template and assigned to this one. Brands on the source template that are not in `brand_ids` stay assigned to it.\n\nWhen false or omitted, a brand that already belongs to another template is rejected.\n\nMissing, inactive, and deleted brands are rejected either way.\n\nUpdating id `0` creates the account default when none has been saved, or updates the saved default. That request ignores `brand_ids` and `reassign_brands`. The response is the saved template, with `default` true and an id.\n\n#### Allowed For\n\n* Admins\n\nRequires the "write" OAuth scope.\n\n#### Rate limit\n\n40 write requests per minute for each account. A limited request returns 429 and a `Retry-After` header.\n',
+  operationId: 'UpdateEmailNotificationTemplate',
+  request: {
+    params: z.object({
+      email_notification_template_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'email_notification_template_id',
+            in: 'path',
+            description:
+              "The template id. Use `0` for the account default.\n\nBefore the default is saved, `0` returns the built-in template and the response id is `0`.\nAfter it is saved, `0` still addresses that template and the response id is the saved template's id.\n",
+            required: true,
+            schema: { type: 'string' },
+            example: '01HQ6Z3DE28F34XBFCYH0SRM94',
+          },
+        }),
+    }),
+    query: z.object({
+      reassign_brands: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'reassign_brands',
+            in: 'query',
+            description:
+              'When true, brands in `brand_ids` that already belong to another template are moved onto this template.\nWhen false or omitted, those brands are rejected.\nMissing, inactive, and deleted brands are rejected either way.\nIgnored when the id is `0`.\n',
+            schema: { type: 'boolean', default: false },
+            example: true,
+            required: false,
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateUpdateRequestSchema,
+          examples: { default: EmailNotificationTemplateUpdateRequestExampleExample },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'The updated email notification template',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateResponseSchema,
+          examples: { default: EmailNotificationTemplateUpdateResponseExampleExample },
+        },
+      },
+    },
+    404: {
+      description:
+        'The template does not exist, or the email AI agents feature is not available.\n\nA missing id has an empty body. When the feature is not available, the response includes an error object.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateNotFoundErrorSchema,
+          examples: { default: EmailNotificationTemplateNotFoundErrorExampleExample },
+        },
+      },
+    },
+    422: {
+      description:
+        'The template is invalid, a brand id does not exist or is inactive, or a brand is already assigned to another template.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateRecordInvalidErrorSchema,
+          examples: {
+            brandAlreadyAssigned: {
+              summary: 'Brand already assigned',
+              value: {
+                description: 'Record validation errors',
+                details: {
+                  brand_ids: [
+                    'One or more brands are already assigned to another email notification template.',
+                  ],
+                },
+                error: 'RecordInvalid',
+              },
+            },
+            default: {
+              summary: 'Subject is too long',
+              value: {
+                description: 'Record validation errors',
+                details: { base: ['Invalid subject. Subject must not exceed 255 characters.'] },
+                error: 'RecordInvalid',
+              },
+            },
+          },
+        },
+      },
+    },
+    429: {
+      description: 'The account exceeded 40 write requests in a minute',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateRequestErrorSchema,
+          examples: {
+            default: {
+              value: {
+                description:
+                  'Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded',
+                error: 'TooManyRequests',
+              },
+            },
+          },
+        },
+      },
+      headers: z.object({
+        'Retry-After': z
+          .int()
+          .exactOptional()
+          .openapi({
+            description: 'Seconds to wait before retrying the request',
+            param: { required: false },
+          }),
+      }),
+    },
+  },
+  security: [{ oauth2: ['write'] }],
+})
+
+export const deleteApiV2EmailNotificationTemplatesEmailNotificationTemplateIdRoute = createRoute({
+  method: 'delete',
+  path: '/api/v2/email_notification_templates/{email_notification_template_id}',
+  tags: ['Email Notification Templates'],
+  summary: 'Delete Email Notification Template',
+  description:
+    'Deletes an email notification template and its brand assignments.\n\nId `0` cannot be deleted. After the default has been saved, delete that saved template with its id. The account then falls back to the built-in default.\n\n#### Allowed For\n\n* Admins\n\nRequires the "write" OAuth scope.\n\n#### Rate limit\n\n40 write requests per minute for each account. A limited request returns 429 and a `Retry-After` header.\n',
+  operationId: 'DeleteEmailNotificationTemplate',
+  request: {
+    params: z.object({
+      email_notification_template_id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'email_notification_template_id',
+            in: 'path',
+            description:
+              "The template id. Use `0` for the account default.\n\nBefore the default is saved, `0` returns the built-in template and the response id is `0`.\nAfter it is saved, `0` still addresses that template and the response id is the saved template's id.\n",
+            required: true,
+            schema: { type: 'string' },
+            example: '01HQ6Z3DE28F34XBFCYH0SRM94',
+          },
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'The template was deleted' },
+    404: {
+      description:
+        'The template does not exist, or the email AI agents feature is not available.\n\nA missing id has an empty body. When the feature is not available, the response includes an error object.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateNotFoundErrorSchema,
+          examples: { default: EmailNotificationTemplateNotFoundErrorExampleExample },
+        },
+      },
+    },
+    422: {
+      description: 'Id `0`, the default template, cannot be deleted',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateRequestErrorSchema,
+          examples: {
+            default: {
+              value: {
+                description: 'The default email notification template cannot be deleted',
+                error: 'InvalidRequest',
+              },
+            },
+          },
+        },
+      },
+    },
+    429: {
+      description: 'The account exceeded 40 write requests in a minute',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateRequestErrorSchema,
+          examples: {
+            default: {
+              value: {
+                description:
+                  'Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded',
+                error: 'TooManyRequests',
+              },
+            },
+          },
+        },
+      },
+      headers: z.object({
+        'Retry-After': z
+          .int()
+          .exactOptional()
+          .openapi({
+            description: 'Seconds to wait before retrying the request',
+            param: { required: false },
+          }),
+      }),
+    },
+  },
+  security: [{ oauth2: ['write'] }],
+})
+
+export const getApiV2EmailNotificationTemplatesShowManyRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/email_notification_templates/show_many',
+  tags: ['Email Notification Templates'],
+  summary: 'Show Many Email Notification Templates',
+  description:
+    'Returns saved email notification templates by id or by brand id.\n\nSend `ids` or `brand_ids`. When both are present, `ids` is used. This endpoint does not add the unsaved default template.\n\n#### Pagination\n\nCursor pagination only. `page[after]` and `page[before]` cannot be used together. `page[size]` must be from 1 to 100. Saved templates are ordered by `created_at` descending unless `sort` says otherwise.\n\n`meta` and `links` are included when the request sends `page[size]`, `page[after]`, or `page[before]`.\n\n#### Allowed For\n\n* Admins\n\nRequires the "read" OAuth scope.\n\nReturns 404 when the email AI agents feature is not available.\n',
+  operationId: 'ShowManyEmailNotificationTemplates',
+  request: {
+    query: z
+      .looseObject({})
+      .transform((val) => {
+        const rest: [string, unknown][] = []
+        const groups = new Map<string, Record<string, unknown>>()
+        const group = (name: string) => {
+          const found = groups.get(name)
+          if (found !== undefined) return found
+          const made: Record<string, unknown> = Object.create(null)
+          groups.set(name, made)
+          return made
+        }
+        const isGroup = (item: unknown): item is Record<string, unknown> =>
+          typeof item === 'object' && item !== null && !Array.isArray(item)
+        const lists = new WeakSet<object>()
+        const isIndex = (part: string | undefined) => part !== undefined && /^\d*$/.test(part)
+        const child = (target: Record<string, unknown>, key: string, asList: boolean) => {
+          const held = target[key]
+          if (isGroup(held)) return held
+          const made: Record<string, unknown> = Object.create(null)
+          if (asList) lists.add(made)
+          target[key] = made
+          return made
+        }
+        const set = (
+          root: Record<string, unknown>,
+          path: readonly string[],
+          item: unknown,
+        ): void => {
+          const work: [Record<string, unknown>, number, unknown, boolean][] = [
+            [root, 0, item, false],
+          ]
+          for (let job = work.pop(); job !== undefined; job = work.pop()) {
+            const [target, at, value, split] = job
+            const head = path[at]
+            if (head === undefined) continue
+            const next = path[at + 1]
+            if (head === '') {
+              if (!split && Array.isArray(value)) {
+                for (let i = value.length - 1; i >= 0; i -= 1)
+                  work.push([target, at, value[i], true])
+                continue
+              }
+              const size = Object.keys(target).length
+              if (next === undefined) {
+                target[String(size)] = value
+                continue
+              }
+              const free =
+                next === ''
+                  ? -1
+                  : Object.values(target).findIndex((held) => isGroup(held) && !(next in held))
+              work.push([
+                child(target, String(free < 0 ? size : free), isIndex(next)),
+                at + 1,
+                value,
+                false,
+              ])
+              continue
+            }
+            if (next === undefined) {
+              target[head] = value
+              continue
+            }
+            work.push([child(target, head, isIndex(next)), at + 1, value, false])
+          }
+        }
+        const settle = (root: unknown): unknown => {
+          if (!isGroup(root)) return root
+          const found: [Record<string, unknown>, string, Record<string, unknown>][] = []
+          const queue: Record<string, unknown>[] = [root]
+          for (const node of queue) {
+            for (const [key, inner] of Object.entries(node)) {
+              if (isGroup(inner)) {
+                found.push([node, key, inner])
+                queue.push(inner)
+              }
+            }
+          }
+          const finish = (group: Record<string, unknown>): unknown =>
+            lists.has(group)
+              ? Object.entries(group)
+                  .sort((a, b) => Number(a[0]) - Number(b[0]))
+                  .map(([, inner]) => inner)
+              : Object.assign(Object.create(null), group)
+          for (const [parent, key, group] of found.reverse()) {
+            parent[key] = finish(group)
+          }
+          return finish(root)
+        }
+        const deep: string[] = ['page']
+        for (const [key, item] of Object.entries(val)) {
+          const match = /^([^\[\]]+)((?:\[[^\[\]]*\])+)$/.exec(key)
+          const name = match?.[1]
+          const path = match?.[2]
+          if (name !== undefined && path !== undefined && deep.includes(name)) {
+            const parts = path.slice(1, -1).split('][')
+            set(group(name), parts, item)
+            continue
+          }
+          rest.push([key, item])
+        }
+        return Object.fromEntries([
+          ...rest,
+          ...[...groups].map(([name, held]) => [name, settle(held)] as const),
+        ])
+      })
+      .pipe(
+        z.object({
+          ids: z
+            .string()
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'ids',
+                in: 'query',
+                description:
+                  'Comma-separated template ids. Required when `brand_ids` is omitted. Takes precedence when both are sent.',
+                schema: { type: 'string' },
+                example: '01HQ6Z3DE28F34XBFCYH0SRM95,01HY1GPZVDQAQK3CKWD3MFPX7Z',
+                required: false,
+              },
+            }),
+          brand_ids: z
+            .string()
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'brand_ids',
+                in: 'query',
+                description: 'Comma-separated brand ids. Required when `ids` is omitted.',
+                schema: { type: 'string' },
+                example: '123456,654321',
+                required: false,
+              },
+            }),
+          sort: z
+            .enum(['created_at', '-created_at', 'updated_at', '-updated_at'])
+            .default('-created_at')
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'sort',
+                in: 'query',
+                description:
+                  'Sort field. Prefix with `-` for descending order.\nSupported values are `created_at`, `-created_at`, `updated_at`, and `-updated_at`.\n',
+                schema: {
+                  type: 'string',
+                  enum: ['created_at', '-created_at', 'updated_at', '-updated_at'],
+                  default: '-created_at',
+                },
+                example: '-created_at',
+                required: false,
+              },
+            }),
+          page: z
+            .object({
+              after: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Cursor for the next page' }),
+              before: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Cursor for the previous page' }),
+              size: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int().min(1).max(100),
+                )
+                .exactOptional()
+                .openapi({ description: 'Number of templates per page', example: 100 }),
+            })
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'page',
+                in: 'query',
+                description:
+                  'Cursor pagination parameters.\n\n* `page[size]` — number of templates per page, from 1 to 100\n* `page[after]` — cursor from a previous `meta.after_cursor`\n* `page[before]` — cursor from a previous `meta.before_cursor`\n',
+                style: 'deepObject',
+                explode: true,
+                schema: {
+                  type: 'object',
+                  properties: {
+                    after: { type: 'string', description: 'Cursor for the next page' },
+                    before: { type: 'string', description: 'Cursor for the previous page' },
+                    size: {
+                      type: 'integer',
+                      description: 'Number of templates per page',
+                      example: 100,
+                      minimum: 1,
+                      maximum: 100,
+                    },
+                  },
+                },
+                required: false,
+              },
+              required: [],
+            }),
+        }),
+      ),
+  },
+  responses: {
+    200: {
+      description: 'The requested email notification templates',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplatesResponseSchema,
+          examples: { default: EmailNotificationTemplatesShowManyResponseExampleExample },
+        },
+      },
+    },
+    400: {
+      description:
+        '`ids` and `brand_ids` were both omitted, `page[after]` and `page[before]` were both sent, or `page[size]` is outside 1 to 100.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateRequestErrorSchema,
+          examples: {
+            bothCursors: {
+              summary: 'Both cursors were sent',
+              value: {
+                description: 'Pass either `page[after]` or `page[before]`, not both',
+                error: 'InvalidPaginationParameter',
+              },
+            },
+            default: {
+              summary: 'Missing ids and brand_ids',
+              value: {
+                description: 'Parameter ids or brand_ids is required',
+                error: 'ParameterMissing',
+              },
+            },
+            invalidPageSize: {
+              summary: 'Invalid page size',
+              value: {
+                description: 'page[size] must be between 1 and 100',
+                error: 'InvalidPaginationParameter',
+              },
+            },
+          },
+        },
+      },
+    },
+    404: {
+      description: 'The email AI agents feature is not available.\n',
+      content: {
+        'application/json': {
+          schema: EmailNotificationTemplateNotFoundErrorSchema,
+          examples: { default: EmailNotificationTemplateNotFoundErrorExampleExample },
+        },
+      },
+    },
+  },
+  security: [{ oauth2: ['read'] }],
 })
 
 export const getApiV2EmailNotificationsRoute = createRoute({
@@ -67041,7 +71849,8 @@ export const getApiV2JobStatusesJobStatusIdRoute = createRoute({
   path: '/api/v2/job_statuses/{job_status_id}',
   tags: ['Job Statuses'],
   summary: 'Show Job Status',
-  description: 'Shows the status of a background job.\n\n#### Allowed For:\n\n* Agents\n',
+  description:
+    'Shows the status of a background job. User-migration jobs additionally\nreturn migration preview, execution, or validation results. Existing job\nformats are unchanged. Prefer the polling URL returned when work is accepted,\nand inspect result items as well as the outer job status.\n\n#### Allowed For:\n\n* Agents\n',
   operationId: 'ShowJobStatus',
   request: { params: z.object({ job_status_id: JobStatusIdParamsSchema }) },
   responses: {
@@ -67049,7 +71858,7 @@ export const getApiV2JobStatusesJobStatusIdRoute = createRoute({
       description: 'Success Response',
       content: {
         'application/json': {
-          schema: JobStatusResponseSchema,
+          schema: z.union([JobStatusResponseSchema, UserMigrationJobStatusResponseSchema]),
           examples: { default: ShowJobStatusResponseExampleExample },
         },
       },
@@ -69689,13 +74498,127 @@ export const getApiV2OrganizationsAutocompleteRoute = createRoute({
     'Returns an array of organizations whose name starts with the\nvalue specified in the `name` parameter.\n\n#### Pagination\n\n* Offset pagination only\n\nSee [Using Offset Pagination](/api-reference/introduction/pagination/#using-offset-pagination).\n\n#### Allowed For\n\n* Agents\n',
   operationId: 'AutocompleteOrganizations',
   request: {
-    query: z.object({
-      name: OrganizationQueryFragmentParamsSchema,
-      field_id: LookupRelationshipAutocompleteFieldIdFragmentParamsSchema,
-      source: LookupRelationshipAutocompleteSourceFragmentParamsSchema,
-      include_boundary_indicators: IncludeBoundaryIndicatorsParamsSchema,
-      include_item_cursors: IncludeItemCursorsParamsSchema,
-    }),
+    query: z
+      .looseObject({})
+      .transform((val) => {
+        const rest: [string, unknown][] = []
+        const groups = new Map<string, Record<string, unknown>>()
+        const group = (name: string) => {
+          const found = groups.get(name)
+          if (found !== undefined) return found
+          const made: Record<string, unknown> = Object.create(null)
+          groups.set(name, made)
+          return made
+        }
+        const isGroup = (item: unknown): item is Record<string, unknown> =>
+          typeof item === 'object' && item !== null && !Array.isArray(item)
+        const lists = new WeakSet<object>()
+        const isIndex = (part: string | undefined) => part !== undefined && /^\d*$/.test(part)
+        const child = (target: Record<string, unknown>, key: string, asList: boolean) => {
+          const held = target[key]
+          if (isGroup(held)) return held
+          const made: Record<string, unknown> = Object.create(null)
+          if (asList) lists.add(made)
+          target[key] = made
+          return made
+        }
+        const set = (
+          root: Record<string, unknown>,
+          path: readonly string[],
+          item: unknown,
+        ): void => {
+          const work: [Record<string, unknown>, number, unknown, boolean][] = [
+            [root, 0, item, false],
+          ]
+          for (let job = work.pop(); job !== undefined; job = work.pop()) {
+            const [target, at, value, split] = job
+            const head = path[at]
+            if (head === undefined) continue
+            const next = path[at + 1]
+            if (head === '') {
+              if (!split && Array.isArray(value)) {
+                for (let i = value.length - 1; i >= 0; i -= 1)
+                  work.push([target, at, value[i], true])
+                continue
+              }
+              const size = Object.keys(target).length
+              if (next === undefined) {
+                target[String(size)] = value
+                continue
+              }
+              const free =
+                next === ''
+                  ? -1
+                  : Object.values(target).findIndex((held) => isGroup(held) && !(next in held))
+              work.push([
+                child(target, String(free < 0 ? size : free), isIndex(next)),
+                at + 1,
+                value,
+                false,
+              ])
+              continue
+            }
+            if (next === undefined) {
+              target[head] = value
+              continue
+            }
+            work.push([child(target, head, isIndex(next)), at + 1, value, false])
+          }
+        }
+        const settle = (root: unknown): unknown => {
+          if (!isGroup(root)) return root
+          const found: [Record<string, unknown>, string, Record<string, unknown>][] = []
+          const queue: Record<string, unknown>[] = [root]
+          for (const node of queue) {
+            for (const [key, inner] of Object.entries(node)) {
+              if (isGroup(inner)) {
+                found.push([node, key, inner])
+                queue.push(inner)
+              }
+            }
+          }
+          const finish = (group: Record<string, unknown>): unknown =>
+            lists.has(group)
+              ? Object.entries(group)
+                  .sort((a, b) => Number(a[0]) - Number(b[0]))
+                  .map(([, inner]) => inner)
+              : Object.assign(Object.create(null), group)
+          for (const [parent, key, group] of found.reverse()) {
+            parent[key] = finish(group)
+          }
+          return finish(root)
+        }
+        const deep: string[] = ['filter[dynamic_values]']
+        for (const [key, item] of Object.entries(val)) {
+          const match = /^([^\[\]]+)((?:\[[^\[\]]*\])+)$/.exec(key)
+          const name = match?.[1]
+          const path = match?.[2]
+          if (name !== undefined && path !== undefined && deep.includes(name)) {
+            const parts = path.slice(1, -1).split('][')
+            set(group(name), parts, item)
+            continue
+          }
+          rest.push([key, item])
+        }
+        return Object.fromEntries([
+          ...rest,
+          ...[...groups].map(([name, held]) => [name, settle(held)] as const),
+        ])
+      })
+      .pipe(
+        z.object({
+          name: OrganizationQueryFragmentParamsSchema,
+          field_id: LookupRelationshipAutocompleteFieldIdFragmentParamsSchema,
+          source: LookupRelationshipAutocompleteSourceFragmentParamsSchema,
+          'filter[dynamic_values]': LookupRelationshipAutocompleteDynamicValuesFragmentParamsSchema,
+          requester_id: LookupRelationshipAutocompleteRequesterIdFragmentParamsSchema,
+          assignee_id: LookupRelationshipAutocompleteAssigneeIdFragmentParamsSchema,
+          organization_id: LookupRelationshipAutocompleteOrganizationIdFragmentParamsSchema,
+          ticket_id: LookupRelationshipAutocompleteTicketIdFragmentParamsSchema,
+          include_boundary_indicators: IncludeBoundaryIndicatorsParamsSchema,
+          include_item_cursors: IncludeItemCursorsParamsSchema,
+        }),
+      ),
   },
   responses: {
     200: {
@@ -69775,6 +74698,17 @@ export const postApiV2OrganizationsCreateManyRoute = createRoute({
   description:
     "Accepts an array of up to 100 organization objects.\n\n#### Response\n\nThis endpoint returns a `job_status` [JSON object](/api-reference/ticketing/ticket-management/job_statuses/#json-format) and queues a background job to do the work. Use the [Show Job Status](/api-reference/ticketing/ticket-management/job_statuses/#show-job-status) endpoint to check for the job's completion. Only a certain number of jobs can be queued or running at the same time. See [Job limit](/api-reference/introduction/rate-limits/#job-limit) for more information.\n\n#### Allowed For\n\n* Agents, with restrictions applying on certain actions\n",
   operationId: 'CreateManyOrganizations',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: CreateManyOrganizationsRequestSchema,
+          examples: { default: CreateManyOrganizationsRequestExampleExample },
+        },
+      },
+      required: true,
+    },
+  },
   responses: {
     200: {
       description: 'Success response',
@@ -77343,24 +82277,138 @@ export const getApiV2TicketsAutocompleteRoute = createRoute({
     'Returns tickets whose subject matches the value specified in the `name`\nparameter.\n\n#### Allowed For\n\n* Agents',
   operationId: 'AutocompleteTickets',
   request: {
-    query: z.object({
-      name: z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'name',
-            in: 'query',
-            description: 'The text used to match ticket subjects.',
-            schema: { type: 'string' },
-            example: 'printer',
-            required: false,
-          },
+    query: z
+      .looseObject({})
+      .transform((val) => {
+        const rest: [string, unknown][] = []
+        const groups = new Map<string, Record<string, unknown>>()
+        const group = (name: string) => {
+          const found = groups.get(name)
+          if (found !== undefined) return found
+          const made: Record<string, unknown> = Object.create(null)
+          groups.set(name, made)
+          return made
+        }
+        const isGroup = (item: unknown): item is Record<string, unknown> =>
+          typeof item === 'object' && item !== null && !Array.isArray(item)
+        const lists = new WeakSet<object>()
+        const isIndex = (part: string | undefined) => part !== undefined && /^\d*$/.test(part)
+        const child = (target: Record<string, unknown>, key: string, asList: boolean) => {
+          const held = target[key]
+          if (isGroup(held)) return held
+          const made: Record<string, unknown> = Object.create(null)
+          if (asList) lists.add(made)
+          target[key] = made
+          return made
+        }
+        const set = (
+          root: Record<string, unknown>,
+          path: readonly string[],
+          item: unknown,
+        ): void => {
+          const work: [Record<string, unknown>, number, unknown, boolean][] = [
+            [root, 0, item, false],
+          ]
+          for (let job = work.pop(); job !== undefined; job = work.pop()) {
+            const [target, at, value, split] = job
+            const head = path[at]
+            if (head === undefined) continue
+            const next = path[at + 1]
+            if (head === '') {
+              if (!split && Array.isArray(value)) {
+                for (let i = value.length - 1; i >= 0; i -= 1)
+                  work.push([target, at, value[i], true])
+                continue
+              }
+              const size = Object.keys(target).length
+              if (next === undefined) {
+                target[String(size)] = value
+                continue
+              }
+              const free =
+                next === ''
+                  ? -1
+                  : Object.values(target).findIndex((held) => isGroup(held) && !(next in held))
+              work.push([
+                child(target, String(free < 0 ? size : free), isIndex(next)),
+                at + 1,
+                value,
+                false,
+              ])
+              continue
+            }
+            if (next === undefined) {
+              target[head] = value
+              continue
+            }
+            work.push([child(target, head, isIndex(next)), at + 1, value, false])
+          }
+        }
+        const settle = (root: unknown): unknown => {
+          if (!isGroup(root)) return root
+          const found: [Record<string, unknown>, string, Record<string, unknown>][] = []
+          const queue: Record<string, unknown>[] = [root]
+          for (const node of queue) {
+            for (const [key, inner] of Object.entries(node)) {
+              if (isGroup(inner)) {
+                found.push([node, key, inner])
+                queue.push(inner)
+              }
+            }
+          }
+          const finish = (group: Record<string, unknown>): unknown =>
+            lists.has(group)
+              ? Object.entries(group)
+                  .sort((a, b) => Number(a[0]) - Number(b[0]))
+                  .map(([, inner]) => inner)
+              : Object.assign(Object.create(null), group)
+          for (const [parent, key, group] of found.reverse()) {
+            parent[key] = finish(group)
+          }
+          return finish(root)
+        }
+        const deep: string[] = ['filter[dynamic_values]']
+        for (const [key, item] of Object.entries(val)) {
+          const match = /^([^\[\]]+)((?:\[[^\[\]]*\])+)$/.exec(key)
+          const name = match?.[1]
+          const path = match?.[2]
+          if (name !== undefined && path !== undefined && deep.includes(name)) {
+            const parts = path.slice(1, -1).split('][')
+            set(group(name), parts, item)
+            continue
+          }
+          rest.push([key, item])
+        }
+        return Object.fromEntries([
+          ...rest,
+          ...[...groups].map(([name, held]) => [name, settle(held)] as const),
+        ])
+      })
+      .pipe(
+        z.object({
+          name: z
+            .string()
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'name',
+                in: 'query',
+                description: 'The text used to match ticket subjects.',
+                schema: { type: 'string' },
+                example: 'printer',
+                required: false,
+              },
+            }),
+          support_type_scope: TicketSupportTypeScopeParamsSchema,
+          field_id: LookupRelationshipAutocompleteFieldIdFragmentParamsSchema,
+          source: LookupRelationshipAutocompleteSourceFragmentParamsSchema,
+          'filter[dynamic_values]': LookupRelationshipAutocompleteDynamicValuesFragmentParamsSchema,
+          requester_id: LookupRelationshipAutocompleteRequesterIdFragmentParamsSchema,
+          assignee_id: LookupRelationshipAutocompleteAssigneeIdFragmentParamsSchema,
+          organization_id: LookupRelationshipAutocompleteOrganizationIdFragmentParamsSchema,
+          ticket_id: LookupRelationshipAutocompleteTicketIdFragmentParamsSchema,
         }),
-      support_type_scope: TicketSupportTypeScopeParamsSchema,
-      field_id: LookupRelationshipAutocompleteFieldIdFragmentParamsSchema,
-      source: LookupRelationshipAutocompleteSourceFragmentParamsSchema,
-    }),
+      ),
   },
   responses: {
     200: {
@@ -77640,6 +82688,171 @@ export const putApiV2TicketsUpdateManyRoute = createRoute({
     },
   },
   security: [{ oauth2: ['tickets:write'] }],
+})
+
+export const getApiV2TimeZonesJsonRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/time_zones.json',
+  tags: ['Time Zones'],
+  summary: 'List Time Zones',
+  description:
+    'Lists all time zones known to Zendesk, along with their *current* UTC\noffset in minutes. For *full* offset information, including historical\nand future daylight-savings transitions, use\n[Show Time Zone](#show-time-zone).\n\nThe list is sorted by current UTC offset, then by name. The full list is\nalways returned in a single response; `next_page` and `previous_page`\nare always null, and `count` reflects the total number of time zones.\n\nThis endpoint does not require authentication and can be called anonymously.\nIf a request does supply an OAuth bearer token, the token must carry the\n`account_settings:read` or `read` scope.\n\n#### Allowed For\n\n* Anyone',
+  operationId: 'ListTimeZones',
+  request: {
+    query: z.object({
+      moment: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'moment',
+            in: 'query',
+            description:
+              'When true, each time zone object includes a `moment_packed` string that encodes time zone abbreviations, UTC offsets, and transition times.',
+            schema: { type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Success response',
+      content: {
+        'application/json': {
+          schema: OffsetPaginationObjectSchema.and(
+            z
+              .object({ time_zones: z.array(TimeZoneObjectSchema).exactOptional() })
+              .openapi({ required: [] }),
+          ),
+          examples: {
+            default: {
+              value: {
+                count: 152,
+                next_page: null,
+                previous_page: null,
+                time_zones: [
+                  {
+                    formatted_offset: 'GMT-12:00',
+                    iana_name: 'Etc/GMT+12',
+                    name: 'International Date Line West',
+                    offset: -720,
+                    translated_name: 'International Date Line West',
+                    url: 'https://company.zendesk.com/api/v2/time_zones/International%20Date%20Line%20West.json',
+                  },
+                  {
+                    formatted_offset: 'GMT+01:00',
+                    iana_name: 'Europe/Copenhagen',
+                    name: 'Copenhagen',
+                    offset: 60,
+                    translated_name: 'Copenhagen',
+                    url: 'https://company.zendesk.com/api/v2/time_zones/Copenhagen.json',
+                  },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
+  },
+  security: [{ oauth2: ['account_settings:read', 'read'] }],
+})
+
+export const getApiV2TimeZonesTimeZoneJsonRoute = createRoute({
+  method: 'get',
+  path: '/api/v2/time_zones/{time_zone}.json',
+  tags: ['Time Zones'],
+  summary: 'Show Time Zone',
+  description:
+    'Shows detailed information for a single time zone, including its\ncurrent UTC offset.\n\nThis endpoint does not require authentication and can be called anonymously.\nIf a request does supply an OAuth bearer token, the token must carry the\n`account_settings:read` or `read` scope.\n\n#### Allowed For\n\n* Anyone',
+  operationId: 'ShowTimeZone',
+  request: {
+    params: z.object({
+      time_zone: z
+        .string()
+        .openapi({
+          param: {
+            name: 'time_zone',
+            in: 'path',
+            description:
+              'Identifies the time zone to show. Accepts either:\n\n* An IANA Time Zone Database identifier, such as "America/New_York".\n* An ActiveSupport (Rails) short time zone name, such as "Eastern Time (US & Canada)".\n\nIANA identifiers contain a forward slash. Per RFC 3986 this must be\npercent-encoded as "%2F" (such as "America%2FNew_York"), but the API also\naccepts a literal, unencoded slash in the path for compatibility with\nclients that do not encode it.\n\nReturns a 404 if the value does not match a known time zone.',
+            required: true,
+            schema: { type: 'string' },
+            example: 'America/New_York',
+          },
+        }),
+    }),
+    query: z.object({
+      moment: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'moment',
+            in: 'query',
+            description:
+              'When true, the `time_zone` object includes a `moment_packed` string that encodes time zone abbreviations, UTC offsets, and transition times.',
+            schema: { type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Success response',
+      content: {
+        'application/json': {
+          schema: z
+            .object({ time_zone: TimeZoneObjectSchema.exactOptional() })
+            .openapi({ required: [] }),
+          examples: {
+            default: {
+              value: {
+                time_zone: {
+                  formatted_offset: 'GMT-05:00',
+                  iana_name: 'America/New_York',
+                  name: 'Eastern Time (US & Canada)',
+                  offset: -300,
+                  translated_name: 'Eastern Time (US & Canada)',
+                  url: 'https://company.zendesk.com/api/v2/time_zones/Eastern%20Time%20%28US%20%26%20Canada%29.json',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    404: {
+      description:
+        'No time zone matches the requested identifier. This is the generic\nAPI error shape used across the API for a not-found record: `error`\nis the exception class name as a string, and `description` is a\nshort human-readable message (not an object with `title`/`message`).',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              description: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'A short, human-readable description of the error',
+                  example: 'Not found',
+                }),
+              error: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'The name of the error that occurred',
+                  example: 'RecordNotFound',
+                }),
+            })
+            .openapi({ required: [] }),
+          examples: { default: { value: { description: 'Not found', error: 'RecordNotFound' } } },
+        },
+      },
+    },
+  },
+  security: [{ oauth2: ['account_settings:read', 'read'] }],
 })
 
 export const getApiV2TriggerCategoriesRoute = createRoute({
@@ -79596,14 +84809,18 @@ export const putApiV2UsersUserIdRoute = createRoute({
   path: '/api/v2/users/{user_id}',
   tags: ['Users'],
   summary: 'Update User',
+  description: 'Updates a user.\n',
   operationId: 'UpdateUser',
   request: {
     params: z.object({ user_id: UserIdParamsSchema }),
     body: {
       content: {
         'application/json': {
-          schema: UserUpdateRequestSchema,
-          examples: { default: UpdateUserRequestExampleExample },
+          schema: UserUpdateWithSeparationRequestSchema,
+          examples: {
+            default: UpdateUserRequestExampleExample,
+            separation: UpdateUserSeparationRequestExampleExample,
+          },
         },
         'multipart/form-data': {
           schema: z
@@ -79621,22 +84838,33 @@ export const putApiV2UsersUserIdRoute = createRoute({
         'application/json': {
           schema: UserResponseSchema,
           examples: {
-            brand_separated: {
-              value: {
-                user: {
-                  id: 9873843,
-                  name: 'Roger Wilco II',
-                  separation: { brand_id: 123, scope: 'brand' },
-                },
-              },
-            },
+            brand_separated: UpdateUserSeparationResponseExampleExample,
             default: { value: { user: { id: 9873843, name: 'Roger Wilco II' } } },
           },
         },
       },
     },
+    422: {
+      description: 'User validation failed or the requested cross-scope move is ineligible',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: BrandUserMigrationRecordInvalidExampleExample },
+        },
+      },
+    },
+    429: {
+      description: 'User-write or unique-user update rate limit exceeded',
+      content: { 'text/plain': { schema: z.string() } },
+      headers: z.object({
+        'Retry-After': z
+          .int()
+          .exactOptional()
+          .openapi({ description: 'Seconds to wait before retrying', param: { required: false } }),
+      }),
+    },
   },
-  security: [{ oauth2: ['users:write'] }],
+  security: [{ oauth2: ['users:write'] }, { oauth2: ['write'] }],
 })
 
 export const deleteApiV2UsersUserIdRoute = createRoute({
@@ -79720,6 +84948,73 @@ export const getApiV2UsersUserIdBrandAgentsBrandAgentIdRoute = createRoute({
     },
   },
   security: [{ oauth2: ['users:read'] }, { oauth2: ['brands:read'] }],
+})
+
+export const postApiV2UsersUserIdCloneRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/users/{user_id}/clone',
+  tags: ['Users', 'Brand User Migrations'],
+  summary: 'Clone User into a Separated Brand',
+  description:
+    "Creates a user in the brand selected by `user.separation` and moves that\nbrand's ticket references from the source to the new user. The source stays\nin its original scope; references for other brands remain with it.\n\nThe source must be an active end user in account scope or another brand's\nscope. The destination must be an active brand currently accepting users\ninto its separated scope. Cloning into account scope or the source's own\nscope is not supported. Ticket-sharing users cannot be cloned. Matching\nidentities or external IDs already owned in the destination scope cause\nrejection; use Merge or Move References to reuse an existing user.\n\nNo brand interactions are required. This explicitly chosen action can\ntherefore preserve a source that the brand-run migration would update or\nignore. No brand migration run or `migration_id` is required.\n\nReturns HTTP 200 with a `brand_user_migration`, a null `migration_id`, and\nnested `job_status`. Work runs asynchronously. Poll the returned URL with\nthe global OAuth `read` scope. The completed job's `results` is a single\nobject, not an array; inspect `success` and `status`. A successful result's\n`migrated_user_id` identifies the new user. Submission is not completion:\neligibility and ticket-volume checks can still reject the background work.\n`source_user` uses the standard [User JSON format](/api-reference/ticketing/users/users/#json-format).\nResponse examples below show selected user fields, not the complete user object.\n\n#### Allowed For\n\n* Admins and agents permitted to edit the source user and the user in the destination scope\n\n#### Availability\n\nRequires full brand user separation and customer-directed migrations enabled\nfor the account. Returns 404 when this feature is unavailable; authorization\nor parameter checks can fail before the feature check.\n",
+  operationId: 'CloneUser',
+  request: {
+    params: z.object({ user_id: UserIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: UserCloneRequestSchema,
+          examples: { default: UserCloneRequestExampleExample },
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Clone submitted; poll the nested job URL for the result',
+      content: {
+        'application/json': {
+          schema: AdHocUserMigrationResponseSchema,
+          examples: { default: UserCloneResponseExampleExample },
+        },
+      },
+      headers: z.object({
+        'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+      }),
+    },
+    409: {
+      description: 'Another migration attempt holds the source user',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: UserMigrationInProgressExampleExample },
+        },
+      },
+    },
+    422: {
+      description:
+        'Unsupported scope, unavailable destination brand, ineligible source, target-scope ownership collision, or record validation failure',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: {
+            default: {
+              value: {
+                error: {
+                  message:
+                    'This migration action requires a brand, not account-wide, target scope.',
+                  title: 'Failed to clone user',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    429: AdHocUserMigrationTooManyRequestsResponse,
+  },
+  security: [{ oauth2: ['users:write'] }, { oauth2: ['write'] }],
 })
 
 export const getApiV2UsersUserIdComplianceDeletionStatusesRoute = createRoute({
@@ -80471,15 +85766,40 @@ export const putApiV2UsersUserIdMergeRoute = createRoute({
   tags: ['Users'],
   summary: 'Merge End Users',
   description:
-    "Merges the end user specified in the path parameter into the existing end user specified in the request body.\n\nAny two end users can be merged with the exception of end users created by sharing agreements.\n\nTo be eligible for merging, the user in the path parameter must be a requester on 10,000 or fewer tickets. Otherwise, the merge will be blocked.\n\nAgents, admins, and users with more than 10,000 requested tickets cannot be merged.\n\nFor more information about how user data is merged, see [Merging a user's duplicate account](https://support.zendesk.com/hc/en-us/articles/4408887695898) in Zendesk help.\n\n#### Allowed For\n\n* Admins or agents with permission to edit end users\n",
+    "Merges the end user specified in the path parameter into the existing end user specified in the request body.\n\nWithin the same separation scope, the normal merge rules apply. End users\ncreated by sharing agreements cannot be merged.\n\nTo be eligible for merging, the user in the path parameter must be a requester on 10,000 or fewer tickets. Otherwise, the merge will be blocked.\n\nAgents, admins, and users with more than 10,000 requested tickets cannot be merged.\n\n#### Merging across separation scopes\n\nWith full brand user separation and customer-directed migrations enabled,\nthe source and selected destination can belong to different scopes. Both\nmust be active end users in the authenticated account. If the destination\nis brand-scoped, the source must have no confirmed interactions outside\nthat brand. If the destination is account-scoped, the source must have no\nconfirmed brand interactions. Comment interactions can also prevent a merge.\nMatching identities and external IDs in the destination scope must belong\nto the selected destination, not additional users. The ordinary merge\nrestrictions, ticket-volume limit, and configured identity limit also apply.\n\nCross-scope merges run asynchronously, but HTTP 200 still returns the\nselected destination `user`, not a migration resource, job ID, or polling\nURL. It acknowledges submission and does not confirm that the background\nmerge finished. No brand migration run or `migration_id` is required.\nA source already held by another migration returns 422, not 409, on this\nendpoint. Repeating the request is not a job-status query.\n\nOAuth accepts `users:write`, global `write`, or global `read` for this\nendpoint. A token scope does not grant the caller permission to merge users.\n\nFor more information about how user data is merged, see [Merging a user's duplicate account](https://support.zendesk.com/hc/en-us/articles/4408887695898) in Zendesk help.\n\n#### Allowed For\n\n* Admins or agents with permission to edit end users\n",
   operationId: 'MergeEndUsers',
   request: {
     params: z.object({ user_id: UserIdParamsSchema }),
     body: {
       content: {
         'application/json': {
-          schema: UserRequestSchema,
-          examples: { default: MergeEndUsersRequestExampleExample },
+          schema: z
+            .object({
+              user: z
+                .object({
+                  id: z
+                    .preprocess(
+                      (val) =>
+                        typeof val === 'number' && Number.isSafeInteger(val)
+                          ? BigInt(val)
+                          : typeof val === 'string' && /^-?\d+$/.test(val)
+                            ? BigInt(val)
+                            : val,
+                      z.int64(),
+                    )
+                    .openapi({
+                      type: 'integer',
+                      format: 'int64',
+                      description: 'ID of the selected destination user',
+                    }),
+                })
+                .openapi({ required: ['id'] }),
+            })
+            .openapi({ required: ['user'] }),
+          examples: {
+            cross_scope: { value: { user: { id: 202 } } },
+            default: MergeEndUsersRequestExampleExample,
+          },
         },
       },
       required: true,
@@ -80487,7 +85807,8 @@ export const putApiV2UsersUserIdMergeRoute = createRoute({
   },
   responses: {
     200: {
-      description: 'Success response',
+      description:
+        'Destination user; for a cross-scope merge this acknowledges asynchronous submission, not completion',
       content: {
         'application/json': {
           schema: UserResponseSchema,
@@ -80501,13 +85822,106 @@ export const putApiV2UsersUserIdMergeRoute = createRoute({
                 },
               },
             },
+            cross_scope_accepted: {
+              value: {
+                user: {
+                  email: 'sam@example.com',
+                  id: 202,
+                  name: 'Sam Example',
+                  separation: { scope: 'account' },
+                },
+              },
+            },
             default: { value: { user: { id: 35436, name: 'Johnny Agent' } } },
           },
         },
       },
+      headers: z.object({
+        'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+      }),
+    },
+    422: {
+      description:
+        'Merge rejected, including cross-scope eligibility, identity or ticket\nlimits, or another migration holding the source. Returns an error\nstring when a message is available; otherwise the response has no body.\n',
+      content: {
+        'application/json': {
+          schema: z.object({ error: z.string() }).openapi({ required: ['error'] }),
+          examples: {
+            default: { value: { error: 'Alex Example is already being merged. Try again later.' } },
+          },
+        },
+      },
+    },
+    429: AdHocUserMigrationTooManyRequestsResponse,
+  },
+  security: [{ oauth2: ['users:write'] }, { oauth2: ['write'] }, { oauth2: ['read'] }],
+})
+
+export const postApiV2UsersUserIdMoveReferencesRoute = createRoute({
+  method: 'post',
+  path: '/api/v2/users/{user_id}/move_references',
+  tags: ['Users', 'Brand User Migrations'],
+  summary: 'Move User References Across Scopes',
+  description:
+    "Moves one brand's ticket references from the source user in the path to\nthe existing destination user selected by `user.id`. Both users remain in\ntheir original scopes, their identities are not merged, and references for\nother brands remain with the source. The destination is explicit, not\nselected by email or external-ID matching.\n\nBoth users must be active end users in different separation scopes and\nbelong to the authenticated account. `brand.id` selects an active brand\nin that account. If the destination is brand-scoped, it must be that same\nbrand. If the destination is account-scoped, an explicitly selected brand\ncan differ from the source user's brand. If `brand.id` is omitted, the API\ndefaults to the source brand for brand-to-account moves, otherwise the\ndestination brand. Supplying it explicitly is recommended.\n\nNo brand migration run or `migration_id` is required. HTTP 200 returns a\n`brand_user_migration` with a null `migration_id` and nested `job_status`.\nWork runs asynchronously. Poll the job URL with the global OAuth `read`\nscope. The completed job's `results` is a single object with `success`,\n`status`, and, when successful, `migrated_user_id` identifying the selected\ndestination. Submission is not completion: eligibility and ticket-volume\nchecks can still reject the background work.\n`source_user` uses the standard [User JSON format](/api-reference/ticketing/users/users/#json-format).\nResponse examples below show selected user fields, not the complete user object.\n\n#### Allowed For\n\n* Admins and agents permitted to edit both source and destination users\n\n#### Availability\n\nRequires full brand user separation and customer-directed migrations enabled\nfor the account. Returns 404 when this feature is unavailable; authorization\nor parameter checks can fail before the feature check.\n",
+  operationId: 'MoveUserReferences',
+  request: {
+    params: z.object({ user_id: UserIdParamsSchema }),
+    body: {
+      content: {
+        'application/json': {
+          schema: UserMoveReferencesRequestSchema,
+          examples: { default: UserMoveReferencesRequestExampleExample },
+        },
+      },
+      required: true,
     },
   },
-  security: [{ oauth2: ['users:write'] }],
+  responses: {
+    200: {
+      description: 'Reference move submitted; poll the nested job URL for the result',
+      content: {
+        'application/json': {
+          schema: UserMoveReferencesResponseSchema,
+          examples: { default: UserMoveReferencesResponseExampleExample },
+        },
+      },
+      headers: z.object({
+        'Zendesk-RateLimit-Inflight-Jobs': UserMigrationInflightJobsHeaderSchema,
+      }),
+    },
+    409: {
+      description: 'Another migration attempt holds the source user',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: { default: UserMigrationInProgressExampleExample },
+        },
+      },
+    },
+    422: {
+      description:
+        'Users have the same scope, a user is ineligible, the selected brand is unavailable or mismatches the destination scope, or record validation failed',
+      content: {
+        'application/json': {
+          schema: BrandUserMigrationErrorResponseSchema,
+          examples: {
+            default: {
+              value: {
+                error: {
+                  message:
+                    'This migration action requires a brand, not account-wide, target scope.',
+                  title: 'Failed to move tickets',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    429: AdHocUserMigrationTooManyRequestsResponse,
+  },
+  security: [{ oauth2: ['users:write'] }, { oauth2: ['write'] }],
 })
 
 export const getApiV2UsersUserIdOrganizationMembershipsRoute = createRoute({
@@ -81626,113 +87040,227 @@ export const getApiV2UsersAutocompleteRoute = createRoute({
     'Returns an array of users whose name starts with the value specified in the `name` parameter.\nIt only returns users with no foreign identities.\n\n#### Allowed For\n\n* Agents\n',
   operationId: 'AutocompleteUsers',
   request: {
-    query: z.object({
-      name: z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'name',
-            in: 'query',
-            description:
-              'The name to search for the user. You must specify either `name` or `phone`.\n',
-            schema: { type: 'string' },
-            example: 'gil',
-            required: false,
-          },
-        }),
-      phone: z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'phone',
-            in: 'query',
-            description:
-              'The phone number to search for the user. You must specify either `name` or `phone`.\n',
-            schema: { type: 'string' },
-            required: false,
-          },
-        }),
-      filter: z
-        .enum(['assignable', 'requester'])
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'filter',
-            in: 'query',
-            description: 'Filter to apply to autocomplete results.\n',
-            schema: { type: 'string', enum: ['assignable', 'requester'] },
-            required: false,
-          },
-        }),
-      field_id: LookupRelationshipAutocompleteFieldIdFragmentParamsSchema,
-      source: LookupRelationshipAutocompleteSourceFragmentParamsSchema,
-      include: UsersIncludeParamsSchema,
-      per_page: z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int().min(1).max(100),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'per_page',
-            in: 'query',
-            description: 'Number of results to return.',
-            schema: { type: 'integer', minimum: 1, maximum: 100 },
-            required: false,
-          },
-        }),
-      brand_id: ((schema) =>
-        z.union([
-          z.preprocess((val) => {
-            if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
-              return val
-            if (/^-?\d+$/.test(val)) return BigInt(val)
-            const num = Number(val)
-            return Number.isSafeInteger(num) ? BigInt(num) : val
-          }, schema),
-          schema,
-        ]))(
-        z.xor([
-          z.literal('all'),
-          z
+    query: z
+      .looseObject({})
+      .transform((val) => {
+        const rest: [string, unknown][] = []
+        const groups = new Map<string, Record<string, unknown>>()
+        const group = (name: string) => {
+          const found = groups.get(name)
+          if (found !== undefined) return found
+          const made: Record<string, unknown> = Object.create(null)
+          groups.set(name, made)
+          return made
+        }
+        const isGroup = (item: unknown): item is Record<string, unknown> =>
+          typeof item === 'object' && item !== null && !Array.isArray(item)
+        const lists = new WeakSet<object>()
+        const isIndex = (part: string | undefined) => part !== undefined && /^\d*$/.test(part)
+        const child = (target: Record<string, unknown>, key: string, asList: boolean) => {
+          const held = target[key]
+          if (isGroup(held)) return held
+          const made: Record<string, unknown> = Object.create(null)
+          if (asList) lists.add(made)
+          target[key] = made
+          return made
+        }
+        const set = (
+          root: Record<string, unknown>,
+          path: readonly string[],
+          item: unknown,
+        ): void => {
+          const work: [Record<string, unknown>, number, unknown, boolean][] = [
+            [root, 0, item, false],
+          ]
+          for (let job = work.pop(); job !== undefined; job = work.pop()) {
+            const [target, at, value, split] = job
+            const head = path[at]
+            if (head === undefined) continue
+            const next = path[at + 1]
+            if (head === '') {
+              if (!split && Array.isArray(value)) {
+                for (let i = value.length - 1; i >= 0; i -= 1)
+                  work.push([target, at, value[i], true])
+                continue
+              }
+              const size = Object.keys(target).length
+              if (next === undefined) {
+                target[String(size)] = value
+                continue
+              }
+              const free =
+                next === ''
+                  ? -1
+                  : Object.values(target).findIndex((held) => isGroup(held) && !(next in held))
+              work.push([
+                child(target, String(free < 0 ? size : free), isIndex(next)),
+                at + 1,
+                value,
+                false,
+              ])
+              continue
+            }
+            if (next === undefined) {
+              target[head] = value
+              continue
+            }
+            work.push([child(target, head, isIndex(next)), at + 1, value, false])
+          }
+        }
+        const settle = (root: unknown): unknown => {
+          if (!isGroup(root)) return root
+          const found: [Record<string, unknown>, string, Record<string, unknown>][] = []
+          const queue: Record<string, unknown>[] = [root]
+          for (const node of queue) {
+            for (const [key, inner] of Object.entries(node)) {
+              if (isGroup(inner)) {
+                found.push([node, key, inner])
+                queue.push(inner)
+              }
+            }
+          }
+          const finish = (group: Record<string, unknown>): unknown =>
+            lists.has(group)
+              ? Object.entries(group)
+                  .sort((a, b) => Number(a[0]) - Number(b[0]))
+                  .map(([, inner]) => inner)
+              : Object.assign(Object.create(null), group)
+          for (const [parent, key, group] of found.reverse()) {
+            parent[key] = finish(group)
+          }
+          return finish(root)
+        }
+        const deep: string[] = ['filter[dynamic_values]']
+        for (const [key, item] of Object.entries(val)) {
+          const match = /^([^\[\]]+)((?:\[[^\[\]]*\])+)$/.exec(key)
+          const name = match?.[1]
+          const path = match?.[2]
+          if (name !== undefined && path !== undefined && deep.includes(name)) {
+            const parts = path.slice(1, -1).split('][')
+            set(group(name), parts, item)
+            continue
+          }
+          rest.push([key, item])
+        }
+        return Object.fromEntries([
+          ...rest,
+          ...[...groups].map(([name, held]) => [name, settle(held)] as const),
+        ])
+      })
+      .pipe(
+        z.object({
+          name: z
+            .string()
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'name',
+                in: 'query',
+                description:
+                  'The name to search for the user. You must specify either `name` or `phone`.\n',
+                schema: { type: 'string' },
+                example: 'gil',
+                required: false,
+              },
+            }),
+          phone: z
+            .string()
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'phone',
+                in: 'query',
+                description:
+                  'The phone number to search for the user. You must specify either `name` or `phone`.\n',
+                schema: { type: 'string' },
+                required: false,
+              },
+            }),
+          filter: z
+            .enum(['assignable', 'requester'])
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'filter',
+                in: 'query',
+                description: 'Filter to apply to autocomplete results.\n',
+                schema: { type: 'string', enum: ['assignable', 'requester'] },
+                required: false,
+              },
+            }),
+          field_id: LookupRelationshipAutocompleteFieldIdFragmentParamsSchema,
+          source: LookupRelationshipAutocompleteSourceFragmentParamsSchema,
+          'filter[dynamic_values]': LookupRelationshipAutocompleteDynamicValuesFragmentParamsSchema,
+          requester_id: LookupRelationshipAutocompleteRequesterIdFragmentParamsSchema,
+          assignee_id: LookupRelationshipAutocompleteAssigneeIdFragmentParamsSchema,
+          organization_id: LookupRelationshipAutocompleteOrganizationIdFragmentParamsSchema,
+          ticket_id: LookupRelationshipAutocompleteTicketIdFragmentParamsSchema,
+          include: UsersIncludeParamsSchema,
+          per_page: z
             .preprocess(
               (val) =>
-                typeof val === 'number' && Number.isSafeInteger(val)
-                  ? BigInt(val)
-                  : typeof val === 'string' && /^-?\d+$/.test(val)
-                    ? BigInt(val)
-                    : val,
-              z.int64(),
+                typeof val === 'string' &&
+                /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                  ? Number(val)
+                  : val,
+              z.int().min(1).max(100),
             )
-            .openapi({ type: 'integer', format: 'int64' }),
-        ]),
-      )
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'brand_id',
-            in: 'query',
-            description:
-              'When brand separation is enabled, scopes the autocomplete results to users\nbelonging to the specified brand. Only applicable when the account has brand separation enabled.\n\nAccepted values:\n\n* "all" — search all users across all brands (no brand filtering applied).\n* 0 — restrict the autocomplete results to account-scoped (brand-less) users only.\n* A numeric brand id — if the brand has user separation enabled, autocomplete\n  returns only end users belonging to that brand. Agents and admins are not included\n  in the results when filtering by a specific brand. If the brand does not have user\n  separation enabled, the request falls back to account scope (0).\n\nIf `brand_id` is omitted, the account\'s `brand_user_separation_scope_query_default`\n[brand setting](/api-reference/ticketing/account-configuration/account_settings/#brands)\ndecides the scope. If it\'s set to `"error"`, the request is rejected with `400 Bad Request`.\nAgent Workspace, other signed-in Zendesk sessions and internal Zendesk requests always use `all`. The resolved\nscope is returned in the `X-Zendesk-Brand-Id-Scope-Resolved` response header.\n',
-            schema: {
-              oneOf: [
-                { type: 'string', enum: ['all'] },
-                { type: 'integer', format: 'int64' },
-              ],
-            },
-            example: 'all',
-            required: false,
-          },
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'per_page',
+                in: 'query',
+                description: 'Number of results to return.',
+                schema: { type: 'integer', minimum: 1, maximum: 100 },
+                required: false,
+              },
+            }),
+          brand_id: ((schema) =>
+            z.union([
+              z.preprocess((val) => {
+                if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val))
+                  return val
+                if (/^-?\d+$/.test(val)) return BigInt(val)
+                const num = Number(val)
+                return Number.isSafeInteger(num) ? BigInt(num) : val
+              }, schema),
+              schema,
+            ]))(
+            z.xor([
+              z.literal('all'),
+              z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .openapi({ type: 'integer', format: 'int64' }),
+            ]),
+          )
+            .exactOptional()
+            .openapi({
+              param: {
+                name: 'brand_id',
+                in: 'query',
+                description:
+                  'When brand separation is enabled, scopes the autocomplete results to users\nbelonging to the specified brand. Only applicable when the account has brand separation enabled.\n\nAccepted values:\n\n* "all" — search all users across all brands (no brand filtering applied).\n* 0 — restrict the autocomplete results to account-scoped (brand-less) users only.\n* A numeric brand id — if the brand has user separation enabled, autocomplete\n  returns only end users belonging to that brand. Agents and admins are not included\n  in the results when filtering by a specific brand. If the brand does not have user\n  separation enabled, the request falls back to account scope (0).\n\nIf `brand_id` is omitted, the account\'s `brand_user_separation_scope_query_default`\n[brand setting](/api-reference/ticketing/account-configuration/account_settings/#brands)\ndecides the scope. If it\'s set to `"error"`, the request is rejected with `400 Bad Request`.\nAgent Workspace, other signed-in Zendesk sessions and internal Zendesk requests always use `all`. The resolved\nscope is returned in the `X-Zendesk-Brand-Id-Scope-Resolved` response header.\n',
+                schema: {
+                  oneOf: [
+                    { type: 'string', enum: ['all'] },
+                    { type: 'integer', format: 'int64' },
+                  ],
+                },
+                example: 'all',
+                required: false,
+              },
+            }),
         }),
-    }),
+      ),
   },
   responses: {
     200: {
@@ -81833,6 +87361,23 @@ export const postApiV2UsersAutocompleteRoute = createRoute({
         'application/json': {
           schema: z
             .object({
+              assignee_id: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description:
+                    'The id of the selected ticket assignee, used to resolve dynamic filters',
+                }),
               brand_id: z
                 .xor([
                   z.literal('all'),
@@ -81884,14 +87429,53 @@ export const postApiV2UsersAutocompleteRoute = createRoute({
                 .string()
                 .exactOptional()
                 .openapi({ description: 'The name to search for the user', example: 'gil' }),
+              organization_id: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description:
+                    'The id of the organization the requester belongs to, used to resolve dynamic filters',
+                }),
               phone: z
                 .string()
                 .exactOptional()
                 .openapi({ description: 'The phone number to search for the user' }),
+              requester_id: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .exactOptional()
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description: 'The id of the ticket requester, used to resolve dynamic filters',
+                }),
               source: z
                 .string()
                 .exactOptional()
                 .openapi({ description: 'Source for lookup relationship autocomplete' }),
+              ticket_id: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'The id of the ticket being edited, used to resolve dynamic filters',
+                }),
             })
             .openapi({ required: [] }),
           example: { name: 'gil' },
@@ -83109,6 +88693,17 @@ export const postApiV2ViewsRoute = createRoute({
   description:
     '#### Allowed For\n\n* Agents\n\n#### JSON Format\n\nThe JSON format consists of one property, a `view` object that lists the values to set when the view is created.\n\n**Note**: The request must include at least one condition in the `all` array that checks one of the following fields: `status`, `type`, `group_id`, `assignee_id`, or `requester_id`.\n\n| Name        | Description\n| ----------- | -----------\n| title       | Required. The title of the view\n| all         | Required. An array of one or more conditions. A ticket must meet all of them to be included in the view. See [Conditions reference](/documentation/ticketing/reference-guides/conditions-reference)\n| any         | An array of one or more conditions. A ticket must meet any of them to be included in the view. See [Conditions reference](/documentation/ticketing/reference-guides/conditions-reference)\n| description | The description of the view\n| active      | Allowed values are true or false. Determines if the view is displayed or not\n| output      | An object that specifies the columns to display. Example: `"output": {"columns": ["status", "description", "priority"]}`. See [View columns](#view-columns)\n| restriction | An object that describes who can access the view. To give all agents access to the view, omit this property\n\nThe `restriction` object has the following properties.\n\n| Name | Comment\n| ---- | -------\n| type | Allowed values are "Group" or "User"\n| id   | The numeric ID of a single group or user\n| ids  | The numeric IDs of a single or more groups. Recommended for "Group" `type`\n\nIf `type` is "Group", the `ids` property is the preferred method of specifying the group id or ids.\n\n#### Example Request Body\n\n```js\n{\n  "view": {\n    "title": "Kelly\'s tickets",\n    "raw_title": "{{dc.tickets_assigned_to_kelly}}",\n    "description": "Tickets that are assigned to Kelly",\n    "active": true,\n    "restriction": {\n      "type": "User",\n      "id": "213977756"\n    },\n    "all": [\n      {\n        "field": "status",\n        "operator": "less_than",\n        "value": "solved"\n      },\n      {\n        "field": "group_id",\n        "operator": "is",\n        "value": "24000932"\n      },\n      {\n        "field": "custom_fields_360011872073",\n        "operator": "is",\n        "value": "Canada"\n      },\n      ...\n    ],\n    "output": {\n      "columns": ["status", "requester", "assignee"],\n      "group_by": "assignee",\n      "group_order": "desc",\n      "sort_by": "status",\n      "sort_order": "desc"\n    }\n  }\n}\n```\n\n#### View columns\n\nThe `output` request parameter lets you specify what columns to include in the view in the agent interface. Example: `"output": {"columns": ["status", "description", "priority"]}`. The following table lists possible columns for views in the agent UI and the corresponding values in the `columns` array.\n\nFor custom fields, specify the id of the custom field in the `columns` array.\n\nYou can specify a total of 10 columns to a view.\n\n| View column title in UI     | Value                |\n|---------------------------- | -------------------- |\n| Assigned                    | `assigned`           |\n| Assignee                    | `assignee`           |\n| Due Date                    | `due_date`           |\n| Group                       | `group`              |\n| ID                          | `nice_id`            |\n| Updated                     | `updated`            |\n| Assignee updated            | `updated_assignee`   |\n| Requester updated           | `updated_requester`  |\n| Updater                     | `updated_by_type`    |\n| Organization                | `organization`       |\n| Priority                    | `priority`           |\n| Requested                   | `created`            |\n| Requester                   | `requester`          |\n| Requester language          | `locale_id`          |\n| Satisfaction                | `satisfaction_score` |\n| Solved                      | `solved`             |\n| Status category             | `status`             |\n| Subject                     | `description`        |\n| Submitter                   | `submitter`          |\n| Ticket form                 | `ticket_form`        |\n| Type                        | `type`               |\n| Brand                       | `brand`              |\n| Ticket status               | `custom_status_id`   |\n\n#### View sorting\n\nYou can group and sort items in the view by adding items to the `output` parameter:\n\n| Attribute                   | Description\n|-----------------------------| -----------\n| `group_by`, `sort_by`       | Sort or group the tickets by a column in the [View columns](#view-columns) table. The `description`, `submitter` and `custom_status_id` columns are not supported\n| `group_order`, `sort_order` | Either "asc" or "desc"\n',
   operationId: 'CreateView',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: ViewRequestSchema,
+          examples: { default: ViewCreateRequestExampleExample },
+        },
+      },
+      required: true,
+    },
+  },
   responses: {
     200: {
       description: 'Success response',
@@ -83243,6 +88838,15 @@ export const putApiV2ViewsViewIdRoute = createRoute({
         },
       }),
     }),
+    body: {
+      content: {
+        'application/json': {
+          schema: ViewUpdateRequestSchema,
+          examples: { default: ViewUpdateRequestExampleExample },
+        },
+      },
+      required: true,
+    },
   },
   responses: {
     200: {
@@ -83937,6 +89541,17 @@ export const postApiV2ViewsPreviewCountRoute = createRoute({
   summary: 'Preview Ticket Count',
   description: 'Returns the ticket count for a single preview.\n\n#### Allowed For\n\n* Agents\n',
   operationId: 'PreviewCount',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: ViewPreviewCountRequestSchema,
+          examples: { default: ViewPreviewCountRequestExampleExample },
+        },
+      },
+      required: true,
+    },
+  },
   responses: {
     200: {
       description: 'Success response',

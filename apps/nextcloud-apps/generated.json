@@ -15,14 +15,15 @@
     }
   },
   "configs/cloud-federation-api.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "53052df7b032e64a6013cd0ccccd8a947dfeb8d26a7c78ced652c4ce3a03d4aa",
     "sources": {
       "https://raw.githubusercontent.com/nextcloud/server/master/apps/cloud_federation_api/openapi.json": {
-        "etag": "W/\"2e0ff2929cd14057e0498aedaa27063b41a7d6786ab4e8c3b7835505eada8f1b\"",
-        "sha256": "86aad55dc6a2ee32122be2544266de8309f7c58426f4e5619d491c426cd10c52"
+        "etag": "W/\"4b181161df5443d7af0561240844a2e51a744fcacdea48646becb3a793845d8d\"",
+        "sha256": "7e638be1ffab8e677bd459959123114e24b968df667b8af8a5c29eb19e312345",
+        "canonical": "e25385065344d047bd53069f1252e438ef290cfa2bf3fcbbc55cd2a060d81512"
       }
     },
     "typecheck": {
@@ -75,14 +76,15 @@
     }
   },
   "configs/federatedfilesharing.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "eea34a685c88591d620ed7f8ea47579005745d7e0ba01c281e402cba5ae12da1",
     "sources": {
       "https://raw.githubusercontent.com/nextcloud/server/master/apps/federatedfilesharing/openapi.json": {
-        "etag": "W/\"3fe02e578662d59888be60163ab0af6cabd3c4310cb557a8cfe10a57eef7a5cd\"",
-        "sha256": "5abf6fcb4bda1909e96ff565f11fd91f8c8d52f101c56c5dcafc552b1a718eab"
+        "etag": "W/\"ab19a78dce9ce3e704b79fdc35d7f65adb3147117d785e1fd6cfafa3914a1dbe\"",
+        "sha256": "842a1e321018f68736f6d38f9fb1fa67e927d98509ca296acb0ce4baf4b1b5ff",
+        "canonical": "2df48589d551a64130efc718173076e56844939db5298c56e01626e568d3d897"
       }
     },
     "typecheck": {
@@ -90,14 +92,15 @@
     }
   },
   "configs/federation.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "96fb50b02c0bd8bfee0c830c98571f9dfe6a31df9f6501e6ed3ce0bf08659979",
     "sources": {
       "https://raw.githubusercontent.com/nextcloud/server/master/apps/federation/openapi-full.json": {
-        "etag": "W/\"7fd1f2cd8e50e959562944b7667e52f8df71b3b190448f2d479b3f602f131654\"",
-        "sha256": "44692b7a65f77cc511500fd46b8456f19dca9adab7620ae02c29b97ca560ab9b"
+        "etag": "W/\"02fd06d184dc5a4afca0e1515be991fe462b941523c789e1e2181359a58e45a3\"",
+        "sha256": "9148e83bc084dccdd734633b776478e63c6dcc0e6ee770359ea203b5f732f11b",
+        "canonical": "1af2d076b6b5e06fbf9e230d294b66b9fc9c5a56270ec9ba554f779a113d36b0"
       }
     },
     "typecheck": {
@@ -195,14 +198,15 @@
     }
   },
   "configs/oauth2.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "db627dd2c3f076e3ba8174e259d1bd1bafe03c77366951a1958d12f1380c0f92",
     "sources": {
       "https://raw.githubusercontent.com/nextcloud/server/master/apps/oauth2/openapi.json": {
-        "etag": "W/\"7025f04911742dc55495504f1e5e4a277d48f713aec99c0afe44c15c1a9b73a8\"",
-        "sha256": "82c5291370e01aa7bbffc40e02112f6073f7c4466fe64ede3884b761bb612ef5"
+        "etag": "W/\"a789b8442a4dca3f3318e2d466e3fc558558df9caa1d656c1bdee74a218bf76b\"",
+        "sha256": "6dc5703dca4ea82bd602daf459fc5eae00c1d448f2061b463db066628a8305c1",
+        "canonical": "d4ae4802d41bb126cc0b5067b9f24b1871bfaae2e0746b1880eda0bcb06a45af"
       }
     },
     "typecheck": {

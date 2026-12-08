@@ -123,7 +123,7 @@ export const postIndexPhpOcmNotificationsRoute = createRoute({
   method: 'post',
   path: '/index.php/ocm/notifications',
   tags: ['request_handler'],
-  summary: 'Send a notification about an existing share',
+  summary: 'Send a notification about a known share or resource',
   operationId: 'request_handler-receive-notification',
   request: {
     body: {
@@ -134,7 +134,11 @@ export const postIndexPhpOcmNotificationsRoute = createRoute({
               notificationType: z
                 .string()
                 .openapi({ description: 'Notification type, e.g. SHARE_ACCEPTED' }),
-              resourceType: z.string().openapi({ description: 'calendar, file, contact,...' }),
+              resourceType: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'calendar, file, contact,...' }),
               providerId: z
                 .string()
                 .nullable()
@@ -145,8 +149,20 @@ export const postIndexPhpOcmNotificationsRoute = createRoute({
                 .nullable()
                 .exactOptional()
                 .openapi({ description: 'The actual payload of the notification' }),
+              senderDomain: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'Domain of the sending server' }),
+              shareType: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description: 'Type of the recipient the notification is about, e.g. user',
+                }),
             })
-            .openapi({ required: ['notificationType', 'resourceType'] }),
+            .openapi({ required: ['notificationType'] }),
         },
       },
       required: true,
@@ -166,7 +182,7 @@ export const postIndexPhpOcmNotificationsRoute = createRoute({
       content: { 'application/json': { schema: ErrorSchema } },
     },
     501: {
-      description: 'The resource type is not supported',
+      description: 'The resource type or the notification type is not supported',
       content: { 'application/json': { schema: ErrorSchema } },
     },
   },

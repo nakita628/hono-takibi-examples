@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "6e701cc8b24d312fc4430a8a2724be97c1dddc0290490615d567f552209cbd69",
     "sources": {
       "https://developer.zendesk.com/zendesk/oas.yaml": {
-        "etag": "\"6affdcf5-26c3e0\"",
-        "sha256": "7204aaf43e02044c4bb676d73080eccd23297cf4dcecb7967e4ed14ddf69c18f"
+        "etag": "\"6b11fe00-2968ba\"",
+        "sha256": "bcb1eebef79561851d1a7ee3ebe34e03007c2783228a3adc040cf038e60f45c4"
       }
     },
     "typecheck": {

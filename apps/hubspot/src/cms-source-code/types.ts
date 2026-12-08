@@ -1,34 +1,18 @@
 type FileExtractRequest = { path: string }
-type TaskLocator = { id: string; links?: { [x: string]: string } | undefined }
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
-}
+type TaskLocator = { id: string; links?: { [key: string]: string } }
 type ActionResponse = {
   completedAt: string
-  links?: { [x: string]: string } | undefined
-  requestedAt?: string | undefined
+  links?: { [key: string]: string }
+  requestedAt?: string
   startedAt: string
   status: 'CANCELED' | 'COMPLETE' | 'PENDING' | 'PROCESSING'
 }
 type AssetFileMetadata = {
-  archivedAt?: bigint | undefined
-  children?: string[] | undefined
+  archivedAt?: bigint
+  children?: string[]
   createdAt: bigint
   folder: boolean
-  hash?: string | undefined
+  hash?: string
   id: string
   name: string
   updatedAt: bigint
@@ -44,59 +28,51 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 202
           }
-        | { input: { json: FileExtractRequest }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: FileExtractRequest }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/source-code/2026-09/extract/async/tasks/:taskId/status': {
       $get:
         | {
-            input: { param: { taskId: number } }
+            input: { param: { taskId: unknown } }
             output: ActionResponse
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { taskId: number } }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { param: { taskId: unknown } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/cms/source-code/2026-09/:environment/content/:path': {
       $get: {
         input: { param: { environment: string; path: string } }
-        output: Error
-        outputFormat: 'text'
+        output: {}
+        outputFormat: string
         status: 200
       }
       $put:
         | {
-            input: { param: { environment: string; path: string } } & {
-              form: { file?: File | undefined }
-            }
+            input: { param: { environment: string; path: string } } & { form: { file?: File } }
             output: AssetFileMetadata
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { environment: string; path: string } } & {
-              form: { file?: File | undefined }
-            }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { environment: string; path: string } } & { form: { file?: File } }
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
         | {
-            input: { param: { environment: string; path: string } } & {
-              form: { file?: File | undefined }
-            }
+            input: { param: { environment: string; path: string } } & { form: { file?: File } }
             output: AssetFileMetadata
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { environment: string; path: string } } & {
-              form: { file?: File | undefined }
-            }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { environment: string; path: string } } & { form: { file?: File } }
+            output: {}
+            outputFormat: string
             status: 200
           }
       $delete:
@@ -108,8 +84,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { environment: string; path: string } }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -118,7 +94,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { environment: string; path: string } } & {
-              query: { properties?: string | undefined }
+              query: { properties?: string }
             }
             output: AssetFileMetadata
             outputFormat: 'json'
@@ -126,21 +102,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { environment: string; path: string } } & {
-              query: { properties?: string | undefined }
+              query: { properties?: string }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
   } & {
     '/cms/source-code/2026-09/:environment/validate/:path': {
       $post: {
-        input: { param: { environment: string; path: string } } & {
-          form: { file?: File | undefined }
-        }
-        output: Error
-        outputFormat: 'text'
+        input: { param: { environment: string; path: string } } & { form: { file?: File } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }

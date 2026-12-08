@@ -1,4 +1,4 @@
-<h1 id="the-jira-cloud-platform-rest-api">The Jira Cloud platform REST API v1001.0.0-SNAPSHOT-6e27052da36f05e0a0b0bf27ca91a6601810e967</h1>
+<h1 id="the-jira-cloud-platform-rest-api">The Jira Cloud platform REST API v1001.0.0-SNAPSHOT-4559e3c2efd15c7d59864d4e2927a798d37809dc</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
@@ -11180,7 +11180,7 @@ curl https://your-domain.atlassian.net/rest/api/3/field/string/context/defaultVa
 This operation is deprecated
 </aside>
 
-Returns a [paginated](#pagination) list of defaults for a custom field. The results can be filtered by `contextId`, otherwise all values are returned. If no defaults are set for a context, nothing is returned.  
+Returns a [paginated](#pagination) list of defaults for a custom field. The results can be filtered by `contextId`, otherwise all values are returned. Only the base default for each context is returned; issue-type overrides are not included. Use `GET /rest/api/3/field/{fieldId}/context/defaultValues` to retrieve those overrides. An unset base default is represented by an object containing the type and contextId without value properties.  
 The returned object depends on type of the custom field:
 
  *  `CustomFieldContextDefaultValueDate` (type `datepicker`) for date fields.
@@ -11253,7 +11253,7 @@ Forge custom fields [types](https://developer.atlassian.com/platform/forge/manif
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returned if the request is successful.|[PageBeanCustomFieldContextDefaultValue](#schemapagebeancustomfieldcontextdefaultvalue)|
-|400|Bad Request|Returned if one or more of the field's contexts have different default values per issue type, which this endpoint cannot represent. Use `GET /rest/api/3/field/{fieldId}/context/defaultvalues` instead.|None|
+|400|Bad Request|Returned if the request is invalid or the field type is unsupported.|None|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|None|
 |403|Forbidden|Returned if the user does not have the required permissions.|None|
 |404|Not Found|Returned if the custom field is not found.|None|
@@ -11431,11 +11431,9 @@ curl https://your-domain.atlassian.net/rest/api/3/field/string/context/defaultVa
 
 Returns a paginated list of default values grouped by custom field context.
 
-Each returned `ContextDefaultValuesBean` has a `contextId` and a `defaultValues` list of `IssueTypeDefaultValueBean` entries - one per issue-type-scoped default value configured for the context. An entry with `"isAnyIssueType": true` represents the catch-all default that applies to every issue type covered by the context that is not covered by a more specific entry; a non-null `issueTypeId` represents a default that only applies to that issue type.
+Each context includes its base default with `isAnyIssueType=true`, even in a restricted context or when unset (`value: null`). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by `issueTypeId` limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.
 
-For contexts that have not been converted to the multiple-contexts data model, exactly one entry is returned per context with `isAnyIssueType=true`. For converted contexts, one entry is returned per configured per-issue-type default.
-
-The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint).
+The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint). The response omits the picker settings `versionOrder` and `userFilter`.
 
 Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
 
@@ -11447,7 +11445,7 @@ Only tenants enrolled in the early access program (EAP) can access this resource
 |---|---|---|---|---|
 |fieldId|path|string|true|The ID of the custom field, for example `customfield\_10000`.|
 |contextId|query|[integer(int64)]|false|The IDs of the contexts to return default values for. If omitted, default values for every context the custom field has are returned.|
-|issueTypeId|query|[string]|false|The IDs of the issue types to restrict the returned per-issue-type default values to. If omitted, default values for every issue type are returned. This filter never removes the catch-all `isAnyIssueType` entry of a context.|
+|issueTypeId|query|[string]|false|The IDs of the issue types whose stored overrides are returned. If omitted, all stored overrides are returned. Each returned context includes its base default regardless of this filter.|
 |startAt|query|integer(int64)|false|The index of the first item to return in a page of results (page offset).|
 |maxResults|query|integer(int32)|false|The maximum number of items to return per page.|
 
@@ -11472,9 +11470,8 @@ Only tenants enrolled in the early access program (EAP) can access this resource
           "issueTypeId": "string",
           "value": {
             "cascadingOptionId": "string",
-            "contextId": "string",
             "optionId": "string",
-            "type": "string"
+            "type": "option.cascading"
           }
         }
       ]
@@ -11500,6 +11497,7 @@ Only tenants enrolled in the early access program (EAP) can access this resource
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returned if the request is successful.|[PageBeanContextDefaultValues](#schemapagebeancontextdefaultvalues)|
+|400|Bad Request|Returned if the request is invalid or the field type does not support retrieving default values.|None|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|None|
 |403|Forbidden|Returned if the user does not have the required permissions, or the feature is not enabled for the tenant.|None|
 |404|Not Found|Returned if the custom field is not found.|None|
@@ -11522,17 +11520,22 @@ curl https://your-domain.atlassian.net/rest/api/3/field/string/context/defaultVa
   -H 'Accept: application/json' \
   -H "Authorization: Basic ${CREDENTIALS}" \
   -d '{
-    "defaultValues": [
+    "contexts": [
       {
         "contextId": 0,
-        "isAnyIssueType": true,
-        "issueTypeId": "string",
-        "value": {
-          "cascadingOptionId": "string",
-          "contextId": "string",
-          "optionId": "string",
-          "type": "string"
-        }
+        "defaultValues": [
+          {
+            "isAnyIssueType": true,
+            "issueTypeId": "string",
+            "operation": "set",
+            "value": {
+              "cascadingOptionId": "string",
+              "optionId": "string",
+              "type": "option.cascading"
+            }
+          }
+        ],
+        "mode": "merge"
       }
     ]
   }'
@@ -11544,23 +11547,28 @@ Updates default values for individual issue types in custom field contexts.
 
 Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
 
-Each entry targets either one issue type through \{@code issueTypeId\}, or the catch-all configuration through \{@code isAnyIssueType=true\}. A null value removes the default for that target. Entries not included in the request are left unchanged.
+Each entry targets either one issue type through `issueTypeId`, or the catch-all configuration through `isAnyIssueType=true`. Null clears the base default. The value may omit `versionOrder` and `userFilter` or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to `set`, which requires a value. `operation="removeOverride"` requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.
 
 > Body parameter
 
 ```json
 {
-  "defaultValues": [
+  "contexts": [
     {
       "contextId": 0,
-      "isAnyIssueType": true,
-      "issueTypeId": "string",
-      "value": {
-        "cascadingOptionId": "string",
-        "contextId": "string",
-        "optionId": "string",
-        "type": "string"
-      }
+      "defaultValues": [
+        {
+          "isAnyIssueType": true,
+          "issueTypeId": "string",
+          "operation": "set",
+          "value": {
+            "cascadingOptionId": "string",
+            "optionId": "string",
+            "type": "option.cascading"
+          }
+        }
+      ],
+      "mode": "merge"
     }
   ]
 }
@@ -11570,9 +11578,9 @@ Each entry targets either one issue type through \{@code issueTypeId\}, or the c
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|fieldId|path|string|true|The ID of the custom field, for example \{@code customfield\_10000\}.|
+|fieldId|path|string|true|The ID of the custom field, for example `customfield_10000`.|
 |body|body|[CustomFieldContextDefaultValuesUpdate](#schemacustomfieldcontextdefaultvaluesupdate)|true|The default values to update.|
-|» defaultValues|body|[[IssueTypeDefaultValueUpdate](#schemaissuetypedefaultvalueupdate)]|false|The default values to update.|
+|» contexts|body|[[ContextDefaultValueUpdate](#schemacontextdefaultvalueupdate)]|true|The contexts to update.|
 
 > Example responses
 
@@ -11590,7 +11598,7 @@ null
 |400|Bad Request|Returned if the request, issue type, or default value is invalid, or the field type is unsupported.|None|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|None|
 |403|Forbidden|Returned if the user cannot administer the custom field, or the feature is not enabled for the tenant.|None|
-|404|Not Found|Returned if the custom field or a context is not found.|None|
+|404|Not Found|Returned if the custom field, a context, or a referenced option, user, group, project, or version is not found. An option from another context is treated as not found.|None|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -12006,9 +12014,9 @@ curl https://your-domain.atlassian.net/rest/api/3/field/string/context/0/issuety
 
 Adds issue types to a custom field context, appending the issue types to the issue types list.
 
-A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \{@code isAnyIssueType\} is true. A supplied \{@code defaultValue\} applies to newly added mappings. If omitted, the default value of the first existing issue type mapping is copied. Existing mappings retain their defaults.
+A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. Specific IDs and `isAnyIssueType=true` are mutually exclusive.
 
-If any of the issue types exists in the custom field context, the operation fails and no issue types are added.
+If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting `isAnyIssueType=true` when the context already applies to all issue types also returns HTTP 400.
 
 This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)
 
@@ -12033,8 +12041,7 @@ This API will not allow adding issue types to the global context from April 2026
 |fieldId|path|string|true|The ID of the custom field.|
 |contextId|path|integer(int64)|true|The ID of the context.|
 |body|body|[AddIssueTypesToContext](#schemaaddissuetypestocontext)|true|none|
-|» defaultValue|body|[CustomFieldContextDefaultValue](#schemacustomfieldcontextdefaultvalue)|false|none|
-|» isAnyIssueType|body|boolean|false|Whether to add or retain the any-issue-type mapping. At least one of this property or issueTypeIds is required. Defaults to false.|
+|» isAnyIssueType|body|boolean|false|Whether to replace applicability with all issue types. Mutually exclusive with specific issueTypeIds. Defaults to false.|
 |» issueTypeIds|body|[string \| null]|false|The issue type IDs to add. Optional when isAnyIssueType is true.|
 
 > Example responses
@@ -21250,6 +21257,8 @@ curl https://your-domain.atlassian.net/rest/api/3/issuesecurityschemes \
 
 Creates a security scheme with security scheme levels and levels' members. You can create up to 100 security scheme levels and security scheme levels' members per request.
 
+For `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.
+
 **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 
 > Body parameter
@@ -21337,7 +21346,7 @@ Creates a security scheme with security scheme levels and levels' members. You c
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Returned if the request is successful.|[SecuritySchemeId](#schemasecurityschemeid)|
-|400|Bad Request|Returned if the request is invalid.|[ErrorCollection](#schemaerrorcollection)|
+|400|Bad Request|Returned if the request is invalid, including when a `groupCF` member references a custom field type deprecated for group grants.|[ErrorCollection](#schemaerrorcollection)|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|[ErrorCollection](#schemaerrorcollection)|
 |403|Forbidden|Returned if the user doesn't have the necessary permission.|[ErrorCollection](#schemaerrorcollection)|
 |422|Unprocessable Entity|Returned if the number of issue security levels requested exceeds the limit for an issue security scheme.|[LimitExceededResponseBean](#schemalimitexceededresponsebean)|
@@ -21850,7 +21859,7 @@ curl https://your-domain.atlassian.net/rest/api/3/issuesecurityschemes/search \
 `GET /rest/api/3/issuesecurityschemes/search`
 
 Returns a [paginated](#pagination) list of issue security schemes.  
-If you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use \{@link IssueSecuritySchemeResource\#searchProjectsUsingSecuritySchemes(String, String, Set, Set)\} to obtain all projects related to scheme.
+If you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use [Get projects using issue security schemes](#api-rest-api-3-issuesecurityschemes-project-get) to obtain all projects related to scheme.
 
 Only issue security schemes in the context of classic projects are returned.
 
@@ -22162,6 +22171,8 @@ curl https://your-domain.atlassian.net/rest/api/3/issuesecurityschemes/string/le
 
 Adds levels and levels' members to the issue security scheme. You can add up to 100 levels per request.
 
+For `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.
+
 **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 
 > Body parameter
@@ -22255,7 +22266,7 @@ null
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|Returned if the request is successful.|Inline|
-|400|Bad Request|Returned if the request is invalid.|[ErrorCollection](#schemaerrorcollection)|
+|400|Bad Request|Returned if the request is invalid, including when a `groupCF` member references a custom field type deprecated for group grants.|[ErrorCollection](#schemaerrorcollection)|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|[ErrorCollection](#schemaerrorcollection)|
 |403|Forbidden|Returned if the user doesn't have the necessary permission.|[ErrorCollection](#schemaerrorcollection)|
 |404|Not Found|Returned if the security scheme isn't found.|[ErrorCollection](#schemaerrorcollection)|
@@ -22509,6 +22520,8 @@ curl https://your-domain.atlassian.net/rest/api/3/issuesecurityschemes/string/le
 
 Adds members to the issue security level. You can add up to 100 members per request.
 
+For a `groupCF` member, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types. This validation does not remove existing members or prevent their retrieval or removal.
+
 **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 
 > Body parameter
@@ -22582,7 +22595,7 @@ null
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |204|No Content|Returned if the request is successful.|Inline|
-|400|Bad Request|Returned if the request is invalid.|[ErrorCollection](#schemaerrorcollection)|
+|400|Bad Request|Returned if the request is invalid, including when a `groupCF` member references a custom field type deprecated for group grants.|[ErrorCollection](#schemaerrorcollection)|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|[ErrorCollection](#schemaerrorcollection)|
 |403|Forbidden|Returned if the user doesn't have the necessary permission.|[ErrorCollection](#schemaerrorcollection)|
 |404|Not Found|Returned if the security scheme isn't found.|[ErrorCollection](#schemaerrorcollection)|
@@ -25179,6 +25192,7 @@ null
 |400|Bad Request|Returned if the request is invalid.|None|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|None|
 |404|Not Found|Returned if:<br><br> *  voting is disabled.<br> *  the issue is not found.|None|
+|413|Payload Too Large|Returned if the per-issue voter limit of 50,000 has been reached.|None|
 
 <aside class="warning">
 Authentication is optional for this operation. To authenticate, use one of the following methods:
@@ -25374,6 +25388,8 @@ curl https://your-domain.atlassian.net/rest/api/3/issue/string/watchers \
 
 Adds a user as a watcher of an issue by passing the account ID of the user. For example, `"5b10ac8d82e05b22cc7d4ef5"`. If no user is specified the calling user is added.
 
+This operation is idempotent. If the user is already a watcher of the issue, the request succeeds and makes no change, so there is no need to check the watcher list before calling it.
+
 This operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.
 
 **[Permissions](#permissions) required:**
@@ -25407,7 +25423,7 @@ null
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|204|No Content|Returned if the request is successful.|Inline|
+|204|No Content|Returned if the request is successful, including when the user is already a watcher of the issue.|Inline|
 |400|Bad Request|Returned if the request is invalid.|None|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|None|
 |403|Forbidden|Returned if the user does not have the permission to manage the watcher list.|None|
@@ -30874,7 +30890,7 @@ In addition, you can pass custom context variables along with their types. You c
  *  `json`: A JSON object containing custom content.
  *  `list`: A JSON list of `user`, `issue`, or `json` variable types.
 
-This operation can be accessed anonymously.
+This operation can be accessed anonymously. **Anonymous access is deprecated and will be removed on 7 June 2027.** After that date, anonymous requests will be rejected and requests must be authenticated. Until then, anonymous responses include `Deprecation`, `Sunset`, and `Link` headers. [More details](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3612)
 
 **[Permissions](#permissions) required**: None. However, an expression may return different results for different users depending on their permissions. For example, different users may see different comments on the same issue.  
 Permission to access Jira Software is required to access Jira Software context variables (`board` and `sprint`) or fields (for example, `issue.sprint`).
@@ -32118,6 +32134,23 @@ The following `types` are available. The expected values for `parameter` and `va
  *  `user` Grant for the specified user (`parameter` : user ID - historically this was the userkey but that is deprecated and the account ID should be used, `value` : user ID).
  *  `userCustomField` Grant for a user selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID).
 
+#### Group custom field grants ####
+
+For new `groupCustomField` grants, use a Group Picker (single group) or Group Picker (multiple groups) custom field. The following custom field types are deprecated for group grants:
+
+ *  Select List (single choice)
+ *  Select List (multiple choices)
+ *  Radio Buttons
+ *  Checkboxes
+ *  Date Time Picker
+ *  Short text (plain text only), previously Text Field (single line)
+ *  Category
+ *  Epic Status
+
+Requests that create group custom field grants referencing these types return `400 Bad Request`. This restriction also applies to `groupCF` members added to issue security levels. It does not deprecate these field types for other uses or change user custom field grants.
+
+This validation does not remove existing grants or prevent their retrieval or deletion.
+
 #### Built-in permissions ####
 
 The [built-in Jira permissions](https://confluence.atlassian.com/x/yodKLg) are listed below. Apps can also define custom permissions. See the [project permission](https://developer.atlassian.com/cloud/jira/platform/modules/project-permission/) and [global permission](https://developer.atlassian.com/cloud/jira/platform/modules/global-permission/) module documentation for more information.
@@ -32239,6 +32272,8 @@ curl https://your-domain.atlassian.net/rest/api/3/permissionscheme \
 
 Creates a new permission scheme. You can create a permission scheme with or without defining a set of permission grants.
 
+For group custom field grants, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.
+
 **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 
 > Body parameter
@@ -32298,7 +32333,7 @@ Creates a new permission scheme. You can create a permission scheme with or with
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Returned if the permission scheme is created.|[PermissionScheme](#schemapermissionscheme)|
-|400|Bad Request|Returned if the request is invalid.|None|
+|400|Bad Request|Returned if the request is invalid, including when a group custom field grant references a custom field type deprecated for group grants.|None|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|None|
 |403|Forbidden|Returned if the user does not have the necessary permission or the feature is not available in the Jira plan.|None|
 |422|Unprocessable Entity|Returned if the limit on grants per permission is breached while creating the new permission scheme. The limit applies to each permission separately rather than to the scheme as a whole, and the response body identifies the permission that breached it. No permission scheme is created.|[LimitExceededResponseBean](#schemalimitexceededresponsebean)|
@@ -32389,6 +32424,7 @@ Updates a permission scheme. Below are some important things to note when using 
  *  If a permissions list is present in the request, then it is set in the permission scheme, overwriting *all existing* grants.
  *  If you want to update only the name and description, then do not send a permissions list in the request.
  *  Sending an empty list will remove all permission grants from the permission scheme.
+ *  New group custom field grants referencing deprecated field types return `400 Bad Request`. Use Group Picker (single group) or Group Picker (multiple groups) custom fields. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types. Existing grants that are unchanged in the request are not rejected by this validation.
 
 If you want to add or delete a permission grant instead of updating the whole list, see [Create permission grant](#api-rest-api-3-permissionscheme-schemeId-permission-post) or [Delete permission scheme entity](#api-rest-api-3-permissionscheme-schemeId-permission-permissionId-delete).
 
@@ -32454,6 +32490,7 @@ See [About permission schemes and grants](../api-group-permission-schemes/#about
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Returned if the scheme is updated.|[PermissionScheme](#schemapermissionscheme)|
+|400|Bad Request|Returned if the request is invalid, including when a new group custom field grant references a custom field type deprecated for group grants.|None|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|None|
 |403|Forbidden|Returned if:<br><br> *  the user does not have the necessary permission to update permission schemes.<br> *  the Jira instance is Jira Core Free or Jira Software Free. Permission schemes cannot be updated on free plans.|None|
 |404|Not Found|Returned if the permission scheme is not found.|None|
@@ -32574,6 +32611,8 @@ curl https://your-domain.atlassian.net/rest/api/3/permissionscheme/0/permission 
 
 Creates a permission grant in a permission scheme.
 
+For a group custom field grant, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.
+
 **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 
 > Body parameter
@@ -32629,7 +32668,7 @@ Creates a permission grant in a permission scheme.
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|Returned if the scheme permission is created.|[PermissionGrant](#schemapermissiongrant)|
-|400|Bad Request|Returned if the value for expand is invalid or the same permission grant is present.|None|
+|400|Bad Request|Returned if the value for expand is invalid, the same permission grant is present, or a group custom field grant references a custom field type deprecated for group grants.|None|
 |401|Unauthorized|Returned if the authentication credentials are incorrect or missing.|None|
 |403|Forbidden|Returned if the user does not have the necessary permission.|None|
 |422|Unprocessable Entity|422 response|[LimitExceededResponseBean](#schemalimitexceededresponsebean)|
@@ -34106,7 +34145,7 @@ curl https://your-domain.atlassian.net/rest/api/3/policies \
 
 Returns a paginated summary of all known policies, including their names, descriptions, and which projects each policy is assigned to.
 
-Omit cursor for the first page and pass the returned \{@code nextPageCursor\} for subsequent pages. The legacy \{@code startAt\} and \{@code total\} fields are null because an offset and total are not available in cursor mode.
+Omit cursor for the first page and pass the returned `nextPageCursor` for subsequent pages. The legacy `startAt` and `total` fields are null because an offset and total are not available in cursor mode.
 
 <h3 id="get-all-policies-parameters">Parameters</h3>
 
@@ -36277,7 +36316,7 @@ Returns the consolidated classification configuration for a project's admin sett
 
 This includes permitted classification levels (with status), the project's default classification level, the organization's default classification level, and the container override setting.
 
-**[Permissions](#permissions) required:**
+**[Permissions](#permissions) required:** any **one** of the following is sufficient.
 
  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
@@ -36326,7 +36365,7 @@ curl https://your-domain.atlassian.net/rest/api/3/project/string/classification-
 
 Returns the default data classification for a project.
 
-**[Permissions](#permissions) required:**
+**[Permissions](#permissions) required:** any **one** of the following is sufficient.
 
  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
@@ -36380,7 +36419,7 @@ curl https://your-domain.atlassian.net/rest/api/3/project/string/classification-
 
 Updates the default data classification level for a project.
 
-**[Permissions](#permissions) required:**
+**[Permissions](#permissions) required:** any **one** of the following is sufficient.
 
  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -36440,7 +36479,7 @@ curl https://your-domain.atlassian.net/rest/api/3/project/string/classification-
 
 Remove the default data classification level for a project.
 
-**[Permissions](#permissions) required:**
+**[Permissions](#permissions) required:** any **one** of the following is sufficient.
 
  *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
  *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -39746,8 +39785,8 @@ This API endpoint allows you to get a live custom project template details by ei
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|projectId|query|string|false|optional - The \{@link String\} containing the project key linked to the custom template to retrieve|
-|templateKey|query|string|false|optional - The \{@link String\} containing the key of the custom template to retrieve|
+|projectId|query|string|false|optional - The project key linked to the custom template to retrieve|
+|templateKey|query|string|false|optional - The key of the custom template to retrieve|
 
 > Example responses
 
@@ -39816,7 +39855,7 @@ This API endpoint allows you to remove a specified customised template
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|templateKey|query|string|true|The \{@link String\} containing the key of the custom template to remove|
+|templateKey|query|string|true|The key of the custom template to remove|
 
 > Example responses
 
@@ -41420,8 +41459,9 @@ This operation can be accessed anonymously.
 |action|query|string|false|Filter results by projects for which the user can:<br><br> *  `view` the project, meaning that they have one of the following permissions:<br>    <br>     *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.<br>     *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.<br>     *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).<br> *  `browse` the project, meaning that they have the *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.<br> *  `edit` the project, meaning that they have one of the following permissions:<br>    <br>     *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.<br>     *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).<br> *  `create` the project, meaning that they have the *Create issues* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project in which the issue is created.|
 |expand|query|string|false|Use [expand](#expansion) to include additional information in the response. This parameter accepts a comma-separated list. Expanded options include:<br><br> *  `description` Returns the project description.<br> *  `projectKeys` Returns all project keys associated with a project.<br> *  `lead` Returns information about the project lead.<br> *  `issueTypes` Returns all issue types associated with the project.<br> *  `url` Returns the URL associated with the project.<br> *  `insight` EXPERIMENTAL. Returns the insight details of total issue count and last issue update time for the project.|
 |status|query|[string]|false|EXPERIMENTAL. Filter results by project status:<br><br> *  `live` Search live projects.<br> *  `archived` Search archived projects.<br> *  `deleted` Search deleted projects, those in the recycle bin.|
-|properties|query|[[StringList](#schemastringlist)]|false|EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list.|
-|propertyQuery|query|string|false|EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.|
+|properties|query|[[StringList](#schemastringlist)]|false|A list of project properties to return for the project. This parameter accepts a comma-separated list.|
+|propertyQuery|query|string|false|A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.|
+|nullsLast|query|boolean|false|EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by.|
 
 #### Enumerated Values
 
@@ -50993,7 +51033,6 @@ Due to server-side optimizations, workflows with an empty list of rules may be r
 |keys|query|[string]|false|The transition rule class keys, as defined in the Connect or the Forge app descriptor, of the transition rules to return.|
 |workflowNames|query|[string]|false|The list of workflow names to filter by.|
 |withTags|query|[string]|false|The list of `tags` to filter by.|
-|draft|query|boolean|false|**Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).|
 |expand|query|string|false|Use [expand](#expansion) to include additional information in the response. This parameter accepts `transition`, which, for each rule, returns information about the transition the rule is assigned to.|
 
 #### Enumerated Values
@@ -51127,8 +51166,6 @@ To assist with app migration, this operation can be used to:
 
 Rules are enabled if the `disabled` parameter is not provided.
 
-**Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
-
 **[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.
 
 > Body parameter
@@ -51187,7 +51224,7 @@ Rules are enabled if the `disabled` parameter is not provided.
 > 200 Response
 
 ```json
-"{\"updateResults\":[{\"workflowId\":{\"name\":\"Workflow with one rule not updated\",\"draft\":false},\"ruleUpdateErrors\":{\"example-rule-id\":[\"The rule with this id does not exist: example-rule-id\"]},\"updateErrors\":[]},{\"workflowId\":{\"name\":\"Workflow with all rules successfully updated\",\"draft\":true},\"ruleUpdateErrors\":{},\"updateErrors\":[]},{\"workflowId\":{\"name\":\"Non-existing workflow\",\"draft\":false},\"ruleUpdateErrors\":{},\"updateErrors\":[\"Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}\"]}]}"
+"{\"updateResults\":[{\"workflowId\":{\"name\":\"Workflow with one rule not updated\",\"draft\":false},\"ruleUpdateErrors\":{\"example-rule-id\":[\"The rule with this id does not exist: example-rule-id\"]},\"updateErrors\":[]},{\"workflowId\":{\"name\":\"Workflow with all rules successfully updated\",\"draft\":false},\"ruleUpdateErrors\":{},\"updateErrors\":[]},{\"workflowId\":{\"name\":\"Non-existing workflow\",\"draft\":false},\"ruleUpdateErrors\":{},\"updateErrors\":[\"Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}\"]}]}"
 ```
 
 > 400 Response
@@ -51273,8 +51310,6 @@ Deletes workflow transition rules from one or more workflows. These rule types a
 
 Only rules created by the calling Connect app can be deleted.
 
-**Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
-
 **[Permissions](#permissions) required:** Only Connect apps can use this operation.
 
 > Body parameter
@@ -51309,7 +51344,7 @@ Only rules created by the calling Connect app can be deleted.
 > 200 Response
 
 ```json
-"{\"updateResults\":[{\"workflowId\":{\"name\":\"Workflow with one rule not updated\",\"draft\":false},\"ruleUpdateErrors\":{\"example-rule-id\":[\"The rule with this id does not exist: example-rule-id\"]},\"updateErrors\":[]},{\"workflowId\":{\"name\":\"Workflow with all rules successfully updated\",\"draft\":true},\"ruleUpdateErrors\":{},\"updateErrors\":[]},{\"workflowId\":{\"name\":\"Non-existing workflow\",\"draft\":false},\"ruleUpdateErrors\":{},\"updateErrors\":[\"Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}\"]}]}"
+"{\"updateResults\":[{\"workflowId\":{\"name\":\"Workflow with one rule not updated\",\"draft\":false},\"ruleUpdateErrors\":{\"example-rule-id\":[\"The rule with this id does not exist: example-rule-id\"]},\"updateErrors\":[]},{\"workflowId\":{\"name\":\"Workflow with all rules successfully updated\",\"draft\":false},\"ruleUpdateErrors\":{},\"updateErrors\":[]},{\"workflowId\":{\"name\":\"Non-existing workflow\",\"draft\":false},\"ruleUpdateErrors\":{},\"updateErrors\":[\"Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}\"]}]}"
 ```
 
 > 400 Response
@@ -51407,7 +51442,7 @@ Returns a workflow and related statuses for a specified workflow id and version 
 > 200 Response
 
 ```json
-"{\"statuses\":[{\"description\":\"An example status description.\",\"id\":\"10003\",\"name\":\"To Do\",\"scope\":{\"type\":\"GLOBAL\"},\"statusCategory\":\"To Do Category\",\"statusReference\":\"10003\"}],\"workflows\":[{\"created\":\"2025-10-20 02:32:12.410331\",\"description\":\"An example workflow description.\",\"id\":\"c5ef565c-1b1e-427e-bc3b-e677b0dc027c\",\"lastUpdateAuthorAAID\":\"123456789\",\"name\":\"Example Workflow\",\"scope\":{\"type\":\"GLOBAL\"},\"startPointLayout\":{\"x\":20.0,\"y\":40.0},\"statuses\":[{\"deprecated\":false,\"layout\":{\"x\":10.0,\"y\":20.0},\"properties\":{},\"statusReference\":\"10003\"}],\"transitions\":[],\"updated\":\"2025-11-21 03:20:39.15096\",\"version\":{\"id\":\"93a7cb12-c503-442a-9e09-654eb7f4dfe2\",\"versionNumber\":4}}]}"
+"{\"statuses\":[{\"description\":\"An example status description.\",\"id\":\"10003\",\"name\":\"To Do\",\"scope\":{\"type\":\"GLOBAL\"},\"statusCategory\":\"To Do Category\",\"statusReference\":\"10003\"}],\"workflows\":[{\"changeSummary\":{\"fromVersion\":3,\"summary\":\"Added a Done status and a transition to it.\",\"writtenAt\":\"2025-11-21 03:20:39.672\"},\"created\":\"2025-10-20 02:32:12.410331\",\"description\":\"An example workflow description.\",\"id\":\"c5ef565c-1b1e-427e-bc3b-e677b0dc027c\",\"lastUpdateAuthorAAID\":\"123456789\",\"name\":\"Example Workflow\",\"scope\":{\"type\":\"GLOBAL\"},\"startPointLayout\":{\"x\":20.0,\"y\":40.0},\"statuses\":[{\"deprecated\":false,\"layout\":{\"x\":10.0,\"y\":20.0},\"properties\":{},\"statusReference\":\"10003\"}],\"transitions\":[],\"updated\":\"2025-11-21 03:20:39.15096\",\"version\":{\"id\":\"93a7cb12-c503-442a-9e09-654eb7f4dfe2\",\"versionNumber\":4}}]}"
 ```
 
 <h3 id="read-workflow-version-from-history-responses">Responses</h3>
@@ -51472,7 +51507,7 @@ Returns a list of workflow history entries for a specified workflow id.
 > 200 Response
 
 ```json
-"{\"entries\":[{\"isIntermediate\":false,\"workflowId\":\"c5ef565c-1b1e-427e-bc3b-e677b0dc027c\",\"workflowVersion\":4,\"writtenAt\":\"2025-11-20 02:21:19.598\"},{\"isIntermediate\":true,\"workflowId\":\"c5ef565c-1b1e-427e-bc3b-e677b0dc027c\",\"workflowVersion\":3,\"writtenAt\":\"2025-11-19 02:23:17.465\"}]}"
+"{\"entries\":[{\"changeSummary\":{\"fromVersion\":3,\"summary\":\"Added a Done status and a transition to it.\",\"writtenAt\":\"2025-11-20 02:21:20.112\"},\"isIntermediate\":false,\"workflowId\":\"c5ef565c-1b1e-427e-bc3b-e677b0dc027c\",\"workflowVersion\":4,\"writtenAt\":\"2025-11-20 02:21:19.598\"},{\"isIntermediate\":true,\"workflowId\":\"c5ef565c-1b1e-427e-bc3b-e677b0dc027c\",\"workflowVersion\":3,\"writtenAt\":\"2025-11-19 02:23:17.465\"}]}"
 ```
 
 <h3 id="list-workflow-history-entries-responses">Responses</h3>
@@ -53337,6 +53372,7 @@ curl https://your-domain.atlassian.net/rest/api/3/workflows/update \
     ],
     "workflows": [
       {
+        "changeSummary": "Added a Done status and a transition to it.",
         "defaultStatusMappings": [
           {
             "newStatusReference": "10011",
@@ -53487,6 +53523,7 @@ Update workflows and related statuses.
   ],
   "workflows": [
     {
+      "changeSummary": "Added a Done status and a transition to it.",
       "defaultStatusMappings": [
         {
           "newStatusReference": "10011",
@@ -53668,6 +53705,7 @@ curl https://your-domain.atlassian.net/rest/api/3/workflows/update/validation \
       ],
       "workflows": [
         {
+          "changeSummary": "Added a Done status and a transition to it.",
           "defaultStatusMappings": [
             {
               "newStatusReference": "10011",
@@ -53826,6 +53864,7 @@ Validate the payload for bulk update workflows.
     ],
     "workflows": [
       {
+        "changeSummary": "Added a Done status and a transition to it.",
         "defaultStatusMappings": [
           {
             "newStatusReference": "10011",
@@ -54201,12 +54240,6 @@ basicAuth
 
 ```json
 {
-  "defaultValue": {
-    "cascadingOptionId": "string",
-    "contextId": "string",
-    "optionId": "string",
-    "type": "string"
-  },
   "isAnyIssueType": true,
   "issueTypeIds": [
     "string"
@@ -54218,8 +54251,7 @@ basicAuth
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|defaultValue|[CustomFieldContextDefaultValue](#schemacustomfieldcontextdefaultvalue)|false|none|none|
-|isAnyIssueType|boolean|false|none|Whether to add or retain the any-issue-type mapping. At least one of this property or issueTypeIds is required. Defaults to false.|
+|isAnyIssueType|boolean|false|none|Whether to replace applicability with all issue types. Mutually exclusive with specific issueTypeIds. Defaults to false.|
 |issueTypeIds|[string \| null]|false|none|The issue type IDs to add. Optional when isAnyIssueType is true.|
 
 <h2 id="tocS_AddNotificationsDetails">AddNotificationsDetails</h2>
@@ -60700,6 +60732,49 @@ A context.
 |name|string|false|read-only|The name of the context.|
 |scope|object|false|none|The scope of the context.|
 
+<h2 id="tocS_ContextDefaultValueUpdate">ContextDefaultValueUpdate</h2>
+<!-- backwards compatibility -->
+<a id="schemacontextdefaultvalueupdate"></a>
+<a id="schema_ContextDefaultValueUpdate"></a>
+<a id="tocScontextdefaultvalueupdate"></a>
+<a id="tocscontextdefaultvalueupdate"></a>
+
+```json
+{
+  "contextId": 0,
+  "defaultValues": [
+    {
+      "isAnyIssueType": true,
+      "issueTypeId": "string",
+      "operation": "set",
+      "value": {
+        "cascadingOptionId": "string",
+        "optionId": "string",
+        "type": "option.cascading"
+      }
+    }
+  ],
+  "mode": "merge"
+}
+```
+
+Updates for one custom field context.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|contextId|integer(int64)|true|none|The ID of the context.|
+|defaultValues|[[IssueTypeDefaultValueUpdate](#schemaissuetypedefaultvalueupdate)]|true|none|The default values to update.|
+|mode|string|false|none|How to handle omitted defaults.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|mode|merge|
+|mode|replace|
+
 <h2 id="tocS_ContextDefaultValues">ContextDefaultValues</h2>
 <!-- backwards compatibility -->
 <a id="schemacontextdefaultvalues"></a>
@@ -60716,9 +60791,8 @@ A context.
       "issueTypeId": "string",
       "value": {
         "cascadingOptionId": "string",
-        "contextId": "string",
         "optionId": "string",
-        "type": "string"
+        "type": "option.cascading"
       }
     }
   ]
@@ -60732,7 +60806,7 @@ Default values grouped by custom field context.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |contextId|integer(int64)|true|none|The ID of the context.|
-|defaultValues|[[IssueTypeDefaultValue](#schemaissuetypedefaultvalue)]|false|none|Per-issue-type default values for this context. May contain a single entry for unconverted contexts, or one entry per issue type for converted contexts.|
+|defaultValues|[[IssueTypeDefaultValue](#schemaissuetypedefaultvalue)]|false|none|The base default and explicitly stored issue-type overrides for this context. Inherited defaults are not duplicated.|
 
 <h2 id="tocS_ContextForProjectAndIssueType">ContextForProjectAndIssueType</h2>
 <!-- backwards compatibility -->
@@ -62278,7 +62352,7 @@ Defaults for a Forge user custom field.
 |accountId|string|true|none|The ID of the default user.|
 |contextId|string|true|none|The ID of the context.|
 |type|string|true|none|none|
-|userFilter|[UserFilter](#schemauserfilter)|true|none|Filter for a User Picker (single) custom field.|
+|userFilter|[UserFilter](#schemauserfilter)|false|none|**Deprecated.** Filter for a User Picker (single) custom field.|
 
 <h2 id="tocS_CustomFieldContextDefaultValueLabels">CustomFieldContextDefaultValueLabels</h2>
 <!-- backwards compatibility -->
@@ -62440,7 +62514,7 @@ The default value for a multiple version picker custom field.
 |contextId|string|true|none|The ID of the context.|
 |type|string|true|none|none|
 |versionIds|[string]|true|none|The IDs of the default versions.|
-|versionOrder|string|false|none|The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.|
+|versionOrder|string|false|none|**Deprecated.** Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.|
 
 <h2 id="tocS_CustomFieldContextDefaultValueProject">CustomFieldContextDefaultValueProject</h2>
 <!-- backwards compatibility -->
@@ -62567,7 +62641,7 @@ The default value for a version picker custom field.
 |contextId|string|true|none|The ID of the context.|
 |type|string|true|none|none|
 |versionId|string|true|none|The ID of the default version.|
-|versionOrder|string|false|none|The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.|
+|versionOrder|string|false|none|**Deprecated.** Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.|
 
 <h2 id="tocS_CustomFieldContextDefaultValueTextArea">CustomFieldContextDefaultValueTextArea</h2>
 <!-- backwards compatibility -->
@@ -62681,17 +62755,22 @@ Default values to update.
 
 ```json
 {
-  "defaultValues": [
+  "contexts": [
     {
       "contextId": 0,
-      "isAnyIssueType": true,
-      "issueTypeId": "string",
-      "value": {
-        "cascadingOptionId": "string",
-        "contextId": "string",
-        "optionId": "string",
-        "type": "string"
-      }
+      "defaultValues": [
+        {
+          "isAnyIssueType": true,
+          "issueTypeId": "string",
+          "operation": "set",
+          "value": {
+            "cascadingOptionId": "string",
+            "optionId": "string",
+            "type": "option.cascading"
+          }
+        }
+      ],
+      "mode": "merge"
     }
   ]
 }
@@ -62703,7 +62782,7 @@ Default value updates grouped by context and issue type.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|defaultValues|[[IssueTypeDefaultValueUpdate](#schemaissuetypedefaultvalueupdate)]|false|none|The default values to update.|
+|contexts|[[ContextDefaultValueUpdate](#schemacontextdefaultvalueupdate)]|true|none|The contexts to update.|
 
 <h2 id="tocS_CustomFieldContextOption">CustomFieldContextOption</h2>
 <!-- backwards compatibility -->
@@ -62790,7 +62869,7 @@ Defaults for a User Picker (single) custom field.
 |accountId|string|true|none|The ID of the default user.|
 |contextId|string|true|none|The ID of the context.|
 |type|string|true|none|none|
-|userFilter|[UserFilter](#schemauserfilter)|true|none|Filter for a User Picker (single) custom field.|
+|userFilter|[UserFilter](#schemauserfilter)|false|none|**Deprecated.** Filter for a User Picker (single) custom field.|
 
 <h2 id="tocS_CustomFieldContextUpdateDetails">CustomFieldContextUpdateDetails</h2>
 <!-- backwards compatibility -->
@@ -77049,9 +77128,8 @@ Details of an issue transition.
   "issueTypeId": "string",
   "value": {
     "cascadingOptionId": "string",
-    "contextId": "string",
     "optionId": "string",
-    "type": "string"
+    "type": "option.cascading"
   }
 }
 ```
@@ -77062,9 +77140,898 @@ A default value associated with an issue type within a context.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|isAnyIssueType|boolean \| null|false|none|True when this default value applies to every issue type covered by the context (no specific issue type). Only present when true; omitted otherwise.|
+|isAnyIssueType|boolean \| null|false|none|True when this entry is the base default scope, independently of context applicability. Only present when true; omitted otherwise.|
 |issueTypeId|string \| null|false|none|The ID of the issue type this default value applies to. Null when isAnyIssueType is true.|
-|value|[CustomFieldContextDefaultValue](#schemacustomfieldcontextdefaultvalue)|false|none|none|
+|value|object \| null|false|none|The default value, or null when unset. The shape depends on the custom field's type.|
+
+<h2 id="tocS_IssueTypeDefaultValueCascadingOptionPayload">IssueTypeDefaultValueCascadingOptionPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluecascadingoptionpayload"></a>
+<a id="schema_IssueTypeDefaultValueCascadingOptionPayload"></a>
+<a id="tocSissuetypedefaultvaluecascadingoptionpayload"></a>
+<a id="tocsissuetypedefaultvaluecascadingoptionpayload"></a>
+
+```json
+{
+  "cascadingOptionId": "string",
+  "optionId": "string",
+  "type": "option.cascading"
+}
+```
+
+The default value for a cascading select custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|cascadingOptionId|string|false|none|The ID of the default cascading option.|
+|optionId|string|true|none|The ID of the default option.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|option.cascading|
+
+<h2 id="tocS_IssueTypeDefaultValueDatePickerPayload">IssueTypeDefaultValueDatePickerPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluedatepickerpayload"></a>
+<a id="schema_IssueTypeDefaultValueDatePickerPayload"></a>
+<a id="tocSissuetypedefaultvaluedatepickerpayload"></a>
+<a id="tocsissuetypedefaultvaluedatepickerpayload"></a>
+
+```json
+{
+  "date": "string",
+  "type": "datepicker",
+  "useCurrent": false
+}
+```
+
+The default value for a Date custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|date|string|false|none|The default date in ISO format. Ignored if `useCurrent` is true.|
+|type|string|true|none|none|
+|useCurrent|boolean|false|none|Whether to use the current date.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|datepicker|
+
+<h2 id="tocS_IssueTypeDefaultValueDateTimePickerPayload">IssueTypeDefaultValueDateTimePickerPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluedatetimepickerpayload"></a>
+<a id="schema_IssueTypeDefaultValueDateTimePickerPayload"></a>
+<a id="tocSissuetypedefaultvaluedatetimepickerpayload"></a>
+<a id="tocsissuetypedefaultvaluedatetimepickerpayload"></a>
+
+```json
+{
+  "dateTime": "string",
+  "type": "datetimepicker",
+  "useCurrent": false
+}
+```
+
+The default value for a date time custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|dateTime|string|false|none|The default date-time in ISO format. Ignored if `useCurrent` is true.|
+|type|string|true|none|none|
+|useCurrent|boolean|false|none|Whether to use the current date.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|datetimepicker|
+
+<h2 id="tocS_IssueTypeDefaultValueFloatPayload">IssueTypeDefaultValueFloatPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluefloatpayload"></a>
+<a id="schema_IssueTypeDefaultValueFloatPayload"></a>
+<a id="tocSissuetypedefaultvaluefloatpayload"></a>
+<a id="tocsissuetypedefaultvaluefloatpayload"></a>
+
+```json
+{
+  "number": 0,
+  "type": "float"
+}
+```
+
+Default value for a float (number) custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|number|number(double)|true|none|The default floating-point number.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|float|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeDateFieldPayload">IssueTypeDefaultValueForgeDateFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgedatefieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeDateFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgedatefieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgedatefieldpayload"></a>
+
+```json
+{
+  "date": "string",
+  "type": "forge.date",
+  "useCurrent": false
+}
+```
+
+The default value for a Forge date custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|date|string|false|none|The default date in ISO format. Ignored if `useCurrent` is true.|
+|type|string|true|none|none|
+|useCurrent|boolean|false|none|Whether to use the current date.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.date|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeDateTimeFieldPayload">IssueTypeDefaultValueForgeDateTimeFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgedatetimefieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeDateTimeFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgedatetimefieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgedatetimefieldpayload"></a>
+
+```json
+{
+  "dateTime": "string",
+  "type": "forge.datetime",
+  "useCurrent": false
+}
+```
+
+The default value for a Forge date time custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|dateTime|string|false|none|The default date-time in ISO format. Ignored if `useCurrent` is true.|
+|type|string|true|none|none|
+|useCurrent|boolean|false|none|Whether to use the current date.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.datetime|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeGroupFieldPayload">IssueTypeDefaultValueForgeGroupFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgegroupfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeGroupFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgegroupfieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgegroupfieldpayload"></a>
+
+```json
+{
+  "groupId": "string",
+  "type": "forge.group"
+}
+```
+
+The default value for a Forge group custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|groupId|string|true|none|The ID of the the default group.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.group|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeMultiGroupFieldPayload">IssueTypeDefaultValueForgeMultiGroupFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgemultigroupfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeMultiGroupFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgemultigroupfieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgemultigroupfieldpayload"></a>
+
+```json
+{
+  "groupIds": [
+    "string"
+  ],
+  "type": "forge.group.list"
+}
+```
+
+The default value for a Forge collection of groups custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|groupIds|[string]|true|none|The IDs of the default groups.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.group.list|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeMultiStringFieldPayload">IssueTypeDefaultValueForgeMultiStringFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgemultistringfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeMultiStringFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgemultistringfieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgemultistringfieldpayload"></a>
+
+```json
+{
+  "type": "forge.string.list",
+  "values": [
+    "string"
+  ]
+}
+```
+
+The default text for a Forge collection of strings custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|values|[string]|false|none|List of string values. The maximum length for a value is 254 characters.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.string.list|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeMultiUserFieldPayload">IssueTypeDefaultValueForgeMultiUserFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgemultiuserfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeMultiUserFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgemultiuserfieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgemultiuserfieldpayload"></a>
+
+```json
+{
+  "accountIds": [
+    "string"
+  ],
+  "type": "forge.user.list"
+}
+```
+
+Defaults for a Forge collection of users custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|accountIds|[string]|true|none|The IDs of the default users.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.user.list|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeNumberFieldPayload">IssueTypeDefaultValueForgeNumberFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgenumberfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeNumberFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgenumberfieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgenumberfieldpayload"></a>
+
+```json
+{
+  "number": 0,
+  "type": "forge.number"
+}
+```
+
+Default value for a Forge number custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|number|number(double)|true|none|The default floating-point number.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.number|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeObjectFieldPayload">IssueTypeDefaultValueForgeObjectFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgeobjectfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeObjectFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgeobjectfieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgeobjectfieldpayload"></a>
+
+```json
+{
+  "object": {},
+  "type": "forge.object"
+}
+```
+
+The default value for a Forge object custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|object|object|false|none|The default JSON object.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.object|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeStringFieldPayload">IssueTypeDefaultValueForgeStringFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgestringfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeStringFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgestringfieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgestringfieldpayload"></a>
+
+```json
+{
+  "text": "string",
+  "type": "forge.string"
+}
+```
+
+The default text for a Forge string custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|text|string|false|none|The default text. The maximum length is 254 characters.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.string|
+
+<h2 id="tocS_IssueTypeDefaultValueForgeUserFieldPayload">IssueTypeDefaultValueForgeUserFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueforgeuserfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueForgeUserFieldPayload"></a>
+<a id="tocSissuetypedefaultvalueforgeuserfieldpayload"></a>
+<a id="tocsissuetypedefaultvalueforgeuserfieldpayload"></a>
+
+```json
+{
+  "accountId": "string",
+  "type": "forge.user"
+}
+```
+
+Defaults for a Forge user custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|accountId|string|true|none|The ID of the default user.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|forge.user|
+
+<h2 id="tocS_IssueTypeDefaultValueLabelsPayload">IssueTypeDefaultValueLabelsPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluelabelspayload"></a>
+<a id="schema_IssueTypeDefaultValueLabelsPayload"></a>
+<a id="tocSissuetypedefaultvaluelabelspayload"></a>
+<a id="tocsissuetypedefaultvaluelabelspayload"></a>
+
+```json
+{
+  "labels": [
+    "string"
+  ],
+  "type": "labels"
+}
+```
+
+Default value for a labels custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|labels|[string]|true|none|The default labels value.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|labels|
+
+<h2 id="tocS_IssueTypeDefaultValueLongTextPayload">IssueTypeDefaultValueLongTextPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluelongtextpayload"></a>
+<a id="schema_IssueTypeDefaultValueLongTextPayload"></a>
+<a id="tocSissuetypedefaultvaluelongtextpayload"></a>
+<a id="tocsissuetypedefaultvaluelongtextpayload"></a>
+
+```json
+{
+  "text": "string",
+  "type": "longtext"
+}
+```
+
+The default text for a plain text paragraph custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|text|string|false|none|The default text. Line breaks are preserved. The maximum length is the instance's text field character limit.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|longtext|
+
+<h2 id="tocS_IssueTypeDefaultValueMultiUserPickerPayload">IssueTypeDefaultValueMultiUserPickerPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluemultiuserpickerpayload"></a>
+<a id="schema_IssueTypeDefaultValueMultiUserPickerPayload"></a>
+<a id="tocSissuetypedefaultvaluemultiuserpickerpayload"></a>
+<a id="tocsissuetypedefaultvaluemultiuserpickerpayload"></a>
+
+```json
+{
+  "accountIds": [
+    "string"
+  ],
+  "type": "multi.user.select"
+}
+```
+
+The default value for a User Picker (multiple) custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|accountIds|[string]|true|none|The IDs of the default users.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|multi.user.select|
+
+<h2 id="tocS_IssueTypeDefaultValueMultipleGroupPickerPayload">IssueTypeDefaultValueMultipleGroupPickerPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluemultiplegrouppickerpayload"></a>
+<a id="schema_IssueTypeDefaultValueMultipleGroupPickerPayload"></a>
+<a id="tocSissuetypedefaultvaluemultiplegrouppickerpayload"></a>
+<a id="tocsissuetypedefaultvaluemultiplegrouppickerpayload"></a>
+
+```json
+{
+  "groupIds": [
+    "string"
+  ],
+  "type": "grouppicker.multiple"
+}
+```
+
+The default value for a multiple group picker custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|groupIds|[string]|true|none|The IDs of the default groups.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|grouppicker.multiple|
+
+<h2 id="tocS_IssueTypeDefaultValueMultipleOptionPayload">IssueTypeDefaultValueMultipleOptionPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluemultipleoptionpayload"></a>
+<a id="schema_IssueTypeDefaultValueMultipleOptionPayload"></a>
+<a id="tocSissuetypedefaultvaluemultipleoptionpayload"></a>
+<a id="tocsissuetypedefaultvaluemultipleoptionpayload"></a>
+
+```json
+{
+  "optionIds": [
+    "string"
+  ],
+  "type": "option.multiple"
+}
+```
+
+The default value for a multi-select custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|optionIds|[string]|true|none|The list of IDs of the default options.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|option.multiple|
+
+<h2 id="tocS_IssueTypeDefaultValueMultipleVersionPayload">IssueTypeDefaultValueMultipleVersionPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluemultipleversionpayload"></a>
+<a id="schema_IssueTypeDefaultValueMultipleVersionPayload"></a>
+<a id="tocSissuetypedefaultvaluemultipleversionpayload"></a>
+<a id="tocsissuetypedefaultvaluemultipleversionpayload"></a>
+
+```json
+{
+  "type": "version.multiple",
+  "versionIds": [
+    "string"
+  ]
+}
+```
+
+The default value for a multiple version picker custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|versionIds|[string]|true|none|The IDs of the default versions.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|version.multiple|
+
+<h2 id="tocS_IssueTypeDefaultValuePayload">IssueTypeDefaultValuePayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluepayload"></a>
+<a id="schema_IssueTypeDefaultValuePayload"></a>
+<a id="tocSissuetypedefaultvaluepayload"></a>
+<a id="tocsissuetypedefaultvaluepayload"></a>
+
+```json
+{
+  "cascadingOptionId": "string",
+  "optionId": "string",
+  "type": "option.cascading"
+}
+```
+
+The default value. The shape depends on the custom field's type.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|[IssueTypeDefaultValueCascadingOptionPayload](#schemaissuetypedefaultvaluecascadingoptionpayload)|false|none|The default value for a cascading select custom field.|
+|*oneOf*|[IssueTypeDefaultValueMultipleOptionPayload](#schemaissuetypedefaultvaluemultipleoptionpayload)|false|none|The default value for a multi-select custom field.|
+|*oneOf*|[IssueTypeDefaultValueSingleOptionPayload](#schemaissuetypedefaultvaluesingleoptionpayload)|false|none|The default value for a single select custom field.|
+|*oneOf*|[IssueTypeDefaultValueSingleUserPickerPayload](#schemaissuetypedefaultvaluesingleuserpickerpayload)|false|none|Defaults for a User Picker (single) custom field.|
+|*oneOf*|[IssueTypeDefaultValueMultiUserPickerPayload](#schemaissuetypedefaultvaluemultiuserpickerpayload)|false|none|The default value for a User Picker (multiple) custom field.|
+|*oneOf*|[IssueTypeDefaultValueSingleGroupPickerPayload](#schemaissuetypedefaultvaluesinglegrouppickerpayload)|false|none|The default value for a group picker custom field.|
+|*oneOf*|[IssueTypeDefaultValueMultipleGroupPickerPayload](#schemaissuetypedefaultvaluemultiplegrouppickerpayload)|false|none|The default value for a multiple group picker custom field.|
+|*oneOf*|[IssueTypeDefaultValueDatePickerPayload](#schemaissuetypedefaultvaluedatepickerpayload)|false|none|The default value for a Date custom field.|
+|*oneOf*|[IssueTypeDefaultValueDateTimePickerPayload](#schemaissuetypedefaultvaluedatetimepickerpayload)|false|none|The default value for a date time custom field.|
+|*oneOf*|[IssueTypeDefaultValueUrlPayload](#schemaissuetypedefaultvalueurlpayload)|false|none|The default value for a URL custom field.|
+|*oneOf*|[IssueTypeDefaultValueProjectPayload](#schemaissuetypedefaultvalueprojectpayload)|false|none|The default value for a project custom field.|
+|*oneOf*|[IssueTypeDefaultValueFloatPayload](#schemaissuetypedefaultvaluefloatpayload)|false|none|Default value for a float (number) custom field.|
+|*oneOf*|[IssueTypeDefaultValueLabelsPayload](#schemaissuetypedefaultvaluelabelspayload)|false|none|Default value for a labels custom field.|
+|*oneOf*|[IssueTypeDefaultValueTextFieldPayload](#schemaissuetypedefaultvaluetextfieldpayload)|false|none|The default text for a text custom field.|
+|*oneOf*|[IssueTypeDefaultValueTextAreaPayload](#schemaissuetypedefaultvaluetextareapayload)|false|none|The default text for a text area custom field.|
+|*oneOf*|[IssueTypeDefaultValueLongTextPayload](#schemaissuetypedefaultvaluelongtextpayload)|false|none|The default text for a plain text paragraph custom field.|
+|*oneOf*|[IssueTypeDefaultValueReadOnlyPayload](#schemaissuetypedefaultvaluereadonlypayload)|false|none|The default text for a read only custom field.|
+|*oneOf*|[IssueTypeDefaultValueSingleVersionPayload](#schemaissuetypedefaultvaluesingleversionpayload)|false|none|The default value for a version picker custom field.|
+|*oneOf*|[IssueTypeDefaultValueMultipleVersionPayload](#schemaissuetypedefaultvaluemultipleversionpayload)|false|none|The default value for a multiple version picker custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeStringFieldPayload](#schemaissuetypedefaultvalueforgestringfieldpayload)|false|none|The default text for a Forge string custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeMultiStringFieldPayload](#schemaissuetypedefaultvalueforgemultistringfieldpayload)|false|none|The default text for a Forge collection of strings custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeObjectFieldPayload](#schemaissuetypedefaultvalueforgeobjectfieldpayload)|false|none|The default value for a Forge object custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeDateFieldPayload](#schemaissuetypedefaultvalueforgedatefieldpayload)|false|none|The default value for a Forge date custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeDateTimeFieldPayload](#schemaissuetypedefaultvalueforgedatetimefieldpayload)|false|none|The default value for a Forge date time custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeGroupFieldPayload](#schemaissuetypedefaultvalueforgegroupfieldpayload)|false|none|The default value for a Forge group custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeMultiGroupFieldPayload](#schemaissuetypedefaultvalueforgemultigroupfieldpayload)|false|none|The default value for a Forge collection of groups custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeNumberFieldPayload](#schemaissuetypedefaultvalueforgenumberfieldpayload)|false|none|Default value for a Forge number custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeUserFieldPayload](#schemaissuetypedefaultvalueforgeuserfieldpayload)|false|none|Defaults for a Forge user custom field.|
+|*oneOf*|[IssueTypeDefaultValueForgeMultiUserFieldPayload](#schemaissuetypedefaultvalueforgemultiuserfieldpayload)|false|none|Defaults for a Forge collection of users custom field.|
+
+<h2 id="tocS_IssueTypeDefaultValueProjectPayload">IssueTypeDefaultValueProjectPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueprojectpayload"></a>
+<a id="schema_IssueTypeDefaultValueProjectPayload"></a>
+<a id="tocSissuetypedefaultvalueprojectpayload"></a>
+<a id="tocsissuetypedefaultvalueprojectpayload"></a>
+
+```json
+{
+  "projectId": "string",
+  "type": "project"
+}
+```
+
+The default value for a project custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|projectId|string|true|none|The ID of the default project.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|project|
+
+<h2 id="tocS_IssueTypeDefaultValueReadOnlyPayload">IssueTypeDefaultValueReadOnlyPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluereadonlypayload"></a>
+<a id="schema_IssueTypeDefaultValueReadOnlyPayload"></a>
+<a id="tocSissuetypedefaultvaluereadonlypayload"></a>
+<a id="tocsissuetypedefaultvaluereadonlypayload"></a>
+
+```json
+{
+  "text": "string",
+  "type": "readonly"
+}
+```
+
+The default text for a read only custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|text|string|false|none|The default text. The maximum length is 255 characters.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|readonly|
+
+<h2 id="tocS_IssueTypeDefaultValueSingleGroupPickerPayload">IssueTypeDefaultValueSingleGroupPickerPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluesinglegrouppickerpayload"></a>
+<a id="schema_IssueTypeDefaultValueSingleGroupPickerPayload"></a>
+<a id="tocSissuetypedefaultvaluesinglegrouppickerpayload"></a>
+<a id="tocsissuetypedefaultvaluesinglegrouppickerpayload"></a>
+
+```json
+{
+  "groupId": "string",
+  "type": "grouppicker.single"
+}
+```
+
+The default value for a group picker custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|groupId|string|true|none|The ID of the the default group.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|grouppicker.single|
+
+<h2 id="tocS_IssueTypeDefaultValueSingleOptionPayload">IssueTypeDefaultValueSingleOptionPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluesingleoptionpayload"></a>
+<a id="schema_IssueTypeDefaultValueSingleOptionPayload"></a>
+<a id="tocSissuetypedefaultvaluesingleoptionpayload"></a>
+<a id="tocsissuetypedefaultvaluesingleoptionpayload"></a>
+
+```json
+{
+  "optionId": "string",
+  "type": "option.single"
+}
+```
+
+The default value for a single select custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|optionId|string|true|none|The ID of the default option.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|option.single|
+
+<h2 id="tocS_IssueTypeDefaultValueSingleUserPickerPayload">IssueTypeDefaultValueSingleUserPickerPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluesingleuserpickerpayload"></a>
+<a id="schema_IssueTypeDefaultValueSingleUserPickerPayload"></a>
+<a id="tocSissuetypedefaultvaluesingleuserpickerpayload"></a>
+<a id="tocsissuetypedefaultvaluesingleuserpickerpayload"></a>
+
+```json
+{
+  "accountId": "string",
+  "type": "single.user.select"
+}
+```
+
+Defaults for a User Picker (single) custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|accountId|string|true|none|The ID of the default user.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|single.user.select|
+
+<h2 id="tocS_IssueTypeDefaultValueSingleVersionPayload">IssueTypeDefaultValueSingleVersionPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluesingleversionpayload"></a>
+<a id="schema_IssueTypeDefaultValueSingleVersionPayload"></a>
+<a id="tocSissuetypedefaultvaluesingleversionpayload"></a>
+<a id="tocsissuetypedefaultvaluesingleversionpayload"></a>
+
+```json
+{
+  "type": "version.single",
+  "versionId": "string"
+}
+```
+
+The default value for a version picker custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|versionId|string|true|none|The ID of the default version.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|version.single|
+
+<h2 id="tocS_IssueTypeDefaultValueTextAreaPayload">IssueTypeDefaultValueTextAreaPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluetextareapayload"></a>
+<a id="schema_IssueTypeDefaultValueTextAreaPayload"></a>
+<a id="tocSissuetypedefaultvaluetextareapayload"></a>
+<a id="tocsissuetypedefaultvaluetextareapayload"></a>
+
+```json
+{
+  "text": "string",
+  "type": "textarea"
+}
+```
+
+The default text for a text area custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|text|string|false|none|The default text. The maximum length is the instance's text field character limit.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|textarea|
+
+<h2 id="tocS_IssueTypeDefaultValueTextFieldPayload">IssueTypeDefaultValueTextFieldPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvaluetextfieldpayload"></a>
+<a id="schema_IssueTypeDefaultValueTextFieldPayload"></a>
+<a id="tocSissuetypedefaultvaluetextfieldpayload"></a>
+<a id="tocsissuetypedefaultvaluetextfieldpayload"></a>
+
+```json
+{
+  "text": "string",
+  "type": "textfield"
+}
+```
+
+The default text for a text custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|text|string|false|none|The default text. The maximum length is 254 characters.|
+|type|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|textfield|
 
 <h2 id="tocS_IssueTypeDefaultValueUpdate">IssueTypeDefaultValueUpdate</h2>
 <!-- backwards compatibility -->
@@ -77075,28 +78042,63 @@ A default value associated with an issue type within a context.
 
 ```json
 {
-  "contextId": 0,
   "isAnyIssueType": true,
   "issueTypeId": "string",
+  "operation": "set",
   "value": {
     "cascadingOptionId": "string",
-    "contextId": "string",
     "optionId": "string",
-    "type": "string"
+    "type": "option.cascading"
   }
 }
 ```
 
-A default value update for one issue-type scope in a context.
+A default value update for one issue-type scope in a context. The value is required for set. Null clears the base default; removeOverride allows null or an omitted value. Non-null versionOrder and userFilter are unsupported. Do not set contextId inside the value; use contextId on the enclosing context update.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|contextId|integer(int64)|true|none|The ID of the context.|
-|isAnyIssueType|boolean \| null|false|none|True when this is the catch-all default for issue types without a specific default.|
+|isAnyIssueType|boolean \| null|false|none|True when targeting the base default, independently of context applicability.|
 |issueTypeId|string \| null|false|none|The ID of the issue type this default value applies to.|
-|value|[CustomFieldContextDefaultValue](#schemacustomfieldcontextdefaultvalue)|false|none|none|
+|operation|string \| null|false|none|The write operation. Defaults to set when omitted or null.|
+|value|object \| null|false|none|The default value. The shape depends on the custom field's type.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|operation|set|
+|operation|removeOverride|
+
+<h2 id="tocS_IssueTypeDefaultValueUrlPayload">IssueTypeDefaultValueUrlPayload</h2>
+<!-- backwards compatibility -->
+<a id="schemaissuetypedefaultvalueurlpayload"></a>
+<a id="schema_IssueTypeDefaultValueUrlPayload"></a>
+<a id="tocSissuetypedefaultvalueurlpayload"></a>
+<a id="tocsissuetypedefaultvalueurlpayload"></a>
+
+```json
+{
+  "type": "url",
+  "url": "string"
+}
+```
+
+The default value for a URL custom field.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|none|
+|url|string|true|none|The default URL.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|url|
 
 <h2 id="tocS_IssueTypeDetails">IssueTypeDetails</h2>
 <!-- backwards compatibility -->
@@ -86181,9 +87183,8 @@ A page of items.
           "issueTypeId": "string",
           "value": {
             "cascadingOptionId": "string",
-            "contextId": "string",
             "optionId": "string",
-            "type": "string"
+            "type": "option.cascading"
           }
         }
       ]
@@ -92605,7 +93606,6 @@ A page of items.
         }
       ],
       "workflowId": {
-        "draft": true,
         "name": "string"
       }
     }
@@ -103488,6 +104488,7 @@ List of security schemes.
   "buildNumber": 0,
   "deploymentType": "string",
   "displayUrl": "string",
+  "displayUrlCSMHelpSeeker": "string",
   "displayUrlConfluence": "string",
   "displayUrlServicedeskHelpCenter": "string",
   "healthChecks": [
@@ -103519,6 +104520,7 @@ Details about the Jira instance.
 |buildNumber|integer(int32)|false|none|The build number of the Jira version.|
 |deploymentType|string|false|none|The type of server deployment. This is always returned as *Cloud*.|
 |displayUrl|string|false|none|The display URL of the Jira instance.|
+|displayUrlCSMHelpSeeker|string|false|none|The display URL of the CSM support site.|
 |displayUrlConfluence|string|false|none|The display URL of Confluence.|
 |displayUrlServicedeskHelpCenter|string|false|none|The display URL of the Servicedesk Help Center.|
 |healthChecks|[[HealthCheckResult](#schemahealthcheckresult)]|false|none|Jira instance health check results. Deprecated and no longer returned.|
@@ -109692,6 +110694,31 @@ The payload for creating a workflows. See https://www.atlassian.com/software/jir
 |workflowScheme|[WorkflowSchemePayload](#schemaworkflowschemepayload)|false|none|The payload for creating a workflow scheme. See https://www.atlassian.com/software/jira/guides/workflows/overview\#what-is-a-jira-workflow-scheme|
 |workflows|[[WorkflowPayload](#schemaworkflowpayload)]|false|none|The transitions for the workflow|
 
+<h2 id="tocS_WorkflowChangeSummary">WorkflowChangeSummary</h2>
+<!-- backwards compatibility -->
+<a id="schemaworkflowchangesummary"></a>
+<a id="schema_WorkflowChangeSummary"></a>
+<a id="tocSworkflowchangesummary"></a>
+<a id="tocsworkflowchangesummary"></a>
+
+```json
+{
+  "fromVersion": 0,
+  "summary": "string",
+  "writtenAt": "string"
+}
+```
+
+A description of the changes that a workflow update made, provided by a user.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|fromVersion|integer(int64)|false|none|The workflow version that the update was made from.|
+|summary|string|false|none|The description of the changes.|
+|writtenAt|string|false|none|The timestamp when the description was last written.|
+
 <h2 id="tocS_WorkflowCompoundCondition">WorkflowCompoundCondition</h2>
 <!-- backwards compatibility -->
 <a id="schemaworkflowcompoundcondition"></a>
@@ -110395,6 +111422,11 @@ Details of the created workflows and statuses.
 
 ```json
 {
+  "changeSummary": {
+    "fromVersion": 0,
+    "summary": "string",
+    "writtenAt": "string"
+  },
   "created": "string",
   "description": "string",
   "id": "string",
@@ -110529,6 +111561,7 @@ The workflow stored for the specified version.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|changeSummary|object|false|none|The description of the changes made by the update that created this workflow version. This is omitted if no description was provided.|
 |created|string|false|none|none|
 |description|string|false|none|none|
 |id|string|false|none|none|
@@ -110642,6 +111675,11 @@ A reference to the location of the error. This will be null if the error does no
 
 ```json
 {
+  "changeSummary": {
+    "fromVersion": 0,
+    "summary": "string",
+    "writtenAt": "string"
+  },
   "isIntermediate": true,
   "workflowId": "string",
   "workflowVersion": 0,
@@ -110655,6 +111693,7 @@ A single entry in the WorkflowHistoryPage.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|changeSummary|object|false|none|The description of the changes made by the update that created this workflow version. This is omitted if no description was provided, or if the version is an intermediate workflow state.|
 |isIntermediate|boolean|false|none|Whether the version is an intermediate workflow state, sometimes created during workflow updates.|
 |workflowId|string|false|none|none|
 |workflowVersion|integer(int64)|false|none|none|
@@ -110692,6 +111731,11 @@ A request to read all the workflow history entries for a specific workflow.
 {
   "entries": [
     {
+      "changeSummary": {
+        "fromVersion": 0,
+        "summary": "string",
+        "writtenAt": "string"
+      },
       "isIntermediate": true,
       "workflowId": "string",
       "workflowVersion": 0,
@@ -110758,6 +111802,11 @@ A request to read a specific workflow version from history.
   ],
   "workflows": [
     {
+      "changeSummary": {
+        "fromVersion": 0,
+        "summary": "string",
+        "writtenAt": "string"
+      },
       "created": "string",
       "description": "string",
       "id": "string",
@@ -110906,7 +111955,6 @@ The specified workflow version read from history.
 
 ```json
 {
-  "draft": true,
   "name": "string"
 }
 ```
@@ -110917,7 +111965,6 @@ Properties that identify a workflow.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|draft|boolean|false|none|**Deprecated:** Whether the workflow is in the draft state. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).|
 |name|string|true|none|The name of the workflow.|
 
 <h2 id="tocS_WorkflowLayout">WorkflowLayout</h2>
@@ -112105,7 +113152,6 @@ Details of the workflow and its transition rules.
         }
       ],
       "workflowId": {
-        "draft": true,
         "name": "string"
       }
     }
@@ -113506,7 +114552,6 @@ A workflow transition rule.
     }
   ],
   "workflowId": {
-    "draft": true,
     "name": "string"
   }
 }
@@ -113533,7 +114578,6 @@ A workflow with transition rules.
 ```json
 {
   "workflowId": {
-    "draft": true,
     "name": "string"
   },
   "workflowRuleIds": [
@@ -113608,7 +114652,6 @@ Details about a workflow configuration update request.
         }
       ],
       "workflowId": {
-        "draft": true,
         "name": "string"
       }
     }
@@ -113645,7 +114688,6 @@ Details about a workflow configuration update request.
     "string"
   ],
   "workflowId": {
-    "draft": true,
     "name": "string"
   }
 }
@@ -113684,7 +114726,6 @@ Details of any errors encountered while updating workflow transition rules for a
         "string"
       ],
       "workflowId": {
-        "draft": true,
         "name": "string"
       }
     }
@@ -113848,6 +114889,7 @@ The trigger configuration associated with a workflow.
 
 ```json
 {
+  "changeSummary": "string",
   "defaultStatusMappings": [
     {
       "newStatusReference": "string",
@@ -113989,6 +115031,7 @@ The details of the workflows to update.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|changeSummary|string \| null|false|none|A description of the changes made by this update, shown against the new version in the workflow's history. It can't contain control characters, and a blank value is treated as not provided.|
 |defaultStatusMappings|[[StatusMigration](#schemastatusmigration)]|false|none|The mapping of old to new status ID.|
 |description|string|false|none|The new description for this workflow.|
 |id|string|true|none|The ID of this workflow.|
@@ -114019,6 +115062,7 @@ The details of the workflows to update.
   ],
   "workflows": [
     {
+      "changeSummary": "string",
       "defaultStatusMappings": [
         {
           "newStatusReference": "string",
@@ -114352,6 +115396,7 @@ The update workflows payload.
     ],
     "workflows": [
       {
+        "changeSummary": "string",
         "defaultStatusMappings": [
           {
             "newStatusReference": "string",
@@ -114608,7 +115653,6 @@ The details about a workflow validation error.
   "workflows": [
     {
       "workflowId": {
-        "draft": true,
         "name": "string"
       },
       "workflowRuleIds": [
@@ -114864,12 +115908,12 @@ Details about data policy.
 |---|---|---|---|---|
 |anyContentBlocked|boolean|false|read-only|Whether the workspace contains any content inaccessible to the requesting application.|
 
-<h2 id="tocS_fields2">fields2</h2>
+<h2 id="tocS_fields">fields</h2>
 <!-- backwards compatibility -->
-<a id="schemafields2"></a>
-<a id="schema_fields2"></a>
-<a id="tocSfields2"></a>
-<a id="tocsfields2"></a>
+<a id="schemafields-1"></a>
+<a id="schema_fields"></a>
+<a id="tocSfields-1"></a>
+<a id="tocsfields-1"></a>
 
 ```json
 {

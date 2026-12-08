@@ -1,72 +1,41 @@
-type NextPage = { after: string; link?: string | undefined }
-type ForwardPaging = { next?: NextPage | undefined }
+type NextPage = { after: string; link?: string }
+type ForwardPaging = { next?: NextPage }
 type PublicTemplate = {
-  body?: string | undefined
-  createdAt?: bigint | undefined
-  folderId?: string | undefined
+  body?: string
+  createdAt?: bigint
+  folderId?: string
   id: string
-  name?: string | undefined
-  ownerId?: string | undefined
-  subject?: string | undefined
-  updatedAt?: bigint | undefined
+  name?: string
+  ownerId?: string
+  subject?: string
+  updatedAt?: bigint
 }
 type CollectionResponsePublicTemplateForwardPaging = {
-  paging?: ForwardPaging | undefined
+  paging?: ForwardPaging
   results: PublicTemplate[]
 }
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type PublicTemplateInput = {
-  body: string
-  folderId?: string | undefined
-  name: string
-  subject?: string | undefined
-}
-type PublicFolder = {
-  createdAt?: bigint | undefined
-  id: string
-  name?: string | undefined
-  updatedAt?: bigint | undefined
-}
+type PublicTemplateInput = { body: string; folderId?: string; name: string; subject?: string }
+type PublicFolder = { createdAt?: bigint; id: string; name?: string; updatedAt?: bigint }
 type CollectionResponsePublicFolderForwardPaging = {
-  paging?: ForwardPaging | undefined
+  paging?: ForwardPaging
   results: PublicFolder[]
 }
-type PublicTemplateUpdate = {
-  body: { [x: string]: unknown }
-  folderId: { [x: string]: unknown }
-  name: { [x: string]: unknown }
-  subject: { [x: string]: unknown }
-}
+type PublicTemplateUpdate = { body?: string; folderId?: string; name?: string; subject?: string }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
     '/automation/email-templates/2026-09': {
       $get:
         | {
-            input: { query: { after?: string | undefined; limit?: number | undefined } }
+            input: { query: { after?: string; limit?: unknown } }
             output: CollectionResponsePublicTemplateForwardPaging
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { after?: string | undefined; limit?: number | undefined } }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { after?: string; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
       $post:
@@ -76,21 +45,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 201
           }
-        | { input: { json: PublicTemplateInput }; output: Error; outputFormat: 'text'; status: 200 }
+        | { input: { json: PublicTemplateInput }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/automation/email-templates/2026-09/folders': {
       $get:
         | {
-            input: { query: { after?: string | undefined; limit?: number | undefined } }
+            input: { query: { after?: string; limit?: unknown } }
             output: CollectionResponsePublicFolderForwardPaging
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { after?: string | undefined; limit?: number | undefined } }
-            output: Error
-            outputFormat: 'text'
+            input: { query: { after?: string; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -98,28 +67,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/automation/email-templates/2026-09/:templateId': {
       $get:
         | {
-            input: { param: { templateId: bigint } }
+            input: { param: { templateId: unknown } }
             output: PublicTemplate
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { templateId: bigint } }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { templateId: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
       $patch:
         | {
-            input: { param: { templateId: bigint } } & { json: PublicTemplateUpdate }
+            input: { param: { templateId: unknown } } & { json: PublicTemplateUpdate }
             output: PublicTemplate
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { templateId: bigint } } & { json: PublicTemplateUpdate }
-            output: Error
-            outputFormat: 'text'
+            input: { param: { templateId: unknown } } & { json: PublicTemplateUpdate }
+            output: {}
+            outputFormat: string
             status: 200
           }
     }

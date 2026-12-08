@@ -1,11 +1,5 @@
-import { injectQuery, queryOptions } from '@tanstack/angular-query-experimental'
-import type {
-  CreateQueryOptions,
-  DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, DefaultError } from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -86,7 +80,6 @@ export function injectTaxRates202609TaxRates<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -94,7 +87,7 @@ export function injectTaxRates202609TaxRates<
       ...getTaxRates202609TaxRatesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTaxRates202609TaxRatesTaxRateGroupIdQueryKey(
@@ -191,7 +184,6 @@ export function injectTaxRates202609TaxRatesTaxRateGroupId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -199,5 +191,5 @@ export function injectTaxRates202609TaxRatesTaxRateGroupId<
       ...getTaxRates202609TaxRatesTaxRateGroupIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }

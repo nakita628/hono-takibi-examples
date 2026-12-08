@@ -1,17 +1,17 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
 import {
-  getAutomationEmailTemplates202609FoldersRoute,
   getAutomationEmailTemplates202609Route,
+  postAutomationEmailTemplates202609Route,
+  getAutomationEmailTemplates202609FoldersRoute,
   getAutomationEmailTemplates202609TemplateIdRoute,
   patchAutomationEmailTemplates202609TemplateIdRoute,
-  postAutomationEmailTemplates202609Route,
 } from './routes'
 import {
-  getAutomationEmailTemplates202609FoldersRouteHandler,
   getAutomationEmailTemplates202609RouteHandler,
+  postAutomationEmailTemplates202609RouteHandler,
+  getAutomationEmailTemplates202609FoldersRouteHandler,
   getAutomationEmailTemplates202609TemplateIdRouteHandler,
   patchAutomationEmailTemplates202609TemplateIdRouteHandler,
-  postAutomationEmailTemplates202609RouteHandler,
 } from './handlers'
 
 const app = new OpenAPIHono()

@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCrmExtensionsVideoconferencing202609SettingsAppIdRoute,
   getCrmExtensionsVideoconferencing202609SettingsAppIdRoute,
   putCrmExtensionsVideoconferencing202609SettingsAppIdRoute,
+  deleteCrmExtensionsVideoconferencing202609SettingsAppIdRoute,
 } from '../routes'
 
 export const getCrmExtensionsVideoconferencing202609SettingsAppIdRouteHandler: RouteHandler<

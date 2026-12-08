@@ -21,7 +21,7 @@ Base URLs:
 
 |Scope|Scope Description|
 |---|---|
-|content||
+|cms.audit_logs.read||
 
 <h1 id="cms-content-audit-advanced">Advanced</h1>
 
@@ -90,7 +90,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.audit_logs.read )
 </aside>
 
 <h1 id="cms-content-audit-basic">Basic</h1>
@@ -147,7 +147,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.audit_logs.read )
 </aside>
 
 # Schemas

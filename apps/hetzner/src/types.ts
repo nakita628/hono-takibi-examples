@@ -4,7 +4,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/actions': {
       $get:
         | {
-            input: { query: { id: bigint[] } }
+            input: { query: { id: unknown } }
             output: {
               actions: {
                 id: bigint
@@ -21,25 +21,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { query: { id: bigint[] } }
+            input: { query: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { query: { id: bigint[] } }
+            input: { query: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -49,7 +41,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -66,25 +58,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -96,47 +80,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                type?: ('uploaded' | 'managed')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                type?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
               certificates: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
-                type?: 'uploaded' | 'managed' | undefined
+                labels: { [key: string]: string }
+                type?: 'uploaded' | 'managed'
                 certificate: string | null
                 created: string
                 not_valid_before: string | null
                 not_valid_after: string | null
                 domain_names: string[]
                 fingerprint: string | null
-                status?:
-                  | ({
-                      issuance?: 'pending' | 'completed' | 'failed' | undefined
-                      renewal?: 'scheduled' | 'pending' | 'failed' | 'unavailable' | undefined
-                      error?:
-                        | ({ code?: string | undefined; message?: string | undefined } | null)
-                        | undefined
-                    } | null)
-                  | undefined
+                status?: {
+                  issuance?: 'pending' | 'completed' | 'failed'
+                  renewal?: 'scheduled' | 'pending' | 'failed' | 'unavailable'
+                  error?: { code?: string; message?: string } | null
+                } | null
                 used_by: { id: bigint; type: string }[]
               }[]
               meta: {
@@ -156,32 +124,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                type?: ('uploaded' | 'managed')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                type?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -189,32 +141,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                type?: ('uploaded' | 'managed')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                type?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -224,48 +160,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
-                type?: 'uploaded' | 'managed' | undefined
-                certificate?: string | undefined
-                private_key?: string | undefined
-                domain_names?: string[] | undefined
+                labels?: { [key: string]: string }
+                type?: 'uploaded' | 'managed'
+                certificate?: string
+                private_key?: string
+                domain_names?: string[]
               }
             }
             output: {
               certificate: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
-                type?: 'uploaded' | 'managed' | undefined
+                labels: { [key: string]: string }
+                type?: 'uploaded' | 'managed'
                 certificate: string | null
                 created: string
                 not_valid_before: string | null
                 not_valid_after: string | null
                 domain_names: string[]
                 fingerprint: string | null
-                status?:
-                  | ({
-                      issuance?: 'pending' | 'completed' | 'failed' | undefined
-                      renewal?: 'scheduled' | 'pending' | 'failed' | 'unavailable' | undefined
-                      error?:
-                        | ({ code?: string | undefined; message?: string | undefined } | null)
-                        | undefined
-                    } | null)
-                  | undefined
+                status?: {
+                  issuance?: 'pending' | 'completed' | 'failed'
+                  renewal?: 'scheduled' | 'pending' | 'failed' | 'unavailable'
+                  error?: { code?: string; message?: string } | null
+                } | null
                 used_by: { id: bigint; type: string }[]
               }
-              action?:
-                | ({
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  } | null)
-                | undefined
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              } | null
             }
             outputFormat: 'json'
             status: 201
@@ -274,19 +204,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
-                type?: 'uploaded' | 'managed' | undefined
-                certificate?: string | undefined
-                private_key?: string | undefined
-                domain_names?: string[] | undefined
+                labels?: { [key: string]: string }
+                type?: 'uploaded' | 'managed'
+                certificate?: string
+                private_key?: string
+                domain_names?: string[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -295,19 +221,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
-                type?: 'uploaded' | 'managed' | undefined
-                certificate?: string | undefined
-                private_key?: string | undefined
-                domain_names?: string[] | undefined
+                labels?: { [key: string]: string }
+                type?: 'uploaded' | 'managed'
+                certificate?: string
+                private_key?: string
+                domain_names?: string[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -319,29 +241,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -372,37 +276,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -410,37 +292,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -450,7 +310,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/certificates/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -467,25 +327,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -495,28 +347,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/certificates/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               certificate: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
-                type?: 'uploaded' | 'managed' | undefined
+                labels: { [key: string]: string }
+                type?: 'uploaded' | 'managed'
                 certificate: string | null
                 created: string
                 not_valid_before: string | null
                 not_valid_after: string | null
                 domain_names: string[]
                 fingerprint: string | null
-                status?:
-                  | ({
-                      issuance?: 'pending' | 'completed' | 'failed' | undefined
-                      renewal?: 'scheduled' | 'pending' | 'failed' | 'unavailable' | undefined
-                      error?:
-                        | ({ code?: string | undefined; message?: string | undefined } | null)
-                        | undefined
-                    } | null)
-                  | undefined
+                status?: {
+                  issuance?: 'pending' | 'completed' | 'failed'
+                  renewal?: 'scheduled' | 'pending' | 'failed' | 'unavailable'
+                  error?: { code?: string; message?: string } | null
+                } | null
                 used_by: { id: bigint; type: string }[]
               }
             }
@@ -524,55 +372,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
               certificate: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
-                type?: 'uploaded' | 'managed' | undefined
+                labels: { [key: string]: string }
+                type?: 'uploaded' | 'managed'
                 certificate: string | null
                 created: string
                 not_valid_before: string | null
                 not_valid_after: string | null
                 domain_names: string[]
                 fingerprint: string | null
-                status?:
-                  | ({
-                      issuance?: 'pending' | 'completed' | 'failed' | undefined
-                      renewal?: 'scheduled' | 'pending' | 'failed' | 'unavailable' | undefined
-                      error?:
-                        | ({ code?: string | undefined; message?: string | undefined } | null)
-                        | undefined
-                    } | null)
-                  | undefined
+                status?: {
+                  issuance?: 'pending' | 'completed' | 'failed'
+                  renewal?: 'scheduled' | 'pending' | 'failed' | 'unavailable'
+                  error?: { code?: string; message?: string } | null
+                } | null
                 used_by: { id: bigint; type: string }[]
               }
             }
@@ -580,55 +416,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -638,31 +458,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/certificates/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -690,75 +487,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -768,7 +511,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/certificates/:id/actions/retry': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -785,25 +528,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -813,7 +548,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/certificates/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -830,25 +565,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -858,16 +585,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/datacenters': {
       $get:
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; sort?: unknown; page?: unknown; per_page?: unknown } }
             output: {
               datacenters: {
                 id: bigint
@@ -905,43 +623,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; sort?: unknown; page?: unknown; per_page?: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; sort?: unknown; page?: unknown; per_page?: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -951,7 +643,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/datacenters/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               datacenter: {
                 id: bigint
@@ -978,25 +670,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1008,33 +692,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
               firewalls: {
                 id: bigint
                 name: string
-                labels?: { [x: string]: string } | undefined
+                labels?: { [key: string]: string }
                 created: string
                 rules: {
-                  description?: (string | null) | undefined
+                  description?: string | null
                   direction: 'in' | 'out'
                   source_ips: string[]
                   destination_ips: string[]
@@ -1043,11 +715,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }[]
                 applied_to: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
-                  applied_to_resources?:
-                    | { type?: 'server' | undefined; server?: { id: bigint } | undefined }[]
-                    | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
+                  applied_to_resources?: { type?: 'server'; server?: { id: bigint } }[]
                 }[]
               }[]
               meta: {
@@ -1067,31 +737,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -1099,31 +753,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1133,63 +771,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
-                rules?:
-                  | {
-                      description?: (string | null) | undefined
-                      direction: 'in' | 'out'
-                      source_ips?: string[] | undefined
-                      destination_ips?: string[] | undefined
-                      protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
-                      port?: string | undefined
-                    }[]
-                  | undefined
-                apply_to?:
-                  | {
-                      type: 'server' | 'label_selector'
-                      server?: { id: bigint } | undefined
-                      label_selector?: { selector: string } | undefined
-                    }[]
-                  | undefined
+                labels?: { [key: string]: string }
+                rules?: {
+                  description?: string | null
+                  direction: 'in' | 'out'
+                  source_ips?: string[]
+                  destination_ips?: string[]
+                  protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
+                  port?: string
+                }[]
+                apply_to?: {
+                  type: 'server' | 'label_selector'
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
+                }[]
               }
             }
             output: {
-              firewall?:
-                | {
-                    id: bigint
-                    name: string
-                    labels?: { [x: string]: string } | undefined
-                    created: string
-                    rules: {
-                      description?: (string | null) | undefined
-                      direction: 'in' | 'out'
-                      source_ips: string[]
-                      destination_ips: string[]
-                      protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
-                      port: string | null
-                    }[]
-                    applied_to: {
-                      type: 'server' | 'label_selector'
-                      server?: { id: bigint } | undefined
-                      label_selector?: { selector: string } | undefined
-                      applied_to_resources?:
-                        | { type?: 'server' | undefined; server?: { id: bigint } | undefined }[]
-                        | undefined
-                    }[]
-                  }
-                | undefined
-              actions?:
-                | {
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  }[]
-                | undefined
+              firewall?: {
+                id: bigint
+                name: string
+                labels?: { [key: string]: string }
+                created: string
+                rules: {
+                  description?: string | null
+                  direction: 'in' | 'out'
+                  source_ips: string[]
+                  destination_ips: string[]
+                  protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
+                  port: string | null
+                }[]
+                applied_to: {
+                  type: 'server' | 'label_selector'
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
+                  applied_to_resources?: { type?: 'server'; server?: { id: bigint } }[]
+                }[]
+              }
+              actions?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              }[]
             }
             outputFormat: 'json'
             status: 201
@@ -1198,32 +826,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
-                rules?:
-                  | {
-                      description?: (string | null) | undefined
-                      direction: 'in' | 'out'
-                      source_ips?: string[] | undefined
-                      destination_ips?: string[] | undefined
-                      protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
-                      port?: string | undefined
-                    }[]
-                  | undefined
-                apply_to?:
-                  | {
-                      type: 'server' | 'label_selector'
-                      server?: { id: bigint } | undefined
-                      label_selector?: { selector: string } | undefined
-                    }[]
-                  | undefined
+                labels?: { [key: string]: string }
+                rules?: {
+                  description?: string | null
+                  direction: 'in' | 'out'
+                  source_ips?: string[]
+                  destination_ips?: string[]
+                  protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
+                  port?: string
+                }[]
+                apply_to?: {
+                  type: 'server' | 'label_selector'
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
+                }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -1232,32 +852,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
-                rules?:
-                  | {
-                      description?: (string | null) | undefined
-                      direction: 'in' | 'out'
-                      source_ips?: string[] | undefined
-                      destination_ips?: string[] | undefined
-                      protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
-                      port?: string | undefined
-                    }[]
-                  | undefined
-                apply_to?:
-                  | {
-                      type: 'server' | 'label_selector'
-                      server?: { id: bigint } | undefined
-                      label_selector?: { selector: string } | undefined
-                    }[]
-                  | undefined
+                labels?: { [key: string]: string }
+                rules?: {
+                  description?: string | null
+                  direction: 'in' | 'out'
+                  source_ips?: string[]
+                  destination_ips?: string[]
+                  protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
+                  port?: string
+                }[]
+                apply_to?: {
+                  type: 'server' | 'label_selector'
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
+                }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1269,29 +881,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -1322,37 +916,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -1360,37 +932,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1400,7 +950,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/firewalls/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -1417,25 +967,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1445,15 +987,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/firewalls/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               firewall: {
                 id: bigint
                 name: string
-                labels?: { [x: string]: string } | undefined
+                labels?: { [key: string]: string }
                 created: string
                 rules: {
-                  description?: (string | null) | undefined
+                  description?: string | null
                   direction: 'in' | 'out'
                   source_ips: string[]
                   destination_ips: string[]
@@ -1462,11 +1004,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }[]
                 applied_to: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
-                  applied_to_resources?:
-                    | { type?: 'server' | undefined; server?: { id: bigint } | undefined }[]
-                    | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
+                  applied_to_resources?: { type?: 'server'; server?: { id: bigint } }[]
                 }[]
               }
             }
@@ -1474,42 +1014,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
               firewall: {
                 id: bigint
                 name: string
-                labels?: { [x: string]: string } | undefined
+                labels?: { [key: string]: string }
                 created: string
                 rules: {
-                  description?: (string | null) | undefined
+                  description?: string | null
                   direction: 'in' | 'out'
                   source_ips: string[]
                   destination_ips: string[]
@@ -1518,11 +1050,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }[]
                 applied_to: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
-                  applied_to_resources?:
-                    | { type?: 'server' | undefined; server?: { id: bigint } | undefined }[]
-                    | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
+                  applied_to_resources?: { type?: 'server'; server?: { id: bigint } }[]
                 }[]
               }
             }
@@ -1530,55 +1060,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1588,31 +1102,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/firewalls/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -1640,75 +1131,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1718,12 +1155,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/firewalls/:id/actions/apply_to_resources': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 apply_to: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
                 }[]
               }
             }
@@ -1743,41 +1180,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 apply_to: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
                 }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 apply_to: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
                 }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1787,12 +1216,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/firewalls/:id/actions/remove_from_resources': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 remove_from: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
                 }[]
               }
             }
@@ -1812,41 +1241,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 remove_from: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
                 }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 remove_from: {
                   type: 'server' | 'label_selector'
-                  server?: { id: bigint } | undefined
-                  label_selector?: { selector: string } | undefined
+                  server?: { id: bigint }
+                  label_selector?: { selector: string }
                 }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1856,15 +1277,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/firewalls/:id/actions/set_rules': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 rules: {
-                  description?: (string | null) | undefined
+                  description?: string | null
                   direction: 'in' | 'out'
-                  source_ips?: string[] | undefined
-                  destination_ips?: string[] | undefined
+                  source_ips?: string[]
+                  destination_ips?: string[]
                   protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
-                  port?: string | undefined
+                  port?: string
                 }[]
               }
             }
@@ -1884,47 +1305,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 rules: {
-                  description?: (string | null) | undefined
+                  description?: string | null
                   direction: 'in' | 'out'
-                  source_ips?: string[] | undefined
-                  destination_ips?: string[] | undefined
+                  source_ips?: string[]
+                  destination_ips?: string[]
                   protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
-                  port?: string | undefined
+                  port?: string
                 }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 rules: {
-                  description?: (string | null) | undefined
+                  description?: string | null
                   direction: 'in' | 'out'
-                  source_ips?: string[] | undefined
-                  destination_ips?: string[] | undefined
+                  source_ips?: string[]
+                  destination_ips?: string[]
                   protocol: 'tcp' | 'udp' | 'icmp' | 'esp' | 'gre'
-                  port?: string | undefined
+                  port?: string
                 }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1934,7 +1347,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/firewalls/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -1951,25 +1364,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -1981,13 +1386,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'created' | 'created:asc' | 'created:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -2011,7 +1414,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }
                 blocked: boolean
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
               }[]
               meta: {
@@ -2031,21 +1434,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'created' | 'created:asc' | 'created:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -2053,21 +1450,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'created' | 'created:asc' | 'created:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2077,11 +1468,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'ipv4' | 'ipv6'
-                server?: (bigint | null) | undefined
-                home_location?: string | bigint | undefined
-                description?: (string | null) | undefined
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
+                server?: bigint | null
+                home_location?: string | bigint
+                description?: string | null
+                name?: string
+                labels?: { [key: string]: string }
               }
             }
             output: {
@@ -2105,21 +1496,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }
                 blocked: boolean
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
               }
-              action?:
-                | ({
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  } | null)
-                | undefined
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              } | null
             }
             outputFormat: 'json'
             status: 201
@@ -2128,19 +1517,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'ipv4' | 'ipv6'
-                server?: (bigint | null) | undefined
-                home_location?: string | bigint | undefined
-                description?: (string | null) | undefined
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
+                server?: bigint | null
+                home_location?: string | bigint
+                description?: string | null
+                name?: string
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -2149,19 +1534,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'ipv4' | 'ipv6'
-                server?: (bigint | null) | undefined
-                home_location?: string | bigint | undefined
-                description?: (string | null) | undefined
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
+                server?: bigint | null
+                home_location?: string | bigint
+                description?: string | null
+                name?: string
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2173,29 +1554,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -2226,37 +1589,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -2264,37 +1605,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2304,7 +1623,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/floating_ips/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -2321,25 +1640,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2349,7 +1660,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/floating_ips/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               floating_ip: {
                 id: bigint
@@ -2371,7 +1682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }
                 blocked: boolean
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
               }
             }
@@ -2379,36 +1690,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                description?: (string | null) | undefined
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
+                description?: string | null
+                name?: string
+                labels?: { [key: string]: string }
               }
             }
             output: {
@@ -2432,7 +1735,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }
                 blocked: boolean
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
               }
             }
@@ -2440,63 +1743,47 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                description?: (string | null) | undefined
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
+                description?: string | null
+                name?: string
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                description?: (string | null) | undefined
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
+                description?: string | null
+                name?: string
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2506,31 +1793,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/floating_ips/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -2558,75 +1822,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2636,7 +1846,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/floating_ips/:id/actions/assign': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { server: bigint | null } }
+            input: { param: { id: unknown } } & { json: { server: bigint | null } }
             output: {
               action: {
                 id: bigint
@@ -2653,25 +1863,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { server: bigint | null } }
+            input: { param: { id: unknown } } & { json: { server: bigint | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { server: bigint | null } }
+            input: { param: { id: unknown } } & { json: { server: bigint | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2681,7 +1883,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/floating_ips/:id/actions/change_dns_ptr': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
               action: {
                 id: bigint
@@ -2698,25 +1900,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2726,7 +1920,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/floating_ips/:id/actions/change_protection': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { delete: boolean } }
+            input: { param: { id: unknown } } & { json: { delete: boolean } }
             output: {
               action: {
                 id: bigint
@@ -2743,25 +1937,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete: boolean } }
+            input: { param: { id: unknown } } & { json: { delete: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete: boolean } }
+            input: { param: { id: unknown } } & { json: { delete: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2771,7 +1957,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/floating_ips/:id/actions/unassign': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -2788,25 +1974,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2816,7 +1994,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/floating_ips/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -2833,25 +2011,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -2863,28 +2033,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                type?: ('system' | 'app' | 'snapshot' | 'backup')[] | undefined
-                status?: ('available' | 'creating' | 'unavailable')[] | undefined
-                bound_to?: string[] | undefined
-                include_deprecated?: boolean | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                architecture?: 'x86' | 'arm' | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                type?: unknown
+                status?: unknown
+                bound_to?: unknown
+                include_deprecated?: string
+                name?: string
+                label_selector?: string
+                architecture?: 'x86' | 'arm'
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -2909,11 +2067,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'opensuse'
                   | 'unknown'
                 os_version: string | null
-                rapid_deploy?: boolean | undefined
+                rapid_deploy?: boolean
                 protection: { delete: boolean }
                 deprecation: { unavailable_after: string; announced: string } | null
                 deleted: string | null
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 architecture: 'x86' | 'arm'
               }[]
               meta: {
@@ -2933,36 +2091,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                type?: ('system' | 'app' | 'snapshot' | 'backup')[] | undefined
-                status?: ('available' | 'creating' | 'unavailable')[] | undefined
-                bound_to?: string[] | undefined
-                include_deprecated?: boolean | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                architecture?: 'x86' | 'arm' | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                type?: unknown
+                status?: unknown
+                bound_to?: unknown
+                include_deprecated?: string
+                name?: string
+                label_selector?: string
+                architecture?: 'x86' | 'arm'
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -2970,36 +2112,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                type?: ('system' | 'app' | 'snapshot' | 'backup')[] | undefined
-                status?: ('available' | 'creating' | 'unavailable')[] | undefined
-                bound_to?: string[] | undefined
-                include_deprecated?: boolean | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                architecture?: 'x86' | 'arm' | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                type?: unknown
+                status?: unknown
+                bound_to?: unknown
+                include_deprecated?: string
+                name?: string
+                label_selector?: string
+                architecture?: 'x86' | 'arm'
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3011,29 +2137,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -3064,37 +2172,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -3102,37 +2188,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3142,7 +2206,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/images/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -3159,25 +2223,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3187,168 +2243,128 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/images/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              image?:
-                | {
-                    id: bigint
-                    type: 'system' | 'app' | 'snapshot' | 'backup'
-                    status: 'available' | 'creating' | 'unavailable'
-                    name: string | null
-                    description: string
-                    image_size: number | null
-                    disk_size: number
-                    created: string
-                    created_from: { id: bigint; name: string } | null
-                    bound_to: bigint | null
-                    os_flavor:
-                      | 'ubuntu'
-                      | 'centos'
-                      | 'debian'
-                      | 'fedora'
-                      | 'rocky'
-                      | 'alma'
-                      | 'opensuse'
-                      | 'unknown'
-                    os_version: string | null
-                    rapid_deploy?: boolean | undefined
-                    protection: { delete: boolean }
-                    deprecation: { unavailable_after: string; announced: string } | null
-                    deleted: string | null
-                    labels: { [x: string]: string }
-                    architecture: 'x86' | 'arm'
-                  }
-                | undefined
+              image?: {
+                id: bigint
+                type: 'system' | 'app' | 'snapshot' | 'backup'
+                status: 'available' | 'creating' | 'unavailable'
+                name: string | null
+                description: string
+                image_size: number | null
+                disk_size: number
+                created: string
+                created_from: { id: bigint; name: string } | null
+                bound_to: bigint | null
+                os_flavor:
+                  | 'ubuntu'
+                  | 'centos'
+                  | 'debian'
+                  | 'fedora'
+                  | 'rocky'
+                  | 'alma'
+                  | 'opensuse'
+                  | 'unknown'
+                os_version: string | null
+                rapid_deploy?: boolean
+                protection: { delete: boolean }
+                deprecation: { unavailable_after: string; announced: string } | null
+                deleted: string | null
+                labels: { [key: string]: string }
+                architecture: 'x86' | 'arm'
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                description?: string | undefined
-                type?: 'snapshot' | undefined
-                labels?: { [x: string]: string } | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { description?: string; type?: 'snapshot'; labels?: { [key: string]: string } }
             }
             output: {
-              image?:
-                | {
-                    id: bigint
-                    type: 'system' | 'app' | 'snapshot' | 'backup'
-                    status: 'available' | 'creating' | 'unavailable'
-                    name: string | null
-                    description: string
-                    image_size: number | null
-                    disk_size: number
-                    created: string
-                    created_from: { id: bigint; name: string } | null
-                    bound_to: bigint | null
-                    os_flavor:
-                      | 'ubuntu'
-                      | 'centos'
-                      | 'debian'
-                      | 'fedora'
-                      | 'rocky'
-                      | 'alma'
-                      | 'opensuse'
-                      | 'unknown'
-                    os_version: string | null
-                    rapid_deploy?: boolean | undefined
-                    protection: { delete: boolean }
-                    deprecation: { unavailable_after: string; announced: string } | null
-                    deleted: string | null
-                    labels: { [x: string]: string }
-                    architecture: 'x86' | 'arm'
-                  }
-                | undefined
+              image?: {
+                id: bigint
+                type: 'system' | 'app' | 'snapshot' | 'backup'
+                status: 'available' | 'creating' | 'unavailable'
+                name: string | null
+                description: string
+                image_size: number | null
+                disk_size: number
+                created: string
+                created_from: { id: bigint; name: string } | null
+                bound_to: bigint | null
+                os_flavor:
+                  | 'ubuntu'
+                  | 'centos'
+                  | 'debian'
+                  | 'fedora'
+                  | 'rocky'
+                  | 'alma'
+                  | 'opensuse'
+                  | 'unknown'
+                os_version: string | null
+                rapid_deploy?: boolean
+                protection: { delete: boolean }
+                deprecation: { unavailable_after: string; announced: string } | null
+                deleted: string | null
+                labels: { [key: string]: string }
+                architecture: 'x86' | 'arm'
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                description?: string | undefined
-                type?: 'snapshot' | undefined
-                labels?: { [x: string]: string } | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { description?: string; type?: 'snapshot'; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                description?: string | undefined
-                type?: 'snapshot' | undefined
-                labels?: { [x: string]: string } | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { description?: string; type?: 'snapshot'; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3358,31 +2374,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/images/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -3410,75 +2403,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3488,7 +2427,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/images/:id/actions/change_protection': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
               action: {
                 id: bigint
@@ -3505,25 +2444,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3533,7 +2464,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/images/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -3550,25 +2481,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3580,14 +2503,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                architecture?: 'x86' | 'arm' | undefined
-                include_architecture_wildcard?: boolean | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
+                name?: string
+                architecture?: 'x86' | 'arm'
+                include_architecture_wildcard?: string
+                page?: unknown
+                per_page?: unknown
+                sort?: unknown
               }
             }
             output: {
@@ -3595,9 +2516,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 id: bigint
                 name: string | null
                 description: string
-                type: 'public' | 'private'
+                type: 'public' | 'private' | null
                 deprecation: { unavailable_after: string; announced: string } | null
-                architecture: 'x86' | 'arm'
+                architecture: 'x86' | 'arm' | null
               }[]
               meta: {
                 pagination: {
@@ -3616,22 +2537,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                architecture?: 'x86' | 'arm' | undefined
-                include_architecture_wildcard?: boolean | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
+                name?: string
+                architecture?: 'x86' | 'arm'
+                include_architecture_wildcard?: string
+                page?: unknown
+                per_page?: unknown
+                sort?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -3639,22 +2554,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                architecture?: 'x86' | 'arm' | undefined
-                include_architecture_wildcard?: boolean | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
+                name?: string
+                architecture?: 'x86' | 'arm'
+                include_architecture_wildcard?: string
+                page?: unknown
+                per_page?: unknown
+                sort?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3664,40 +2573,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/isos/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               iso: {
                 id: bigint
                 name: string | null
                 description: string
-                type: 'public' | 'private'
+                type: 'public' | 'private' | null
                 deprecation: { unavailable_after: string; announced: string } | null
-                architecture: 'x86' | 'arm'
+                architecture: 'x86' | 'arm' | null
               }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3707,13 +2608,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancer_types': {
       $get:
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; page?: unknown; per_page?: unknown } }
             output: {
               load_balancer_types: {
                 id: bigint
@@ -3747,37 +2642,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; page?: unknown; per_page?: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; page?: unknown; per_page?: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3787,7 +2662,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancer_types/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               load_balancer_type: {
                 id: bigint
@@ -3811,25 +2686,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -3841,23 +2708,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -3908,11 +2763,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   }[]
                 }
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 services: (
-                  | {
-                      protocol: 'tcp'
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -3922,19 +2777,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
-                    }
-                  | {
-                      protocol: 'http'
+                    } & { protocol?: 'tcp' })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -3944,25 +2797,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
+                    } & {
+                      protocol?: 'http'
                       http: {
                         cookie_name: string
                         cookie_lifetime: number
                         timeout_idle: number
                         sticky_sessions: boolean
                       }
-                    }
-                  | {
-                      protocol: 'https'
+                    })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -3972,16 +2825,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
+                    } & {
+                      protocol?: 'https'
                       http: {
                         cookie_name: string
                         cookie_lifetime: number
@@ -3990,11 +2843,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         redirect_http: boolean
                         sticky_sessions: boolean
                       }
-                    }
+                    })
                 )[]
                 targets: (
-                  | {
-                      type: 'server'
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'server'
                       server: { id: bigint; ip: string }
                       health_status: {
                         listen_port: number
@@ -4006,13 +2859,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                           | 'layer7_timeout'
                           | 'unexpected_http_status'
                           | 'unexpected_http_content'
-                          | undefined
-                        http_status_code?: number | undefined
+                        http_status_code?: number
                       }[]
                       use_private_ip: boolean
-                    }
-                  | {
-                      type: 'label_selector'
+                    })
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'label_selector'
                       label_selector: { selector: string }
                       targets: {
                         type: string
@@ -4027,15 +2879,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                             | 'layer7_timeout'
                             | 'unexpected_http_status'
                             | 'unexpected_http_content'
-                            | undefined
-                          http_status_code?: number | undefined
+                          http_status_code?: number
                         }[]
                         use_private_ip: boolean
                       }[]
                       use_private_ip: boolean
-                    }
-                  | {
-                      type: 'ip'
+                    })
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'ip'
                       ip: { ip: string }
                       health_status: {
                         listen_port: number
@@ -4047,10 +2898,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                           | 'layer7_timeout'
                           | 'unexpected_http_status'
                           | 'unexpected_http_content'
-                          | undefined
-                        http_status_code?: number | undefined
+                        http_status_code?: number
                       }[]
-                    }
+                    })
                 )[]
                 algorithm: { type: 'round_robin' | 'least_connections' }
                 outgoing_traffic: bigint | null
@@ -4074,31 +2924,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -4106,31 +2940,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -4141,108 +2959,99 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 load_balancer_type: string
-                algorithm?: { type: 'round_robin' | 'least_connections' } | undefined
-                services?:
-                  | (
-                      | {
-                          protocol: 'tcp'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
+                algorithm?: { type: 'round_robin' | 'least_connections' }
+                services?: (
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                      | {
-                          protocol: 'http'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
-                          http: {
-                            cookie_name: string
-                            cookie_lifetime: number
-                            timeout_idle: number
-                            sticky_sessions: boolean
-                          }
+                      }
+                    } & { protocol?: 'tcp' })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                      | {
-                          protocol: 'https'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
-                          http: {
-                            cookie_name: string
-                            cookie_lifetime: number
-                            timeout_idle: number
-                            certificates: bigint[]
-                            redirect_http: boolean
-                            sticky_sessions: boolean
-                          }
+                      }
+                    } & {
+                      protocol?: 'http'
+                      http: {
+                        cookie_name: string
+                        cookie_lifetime: number
+                        timeout_idle: number
+                        sticky_sessions: boolean
+                      }
+                    })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                    )[]
-                  | undefined
-                targets?:
-                  | {
-                      type: 'server' | 'label_selector' | 'ip'
-                      server?: { id: bigint; ip?: string | undefined } | undefined
-                      label_selector?: { selector: string } | undefined
-                      ip?: { ip: string } | undefined
-                      use_private_ip?: boolean | undefined
-                    }[]
-                  | undefined
-                labels?: { [x: string]: string } | undefined
-                public_interface?: boolean | undefined
-                public_net?:
-                  | { ipv4?: (bigint | null) | undefined; ipv6?: (bigint | null) | undefined }
-                  | undefined
-                network?: bigint | undefined
-                network_zone?: string | undefined
-                location?: string | undefined
+                      }
+                    } & {
+                      protocol?: 'https'
+                      http: {
+                        cookie_name: string
+                        cookie_lifetime: number
+                        timeout_idle: number
+                        certificates: bigint[]
+                        redirect_http: boolean
+                        sticky_sessions: boolean
+                      }
+                    })
+                )[]
+                targets?: ({
+                  type: 'server' | 'label_selector' | 'ip'
+                  server?: { id: bigint; ip?: string }
+                  label_selector?: { selector: string }
+                  ip?: { ip: string }
+                } & { use_private_ip?: boolean })[]
+                labels?: { [key: string]: string }
+                public_interface?: boolean
+                public_net?: { ipv4?: bigint | null; ipv6?: bigint | null }
+                network?: bigint
+                network_zone?: string
+                location?: string
               }
             }
             output: {
@@ -4293,11 +3102,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   }[]
                 }
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 services: (
-                  | {
-                      protocol: 'tcp'
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -4307,19 +3116,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
-                    }
-                  | {
-                      protocol: 'http'
+                    } & { protocol?: 'tcp' })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -4329,25 +3136,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
+                    } & {
+                      protocol?: 'http'
                       http: {
                         cookie_name: string
                         cookie_lifetime: number
                         timeout_idle: number
                         sticky_sessions: boolean
                       }
-                    }
-                  | {
-                      protocol: 'https'
+                    })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -4357,16 +3164,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
+                    } & {
+                      protocol?: 'https'
                       http: {
                         cookie_name: string
                         cookie_lifetime: number
@@ -4375,11 +3182,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         redirect_http: boolean
                         sticky_sessions: boolean
                       }
-                    }
+                    })
                 )[]
                 targets: (
-                  | {
-                      type: 'server'
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'server'
                       server: { id: bigint; ip: string }
                       health_status: {
                         listen_port: number
@@ -4391,13 +3198,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                           | 'layer7_timeout'
                           | 'unexpected_http_status'
                           | 'unexpected_http_content'
-                          | undefined
-                        http_status_code?: number | undefined
+                        http_status_code?: number
                       }[]
                       use_private_ip: boolean
-                    }
-                  | {
-                      type: 'label_selector'
+                    })
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'label_selector'
                       label_selector: { selector: string }
                       targets: {
                         type: string
@@ -4412,15 +3218,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                             | 'layer7_timeout'
                             | 'unexpected_http_status'
                             | 'unexpected_http_content'
-                            | undefined
-                          http_status_code?: number | undefined
+                          http_status_code?: number
                         }[]
                         use_private_ip: boolean
                       }[]
                       use_private_ip: boolean
-                    }
-                  | {
-                      type: 'ip'
+                    })
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'ip'
                       ip: { ip: string }
                       health_status: {
                         listen_port: number
@@ -4432,10 +3237,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                           | 'layer7_timeout'
                           | 'unexpected_http_status'
                           | 'unexpected_http_content'
-                          | undefined
-                        http_status_code?: number | undefined
+                        http_status_code?: number
                       }[]
-                    }
+                    })
                 )[]
                 algorithm: { type: 'round_robin' | 'least_connections' }
                 outgoing_traffic: bigint | null
@@ -4461,116 +3265,103 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 load_balancer_type: string
-                algorithm?: { type: 'round_robin' | 'least_connections' } | undefined
-                services?:
-                  | (
-                      | {
-                          protocol: 'tcp'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
+                algorithm?: { type: 'round_robin' | 'least_connections' }
+                services?: (
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                      | {
-                          protocol: 'http'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
-                          http: {
-                            cookie_name: string
-                            cookie_lifetime: number
-                            timeout_idle: number
-                            sticky_sessions: boolean
-                          }
+                      }
+                    } & { protocol?: 'tcp' })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                      | {
-                          protocol: 'https'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
-                          http: {
-                            cookie_name: string
-                            cookie_lifetime: number
-                            timeout_idle: number
-                            certificates: bigint[]
-                            redirect_http: boolean
-                            sticky_sessions: boolean
-                          }
+                      }
+                    } & {
+                      protocol?: 'http'
+                      http: {
+                        cookie_name: string
+                        cookie_lifetime: number
+                        timeout_idle: number
+                        sticky_sessions: boolean
+                      }
+                    })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                    )[]
-                  | undefined
-                targets?:
-                  | {
-                      type: 'server' | 'label_selector' | 'ip'
-                      server?: { id: bigint; ip?: string | undefined } | undefined
-                      label_selector?: { selector: string } | undefined
-                      ip?: { ip: string } | undefined
-                      use_private_ip?: boolean | undefined
-                    }[]
-                  | undefined
-                labels?: { [x: string]: string } | undefined
-                public_interface?: boolean | undefined
-                public_net?:
-                  | { ipv4?: (bigint | null) | undefined; ipv6?: (bigint | null) | undefined }
-                  | undefined
-                network?: bigint | undefined
-                network_zone?: string | undefined
-                location?: string | undefined
+                      }
+                    } & {
+                      protocol?: 'https'
+                      http: {
+                        cookie_name: string
+                        cookie_lifetime: number
+                        timeout_idle: number
+                        certificates: bigint[]
+                        redirect_http: boolean
+                        sticky_sessions: boolean
+                      }
+                    })
+                )[]
+                targets?: ({
+                  type: 'server' | 'label_selector' | 'ip'
+                  server?: { id: bigint; ip?: string }
+                  label_selector?: { selector: string }
+                  ip?: { ip: string }
+                } & { use_private_ip?: boolean })[]
+                labels?: { [key: string]: string }
+                public_interface?: boolean
+                public_net?: { ipv4?: bigint | null; ipv6?: bigint | null }
+                network?: bigint
+                network_zone?: string
+                location?: string
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -4580,116 +3371,103 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 load_balancer_type: string
-                algorithm?: { type: 'round_robin' | 'least_connections' } | undefined
-                services?:
-                  | (
-                      | {
-                          protocol: 'tcp'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
+                algorithm?: { type: 'round_robin' | 'least_connections' }
+                services?: (
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                      | {
-                          protocol: 'http'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
-                          http: {
-                            cookie_name: string
-                            cookie_lifetime: number
-                            timeout_idle: number
-                            sticky_sessions: boolean
-                          }
+                      }
+                    } & { protocol?: 'tcp' })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                      | {
-                          protocol: 'https'
-                          listen_port: number
-                          destination_port: number
-                          proxyprotocol: boolean
-                          health_check: {
-                            protocol: 'tcp' | 'http'
-                            port: number
-                            interval: number
-                            timeout: number
-                            retries: number
-                            http?:
-                              | {
-                                  domain: string | null
-                                  path: string
-                                  response?: string | undefined
-                                  status_codes?: string[] | undefined
-                                  tls?: boolean | undefined
-                                }
-                              | undefined
-                          }
-                          http: {
-                            cookie_name: string
-                            cookie_lifetime: number
-                            timeout_idle: number
-                            certificates: bigint[]
-                            redirect_http: boolean
-                            sticky_sessions: boolean
-                          }
+                      }
+                    } & {
+                      protocol?: 'http'
+                      http: {
+                        cookie_name: string
+                        cookie_lifetime: number
+                        timeout_idle: number
+                        sticky_sessions: boolean
+                      }
+                    })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
+                      listen_port: number
+                      destination_port: number
+                      proxyprotocol: boolean
+                      health_check: {
+                        protocol: 'tcp' | 'http'
+                        port: number
+                        interval: number
+                        timeout: number
+                        retries: number
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
                         }
-                    )[]
-                  | undefined
-                targets?:
-                  | {
-                      type: 'server' | 'label_selector' | 'ip'
-                      server?: { id: bigint; ip?: string | undefined } | undefined
-                      label_selector?: { selector: string } | undefined
-                      ip?: { ip: string } | undefined
-                      use_private_ip?: boolean | undefined
-                    }[]
-                  | undefined
-                labels?: { [x: string]: string } | undefined
-                public_interface?: boolean | undefined
-                public_net?:
-                  | { ipv4?: (bigint | null) | undefined; ipv6?: (bigint | null) | undefined }
-                  | undefined
-                network?: bigint | undefined
-                network_zone?: string | undefined
-                location?: string | undefined
+                      }
+                    } & {
+                      protocol?: 'https'
+                      http: {
+                        cookie_name: string
+                        cookie_lifetime: number
+                        timeout_idle: number
+                        certificates: bigint[]
+                        redirect_http: boolean
+                        sticky_sessions: boolean
+                      }
+                    })
+                )[]
+                targets?: ({
+                  type: 'server' | 'label_selector' | 'ip'
+                  server?: { id: bigint; ip?: string }
+                  label_selector?: { selector: string }
+                  ip?: { ip: string }
+                } & { use_private_ip?: boolean })[]
+                labels?: { [key: string]: string }
+                public_interface?: boolean
+                public_net?: { ipv4?: bigint | null; ipv6?: bigint | null }
+                network?: bigint
+                network_zone?: string
+                location?: string
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -4701,29 +3479,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -4754,37 +3514,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -4792,37 +3530,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -4832,7 +3548,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -4849,25 +3565,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -4877,7 +3585,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               load_balancer: {
                 id: bigint
@@ -4926,11 +3634,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   }[]
                 }
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 services: (
-                  | {
-                      protocol: 'tcp'
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -4940,19 +3648,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
-                    }
-                  | {
-                      protocol: 'http'
+                    } & { protocol?: 'tcp' })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -4962,25 +3668,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
+                    } & {
+                      protocol?: 'http'
                       http: {
                         cookie_name: string
                         cookie_lifetime: number
                         timeout_idle: number
                         sticky_sessions: boolean
                       }
-                    }
-                  | {
-                      protocol: 'https'
+                    })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -4990,16 +3696,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
+                    } & {
+                      protocol?: 'https'
                       http: {
                         cookie_name: string
                         cookie_lifetime: number
@@ -5008,11 +3714,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         redirect_http: boolean
                         sticky_sessions: boolean
                       }
-                    }
+                    })
                 )[]
                 targets: (
-                  | {
-                      type: 'server'
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'server'
                       server: { id: bigint; ip: string }
                       health_status: {
                         listen_port: number
@@ -5024,13 +3730,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                           | 'layer7_timeout'
                           | 'unexpected_http_status'
                           | 'unexpected_http_content'
-                          | undefined
-                        http_status_code?: number | undefined
+                        http_status_code?: number
                       }[]
                       use_private_ip: boolean
-                    }
-                  | {
-                      type: 'label_selector'
+                    })
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'label_selector'
                       label_selector: { selector: string }
                       targets: {
                         type: string
@@ -5045,15 +3750,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                             | 'layer7_timeout'
                             | 'unexpected_http_status'
                             | 'unexpected_http_content'
-                            | undefined
-                          http_status_code?: number | undefined
+                          http_status_code?: number
                         }[]
                         use_private_ip: boolean
                       }[]
                       use_private_ip: boolean
-                    }
-                  | {
-                      type: 'ip'
+                    })
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'ip'
                       ip: { ip: string }
                       health_status: {
                         listen_port: number
@@ -5065,10 +3769,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                           | 'layer7_timeout'
                           | 'unexpected_http_status'
                           | 'unexpected_http_content'
-                          | undefined
-                        http_status_code?: number | undefined
+                        http_status_code?: number
                       }[]
-                    }
+                    })
                 )[]
                 algorithm: { type: 'round_robin' | 'least_connections' }
                 outgoing_traffic: bigint | null
@@ -5080,33 +3783,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
               load_balancer: {
@@ -5156,11 +3851,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   }[]
                 }
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 services: (
-                  | {
-                      protocol: 'tcp'
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -5170,19 +3865,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
-                    }
-                  | {
-                      protocol: 'http'
+                    } & { protocol?: 'tcp' })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -5192,25 +3885,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
+                    } & {
+                      protocol?: 'http'
                       http: {
                         cookie_name: string
                         cookie_lifetime: number
                         timeout_idle: number
                         sticky_sessions: boolean
                       }
-                    }
-                  | {
-                      protocol: 'https'
+                    })
+                  | ({
+                      protocol: 'tcp' | 'http' | 'https'
                       listen_port: number
                       destination_port: number
                       proxyprotocol: boolean
@@ -5220,16 +3913,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         interval: number
                         timeout: number
                         retries: number
-                        http?:
-                          | {
-                              domain: string | null
-                              path: string
-                              response?: string | undefined
-                              status_codes?: string[] | undefined
-                              tls?: boolean | undefined
-                            }
-                          | undefined
+                        http?: {
+                          domain: string | null
+                          path: string
+                          response?: string
+                          status_codes?: string[]
+                          tls?: boolean
+                        }
                       }
+                    } & {
+                      protocol?: 'https'
                       http: {
                         cookie_name: string
                         cookie_lifetime: number
@@ -5238,11 +3931,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         redirect_http: boolean
                         sticky_sessions: boolean
                       }
-                    }
+                    })
                 )[]
                 targets: (
-                  | {
-                      type: 'server'
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'server'
                       server: { id: bigint; ip: string }
                       health_status: {
                         listen_port: number
@@ -5254,13 +3947,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                           | 'layer7_timeout'
                           | 'unexpected_http_status'
                           | 'unexpected_http_content'
-                          | undefined
-                        http_status_code?: number | undefined
+                        http_status_code?: number
                       }[]
                       use_private_ip: boolean
-                    }
-                  | {
-                      type: 'label_selector'
+                    })
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'label_selector'
                       label_selector: { selector: string }
                       targets: {
                         type: string
@@ -5275,15 +3967,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                             | 'layer7_timeout'
                             | 'unexpected_http_status'
                             | 'unexpected_http_content'
-                            | undefined
-                          http_status_code?: number | undefined
+                          http_status_code?: number
                         }[]
                         use_private_ip: boolean
                       }[]
                       use_private_ip: boolean
-                    }
-                  | {
-                      type: 'ip'
+                    })
+                  | ({ type: 'server' | 'label_selector' | 'ip' } & {
+                      type?: 'ip'
                       ip: { ip: string }
                       health_status: {
                         listen_port: number
@@ -5295,10 +3986,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                           | 'layer7_timeout'
                           | 'unexpected_http_status'
                           | 'unexpected_http_content'
-                          | undefined
-                        http_status_code?: number | undefined
+                        http_status_code?: number
                       }[]
-                    }
+                    })
                 )[]
                 algorithm: { type: 'round_robin' | 'least_connections' }
                 outgoing_traffic: bigint | null
@@ -5310,36 +4000,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -5356,25 +4038,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5384,31 +4058,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -5436,75 +4087,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5514,40 +4111,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/add_service': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                protocol?: 'tcp' | 'http' | 'https' | undefined
-                listen_port?: number | undefined
-                destination_port?: number | undefined
-                proxyprotocol?: boolean | undefined
-                health_check?:
-                  | {
-                      protocol?: 'tcp' | 'http' | undefined
-                      port?: number | undefined
-                      interval?: number | undefined
-                      timeout?: number | undefined
-                      retries?: number | undefined
-                      http?:
-                        | {
-                            domain?: (string | null) | undefined
-                            path?: string | undefined
-                            response?: string | undefined
-                            status_codes?: string[] | undefined
-                            tls?: boolean | undefined
-                          }
-                        | undefined
-                    }
-                  | undefined
-                http?:
-                  | {
-                      cookie_name?: string | undefined
-                      cookie_lifetime?: number | undefined
-                      timeout_idle?: number | undefined
-                      certificates?: bigint[] | undefined
-                      redirect_http?: boolean | undefined
-                      sticky_sessions?: boolean | undefined
-                    }
-                  | undefined
+                protocol?: 'tcp' | 'http' | 'https'
+                listen_port?: number
+                destination_port?: number
+                proxyprotocol?: boolean
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                } & { [key: string]: unknown }
+              } & {
+                http?: {
+                  cookie_name?: string
+                  cookie_lifetime?: number
+                  timeout_idle?: number
+                  certificates?: bigint[]
+                  redirect_http?: boolean
+                  sticky_sessions?: boolean
+                }
               }
             }
             output: {
@@ -5566,95 +4158,77 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                protocol?: 'tcp' | 'http' | 'https' | undefined
-                listen_port?: number | undefined
-                destination_port?: number | undefined
-                proxyprotocol?: boolean | undefined
-                health_check?:
-                  | {
-                      protocol?: 'tcp' | 'http' | undefined
-                      port?: number | undefined
-                      interval?: number | undefined
-                      timeout?: number | undefined
-                      retries?: number | undefined
-                      http?:
-                        | {
-                            domain?: (string | null) | undefined
-                            path?: string | undefined
-                            response?: string | undefined
-                            status_codes?: string[] | undefined
-                            tls?: boolean | undefined
-                          }
-                        | undefined
-                    }
-                  | undefined
-                http?:
-                  | {
-                      cookie_name?: string | undefined
-                      cookie_lifetime?: number | undefined
-                      timeout_idle?: number | undefined
-                      certificates?: bigint[] | undefined
-                      redirect_http?: boolean | undefined
-                      sticky_sessions?: boolean | undefined
-                    }
-                  | undefined
+                protocol?: 'tcp' | 'http' | 'https'
+                listen_port?: number
+                destination_port?: number
+                proxyprotocol?: boolean
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                } & { [key: string]: unknown }
+              } & {
+                http?: {
+                  cookie_name?: string
+                  cookie_lifetime?: number
+                  timeout_idle?: number
+                  certificates?: bigint[]
+                  redirect_http?: boolean
+                  sticky_sessions?: boolean
+                }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                protocol?: 'tcp' | 'http' | 'https' | undefined
-                listen_port?: number | undefined
-                destination_port?: number | undefined
-                proxyprotocol?: boolean | undefined
-                health_check?:
-                  | {
-                      protocol?: 'tcp' | 'http' | undefined
-                      port?: number | undefined
-                      interval?: number | undefined
-                      timeout?: number | undefined
-                      retries?: number | undefined
-                      http?:
-                        | {
-                            domain?: (string | null) | undefined
-                            path?: string | undefined
-                            response?: string | undefined
-                            status_codes?: string[] | undefined
-                            tls?: boolean | undefined
-                          }
-                        | undefined
-                    }
-                  | undefined
-                http?:
-                  | {
-                      cookie_name?: string | undefined
-                      cookie_lifetime?: number | undefined
-                      timeout_idle?: number | undefined
-                      certificates?: bigint[] | undefined
-                      redirect_http?: boolean | undefined
-                      sticky_sessions?: boolean | undefined
-                    }
-                  | undefined
+                protocol?: 'tcp' | 'http' | 'https'
+                listen_port?: number
+                destination_port?: number
+                proxyprotocol?: boolean
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                } & { [key: string]: unknown }
+              } & {
+                http?: {
+                  cookie_name?: string
+                  cookie_lifetime?: number
+                  timeout_idle?: number
+                  certificates?: bigint[]
+                  redirect_http?: boolean
+                  sticky_sessions?: boolean
+                }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5664,14 +4238,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/add_target': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'server' | 'label_selector' | 'ip'
-                server?: { id: bigint; ip?: string | undefined } | undefined
-                label_selector?: { selector: string } | undefined
-                ip?: { ip: string } | undefined
-                use_private_ip?: boolean | undefined
-              }
+                server?: { id: bigint; ip?: string }
+                label_selector?: { selector: string }
+                ip?: { ip: string }
+              } & { use_private_ip?: boolean }
             }
             output: {
               action: {
@@ -5689,41 +4262,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'server' | 'label_selector' | 'ip'
-                server?: { id: bigint; ip?: string | undefined } | undefined
-                label_selector?: { selector: string } | undefined
-                ip?: { ip: string } | undefined
-                use_private_ip?: boolean | undefined
-              }
+                server?: { id: bigint; ip?: string }
+                label_selector?: { selector: string }
+                ip?: { ip: string }
+              } & { use_private_ip?: boolean }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'server' | 'label_selector' | 'ip'
-                server?: { id: bigint; ip?: string | undefined } | undefined
-                label_selector?: { selector: string } | undefined
-                ip?: { ip: string } | undefined
-                use_private_ip?: boolean | undefined
-              }
+                server?: { id: bigint; ip?: string }
+                label_selector?: { selector: string }
+                ip?: { ip: string }
+              } & { use_private_ip?: boolean }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5733,8 +4296,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/attach_to_network': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
-              json: { network: bigint; ip?: string | undefined; ip_range?: string | undefined }
+            input: { param: { id: unknown } } & {
+              json: { network: bigint; ip?: string; ip_range?: string }
             }
             output: {
               action: {
@@ -5752,29 +4315,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { network: bigint; ip?: string | undefined; ip_range?: string | undefined }
+            input: { param: { id: unknown } } & {
+              json: { network: bigint; ip?: string; ip_range?: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { network: bigint; ip?: string | undefined; ip_range?: string | undefined }
+            input: { param: { id: unknown } } & {
+              json: { network: bigint; ip?: string; ip_range?: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5784,7 +4339,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/change_algorithm': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { type: 'round_robin' | 'least_connections' }
             }
             output: {
@@ -5803,29 +4358,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { type: 'round_robin' | 'least_connections' }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { type: 'round_robin' | 'least_connections' }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5835,7 +4382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/change_dns_ptr': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
               action: {
                 id: bigint
@@ -5852,25 +4399,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5880,7 +4419,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/change_protection': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
               action: {
                 id: bigint
@@ -5897,25 +4436,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5925,7 +4456,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/change_type': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { load_balancer_type: string } }
+            input: { param: { id: unknown } } & { json: { load_balancer_type: string } }
             output: {
               action: {
                 id: bigint
@@ -5942,25 +4473,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { load_balancer_type: string } }
+            input: { param: { id: unknown } } & { json: { load_balancer_type: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { load_balancer_type: string } }
+            input: { param: { id: unknown } } & { json: { load_balancer_type: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -5970,7 +4493,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/delete_service': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { listen_port: number } }
+            input: { param: { id: unknown } } & { json: { listen_port: number } }
             output: {
               action: {
                 id: bigint
@@ -5987,25 +4510,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { listen_port: number } }
+            input: { param: { id: unknown } } & { json: { listen_port: number } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { listen_port: number } }
+            input: { param: { id: unknown } } & { json: { listen_port: number } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6015,7 +4530,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/detach_from_network': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint } }
+            input: { param: { id: unknown } } & { json: { network: bigint } }
             output: {
               action: {
                 id: bigint
@@ -6032,25 +4547,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint } }
+            input: { param: { id: unknown } } & { json: { network: bigint } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint } }
+            input: { param: { id: unknown } } & { json: { network: bigint } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6060,7 +4567,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/disable_public_interface': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -6077,25 +4584,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6105,7 +4604,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/enable_public_interface': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -6122,25 +4621,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6150,12 +4641,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/remove_target': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'server' | 'label_selector' | 'ip'
-                server?: { id: bigint; ip?: string | undefined } | undefined
-                label_selector?: { selector: string } | undefined
-                ip?: { ip: string } | undefined
+                server?: { id: bigint; ip?: string }
+                label_selector?: { selector: string }
+                ip?: { ip: string }
               }
             }
             output: {
@@ -6174,39 +4665,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'server' | 'label_selector' | 'ip'
-                server?: { id: bigint; ip?: string | undefined } | undefined
-                label_selector?: { selector: string } | undefined
-                ip?: { ip: string } | undefined
+                server?: { id: bigint; ip?: string }
+                label_selector?: { selector: string }
+                ip?: { ip: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'server' | 'label_selector' | 'ip'
-                server?: { id: bigint; ip?: string | undefined } | undefined
-                label_selector?: { selector: string } | undefined
-                ip?: { ip: string } | undefined
+                server?: { id: bigint; ip?: string }
+                label_selector?: { selector: string }
+                ip?: { ip: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6216,40 +4699,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/update_service': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                protocol?: 'tcp' | 'http' | 'https' | undefined
-                listen_port?: number | undefined
-                destination_port?: number | undefined
-                proxyprotocol?: boolean | undefined
-                health_check?:
-                  | {
-                      protocol?: 'tcp' | 'http' | undefined
-                      port?: number | undefined
-                      interval?: number | undefined
-                      timeout?: number | undefined
-                      retries?: number | undefined
-                      http?:
-                        | {
-                            domain?: (string | null) | undefined
-                            path?: string | undefined
-                            response?: string | undefined
-                            status_codes?: string[] | undefined
-                            tls?: boolean | undefined
-                          }
-                        | undefined
-                    }
-                  | undefined
-                http?:
-                  | {
-                      cookie_name?: string | undefined
-                      cookie_lifetime?: number | undefined
-                      timeout_idle?: number | undefined
-                      certificates?: bigint[] | undefined
-                      redirect_http?: boolean | undefined
-                      sticky_sessions?: boolean | undefined
-                    }
-                  | undefined
+                protocol?: 'tcp' | 'http' | 'https'
+                listen_port?: number
+                destination_port?: number
+                proxyprotocol?: boolean
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                } & { [key: string]: unknown }
+              } & {
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                }
+                http?: {
+                  cookie_name?: string
+                  cookie_lifetime?: number
+                  timeout_idle?: number
+                  certificates?: bigint[]
+                  redirect_http?: boolean
+                  sticky_sessions?: boolean
+                }
               }
             }
             output: {
@@ -6268,95 +4760,105 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                protocol?: 'tcp' | 'http' | 'https' | undefined
-                listen_port?: number | undefined
-                destination_port?: number | undefined
-                proxyprotocol?: boolean | undefined
-                health_check?:
-                  | {
-                      protocol?: 'tcp' | 'http' | undefined
-                      port?: number | undefined
-                      interval?: number | undefined
-                      timeout?: number | undefined
-                      retries?: number | undefined
-                      http?:
-                        | {
-                            domain?: (string | null) | undefined
-                            path?: string | undefined
-                            response?: string | undefined
-                            status_codes?: string[] | undefined
-                            tls?: boolean | undefined
-                          }
-                        | undefined
-                    }
-                  | undefined
-                http?:
-                  | {
-                      cookie_name?: string | undefined
-                      cookie_lifetime?: number | undefined
-                      timeout_idle?: number | undefined
-                      certificates?: bigint[] | undefined
-                      redirect_http?: boolean | undefined
-                      sticky_sessions?: boolean | undefined
-                    }
-                  | undefined
+                protocol?: 'tcp' | 'http' | 'https'
+                listen_port?: number
+                destination_port?: number
+                proxyprotocol?: boolean
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                } & { [key: string]: unknown }
+              } & {
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                }
+                http?: {
+                  cookie_name?: string
+                  cookie_lifetime?: number
+                  timeout_idle?: number
+                  certificates?: bigint[]
+                  redirect_http?: boolean
+                  sticky_sessions?: boolean
+                }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                protocol?: 'tcp' | 'http' | 'https' | undefined
-                listen_port?: number | undefined
-                destination_port?: number | undefined
-                proxyprotocol?: boolean | undefined
-                health_check?:
-                  | {
-                      protocol?: 'tcp' | 'http' | undefined
-                      port?: number | undefined
-                      interval?: number | undefined
-                      timeout?: number | undefined
-                      retries?: number | undefined
-                      http?:
-                        | {
-                            domain?: (string | null) | undefined
-                            path?: string | undefined
-                            response?: string | undefined
-                            status_codes?: string[] | undefined
-                            tls?: boolean | undefined
-                          }
-                        | undefined
-                    }
-                  | undefined
-                http?:
-                  | {
-                      cookie_name?: string | undefined
-                      cookie_lifetime?: number | undefined
-                      timeout_idle?: number | undefined
-                      certificates?: bigint[] | undefined
-                      redirect_http?: boolean | undefined
-                      sticky_sessions?: boolean | undefined
-                    }
-                  | undefined
+                protocol?: 'tcp' | 'http' | 'https'
+                listen_port?: number
+                destination_port?: number
+                proxyprotocol?: boolean
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                } & { [key: string]: unknown }
+              } & {
+                health_check?: {
+                  protocol?: 'tcp' | 'http'
+                  port?: number
+                  interval?: number
+                  timeout?: number
+                  retries?: number
+                  http?: {
+                    domain?: string | null
+                    path?: string
+                    response?: string
+                    status_codes?: string[]
+                    tls?: boolean
+                  }
+                }
+                http?: {
+                  cookie_name?: string
+                  cookie_lifetime?: number
+                  timeout_idle?: number
+                  certificates?: bigint[]
+                  redirect_http?: boolean
+                  sticky_sessions?: boolean
+                }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6366,7 +4868,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -6383,25 +4885,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6411,74 +4905,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/load_balancers/:id/metrics': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                type: (
-                  | 'open_connections'
-                  | 'connections_per_second'
-                  | 'requests_per_second'
-                  | 'bandwidth'
-                )[]
-                start: string
-                end: string
-                step?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { type: unknown; start: string; end: string; step?: string }
             }
             output: {
               metrics: {
                 start: string
                 end: string
                 step: number
-                time_series: { [x: string]: { values: unknown[][] } }
+                time_series: { [key: string]: { values: unknown[][] } }
               }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                type: (
-                  | 'open_connections'
-                  | 'connections_per_second'
-                  | 'requests_per_second'
-                  | 'bandwidth'
-                )[]
-                start: string
-                end: string
-                step?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { type: unknown; start: string; end: string; step?: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                type: (
-                  | 'open_connections'
-                  | 'connections_per_second'
-                  | 'requests_per_second'
-                  | 'bandwidth'
-                )[]
-                start: string
-                end: string
-                step?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { type: unknown; start: string; end: string; step?: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6488,16 +4944,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/locations': {
       $get:
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; sort?: unknown; page?: unknown; per_page?: unknown } }
             output: {
               locations: {
                 id: bigint
@@ -6524,43 +4971,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; sort?: unknown; page?: unknown; per_page?: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
-            }
+            input: { query: { name?: string; sort?: unknown; page?: unknown; per_page?: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6570,7 +4991,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/locations/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               location: {
                 id: bigint
@@ -6587,25 +5008,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6617,23 +5030,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -6643,16 +5044,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 ip_range: string
                 subnets: {
                   type: 'cloud' | 'server' | 'vswitch'
-                  ip_range?: string | undefined
+                  ip_range?: string
                   network_zone: string
                   gateway: string
-                  vswitch_id?: (bigint | null) | undefined
+                  vswitch_id?: bigint | null
                 }[]
                 routes: { destination: string; gateway: string }[]
                 servers: bigint[]
-                load_balancers?: bigint[] | undefined
+                load_balancers?: bigint[]
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 expose_routes_to_vswitch: boolean
               }[]
@@ -6673,31 +5074,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -6705,31 +5090,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6740,41 +5109,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 ip_range: string
-                labels?: { [x: string]: string } | undefined
-                subnets?:
-                  | {
-                      type: 'cloud' | 'server' | 'vswitch'
-                      ip_range?: string | undefined
-                      network_zone: string
-                      vswitch_id?: bigint | undefined
-                    }[]
-                  | undefined
-                routes?: { destination: string; gateway: string }[] | undefined
-                expose_routes_to_vswitch?: boolean | undefined
+                labels?: { [key: string]: string }
+                subnets?: {
+                  type: 'cloud' | 'server' | 'vswitch'
+                  ip_range?: string
+                  network_zone: string
+                  vswitch_id?: bigint
+                }[]
+                routes?: { destination: string; gateway: string }[]
+                expose_routes_to_vswitch?: boolean
               }
             }
             output: {
-              network?:
-                | {
-                    id: bigint
-                    name: string
-                    ip_range: string
-                    subnets: {
-                      type: 'cloud' | 'server' | 'vswitch'
-                      ip_range?: string | undefined
-                      network_zone: string
-                      gateway: string
-                      vswitch_id?: (bigint | null) | undefined
-                    }[]
-                    routes: { destination: string; gateway: string }[]
-                    servers: bigint[]
-                    load_balancers?: bigint[] | undefined
-                    protection: { delete: boolean }
-                    labels: { [x: string]: string }
-                    created: string
-                    expose_routes_to_vswitch: boolean
-                  }
-                | undefined
+              network?: {
+                id: bigint
+                name: string
+                ip_range: string
+                subnets: {
+                  type: 'cloud' | 'server' | 'vswitch'
+                  ip_range?: string
+                  network_zone: string
+                  gateway: string
+                  vswitch_id?: bigint | null
+                }[]
+                routes: { destination: string; gateway: string }[]
+                servers: bigint[]
+                load_balancers?: bigint[]
+                protection: { delete: boolean }
+                labels: { [key: string]: string }
+                created: string
+                expose_routes_to_vswitch: boolean
+              }
             }
             outputFormat: 'json'
             status: 201
@@ -6784,25 +5149,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 ip_range: string
-                labels?: { [x: string]: string } | undefined
-                subnets?:
-                  | {
-                      type: 'cloud' | 'server' | 'vswitch'
-                      ip_range?: string | undefined
-                      network_zone: string
-                      vswitch_id?: bigint | undefined
-                    }[]
-                  | undefined
-                routes?: { destination: string; gateway: string }[] | undefined
-                expose_routes_to_vswitch?: boolean | undefined
+                labels?: { [key: string]: string }
+                subnets?: {
+                  type: 'cloud' | 'server' | 'vswitch'
+                  ip_range?: string
+                  network_zone: string
+                  vswitch_id?: bigint
+                }[]
+                routes?: { destination: string; gateway: string }[]
+                expose_routes_to_vswitch?: boolean
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -6812,25 +5171,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 ip_range: string
-                labels?: { [x: string]: string } | undefined
-                subnets?:
-                  | {
-                      type: 'cloud' | 'server' | 'vswitch'
-                      ip_range?: string | undefined
-                      network_zone: string
-                      vswitch_id?: bigint | undefined
-                    }[]
-                  | undefined
-                routes?: { destination: string; gateway: string }[] | undefined
-                expose_routes_to_vswitch?: boolean | undefined
+                labels?: { [key: string]: string }
+                subnets?: {
+                  type: 'cloud' | 'server' | 'vswitch'
+                  ip_range?: string
+                  network_zone: string
+                  vswitch_id?: bigint
+                }[]
+                routes?: { destination: string; gateway: string }[]
+                expose_routes_to_vswitch?: boolean
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6842,29 +5195,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -6895,37 +5230,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -6933,37 +5246,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -6973,7 +5264,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -6990,25 +5281,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7018,150 +5301,122 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              network?:
-                | {
-                    id: bigint
-                    name: string
-                    ip_range: string
-                    subnets: {
-                      type: 'cloud' | 'server' | 'vswitch'
-                      ip_range?: string | undefined
-                      network_zone: string
-                      gateway: string
-                      vswitch_id?: (bigint | null) | undefined
-                    }[]
-                    routes: { destination: string; gateway: string }[]
-                    servers: bigint[]
-                    load_balancers?: bigint[] | undefined
-                    protection: { delete: boolean }
-                    labels: { [x: string]: string }
-                    created: string
-                    expose_routes_to_vswitch: boolean
-                  }
-                | undefined
+              network?: {
+                id: bigint
+                name: string
+                ip_range: string
+                subnets: {
+                  type: 'cloud' | 'server' | 'vswitch'
+                  ip_range?: string
+                  network_zone: string
+                  gateway: string
+                  vswitch_id?: bigint | null
+                }[]
+                routes: { destination: string; gateway: string }[]
+                servers: bigint[]
+                load_balancers?: bigint[]
+                protection: { delete: boolean }
+                labels: { [key: string]: string }
+                created: string
+                expose_routes_to_vswitch: boolean
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                expose_routes_to_vswitch?: boolean | undefined
+                name?: string
+                labels?: { [key: string]: string }
+                expose_routes_to_vswitch?: boolean
               }
             }
             output: {
-              network?:
-                | {
-                    id: bigint
-                    name: string
-                    ip_range: string
-                    subnets: {
-                      type: 'cloud' | 'server' | 'vswitch'
-                      ip_range?: string | undefined
-                      network_zone: string
-                      gateway: string
-                      vswitch_id?: (bigint | null) | undefined
-                    }[]
-                    routes: { destination: string; gateway: string }[]
-                    servers: bigint[]
-                    load_balancers?: bigint[] | undefined
-                    protection: { delete: boolean }
-                    labels: { [x: string]: string }
-                    created: string
-                    expose_routes_to_vswitch: boolean
-                  }
-                | undefined
+              network?: {
+                id: bigint
+                name: string
+                ip_range: string
+                subnets: {
+                  type: 'cloud' | 'server' | 'vswitch'
+                  ip_range?: string
+                  network_zone: string
+                  gateway: string
+                  vswitch_id?: bigint | null
+                }[]
+                routes: { destination: string; gateway: string }[]
+                servers: bigint[]
+                load_balancers?: bigint[]
+                protection: { delete: boolean }
+                labels: { [key: string]: string }
+                created: string
+                expose_routes_to_vswitch: boolean
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                expose_routes_to_vswitch?: boolean | undefined
+                name?: string
+                labels?: { [key: string]: string }
+                expose_routes_to_vswitch?: boolean
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                expose_routes_to_vswitch?: boolean | undefined
+                name?: string
+                labels?: { [key: string]: string }
+                expose_routes_to_vswitch?: boolean
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7171,31 +5426,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -7223,75 +5455,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7301,7 +5479,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/actions/add_route': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { destination: string; gateway: string } }
+            input: { param: { id: unknown } } & { json: { destination: string; gateway: string } }
             output: {
               action: {
                 id: bigint
@@ -7318,25 +5496,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { destination: string; gateway: string } }
+            input: { param: { id: unknown } } & { json: { destination: string; gateway: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { destination: string; gateway: string } }
+            input: { param: { id: unknown } } & { json: { destination: string; gateway: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7346,12 +5516,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/actions/add_subnet': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'cloud' | 'server' | 'vswitch'
-                ip_range?: string | undefined
+                ip_range?: string
                 network_zone: string
-                vswitch_id?: bigint | undefined
+                vswitch_id?: bigint
               }
             }
             output: {
@@ -7370,39 +5540,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'cloud' | 'server' | 'vswitch'
-                ip_range?: string | undefined
+                ip_range?: string
                 network_zone: string
-                vswitch_id?: bigint | undefined
+                vswitch_id?: bigint
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
                 type: 'cloud' | 'server' | 'vswitch'
-                ip_range?: string | undefined
+                ip_range?: string
                 network_zone: string
-                vswitch_id?: bigint | undefined
+                vswitch_id?: bigint
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7412,7 +5574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/actions/change_ip_range': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { ip_range: string } }
+            input: { param: { id: unknown } } & { json: { ip_range: string } }
             output: {
               action: {
                 id: bigint
@@ -7429,25 +5591,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip_range: string } }
+            input: { param: { id: unknown } } & { json: { ip_range: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip_range: string } }
+            input: { param: { id: unknown } } & { json: { ip_range: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7457,7 +5611,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/actions/change_protection': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
               action: {
                 id: bigint
@@ -7474,25 +5628,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7502,7 +5648,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/actions/delete_route': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { destination: string; gateway: string } }
+            input: { param: { id: unknown } } & { json: { destination: string; gateway: string } }
             output: {
               action: {
                 id: bigint
@@ -7519,25 +5665,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { destination: string; gateway: string } }
+            input: { param: { id: unknown } } & { json: { destination: string; gateway: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { destination: string; gateway: string } }
+            input: { param: { id: unknown } } & { json: { destination: string; gateway: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7547,7 +5685,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/actions/delete_subnet': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { ip_range: string } }
+            input: { param: { id: unknown } } & { json: { ip_range: string } }
             output: {
               action: {
                 id: bigint
@@ -7564,25 +5702,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip_range: string } }
+            input: { param: { id: unknown } } & { json: { ip_range: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip_range: string } }
+            input: { param: { id: unknown } } & { json: { ip_range: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7592,7 +5722,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -7609,25 +5739,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7637,29 +5759,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/networks/:id/members': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                type?: ('server' | 'load_balancer')[] | undefined
-                subnet?: string[] | undefined
-                status?: ('ok' | 'attaching' | 'detaching' | 'updating' | 'error')[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'type'
-                      | 'type:asc'
-                      | 'type:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'ip'
-                      | 'ip:asc'
-                      | 'ip:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                type?: unknown
+                subnet?: unknown
+                status?: unknown
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -7686,73 +5793,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                type?: ('server' | 'load_balancer')[] | undefined
-                subnet?: string[] | undefined
-                status?: ('ok' | 'attaching' | 'detaching' | 'updating' | 'error')[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'type'
-                      | 'type:asc'
-                      | 'type:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'ip'
-                      | 'ip:asc'
-                      | 'ip:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                type?: unknown
+                subnet?: unknown
+                status?: unknown
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                type?: ('server' | 'load_balancer')[] | undefined
-                subnet?: string[] | undefined
-                status?: ('ok' | 'attaching' | 'detaching' | 'updating' | 'error')[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'type'
-                      | 'type:asc'
-                      | 'type:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'ip'
-                      | 'ip:asc'
-                      | 'ip:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                type?: unknown
+                subnet?: unknown
+                status?: unknown
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7764,31 +5833,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                type?: 'spread'[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                type?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
               placement_groups: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 type: 'spread'
                 created: string
                 servers: bigint[]
@@ -7810,32 +5867,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                type?: 'spread'[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                type?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -7843,90 +5884,58 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                type?: 'spread'[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                type?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $post:
         | {
-            input: {
-              json: { name: string; labels?: { [x: string]: string } | undefined; type: 'spread' }
-            }
+            input: { json: { name: string; labels?: { [key: string]: string }; type: 'spread' } }
             output: {
               placement_group: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 type: 'spread'
                 created: string
                 servers: bigint[]
               }
-              action?:
-                | ({
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  } | null)
-                | undefined
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              } | null
             }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              json: { name: string; labels?: { [x: string]: string } | undefined; type: 'spread' }
-            }
+            input: { json: { name: string; labels?: { [key: string]: string }; type: 'spread' } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              json: { name: string; labels?: { [x: string]: string } | undefined; type: 'spread' }
-            }
+            input: { json: { name: string; labels?: { [key: string]: string }; type: 'spread' } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -7936,12 +5945,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/placement_groups/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               placement_group: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 type: 'spread'
                 created: string
                 servers: bigint[]
@@ -7951,39 +5960,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
               placement_group: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 type: 'spread'
                 created: string
                 servers: bigint[]
@@ -7993,55 +5994,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8102,11 +6087,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -8114,11 +6095,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {}
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8130,21 +6107,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                ip?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'created' | 'created:asc' | 'created:desc')[]
-                  | undefined
+                name?: string
+                label_selector?: string
+                ip?: string
+                page?: unknown
+                per_page?: unknown
+                sort?: unknown
               }
             }
             output: {
               primary_ips: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 blocked: boolean
                 location: {
@@ -8182,22 +6157,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                ip?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'created' | 'created:asc' | 'created:desc')[]
-                  | undefined
+                name?: string
+                label_selector?: string
+                ip?: string
+                page?: unknown
+                per_page?: unknown
+                sort?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -8205,22 +6174,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                ip?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'created' | 'created:asc' | 'created:desc')[]
-                  | undefined
+                name?: string
+                label_selector?: string
+                ip?: string
+                page?: unknown
+                per_page?: unknown
+                sort?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8230,19 +6193,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
+                labels?: { [key: string]: string }
                 type: 'ipv4' | 'ipv6'
-                location?: string | bigint | undefined
-                assignee_type?: 'server' | 'unassigned' | undefined
-                assignee_id?: (bigint | null) | undefined
-                auto_delete?: boolean | undefined
+                location?: string | bigint
+                assignee_type?: 'server' | 'unassigned'
+                assignee_id?: bigint | null
+                auto_delete?: boolean
               }
             }
             output: {
               primary_ip: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 blocked: boolean
                 location: {
@@ -8263,18 +6226,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 assignee_type: 'server' | 'unassigned'
                 assignee_id: bigint | null
               }
-              action?:
-                | ({
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  } | null)
-                | undefined
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              } | null
             }
             outputFormat: 'json'
             status: 201
@@ -8283,20 +6244,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
+                labels?: { [key: string]: string }
                 type: 'ipv4' | 'ipv6'
-                location?: string | bigint | undefined
-                assignee_type?: 'server' | 'unassigned' | undefined
-                assignee_id?: (bigint | null) | undefined
-                auto_delete?: boolean | undefined
+                location?: string | bigint
+                assignee_type?: 'server' | 'unassigned'
+                assignee_id?: bigint | null
+                auto_delete?: boolean
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -8305,20 +6262,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                labels?: { [x: string]: string } | undefined
+                labels?: { [key: string]: string }
                 type: 'ipv4' | 'ipv6'
-                location?: string | bigint | undefined
-                assignee_type?: 'server' | 'unassigned' | undefined
-                assignee_id?: (bigint | null) | undefined
-                auto_delete?: boolean | undefined
+                location?: string | bigint
+                assignee_type?: 'server' | 'unassigned'
+                assignee_id?: bigint | null
+                auto_delete?: boolean
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8330,29 +6283,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -8383,37 +6318,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -8421,37 +6334,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8461,7 +6352,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/primary_ips/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -8478,25 +6369,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8506,31 +6389,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/primary_ips/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -8558,75 +6418,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8636,7 +6442,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/primary_ips/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -8653,25 +6459,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8681,12 +6479,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/primary_ips/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               primary_ip: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 blocked: boolean
                 location: {
@@ -8712,43 +6510,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                auto_delete?: boolean | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string }; auto_delete?: boolean }
             }
             output: {
               primary_ip: {
                 id: bigint
                 name: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
                 blocked: boolean
                 location: {
@@ -8774,63 +6560,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                auto_delete?: boolean | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string }; auto_delete?: boolean }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                name?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                auto_delete?: boolean | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string }; auto_delete?: boolean }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8840,7 +6602,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/primary_ips/:id/actions/assign': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { assignee_type: 'server'; assignee_id: bigint }
             }
             output: {
@@ -8859,29 +6621,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { assignee_type: 'server'; assignee_id: bigint }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { assignee_type: 'server'; assignee_id: bigint }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8891,7 +6645,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/primary_ips/:id/actions/change_dns_ptr': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
               action: {
                 id: bigint
@@ -8908,25 +6662,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8936,7 +6682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/primary_ips/:id/actions/change_protection': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { delete: boolean } }
+            input: { param: { id: unknown } } & { json: { delete: boolean } }
             output: {
               action: {
                 id: bigint
@@ -8953,25 +6699,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete: boolean } }
+            input: { param: { id: unknown } } & { json: { delete: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete: boolean } }
+            input: { param: { id: unknown } } & { json: { delete: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -8981,7 +6719,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/primary_ips/:id/actions/unassign': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -8998,25 +6736,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -9026,16 +6756,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/server_types': {
       $get:
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-              }
-            }
+            input: { query: { name?: string; page?: unknown; per_page?: unknown; sort?: unknown } }
             output: {
               server_types: {
                 id: bigint
@@ -9053,9 +6774,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }[]
                 storage_type: 'local' | 'network'
                 cpu_type: 'shared' | 'dedicated'
-                category?: string | undefined
+                category?: string
                 architecture: 'x86' | 'arm'
-                deprecation?: ({ unavailable_after: string; announced: string } | null) | undefined
+                deprecation?: { unavailable_after: string; announced: string } | null
                 locations: {
                   id: bigint
                   name: string
@@ -9079,43 +6800,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-              }
-            }
+            input: { query: { name?: string; page?: unknown; per_page?: unknown; sort?: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                name?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-              }
-            }
+            input: { query: { name?: string; page?: unknown; per_page?: unknown; sort?: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -9125,7 +6820,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/server_types/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               server_type: {
                 id: bigint
@@ -9143,9 +6838,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 }[]
                 storage_type: 'local' | 'network'
                 cpu_type: 'shared' | 'dedicated'
-                category?: string | undefined
+                category?: string
                 architecture: 'x86' | 'arm'
-                deprecation?: ({ unavailable_after: string; announced: string } | null) | undefined
+                deprecation?: { unavailable_after: string; announced: string } | null
                 locations: {
                   id: bigint
                   name: string
@@ -9159,25 +6854,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -9189,36 +6876,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                status?:
-                  | (
-                      | 'running'
-                      | 'initializing'
-                      | 'starting'
-                      | 'stopping'
-                      | 'off'
-                      | 'deleting'
-                      | 'migrating'
-                      | 'rebuilding'
-                      | 'unknown'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                label_selector?: string
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -9237,28 +6900,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'unknown'
                 created: string
                 public_net: {
-                  ipv4: {
-                    id?: bigint | undefined
-                    ip: string
-                    blocked: boolean
-                    dns_ptr: string
-                  } | null
+                  ipv4: { id?: bigint; ip: string; blocked: boolean; dns_ptr: string } | null
                   ipv6: {
-                    id?: bigint | undefined
+                    id?: bigint
                     ip: string
                     blocked: boolean
                     dns_ptr: { ip: string; dns_ptr: string }[] | null
                   } | null
                   floating_ips: bigint[]
-                  firewalls?:
-                    | { id?: bigint | undefined; status?: 'applied' | 'pending' | undefined }[]
-                    | undefined
+                  firewalls?: { id?: bigint; status?: 'applied' | 'pending' }[]
                 }
                 private_net: {
-                  network?: bigint | undefined
-                  ip?: string | undefined
-                  alias_ips?: string[] | undefined
-                  mac_address?: string | undefined
+                  network?: bigint
+                  ip?: string
+                  alias_ips?: string[]
+                  mac_address?: string
                 }[]
                 server_type: {
                   id: bigint
@@ -9276,11 +6932,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   }[]
                   storage_type: 'local' | 'network'
                   cpu_type: 'shared' | 'dedicated'
-                  category?: string | undefined
+                  category?: string
                   architecture: 'x86' | 'arm'
-                  deprecation?:
-                    | ({ unavailable_after: string; announced: string } | null)
-                    | undefined
+                  deprecation?: { unavailable_after: string; announced: string } | null
                   locations: {
                     id: bigint
                     name: string
@@ -9320,20 +6974,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'opensuse'
                     | 'unknown'
                   os_version: string | null
-                  rapid_deploy?: boolean | undefined
+                  rapid_deploy?: boolean
                   protection: { delete: boolean }
                   deprecation: { unavailable_after: string; announced: string } | null
                   deleted: string | null
-                  labels: { [x: string]: string }
+                  labels: { [key: string]: string }
                   architecture: 'x86' | 'arm'
                 } | null
                 iso: {
                   id: bigint
                   name: string | null
                   description: string
-                  type: 'public' | 'private'
+                  type: 'public' | 'private' | null
                   deprecation: { unavailable_after: string; announced: string } | null
-                  architecture: 'x86' | 'arm'
+                  architecture: 'x86' | 'arm' | null
                 } | null
                 rescue_enabled: boolean
                 locked: boolean
@@ -9342,20 +6996,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 ingoing_traffic: bigint | null
                 included_traffic: bigint | null
                 protection: { delete: boolean; rebuild: boolean }
-                labels: { [x: string]: string }
-                volumes?: bigint[] | undefined
-                load_balancers?: bigint[] | undefined
+                labels: { [key: string]: string }
+                volumes?: bigint[]
+                load_balancers?: bigint[]
                 primary_disk_size: number
-                placement_group?:
-                  | ({
-                      id: bigint
-                      name: string
-                      labels: { [x: string]: string }
-                      type: 'spread'
-                      created: string
-                      servers: bigint[]
-                    } | null)
-                  | undefined
+                placement_group?: {
+                  id: bigint
+                  name: string
+                  labels: { [key: string]: string }
+                  type: 'spread'
+                  created: string
+                  servers: bigint[]
+                } | null
               }[]
               meta: {
                 pagination: {
@@ -9374,44 +7026,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                status?:
-                  | (
-                      | 'running'
-                      | 'initializing'
-                      | 'starting'
-                      | 'stopping'
-                      | 'off'
-                      | 'deleting'
-                      | 'migrating'
-                      | 'rebuilding'
-                      | 'unknown'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                label_selector?: string
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -9419,44 +7043,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                status?:
-                  | (
-                      | 'running'
-                      | 'initializing'
-                      | 'starting'
-                      | 'stopping'
-                      | 'off'
-                      | 'deleting'
-                      | 'migrating'
-                      | 'rebuilding'
-                      | 'unknown'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                label_selector?: string
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -9466,26 +7062,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                location?: string | undefined
+                location?: string
                 server_type: string
-                start_after_create?: boolean | undefined
+                start_after_create?: boolean
                 image: string
-                placement_group?: bigint | undefined
-                ssh_keys?: string[] | undefined
-                volumes?: bigint[] | undefined
-                networks?: bigint[] | undefined
-                firewalls?: { firewall: bigint }[] | undefined
-                user_data?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                automount?: boolean | undefined
-                public_net?:
-                  | {
-                      enable_ipv4?: boolean | undefined
-                      enable_ipv6?: boolean | undefined
-                      ipv4?: (number | null) | undefined
-                      ipv6?: (number | null) | undefined
-                    }
-                  | undefined
+                placement_group?: bigint
+                ssh_keys?: string[]
+                volumes?: bigint[]
+                networks?: bigint[]
+                firewalls?: { firewall: bigint }[]
+                user_data?: string
+                labels?: { [key: string]: string }
+                automount?: boolean
+                public_net?: {
+                  enable_ipv4?: boolean
+                  enable_ipv6?: boolean
+                  ipv4?: number | null
+                  ipv6?: number | null
+                }
               }
             }
             output: {
@@ -9504,28 +7098,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'unknown'
                 created: string
                 public_net: {
-                  ipv4: {
-                    id?: bigint | undefined
-                    ip: string
-                    blocked: boolean
-                    dns_ptr: string
-                  } | null
+                  ipv4: { id?: bigint; ip: string; blocked: boolean; dns_ptr: string } | null
                   ipv6: {
-                    id?: bigint | undefined
+                    id?: bigint
                     ip: string
                     blocked: boolean
                     dns_ptr: { ip: string; dns_ptr: string }[] | null
                   } | null
                   floating_ips: bigint[]
-                  firewalls?:
-                    | { id?: bigint | undefined; status?: 'applied' | 'pending' | undefined }[]
-                    | undefined
+                  firewalls?: { id?: bigint; status?: 'applied' | 'pending' }[]
                 }
                 private_net: {
-                  network?: bigint | undefined
-                  ip?: string | undefined
-                  alias_ips?: string[] | undefined
-                  mac_address?: string | undefined
+                  network?: bigint
+                  ip?: string
+                  alias_ips?: string[]
+                  mac_address?: string
                 }[]
                 server_type: {
                   id: bigint
@@ -9543,11 +7130,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   }[]
                   storage_type: 'local' | 'network'
                   cpu_type: 'shared' | 'dedicated'
-                  category?: string | undefined
+                  category?: string
                   architecture: 'x86' | 'arm'
-                  deprecation?:
-                    | ({ unavailable_after: string; announced: string } | null)
-                    | undefined
+                  deprecation?: { unavailable_after: string; announced: string } | null
                   locations: {
                     id: bigint
                     name: string
@@ -9587,20 +7172,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     | 'opensuse'
                     | 'unknown'
                   os_version: string | null
-                  rapid_deploy?: boolean | undefined
+                  rapid_deploy?: boolean
                   protection: { delete: boolean }
                   deprecation: { unavailable_after: string; announced: string } | null
                   deleted: string | null
-                  labels: { [x: string]: string }
+                  labels: { [key: string]: string }
                   architecture: 'x86' | 'arm'
                 } | null
                 iso: {
                   id: bigint
                   name: string | null
                   description: string
-                  type: 'public' | 'private'
+                  type: 'public' | 'private' | null
                   deprecation: { unavailable_after: string; announced: string } | null
-                  architecture: 'x86' | 'arm'
+                  architecture: 'x86' | 'arm' | null
                 } | null
                 rescue_enabled: boolean
                 locked: boolean
@@ -9609,20 +7194,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 ingoing_traffic: bigint | null
                 included_traffic: bigint | null
                 protection: { delete: boolean; rebuild: boolean }
-                labels: { [x: string]: string }
-                volumes?: bigint[] | undefined
-                load_balancers?: bigint[] | undefined
+                labels: { [key: string]: string }
+                volumes?: bigint[]
+                load_balancers?: bigint[]
                 primary_disk_size: number
-                placement_group?:
-                  | ({
-                      id: bigint
-                      name: string
-                      labels: { [x: string]: string }
-                      type: 'spread'
-                      created: string
-                      servers: bigint[]
-                    } | null)
-                  | undefined
+                placement_group?: {
+                  id: bigint
+                  name: string
+                  labels: { [key: string]: string }
+                  type: 'spread'
+                  created: string
+                  servers: bigint[]
+                } | null
               }
               action: {
                 id: bigint
@@ -9653,34 +7236,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                location?: string | undefined
+                location?: string
                 server_type: string
-                start_after_create?: boolean | undefined
+                start_after_create?: boolean
                 image: string
-                placement_group?: bigint | undefined
-                ssh_keys?: string[] | undefined
-                volumes?: bigint[] | undefined
-                networks?: bigint[] | undefined
-                firewalls?: { firewall: bigint }[] | undefined
-                user_data?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                automount?: boolean | undefined
-                public_net?:
-                  | {
-                      enable_ipv4?: boolean | undefined
-                      enable_ipv6?: boolean | undefined
-                      ipv4?: (number | null) | undefined
-                      ipv6?: (number | null) | undefined
-                    }
-                  | undefined
+                placement_group?: bigint
+                ssh_keys?: string[]
+                volumes?: bigint[]
+                networks?: bigint[]
+                firewalls?: { firewall: bigint }[]
+                user_data?: string
+                labels?: { [key: string]: string }
+                automount?: boolean
+                public_net?: {
+                  enable_ipv4?: boolean
+                  enable_ipv6?: boolean
+                  ipv4?: number | null
+                  ipv6?: number | null
+                }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -9689,34 +7266,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                location?: string | undefined
+                location?: string
                 server_type: string
-                start_after_create?: boolean | undefined
+                start_after_create?: boolean
                 image: string
-                placement_group?: bigint | undefined
-                ssh_keys?: string[] | undefined
-                volumes?: bigint[] | undefined
-                networks?: bigint[] | undefined
-                firewalls?: { firewall: bigint }[] | undefined
-                user_data?: string | undefined
-                labels?: { [x: string]: string } | undefined
-                automount?: boolean | undefined
-                public_net?:
-                  | {
-                      enable_ipv4?: boolean | undefined
-                      enable_ipv6?: boolean | undefined
-                      ipv4?: (number | null) | undefined
-                      ipv6?: (number | null) | undefined
-                    }
-                  | undefined
+                placement_group?: bigint
+                ssh_keys?: string[]
+                volumes?: bigint[]
+                networks?: bigint[]
+                firewalls?: { firewall: bigint }[]
+                user_data?: string
+                labels?: { [key: string]: string }
+                automount?: boolean
+                public_net?: {
+                  enable_ipv4?: boolean
+                  enable_ipv6?: boolean
+                  ipv4?: number | null
+                  ipv6?: number | null
+                }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -9728,29 +7299,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -9781,37 +7334,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -9819,37 +7350,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -9859,7 +7368,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -9876,25 +7385,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -9904,388 +7405,336 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              server?:
-                | {
+              server?: {
+                id: bigint
+                name: string
+                status:
+                  | 'running'
+                  | 'initializing'
+                  | 'starting'
+                  | 'stopping'
+                  | 'off'
+                  | 'deleting'
+                  | 'migrating'
+                  | 'rebuilding'
+                  | 'unknown'
+                created: string
+                public_net: {
+                  ipv4: { id?: bigint; ip: string; blocked: boolean; dns_ptr: string } | null
+                  ipv6: {
+                    id?: bigint
+                    ip: string
+                    blocked: boolean
+                    dns_ptr: { ip: string; dns_ptr: string }[] | null
+                  } | null
+                  floating_ips: bigint[]
+                  firewalls?: { id?: bigint; status?: 'applied' | 'pending' }[]
+                }
+                private_net: {
+                  network?: bigint
+                  ip?: string
+                  alias_ips?: string[]
+                  mac_address?: string
+                }[]
+                server_type: {
+                  id: bigint
+                  name: string
+                  description: string
+                  cores: number
+                  memory: number
+                  disk: number
+                  prices: {
+                    location: string
+                    price_hourly: { net: string; gross: string }
+                    price_monthly: { net: string; gross: string }
+                    included_traffic: bigint
+                    price_per_tb_traffic: { net: string; gross: string }
+                  }[]
+                  storage_type: 'local' | 'network'
+                  cpu_type: 'shared' | 'dedicated'
+                  category?: string
+                  architecture: 'x86' | 'arm'
+                  deprecation?: { unavailable_after: string; announced: string } | null
+                  locations: {
                     id: bigint
                     name: string
-                    status:
-                      | 'running'
-                      | 'initializing'
-                      | 'starting'
-                      | 'stopping'
-                      | 'off'
-                      | 'deleting'
-                      | 'migrating'
-                      | 'rebuilding'
-                      | 'unknown'
-                    created: string
-                    public_net: {
-                      ipv4: {
-                        id?: bigint | undefined
-                        ip: string
-                        blocked: boolean
-                        dns_ptr: string
-                      } | null
-                      ipv6: {
-                        id?: bigint | undefined
-                        ip: string
-                        blocked: boolean
-                        dns_ptr: { ip: string; dns_ptr: string }[] | null
-                      } | null
-                      floating_ips: bigint[]
-                      firewalls?:
-                        | { id?: bigint | undefined; status?: 'applied' | 'pending' | undefined }[]
-                        | undefined
-                    }
-                    private_net: {
-                      network?: bigint | undefined
-                      ip?: string | undefined
-                      alias_ips?: string[] | undefined
-                      mac_address?: string | undefined
-                    }[]
-                    server_type: {
-                      id: bigint
-                      name: string
-                      description: string
-                      cores: number
-                      memory: number
-                      disk: number
-                      prices: {
-                        location: string
-                        price_hourly: { net: string; gross: string }
-                        price_monthly: { net: string; gross: string }
-                        included_traffic: bigint
-                        price_per_tb_traffic: { net: string; gross: string }
-                      }[]
-                      storage_type: 'local' | 'network'
-                      cpu_type: 'shared' | 'dedicated'
-                      category?: string | undefined
-                      architecture: 'x86' | 'arm'
-                      deprecation?:
-                        | ({ unavailable_after: string; announced: string } | null)
-                        | undefined
-                      locations: {
-                        id: bigint
-                        name: string
-                        deprecation: { unavailable_after: string; announced: string } | null
-                        recommended: boolean
-                        available: boolean
-                      }[]
-                    }
-                    location: {
-                      id: bigint
-                      name: string
-                      description: string
-                      country: string
-                      city: string
-                      latitude: number
-                      longitude: number
-                      network_zone: string
-                    }
-                    image: {
-                      id: bigint
-                      type: 'system' | 'app' | 'snapshot' | 'backup'
-                      status: 'available' | 'creating' | 'unavailable'
-                      name: string | null
-                      description: string
-                      image_size: number | null
-                      disk_size: number
-                      created: string
-                      created_from: { id: bigint; name: string } | null
-                      bound_to: bigint | null
-                      os_flavor:
-                        | 'ubuntu'
-                        | 'centos'
-                        | 'debian'
-                        | 'fedora'
-                        | 'rocky'
-                        | 'alma'
-                        | 'opensuse'
-                        | 'unknown'
-                      os_version: string | null
-                      rapid_deploy?: boolean | undefined
-                      protection: { delete: boolean }
-                      deprecation: { unavailable_after: string; announced: string } | null
-                      deleted: string | null
-                      labels: { [x: string]: string }
-                      architecture: 'x86' | 'arm'
-                    } | null
-                    iso: {
-                      id: bigint
-                      name: string | null
-                      description: string
-                      type: 'public' | 'private'
-                      deprecation: { unavailable_after: string; announced: string } | null
-                      architecture: 'x86' | 'arm'
-                    } | null
-                    rescue_enabled: boolean
-                    locked: boolean
-                    backup_window: string | null
-                    outgoing_traffic: bigint | null
-                    ingoing_traffic: bigint | null
-                    included_traffic: bigint | null
-                    protection: { delete: boolean; rebuild: boolean }
-                    labels: { [x: string]: string }
-                    volumes?: bigint[] | undefined
-                    load_balancers?: bigint[] | undefined
-                    primary_disk_size: number
-                    placement_group?:
-                      | ({
-                          id: bigint
-                          name: string
-                          labels: { [x: string]: string }
-                          type: 'spread'
-                          created: string
-                          servers: bigint[]
-                        } | null)
-                      | undefined
-                  }
-                | undefined
+                    deprecation: { unavailable_after: string; announced: string } | null
+                    recommended: boolean
+                    available: boolean
+                  }[]
+                }
+                location: {
+                  id: bigint
+                  name: string
+                  description: string
+                  country: string
+                  city: string
+                  latitude: number
+                  longitude: number
+                  network_zone: string
+                }
+                image: {
+                  id: bigint
+                  type: 'system' | 'app' | 'snapshot' | 'backup'
+                  status: 'available' | 'creating' | 'unavailable'
+                  name: string | null
+                  description: string
+                  image_size: number | null
+                  disk_size: number
+                  created: string
+                  created_from: { id: bigint; name: string } | null
+                  bound_to: bigint | null
+                  os_flavor:
+                    | 'ubuntu'
+                    | 'centos'
+                    | 'debian'
+                    | 'fedora'
+                    | 'rocky'
+                    | 'alma'
+                    | 'opensuse'
+                    | 'unknown'
+                  os_version: string | null
+                  rapid_deploy?: boolean
+                  protection: { delete: boolean }
+                  deprecation: { unavailable_after: string; announced: string } | null
+                  deleted: string | null
+                  labels: { [key: string]: string }
+                  architecture: 'x86' | 'arm'
+                } | null
+                iso: {
+                  id: bigint
+                  name: string | null
+                  description: string
+                  type: 'public' | 'private' | null
+                  deprecation: { unavailable_after: string; announced: string } | null
+                  architecture: 'x86' | 'arm' | null
+                } | null
+                rescue_enabled: boolean
+                locked: boolean
+                backup_window: string | null
+                outgoing_traffic: bigint | null
+                ingoing_traffic: bigint | null
+                included_traffic: bigint | null
+                protection: { delete: boolean; rebuild: boolean }
+                labels: { [key: string]: string }
+                volumes?: bigint[]
+                load_balancers?: bigint[]
+                primary_disk_size: number
+                placement_group?: {
+                  id: bigint
+                  name: string
+                  labels: { [key: string]: string }
+                  type: 'spread'
+                  created: string
+                  servers: bigint[]
+                } | null
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              server?:
-                | {
+              server?: {
+                id: bigint
+                name: string
+                status:
+                  | 'running'
+                  | 'initializing'
+                  | 'starting'
+                  | 'stopping'
+                  | 'off'
+                  | 'deleting'
+                  | 'migrating'
+                  | 'rebuilding'
+                  | 'unknown'
+                created: string
+                public_net: {
+                  ipv4: { id?: bigint; ip: string; blocked: boolean; dns_ptr: string } | null
+                  ipv6: {
+                    id?: bigint
+                    ip: string
+                    blocked: boolean
+                    dns_ptr: { ip: string; dns_ptr: string }[] | null
+                  } | null
+                  floating_ips: bigint[]
+                  firewalls?: { id?: bigint; status?: 'applied' | 'pending' }[]
+                }
+                private_net: {
+                  network?: bigint
+                  ip?: string
+                  alias_ips?: string[]
+                  mac_address?: string
+                }[]
+                server_type: {
+                  id: bigint
+                  name: string
+                  description: string
+                  cores: number
+                  memory: number
+                  disk: number
+                  prices: {
+                    location: string
+                    price_hourly: { net: string; gross: string }
+                    price_monthly: { net: string; gross: string }
+                    included_traffic: bigint
+                    price_per_tb_traffic: { net: string; gross: string }
+                  }[]
+                  storage_type: 'local' | 'network'
+                  cpu_type: 'shared' | 'dedicated'
+                  category?: string
+                  architecture: 'x86' | 'arm'
+                  deprecation?: { unavailable_after: string; announced: string } | null
+                  locations: {
                     id: bigint
                     name: string
-                    status:
-                      | 'running'
-                      | 'initializing'
-                      | 'starting'
-                      | 'stopping'
-                      | 'off'
-                      | 'deleting'
-                      | 'migrating'
-                      | 'rebuilding'
-                      | 'unknown'
-                    created: string
-                    public_net: {
-                      ipv4: {
-                        id?: bigint | undefined
-                        ip: string
-                        blocked: boolean
-                        dns_ptr: string
-                      } | null
-                      ipv6: {
-                        id?: bigint | undefined
-                        ip: string
-                        blocked: boolean
-                        dns_ptr: { ip: string; dns_ptr: string }[] | null
-                      } | null
-                      floating_ips: bigint[]
-                      firewalls?:
-                        | { id?: bigint | undefined; status?: 'applied' | 'pending' | undefined }[]
-                        | undefined
-                    }
-                    private_net: {
-                      network?: bigint | undefined
-                      ip?: string | undefined
-                      alias_ips?: string[] | undefined
-                      mac_address?: string | undefined
-                    }[]
-                    server_type: {
-                      id: bigint
-                      name: string
-                      description: string
-                      cores: number
-                      memory: number
-                      disk: number
-                      prices: {
-                        location: string
-                        price_hourly: { net: string; gross: string }
-                        price_monthly: { net: string; gross: string }
-                        included_traffic: bigint
-                        price_per_tb_traffic: { net: string; gross: string }
-                      }[]
-                      storage_type: 'local' | 'network'
-                      cpu_type: 'shared' | 'dedicated'
-                      category?: string | undefined
-                      architecture: 'x86' | 'arm'
-                      deprecation?:
-                        | ({ unavailable_after: string; announced: string } | null)
-                        | undefined
-                      locations: {
-                        id: bigint
-                        name: string
-                        deprecation: { unavailable_after: string; announced: string } | null
-                        recommended: boolean
-                        available: boolean
-                      }[]
-                    }
-                    location: {
-                      id: bigint
-                      name: string
-                      description: string
-                      country: string
-                      city: string
-                      latitude: number
-                      longitude: number
-                      network_zone: string
-                    }
-                    image: {
-                      id: bigint
-                      type: 'system' | 'app' | 'snapshot' | 'backup'
-                      status: 'available' | 'creating' | 'unavailable'
-                      name: string | null
-                      description: string
-                      image_size: number | null
-                      disk_size: number
-                      created: string
-                      created_from: { id: bigint; name: string } | null
-                      bound_to: bigint | null
-                      os_flavor:
-                        | 'ubuntu'
-                        | 'centos'
-                        | 'debian'
-                        | 'fedora'
-                        | 'rocky'
-                        | 'alma'
-                        | 'opensuse'
-                        | 'unknown'
-                      os_version: string | null
-                      rapid_deploy?: boolean | undefined
-                      protection: { delete: boolean }
-                      deprecation: { unavailable_after: string; announced: string } | null
-                      deleted: string | null
-                      labels: { [x: string]: string }
-                      architecture: 'x86' | 'arm'
-                    } | null
-                    iso: {
-                      id: bigint
-                      name: string | null
-                      description: string
-                      type: 'public' | 'private'
-                      deprecation: { unavailable_after: string; announced: string } | null
-                      architecture: 'x86' | 'arm'
-                    } | null
-                    rescue_enabled: boolean
-                    locked: boolean
-                    backup_window: string | null
-                    outgoing_traffic: bigint | null
-                    ingoing_traffic: bigint | null
-                    included_traffic: bigint | null
-                    protection: { delete: boolean; rebuild: boolean }
-                    labels: { [x: string]: string }
-                    volumes?: bigint[] | undefined
-                    load_balancers?: bigint[] | undefined
-                    primary_disk_size: number
-                    placement_group?:
-                      | ({
-                          id: bigint
-                          name: string
-                          labels: { [x: string]: string }
-                          type: 'spread'
-                          created: string
-                          servers: bigint[]
-                        } | null)
-                      | undefined
-                  }
-                | undefined
+                    deprecation: { unavailable_after: string; announced: string } | null
+                    recommended: boolean
+                    available: boolean
+                  }[]
+                }
+                location: {
+                  id: bigint
+                  name: string
+                  description: string
+                  country: string
+                  city: string
+                  latitude: number
+                  longitude: number
+                  network_zone: string
+                }
+                image: {
+                  id: bigint
+                  type: 'system' | 'app' | 'snapshot' | 'backup'
+                  status: 'available' | 'creating' | 'unavailable'
+                  name: string | null
+                  description: string
+                  image_size: number | null
+                  disk_size: number
+                  created: string
+                  created_from: { id: bigint; name: string } | null
+                  bound_to: bigint | null
+                  os_flavor:
+                    | 'ubuntu'
+                    | 'centos'
+                    | 'debian'
+                    | 'fedora'
+                    | 'rocky'
+                    | 'alma'
+                    | 'opensuse'
+                    | 'unknown'
+                  os_version: string | null
+                  rapid_deploy?: boolean
+                  protection: { delete: boolean }
+                  deprecation: { unavailable_after: string; announced: string } | null
+                  deleted: string | null
+                  labels: { [key: string]: string }
+                  architecture: 'x86' | 'arm'
+                } | null
+                iso: {
+                  id: bigint
+                  name: string | null
+                  description: string
+                  type: 'public' | 'private' | null
+                  deprecation: { unavailable_after: string; announced: string } | null
+                  architecture: 'x86' | 'arm' | null
+                } | null
+                rescue_enabled: boolean
+                locked: boolean
+                backup_window: string | null
+                outgoing_traffic: bigint | null
+                ingoing_traffic: bigint | null
+                included_traffic: bigint | null
+                protection: { delete: boolean; rebuild: boolean }
+                labels: { [key: string]: string }
+                volumes?: bigint[]
+                load_balancers?: bigint[]
+                primary_disk_size: number
+                placement_group?: {
+                  id: bigint
+                  name: string
+                  labels: { [key: string]: string }
+                  type: 'spread'
+                  created: string
+                  servers: bigint[]
+                } | null
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              action?:
-                | {
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  }
-                | undefined
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10295,31 +7744,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -10347,75 +7773,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10425,7 +7797,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/add_to_placement_group': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { placement_group: bigint } }
+            input: { param: { id: unknown } } & { json: { placement_group: bigint } }
             output: {
               action: {
                 id: bigint
@@ -10442,25 +7814,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { placement_group: bigint } }
+            input: { param: { id: unknown } } & { json: { placement_group: bigint } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { placement_group: bigint } }
+            input: { param: { id: unknown } } & { json: { placement_group: bigint } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10470,7 +7834,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/attach_iso': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { iso: string } }
+            input: { param: { id: unknown } } & { json: { iso: string } }
             output: {
               action: {
                 id: bigint
@@ -10487,25 +7851,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { iso: string } }
+            input: { param: { id: unknown } } & { json: { iso: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { iso: string } }
+            input: { param: { id: unknown } } & { json: { iso: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10515,13 +7871,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/attach_to_network': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                network: bigint
-                ip?: string | undefined
-                alias_ips?: string[] | undefined
-                ip_range?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { network: bigint; ip?: string; alias_ips?: string[]; ip_range?: string }
             }
             output: {
               action: {
@@ -10539,39 +7890,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                network: bigint
-                ip?: string | undefined
-                alias_ips?: string[] | undefined
-                ip_range?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { network: bigint; ip?: string; alias_ips?: string[]; ip_range?: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                network: bigint
-                ip?: string | undefined
-                alias_ips?: string[] | undefined
-                ip_range?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { network: bigint; ip?: string; alias_ips?: string[]; ip_range?: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10581,7 +7914,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/change_alias_ips': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint; alias_ips: string[] } }
+            input: { param: { id: unknown } } & { json: { network: bigint; alias_ips: string[] } }
             output: {
               action: {
                 id: bigint
@@ -10598,25 +7931,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint; alias_ips: string[] } }
+            input: { param: { id: unknown } } & { json: { network: bigint; alias_ips: string[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint; alias_ips: string[] } }
+            input: { param: { id: unknown } } & { json: { network: bigint; alias_ips: string[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10626,7 +7951,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/change_dns_ptr': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
               action: {
                 id: bigint
@@ -10643,25 +7968,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { ip: string; dns_ptr: string | null } }
+            input: { param: { id: unknown } } & { json: { ip: string; dns_ptr: string | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10671,9 +7988,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/change_protection': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
-              json: { delete?: boolean | undefined; rebuild?: boolean | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { delete?: boolean; rebuild?: boolean } }
             output: {
               action: {
                 id: bigint
@@ -10690,29 +8005,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { delete?: boolean | undefined; rebuild?: boolean | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { delete?: boolean; rebuild?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { delete?: boolean | undefined; rebuild?: boolean | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { delete?: boolean; rebuild?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10722,7 +8025,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/change_type': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { upgrade_disk: boolean; server_type: string }
             }
             output: {
@@ -10741,29 +8044,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { upgrade_disk: boolean; server_type: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: { upgrade_disk: boolean; server_type: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10773,92 +8068,80 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/create_image': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                description?: string | undefined
-                type?: 'snapshot' | 'backup' | undefined
-                labels?: { [x: string]: string } | undefined
+                description?: string
+                type?: 'snapshot' | 'backup'
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              image?:
-                | {
-                    id: bigint
-                    type: 'system' | 'app' | 'snapshot' | 'backup'
-                    status: 'available' | 'creating' | 'unavailable'
-                    name: string | null
-                    description: string
-                    image_size: number | null
-                    disk_size: number
-                    created: string
-                    created_from: { id: bigint; name: string } | null
-                    bound_to: bigint | null
-                    os_flavor:
-                      | 'ubuntu'
-                      | 'centos'
-                      | 'debian'
-                      | 'fedora'
-                      | 'rocky'
-                      | 'alma'
-                      | 'opensuse'
-                      | 'unknown'
-                    os_version: string | null
-                    rapid_deploy?: boolean | undefined
-                    protection: { delete: boolean }
-                    deprecation: { unavailable_after: string; announced: string } | null
-                    deleted: string | null
-                    labels: { [x: string]: string }
-                    architecture: 'x86' | 'arm'
-                  }
-                | undefined
-              action?:
-                | {
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  }
-                | undefined
+              image?: {
+                id: bigint
+                type: 'system' | 'app' | 'snapshot' | 'backup'
+                status: 'available' | 'creating' | 'unavailable'
+                name: string | null
+                description: string
+                image_size: number | null
+                disk_size: number
+                created: string
+                created_from: { id: bigint; name: string } | null
+                bound_to: bigint | null
+                os_flavor:
+                  | 'ubuntu'
+                  | 'centos'
+                  | 'debian'
+                  | 'fedora'
+                  | 'rocky'
+                  | 'alma'
+                  | 'opensuse'
+                  | 'unknown'
+                os_version: string | null
+                rapid_deploy?: boolean
+                protection: { delete: boolean }
+                deprecation: { unavailable_after: string; announced: string } | null
+                deleted: string | null
+                labels: { [key: string]: string }
+                architecture: 'x86' | 'arm'
+              }
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              }
             }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                description?: string | undefined
-                type?: 'snapshot' | 'backup' | undefined
-                labels?: { [x: string]: string } | undefined
+                description?: string
+                type?: 'snapshot' | 'backup'
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                description?: string | undefined
-                type?: 'snapshot' | 'backup' | undefined
-                labels?: { [x: string]: string } | undefined
+                description?: string
+                type?: 'snapshot' | 'backup'
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10868,7 +8151,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/detach_from_network': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint } }
+            input: { param: { id: unknown } } & { json: { network: bigint } }
             output: {
               action: {
                 id: bigint
@@ -10885,25 +8168,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint } }
+            input: { param: { id: unknown } } & { json: { network: bigint } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { network: bigint } }
+            input: { param: { id: unknown } } & { json: { network: bigint } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10913,7 +8188,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/detach_iso': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -10930,25 +8205,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -10958,7 +8225,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/disable_backup': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -10975,25 +8242,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11003,7 +8262,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/disable_rescue': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11020,25 +8279,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11048,7 +8299,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/enable_backup': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11065,25 +8316,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11093,51 +8336,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/enable_rescue': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
-              json: { type?: 'linux64' | undefined; ssh_keys?: bigint[] | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { type?: 'linux64'; ssh_keys?: bigint[] } }
             output: {
-              root_password?: string | undefined
-              action?:
-                | {
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  }
-                | undefined
+              root_password?: string
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              }
             }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { type?: 'linux64' | undefined; ssh_keys?: bigint[] | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { type?: 'linux64'; ssh_keys?: bigint[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { type?: 'linux64' | undefined; ssh_keys?: bigint[] | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { type?: 'linux64'; ssh_keys?: bigint[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11147,7 +8374,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/poweroff': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11164,25 +8391,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11192,7 +8411,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/poweron': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11209,25 +8428,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11237,7 +8448,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/reboot': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11254,25 +8465,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11282,51 +8485,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/rebuild': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
-              json: { image: string; user_data?: string | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { image: string; user_data?: string } }
             output: {
-              root_password?: (string | null) | undefined
-              action?:
-                | {
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  }
-                | undefined
+              root_password?: string | null
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              }
             }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { image: string; user_data?: string | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { image: string; user_data?: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { image: string; user_data?: string | undefined }
-            }
+            input: { param: { id: unknown } } & { json: { image: string; user_data?: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11336,7 +8523,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/remove_from_placement_group': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11353,25 +8540,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11381,7 +8560,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/request_console': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               wss_url: string
               password: string
@@ -11400,25 +8579,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11428,7 +8599,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/reset': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11445,25 +8616,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11473,45 +8636,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/reset_password': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              root_password?: string | undefined
-              action?:
-                | {
-                    id: bigint
-                    command: string
-                    status: 'running' | 'success' | 'error'
-                    started: string
-                    finished: string | null
-                    progress: number
-                    resources: { id: bigint; type: string }[]
-                    error: { code: string; message: string } | null
-                  }
-                | undefined
+              root_password?: string
+              action?: {
+                id: bigint
+                command: string
+                status: 'running' | 'success' | 'error'
+                started: string
+                finished: string | null
+                progress: number
+                resources: { id: bigint; type: string }[]
+                error: { code: string; message: string } | null
+              }
             }
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11521,7 +8674,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/shutdown': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11538,25 +8691,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11566,7 +8711,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -11583,25 +8728,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11611,59 +8748,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/servers/:id/metrics': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                type: ('cpu' | 'disk' | 'network')[]
-                start: string
-                end: string
-                step?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { type: unknown; start: string; end: string; step?: string }
             }
             output: {
               metrics: {
                 start: string
                 end: string
                 step: number
-                time_series: { [x: string]: { values: unknown[][] } }
+                time_series: { [key: string]: { values: unknown[][] } }
               }
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                type: ('cpu' | 'disk' | 'network')[]
-                start: string
-                end: string
-                step?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { type: unknown; start: string; end: string; step?: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                type: ('cpu' | 'disk' | 'network')[]
-                start: string
-                end: string
-                step?: string | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { type: unknown; start: string; end: string; step?: string }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11675,14 +8789,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                name?: string | undefined
-                fingerprint?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                fingerprint?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -11691,7 +8803,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 name: string
                 fingerprint: string
                 public_key: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
               }[]
               meta: {
@@ -11711,22 +8823,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                name?: string | undefined
-                fingerprint?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                fingerprint?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -11734,22 +8840,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                sort?:
-                  | ('id' | 'id:asc' | 'id:desc' | 'name' | 'name:asc' | 'name:desc')[]
-                  | undefined
-                name?: string | undefined
-                fingerprint?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                sort?: unknown
+                name?: string
+                fingerprint?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11757,11 +8857,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: {
-              json: {
-                name: string
-                public_key: string
-                labels?: { [x: string]: string } | undefined
-              }
+              json: { name: string; public_key: string; labels?: { [key: string]: string } }
             }
             output: {
               ssh_key: {
@@ -11769,7 +8865,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 name: string
                 fingerprint: string
                 public_key: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
               }
             }
@@ -11778,36 +8874,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                name: string
-                public_key: string
-                labels?: { [x: string]: string } | undefined
-              }
+              json: { name: string; public_key: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: {
-              json: {
-                name: string
-                public_key: string
-                labels?: { [x: string]: string } | undefined
-              }
+              json: { name: string; public_key: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11817,14 +8897,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/ssh_keys/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               ssh_key: {
                 id: bigint
                 name: string
                 fingerprint: string
                 public_key: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
               }
             }
@@ -11832,33 +8912,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
               ssh_key: {
@@ -11866,7 +8938,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 name: string
                 fingerprint: string
                 public_key: string
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 created: string
               }
             }
@@ -11874,55 +8946,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -11934,24 +8990,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                status?: ('available' | 'creating')[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                status?: unknown
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -11974,7 +9018,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: number
                 linux_device: string
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 status: 'available' | 'creating'
                 format: string | null
               }[]
@@ -11995,32 +9039,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                status?: ('available' | 'creating')[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                status?: unknown
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -12028,32 +9056,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                status?: ('available' | 'creating')[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                name?: string | undefined
-                label_selector?: string | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                status?: unknown
+                sort?: unknown
+                name?: string
+                label_selector?: string
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12064,12 +9076,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 size: number
                 name: string
-                labels?: { [x: string]: string } | undefined
-                automount?: boolean | undefined
-                format?: string | undefined
-                location?: string | undefined
-                server?: bigint | undefined
-                assignee?: { id: bigint; type: string } | undefined
+                labels?: { [key: string]: string }
+                automount?: boolean
+                format?: string
+                location?: string
+                server?: bigint
+                assignee?: { id: bigint; type: string }
               }
             }
             output: {
@@ -12092,7 +9104,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: number
                 linux_device: string
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 status: 'available' | 'creating'
                 format: string | null
               }
@@ -12125,20 +9137,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 size: number
                 name: string
-                labels?: { [x: string]: string } | undefined
-                automount?: boolean | undefined
-                format?: string | undefined
-                location?: string | undefined
-                server?: bigint | undefined
-                assignee?: { id: bigint; type: string } | undefined
+                labels?: { [key: string]: string }
+                automount?: boolean
+                format?: string
+                location?: string
+                server?: bigint
+                assignee?: { id: bigint; type: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -12148,20 +9156,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 size: number
                 name: string
-                labels?: { [x: string]: string } | undefined
-                automount?: boolean | undefined
-                format?: string | undefined
-                location?: string | undefined
-                server?: bigint | undefined
-                assignee?: { id: bigint; type: string } | undefined
+                labels?: { [key: string]: string }
+                automount?: boolean
+                format?: string
+                location?: string
+                server?: bigint
+                assignee?: { id: bigint; type: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12173,29 +9177,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -12226,37 +9212,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -12264,37 +9228,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12304,7 +9246,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/volumes/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -12321,25 +9263,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12349,7 +9283,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/volumes/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               volume: {
                 id: bigint
@@ -12370,7 +9304,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: number
                 linux_device: string
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 status: 'available' | 'creating'
                 format: string | null
               }
@@ -12379,33 +9313,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $put:
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
               volume: {
@@ -12427,7 +9353,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: number
                 linux_device: string
                 protection: { delete: boolean }
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 status: 'available' | 'creating'
                 format: string | null
               }
@@ -12436,55 +9362,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: { name?: string | undefined; labels?: { [x: string]: string } | undefined }
+            input: { param: { id: unknown } } & {
+              json: { name?: string; labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12494,31 +9404,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/volumes/:id/actions': {
       $get:
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -12546,75 +9433,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+            input: { param: { id: unknown } } & {
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12624,12 +9457,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/volumes/:id/actions/attach': {
       $post:
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                server?: bigint | undefined
-                assignee: { id: bigint; type: string }
-                automount?: boolean | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { server?: bigint; assignee: { id: bigint; type: string }; automount?: boolean }
             }
             output: {
               action: {
@@ -12647,37 +9476,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                server?: bigint | undefined
-                assignee: { id: bigint; type: string }
-                automount?: boolean | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { server?: bigint; assignee: { id: bigint; type: string }; automount?: boolean }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & {
-              json: {
-                server?: bigint | undefined
-                assignee: { id: bigint; type: string }
-                automount?: boolean | undefined
-              }
+            input: { param: { id: unknown } } & {
+              json: { server?: bigint; assignee: { id: bigint; type: string }; automount?: boolean }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12687,7 +9500,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/volumes/:id/actions/change_protection': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
               action: {
                 id: bigint
@@ -12704,25 +9517,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id: unknown } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12732,7 +9537,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/volumes/:id/actions/detach': {
       $post:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -12749,25 +9554,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12777,7 +9574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/volumes/:id/actions/resize': {
       $post:
         | {
-            input: { param: { id: bigint } } & { json: { size: number } }
+            input: { param: { id: unknown } } & { json: { size: number } }
             output: {
               action: {
                 id: bigint
@@ -12794,25 +9591,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id: bigint } } & { json: { size: number } }
+            input: { param: { id: unknown } } & { json: { size: number } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } } & { json: { size: number } }
+            input: { param: { id: unknown } } & { json: { size: number } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12822,7 +9611,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/volumes/:id/actions/:action_id': {
       $get:
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -12839,25 +9628,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint; action_id: bigint } }
+            input: { param: { id: unknown; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -12869,41 +9650,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                mode?: 'primary' | 'secondary' | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                mode?: 'primary' | 'secondary'
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
               zones: (
-                | {
+                | ({
                     id: bigint
                     name: string
                     created: string
-                    primary_nameservers?:
-                      | {
-                          address: string
-                          port?: number | undefined
-                          tsig_key?: string | undefined
-                          tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                        }[]
-                      | undefined
-                    labels: { [x: string]: string }
+                    primary_nameservers?: {
+                      address: string
+                      port?: number
+                      tsig_key?: string
+                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                    }[]
+                    labels: { [key: string]: string }
                     protection: { delete: boolean }
                     ttl: number
                     status: 'ok' | 'updating' | 'error'
@@ -12919,24 +9686,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         | 'lame'
                         | 'unregistered'
                         | 'unknown'
-                        | undefined
                     }
                     registrar: 'hetzner' | 'other' | 'unknown'
-                    mode: 'primary'
-                  }
-                | {
+                  } & { mode: 'primary' })
+                | ({
                     id: bigint
                     name: string
                     created: string
-                    primary_nameservers?:
-                      | {
-                          address: string
-                          port?: number | undefined
-                          tsig_key?: string | undefined
-                          tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                        }[]
-                      | undefined
-                    labels: { [x: string]: string }
+                    primary_nameservers?: {
+                      address: string
+                      port?: number
+                      tsig_key?: string
+                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                    }[]
+                    labels: { [key: string]: string }
                     protection: { delete: boolean }
                     ttl: number
                     status: 'ok' | 'updating' | 'error'
@@ -12952,11 +9715,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         | 'lame'
                         | 'unregistered'
                         | 'unknown'
-                        | undefined
                     }
                     registrar: 'hetzner' | 'other' | 'unknown'
-                    mode: 'secondary'
-                  }
+                  } & { mode: 'secondary' })
               )[]
               meta: {
                 pagination: {
@@ -12975,32 +9736,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                mode?: 'primary' | 'secondary' | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                mode?: 'primary' | 'secondary'
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -13008,32 +9753,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                mode?: 'primary' | 'secondary' | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                mode?: 'primary' | 'secondary'
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13044,59 +9773,53 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 mode: 'primary' | 'secondary'
-                ttl?: number | undefined
-                labels?: { [x: string]: string } | undefined
-                primary_nameservers?:
-                  | {
-                      address: string
-                      port?: number | undefined
-                      tsig_key?: string | undefined
-                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                    }[]
-                  | undefined
-                rrsets?:
-                  | {
-                      name: string
-                      type:
-                        | 'A'
-                        | 'AAAA'
-                        | 'CAA'
-                        | 'CNAME'
-                        | 'DS'
-                        | 'HINFO'
-                        | 'HTTPS'
-                        | 'MX'
-                        | 'NS'
-                        | 'PTR'
-                        | 'RP'
-                        | 'SOA'
-                        | 'SRV'
-                        | 'SVCB'
-                        | 'TLSA'
-                        | 'TXT'
-                      ttl?: (number | null) | undefined
-                      records: { value: string; comment?: string | undefined }[]
-                      labels?: { [x: string]: string } | undefined
-                    }[]
-                  | undefined
-                zonefile?: string | undefined
+                ttl?: number
+                labels?: { [key: string]: string }
+                primary_nameservers?: {
+                  address: string
+                  port?: number
+                  tsig_key?: string
+                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                }[]
+                rrsets?: {
+                  name: string
+                  type:
+                    | 'A'
+                    | 'AAAA'
+                    | 'CAA'
+                    | 'CNAME'
+                    | 'DS'
+                    | 'HINFO'
+                    | 'HTTPS'
+                    | 'MX'
+                    | 'NS'
+                    | 'PTR'
+                    | 'RP'
+                    | 'SOA'
+                    | 'SRV'
+                    | 'SVCB'
+                    | 'TLSA'
+                    | 'TXT'
+                  ttl?: number | null
+                  records: { value: string; comment?: string }[]
+                  labels?: { [key: string]: string }
+                }[]
+                zonefile?: string
               }
             }
             output: {
               zone:
-                | {
+                | ({
                     id: bigint
                     name: string
                     created: string
-                    primary_nameservers?:
-                      | {
-                          address: string
-                          port?: number | undefined
-                          tsig_key?: string | undefined
-                          tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                        }[]
-                      | undefined
-                    labels: { [x: string]: string }
+                    primary_nameservers?: {
+                      address: string
+                      port?: number
+                      tsig_key?: string
+                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                    }[]
+                    labels: { [key: string]: string }
                     protection: { delete: boolean }
                     ttl: number
                     status: 'ok' | 'updating' | 'error'
@@ -13112,24 +9835,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         | 'lame'
                         | 'unregistered'
                         | 'unknown'
-                        | undefined
                     }
                     registrar: 'hetzner' | 'other' | 'unknown'
-                    mode: 'primary'
-                  }
-                | {
+                  } & { mode: 'primary' })
+                | ({
                     id: bigint
                     name: string
                     created: string
-                    primary_nameservers?:
-                      | {
-                          address: string
-                          port?: number | undefined
-                          tsig_key?: string | undefined
-                          tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                        }[]
-                      | undefined
-                    labels: { [x: string]: string }
+                    primary_nameservers?: {
+                      address: string
+                      port?: number
+                      tsig_key?: string
+                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                    }[]
+                    labels: { [key: string]: string }
                     protection: { delete: boolean }
                     ttl: number
                     status: 'ok' | 'updating' | 'error'
@@ -13145,11 +9864,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         | 'lame'
                         | 'unregistered'
                         | 'unknown'
-                        | undefined
                     }
                     registrar: 'hetzner' | 'other' | 'unknown'
-                    mode: 'secondary'
-                  }
+                  } & { mode: 'secondary' })
               action: {
                 id: bigint
                 command: string
@@ -13169,50 +9886,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 mode: 'primary' | 'secondary'
-                ttl?: number | undefined
-                labels?: { [x: string]: string } | undefined
-                primary_nameservers?:
-                  | {
-                      address: string
-                      port?: number | undefined
-                      tsig_key?: string | undefined
-                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                    }[]
-                  | undefined
-                rrsets?:
-                  | {
-                      name: string
-                      type:
-                        | 'A'
-                        | 'AAAA'
-                        | 'CAA'
-                        | 'CNAME'
-                        | 'DS'
-                        | 'HINFO'
-                        | 'HTTPS'
-                        | 'MX'
-                        | 'NS'
-                        | 'PTR'
-                        | 'RP'
-                        | 'SOA'
-                        | 'SRV'
-                        | 'SVCB'
-                        | 'TLSA'
-                        | 'TXT'
-                      ttl?: (number | null) | undefined
-                      records: { value: string; comment?: string | undefined }[]
-                      labels?: { [x: string]: string } | undefined
-                    }[]
-                  | undefined
-                zonefile?: string | undefined
+                ttl?: number
+                labels?: { [key: string]: string }
+                primary_nameservers?: {
+                  address: string
+                  port?: number
+                  tsig_key?: string
+                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                }[]
+                rrsets?: {
+                  name: string
+                  type:
+                    | 'A'
+                    | 'AAAA'
+                    | 'CAA'
+                    | 'CNAME'
+                    | 'DS'
+                    | 'HINFO'
+                    | 'HTTPS'
+                    | 'MX'
+                    | 'NS'
+                    | 'PTR'
+                    | 'RP'
+                    | 'SOA'
+                    | 'SRV'
+                    | 'SVCB'
+                    | 'TLSA'
+                    | 'TXT'
+                  ttl?: number | null
+                  records: { value: string; comment?: string }[]
+                  labels?: { [key: string]: string }
+                }[]
+                zonefile?: string
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -13222,50 +9931,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 mode: 'primary' | 'secondary'
-                ttl?: number | undefined
-                labels?: { [x: string]: string } | undefined
-                primary_nameservers?:
-                  | {
-                      address: string
-                      port?: number | undefined
-                      tsig_key?: string | undefined
-                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                    }[]
-                  | undefined
-                rrsets?:
-                  | {
-                      name: string
-                      type:
-                        | 'A'
-                        | 'AAAA'
-                        | 'CAA'
-                        | 'CNAME'
-                        | 'DS'
-                        | 'HINFO'
-                        | 'HTTPS'
-                        | 'MX'
-                        | 'NS'
-                        | 'PTR'
-                        | 'RP'
-                        | 'SOA'
-                        | 'SRV'
-                        | 'SVCB'
-                        | 'TLSA'
-                        | 'TXT'
-                      ttl?: (number | null) | undefined
-                      records: { value: string; comment?: string | undefined }[]
-                      labels?: { [x: string]: string } | undefined
-                    }[]
-                  | undefined
-                zonefile?: string | undefined
+                ttl?: number
+                labels?: { [key: string]: string }
+                primary_nameservers?: {
+                  address: string
+                  port?: number
+                  tsig_key?: string
+                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                }[]
+                rrsets?: {
+                  name: string
+                  type:
+                    | 'A'
+                    | 'AAAA'
+                    | 'CAA'
+                    | 'CNAME'
+                    | 'DS'
+                    | 'HINFO'
+                    | 'HTTPS'
+                    | 'MX'
+                    | 'NS'
+                    | 'PTR'
+                    | 'RP'
+                    | 'SOA'
+                    | 'SRV'
+                    | 'SVCB'
+                    | 'TLSA'
+                    | 'TXT'
+                  ttl?: number | null
+                  records: { value: string; comment?: string }[]
+                  labels?: { [key: string]: string }
+                }[]
+                zonefile?: string
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13278,19 +9979,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { id_or_name: string } }
             output: {
               zone:
-                | {
+                | ({
                     id: bigint
                     name: string
                     created: string
-                    primary_nameservers?:
-                      | {
-                          address: string
-                          port?: number | undefined
-                          tsig_key?: string | undefined
-                          tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                        }[]
-                      | undefined
-                    labels: { [x: string]: string }
+                    primary_nameservers?: {
+                      address: string
+                      port?: number
+                      tsig_key?: string
+                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                    }[]
+                    labels: { [key: string]: string }
                     protection: { delete: boolean }
                     ttl: number
                     status: 'ok' | 'updating' | 'error'
@@ -13306,24 +10005,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         | 'lame'
                         | 'unregistered'
                         | 'unknown'
-                        | undefined
                     }
                     registrar: 'hetzner' | 'other' | 'unknown'
-                    mode: 'primary'
-                  }
-                | {
+                  } & { mode: 'primary' })
+                | ({
                     id: bigint
                     name: string
                     created: string
-                    primary_nameservers?:
-                      | {
-                          address: string
-                          port?: number | undefined
-                          tsig_key?: string | undefined
-                          tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                        }[]
-                      | undefined
-                    labels: { [x: string]: string }
+                    primary_nameservers?: {
+                      address: string
+                      port?: number
+                      tsig_key?: string
+                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                    }[]
+                    labels: { [key: string]: string }
                     protection: { delete: boolean }
                     ttl: number
                     status: 'ok' | 'updating' | 'error'
@@ -13339,11 +10034,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         | 'lame'
                         | 'unregistered'
                         | 'unknown'
-                        | undefined
                     }
                     registrar: 'hetzner' | 'other' | 'unknown'
-                    mode: 'secondary'
-                  }
+                  } & { mode: 'secondary' })
             }
             outputFormat: 'json'
             status: 200
@@ -13351,11 +10044,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -13363,11 +10052,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13375,23 +10060,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { id_or_name: string } } & {
-              json: { labels?: { [x: string]: string } | undefined }
+              json: { labels?: { [key: string]: string } }
             }
             output: {
               zone:
-                | {
+                | ({
                     id: bigint
                     name: string
                     created: string
-                    primary_nameservers?:
-                      | {
-                          address: string
-                          port?: number | undefined
-                          tsig_key?: string | undefined
-                          tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                        }[]
-                      | undefined
-                    labels: { [x: string]: string }
+                    primary_nameservers?: {
+                      address: string
+                      port?: number
+                      tsig_key?: string
+                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                    }[]
+                    labels: { [key: string]: string }
                     protection: { delete: boolean }
                     ttl: number
                     status: 'ok' | 'updating' | 'error'
@@ -13407,24 +10090,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         | 'lame'
                         | 'unregistered'
                         | 'unknown'
-                        | undefined
                     }
                     registrar: 'hetzner' | 'other' | 'unknown'
-                    mode: 'primary'
-                  }
-                | {
+                  } & { mode: 'primary' })
+                | ({
                     id: bigint
                     name: string
                     created: string
-                    primary_nameservers?:
-                      | {
-                          address: string
-                          port?: number | undefined
-                          tsig_key?: string | undefined
-                          tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
-                        }[]
-                      | undefined
-                    labels: { [x: string]: string }
+                    primary_nameservers?: {
+                      address: string
+                      port?: number
+                      tsig_key?: string
+                      tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
+                    }[]
+                    labels: { [key: string]: string }
                     protection: { delete: boolean }
                     ttl: number
                     status: 'ok' | 'updating' | 'error'
@@ -13440,39 +10119,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                         | 'lame'
                         | 'unregistered'
                         | 'unknown'
-                        | undefined
                     }
                     registrar: 'hetzner' | 'other' | 'unknown'
-                    mode: 'secondary'
-                  }
+                  } & { mode: 'secondary' })
             }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { id_or_name: string } } & {
-              json: { labels?: { [x: string]: string } | undefined }
+              json: { labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { id_or_name: string } } & {
-              json: { labels?: { [x: string]: string } | undefined }
+              json: { labels?: { [key: string]: string } }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13498,11 +10167,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -13510,11 +10175,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13532,11 +10193,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -13544,11 +10201,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13560,29 +10213,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -13613,37 +10248,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -13651,37 +10264,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                id?: bigint[] | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                id?: unknown
+                sort?: unknown
+                status?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13691,7 +10282,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/zones/actions/:id': {
       $get:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -13708,25 +10299,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13737,30 +10320,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { id_or_name: string } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
               actions: {
@@ -13789,74 +10349,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { id_or_name: string } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { id_or_name: string } } & {
-              query: {
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'command'
-                      | 'command:asc'
-                      | 'command:desc'
-                      | 'status'
-                      | 'status:asc'
-                      | 'status:desc'
-                      | 'started'
-                      | 'started:asc'
-                      | 'started:desc'
-                      | 'finished'
-                      | 'finished:asc'
-                      | 'finished:desc'
-                    )[]
-                  | undefined
-                status?: ('running' | 'success' | 'error')[] | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
-              }
+              query: { sort?: unknown; status?: unknown; page?: unknown; per_page?: unknown }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13866,7 +10372,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/zones/:id_or_name/actions/:action_id': {
       $get:
         | {
-            input: { param: { id_or_name: string; action_id: bigint } }
+            input: { param: { id_or_name: string; action_id: unknown } }
             output: {
               action: {
                 id: bigint
@@ -13883,25 +10389,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id_or_name: string; action_id: bigint } }
+            input: { param: { id_or_name: string; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id_or_name: string; action_id: bigint } }
+            input: { param: { id_or_name: string; action_id: unknown } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13915,9 +10413,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 primary_nameservers: {
                   address: string
-                  port?: number | undefined
-                  tsig_key?: string | undefined
-                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
+                  port?: number
+                  tsig_key?: string
+                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
                 }[]
               }
             }
@@ -13941,18 +10439,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 primary_nameservers: {
                   address: string
-                  port?: number | undefined
-                  tsig_key?: string | undefined
-                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
+                  port?: number
+                  tsig_key?: string
+                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
                 }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -13962,18 +10456,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 primary_nameservers: {
                   address: string
-                  port?: number | undefined
-                  tsig_key?: string | undefined
-                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256' | undefined
+                  port?: number
+                  tsig_key?: string
+                  tsig_algorithm?: 'hmac-md5' | 'hmac-sha1' | 'hmac-sha256'
                 }[]
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -13983,7 +10473,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/zones/:id_or_name/actions/change_protection': {
       $post:
         | {
-            input: { param: { id_or_name: string } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id_or_name: string } } & { json: { delete?: boolean } }
             output: {
               action: {
                 id: bigint
@@ -14000,25 +10490,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { id_or_name: string } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id_or_name: string } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id_or_name: string } } & { json: { delete?: boolean | undefined } }
+            input: { param: { id_or_name: string } } & { json: { delete?: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14047,11 +10529,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } } & { json: { ttl: number } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -14059,11 +10537,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } } & { json: { ttl: number } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14092,11 +10566,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } } & { json: { zonefile: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -14104,11 +10574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } } & { json: { zonefile: string } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14120,43 +10586,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } } & {
               query: {
-                name?: string | undefined
-                type?:
-                  | (
-                      | 'A'
-                      | 'AAAA'
-                      | 'CAA'
-                      | 'CNAME'
-                      | 'DS'
-                      | 'HINFO'
-                      | 'HTTPS'
-                      | 'MX'
-                      | 'NS'
-                      | 'PTR'
-                      | 'RP'
-                      | 'SOA'
-                      | 'SRV'
-                      | 'SVCB'
-                      | 'TLSA'
-                      | 'TXT'
-                    )[]
-                  | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                type?: unknown
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
@@ -14181,9 +10616,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
                 ttl: number | null
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 protection: { change: boolean }
-                records: { value: string; comment?: string | undefined }[]
+                records: { value: string; comment?: string }[]
                 zone: bigint
               }[]
               meta: {
@@ -14203,51 +10638,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } } & {
               query: {
-                name?: string | undefined
-                type?:
-                  | (
-                      | 'A'
-                      | 'AAAA'
-                      | 'CAA'
-                      | 'CNAME'
-                      | 'DS'
-                      | 'HINFO'
-                      | 'HTTPS'
-                      | 'MX'
-                      | 'NS'
-                      | 'PTR'
-                      | 'RP'
-                      | 'SOA'
-                      | 'SRV'
-                      | 'SVCB'
-                      | 'TLSA'
-                      | 'TXT'
-                    )[]
-                  | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                type?: unknown
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -14255,51 +10655,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { id_or_name: string } } & {
               query: {
-                name?: string | undefined
-                type?:
-                  | (
-                      | 'A'
-                      | 'AAAA'
-                      | 'CAA'
-                      | 'CNAME'
-                      | 'DS'
-                      | 'HINFO'
-                      | 'HTTPS'
-                      | 'MX'
-                      | 'NS'
-                      | 'PTR'
-                      | 'RP'
-                      | 'SOA'
-                      | 'SRV'
-                      | 'SVCB'
-                      | 'TLSA'
-                      | 'TXT'
-                    )[]
-                  | undefined
-                label_selector?: string | undefined
-                sort?:
-                  | (
-                      | 'id'
-                      | 'id:asc'
-                      | 'id:desc'
-                      | 'name'
-                      | 'name:asc'
-                      | 'name:desc'
-                      | 'created'
-                      | 'created:asc'
-                      | 'created:desc'
-                    )[]
-                  | undefined
-                page?: bigint | undefined
-                per_page?: bigint | undefined
+                name?: string
+                type?: unknown
+                label_selector?: string
+                sort?: unknown
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14326,9 +10691,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'SVCB'
                   | 'TLSA'
                   | 'TXT'
-                ttl?: (number | null) | undefined
-                records: { value: string; comment?: string | undefined }[]
-                labels?: { [x: string]: string } | undefined
+                ttl?: number | null
+                records: { value: string; comment?: string }[]
+                labels?: { [key: string]: string }
               }
             }
             output: {
@@ -14353,9 +10718,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
                 ttl: number | null
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 protection: { change: boolean }
-                records: { value: string; comment?: string | undefined }[]
+                records: { value: string; comment?: string }[]
                 zone: bigint
               }
               action: {
@@ -14393,17 +10758,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'SVCB'
                   | 'TLSA'
                   | 'TXT'
-                ttl?: (number | null) | undefined
-                records: { value: string; comment?: string | undefined }[]
-                labels?: { [x: string]: string } | undefined
+                ttl?: number | null
+                records: { value: string; comment?: string }[]
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -14429,17 +10790,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'SVCB'
                   | 'TLSA'
                   | 'TXT'
-                ttl?: (number | null) | undefined
-                records: { value: string; comment?: string | undefined }[]
-                labels?: { [x: string]: string } | undefined
+                ttl?: number | null
+                records: { value: string; comment?: string }[]
+                labels?: { [key: string]: string }
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14494,9 +10851,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
                 ttl: number | null
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 protection: { change: boolean }
-                records: { value: string; comment?: string | undefined }[]
+                records: { value: string; comment?: string }[]
                 zone: bigint
               }
             }
@@ -14528,11 +10885,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -14562,11 +10915,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14595,7 +10944,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { labels?: { [x: string]: string } | undefined } }
+            } & { json: { labels?: { [key: string]: string } } }
             output: {
               rrset: {
                 id: string
@@ -14618,9 +10967,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
                 ttl: number | null
-                labels: { [x: string]: string }
+                labels: { [key: string]: string }
                 protection: { change: boolean }
-                records: { value: string; comment?: string | undefined }[]
+                records: { value: string; comment?: string }[]
                 zone: bigint
               }
             }
@@ -14650,13 +10999,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { labels?: { [x: string]: string } | undefined } }
+            } & { json: { labels?: { [key: string]: string } } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -14684,13 +11029,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { labels?: { [x: string]: string } | undefined } }
+            } & { json: { labels?: { [key: string]: string } } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14760,11 +11101,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -14794,11 +11131,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14871,11 +11204,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & { json: { change: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -14905,11 +11234,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & { json: { change: boolean } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -14982,11 +11307,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & { json: { ttl: number | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -15016,11 +11337,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & { json: { ttl: number | null } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -15052,7 +11369,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { records: { value: string; comment?: string | undefined }[] } }
+            } & { json: { records: { value: string; comment?: string }[] } }
             output: {
               action: {
                 id: bigint
@@ -15091,13 +11408,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { records: { value: string; comment?: string | undefined }[] } }
+            } & { json: { records: { value: string; comment?: string }[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -15125,13 +11438,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { records: { value: string; comment?: string | undefined }[] } }
+            } & { json: { records: { value: string; comment?: string }[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -15163,12 +11472,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & {
-              json: {
-                ttl?: (number | null) | undefined
-                records: { value: string; comment?: string | undefined }[]
-              }
-            }
+            } & { json: { ttl?: number | null; records: { value: string; comment?: string }[] } }
             output: {
               action: {
                 id: bigint
@@ -15207,18 +11511,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & {
-              json: {
-                ttl?: (number | null) | undefined
-                records: { value: string; comment?: string | undefined }[]
-              }
-            }
+            } & { json: { ttl?: number | null; records: { value: string; comment?: string }[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -15246,18 +11541,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & {
-              json: {
-                ttl?: (number | null) | undefined
-                records: { value: string; comment?: string | undefined }[]
-              }
-            }
+            } & { json: { ttl?: number | null; records: { value: string; comment?: string }[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -15289,7 +11575,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { records: { value: string; comment?: string | undefined }[] } }
+            } & { json: { records: { value: string; comment?: string }[] } }
             output: {
               action: {
                 id: bigint
@@ -15328,13 +11614,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { records: { value: string; comment?: string | undefined }[] } }
+            } & { json: { records: { value: string; comment?: string }[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -15362,13 +11644,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'TLSA'
                   | 'TXT'
               }
-            } & { json: { records: { value: string; comment?: string | undefined }[] } }
+            } & { json: { records: { value: string; comment?: string }[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500
@@ -15441,11 +11719,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & { json: { records: { value: string; comment: string }[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 400
@@ -15475,11 +11749,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               }
             } & { json: { records: { value: string; comment: string }[] } }
             output: {
-              error: {
-                code: string
-                message: string
-                details?: ({ [x: string]: unknown } | null) | undefined
-              }
+              error: { code: string; message: string; details?: { [key: string]: unknown } | null }
             }
             outputFormat: 'json'
             status: 500

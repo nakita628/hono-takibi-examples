@@ -270,10 +270,10 @@ null
 |---|---|---|---|---|
 |templateId|path|integer(int64)|true|The unique identifier of the email template to update.|
 |body|body|[PublicTemplateUpdate](#schemapublictemplateupdate)|true|none|
-|» body|body|object|true|An object representing the body content of the email template.|
-|» folderId|body|object|true|An object representing the identifier of the folder where the email template is stored.|
-|» name|body|object|true|An object representing the name of the email template.|
-|» subject|body|object|true|An object representing the subject line of the email template.|
+|» body|body|string|false|An object representing the body content of the email template.|
+|» folderId|body|string|false|An object representing the identifier of the folder where the email template is stored.|
+|» name|body|string|false|An object representing the name of the email template.|
+|» subject|body|string|false|An object representing the subject line of the email template.|
 
 > Example responses
 
@@ -512,7 +512,7 @@ null
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|body|object|true|none|An object representing the body content of the email template.|
-|folderId|object|true|none|An object representing the identifier of the folder where the email template is stored.|
-|name|object|true|none|An object representing the name of the email template.|
-|subject|object|true|none|An object representing the subject line of the email template.|
+|body|string|false|none|An object representing the body content of the email template.|
+|folderId|string|false|none|An object representing the identifier of the folder where the email template is stored.|
+|name|string|false|none|An object representing the name of the email template.|
+|subject|string|false|none|An object representing the subject line of the email template.|

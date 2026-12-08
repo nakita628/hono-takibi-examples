@@ -1,10 +1,10 @@
-type NextPage = { after: string; link?: string | undefined }
-type PreviousPage = { before: string; link?: string | undefined }
-type Paging = { next?: NextPage | undefined; prev?: PreviousPage | undefined }
+type NextPage = { after: string; link?: string }
+type PreviousPage = { before: string; link?: string }
+type Paging = { next?: NextPage; prev?: PreviousPage }
 type PublicAuditLog = {
   event: 'CREATED' | 'DELETED' | 'PUBLISHED' | 'RESTORE' | 'UNPUBLISHED' | 'UPDATED'
   fullName: string
-  meta: { [x: string]: unknown }
+  meta: { [key: string]: unknown }
   objectId: string
   objectName: string
   objectType:
@@ -35,35 +35,19 @@ type PublicAuditLog = {
   timestamp: string
   userId: string
 }
-type CollectionResponsePublicAuditLog = { paging?: Paging | undefined; results: PublicAuditLog[] }
-type ErrorDetail = {
-  code?: string | undefined
-  context?: { [x: string]: string[] } | undefined
-  in?: string | undefined
-  message: string
-  subCategory?: string | undefined
-}
-type Error = {
-  category: string
-  context?: { [x: string]: string[] } | undefined
-  correlationId: string
-  errors?: ErrorDetail[] | undefined
-  links?: { [x: string]: string } | undefined
-  message: string
-  subCategory?: string | undefined
-}
+type CollectionResponsePublicAuditLog = { paging?: Paging; results: PublicAuditLog[] }
 type CmsAuditLoggingExportFilters = { objectType: string[] }
 type CmsAuditLoggingExportSettings = {
   email: string
-  filters?: CmsAuditLoggingExportFilters | undefined
+  filters?: CmsAuditLoggingExportFilters
   format: 'CSV' | 'XLS' | 'XLSX'
-  partition?: number | undefined
+  partition?: number
   portalId: number
   recipientUserIds: number[]
   shouldMarkExportFileAsSensitive: boolean
   type: string
-  userId?: number | undefined
-  userTimeZone?: string | undefined
+  userId?: number
+  userTimeZone?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -73,14 +57,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                before?: string | undefined
-                eventType?: string[] | undefined
-                limit?: number | undefined
-                objectId?: string[] | undefined
-                objectType?: string[] | undefined
-                sort?: string[] | undefined
-                userId?: string[] | undefined
+                after?: string
+                before?: string
+                eventType?: unknown
+                limit?: unknown
+                objectId?: unknown
+                objectType?: unknown
+                sort?: unknown
+                userId?: unknown
               }
             }
             output: CollectionResponsePublicAuditLog
@@ -90,18 +74,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                after?: string | undefined
-                before?: string | undefined
-                eventType?: string[] | undefined
-                limit?: number | undefined
-                objectId?: string[] | undefined
-                objectType?: string[] | undefined
-                sort?: string[] | undefined
-                userId?: string[] | undefined
+                after?: string
+                before?: string
+                eventType?: unknown
+                limit?: unknown
+                objectId?: unknown
+                objectType?: unknown
+                sort?: unknown
+                userId?: unknown
               }
             }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }
@@ -116,8 +100,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: CmsAuditLoggingExportSettings }
-            output: Error
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
     }

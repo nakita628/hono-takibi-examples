@@ -347,32 +347,36 @@ const PublicTemplateInputSchema = z
 const PublicTemplateUpdateSchema = z
   .object({
     body: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the body content of the email template.',
         example: null,
       }),
     folderId: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description:
           'An object representing the identifier of the folder where the email template is stored.',
         example: null,
       }),
     name: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the name of the email template.',
         example: null,
       }),
     subject: z
-      .looseObject({})
+      .string()
+      .exactOptional()
       .openapi({
         description: 'An object representing the subject line of the email template.',
         example: null,
       }),
   })
-  .openapi({ required: ['body', 'folderId', 'name', 'subject'], example: null })
+  .openapi({ example: null, required: [] })
   .openapi('PublicTemplateUpdate')
 
 const ErrorResponse = {

@@ -1,18 +1,18 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteFloatingIpsIdRoute,
-  getFloatingIpsActionsIdRoute,
-  getFloatingIpsActionsRoute,
-  getFloatingIpsIdActionsActionIdRoute,
-  getFloatingIpsIdActionsRoute,
-  getFloatingIpsIdRoute,
   getFloatingIpsRoute,
+  postFloatingIpsRoute,
+  getFloatingIpsActionsRoute,
+  getFloatingIpsActionsIdRoute,
+  getFloatingIpsIdRoute,
+  putFloatingIpsIdRoute,
+  deleteFloatingIpsIdRoute,
+  getFloatingIpsIdActionsRoute,
   postFloatingIpsIdActionsAssignRoute,
   postFloatingIpsIdActionsChangeDnsPtrRoute,
   postFloatingIpsIdActionsChangeProtectionRoute,
   postFloatingIpsIdActionsUnassignRoute,
-  postFloatingIpsRoute,
-  putFloatingIpsIdRoute,
+  getFloatingIpsIdActionsActionIdRoute,
 } from '../routes'
 
 export const getFloatingIpsRouteHandler: RouteHandler<typeof getFloatingIpsRoute> = async (c) => {

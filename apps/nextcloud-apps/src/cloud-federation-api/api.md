@@ -2,7 +2,7 @@
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
-Enable clouds to communicate with each other and exchange data
+Implements a common federation API for sharing across compatible servers
 
 License: agpl
 
@@ -150,7 +150,7 @@ Authentication is optional for this operation. To authenticate, use one of the f
 bearer_auth, basic_auth
 </aside>
 
-## Send a notification about an existing share
+## Send a notification about a known share or resource
 
 <a id="opIdrequest_handler-receive-notification"></a>
 
@@ -168,7 +168,9 @@ curl https://cloud.example.com/index.php/ocm/notifications \
     "notification": {
       "property1": {},
       "property2": {}
-    }
+    },
+    "senderDomain": "string",
+    "shareType": "string"
   }'
 ```
 
@@ -184,20 +186,24 @@ curl https://cloud.example.com/index.php/ocm/notifications \
   "notification": {
     "property1": {},
     "property2": {}
-  }
+  },
+  "senderDomain": "string",
+  "shareType": "string"
 }
 ```
 
-<h3 id="send-a-notification-about-an-existing-share-parameters">Parameters</h3>
+<h3 id="send-a-notification-about-a-known-share-or-resource-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|object|true|none|
 |» notificationType|body|string|true|Notification type, e.g. SHARE_ACCEPTED|
-|» resourceType|body|string|true|calendar, file, contact,...|
+|» resourceType|body|string \| null|false|calendar, file, contact,...|
 |» providerId|body|string \| null|false|ID of the share|
 |» notification|body|object \| null|false|The actual payload of the notification|
 |» » **additionalProperties**|body|object|false|none|
+|» senderDomain|body|string \| null|false|Domain of the sending server|
+|» shareType|body|string \| null|false|Type of the recipient the notification is about, e.g. user|
 
 > Example responses
 
@@ -240,16 +246,16 @@ curl https://cloud.example.com/index.php/ocm/notifications \
 }
 ```
 
-<h3 id="send-a-notification-about-an-existing-share-responses">Responses</h3>
+<h3 id="send-a-notification-about-a-known-share-or-resource-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|Created|The notification was successfully received|Inline|
 |400|Bad Request|Bad request due to invalid parameters, e.g. when `type` is invalid or missing|[ValidationError](#schemavalidationerror)|
 |403|Forbidden|Getting resource is not allowed|[Error](#schemaerror)|
-|501|Not Implemented|The resource type is not supported|[Error](#schemaerror)|
+|501|Not Implemented|The resource type or the notification type is not supported|[Error](#schemaerror)|
 
-<h3 id="send-a-notification-about-an-existing-share-responseschema">Response Schema</h3>
+<h3 id="send-a-notification-about-a-known-share-or-resource-responseschema">Response Schema</h3>
 
 Status Code **201**
 

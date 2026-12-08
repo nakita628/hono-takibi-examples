@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteLoadBalancersIdRoute,
-  getLoadBalancersActionsIdRoute,
-  getLoadBalancersActionsRoute,
-  getLoadBalancersIdActionsActionIdRoute,
-  getLoadBalancersIdActionsRoute,
-  getLoadBalancersIdMetricsRoute,
-  getLoadBalancersIdRoute,
   getLoadBalancersRoute,
+  postLoadBalancersRoute,
+  getLoadBalancersActionsRoute,
+  getLoadBalancersActionsIdRoute,
+  getLoadBalancersIdRoute,
+  putLoadBalancersIdRoute,
+  deleteLoadBalancersIdRoute,
+  getLoadBalancersIdActionsRoute,
   postLoadBalancersIdActionsAddServiceRoute,
   postLoadBalancersIdActionsAddTargetRoute,
   postLoadBalancersIdActionsAttachToNetworkRoute,
@@ -21,8 +21,8 @@ import type {
   postLoadBalancersIdActionsEnablePublicInterfaceRoute,
   postLoadBalancersIdActionsRemoveTargetRoute,
   postLoadBalancersIdActionsUpdateServiceRoute,
-  postLoadBalancersRoute,
-  putLoadBalancersIdRoute,
+  getLoadBalancersIdActionsActionIdRoute,
+  getLoadBalancersIdMetricsRoute,
 } from '../routes'
 
 export const getLoadBalancersRouteHandler: RouteHandler<typeof getLoadBalancersRoute> = async (

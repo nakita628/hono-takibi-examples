@@ -1,25 +1,25 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
 import {
   postIndexPhpAppsFederatedfilesharingCreateFederatedShareRoute,
+  postOcsV2PhpCloudSharesRoute,
+  postOcsV2PhpCloudSharesIdReshareRoute,
+  postOcsV2PhpCloudSharesIdPermissionsRoute,
   postOcsV2PhpCloudSharesIdAcceptRoute,
   postOcsV2PhpCloudSharesIdDeclineRoute,
-  postOcsV2PhpCloudSharesIdMoveRoute,
-  postOcsV2PhpCloudSharesIdPermissionsRoute,
-  postOcsV2PhpCloudSharesIdReshareRoute,
-  postOcsV2PhpCloudSharesIdRevokeRoute,
   postOcsV2PhpCloudSharesIdUnshareRoute,
-  postOcsV2PhpCloudSharesRoute,
+  postOcsV2PhpCloudSharesIdRevokeRoute,
+  postOcsV2PhpCloudSharesIdMoveRoute,
 } from './routes'
 import {
   postIndexPhpAppsFederatedfilesharingCreateFederatedShareRouteHandler,
+  postOcsV2PhpCloudSharesRouteHandler,
+  postOcsV2PhpCloudSharesIdReshareRouteHandler,
+  postOcsV2PhpCloudSharesIdPermissionsRouteHandler,
   postOcsV2PhpCloudSharesIdAcceptRouteHandler,
   postOcsV2PhpCloudSharesIdDeclineRouteHandler,
-  postOcsV2PhpCloudSharesIdMoveRouteHandler,
-  postOcsV2PhpCloudSharesIdPermissionsRouteHandler,
-  postOcsV2PhpCloudSharesIdReshareRouteHandler,
-  postOcsV2PhpCloudSharesIdRevokeRouteHandler,
   postOcsV2PhpCloudSharesIdUnshareRouteHandler,
-  postOcsV2PhpCloudSharesRouteHandler,
+  postOcsV2PhpCloudSharesIdRevokeRouteHandler,
+  postOcsV2PhpCloudSharesIdMoveRouteHandler,
 } from './handlers'
 
 const app = new OpenAPIHono()

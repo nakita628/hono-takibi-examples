@@ -1,6 +1,6 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
-import { deleteConnectionsIdRoute, getConnectionsRoute } from './routes'
-import { deleteConnectionsIdRouteHandler, getConnectionsRouteHandler } from './handlers'
+import { getConnectionsRoute, deleteConnectionsIdRoute } from './routes'
+import { getConnectionsRouteHandler, deleteConnectionsIdRouteHandler } from './handlers'
 
 const app = new OpenAPIHono()
 

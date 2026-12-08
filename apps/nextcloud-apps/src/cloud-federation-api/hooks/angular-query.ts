@@ -1,11 +1,5 @@
-import { injectMutation, mutationOptions } from '@tanstack/angular-query-experimental'
-import type {
-  CreateMutationOptions,
-  DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectMutation, mutationOptions } from '@tanstack/angular-query'
+import type { CreateMutationOptions, DefaultError } from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -62,7 +56,6 @@ export function injectPostIndexPhpOcmShares<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -74,7 +67,7 @@ export function injectPostIndexPhpOcmShares<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostIndexPhpOcmNotificationsMutationKey() {
@@ -128,7 +121,6 @@ export function injectPostIndexPhpOcmNotifications<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -141,5 +133,5 @@ export function injectPostIndexPhpOcmNotifications<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

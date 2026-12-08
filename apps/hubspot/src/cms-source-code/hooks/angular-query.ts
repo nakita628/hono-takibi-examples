@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -81,7 +73,6 @@ export function injectPostCmsSourceCode202609ExtractAsync<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -94,7 +85,7 @@ export function injectPostCmsSourceCode202609ExtractAsync<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsSourceCode202609ExtractAsyncTasksTaskIdStatusQueryKey(
@@ -191,7 +182,6 @@ export function injectCmsSourceCode202609ExtractAsyncTasksTaskIdStatus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -202,7 +192,7 @@ export function injectCmsSourceCode202609ExtractAsyncTasksTaskIdStatus<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsSourceCode202609EnvironmentContentPathQueryKey(
@@ -299,7 +289,6 @@ export function injectCmsSourceCode202609EnvironmentContentPath<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -310,7 +299,7 @@ export function injectCmsSourceCode202609EnvironmentContentPath<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCmsSourceCode202609EnvironmentContentPathMutationKey() {
@@ -380,7 +369,6 @@ export function injectPutCmsSourceCode202609EnvironmentContentPath<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -393,7 +381,7 @@ export function injectPutCmsSourceCode202609EnvironmentContentPath<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsSourceCode202609EnvironmentContentPathMutationKey() {
@@ -463,7 +451,6 @@ export function injectPostCmsSourceCode202609EnvironmentContentPath<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -476,7 +463,7 @@ export function injectPostCmsSourceCode202609EnvironmentContentPath<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCmsSourceCode202609EnvironmentContentPathMutationKey() {
@@ -551,7 +538,6 @@ export function injectDeleteCmsSourceCode202609EnvironmentContentPath<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -564,7 +550,7 @@ export function injectDeleteCmsSourceCode202609EnvironmentContentPath<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCmsSourceCode202609EnvironmentMetadataPathQueryKey(
@@ -661,7 +647,6 @@ export function injectCmsSourceCode202609EnvironmentMetadataPath<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -672,7 +657,7 @@ export function injectCmsSourceCode202609EnvironmentMetadataPath<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostCmsSourceCode202609EnvironmentValidatePathMutationKey() {
@@ -742,7 +727,6 @@ export function injectPostCmsSourceCode202609EnvironmentValidatePath<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -755,5 +739,5 @@ export function injectPostCmsSourceCode202609EnvironmentValidatePath<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

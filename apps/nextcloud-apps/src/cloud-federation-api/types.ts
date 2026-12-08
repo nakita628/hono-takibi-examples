@@ -1,9 +1,6 @@
-type AddShare = { recipientDisplayName: string; recipientUserId?: string | undefined }
-type ValidationError = {
-  message: string
-  validationErrors: { name: string; message: string | null }[]
-}
+type AddShare = { recipientDisplayName: string; recipientUserId?: string }
 type Error = { message: string }
+type ValidationError = Error & { validationErrors: { name: string; message: string | null }[] }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -14,16 +11,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 shareWith: string
                 name: string
-                description?: (string | null) | undefined
+                description?: string | null
                 providerId: string
                 owner: string
-                ownerDisplayName?: (string | null) | undefined
-                sharedBy?: (string | null) | undefined
-                sharedByDisplayName?: (string | null) | undefined
+                ownerDisplayName?: string | null
+                sharedBy?: string | null
+                sharedByDisplayName?: string | null
                 protocol: {
                   name: string
-                  options?: { [x: string]: { [x: string]: unknown } } | undefined
-                  webdav?: { [x: string]: { [x: string]: unknown } } | undefined
+                  options?: { [key: string]: { [key: string]: unknown } }
+                  webdav?: { [key: string]: { [key: string]: unknown } }
                 }
                 shareType: string
                 resourceType: string
@@ -38,16 +35,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 shareWith: string
                 name: string
-                description?: (string | null) | undefined
+                description?: string | null
                 providerId: string
                 owner: string
-                ownerDisplayName?: (string | null) | undefined
-                sharedBy?: (string | null) | undefined
-                sharedByDisplayName?: (string | null) | undefined
+                ownerDisplayName?: string | null
+                sharedBy?: string | null
+                sharedByDisplayName?: string | null
                 protocol: {
                   name: string
-                  options?: { [x: string]: { [x: string]: unknown } } | undefined
-                  webdav?: { [x: string]: { [x: string]: unknown } } | undefined
+                  options?: { [key: string]: { [key: string]: unknown } }
+                  webdav?: { [key: string]: { [key: string]: unknown } }
                 }
                 shareType: string
                 resourceType: string
@@ -62,16 +59,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 shareWith: string
                 name: string
-                description?: (string | null) | undefined
+                description?: string | null
                 providerId: string
                 owner: string
-                ownerDisplayName?: (string | null) | undefined
-                sharedBy?: (string | null) | undefined
-                sharedByDisplayName?: (string | null) | undefined
+                ownerDisplayName?: string | null
+                sharedBy?: string | null
+                sharedByDisplayName?: string | null
                 protocol: {
                   name: string
-                  options?: { [x: string]: { [x: string]: unknown } } | undefined
-                  webdav?: { [x: string]: { [x: string]: unknown } } | undefined
+                  options?: { [key: string]: { [key: string]: unknown } }
+                  webdav?: { [key: string]: { [key: string]: unknown } }
                 }
                 shareType: string
                 resourceType: string
@@ -89,12 +86,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 notificationType: string
-                resourceType: string
-                providerId?: (string | null) | undefined
-                notification?: ({ [x: string]: { [x: string]: unknown } } | null) | undefined
+                resourceType?: string | null
+                providerId?: string | null
+                notification?: { [key: string]: { [key: string]: unknown } } | null
+                senderDomain?: string | null
+                shareType?: string | null
               }
             }
-            output: { [x: string]: { [x: string]: unknown } }
+            output: { [key: string]: { [key: string]: unknown } }
             outputFormat: 'json'
             status: 201
           }
@@ -102,9 +101,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 notificationType: string
-                resourceType: string
-                providerId?: (string | null) | undefined
-                notification?: ({ [x: string]: { [x: string]: unknown } } | null) | undefined
+                resourceType?: string | null
+                providerId?: string | null
+                notification?: { [key: string]: { [key: string]: unknown } } | null
+                senderDomain?: string | null
+                shareType?: string | null
               }
             }
             output: ValidationError
@@ -115,9 +116,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 notificationType: string
-                resourceType: string
-                providerId?: (string | null) | undefined
-                notification?: ({ [x: string]: { [x: string]: unknown } } | null) | undefined
+                resourceType?: string | null
+                providerId?: string | null
+                notification?: { [key: string]: { [key: string]: unknown } } | null
+                senderDomain?: string | null
+                shareType?: string | null
               }
             }
             output: Error
@@ -128,9 +131,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 notificationType: string
-                resourceType: string
-                providerId?: (string | null) | undefined
-                notification?: ({ [x: string]: { [x: string]: unknown } } | null) | undefined
+                resourceType?: string | null
+                providerId?: string | null
+                notification?: { [key: string]: { [key: string]: unknown } } | null
+                senderDomain?: string | null
+                shareType?: string | null
               }
             }
             output: Error

@@ -1,9 +1,9 @@
 type OCSMeta = {
   status: string
   statuscode: number
-  message?: string | undefined
-  totalitems?: string | undefined
-  itemsperpage?: string | undefined
+  message?: string
+  totalitems?: string
+  itemsperpage?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -12,7 +12,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { query: { url: string; token: string } } & {
-              header: { 'OCS-APIRequest': boolean }
+              header: { 'OCS-APIRequest': string }
             }
             output: { ocs: { meta: OCSMeta; data: { sharedSecret: string } } }
             outputFormat: 'json'
@@ -20,9 +20,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { url: string; token: string } } & {
-              header: { 'OCS-APIRequest': boolean }
+              header: { 'OCS-APIRequest': string }
             }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 403
           }
@@ -31,18 +31,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/ocs/v2.php/apps/federation/api/v1/request-shared-secret': {
       $post:
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & {
+            input: { header: { 'OCS-APIRequest': string } } & {
               json: { url: string; token: string }
             }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & {
+            input: { header: { 'OCS-APIRequest': string } } & {
               json: { url: string; token: string }
             }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 403
           }
@@ -52,7 +52,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { query: { url: string; token: string } } & {
-              header: { 'OCS-APIRequest': boolean }
+              header: { 'OCS-APIRequest': string }
             }
             output: { ocs: { meta: OCSMeta; data: { sharedSecret: string } } }
             outputFormat: 'json'
@@ -60,26 +60,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { url: string; token: string } } & {
-              header: { 'OCS-APIRequest': boolean }
+              header: { 'OCS-APIRequest': string }
             }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 403
           }
       $post:
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & {
+            input: { header: { 'OCS-APIRequest': string } } & {
               json: { url: string; token: string }
             }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & {
+            input: { header: { 'OCS-APIRequest': string } } & {
               json: { url: string; token: string }
             }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 403
           }
@@ -88,51 +88,51 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/ocs/v2.php/apps/federation/trusted-servers': {
       $post:
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & { json: { url: string } }
+            input: { header: { 'OCS-APIRequest': string } } & { json: { url: string } }
             output: { ocs: { meta: OCSMeta; data: { id: bigint; message: string; url: string } } }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & { json: { url: string } }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            input: { header: { 'OCS-APIRequest': string } } & { json: { url: string } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & { json: { url: string } }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            input: { header: { 'OCS-APIRequest': string } } & { json: { url: string } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & { json: { url: string } }
+            input: { header: { 'OCS-APIRequest': string } } & { json: { url: string } }
             output: { ocs: { meta: OCSMeta; data: { message: string } } }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { header: { 'OCS-APIRequest': boolean } } & { json: { url: string } }
+            input: { header: { 'OCS-APIRequest': string } } & { json: { url: string } }
             output: { ocs: { meta: OCSMeta; data: { message: string } } }
             outputFormat: 'json'
             status: 409
           }
       $get:
         | {
-            input: { header: { 'OCS-APIRequest': boolean } }
+            input: { header: { 'OCS-APIRequest': string } }
             output: { ocs: { meta: OCSMeta; data: { id: bigint; status: bigint; url: string }[] } }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { header: { 'OCS-APIRequest': boolean } }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            input: { header: { 'OCS-APIRequest': string } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { header: { 'OCS-APIRequest': boolean } }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            input: { header: { 'OCS-APIRequest': string } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 403
           }
@@ -141,25 +141,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/ocs/v2.php/apps/federation/trusted-servers/:id': {
       $delete:
         | {
-            input: { param: { id: bigint } } & { header: { 'OCS-APIRequest': boolean } }
+            input: { param: { id: unknown } } & { header: { 'OCS-APIRequest': string } }
             output: { ocs: { meta: OCSMeta; data: { id: bigint } } }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { header: { 'OCS-APIRequest': boolean } }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            input: { param: { id: unknown } } & { header: { 'OCS-APIRequest': string } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: bigint } } & { header: { 'OCS-APIRequest': boolean } }
-            output: { ocs: { meta: OCSMeta; data: { [x: string]: unknown } } }
+            input: { param: { id: unknown } } & { header: { 'OCS-APIRequest': string } }
+            output: { ocs: { meta: OCSMeta; data: any } }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { header: { 'OCS-APIRequest': boolean } }
+            input: { param: { id: unknown } } & { header: { 'OCS-APIRequest': string } }
             output: { ocs: { meta: OCSMeta; data: { message: string } } }
             outputFormat: 'json'
             status: 404

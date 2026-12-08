@@ -21,7 +21,8 @@ Base URLs:
 
 |Scope|Scope Description|
 |---|---|
-|crm.dealsplits.read_write||
+|crm.objects.deal_splits.read||
+|crm.objects.deal_splits.write||
 
 <h1 id="crm-deal-splits-batch">Batch</h1>
 
@@ -87,7 +88,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: crm.dealsplits.read_write )
+oauth2 ( Scopes: crm.objects.deal_splits.read ), oauth2 ( Scopes: crm.objects.deal_splits.write )
 </aside>
 
 ## Create or replace deal splits for deals with the provided IDs. Deal split percentages for each deal must sum up to 1.0 (100%) and may have up to 8 decimal places
@@ -152,7 +153,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: crm.dealsplits.read_write )
+oauth2 ( Scopes: crm.objects.deal_splits.read ), oauth2 ( Scopes: crm.objects.deal_splits.write )
 </aside>
 
 # Schemas

@@ -1,20 +1,20 @@
 type Price = { amount: number; currency: string; id: string }
 type Product = {
-  id?: string | undefined
-  name?: string | undefined
-  seatUnit?: string | undefined
-  type?: 'FIXED' | 'PER_SEAT' | 'METERED' | 'SIMPLE' | undefined
-  usageUnit?: string | undefined
+  id?: string
+  name?: string
+  seatUnit?: string
+  type?: 'FIXED' | 'PER_SEAT' | 'METERED' | 'SIMPLE'
+  usageUnit?: string
 }
 type SubscriptionItem = {
-  endDate?: string | undefined
+  endDate?: string
   id: string
   price: Price
   product: Product
-  quantity?: number | undefined
+  quantity?: number
   startDate: string
   status: 'ACTIVE' | 'CANCELED' | 'PENDING_ACTIVATION'
-  testMode?: boolean | undefined
+  testMode?: boolean
 }
 type Plan = {
   id: string
@@ -24,21 +24,21 @@ type Plan = {
 }
 type Subscription = {
   currentPeriodEnd: string
-  endDate?: string | undefined
+  endDate?: string
   id: string
   organisationId: string
   plans: Plan[]
   startDate: string
   status: 'ACTIVE' | 'CANCELED' | 'PAST_DUE'
-  testMode?: boolean | undefined
+  testMode?: boolean
 }
 type ProblemDetails = {
-  detail?: string | undefined
-  extensions?: { [x: string]: unknown } | undefined
-  instance?: string | undefined
-  status?: number | undefined
-  title?: string | undefined
-  type?: string | undefined
+  detail?: string
+  extensions?: { [key: string]: unknown }
+  instance?: string
+  status?: number
+  title?: string
+  type?: string
 }
 type CreateUsageRecord = { quantity: number; timestamp: string }
 type UsageRecord = {
@@ -76,7 +76,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { subscriptionId: string; subscriptionItemId: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: CreateUsageRecord }
             output: UsageRecord
             outputFormat: 'json'
@@ -84,7 +84,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { subscriptionId: string; subscriptionItemId: string } } & {
-              header: { 'Idempotency-Key'?: string | undefined }
+              header: { 'Idempotency-Key'?: string }
             } & { json: CreateUsageRecord }
             output: ProblemDetails
             outputFormat: 'json'
@@ -97,7 +97,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { subscriptionId: string; subscriptionItemId: string; usageRecordId: string }
-            } & { header: { 'Idempotency-Key'?: string | undefined } } & { json: UpdateUsageRecord }
+            } & { header: { 'Idempotency-Key'?: string } } & { json: UpdateUsageRecord }
             output: UsageRecord
             outputFormat: 'json'
             status: 200
@@ -105,7 +105,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: { subscriptionId: string; subscriptionItemId: string; usageRecordId: string }
-            } & { header: { 'Idempotency-Key'?: string | undefined } } & { json: UpdateUsageRecord }
+            } & { header: { 'Idempotency-Key'?: string } } & { json: UpdateUsageRecord }
             output: ProblemDetails
             outputFormat: 'json'
             status: 404

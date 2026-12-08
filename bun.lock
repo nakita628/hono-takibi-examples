@@ -1687,6 +1687,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/color-name-api": {
+      "name": "@apps/color-name-api",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/comfyui": {
       "name": "@apps/comfyui",
       "dependencies": {
@@ -2677,6 +2707,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/fire-business": {
+      "name": "@apps/fire-business",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/firecrawl": {
       "name": "@apps/firecrawl",
       "dependencies": {
@@ -3524,6 +3584,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
@@ -4155,6 +4216,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
@@ -5229,6 +5291,36 @@
         "typescript": "catalog:",
       },
     },
+    "apps/mercure": {
+      "name": "@apps/mercure",
+      "dependencies": {
+        "@angular/common": "catalog:",
+        "@angular/core": "catalog:",
+        "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
+        "@tanstack/preact-query": "catalog:",
+        "@tanstack/react-query": "catalog:",
+        "@tanstack/solid-query": "catalog:",
+        "@tanstack/svelte-query": "catalog:",
+        "@tanstack/vue-query": "catalog:",
+        "hono": "catalog:",
+        "preact": "catalog:",
+        "react": "catalog:",
+        "rxjs": "catalog:",
+        "solid-js": "catalog:",
+        "svelte": "catalog:",
+        "swr": "catalog:",
+        "vue": "catalog:",
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@packages/tsconfig": "workspace:*",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:",
+        "hono-takibi": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "apps/mermade-openapi3-examples": {
       "name": "@apps/mermade-openapi3-examples",
       "dependencies": {
@@ -5506,6 +5598,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
@@ -5776,6 +5869,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
@@ -9227,6 +9321,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
@@ -9257,6 +9352,7 @@
         "@angular/common": "catalog:",
         "@angular/core": "catalog:",
         "@hono/zod-openapi": "catalog:",
+        "@tanstack/angular-query": "catalog:",
         "@tanstack/angular-query-experimental": "catalog:",
         "@tanstack/preact-query": "catalog:",
         "@tanstack/react-query": "catalog:",
@@ -9469,6 +9565,8 @@
 
     "@apps/coinbase-cdp": ["@apps/coinbase-cdp@workspace:apps/coinbase-cdp"],
 
+    "@apps/color-name-api": ["@apps/color-name-api@workspace:apps/color-name-api"],
+
     "@apps/comfyui": ["@apps/comfyui@workspace:apps/comfyui"],
 
     "@apps/confluence": ["@apps/confluence@workspace:apps/confluence"],
@@ -9534,6 +9632,8 @@
     "@apps/figma": ["@apps/figma@workspace:apps/figma"],
 
     "@apps/filerise": ["@apps/filerise@workspace:apps/filerise"],
+
+    "@apps/fire-business": ["@apps/fire-business@workspace:apps/fire-business"],
 
     "@apps/firecrawl": ["@apps/firecrawl@workspace:apps/firecrawl"],
 
@@ -9704,6 +9804,8 @@
     "@apps/memos": ["@apps/memos@workspace:apps/memos"],
 
     "@apps/meraki": ["@apps/meraki@workspace:apps/meraki"],
+
+    "@apps/mercure": ["@apps/mercure@workspace:apps/mercure"],
 
     "@apps/mermade-openapi3-examples": ["@apps/mermade-openapi3-examples@workspace:apps/mermade-openapi3-examples"],
 

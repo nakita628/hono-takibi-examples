@@ -440,14 +440,23 @@ export const getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdRoute =
   request: {
     params: z.object({
       appId: z
-        .string()
-        .regex(/.+/)
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int32(),
+        )
         .openapi({
           param: {
             name: 'appId',
             in: 'path',
             required: true,
-            schema: { pattern: '.+', type: 'string', example: null },
+            style: 'simple',
+            explode: false,
+            schema: { type: 'integer', format: 'int32', example: null },
           },
           example: null,
         }),
@@ -483,14 +492,23 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdRoute 
   request: {
     params: z.object({
       appId: z
-        .string()
-        .regex(/.+/)
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int32(),
+        )
         .openapi({
           param: {
             name: 'appId',
             in: 'path',
             required: true,
-            schema: { pattern: '.+', type: 'string', example: null },
+            style: 'simple',
+            explode: false,
+            schema: { type: 'integer', format: 'int32', example: null },
           },
           example: null,
         }),
@@ -533,14 +551,23 @@ export const deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubs
     request: {
       params: z.object({
         appId: z
-          .string()
-          .regex(/.+/)
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int32(),
+          )
           .openapi({
             param: {
               name: 'appId',
               in: 'path',
               required: true,
-              schema: { pattern: '.+', type: 'string', example: null },
+              style: 'simple',
+              explode: false,
+              schema: { type: 'integer', format: 'int32', example: null },
             },
             example: null,
           }),
@@ -583,14 +610,23 @@ export const postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscr
     request: {
       params: z.object({
         appId: z
-          .string()
-          .regex(/.+/)
+          .preprocess(
+            (val) =>
+              typeof val === 'string' &&
+              /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+              (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                ? Number(val)
+                : val,
+            z.int32(),
+          )
           .openapi({
             param: {
               name: 'appId',
               in: 'path',
               required: true,
-              schema: { pattern: '.+', type: 'string', example: null },
+              style: 'simple',
+              explode: false,
+              schema: { type: 'integer', format: 'int32', example: null },
             },
             example: null,
           }),

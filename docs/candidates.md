@@ -8,12 +8,17 @@ been added. This file only holds what is still to do and what has been ruled out
 One line per document: `name | raw URL | note`. Take them from the top, at most three a day.
 The first three were checked with `node scripts/probe-spec.mjs` on 2026-11-25. Later lines name the day they were checked.
 
-- color-name-api | https://raw.githubusercontent.com/meodai/color-name-api/main/color-names-v1-OpenAPI.yml | OpenAPI 3.0.3, 7 operations, 1 file. Checked 2026-12-02
-- fire-business | https://raw.githubusercontent.com/firefinancialservices/fire-business-api-openapi/master/fire-business-api-v1.yaml | OpenAPI 3.1.0, 63 operations, 1 file. Checked 2026-12-02
-- mercure | https://raw.githubusercontent.com/dunglas/mercure/main/spec/openapi.yaml | OpenAPI 3.0.2, 6 operations, 1 file. Checked 2026-12-02
 - microcks | https://raw.githubusercontent.com/microcks/microcks/master/api/microcks-openapi-v1.7.yaml | OpenAPI 3.0.2, 44 operations, 1 file. Checked 2026-12-02
 - redhat-catalog-inventory | https://raw.githubusercontent.com/RedHatInsights/catalog_inventory-api/master/public/doc/openapi-3-v1.0.json | OpenAPI 3.0.0, 38 operations, 1 file. Checked 2026-12-02
 - mbus | https://raw.githubusercontent.com/packom/mbus-api/master/api/openapi.yaml | OpenAPI 3.0.3, 7 operations, 1 file. Checked 2026-12-02
+- seerr | https://raw.githubusercontent.com/seerr-team/seerr/develop/seerr-api.yml | OpenAPI 3.0.2, 217 operations, 1 file. Checked 2026-12-08
+- firefly-iii | https://raw.githubusercontent.com/firefly-iii/api-docs/v6.7.8/dist/firefly-iii-v6.7.8-v1.yaml | OpenAPI 3.0.0, 244 operations, 1 file. Checked 2026-12-08
+- dependency-track | https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/openapi.yaml | OpenAPI 3.0.3, 56 operations, 155 files. WARN: 43 deep $refs. Checked 2026-12-08
+- stac-api-features | https://raw.githubusercontent.com/radiantearth/stac-api-spec/release/v1.0.0/ogcapi-features/openapi-features.yaml | OpenAPI 3.0.3, 6 operations, 3 files. WARN: 8 deep $refs. Checked 2026-12-08
+- stac-api-collections | https://raw.githubusercontent.com/radiantearth/stac-api-spec/release/v1.0.0/ogcapi-features/openapi-collections.yaml | OpenAPI 3.0.3, 3 operations, 3 files. WARN: 5 deep $refs. Checked 2026-12-08
+- stac-api-item-search | https://raw.githubusercontent.com/radiantearth/stac-api-spec/release/v1.0.0/item-search/openapi.yaml | OpenAPI 3.0.3, 2 operations, 3 files. WARN: 5 deep $refs. Checked 2026-12-08
+- stac-api-core | https://raw.githubusercontent.com/radiantearth/stac-api-spec/release/v1.0.0/core/openapi.yaml | OpenAPI 3.0.3, 1 operation, 2 files. WARN: 1 deep $ref. Checked 2026-12-08
+- ga4gh-service-info | https://raw.githubusercontent.com/ga4gh-discovery/ga4gh-service-info/develop/service-info.yaml | OpenAPI 3.0.2, 1 operation, 1 file. Checked 2026-12-08
 
 ## Rejected
 
@@ -24,6 +29,7 @@ Do not investigate these again.
 - External `$ref`s that do not resolve on `raw.githubusercontent.com`: ethereum/builder-specs `builder-oapi.yaml` (the `beacon-apis/` it points into is a git submodule: HTTP 404)
 - Not a complete API definition:
   - flowise: `packages/api-documentation/src/yml/swagger.yml` starts at `tags:` and has no `openapi` or `info`
+  - stac-api item collection: `fragments/itemcollection/openapi.yaml` is a schema fragment (0 operations)
   - ogcapi-features: `core/openapi/ogcapi-features-1.yaml` is a set of building blocks ("is not a valid Openapi API definition")
   - ogcapi-processes: `openapi/ogcapi-processes.yaml` has an invalid `$ref` (`definitions/Context`, not a JSON pointer). PyYAML reads the file; swagger-parser does not
   - htsget: `pub/htsget-openapi.yaml` is valid YAML, and the external service-info file defines `ServiceType`, but resolving that `$ref` fails with `Missing $ref pointer "#/components/schemas/ServiceType"`. Not filed: the failure is in swagger-parser's resolve, the same class as the closed not-planned parser issues

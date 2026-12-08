@@ -1,11 +1,5 @@
-import { injectMutation, mutationOptions } from '@tanstack/angular-query-experimental'
-import type {
-  CreateMutationOptions,
-  DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectMutation, mutationOptions } from '@tanstack/angular-query'
+import type { CreateMutationOptions, DefaultError } from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -67,7 +61,6 @@ export function injectPostDealSplits202609BatchRead<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -80,7 +73,7 @@ export function injectPostDealSplits202609BatchRead<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDealSplits202609BatchUpsertMutationKey() {
@@ -136,7 +129,6 @@ export function injectPostDealSplits202609BatchUpsert<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -149,5 +141,5 @@ export function injectPostDealSplits202609BatchUpsert<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
+    "generated": true,
+    "config": "bef6c1f995d6a10d1a09c1bb2f334f05a2f60ce240399b8e0d9331477c50a05c",
+    "sources": {
+      "https://raw.githubusercontent.com/meodai/color-name-api/main/color-names-v1-OpenAPI.yml": {
+        "etag": "W/\"f8a2aab68d2b7a3ea7084328f5c88f86bc849d7c5b77699305985b101efc39df\"",
+        "sha256": "3901f3de41ff2648526ebd55554ffae1b8f46c1571d5cf6788637f5962fadb41"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

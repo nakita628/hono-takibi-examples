@@ -159,10 +159,6 @@ const Oauth2SecurityScheme = {
   },
 }
 
-const PrivateAppsSecurityScheme = { type: 'apiKey', name: 'private-app', in: 'header' }
-
-const PrivateAppsLegacySecurityScheme = { type: 'apiKey', name: 'private-app-legacy', in: 'header' }
-
 export const getCrmExtensionsVideoconferencing202609SettingsAppIdRoute = createRoute({
   method: 'get',
   path: '/crm/extensions/videoconferencing/2026-09/settings/{appId}',

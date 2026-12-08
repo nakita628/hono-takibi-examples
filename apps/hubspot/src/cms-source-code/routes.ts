@@ -266,15 +266,13 @@ const Oauth2SecurityScheme = {
       scopes: {
         'cms.source_code.read': '',
         'cms.source_code.write': '',
-        content: '',
         marketplace_validation: '',
       },
     },
   },
   'x-hubspot-app-availability': {
-    'cms.source_code.read': { developer: true },
-    'cms.source_code.write': { developer: true },
-    content: { portal: ['public', 'private'], developer: false },
+    'cms.source_code.read': { portal: ['public', 'private'], developer: true },
+    'cms.source_code.write': { portal: ['public', 'private'], developer: true },
     marketplace_validation: { developer: true },
   },
 }
@@ -303,7 +301,6 @@ export const postCmsSourceCode202609ExtractAsyncRoute = createRoute({
   security: [
     { oauth2: ['cms.source_code.read'] },
     { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
     { oauth2: ['cms.source_code.write'] },
   ],
 })
@@ -353,7 +350,6 @@ export const getCmsSourceCode202609ExtractAsyncTasksTaskIdStatusRoute = createRo
   security: [
     { oauth2: ['cms.source_code.read'] },
     { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
     { oauth2: ['cms.source_code.write'] },
   ],
 })
@@ -402,11 +398,7 @@ export const getCmsSourceCode202609EnvironmentContentPathRoute = createRoute({
     }),
   },
   responses: { default: ErrorResponse },
-  security: [
-    { oauth2: ['cms.source_code.read'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const putCmsSourceCode202609EnvironmentContentPathRoute = createRoute({
@@ -473,11 +465,7 @@ export const putCmsSourceCode202609EnvironmentContentPathRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['cms.source_code.write'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const postCmsSourceCode202609EnvironmentContentPathRoute = createRoute({
@@ -546,11 +534,7 @@ export const postCmsSourceCode202609EnvironmentContentPathRoute = createRoute({
     default: ErrorResponse,
   },
   deprecated: true,
-  security: [
-    { oauth2: ['cms.source_code.write'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const deleteCmsSourceCode202609EnvironmentContentPathRoute = createRoute({
@@ -596,11 +580,7 @@ export const deleteCmsSourceCode202609EnvironmentContentPathRoute = createRoute(
     }),
   },
   responses: { 204: { description: 'No content' }, default: ErrorResponse },
-  security: [
-    { oauth2: ['cms.source_code.write'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.source_code.write'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const getCmsSourceCode202609EnvironmentMetadataPathRoute = createRoute({
@@ -671,11 +651,7 @@ export const getCmsSourceCode202609EnvironmentMetadataPathRoute = createRoute({
     },
     default: ErrorResponse,
   },
-  security: [
-    { oauth2: ['cms.source_code.read'] },
-    { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
-  ],
+  security: [{ oauth2: ['cms.source_code.read'] }, { oauth2: ['marketplace_validation'] }],
 })
 
 export const postCmsSourceCode202609EnvironmentValidatePathRoute = createRoute({
@@ -690,13 +666,14 @@ export const postCmsSourceCode202609EnvironmentValidatePathRoute = createRoute({
     params: z.object({
       environment: z
         .string()
-        .regex(/.+/)
         .openapi({
           param: {
             name: 'environment',
             in: 'path',
             required: true,
-            schema: { pattern: '.+', type: 'string', example: null },
+            style: 'simple',
+            explode: false,
+            schema: { type: 'string', example: null },
           },
           example: null,
         }),
@@ -737,7 +714,6 @@ export const postCmsSourceCode202609EnvironmentValidatePathRoute = createRoute({
   security: [
     { oauth2: ['cms.source_code.read'] },
     { oauth2: ['marketplace_validation'] },
-    { oauth2: ['content'] },
     { oauth2: ['cms.source_code.write'] },
   ],
 })

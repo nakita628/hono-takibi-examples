@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -114,7 +106,6 @@ export function injectCrmExtensionsVideoconferencing202609SettingsAppId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -125,7 +116,7 @@ export function injectCrmExtensionsVideoconferencing202609SettingsAppId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutCrmExtensionsVideoconferencing202609SettingsAppIdMutationKey() {
@@ -195,7 +186,6 @@ export function injectPutCrmExtensionsVideoconferencing202609SettingsAppId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -208,7 +198,7 @@ export function injectPutCrmExtensionsVideoconferencing202609SettingsAppId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteCrmExtensionsVideoconferencing202609SettingsAppIdMutationKey() {
@@ -283,7 +273,6 @@ export function injectDeleteCrmExtensionsVideoconferencing202609SettingsAppId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -297,5 +286,5 @@ export function injectDeleteCrmExtensionsVideoconferencing202609SettingsAppId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

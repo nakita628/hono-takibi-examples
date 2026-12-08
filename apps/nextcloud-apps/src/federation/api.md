@@ -2,7 +2,7 @@
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
-Federation allows you to connect with other trusted servers to exchange the account directory.
+Connects trusted servers to support optional account discovery
 
 License: agpl
 

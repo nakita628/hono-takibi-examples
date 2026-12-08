@@ -4248,6 +4248,812 @@ export function createApiV2BrandsBrandIdUserMigrationsMigrationId<
   }, queryClient)
 }
 
+export function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+  >,
+) {
+  return ['api', '/api/v2/brands/:brand_id/user_migrations/:migration_id/users', args] as const
+}
+
+export function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersQueryKey>
+  >({
+    queryKey: getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV2BrandsBrandIdUserMigrationsMigrationIdUsers<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/:user_id',
+    args,
+  ] as const
+}
+
+export function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdQueryKey>
+  >({
+    queryKey: getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[':user_id'].$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function createApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/:user_id/migrate',
+    args,
+  ] as const
+}
+
+export function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateQueryKey>
+  >({
+    queryKey: getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[
+          ':user_id'
+        ].migrate.$get(args, { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  })
+}
+
+export function createApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrate<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateQueryOptions<
+        TData,
+        TError
+      >(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateMutationKey() {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/:user_id/migrate',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[
+          ':user_id'
+        ].migrate.$post(args, options),
+      )
+    },
+  })
+}
+
+export function createPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrate<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/inconsistent',
+    args,
+  ] as const
+}
+
+export function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentQueryKey>
+  >({
+    queryKey: getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.inconsistent.$get(
+          args,
+          { ...options, init: { ...options?.init, signal } },
+        ),
+      )
+    },
+  })
+}
+
+export function createApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistent<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateManyMutationKey() {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/migrate_many',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateManyMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateManyMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.migrate_many.$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateMany<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateManyMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewManyMutationKey() {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/preview_many',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewManyMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewManyMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.preview_many.$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewMany<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewManyMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdValidationsMutationKey() {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/validations',
+    'POST',
+  ] as const
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdValidationsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2BrandsBrandIdUserMigrationsMigrationIdValidationsMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].validations.$post(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createPostApiV2BrandsBrandIdUserMigrationsMigrationIdValidations<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPostApiV2BrandsBrandIdUserMigrationsMigrationIdValidationsMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
 export function getApiV2BrandsCheckHostMappingQueryKey(
   args: InferRequestType<typeof client.api.v2.brands.check_host_mapping.$get>,
 ) {
@@ -13697,6 +14503,538 @@ export function createApiV2DynamicContentItemsShowMany<
     const { query, options: clientOptions } = options?.() ?? {}
     return {
       ...getApiV2DynamicContentItemsShowManyQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getApiV2EmailNotificationTemplatesQueryKey(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.$get>,
+) {
+  return ['api', '/api/v2/email_notification_templates', args] as const
+}
+
+export function getApiV2EmailNotificationTemplatesQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.$get>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$get>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2EmailNotificationTemplatesQueryKey>
+  >({
+    queryKey: getApiV2EmailNotificationTemplatesQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.email_notification_templates.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV2EmailNotificationTemplates<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.api.v2.email_notification_templates.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$get>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2EmailNotificationTemplatesQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2EmailNotificationTemplatesQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPostApiV2EmailNotificationTemplatesMutationKey() {
+  return ['api', '/api/v2/email_notification_templates', 'POST'] as const
+}
+
+export function getPostApiV2EmailNotificationTemplatesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$post>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<typeof client.api.v2.email_notification_templates.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2EmailNotificationTemplatesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<typeof client.api.v2.email_notification_templates.$post>,
+    ) {
+      return parseResponse(client.api.v2.email_notification_templates.$post(args, options))
+    },
+  })
+}
+
+export function createPostApiV2EmailNotificationTemplates<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$post>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.api.v2.email_notification_templates.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostApiV2EmailNotificationTemplatesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getApiV2EmailNotificationTemplatesEmailNotificationTemplateIdQueryKey(
+  args: InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/email_notification_templates/:email_notification_template_id',
+    args,
+  ] as const
+}
+
+export function getApiV2EmailNotificationTemplatesEmailNotificationTemplateIdQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2EmailNotificationTemplatesEmailNotificationTemplateIdQueryKey>
+  >({
+    queryKey: getApiV2EmailNotificationTemplatesEmailNotificationTemplateIdQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.email_notification_templates[':email_notification_template_id'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV2EmailNotificationTemplatesEmailNotificationTemplateId<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<
+          ReturnType<
+            (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+          >
+        >
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+  >,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2EmailNotificationTemplatesEmailNotificationTemplateIdQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2EmailNotificationTemplatesEmailNotificationTemplateIdQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
+      ...query,
+    }
+  }, queryClient)
+}
+
+export function getPutApiV2EmailNotificationTemplatesEmailNotificationTemplateIdMutationKey() {
+  return [
+    'api',
+    '/api/v2/email_notification_templates/:email_notification_template_id',
+    'PUT',
+  ] as const
+}
+
+export function getPutApiV2EmailNotificationTemplatesEmailNotificationTemplateIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getPutApiV2EmailNotificationTemplatesEmailNotificationTemplateIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.email_notification_templates[':email_notification_template_id'].$put(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createPutApiV2EmailNotificationTemplatesEmailNotificationTemplateId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<
+                  (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+                >
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<
+          (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getPutApiV2EmailNotificationTemplatesEmailNotificationTemplateIdMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getDeleteApiV2EmailNotificationTemplatesEmailNotificationTemplateIdMutationKey() {
+  return [
+    'api',
+    '/api/v2/email_notification_templates/:email_notification_template_id',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteApiV2EmailNotificationTemplatesEmailNotificationTemplateIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    InferRequestType<
+      (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV2EmailNotificationTemplatesEmailNotificationTemplateIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.api.v2.email_notification_templates[':email_notification_template_id'].$delete(
+          args,
+          options,
+        ),
+      )
+    },
+  })
+}
+
+export function createDeleteApiV2EmailNotificationTemplatesEmailNotificationTemplateId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        | Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+                  >
+                >
+              >
+            >
+          >
+        | undefined,
+        TError,
+        InferRequestType<
+          (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+        >,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults =
+      getDeleteApiV2EmailNotificationTemplatesEmailNotificationTemplateIdMutationOptions<
+        TError,
+        TOnMutateResult
+      >(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getApiV2EmailNotificationTemplatesShowManyQueryKey(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.show_many.$get>,
+) {
+  return ['api', '/api/v2/email_notification_templates/show_many', args] as const
+}
+
+export function getApiV2EmailNotificationTemplatesShowManyQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.api.v2.email_notification_templates.show_many.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.show_many.$get>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.api.v2.email_notification_templates.show_many.$get>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2EmailNotificationTemplatesShowManyQueryKey>
+  >({
+    queryKey: getApiV2EmailNotificationTemplatesShowManyQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.email_notification_templates.show_many.$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV2EmailNotificationTemplatesShowMany<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<typeof client.api.v2.email_notification_templates.show_many.$get>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<typeof client.api.v2.email_notification_templates.show_many.$get>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<typeof client.api.v2.email_notification_templates.show_many.$get>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2EmailNotificationTemplatesShowManyQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2EmailNotificationTemplatesShowManyQueryOptions<TData, TError>(
+        args(),
+        clientOptions,
+      ),
       ...query,
     }
   }, queryClient)
@@ -26475,12 +27813,12 @@ export function getPostApiV2OrganizationsCreateManyMutationOptions<
       >
     >,
     TError,
-    void,
+    InferRequestType<typeof client.api.v2.organizations.create_many.$post>,
     TOnMutateResult
   >({
     mutationKey: getPostApiV2OrganizationsCreateManyMutationKey(),
-    async mutationFn() {
-      return parseResponse(client.api.v2.organizations.create_many.$post(undefined, options))
+    async mutationFn(args: InferRequestType<typeof client.api.v2.organizations.create_many.$post>) {
+      return parseResponse(client.api.v2.organizations.create_many.$post(args, options))
     },
   })
 }
@@ -26500,7 +27838,7 @@ export function createPostApiV2OrganizationsCreateMany<
           >
         >,
         TError,
-        void,
+        InferRequestType<typeof client.api.v2.organizations.create_many.$post>,
         TOnMutateResult
       >,
       'mutationFn'
@@ -41746,6 +43084,163 @@ export function createPutApiV2TicketsUpdateMany<TError = DefaultError, TOnMutate
   }, queryClient)
 }
 
+export function getApiV2TimeZonesJsonQueryKey(
+  args: InferRequestType<(typeof client.api.v2)['time_zones.json']['$get']>,
+) {
+  return ['api', '/api/v2/time_zones.json', args] as const
+}
+
+export function getApiV2TimeZonesJsonQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<(typeof client.api.v2)['time_zones.json']['$get']>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.api.v2)['time_zones.json']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.api.v2)['time_zones.json']['$get']>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2TimeZonesJsonQueryKey>
+  >({
+    queryKey: getApiV2TimeZonesJsonQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2['time_zones.json'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV2TimeZonesJson<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<(typeof client.api.v2)['time_zones.json']['$get']>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.api.v2)['time_zones.json']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.api.v2)['time_zones.json']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2TimeZonesJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getApiV2TimeZonesJsonQueryOptions<TData, TError>(args(), clientOptions), ...query }
+  }, queryClient)
+}
+
+export function getApiV2TimeZonesTimeZoneJsonQueryKey(
+  args: InferRequestType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>,
+) {
+  return ['api', '/api/v2/time_zones/:time_zone.json', args] as const
+}
+
+export function getApiV2TimeZonesTimeZoneJsonQueryOptions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: InferRequestType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return queryOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiV2TimeZonesTimeZoneJsonQueryKey>
+  >({
+    queryKey: getApiV2TimeZonesTimeZoneJsonQueryKey(args),
+    queryFn({ signal }) {
+      return parseResponse(
+        client.api.v2.time_zones[':time_zone.json'].$get(args, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  })
+}
+
+export function createApiV2TimeZonesTimeZoneJson<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: () => InferRequestType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>,
+  options?: () => {
+    query?: Omit<
+      CreateQueryOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>>
+            >
+          >
+        >,
+        TError,
+        TData,
+        ReturnType<typeof getApiV2TimeZonesTimeZoneJsonQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return {
+      ...getApiV2TimeZonesTimeZoneJsonQueryOptions<TData, TError>(args(), clientOptions),
+      ...query,
+    }
+  }, queryClient)
+}
+
 export function getApiV2TriggerCategoriesQueryKey(
   args: InferRequestType<typeof client.api.v2.trigger_categories.$get>,
 ) {
@@ -44666,6 +46161,69 @@ export function createApiV2UsersUserIdBrandAgentsBrandAgentId<
   }, queryClient)
 }
 
+export function getPostApiV2UsersUserIdCloneMutationKey() {
+  return ['api', '/api/v2/users/:user_id/clone', 'POST'] as const
+}
+
+export function getPostApiV2UsersUserIdCloneMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2.users)[':user_id']['clone']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.api.v2.users)[':user_id']['clone']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2UsersUserIdCloneMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.api.v2.users)[':user_id']['clone']['$post']>,
+    ) {
+      return parseResponse(client.api.v2.users[':user_id'].clone.$post(args, options))
+    },
+  })
+}
+
+export function createPostApiV2UsersUserIdClone<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<ReturnType<(typeof client.api.v2.users)[':user_id']['clone']['$post']>>
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.api.v2.users)[':user_id']['clone']['$post']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostApiV2UsersUserIdCloneMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
 export function getApiV2UsersUserIdComplianceDeletionStatusesQueryKey(
   args: InferRequestType<
     (typeof client.api.v2.users)[':user_id']['compliance_deletion_statuses']['$get']
@@ -46225,6 +47783,75 @@ export function createPutApiV2UsersUserIdMerge<TError = DefaultError, TOnMutateR
     const mutationDefaults = getPutApiV2UsersUserIdMergeMutationOptions<TError, TOnMutateResult>(
       clientOptions,
     )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPostApiV2UsersUserIdMoveReferencesMutationKey() {
+  return ['api', '/api/v2/users/:user_id/move_references', 'POST'] as const
+}
+
+export function getPostApiV2UsersUserIdMoveReferencesMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2.users)[':user_id']['move_references']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.api.v2.users)[':user_id']['move_references']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiV2UsersUserIdMoveReferencesMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.api.v2.users)[':user_id']['move_references']['$post']>,
+    ) {
+      return parseResponse(client.api.v2.users[':user_id'].move_references.$post(args, options))
+    },
+  })
+}
+
+export function createPostApiV2UsersUserIdMoveReferences<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<
+              Awaited<
+                ReturnType<(typeof client.api.v2.users)[':user_id']['move_references']['$post']>
+              >
+            >
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client.api.v2.users)[':user_id']['move_references']['$post']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostApiV2UsersUserIdMoveReferencesMutationOptions<
+      TError,
+      TOnMutateResult
+    >(clientOptions)
     return {
       ...mutation,
       ...mutationDefaults,
@@ -50358,12 +51985,12 @@ export function getPostApiV2ViewsMutationOptions<TError = DefaultError, TOnMutat
       ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.v2.views.$post>>>>
     >,
     TError,
-    void,
+    InferRequestType<typeof client.api.v2.views.$post>,
     TOnMutateResult
   >({
     mutationKey: getPostApiV2ViewsMutationKey(),
-    async mutationFn() {
-      return parseResponse(client.api.v2.views.$post(undefined, options))
+    async mutationFn(args: InferRequestType<typeof client.api.v2.views.$post>) {
+      return parseResponse(client.api.v2.views.$post(args, options))
     },
   })
 }
@@ -50376,7 +52003,7 @@ export function createPostApiV2Views<TError = DefaultError, TOnMutateResult = un
           ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.v2.views.$post>>>>
         >,
         TError,
-        void,
+        InferRequestType<typeof client.api.v2.views.$post>,
         TOnMutateResult
       >,
       'mutationFn'
@@ -51377,12 +53004,12 @@ export function getPostApiV2ViewsPreviewCountMutationOptions<
       >
     >,
     TError,
-    void,
+    InferRequestType<typeof client.api.v2.views.preview.count.$post>,
     TOnMutateResult
   >({
     mutationKey: getPostApiV2ViewsPreviewCountMutationKey(),
-    async mutationFn() {
-      return parseResponse(client.api.v2.views.preview.count.$post(undefined, options))
+    async mutationFn(args: InferRequestType<typeof client.api.v2.views.preview.count.$post>) {
+      return parseResponse(client.api.v2.views.preview.count.$post(args, options))
     },
   })
 }
@@ -51399,7 +53026,7 @@ export function createPostApiV2ViewsPreviewCount<TError = DefaultError, TOnMutat
           >
         >,
         TError,
-        void,
+        InferRequestType<typeof client.api.v2.views.preview.count.$post>,
         TOnMutateResult
       >,
       'mutationFn'

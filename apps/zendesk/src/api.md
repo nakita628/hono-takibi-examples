@@ -2968,7 +2968,10 @@ curl https://example.zendesk.com/api/v2/job_statuses/8b726e606741012ffc2d782bcb7
 
 `GET /api/v2/job_statuses/{job_status_id}`
 
-Shows the status of a background job.
+Shows the status of a background job. User-migration jobs additionally
+return migration preview, execution, or validation results. Existing job
+formats are unchanged. Prefer the polling URL returned when work is accepted,
+and inspect result items as well as the outer job status.
 
 #### Allowed For:
 
@@ -3010,7 +3013,16 @@ Shows the status of a background job.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Success Response|[JobStatusResponse](#schemajobstatusresponse)|
+|200|OK|Success Response|Inline|
+
+<h3 id="show-job-status-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[JobStatusResponse](#schemajobstatusresponse)|false|none|none|
+|*anyOf*|[UserMigrationJobStatusResponse](#schemausermigrationjobstatusresponse)|false|none|none|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5835,6 +5847,11 @@ parameter.
 |support_type_scope|query|string|false|Lists tickets by support type. Possible values are "all", "agent", or "ai_agent". Defaults to "agent"<br>|
 |field_id|query|string|false|The id of a lookup relationship field.  The type of field is determined<br>by the `source` param<br>|
 |source|query|string|false|If a `field_id` is provided, this specifies the type of the field.<br>For example, if the field is on a "zen:user", it references a field on a user<br>|
+|filter[dynamic_values]|query|object|false|Provided values to be used with [dynamic filters](/api-reference/ticketing/lookup_relationships/lookup_relationships/#using-dynamic-filters).<br>For use with `field_id` and `source`.<br>|
+|requester_id|query|integer(int64)|false|The id of the ticket requester. Used to resolve the requester in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|assignee_id|query|integer(int64)|false|The id of the selected ticket assignee. Used to resolve the assignee in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|organization_id|query|integer(int64)|false|The id of the organization the requester belongs to. Used to resolve the organization in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|ticket_id|query|string|false|The id of the ticket being edited. For a ticket that is not yet saved, the id of the new ticket form.<br>Used to resolve ticket values in dynamic filters. For use with `field_id` and `source`.<br>|
 
 > Example responses
 
@@ -7980,6 +7997,720 @@ To perform this operation, you must be authenticated by means of one of the foll
 oauth2 ( Scopes: tickets:read )
 </aside>
 
+<h1 id="support-api-email-notification-templates">Email Notification Templates</h1>
+
+## List Email Notification Templates
+
+<a id="opIdListEmailNotificationTemplates"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/email_notification_templates \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/email_notification_templates`
+
+Lists the account's email notification templates.
+
+The unsaved default template, id `0`, is included on the first page unless a saved template is already the default. Filtering by brand still includes that unsaved default when no saved default exists. When a saved default exists, it is omitted from a brand filter that does not match it, and id `0` is not added.
+
+Saved templates are ordered by `created_at` descending unless `sort` says otherwise. Pages contain up to 100 saved templates. The unsaved default is not part of the cursor page, so the first page can contain one more record than `page[size]`. Later pages omit it.
+
+`meta` and `links` are included when the request sends `page[size]`, `page[after]`, or `page[before]`.
+
+#### Pagination
+
+Cursor pagination only. `page[after]` and `page[before]` cannot be used together. `page[size]` must be from 1 to 100.
+
+#### Sorting
+
+`created_at`, `-created_at` (default), `updated_at`, or `-updated_at`. Any other value uses the default order.
+
+#### Allowed For
+
+* Admins
+
+Requires the "read" OAuth scope.
+
+Returns 404 when the email AI agents feature is not available.
+
+
+<h3 id="list-email-notification-templates-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|filter|query|object|false|Limits the saved templates to those assigned to the given brands.|
+|sort|query|string|false|Sort field. Prefix with `-` for descending order.<br>Supported values are `created_at`, `-created_at`, `updated_at`, and `-updated_at`.<br>|
+|page|query|object|false|Cursor pagination parameters.<br><br>* `page[size]` — number of saved templates per page, from 1 to 100<br>* `page[after]` — cursor from a previous `meta.after_cursor`<br>* `page[before]` — cursor from a previous `meta.before_cursor`<br>|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|sort|created_at|
+|sort|-created_at|
+|sort|updated_at|
+|sort|-updated_at|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "email_notification_templates": [
+    {
+      "body": "{{ticket.latest_comment_html}}",
+      "brand_ids": [],
+      "created_at": "2026-09-03T23:25:19Z",
+      "default": true,
+      "default_body": "{{ticket.latest_comment_html}}",
+      "default_subject": "[{{ticket.account}}] Re: {{ticket.title}}",
+      "id": "0",
+      "subject": "[{{ticket.account}}] Re: {{ticket.title}}",
+      "template_name": "Default AI Agent template",
+      "updated_at": "2026-09-03T23:25:19Z",
+      "url": "https://example.zendesk.com/api/v2/email_notification_templates/0.json"
+    },
+    {
+      "body": "{{ticket.latest_comment_html}}",
+      "brand_ids": [
+        "123456"
+      ],
+      "created_at": "2026-09-03T23:25:19Z",
+      "default": false,
+      "id": "01HY1GPZVDQAQK3CKWD3MFPX7Z",
+      "subject": "Re: {{ticket.title}}",
+      "template_name": "Brand AI Agent template",
+      "updated_at": "2026-09-03T23:25:19Z",
+      "url": "https://example.zendesk.com/api/v2/email_notification_templates/01HY1GPZVDQAQK3CKWD3MFPX7Z.json"
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "description": "Pass either `page[after]` or `page[before]`, not both",
+  "error": "InvalidPaginationParameter"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "message": "You’ve reached this page because what you were looking for does not exist or there’s been an error.",
+    "title": "Not Found"
+  }
+}
+```
+
+<h3 id="list-email-notification-templates-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The email notification templates for this page|[EmailNotificationTemplatesResponse](#schemaemailnotificationtemplatesresponse)|
+|400|Bad Request|`page[after]` and `page[before]` were both sent, or `page[size]` is outside 1 to 100.<br>|[EmailNotificationTemplateRequestError](#schemaemailnotificationtemplaterequesterror)|
+|404|Not Found|The email AI agents feature is not available.<br>|[EmailNotificationTemplateNotFoundError](#schemaemailnotificationtemplatenotfounderror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: read )
+</aside>
+
+## Create Email Notification Template
+
+<a id="opIdCreateEmailNotificationTemplate"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/email_notification_templates \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "email_notification_template": {
+      "body": "{{ticket.latest_comment_html}}",
+      "brand_ids": [
+        "123456"
+      ],
+      "subject": "Re: {{ticket.title}}",
+      "template_name": "Brand AI Agent template"
+    }
+  }'
+```
+
+`POST /api/v2/email_notification_templates`
+
+Creates an email notification template.
+
+`template_name`, `subject`, and `body` are required. `brand_ids` is optional. Each id must be an active brand on the account, and a brand can belong to only one template.
+
+#### reassign_brands
+
+Optional query parameter, separate from the `email_notification_template` object. Send `reassign_brands=true` to move brands.
+
+When true, each brand in `brand_ids` that already belongs to another template is removed from that template and assigned to this one. Brands on the source template that are not in `brand_ids` stay assigned to it.
+
+When false or omitted, a brand that already belongs to another template is rejected.
+
+Missing, inactive, and deleted brands are rejected either way.
+
+An account can store 50 templates. The subject is limited to 255 characters and the body to 5000 characters.
+
+#### Allowed For
+
+* Admins
+
+Requires the "write" OAuth scope.
+
+#### Rate limit
+
+40 write requests per minute for each account. A limited request returns 429 and a `Retry-After` header.
+
+Returns 404 when the email AI agents feature is not available.
+
+
+> Body parameter
+
+```json
+{
+  "email_notification_template": {
+    "body": "{{ticket.latest_comment_html}}",
+    "brand_ids": [
+      "123456"
+    ],
+    "subject": "Re: {{ticket.title}}",
+    "template_name": "Brand AI Agent template"
+  }
+}
+```
+
+<h3 id="create-email-notification-template-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|reassign_brands|query|boolean|false|When true, brands in `brand_ids` that already belong to another template are moved onto this template.<br>When false or omitted, those brands are rejected.<br>Missing, inactive, and deleted brands are rejected either way.<br>|
+|body|body|[EmailNotificationTemplateCreateRequest](#schemaemailnotificationtemplatecreaterequest)|true|none|
+|» email_notification_template|body|object|true|none|
+|» » body|body|string|true|Email body. Maximum 5000 characters. May include Zendesk placeholders.|
+|» » brand_ids|body|[string]|false|Active brand ids to assign, as strings. Omit this property, send an empty array, or send null to leave the template unassigned.<br>Brands that already belong to another template are rejected unless the `reassign_brands` query parameter is true.<br>|
+|» » subject|body|string|true|Email subject. Maximum 255 characters. May include Zendesk placeholders.|
+|» » template_name|body|string|true|Display name of the template|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "email_notification_template": {
+    "body": "{{ticket.latest_comment_html}}",
+    "brand_ids": [
+      "123456"
+    ],
+    "created_at": "2026-09-03T23:25:19Z",
+    "default": false,
+    "id": "01HQ6Z3DE28F34XBFCYH0SRM95",
+    "subject": "Re: {{ticket.title}}",
+    "template_name": "Brand AI Agent template",
+    "updated_at": "2026-09-03T23:25:19Z",
+    "url": "https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM95.json"
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "message": "You’ve reached this page because what you were looking for does not exist or there’s been an error.",
+    "title": "Not Found"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "description": "Record validation errors",
+  "details": {
+    "brand_ids": [
+      "One or more brands are already assigned to another email notification template."
+    ]
+  },
+  "error": "RecordInvalid"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "description": "Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded",
+  "error": "TooManyRequests"
+}
+```
+
+<h3 id="create-email-notification-template-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|The template was created|[EmailNotificationTemplateResponse](#schemaemailnotificationtemplateresponse)|
+|404|Not Found|The email AI agents feature is not available.<br>|[EmailNotificationTemplateNotFoundError](#schemaemailnotificationtemplatenotfounderror)|
+|422|Unprocessable Entity|The template is invalid, a brand id does not exist or is inactive, a brand is already assigned to another template, or the account already has 50 templates.<br>|[EmailNotificationTemplateRecordInvalidError](#schemaemailnotificationtemplaterecordinvaliderror)|
+|429|Too Many Requests|The account exceeded 40 write requests in a minute|[EmailNotificationTemplateRequestError](#schemaemailnotificationtemplaterequesterror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|429|Retry-After|integer||Seconds to wait before retrying the request|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: write )
+</aside>
+
+## Show Email Notification Template
+
+<a id="opIdShowEmailNotificationTemplate"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM94 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/email_notification_templates/{email_notification_template_id}`
+
+Returns one email notification template.
+
+#### Allowed For
+
+* Admins
+
+Requires the "read" OAuth scope.
+
+A missing id returns 404 with an empty body. When the email AI agents feature is not available, the response includes an error object.
+
+
+<h3 id="show-email-notification-template-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|email_notification_template_id|path|string|true|The template id. Use `0` for the account default.<br><br>Before the default is saved, `0` returns the built-in template and the response id is `0`.<br>After it is saved, `0` still addresses that template and the response id is the saved template's id.<br>|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "email_notification_template": {
+    "body": "{{ticket.latest_comment_html}}",
+    "brand_ids": [
+      "123456"
+    ],
+    "created_at": "2026-09-03T23:25:19Z",
+    "default": false,
+    "id": "01HQ6Z3DE28F34XBFCYH0SRM95",
+    "subject": "Re: {{ticket.title}}",
+    "template_name": "Brand AI Agent template",
+    "updated_at": "2026-09-04T15:10:00Z",
+    "url": "https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM95.json"
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "message": "You’ve reached this page because what you were looking for does not exist or there’s been an error.",
+    "title": "Not Found"
+  }
+}
+```
+
+<h3 id="show-email-notification-template-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The email notification template|[EmailNotificationTemplateResponse](#schemaemailnotificationtemplateresponse)|
+|404|Not Found|The template does not exist, or the email AI agents feature is not available.<br><br>A missing id has an empty body. When the feature is not available, the response includes an error object.<br>|[EmailNotificationTemplateNotFoundError](#schemaemailnotificationtemplatenotfounderror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: read )
+</aside>
+
+## Update Email Notification Template
+
+<a id="opIdUpdateEmailNotificationTemplate"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM94 \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "email_notification_template": {
+      "body": "{{ticket.latest_comment_html}}",
+      "brand_ids": [
+        "654321"
+      ],
+      "subject": "Updated: {{ticket.title}}",
+      "template_name": "Brand AI Agent template"
+    }
+  }'
+```
+
+`PUT /api/v2/email_notification_templates/{email_notification_template_id}`
+
+Updates an email notification template. Omitted `template_name`, `subject`, and `body` values stay as they are.
+
+Omit `brand_ids` to keep the current brand assignments. Send an empty array or null to remove every brand.
+
+#### reassign_brands
+
+Optional query parameter, separate from the `email_notification_template` object. Send `reassign_brands=true` to move brands.
+
+When true, each brand in `brand_ids` that already belongs to another template is removed from that template and assigned to this one. Brands on the source template that are not in `brand_ids` stay assigned to it.
+
+When false or omitted, a brand that already belongs to another template is rejected.
+
+Missing, inactive, and deleted brands are rejected either way.
+
+Updating id `0` creates the account default when none has been saved, or updates the saved default. That request ignores `brand_ids` and `reassign_brands`. The response is the saved template, with `default` true and an id.
+
+#### Allowed For
+
+* Admins
+
+Requires the "write" OAuth scope.
+
+#### Rate limit
+
+40 write requests per minute for each account. A limited request returns 429 and a `Retry-After` header.
+
+
+> Body parameter
+
+```json
+{
+  "email_notification_template": {
+    "body": "{{ticket.latest_comment_html}}",
+    "brand_ids": [
+      "654321"
+    ],
+    "subject": "Updated: {{ticket.title}}",
+    "template_name": "Brand AI Agent template"
+  }
+}
+```
+
+<h3 id="update-email-notification-template-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|reassign_brands|query|boolean|false|When true, brands in `brand_ids` that already belong to another template are moved onto this template.<br>When false or omitted, those brands are rejected.<br>Missing, inactive, and deleted brands are rejected either way.<br>Ignored when the id is `0`.<br>|
+|email_notification_template_id|path|string|true|The template id. Use `0` for the account default.<br><br>Before the default is saved, `0` returns the built-in template and the response id is `0`.<br>After it is saved, `0` still addresses that template and the response id is the saved template's id.<br>|
+|body|body|[EmailNotificationTemplateUpdateRequest](#schemaemailnotificationtemplateupdaterequest)|true|none|
+|» email_notification_template|body|object|true|Fields to change. Omitted template_name, subject, and body values are left unchanged.<br>Updating id 0 ignores brand_ids.<br>|
+|» » body|body|string|false|Email body. Maximum 5000 characters. May include Zendesk placeholders.|
+|» » brand_ids|body|[string]|false|Active brand ids to assign, as strings. Omit this property to keep the current brands.<br>Send an empty array or null to remove every brand. Ignored when the id is 0.<br>Brands that already belong to another template are rejected unless the `reassign_brands` query parameter is true.<br>|
+|» » subject|body|string|false|Email subject. Maximum 255 characters. May include Zendesk placeholders.|
+|» » template_name|body|string|false|Display name of the template|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "email_notification_template": {
+    "body": "{{ticket.latest_comment_html}}",
+    "brand_ids": [
+      "654321"
+    ],
+    "created_at": "2026-09-03T23:25:19Z",
+    "default": false,
+    "id": "01HQ6Z3DE28F34XBFCYH0SRM95",
+    "subject": "Updated: {{ticket.title}}",
+    "template_name": "Brand AI Agent template",
+    "updated_at": "2026-09-04T15:10:00Z",
+    "url": "https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM95.json"
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "message": "You’ve reached this page because what you were looking for does not exist or there’s been an error.",
+    "title": "Not Found"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "description": "Record validation errors",
+  "details": {
+    "brand_ids": [
+      "One or more brands are already assigned to another email notification template."
+    ]
+  },
+  "error": "RecordInvalid"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "description": "Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded",
+  "error": "TooManyRequests"
+}
+```
+
+<h3 id="update-email-notification-template-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The updated email notification template|[EmailNotificationTemplateResponse](#schemaemailnotificationtemplateresponse)|
+|404|Not Found|The template does not exist, or the email AI agents feature is not available.<br><br>A missing id has an empty body. When the feature is not available, the response includes an error object.<br>|[EmailNotificationTemplateNotFoundError](#schemaemailnotificationtemplatenotfounderror)|
+|422|Unprocessable Entity|The template is invalid, a brand id does not exist or is inactive, or a brand is already assigned to another template.<br>|[EmailNotificationTemplateRecordInvalidError](#schemaemailnotificationtemplaterecordinvaliderror)|
+|429|Too Many Requests|The account exceeded 40 write requests in a minute|[EmailNotificationTemplateRequestError](#schemaemailnotificationtemplaterequesterror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|429|Retry-After|integer||Seconds to wait before retrying the request|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: write )
+</aside>
+
+## Delete Email Notification Template
+
+<a id="opIdDeleteEmailNotificationTemplate"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM94 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /api/v2/email_notification_templates/{email_notification_template_id}`
+
+Deletes an email notification template and its brand assignments.
+
+Id `0` cannot be deleted. After the default has been saved, delete that saved template with its id. The account then falls back to the built-in default.
+
+#### Allowed For
+
+* Admins
+
+Requires the "write" OAuth scope.
+
+#### Rate limit
+
+40 write requests per minute for each account. A limited request returns 429 and a `Retry-After` header.
+
+
+<h3 id="delete-email-notification-template-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|email_notification_template_id|path|string|true|The template id. Use `0` for the account default.<br><br>Before the default is saved, `0` returns the built-in template and the response id is `0`.<br>After it is saved, `0` still addresses that template and the response id is the saved template's id.<br>|
+
+> Example responses
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "message": "You’ve reached this page because what you were looking for does not exist or there’s been an error.",
+    "title": "Not Found"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "description": "The default email notification template cannot be deleted",
+  "error": "InvalidRequest"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "description": "Rate limit for Email Notification Templates write requests threshold of 40 tries per 60 seconds exceeded",
+  "error": "TooManyRequests"
+}
+```
+
+<h3 id="delete-email-notification-template-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|The template was deleted|None|
+|404|Not Found|The template does not exist, or the email AI agents feature is not available.<br><br>A missing id has an empty body. When the feature is not available, the response includes an error object.<br>|[EmailNotificationTemplateNotFoundError](#schemaemailnotificationtemplatenotfounderror)|
+|422|Unprocessable Entity|Id `0`, the default template, cannot be deleted|[EmailNotificationTemplateRequestError](#schemaemailnotificationtemplaterequesterror)|
+|429|Too Many Requests|The account exceeded 40 write requests in a minute|[EmailNotificationTemplateRequestError](#schemaemailnotificationtemplaterequesterror)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|429|Retry-After|integer||Seconds to wait before retrying the request|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: write )
+</aside>
+
+## Show Many Email Notification Templates
+
+<a id="opIdShowManyEmailNotificationTemplates"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/email_notification_templates/show_many \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/email_notification_templates/show_many`
+
+Returns saved email notification templates by id or by brand id.
+
+Send `ids` or `brand_ids`. When both are present, `ids` is used. This endpoint does not add the unsaved default template.
+
+#### Pagination
+
+Cursor pagination only. `page[after]` and `page[before]` cannot be used together. `page[size]` must be from 1 to 100. Saved templates are ordered by `created_at` descending unless `sort` says otherwise.
+
+`meta` and `links` are included when the request sends `page[size]`, `page[after]`, or `page[before]`.
+
+#### Allowed For
+
+* Admins
+
+Requires the "read" OAuth scope.
+
+Returns 404 when the email AI agents feature is not available.
+
+
+<h3 id="show-many-email-notification-templates-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|ids|query|string|false|Comma-separated template ids. Required when `brand_ids` is omitted. Takes precedence when both are sent.|
+|brand_ids|query|string|false|Comma-separated brand ids. Required when `ids` is omitted.|
+|sort|query|string|false|Sort field. Prefix with `-` for descending order.<br>Supported values are `created_at`, `-created_at`, `updated_at`, and `-updated_at`.<br>|
+|page|query|object|false|Cursor pagination parameters.<br><br>* `page[size]` — number of templates per page, from 1 to 100<br>* `page[after]` — cursor from a previous `meta.after_cursor`<br>* `page[before]` — cursor from a previous `meta.before_cursor`<br>|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|sort|created_at|
+|sort|-created_at|
+|sort|updated_at|
+|sort|-updated_at|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "email_notification_templates": [
+    {
+      "body": "{{ticket.latest_comment_html}}",
+      "brand_ids": [
+        "123456"
+      ],
+      "created_at": "2026-09-03T23:25:19Z",
+      "default": false,
+      "id": "01HQ6Z3DE28F34XBFCYH0SRM95",
+      "subject": "Re: {{ticket.title}}",
+      "template_name": "Brand AI Agent template",
+      "updated_at": "2026-09-03T23:25:19Z",
+      "url": "https://example.zendesk.com/api/v2/email_notification_templates/01HQ6Z3DE28F34XBFCYH0SRM95.json"
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "description": "Pass either `page[after]` or `page[before]`, not both",
+  "error": "InvalidPaginationParameter"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "message": "You’ve reached this page because what you were looking for does not exist or there’s been an error.",
+    "title": "Not Found"
+  }
+}
+```
+
+<h3 id="show-many-email-notification-templates-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The requested email notification templates|[EmailNotificationTemplatesResponse](#schemaemailnotificationtemplatesresponse)|
+|400|Bad Request|`ids` and `brand_ids` were both omitted, `page[after]` and `page[before]` were both sent, or `page[size]` is outside 1 to 100.<br>|[EmailNotificationTemplateRequestError](#schemaemailnotificationtemplaterequesterror)|
+|404|Not Found|The email AI agents feature is not available.<br>|[EmailNotificationTemplateNotFoundError](#schemaemailnotificationtemplatenotfounderror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: read )
+</aside>
+
 <h1 id="support-api-lookup-relationships">Lookup Relationships</h1>
 
 ## Get sources by target
@@ -9788,6 +10519,182 @@ To perform this operation, you must be authenticated by means of one of the foll
 basicAuth
 </aside>
 
+<h1 id="support-api-time-zones">Time Zones</h1>
+
+## List Time Zones
+
+<a id="opIdListTimeZones"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/time_zones.json \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/time_zones.json`
+
+Lists all time zones known to Zendesk, along with their *current* UTC
+offset in minutes. For *full* offset information, including historical
+and future daylight-savings transitions, use
+[Show Time Zone](#show-time-zone).
+
+The list is sorted by current UTC offset, then by name. The full list is
+always returned in a single response; `next_page` and `previous_page`
+are always null, and `count` reflects the total number of time zones.
+
+This endpoint does not require authentication and can be called anonymously.
+If a request does supply an OAuth bearer token, the token must carry the
+`account_settings:read` or `read` scope.
+
+#### Allowed For
+
+* Anyone
+
+<h3 id="list-time-zones-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|moment|query|boolean|false|When true, each time zone object includes a `moment_packed` string that encodes time zone abbreviations, UTC offsets, and transition times.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "count": 152,
+  "next_page": null,
+  "previous_page": null,
+  "time_zones": [
+    {
+      "formatted_offset": "GMT-12:00",
+      "iana_name": "Etc/GMT+12",
+      "name": "International Date Line West",
+      "offset": -720,
+      "translated_name": "International Date Line West",
+      "url": "https://company.zendesk.com/api/v2/time_zones/International%20Date%20Line%20West.json"
+    },
+    {
+      "formatted_offset": "GMT+01:00",
+      "iana_name": "Europe/Copenhagen",
+      "name": "Copenhagen",
+      "offset": 60,
+      "translated_name": "Copenhagen",
+      "url": "https://company.zendesk.com/api/v2/time_zones/Copenhagen.json"
+    }
+  ]
+}
+```
+
+<h3 id="list-time-zones-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Success response|Inline|
+
+<h3 id="list-time-zones-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|count|integer|false|none|the total record count|
+|next_page|string(uri) \| null|false|none|the URL of the next page|
+|previous_page|string(uri) \| null|false|none|the URL of the previous page|
+|time_zones|[[TimeZoneObject](#schematimezoneobject)]|false|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: account_settings:read read )
+</aside>
+
+## Show Time Zone
+
+<a id="opIdShowTimeZone"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/time_zones/America%2FNew_York.json \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/time_zones/{time_zone}.json`
+
+Shows detailed information for a single time zone, including its
+current UTC offset.
+
+This endpoint does not require authentication and can be called anonymously.
+If a request does supply an OAuth bearer token, the token must carry the
+`account_settings:read` or `read` scope.
+
+#### Allowed For
+
+* Anyone
+
+<h3 id="show-time-zone-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|moment|query|boolean|false|When true, the `time_zone` object includes a `moment_packed` string that encodes time zone abbreviations, UTC offsets, and transition times.|
+|time_zone|path|string|true|Identifies the time zone to show. Accepts either:<br><br>* An IANA Time Zone Database identifier, such as "America/New_York".<br>* An ActiveSupport (Rails) short time zone name, such as "Eastern Time (US & Canada)".<br><br>IANA identifiers contain a forward slash. Per RFC 3986 this must be<br>percent-encoded as "%2F" (such as "America%2FNew_York"), but the API also<br>accepts a literal, unencoded slash in the path for compatibility with<br>clients that do not encode it.<br><br>Returns a 404 if the value does not match a known time zone.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "time_zone": {
+    "formatted_offset": "GMT-05:00",
+    "iana_name": "America/New_York",
+    "name": "Eastern Time (US & Canada)",
+    "offset": -300,
+    "translated_name": "Eastern Time (US & Canada)",
+    "url": "https://company.zendesk.com/api/v2/time_zones/Eastern%20Time%20%28US%20%26%20Canada%29.json"
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "description": "Not found",
+  "error": "RecordNotFound"
+}
+```
+
+<h3 id="show-time-zone-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Success response|Inline|
+|404|Not Found|No time zone matches the requested identifier. This is the generic<br>API error shape used across the API for a not-found record: `error`<br>is the exception class name as a string, and `description` is a<br>short human-readable message (not an object with `title`/`message`).|Inline|
+
+<h3 id="show-time-zone-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|time_zone|[TimeZoneObject](#schematimezoneobject)|false|none|none|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|description|string|false|none|A short, human-readable description of the error|
+|error|string|false|none|The name of the error that occurred|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: account_settings:read read )
+</aside>
+
 <h1 id="support-api-x-channel">X Channel</h1>
 
 ## List Monitored X Handles
@@ -10754,7 +11661,7 @@ organization names.
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|[CreateOrganizationRequest](#schemacreateorganizationrequest)|true|none|
-|» organization|body|[OrganizationObject](#schemaorganizationobject)|true|none|
+|» organization|body|[OrganizationCreateInput](#schemaorganizationcreateinput)|true|Organization attributes to create. Modeled on the parameters the create endpoints accept; response-only attributes such as `url`, `created_at`, `updated_at`, and `children_count` are not part of the request body. Every property other than `name` is optional.|
 
 > Example responses
 
@@ -11259,6 +12166,11 @@ See [Using Offset Pagination](/api-reference/introduction/pagination/#using-offs
 |name|query|string|true|A substring of an organization to search for|
 |field_id|query|string|false|The id of a lookup relationship field.  The type of field is determined<br>by the `source` param<br>|
 |source|query|string|false|If a `field_id` is provided, this specifies the type of the field.<br>For example, if the field is on a "zen:user", it references a field on a user<br>|
+|filter[dynamic_values]|query|object|false|Provided values to be used with [dynamic filters](/api-reference/ticketing/lookup_relationships/lookup_relationships/#using-dynamic-filters).<br>For use with `field_id` and `source`.<br>|
+|requester_id|query|integer(int64)|false|The id of the ticket requester. Used to resolve the requester in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|assignee_id|query|integer(int64)|false|The id of the selected ticket assignee. Used to resolve the assignee in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|organization_id|query|integer(int64)|false|The id of the organization the requester belongs to. Used to resolve the organization in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|ticket_id|query|string|false|The id of the ticket being edited. For a ticket that is not yet saved, the id of the new ticket form.<br>Used to resolve ticket values in dynamic filters. For use with `field_id` and `source`.<br>|
 |include_boundary_indicators|query|boolean|false|When true, includes `has_more` indicator in the cursor pagination response meta.<br><br>Only valid with cursor pagination (page[size], page[after], page[before]).<br>|
 |include_item_cursors|query|boolean|false|When true, includes cursor values for each item in the cursor pagination response.<br><br>Only valid with cursor pagination (page[size], page[after], page[before]).<br>|
 
@@ -11434,8 +12346,19 @@ oauth2 ( Scopes: organizations:read )
 ```bash
 curl https://example.zendesk.com/api/v2/organizations/create_many \
   -X POST \
+  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "organizations": [
+      {
+        "name": "Org1"
+      },
+      {
+        "name": "Org2"
+      }
+    ]
+  }'
 ```
 
 `POST /api/v2/organizations/create_many`
@@ -11450,6 +12373,28 @@ This endpoint returns a `job_status` [JSON object](/api-reference/ticketing/tick
 
 * Agents, with restrictions applying on certain actions
 
+
+> Body parameter
+
+```json
+{
+  "organizations": [
+    {
+      "name": "Org1"
+    },
+    {
+      "name": "Org2"
+    }
+  ]
+}
+```
+
+<h3 id="create-many-organizations-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[CreateManyOrganizationsRequest](#schemacreatemanyorganizationsrequest)|true|none|
+|» organizations|body|[[OrganizationCreateInput](#schemaorganizationcreateinput)]|true|The organizations to create. Each item is an organization input object with the same writable attributes as creating a single organization. The `name` property is the only required property for each item.|
 
 > Example responses
 
@@ -31715,6 +32660,1110 @@ To perform this operation, you must be authenticated by means of one of the foll
 oauth2 ( Scopes: brands:read )
 </aside>
 
+## List Brand User Migration Users
+
+<a id="opIdListBrandUserMigrationUsers"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/brands/{brand_id}/user_migrations/{migration_id}/users`
+
+Lists users for an `in_progress` migration, ordered by user ID. The default
+`not_started` filter lists active end users in the source scope without an
+attempt for this migration. Attempted statuses include users that have since
+moved scope or become inactive. Users ignored for no brand interaction are
+not listed, including with `status=all`.
+
+For account-to-brand migrations, the initial list uses recorded brand
+interactions, without confirming them in Search. A migration attempt confirms
+interaction; users without it are recorded as ignored and drop off the list.
+Brand-to-account migrations list source users assigned to the brand.
+
+Each entry has `user_id` and `status`. Attempted entries also include
+`migration_id`, and `migration_action` when recorded. Failed entries include
+`status_info`, as do conflicted entries when a reason was recorded; conflicted
+entries also include `matching_users`.
+
+#### Pagination
+
+* Cursor pagination only; default and maximum page size is 100.
+* Use `page[size]`, and either `page[after]` or `page[before]`, not both cursors.
+
+#### Allowed For
+
+* Admins
+
+#### Availability
+
+Requires multibrand and brand user migration enabled for the account. Onboarding into an inactive brand is not allowed;
+offboarding from one is allowed.
+
+
+<h3 id="list-brand-user-migration-users-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page|query|object|false|Cursor-based pagination parameters (JSON:API style).<br><br>Supports nested parameters:<br>- `page[size]` - Number of records per page (default varies by endpoint, typically 100)<br>- `page[after]` - Cursor token to fetch records after this position<br>- `page[before]` - Cursor token to fetch records before this position<br><br>Example: `?page[size]=50&page[after]=eyJvIjoiaWQiLCJ2IjoiYVFFPSJ9`<br>|
+|status|query|string|false|User migration status to list; all includes every listed status, not ignored users|
+|brand_id|path|integer(int64)|true|The ID of the brand|
+|migration_id|path|string|true|ULID of the parent brand user migration|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|status|not_started|
+|status|in_progress|
+|status|failed|
+|status|conflicted|
+|status|completed|
+|status|all|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "links": {
+    "next": "https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users?status=all&page%5Bsize%5D=100&page%5Bafter%5D=example-after-cursor",
+    "prev": "https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users?status=all&page%5Bsize%5D=100&page%5Bbefore%5D=example-before-cursor"
+  },
+  "meta": {
+    "after_cursor": "example-after-cursor",
+    "before_cursor": "example-before-cursor",
+    "has_more": false
+  },
+  "remaining_users": [
+    {
+      "status": "not_started",
+      "user_id": 101
+    },
+    {
+      "matching_users": [
+        {
+          "id": 201
+        },
+        {
+          "id": 202
+        }
+      ],
+      "migration_id": "01J8X4Q3Z9K7M2N5P8R6T0V1WY",
+      "status": "conflicted",
+      "status_info": "multiple_target_matches",
+      "user_id": 102
+    }
+  ]
+}
+```
+
+> 422 Response
+
+```json
+{
+  "error": {
+    "message": "The migration is not active or the migration ID is invalid.",
+    "title": "Inactive migration"
+  }
+}
+```
+
+<h3 id="list-brand-user-migration-users-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Cursor-paginated user migration entries|[BrandUserMigrationUsersResponse](#schemabrandusermigrationusersresponse)|
+|422|Unprocessable Entity|Migration is not in_progress, or onboarding targets an inactive brand|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: users:read ), oauth2 ( Scopes: read )
+</aside>
+
+## Show Brand User Migration User
+
+<a id="opIdShowBrandUserMigrationUser"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/35436 \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/{user_id}`
+
+Returns where one user stands in the migration. Read-only; no records are
+changed.
+
+| status             | Meaning
+| ------------------ | -------
+| `not_started`      | An active end user in the source scope, with no attempt yet, while the migration is `in_progress`
+| `in_progress`      | An attempt is running
+| `completed`        | Migrated
+| `failed`           | The attempt failed; retryable while the source user is active
+| `conflicted`       | No single target-scope match could be chosen
+| `ignored`          | The attempt found nothing to migrate
+| `not_in_migration` | No attempt, and not a user the migration will attempt
+
+`migration_action` is present for `in_progress`, `completed`, and `failed`.
+`migrated_user` (its `id` only) is present for `completed`. `status_info` is
+present for `failed`, and for `conflicted` and `ignored` when a reason was
+recorded; `matching_users` is present for `conflicted`.
+
+Attempted users are read from the migration's own records, so a user that
+has since moved scope, been deactivated, or been merged away still answers;
+a merged user reports `completed` with the winner as `migrated_user`.
+
+#### Allowed For
+
+* Admins
+
+#### Availability
+
+Requires multibrand and brand user migration enabled for the account.
+Unlike the preview and migrate endpoints, this answers for a migration that
+is no longer `in_progress`, and for an inactive brand.
+
+
+<h3 id="show-brand-user-migration-user-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|brand_id|path|integer(int64)|true|The ID of the brand|
+|migration_id|path|string|true|ULID of the parent brand user migration|
+|user_id|path|integer(int64)|true|The id of the user|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "user_migration": {
+    "migrated_user": {
+      "id": 201
+    },
+    "migration_action": "merge",
+    "status": "completed",
+    "user_id": 101
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "description": "Not found",
+  "error": "RecordNotFound"
+}
+```
+
+<h3 id="show-brand-user-migration-user-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The user's status in the migration|[BrandUserMigrationUserStatusResponse](#schemabrandusermigrationuserstatusresponse)|
+|404|Not Found|The brand, migration, or user was not found in the account|Inline|
+
+<h3 id="show-brand-user-migration-user-responseschema">Response Schema</h3>
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|description|string|false|none|none|
+|error|string|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: users:read ), oauth2 ( Scopes: read )
+</aside>
+
+## Preview Brand User Migration
+
+<a id="opIdPreviewBrandUserMigration"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/35436/migrate \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/{user_id}/migrate`
+
+Returns a read-only preview of the migration action for the source user.
+No request body is required and no records are changed. The decision is
+`ignore`, `update`, `clone`, `merge`, `move_references`, or `conflict`.
+Ignore and conflict decisions are successful previews, not HTTP errors.
+Execution may differ if the underlying data changes after the preview.
+`source_user` uses the standard [User JSON format](/api-reference/ticketing/users/users/#json-format).
+Response examples below show selected user fields, not the complete user object.
+
+#### Allowed For
+
+* Admins
+
+#### Availability
+
+Requires multibrand, brand user migration enabled, and an `in_progress`
+migration. Onboarding into an inactive brand is not allowed;
+offboarding from one is allowed.
+
+
+<h3 id="preview-brand-user-migration-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|brand_id|path|integer(int64)|true|The ID of the brand|
+|migration_id|path|string|true|ULID of the parent brand user migration|
+|user_id|path|integer(int64)|true|The id of the user|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "user_migration": {
+    "action": "update",
+    "description": "Migrating this user will update their record to the target scope.",
+    "reason": "No matching user was found in the target scope.",
+    "source_user": {
+      "created_at": "2026-11-01T10:00:00Z",
+      "default_group_id": null,
+      "email": null,
+      "id": 101,
+      "last_login_at": null,
+      "name": "Alex Example",
+      "organization_id": null,
+      "phone": "+12025550101",
+      "photo": null,
+      "role": "end-user",
+      "signature": null,
+      "updated_at": "2026-11-19T10:00:00Z"
+    }
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "error": {
+    "message": "The migration is not active or the migration ID is invalid.",
+    "title": "Inactive migration"
+  }
+}
+```
+
+> 503 Response
+
+```json
+{
+  "error": {
+    "message": "The user's interactions could not be checked because a service is temporarily unavailable. Try again in a moment.",
+    "title": "User interactions unavailable"
+  }
+}
+```
+
+<h3 id="preview-brand-user-migration-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Read-only migration decision|[BrandUserMigrationPreviewResponse](#schemabrandusermigrationpreviewresponse)|
+|422|Unprocessable Entity|Migration is not in_progress, or onboarding targets an inactive brand|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|503|Service Unavailable|User interactions could not be checked because a service is temporarily unavailable. Retry the request in a moment.|Inline|
+
+<h3 id="preview-brand-user-migration-responseschema">Response Schema</h3>
+
+Status Code **503**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|object|true|none|none|
+|» message|string|true|none|none|
+|» title|string|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: users:read ), oauth2 ( Scopes: read )
+</aside>
+
+## Migrate Brand User
+
+<a id="opIdMigrateBrandUser"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/35436/migrate \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/{user_id}/migrate`
+
+Migrates the source user using the server-selected action. No request body
+is required. An `update` runs synchronously and returns a completed per-user
+migration with `migrated_user`. A `clone`, `merge`, or `move_references` runs
+asynchronously and returns `job_status` instead of `migrated_user`, normally
+with an `in_progress` row. The row is reloaded after enqueue, so a fast worker
+can already have advanced its status or changed its action before the response.
+Provisional brand-run heavy decisions are durably finalized when work starts;
+retries execute the saved final outcome. A final ignore/conflict, or a failed
+reselected Update, can leave a null recorded action. Use the completed job
+result for the final outcome, not the submission snapshot.
+`source_user` and, when returned, `migrated_user` use the standard
+[User JSON format](/api-reference/ticketing/users/users/#json-format).
+Response examples below show selected user fields, not complete user objects.
+
+Poll `GET /api/v2/job_statuses/{id}` using the job ID or URL. The completed
+job's `results` is a single object, not an array. It has source user `id`,
+`success`, `status`, and optional `action`, `brand_user_migration_id`,
+`migrated_user_id`, or `error` containing a stable `code`.
+
+A completed attempt is immutable and returned as-is on retry while the source
+user is still active. A merged, now inactive source user returns 404.
+Conflicted, failed, and no-brand-interaction ignored outcomes are persisted
+and may be retried using the same attempt while the source user is active.
+In-flight attempts return 409. Ignore and conflict decisions return 422 with
+the preview response shape. Other rejections return an error response.
+
+#### Allowed For
+
+* Admins
+
+#### Availability
+
+Requires multibrand, brand user migration enabled, and an `in_progress`
+migration. Onboarding into an inactive brand is not allowed;
+offboarding from one is allowed.
+
+
+<h3 id="migrate-brand-user-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|brand_id|path|integer(int64)|true|The ID of the brand|
+|migration_id|path|string|true|ULID of the parent brand user migration|
+|user_id|path|integer(int64)|true|The id of the user|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "brand_user_migration": {
+    "id": "01J8X4Q3Z9K7M2N5P8R6T0V1WZ",
+    "migrated_user": {
+      "email": "alex@example.com",
+      "id": 101,
+      "name": "Alex Example",
+      "role": "end-user"
+    },
+    "migration_action": "update",
+    "migration_id": "01J8X4Q3Z9K7M2N5P8R6T0V1WY",
+    "source_user": {
+      "email": "alex@example.com",
+      "id": 101,
+      "name": "Alex Example",
+      "role": "end-user"
+    },
+    "status": "completed"
+  }
+}
+```
+
+> 409 Response
+
+```json
+{
+  "error": {
+    "message": "A migration for this user is already in progress. Try again later.",
+    "title": "Migration in progress"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "description": "Record validation errors",
+  "details": {
+    "base": [
+      {
+        "description": "The user could not be updated"
+      }
+    ]
+  },
+  "error": "RecordInvalid"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "current_job_ids": [
+    "V3-existing-example"
+  ],
+  "description": "Too many UserMigratorJob jobs are currently queued or running. Try again later.",
+  "error": "TooManyJobs"
+}
+```
+
+> 503 Response
+
+```json
+{
+  "error": {
+    "message": "The user's interactions could not be checked because a service is temporarily unavailable. Try again in a moment.",
+    "title": "User interactions unavailable"
+  }
+}
+```
+
+<h3 id="migrate-brand-user-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Completed synchronous attempt or asynchronous acceptance with a current row snapshot|[BrandUserMigrationResultResponse](#schemabrandusermigrationresultresponse)|
+|409|Conflict|Another migration attempt for this user is in progress|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|422|Unprocessable Entity|Ignore or conflict decision (returns the preview response shape), rejected<br>action, migration not in_progress, or onboarding into an inactive brand.<br>Validation failures can also return `error: RecordInvalid`, with<br>`description` and `details` fields. A failure response does not include<br>the brand_user_migration resource.<br>|Inline|
+|429|Too Many Requests|Too many user migration jobs are queued or running for the account|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|503|Service Unavailable|User interactions could not be checked because a service is temporarily unavailable. Retry the request in a moment.|Inline|
+
+<h3 id="migrate-brand-user-responseschema">Response Schema</h3>
+
+Status Code **422**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[BrandUserMigrationPreviewResponse](#schemabrandusermigrationpreviewresponse)|false|none|none|
+|*anyOf*|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|false|none|Error shape depends on the handler, not just the HTTP status. Missing<br>credentials, regular access denial, StrongerParameters failures, and migration<br>preconditions use a nested error with title and message. V2 RecordNotFound<br>uses flat error: RecordNotFound and description: Not found. OAuth scope denial<br>also uses a flat error: Forbidden and a description listing required scopes.<br>Record validation, pagination, and job-enqueue failures can use a flat error<br>and description. Feature-disabled validation and ad-hoc endpoints can return<br>an empty 404. Merge's dedicated 422 can instead contain only an error string.<br>|
+
+Status Code **503**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|object|true|none|none|
+|» message|string|true|none|none|
+|» title|string|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+|429|Retry-After|integer||Seconds to wait before retrying|
+|429|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: users:write ), oauth2 ( Scopes: write )
+</aside>
+
+## List Migration Inconsistencies
+
+<a id="opIdListBrandUserMigrationInconsistencies"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/inconsistent \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/inconsistent`
+
+Returns persisted migration validation findings, ordered by finding ID.
+A reference is a ticket requester, ticket collaborator, or identity.
+`reference_id` is the ticket API ID or identity ID, respectively.
+
+User and identity separation scopes are stored with each finding. Ticket
+brand separation reflects the current brand setting and may be null if the
+brand cannot be resolved. Ticket references include a nullable stored
+`suggested_user_id`; identity references instead include `reference_scope`
+and a nullable public `identity_type`.
+
+This endpoint does not start validation or require an `in_progress` migration.
+Results may be partial while detection runs or capped by the detector. An
+empty page does not prove validation succeeded. Restart pagination after
+requesting validation again. The same reference ID can occur in multiple
+findings.
+
+#### Pagination
+
+* Cursor pagination only; default and maximum page size is 100.
+* Use `page[size]`, and either `page[after]` or `page[before]`, not both cursors.
+
+#### Allowed For
+
+* Admins
+
+#### Availability
+
+Requires multibrand and brand user migration enabled for the account. Stored findings remain readable for reconciling,
+completed, and aborted migrations.
+
+
+<h3 id="list-migration-inconsistencies-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|page|query|object|false|Cursor-based pagination parameters (JSON:API style).<br><br>Supports nested parameters:<br>- `page[size]` - Number of records per page (default varies by endpoint, typically 100)<br>- `page[after]` - Cursor token to fetch records after this position<br>- `page[before]` - Cursor token to fetch records before this position<br><br>Example: `?page[size]=50&page[after]=eyJvIjoiaWQiLCJ2IjoiYVFFPSJ9`<br>|
+|brand_id|path|integer(int64)|true|The ID of the brand|
+|migration_id|path|string|true|ULID of the parent brand user migration|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "inconsistencies": [
+    {
+      "reference_brand_id": 360002783572,
+      "reference_brand_user_separation": "brand",
+      "reference_id": 42,
+      "reference_type": "ticket_requester",
+      "suggested_user_id": null,
+      "user_id": 101,
+      "user_separation": {
+        "scope": "account"
+      }
+    },
+    {
+      "identity_type": "email",
+      "reference_id": 301,
+      "reference_scope": {
+        "scope": "account"
+      },
+      "reference_type": "identity",
+      "user_id": 102,
+      "user_separation": {
+        "brand_id": 360002783572,
+        "scope": "brand"
+      }
+    }
+  ],
+  "links": {
+    "next": "https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/inconsistent?page%5Bsize%5D=100&page%5Bafter%5D=example-after-cursor",
+    "prev": "https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/inconsistent?page%5Bsize%5D=100&page%5Bbefore%5D=example-before-cursor"
+  },
+  "meta": {
+    "after_cursor": "example-after-cursor",
+    "before_cursor": "example-before-cursor",
+    "has_more": false
+  }
+}
+```
+
+<h3 id="list-migration-inconsistencies-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Cursor-paginated persisted findings|[BrandUserMigrationInconsistenciesResponse](#schemabrandusermigrationinconsistenciesresponse)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: users:read ), oauth2 ( Scopes: read )
+</aside>
+
+## Migrate Many Brand Users
+
+<a id="opIdMigrateManyBrandUsers"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/migrate_many \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "user_ids": [
+      101,
+      102
+    ]
+  }'
+```
+
+`POST /api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/migrate_many`
+
+Enqueues migration for 1 to 100 source user IDs and returns a job status.
+The batch waits for any per-user background jobs before recording final
+outcomes. Poll `GET /api/v2/job_statuses/{id}` using the returned ID or URL.
+An accepted batch does not mean every user migrated successfully.
+
+Each entry in the completed job's `results` array has source user `id`,
+`success`, and `status`: `completed`, `conflicted`, `ignored`,
+`already_in_flight`, or `failed`. Entries may also have `action`,
+`brand_user_migration_id`, and `migrated_user_id` when available. Unsuccessful
+entries have an `error` object containing a stable `code`.
+
+Example completed polling response (excerpt, not the initial submission
+response; other job-status fields are omitted). A completed job can contain
+an unsuccessful migration outcome:
+
+```json
+{
+  "job_status": {
+    "status": "completed",
+    "results": [
+      {
+        "id": 102,
+        "success": false,
+        "status": "already_in_flight",
+        "error": { "code": "migration_already_in_progress" }
+      }
+    ]
+  }
+}
+```
+
+The response uses the standard Job Status API. OAuth polling requires a
+token with the global `read` scope in addition to the scope needed to submit
+this request.
+
+#### Allowed For
+
+* Admins
+
+#### Availability
+
+Requires multibrand, brand user migration enabled, and an `in_progress` migration. Onboarding into an inactive brand is not allowed;
+offboarding from one is allowed. Returns 403 when bulk migration is disabled.
+
+
+> Body parameter
+
+```json
+{
+  "user_ids": [
+    101,
+    102
+  ]
+}
+```
+
+<h3 id="migrate-many-brand-users-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|brand_id|path|integer(int64)|true|The ID of the brand|
+|migration_id|path|string|true|ULID of the parent brand user migration|
+|body|body|[BrandUserMigrationBatchRequest](#schemabrandusermigrationbatchrequest)|true|none|
+|» user_ids|body|[integer(int64) \| string]|true|One to 100 source user IDs, as integers or numeric strings. After numeric<br>conversion, each ID must be between 0 and 9223372036854775807 and unique<br>within the request. For example, [1, "01"] contains duplicate IDs and returns<br>422. Missing, empty, malformed, or oversized lists return 400.<br>|
+|» » *oneOf*|body|integer(int64)|false|none|
+|» » *oneOf*|body|string|false|Numeric string; the same integer bounds are enforced after coercion|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "job_status": {
+    "id": "V3-batch-example",
+    "job_type": "Bulk Brand User Migration",
+    "message": null,
+    "progress": null,
+    "results": null,
+    "status": "queued",
+    "total": 2,
+    "url": "https://example.zendesk.com/api/v2/job_statuses/V3-batch-example.json"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "error": {
+    "message": "The migration is not active or the migration ID is invalid.",
+    "title": "Inactive migration"
+  }
+}
+```
+
+> 429 Response
+
+```json
+{
+  "current_job_ids": [
+    "V3-existing-example"
+  ],
+  "description": "Too many BrandUserMigrationBatchJobV3 jobs are currently queued or running. Try again later.",
+  "error": "TooManyJobs"
+}
+```
+
+<h3 id="migrate-many-brand-users-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Migration job queued; poll its URL for per-user outcomes|[UserMigrationJobStatusResponse](#schemausermigrationjobstatusresponse)|
+|422|Unprocessable Entity|Duplicate coerced user IDs, migration not in_progress, or onboarding into an inactive brand; nothing is enqueued|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|429|Too Many Requests|Too many jobs are queued or running for the account|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+|429|Retry-After|integer||Seconds to wait before retrying|
+|429|Zendesk-RateLimit-Inflight-Jobs|string||Present when admission-limit metadata is available|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: users:write ), oauth2 ( Scopes: write )
+</aside>
+
+## Preview Many Brand User Migrations
+
+<a id="opIdPreviewManyBrandUserMigrations"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/users/preview_many \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "user_ids": [
+      101,
+      102
+    ]
+  }'
+```
+
+`POST /api/v2/brands/{brand_id}/user_migrations/{migration_id}/users/preview_many`
+
+Enqueues read-only migration previews for 1 to 100 source user IDs. No users
+or migration attempt records are changed. Poll `GET /api/v2/job_statuses/{id}`
+using the returned ID or URL. Results reflect data when each item is processed.
+Unlike the single-user preview endpoint, a missing or foreign-account user
+produces a successful `ignore` preview with a placeholder source user
+containing the requested ID, without exposing another account's user data.
+Source users use the standard [User JSON format](/api-reference/ticketing/users/users/#json-format);
+the polling example below shows selected fields, not complete user objects.
+
+Each entry in the completed job's `results` array has source user `id` and
+`success`. Successful entries have `user_migration`, with the same payload as
+Preview Brand User Migration. Ignore and conflict are successful preview
+decisions. Processing failures instead have `error` containing a stable
+`code`. A serialized per-user result larger than 100 KiB returns
+`success: false` and error code `preview_result_too_large`, rather than a
+partial preview.
+
+Example completed polling response (excerpt, not the initial submission
+response; other job-status and User fields are omitted). An ignore decision is a
+successful preview, while a processing failure is not:
+
+```json
+{
+  "job_status": {
+    "status": "completed",
+    "results": [
+      {
+        "id": 101,
+        "success": true,
+        "user_migration": {
+          "action": "ignore",
+          "description": "Migrating this user will have no effect.",
+          "reason": "The user has not interacted with the target brand.",
+          "source_user": { "id": 101, "name": "Alex Example", "email": "alex@example.com" }
+        }
+      },
+      { "id": 102, "success": false, "error": { "code": "preview_result_too_large" } }
+    ]
+  }
+}
+```
+
+OAuth requires the global `read` scope for both submission and polling;
+`users:read` alone is not sufficient. Account agents can retrieve job statuses
+and preview results through the standard job status API, even though only
+admins can submit this request.
+
+#### Allowed For
+
+* Admins
+
+#### Availability
+
+Requires multibrand, brand user migration enabled, and an `in_progress` migration. Onboarding into an inactive brand is not allowed;
+offboarding from one is allowed. Returns 403 when bulk preview is disabled.
+
+
+> Body parameter
+
+```json
+{
+  "user_ids": [
+    101,
+    102
+  ]
+}
+```
+
+<h3 id="preview-many-brand-user-migrations-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|brand_id|path|integer(int64)|true|The ID of the brand|
+|migration_id|path|string|true|ULID of the parent brand user migration|
+|body|body|[BrandUserMigrationBatchRequest](#schemabrandusermigrationbatchrequest)|true|none|
+|» user_ids|body|[integer(int64) \| string]|true|One to 100 source user IDs, as integers or numeric strings. After numeric<br>conversion, each ID must be between 0 and 9223372036854775807 and unique<br>within the request. For example, [1, "01"] contains duplicate IDs and returns<br>422. Missing, empty, malformed, or oversized lists return 400.<br>|
+|» » *oneOf*|body|integer(int64)|false|none|
+|» » *oneOf*|body|string|false|Numeric string; the same integer bounds are enforced after coercion|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "job_status": {
+    "id": "V3-preview-example",
+    "job_type": "Bulk Brand User Migration Preview",
+    "message": null,
+    "progress": null,
+    "results": null,
+    "status": "queued",
+    "total": 2,
+    "url": "https://example.zendesk.com/api/v2/job_statuses/V3-preview-example.json"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "error": {
+    "message": "The migration is not active or the migration ID is invalid.",
+    "title": "Inactive migration"
+  }
+}
+```
+
+> 429 Response
+
+```json
+{
+  "current_job_ids": [
+    "V3-existing-example"
+  ],
+  "description": "Too many BrandUserMigrationPreviewJobV3 jobs are currently queued or running. Try again later.",
+  "error": "TooManyJobs"
+}
+```
+
+<h3 id="preview-many-brand-user-migrations-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Preview job queued; poll its URL for per-user results|[UserMigrationJobStatusResponse](#schemausermigrationjobstatusresponse)|
+|422|Unprocessable Entity|Duplicate coerced user IDs, migration not in_progress, or onboarding into an inactive brand; nothing is enqueued|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|429|Too Many Requests|Too many preview jobs are queued or running for the account|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+|429|Retry-After|integer||Seconds to wait before retrying|
+|429|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: read )
+</aside>
+
+## Validate Brand User Migration
+
+<a id="opIdValidateBrandUserMigration"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/brands/360002783572/user_migrations/01J8X4Q3Z9K7M2N5P8R6T0V1WY/validations \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /api/v2/brands/{brand_id}/user_migrations/{migration_id}/validations`
+
+Enqueues user validation for an `in_progress` migration or user references
+validation for a `reconciling` migration. Submission itself does not change
+the migration status, but the background jobs can advance it.
+No request body is required. Poll `GET /api/v2/job_statuses/{id}` using the
+returned job ID or URL.
+
+Successful user validation moves the migration to `reconciling` and attempts
+to queue reference validation. If `results.next_job_id` is non-null, poll
+that job too. Scheduling can fail even after user validation succeeds: if
+no reference-validation job is queued or running, retry this endpoint while
+the migration is `reconciling`.
+
+Results contain the parent migration `id`, `success`, `status`, and nullable
+`next_job_id`. User validation reports `users_migrations_complete`,
+`users_migrations_incomplete`, or `invalid_migration_status`. Reference
+validation reports `inconsistencies_detected`, `no_inconsistencies_detected`,
+`job_disabled`, or `invalid_migration_status`, and includes
+`inconsistencies_count` when findings were evaluated.
+
+Reference validation completes the migration when no stored findings remain;
+otherwise it stays `reconciling`. Validation coverage depends on the checks
+available for your account: success alone does not guarantee a new or
+exhaustive scan. `job_disabled` means the job did not validate or complete
+the migration. Inspect the result and current migration status, not just
+whether the job completed. Findings can be read with List Migration Inconsistencies.
+
+For example, polling a completed user-validation job can return the following
+excerpt. The migration is now `reconciling`; poll `next_job_id` for the next phase.
+Other job-status fields are omitted:
+
+```json
+{
+  "job_status": {
+    "status": "completed",
+    "results": {
+      "id": "01J8X4Q3Z9K7M2N5P8R6T0V1WY",
+      "success": true,
+      "status": "users_migrations_complete",
+      "next_job_id": "V3-references-example"
+    }
+  }
+}
+```
+
+#### Allowed For
+
+* Admins
+
+#### Availability
+
+Requires brand user migration enabled for the account.
+Returns 404 when brand user migration is disabled.
+
+
+<h3 id="validate-brand-user-migration-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|brand_id|path|integer(int64)|true|The ID of the brand|
+|migration_id|path|string|true|ULID of the parent brand user migration|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "job_status": {
+    "id": "V3-validation-example",
+    "job_type": "Brand Migration Users Validation",
+    "message": null,
+    "progress": null,
+    "results": null,
+    "status": "queued",
+    "total": null,
+    "url": "https://example.zendesk.com/api/v2/job_statuses/V3-validation-example.json"
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "description": "Validation is only allowed when the migration status is in_progress or reconciling. Current status: completed.",
+  "error": "Invalid migration status"
+}
+```
+
+> 409 Response
+
+```json
+{
+  "description": "A validation is already queued or running for this migration. Try again after it finishes.",
+  "error": "ValidationAlreadyActive"
+}
+```
+
+> 429 Response
+
+```json
+{
+  "current_job_ids": [
+    "V3-existing-example"
+  ],
+  "description": "Too many BrandMigrationUsersValidationJob jobs are currently queued or running. Try again later.",
+  "error": "TooManyJobs"
+}
+```
+
+<h3 id="validate-brand-user-migration-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Validation queued|[UserMigrationJobStatusResponse](#schemausermigrationjobstatusresponse)|
+|400|Bad Request|The migration is neither in_progress nor reconciling, so validation cannot start|Inline|
+|409|Conflict|A validation is already queued or running for this migration. Returns<br>`error` set to `ValidationAlreadyActive` and a `description` string.<br>|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|429|Too Many Requests|Too many validation jobs are queued or running; the job class depends on the migration phase|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+
+<h3 id="validate-brand-user-migration-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|description|string|true|none|none|
+|error|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|error|Invalid migration status|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|429|Retry-After|integer||Seconds to wait before retrying|
+|429|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: brands:write ), oauth2 ( Scopes: write )
+</aside>
+
 <h1 id="support-api-users">Users</h1>
 
 ## List Deleted Users
@@ -32571,6 +34620,9 @@ curl https://example.zendesk.com/api/v2/users/35436 \
 
 `PUT /api/v2/users/{user_id}`
 
+Updates a user.
+
+
 > Body parameter
 
 ```json
@@ -32586,8 +34638,50 @@ curl https://example.zendesk.com/api/v2/users/35436 \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |user_id|path|integer(int64)|true|The id of the user|
-|body|body|[UserUpdateRequest](#schemauserupdaterequest)|true|none|
-|» user|body|[UserUpdateInput](#schemauserupdateinput)|true|Input schema for updating a user. All fields are optional - only include<br>the fields you want to update.<br>|
+|body|body|[UserUpdateWithSeparationRequest](#schemauserupdatewithseparationrequest)|true|none|
+|» user|body|object|true|none|
+|» » agent_brand_ids|body|[integer(int64)]|false|The IDs of the brands the agent is assigned to|
+|» » alias|body|string \| null|false|An alias displayed to end users|
+|» » auto_ownership|body|boolean|false|When true, creates the identity specified by `email` as "owned", or as "shared" if another user owns the address. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).|
+|» » custom_role_id|body|integer(int64) \| null|false|A custom role if the user is an agent on the Enterprise plan or above|
+|» » default_group_id|body|integer(int64) \| null|false|The id of the user's default group|
+|» » details|body|string \| null|false|Any details you want to store about the user, such as an address|
+|» » email|body|string|false|The user's primary email address|
+|» » external_id|body|string \| null|false|A unique identifier from another system|
+|» » group_id|body|integer(int64) \| null|false|The id of the user's default group. Alias for default_group_id|
+|» » identities|body|[[UserIdentityInput](#schemauseridentityinput)]|false|none|
+|» » language|body|string \| null|false|The user's language preference. Alias for locale.|
+|» » locale|body|string \| null|false|The user's locale. A BCP-47 compliant tag for the locale. If both "locale" and "locale_id" are present on create or update, "locale_id" is ignored and only "locale" is used.|
+|» » locale_id|body|integer(int64) \| null|false|The user's language identifier|
+|» » moderator|body|boolean \| null|false|Designates whether the user has forum moderation capabilities|
+|» » name|body|string|false|The user's name|
+|» » notes|body|string \| null|false|Any notes you want to store about the user|
+|» » only_private_comments|body|boolean \| null|false|true if the user can only create private comments|
+|» » organization_id|body|integer(int64) \| null|false|The id of the user's organization|
+|» » organization_ids|body|[integer(int64)]|false|The ids of the user's organizations|
+|» » phone|body|string \| null|false|The user's primary phone number|
+|» » photo|body|object \| null|false|The user's profile picture|
+|» » remote_photo_url|body|string \| null|false|A URL pointing to the user's profile picture|
+|» » role|body|string|false|The user's role|
+|» » shared_phone_number|body|boolean \| null|false|Whether the phone number is shared or not|
+|» » signature|body|string \| null|false|The user's signature. Only agents and admins can have signatures|
+|» » skip_verify_email|body|boolean \| null|false|If true, the user won't receive a verification email|
+|» » suspended|body|boolean \| null|false|If the user is suspended|
+|» » tags|body|[string]|false|The user's tags|
+|» » ticket_restriction|body|string \| null|false|Specifies which tickets the user has access to|
+|» » time_zone|body|string \| null|false|The user's time zone|
+|» » user_fields|body|object \| null|false|Values of custom fields in the user's profile|
+|» » verified|body|boolean \| null|false|Any of the user's identities is verified|
+|» » separation|body|object|false|Requested separation scope for single-user Update only. Requires full<br>brand user separation and customer-directed migrations. The source<br>must be an active account-scoped end user with no confirmed brand<br>interactions, including with the destination; comment interactions<br>can also prevent a move. The destination must be active and accept<br>separated users. Identity and external-ID ownership must not conflict<br>with the proposed values, including other changes in this request.<br>The caller needs edit permission in both scopes. The update preserves<br>the user ID, finishes synchronously, and returns the normal user, not<br>a migration or job. No migration_id is needed. Brand-to-account and<br>brand-to-brand moves are unsupported. Repeating the current scope is<br>an ordinary update. Supplying brand_id can infer scope: brand.<br>Ineligible moves return 422; permission failures return 403. If Search<br>or side conversations cannot check eligibility, retry after 503.<br>Ordinary updates remain available independently of this capability.<br>|
+|» » » *oneOf*|body|[UserBrandSeparationInput](#schemauserbrandseparationinput)|false|A destination brand scope. The brand must be active and currently accept<br>users into its separated scope. Supplying brand_id without scope infers<br>scope: brand. Numeric-string IDs are coerced to integers by the API.<br>|
+|» » » *oneOf*|body|object|false|none|
+|» » » scope|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » » scope|account|
 
 > Example responses
 
@@ -32596,13 +34690,30 @@ curl https://example.zendesk.com/api/v2/users/35436 \
 ```json
 {
   "user": {
-    "id": 9873843,
-    "name": "Roger Wilco II",
+    "email": "alex@example.com",
+    "id": 101,
+    "name": "Alex Example",
     "separation": {
-      "brand_id": 123,
+      "brand_id": 1001,
       "scope": "brand"
     }
   }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "description": "Record validation errors",
+  "details": {
+    "base": [
+      {
+        "description": "The user could not be updated"
+      }
+    ]
+  },
+  "error": "RecordInvalid"
 }
 ```
 
@@ -32611,10 +34722,18 @@ curl https://example.zendesk.com/api/v2/users/35436 \
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Success response|[UserResponse](#schemauserresponse)|
+|422|Unprocessable Entity|User validation failed or the requested cross-scope move is ineligible|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|429|Too Many Requests|User-write or unique-user update rate limit exceeded|Inline|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|429|Retry-After|integer||Seconds to wait before retrying|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: users:write )
+oauth2 ( Scopes: users:write ), oauth2 ( Scopes: write )
 </aside>
 
 ## Delete User
@@ -32679,6 +34798,180 @@ To comply with GDPR, a further step is needed. See [Permanently Delete User](/ap
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 oauth2 ( Scopes: users:write )
+</aside>
+
+## Clone User into a Separated Brand
+
+<a id="opIdCloneUser"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/users/35436/clone \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "user": {
+      "separation": {
+        "brand_id": 1001,
+        "scope": "brand"
+      }
+    }
+  }'
+```
+
+`POST /api/v2/users/{user_id}/clone`
+
+Creates a user in the brand selected by `user.separation` and moves that
+brand's ticket references from the source to the new user. The source stays
+in its original scope; references for other brands remain with it.
+
+The source must be an active end user in account scope or another brand's
+scope. The destination must be an active brand currently accepting users
+into its separated scope. Cloning into account scope or the source's own
+scope is not supported. Ticket-sharing users cannot be cloned. Matching
+identities or external IDs already owned in the destination scope cause
+rejection; use Merge or Move References to reuse an existing user.
+
+No brand interactions are required. This explicitly chosen action can
+therefore preserve a source that the brand-run migration would update or
+ignore. No brand migration run or `migration_id` is required.
+
+Returns HTTP 200 with a `brand_user_migration`, a null `migration_id`, and
+nested `job_status`. Work runs asynchronously. Poll the returned URL with
+the global OAuth `read` scope. The completed job's `results` is a single
+object, not an array; inspect `success` and `status`. A successful result's
+`migrated_user_id` identifies the new user. Submission is not completion:
+eligibility and ticket-volume checks can still reject the background work.
+`source_user` uses the standard [User JSON format](/api-reference/ticketing/users/users/#json-format).
+Response examples below show selected user fields, not the complete user object.
+
+#### Allowed For
+
+* Admins and agents permitted to edit the source user and the user in the destination scope
+
+#### Availability
+
+Requires full brand user separation and customer-directed migrations enabled
+for the account. Returns 404 when this feature is unavailable; authorization
+or parameter checks can fail before the feature check.
+
+
+> Body parameter
+
+```json
+{
+  "user": {
+    "separation": {
+      "brand_id": 1001,
+      "scope": "brand"
+    }
+  }
+}
+```
+
+<h3 id="clone-user-into-a-separated-brand-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|user_id|path|integer(int64)|true|The id of the user|
+|body|body|[UserCloneRequest](#schemauserclonerequest)|true|none|
+|» user|body|object|true|none|
+|» » separation|body|[UserBrandSeparationInput](#schemauserbrandseparationinput)|true|A destination brand scope. The brand must be active and currently accept<br>users into its separated scope. Supplying brand_id without scope infers<br>scope: brand. Numeric-string IDs are coerced to integers by the API.<br>|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "brand_user_migration": {
+    "id": "01J8X4Q3Z9K7M2N5P8R6T0V1WY",
+    "job_status": {
+      "id": "V3-clone-example",
+      "job_type": "Brand User Migration",
+      "message": null,
+      "progress": null,
+      "results": null,
+      "status": "queued",
+      "total": null,
+      "url": "https://example.zendesk.com/api/v2/job_statuses/V3-clone-example.json"
+    },
+    "migration_action": "clone",
+    "migration_id": null,
+    "source_user": {
+      "created_at": "2026-11-01T10:00:00Z",
+      "default_group_id": null,
+      "email": "alex@example.com",
+      "id": 101,
+      "last_login_at": null,
+      "name": "Alex Example",
+      "organization_id": null,
+      "photo": null,
+      "signature": null,
+      "updated_at": "2026-11-19T10:00:00Z"
+    },
+    "status": "in_progress"
+  }
+}
+```
+
+> 409 Response
+
+```json
+{
+  "error": {
+    "message": "A migration for this user is already in progress. Try again later.",
+    "title": "Migration in progress"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "error": {
+    "message": "This migration action requires a brand, not account-wide, target scope.",
+    "title": "Failed to clone user"
+  }
+}
+```
+
+> 429 Response
+
+```json
+{
+  "current_job_ids": [
+    "V3-existing-example"
+  ],
+  "description": "Too many UserMigratorJob jobs are currently queued or running. Try again later.",
+  "error": "TooManyJobs"
+}
+```
+
+<h3 id="clone-user-into-a-separated-brand-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Clone submitted; poll the nested job URL for the result|[AdHocUserMigrationResponse](#schemaadhocusermigrationresponse)|
+|409|Conflict|Another migration attempt holds the source user|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|422|Unprocessable Entity|Unsupported scope, unavailable destination brand, ineligible source, target-scope ownership collision, or record validation failure|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|429|Too Many Requests|Too many jobs are queued/running, or a user-write/merge rate limit was<br>exceeded. Job admission returns the JSON TooManyJobs format; Users API<br>request throttles can instead return localized text/plain messages.<br>|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+|429|Retry-After|integer||Seconds to wait before retrying|
+|429|Zendesk-RateLimit-Inflight-Jobs|string||Present for job admission failures when limit metadata is available|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: users:write ), oauth2 ( Scopes: write )
 </aside>
 
 ## Show Compliance Deletion Statuses
@@ -32897,7 +35190,7 @@ curl https://example.zendesk.com/api/v2/users/35436/merge \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "user": {
-      "id": 35436
+      "id": 202
     }
   }'
 ```
@@ -32906,11 +35199,34 @@ curl https://example.zendesk.com/api/v2/users/35436/merge \
 
 Merges the end user specified in the path parameter into the existing end user specified in the request body.
 
-Any two end users can be merged with the exception of end users created by sharing agreements.
+Within the same separation scope, the normal merge rules apply. End users
+created by sharing agreements cannot be merged.
 
 To be eligible for merging, the user in the path parameter must be a requester on 10,000 or fewer tickets. Otherwise, the merge will be blocked.
 
 Agents, admins, and users with more than 10,000 requested tickets cannot be merged.
+
+#### Merging across separation scopes
+
+With full brand user separation and customer-directed migrations enabled,
+the source and selected destination can belong to different scopes. Both
+must be active end users in the authenticated account. If the destination
+is brand-scoped, the source must have no confirmed interactions outside
+that brand. If the destination is account-scoped, the source must have no
+confirmed brand interactions. Comment interactions can also prevent a merge.
+Matching identities and external IDs in the destination scope must belong
+to the selected destination, not additional users. The ordinary merge
+restrictions, ticket-volume limit, and configured identity limit also apply.
+
+Cross-scope merges run asynchronously, but HTTP 200 still returns the
+selected destination `user`, not a migration resource, job ID, or polling
+URL. It acknowledges submission and does not confirm that the background
+merge finished. No brand migration run or `migration_id` is required.
+A source already held by another migration returns 422, not 409, on this
+endpoint. Repeating the request is not a job-status query.
+
+OAuth accepts `users:write`, global `write`, or global `read` for this
+endpoint. A token scope does not grant the caller permission to merge users.
 
 For more information about how user data is merged, see [Merging a user's duplicate account](https://support.zendesk.com/hc/en-us/articles/4408887695898) in Zendesk help.
 
@@ -32924,7 +35240,7 @@ For more information about how user data is merged, see [Merging a user's duplic
 ```json
 {
   "user": {
-    "id": 35436
+    "id": 202
   }
 }
 ```
@@ -32934,8 +35250,9 @@ For more information about how user data is merged, see [Merging a user's duplic
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |user_id|path|integer(int64)|true|The id of the user|
-|body|body|[UserRequest](#schemauserrequest)|true|none|
-|» user|body|[UserInput](#schemauserinput)|true|none|
+|body|body|object|true|none|
+|» user|body|object|true|none|
+|» » id|body|integer(int64)|true|ID of the selected destination user|
 
 > Example responses
 
@@ -32954,15 +35271,222 @@ For more information about how user data is merged, see [Merging a user's duplic
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "error": "Alex Example is already being merged. Try again later."
+}
+```
+
+> 429 Response
+
+```json
+{
+  "current_job_ids": [
+    "V3-existing-example"
+  ],
+  "description": "Too many UserMigratorJob jobs are currently queued or running. Try again later.",
+  "error": "TooManyJobs"
+}
+```
+
 <h3 id="merge-end-users-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Success response|[UserResponse](#schemauserresponse)|
+|200|OK|Destination user; for a cross-scope merge this acknowledges asynchronous submission, not completion|[UserResponse](#schemauserresponse)|
+|422|Unprocessable Entity|Merge rejected, including cross-scope eligibility, identity or ticket<br>limits, or another migration holding the source. Returns an error<br>string when a message is available; otherwise the response has no body.<br>|Inline|
+|429|Too Many Requests|Too many jobs are queued/running, or a user-write/merge rate limit was<br>exceeded. Job admission returns the JSON TooManyJobs format; Users API<br>request throttles can instead return localized text/plain messages.<br>|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+
+<h3 id="merge-end-users-responseschema">Response Schema</h3>
+
+Status Code **422**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+|429|Retry-After|integer||Seconds to wait before retrying|
+|429|Zendesk-RateLimit-Inflight-Jobs|string||Present for job admission failures when limit metadata is available|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: users:write )
+oauth2 ( Scopes: users:write ), oauth2 ( Scopes: write ), oauth2 ( Scopes: read )
+</aside>
+
+## Move User References Across Scopes
+
+<a id="opIdMoveUserReferences"></a>
+
+> Code samples
+
+```bash
+curl https://example.zendesk.com/api/v2/users/35436/move_references \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "brand": {
+      "id": 1001
+    },
+    "user": {
+      "id": 202
+    }
+  }'
+```
+
+`POST /api/v2/users/{user_id}/move_references`
+
+Moves one brand's ticket references from the source user in the path to
+the existing destination user selected by `user.id`. Both users remain in
+their original scopes, their identities are not merged, and references for
+other brands remain with the source. The destination is explicit, not
+selected by email or external-ID matching.
+
+Both users must be active end users in different separation scopes and
+belong to the authenticated account. `brand.id` selects an active brand
+in that account. If the destination is brand-scoped, it must be that same
+brand. If the destination is account-scoped, an explicitly selected brand
+can differ from the source user's brand. If `brand.id` is omitted, the API
+defaults to the source brand for brand-to-account moves, otherwise the
+destination brand. Supplying it explicitly is recommended.
+
+No brand migration run or `migration_id` is required. HTTP 200 returns a
+`brand_user_migration` with a null `migration_id` and nested `job_status`.
+Work runs asynchronously. Poll the job URL with the global OAuth `read`
+scope. The completed job's `results` is a single object with `success`,
+`status`, and, when successful, `migrated_user_id` identifying the selected
+destination. Submission is not completion: eligibility and ticket-volume
+checks can still reject the background work.
+`source_user` uses the standard [User JSON format](/api-reference/ticketing/users/users/#json-format).
+Response examples below show selected user fields, not the complete user object.
+
+#### Allowed For
+
+* Admins and agents permitted to edit both source and destination users
+
+#### Availability
+
+Requires full brand user separation and customer-directed migrations enabled
+for the account. Returns 404 when this feature is unavailable; authorization
+or parameter checks can fail before the feature check.
+
+
+> Body parameter
+
+```json
+{
+  "brand": {
+    "id": 1001
+  },
+  "user": {
+    "id": 202
+  }
+}
+```
+
+<h3 id="move-user-references-across-scopes-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|user_id|path|integer(int64)|true|The id of the user|
+|body|body|[UserMoveReferencesRequest](#schemausermovereferencesrequest)|true|none|
+|» brand|body|object|false|Selects the brand whose references move. Explicit selection is recommended.<br>If brand.id is omitted, the API uses the source brand for a brand-to-account<br>move, otherwise the destination brand. When the destination is brand-scoped,<br>this must identify that same brand.<br>|
+|» » id|body|integer(int64)|false|ID of an active brand in the account, not the account-scope ID zero|
+|» user|body|object|true|none|
+|» » id|body|integer(int64)|true|ID of the existing destination user in the account|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "brand_user_migration": {
+    "id": "01J8X4Q7H2F5D8C6B9A4E3R1TY",
+    "job_status": {
+      "id": "V3-move-references-example",
+      "job_type": "Brand User Migration",
+      "message": null,
+      "progress": null,
+      "results": null,
+      "status": "queued",
+      "total": null,
+      "url": "https://example.zendesk.com/api/v2/job_statuses/V3-move-references-example.json"
+    },
+    "migration_action": "move_references",
+    "migration_id": null,
+    "source_user": {
+      "email": "alex@example.com",
+      "id": 101,
+      "name": "Alex Example"
+    },
+    "status": "in_progress"
+  }
+}
+```
+
+> 409 Response
+
+```json
+{
+  "error": {
+    "message": "A migration for this user is already in progress. Try again later.",
+    "title": "Migration in progress"
+  }
+}
+```
+
+> 422 Response
+
+```json
+{
+  "error": {
+    "message": "This migration action requires a brand, not account-wide, target scope.",
+    "title": "Failed to move tickets"
+  }
+}
+```
+
+> 429 Response
+
+```json
+{
+  "current_job_ids": [
+    "V3-existing-example"
+  ],
+  "description": "Too many UserMigratorJob jobs are currently queued or running. Try again later.",
+  "error": "TooManyJobs"
+}
+```
+
+<h3 id="move-user-references-across-scopes-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Reference move submitted; poll the nested job URL for the result|[UserMoveReferencesResponse](#schemausermovereferencesresponse)|
+|409|Conflict|Another migration attempt holds the source user|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|422|Unprocessable Entity|Users have the same scope, a user is ineligible, the selected brand is unavailable or mismatches the destination scope, or record validation failed|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+|429|Too Many Requests|Too many jobs are queued/running, or a user-write/merge rate limit was<br>exceeded. Job admission returns the JSON TooManyJobs format; Users API<br>request throttles can instead return localized text/plain messages.<br>|[BrandUserMigrationErrorResponse](#schemabrandusermigrationerrorresponse)|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|200|Zendesk-RateLimit-Inflight-Jobs|string||Present only when job admission metadata is available. Reports the<br>account's in-flight job limit, remaining capacity, and reset interval<br>in seconds. It is not emitted for synchronous execution or replay.<br>|
+|429|Retry-After|integer||Seconds to wait before retrying|
+|429|Zendesk-RateLimit-Inflight-Jobs|string||Present for job admission failures when limit metadata is available|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+oauth2 ( Scopes: users:write ), oauth2 ( Scopes: write )
 </aside>
 
 ## Show User Related Information
@@ -33544,6 +36068,11 @@ It only returns users with no foreign identities.
 |filter|query|string|false|Filter to apply to autocomplete results.<br>|
 |field_id|query|string|false|The id of a lookup relationship field.  The type of field is determined<br>by the `source` param<br>|
 |source|query|string|false|If a `field_id` is provided, this specifies the type of the field.<br>For example, if the field is on a "zen:user", it references a field on a user<br>|
+|filter[dynamic_values]|query|object|false|Provided values to be used with [dynamic filters](/api-reference/ticketing/lookup_relationships/lookup_relationships/#using-dynamic-filters).<br>For use with `field_id` and `source`.<br>|
+|requester_id|query|integer(int64)|false|The id of the ticket requester. Used to resolve the requester in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|assignee_id|query|integer(int64)|false|The id of the selected ticket assignee. Used to resolve the assignee in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|organization_id|query|integer(int64)|false|The id of the organization the requester belongs to. Used to resolve the organization in dynamic filters.<br>For use with `field_id` and `source`.<br>|
+|ticket_id|query|string|false|The id of the ticket being edited. For a ticket that is not yet saved, the id of the new ticket form.<br>Used to resolve ticket values in dynamic filters. For use with `field_id` and `source`.<br>|
 |include|query|string|false|Sideloads to include in the response. Accepts a comma-separated list of values.<br>See [Sideloading](/documentation/api-basics/working-with-data/side_loading/#supported-endpoints).<br>|
 |per_page|query|integer|false|Number of results to return.|
 |brand_id|query|string \| integer(int64)|false|When brand separation is enabled, scopes the autocomplete results to users<br>belonging to the specified brand. Only applicable when the account has brand separation enabled.<br><br>Accepted values:<br><br>* "all" — search all users across all brands (no brand filtering applied).<br>* 0 — restrict the autocomplete results to account-scoped (brand-less) users only.<br>* A numeric brand id — if the brand has user separation enabled, autocomplete<br>  returns only end users belonging to that brand. Agents and admins are not included<br>  in the results when filtering by a specific brand. If the brand does not have user<br>  separation enabled, the request falls back to account scope (0).<br><br>If `brand_id` is omitted, the account's `brand_user_separation_scope_query_default`<br>[brand setting](/api-reference/ticketing/account-configuration/account_settings/#brands)<br>decides the scope. If it's set to `"error"`, the request is rejected with `400 Bad Request`.<br>Agent Workspace, other signed-in Zendesk sessions and internal Zendesk requests always use `all`. The resolved<br>scope is returned in the `X-Zendesk-Brand-Id-Scope-Resolved` response header.<br>|
@@ -33656,6 +36185,7 @@ This endpoint accepts the same parameters as the [GET method](#autocomplete-user
 |filter|query|string|false|Filter to apply to autocomplete results. Common values: `assignable`, `requester`.<br>|
 |per_page|query|integer|false|Number of results to return.|
 |body|body|object|true|none|
+|» assignee_id|body|integer(int64)|false|The id of the selected ticket assignee, used to resolve dynamic filters|
 |» brand_id|body|string \| integer(int64)|false|When brand separation is enabled, scopes the autocomplete results to users<br>belonging to the specified brand. Only applicable when the account has brand separation enabled.<br><br>Accepted values:<br><br>* "all" — search all users across all brands (no brand filtering applied).<br>* 0 — restrict the autocomplete results to account-scoped (brand-less) users only.<br>* A numeric brand id — if the brand has user separation enabled, autocomplete<br>  returns only end users belonging to that brand. Agents and admins are not included<br>  in the results when filtering by a specific brand. If the brand does not have user<br>  separation enabled, the request falls back to account scope (0).<br>|
 |» » *oneOf*|body|string|false|none|
 |» » *oneOf*|body|integer(int64)|false|none|
@@ -33665,8 +36195,11 @@ This endpoint accepts the same parameters as the [GET method](#autocomplete-user
 |» » *oneOf*|body|object|false|none|
 |» » dynamic_values|body|object|false|none|
 |» name|body|string|false|The name to search for the user|
+|» organization_id|body|integer(int64)|false|The id of the organization the requester belongs to, used to resolve dynamic filters|
 |» phone|body|string|false|The phone number to search for the user|
+|» requester_id|body|integer(int64)|false|The id of the ticket requester, used to resolve dynamic filters|
 |» source|body|string|false|Source for lookup relationship autocomplete|
+|» ticket_id|body|string|false|The id of the ticket being edited, used to resolve dynamic filters|
 
 #### Enumerated Values
 
@@ -40292,8 +42825,33 @@ oauth2 ( Scopes: ticket_views:read )
 ```bash
 curl https://example.zendesk.com/api/v2/views \
   -X POST \
+  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "view": {
+      "all": [
+        {
+          "field": "status",
+          "operator": "is",
+          "value": "open"
+        },
+        {
+          "field": "priority",
+          "operator": "less_than",
+          "value": "high"
+        }
+      ],
+      "any": [
+        {
+          "field": "current_tags",
+          "operator": "includes",
+          "value": "hello"
+        }
+      ],
+      "title": "Roger Wilco"
+    }
+  }'
 ```
 
 `POST /api/v2/views`
@@ -40414,6 +42972,42 @@ You can group and sort items in the view by adding items to the `output` paramet
 | `group_order`, `sort_order` | Either "asc" or "desc"
 
 
+> Body parameter
+
+```json
+{
+  "view": {
+    "all": [
+      {
+        "field": "status",
+        "operator": "is",
+        "value": "open"
+      },
+      {
+        "field": "priority",
+        "operator": "less_than",
+        "value": "high"
+      }
+    ],
+    "any": [
+      {
+        "field": "current_tags",
+        "operator": "includes",
+        "value": "hello"
+      }
+    ],
+    "title": "Roger Wilco"
+  }
+}
+```
+
+<h3 id="create-view-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[ViewRequest](#schemaviewrequest)|true|none|
+|» view|body|[ViewInput](#schemaviewinput)|true|The writable attributes accepted when creating a view.|
+
 > Example responses
 
 > 200 Response
@@ -40529,8 +43123,14 @@ oauth2 ( Scopes: ticket_views:read )
 ```bash
 curl https://example.zendesk.com/api/v2/views/25 \
   -X PUT \
+  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "view": {
+      "title": "Roger Wilco II"
+    }
+  }'
 ```
 
 `PUT /api/v2/views/{view_id}`
@@ -40591,11 +43191,23 @@ You can also update how items are sorted and grouped. See [View sorting](#view-s
 ```
 
 
+> Body parameter
+
+```json
+{
+  "view": {
+    "title": "Roger Wilco II"
+  }
+}
+```
+
 <h3 id="update-view-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |view_id|path|integer(int64) \| string|true|The ID of the view, or one of the string aliases `"incoming"`, `"my"`, or `"my_groups"`.|
+|body|body|[ViewUpdateRequest](#schemaviewupdaterequest)|true|none|
+|» view|body|[ViewUpdateInput](#schemaviewupdateinput)|true|The writable attributes accepted when updating a view. Every property is optional and anything left out is<br>left unchanged, with the exception of the condition and `output` properties noted below.<br>|
 
 > Example responses
 
@@ -41556,8 +44168,20 @@ oauth2 ( Scopes: ticket_views:read )
 ```bash
 curl https://example.zendesk.com/api/v2/views/preview/count \
   -X POST \
+  -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "view": {
+      "all": [
+        {
+          "field": "status",
+          "operator": "is",
+          "value": "open"
+        }
+      ]
+    }
+  }'
 ```
 
 `POST /api/v2/views/preview/count`
@@ -41568,6 +44192,30 @@ Returns the ticket count for a single preview.
 
 * Agents
 
+
+> Body parameter
+
+```json
+{
+  "view": {
+    "all": [
+      {
+        "field": "status",
+        "operator": "is",
+        "value": "open"
+      }
+    ]
+  }
+}
+```
+
+<h3 id="preview-ticket-count-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[ViewPreviewCountRequest](#schemaviewpreviewcountrequest)|true|none|
+|» _include_archive|body|boolean \| null|false|Internal. Whether archived tickets are included in the count. Defaults to false, and an explicit null is treated as false|
+|» view|body|[ViewPreviewCountInput](#schemaviewpreviewcountinput)|true|The view definition to count tickets for. Nothing is persisted. Unless `id` is given, at least one `all`<br>condition must be on "status", "type", "group_id", "assignee_id", "requester_id", "organization_id", "due_date",<br>"support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD", "CLOSED") or, on accounts with<br>custom statuses, "custom_status_id", otherwise the definition is rejected as invalid. With `id` the referenced<br>view's own conditions are merged in first and can satisfy the requirement on their own. Each of the properties<br>below accepts an explicit null, which behaves exactly like leaving that property out.<br>|
 
 > Example responses
 
@@ -50178,6 +52826,7 @@ If the object has a parent field with `cascade_permissions_enabled`, the request
 |requester_id|query|integer(int64)|false|The id of the requester. For use with dynamic filters.<br>|
 |assignee_id|query|integer(int64)|false|The id of the selected assignee. For use with dynamic filters.<br>|
 |organization_id|query|integer(int64)|false|The id of the organization the requester belongs to. For use with dynamic filters.<br>|
+|ticket_id|query|string|false|The id of the ticket being edited. For a ticket that is not yet saved, the id of the new ticket form.<br>Used to resolve ticket values in dynamic filters. For use with `field_id` and `source`.<br>|
 
 > Example responses
 
@@ -64533,6 +67182,7 @@ The current subscription configuration of the account
 |setting_code|delete-pii|
 |setting_code|security-email|
 |setting_code|email-notifications|
+|setting_code|maximum-session-duration-agent|
 |severity_at_dismissal|critical|
 |severity_at_dismissal|recommended|
 |severity_at_dismissal|healthy|
@@ -65326,6 +67976,85 @@ The code of a security setting that can be acknowledged
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |activity|[ActivityObject](#schemaactivityobject)|false|none|none|
+
+<h2 id="tocS_AdHocUserMigrationResponse">AdHocUserMigrationResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaadhocusermigrationresponse"></a>
+<a id="schema_AdHocUserMigrationResponse"></a>
+<a id="tocSadhocusermigrationresponse"></a>
+<a id="tocsadhocusermigrationresponse"></a>
+
+```json
+{
+  "brand_user_migration": {
+    "id": "string",
+    "job_status": {
+      "id": "string",
+      "job_type": "string",
+      "message": "string",
+      "progress": 0,
+      "results": [
+        {
+          "action": "string",
+          "status": "string",
+          "success": true,
+          "brand_user_migration_id": "string",
+          "error": {
+            "code": "string"
+          },
+          "id": 0,
+          "migrated_user_id": 0
+        }
+      ],
+      "status": "queued",
+      "total": 0,
+      "url": "string"
+    },
+    "migration_action": "clone",
+    "migration_id": null,
+    "source_user": {
+      "active": true,
+      "alias": "string",
+      "created_at": "1970-01-01T00:00:00Z",
+      "custom_role_id": 0,
+      "default_group_id": 0,
+      "details": "string",
+      "email": "string",
+      "external_id": "string",
+      "id": 0,
+      "last_login_at": "1970-01-01T00:00:00Z",
+      "locale": "string",
+      "locale_id": 0,
+      "name": "string",
+      "notes": "string",
+      "organization_id": 0,
+      "phone": "string",
+      "photo": {},
+      "role": "string",
+      "role_type": 0,
+      "separation": {
+        "scope": "account"
+      },
+      "shared_phone_number": true,
+      "signature": "string",
+      "tags": [
+        "string"
+      ],
+      "updated_at": "1970-01-01T00:00:00Z",
+      "url": "string",
+      "user_fields": {},
+      "verified": true
+    },
+    "status": "in_progress"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|brand_user_migration|object|true|none|An asynchronous ad-hoc Clone, independent of a brand migration run.<br>migration_id is null and the recorded action remains clone. Normal<br>acceptance is in_progress; because the row is reloaded after enqueue,<br>a fast worker may already have completed or failed it. The response<br>includes job_status instead of migrated_user regardless of this snapshot.<br>|
 
 <h2 id="tocS_AiAgentChannelCodedError">AiAgentChannelCodedError</h2>
 <!-- backwards compatibility -->
@@ -68501,6 +71230,27 @@ What the current user can do with a brand when requested with `include=permissio
 |status|aborted|
 |status|completed|
 
+<h2 id="tocS_BrandUserMigrationBatchRequest">BrandUserMigrationBatchRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationbatchrequest"></a>
+<a id="schema_BrandUserMigrationBatchRequest"></a>
+<a id="tocSbrandusermigrationbatchrequest"></a>
+<a id="tocsbrandusermigrationbatchrequest"></a>
+
+```json
+{
+  "user_ids": [
+    0
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|user_ids|[integer(int64) \| string]|true|none|One to 100 source user IDs, as integers or numeric strings. After numeric<br>conversion, each ID must be between 0 and 9223372036854775807 and unique<br>within the request. For example, [1, "01"] contains duplicate IDs and returns<br>422. Missing, empty, malformed, or oversized lists return 400.<br>|
+
 <h2 id="tocS_BrandUserMigrationCreateRequest">BrandUserMigrationCreateRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemabrandusermigrationcreaterequest"></a>
@@ -68555,6 +71305,474 @@ What the current user can do with a brand when requested with `include=permissio
 |from|object|true|none|none|
 |to|object|true|none|none|
 
+<h2 id="tocS_BrandUserMigrationErrorResponse">BrandUserMigrationErrorResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationerrorresponse"></a>
+<a id="schema_BrandUserMigrationErrorResponse"></a>
+<a id="tocSbrandusermigrationerrorresponse"></a>
+<a id="tocsbrandusermigrationerrorresponse"></a>
+
+```json
+{
+  "description": "Not found",
+  "error": "RecordNotFound"
+}
+```
+
+Error shape depends on the handler, not just the HTTP status. Missing
+credentials, regular access denial, StrongerParameters failures, and migration
+preconditions use a nested error with title and message. V2 RecordNotFound
+uses flat error: RecordNotFound and description: Not found. OAuth scope denial
+also uses a flat error: Forbidden and a description listing required scopes.
+Record validation, pagination, and job-enqueue failures can use a flat error
+and description. Feature-disabled validation and ad-hoc endpoints can return
+an empty 404. Merge's dedicated 422 can instead contain only an error string.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|object|false|none|none|
+|error|object|true|none|none|
+|*anyOf*|object|false|none|none|
+|current_job_ids|[string]|false|none|Included for TooManyJobs; identifies jobs already queued or running|
+|description|string|true|none|none|
+|details|object|false|none|Included for RecordInvalid validation errors; keys are attribute names|
+|error|string|true|none|none|
+
+<h2 id="tocS_BrandUserMigrationInconsistenciesResponse">BrandUserMigrationInconsistenciesResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationinconsistenciesresponse"></a>
+<a id="schema_BrandUserMigrationInconsistenciesResponse"></a>
+<a id="tocSbrandusermigrationinconsistenciesresponse"></a>
+<a id="tocsbrandusermigrationinconsistenciesresponse"></a>
+
+```json
+{
+  "links": {
+    "next": "string",
+    "prev": "string"
+  },
+  "meta": {
+    "after_cursor": "string",
+    "before_cursor": "string",
+    "has_more": true
+  },
+  "inconsistencies": [
+    {
+      "reference_type": "ticket_requester",
+      "identity_type": "string",
+      "reference_brand_id": 0,
+      "reference_brand_user_separation": "account",
+      "reference_id": 0,
+      "reference_scope": {
+        "scope": "account"
+      },
+      "suggested_user_id": 0,
+      "user_id": 0,
+      "user_separation": {
+        "scope": "account"
+      }
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|links|object|false|none|none|
+|meta|object|false|none|none|
+|inconsistencies|[object]|true|none|none|
+
+<h2 id="tocS_BrandUserMigrationJobResult">BrandUserMigrationJobResult</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationjobresult"></a>
+<a id="schema_BrandUserMigrationJobResult"></a>
+<a id="tocSbrandusermigrationjobresult"></a>
+<a id="tocsbrandusermigrationjobresult"></a>
+
+```json
+{
+  "action": "string",
+  "status": "string",
+  "success": true,
+  "brand_user_migration_id": "string",
+  "error": {
+    "code": "string"
+  },
+  "id": 0,
+  "migrated_user_id": 0
+}
+```
+
+A per-user result from a bulk migration or bulk preview job
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[UserMigrationExecutionResult](#schemausermigrationexecutionresult)|false|none|Final per-user execution outcome from UserMigratorJob or a bulk migration.<br>Optional attempt IDs identify a row only when that row records this outcome.<br>|
+|*anyOf*|[BrandUserMigrationPreviewJobResult](#schemabrandusermigrationpreviewjobresult)|false|none|A read-only bulk preview result; ignore and conflict decisions are successful previews|
+
+<h2 id="tocS_BrandUserMigrationPlaceholderUser">BrandUserMigrationPlaceholderUser</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationplaceholderuser"></a>
+<a id="schema_BrandUserMigrationPlaceholderUser"></a>
+<a id="tocSbrandusermigrationplaceholderuser"></a>
+<a id="tocsbrandusermigrationplaceholderuser"></a>
+
+```json
+{
+  "created_at": null,
+  "email": null,
+  "id": 0,
+  "name": "string",
+  "updated_at": null,
+  "url": "string"
+}
+```
+
+Placeholder presented only for an ignore decision when a bulk-preview user ID
+cannot be found in the account. It is not another account's user record.
+Examples are selected-field excerpts, not full presenter captures.
+Additional standard user fields may appear. Email and timestamps are null
+when the requested user cannot be found in the account.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|created_at|string \| null|true|none|none|
+|email|string \| null|true|none|none|
+|id|integer(int64)|true|none|none|
+|name|string \| null|false|none|none|
+|updated_at|string \| null|true|none|none|
+|url|string|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|created_at|null|
+|email|null|
+|updated_at|null|
+
+<h2 id="tocS_BrandUserMigrationPreview">BrandUserMigrationPreview</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationpreview"></a>
+<a id="schema_BrandUserMigrationPreview"></a>
+<a id="tocSbrandusermigrationpreview"></a>
+<a id="tocsbrandusermigrationpreview"></a>
+
+```json
+{
+  "action": "ignore",
+  "description": "string",
+  "interacted_brands": [
+    0
+  ],
+  "matching_users": [
+    {
+      "active": true,
+      "alias": "string",
+      "created_at": "1970-01-01T00:00:00Z",
+      "custom_role_id": 0,
+      "default_group_id": 0,
+      "details": "string",
+      "email": "string",
+      "external_id": "string",
+      "id": 0,
+      "last_login_at": "1970-01-01T00:00:00Z",
+      "locale": "string",
+      "locale_id": 0,
+      "name": "string",
+      "notes": "string",
+      "organization_id": 0,
+      "phone": "string",
+      "photo": {},
+      "role": "string",
+      "role_type": 0,
+      "separation": {
+        "scope": "account"
+      },
+      "shared_phone_number": true,
+      "signature": "string",
+      "tags": [
+        "string"
+      ],
+      "updated_at": "1970-01-01T00:00:00Z",
+      "url": "string",
+      "user_fields": {},
+      "verified": true
+    }
+  ],
+  "reason": "string",
+  "source_user": {
+    "created_at": null,
+    "email": null,
+    "id": 0,
+    "name": "string",
+    "updated_at": null,
+    "url": "string"
+  },
+  "user_identities": [
+    {
+      "created_at": "2011-07-20T22:55:29Z",
+      "deliverable_state": "deliverable",
+      "id": 35436,
+      "primary": true,
+      "type": "email",
+      "updated_at": "2011-07-20T22:55:29Z",
+      "url": "https://company.zendesk.com/api/v2/users/135/identities/35436",
+      "user_id": 135,
+      "value": "someone@example.com",
+      "verification_method": "full",
+      "verified": true,
+      "verified_at": "2011-07-20T22:55:29Z"
+    }
+  ]
+}
+```
+
+A read-only migration decision. The action determines the additional fields:
+`ignore` and `update` have only the common fields; `clone` adds
+`interacted_brands`; `merge` adds `matching_users`; `move_references` adds
+both; `conflict` adds `matching_users` and `user_identities`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|action|string|true|none|none|
+|description|string|true|none|Human-readable description of the decision|
+|interacted_brands|[integer(int64)]|false|none|Non-exhaustive sample of confirmed brand interactions: the target brand<br>first, followed by at most one additional brand. An absent brand does<br>not imply that the user has never interacted with it.<br>|
+|matching_users|[[BrandUserMigrationUser](#schemabrandusermigrationuser)]|false|none|Matching users in the target scope; may be empty for a conflict|
+|reason|string|true|none|Human-readable reason for the decision, not a stable error code|
+|source_user|object|true|none|none|
+|user_identities|[[UserIdentityObject](#schemauseridentityobject)]|false|none|Source user identities included for a conflict; may be empty|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|*anyOf*|object|false|none|none|
+|action|string|true|none|none|
+|*anyOf*|object|false|none|none|
+|source_user|object|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|action|ignore|
+|action|update|
+|action|clone|
+|action|merge|
+|action|move_references|
+|action|conflict|
+|action|ignore|
+|action|update|
+|action|clone|
+|action|merge|
+|action|move_references|
+|action|conflict|
+|action|ignore|
+
+<h2 id="tocS_BrandUserMigrationPreviewJobResult">BrandUserMigrationPreviewJobResult</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationpreviewjobresult"></a>
+<a id="schema_BrandUserMigrationPreviewJobResult"></a>
+<a id="tocSbrandusermigrationpreviewjobresult"></a>
+<a id="tocsbrandusermigrationpreviewjobresult"></a>
+
+```json
+{
+  "id": 0,
+  "success": true,
+  "user_migration": {
+    "action": "ignore",
+    "description": "string",
+    "interacted_brands": [
+      0
+    ],
+    "matching_users": [
+      {
+        "active": true,
+        "alias": "string",
+        "created_at": "1970-01-01T00:00:00Z",
+        "custom_role_id": 0,
+        "default_group_id": 0,
+        "details": "string",
+        "email": "string",
+        "external_id": "string",
+        "id": 0,
+        "last_login_at": "1970-01-01T00:00:00Z",
+        "locale": "string",
+        "locale_id": 0,
+        "name": "string",
+        "notes": "string",
+        "organization_id": 0,
+        "phone": "string",
+        "photo": {},
+        "role": "string",
+        "role_type": 0,
+        "separation": {
+          "scope": "account"
+        },
+        "shared_phone_number": true,
+        "signature": "string",
+        "tags": [
+          "string"
+        ],
+        "updated_at": "1970-01-01T00:00:00Z",
+        "url": "string",
+        "user_fields": {},
+        "verified": true
+      }
+    ],
+    "reason": "string",
+    "source_user": {
+      "created_at": null,
+      "email": null,
+      "id": 0,
+      "name": "string",
+      "updated_at": null,
+      "url": "string"
+    },
+    "user_identities": [
+      {
+        "created_at": "2011-07-20T22:55:29Z",
+        "deliverable_state": "deliverable",
+        "id": 35436,
+        "primary": true,
+        "type": "email",
+        "updated_at": "2011-07-20T22:55:29Z",
+        "url": "https://company.zendesk.com/api/v2/users/135/identities/35436",
+        "user_id": 135,
+        "value": "someone@example.com",
+        "verification_method": "full",
+        "verified": true,
+        "verified_at": "2011-07-20T22:55:29Z"
+      }
+    ]
+  }
+}
+```
+
+A read-only bulk preview result; ignore and conflict decisions are successful previews
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|object|false|none|none|
+|id|integer(int64)|true|none|none|
+|success|boolean|true|none|none|
+|user_migration|[BrandUserMigrationPreview](#schemabrandusermigrationpreview)|true|none|A read-only migration decision. The action determines the additional fields:<br>`ignore` and `update` have only the common fields; `clone` adds<br>`interacted_brands`; `merge` adds `matching_users`; `move_references` adds<br>both; `conflict` adds `matching_users` and `user_identities`.<br>|
+|*oneOf*|object|false|none|none|
+|error|object|true|none|none|
+|id|integer(int64)|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|success|true|
+|success|false|
+
+<h2 id="tocS_BrandUserMigrationPreviewResponse">BrandUserMigrationPreviewResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationpreviewresponse"></a>
+<a id="schema_BrandUserMigrationPreviewResponse"></a>
+<a id="tocSbrandusermigrationpreviewresponse"></a>
+<a id="tocsbrandusermigrationpreviewresponse"></a>
+
+```json
+{
+  "user_migration": {
+    "action": "ignore",
+    "description": "string",
+    "interacted_brands": [
+      0
+    ],
+    "matching_users": [
+      {
+        "active": true,
+        "alias": "string",
+        "created_at": "1970-01-01T00:00:00Z",
+        "custom_role_id": 0,
+        "default_group_id": 0,
+        "details": "string",
+        "email": "string",
+        "external_id": "string",
+        "id": 0,
+        "last_login_at": "1970-01-01T00:00:00Z",
+        "locale": "string",
+        "locale_id": 0,
+        "name": "string",
+        "notes": "string",
+        "organization_id": 0,
+        "phone": "string",
+        "photo": {},
+        "role": "string",
+        "role_type": 0,
+        "separation": {
+          "scope": "account"
+        },
+        "shared_phone_number": true,
+        "signature": "string",
+        "tags": [
+          "string"
+        ],
+        "updated_at": "1970-01-01T00:00:00Z",
+        "url": "string",
+        "user_fields": {},
+        "verified": true
+      }
+    ],
+    "reason": "string",
+    "source_user": {
+      "created_at": null,
+      "email": null,
+      "id": 0,
+      "name": "string",
+      "updated_at": null,
+      "url": "string"
+    },
+    "user_identities": [
+      {
+        "created_at": "2011-07-20T22:55:29Z",
+        "deliverable_state": "deliverable",
+        "id": 35436,
+        "primary": true,
+        "type": "email",
+        "updated_at": "2011-07-20T22:55:29Z",
+        "url": "https://company.zendesk.com/api/v2/users/135/identities/35436",
+        "user_id": 135,
+        "value": "someone@example.com",
+        "verification_method": "full",
+        "verified": true,
+        "verified_at": "2011-07-20T22:55:29Z"
+      }
+    ]
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|user_migration|[BrandUserMigrationPreview](#schemabrandusermigrationpreview)|true|none|A read-only migration decision. The action determines the additional fields:<br>`ignore` and `update` have only the common fields; `clone` adds<br>`interacted_brands`; `merge` adds `matching_users`; `move_references` adds<br>both; `conflict` adds `matching_users` and `user_identities`.<br>|
+
 <h2 id="tocS_BrandUserMigrationResponse">BrandUserMigrationResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemabrandusermigrationresponse"></a>
@@ -68597,6 +71815,359 @@ What the current user can do with a brand when requested with `include=permissio
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |user_migration|[BrandUserMigration](#schemabrandusermigration)|false|none|none|
+
+<h2 id="tocS_BrandUserMigrationResultResponse">BrandUserMigrationResultResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationresultresponse"></a>
+<a id="schema_BrandUserMigrationResultResponse"></a>
+<a id="tocSbrandusermigrationresultresponse"></a>
+<a id="tocsbrandusermigrationresultresponse"></a>
+
+```json
+{
+  "brand_user_migration": {
+    "id": "string",
+    "migrated_user": {
+      "active": true,
+      "alias": "string",
+      "created_at": "1970-01-01T00:00:00Z",
+      "custom_role_id": 0,
+      "default_group_id": 0,
+      "details": "string",
+      "email": "string",
+      "external_id": "string",
+      "id": 0,
+      "last_login_at": "1970-01-01T00:00:00Z",
+      "locale": "string",
+      "locale_id": 0,
+      "name": "string",
+      "notes": "string",
+      "organization_id": 0,
+      "phone": "string",
+      "photo": {},
+      "role": "string",
+      "role_type": 0,
+      "separation": {
+        "scope": "account"
+      },
+      "shared_phone_number": true,
+      "signature": "string",
+      "tags": [
+        "string"
+      ],
+      "updated_at": "1970-01-01T00:00:00Z",
+      "url": "string",
+      "user_fields": {},
+      "verified": true
+    },
+    "migration_action": "update",
+    "migration_id": "string",
+    "source_user": {
+      "active": true,
+      "alias": "string",
+      "created_at": "1970-01-01T00:00:00Z",
+      "custom_role_id": 0,
+      "default_group_id": 0,
+      "details": "string",
+      "email": "string",
+      "external_id": "string",
+      "id": 0,
+      "last_login_at": "1970-01-01T00:00:00Z",
+      "locale": "string",
+      "locale_id": 0,
+      "name": "string",
+      "notes": "string",
+      "organization_id": 0,
+      "phone": "string",
+      "photo": {},
+      "role": "string",
+      "role_type": 0,
+      "separation": {
+        "scope": "account"
+      },
+      "shared_phone_number": true,
+      "signature": "string",
+      "tags": [
+        "string"
+      ],
+      "updated_at": "1970-01-01T00:00:00Z",
+      "url": "string",
+      "user_fields": {},
+      "verified": true
+    },
+    "status": "completed"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|brand_user_migration|object|true|none|A per-user attempt, distinct from the parent user_migration. Completed<br>replay or inline Update returns migrated_user without a job. Asynchronous<br>acceptance returns job_status without migrated_user, normally in_progress<br>with an executable action. The row is reloaded after enqueue: a fast<br>worker may already have advanced its status or finalized a different<br>action, including a null action for an ignored/conflicted outcome or a<br>failed reselected Update. Poll the job for the final outcome.<br>|
+
+<h2 id="tocS_BrandUserMigrationScope">BrandUserMigrationScope</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationscope"></a>
+<a id="schema_BrandUserMigrationScope"></a>
+<a id="tocSbrandusermigrationscope"></a>
+<a id="tocsbrandusermigrationscope"></a>
+
+```json
+{
+  "scope": "account"
+}
+```
+
+Stored user or identity separation scope; account scope has no brand_id
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|object|false|none|none|
+|scope|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|brand_id|integer(int64)|true|none|none|
+|scope|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|scope|account|
+|scope|brand|
+
+<h2 id="tocS_BrandUserMigrationUser">BrandUserMigrationUser</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationuser"></a>
+<a id="schema_BrandUserMigrationUser"></a>
+<a id="tocSbrandusermigrationuser"></a>
+<a id="tocsbrandusermigrationuser"></a>
+
+```json
+{
+  "active": true,
+  "alias": "string",
+  "created_at": "1970-01-01T00:00:00Z",
+  "custom_role_id": 0,
+  "default_group_id": 0,
+  "details": "string",
+  "email": "string",
+  "external_id": "string",
+  "id": 0,
+  "last_login_at": "1970-01-01T00:00:00Z",
+  "locale": "string",
+  "locale_id": 0,
+  "name": "string",
+  "notes": "string",
+  "organization_id": 0,
+  "phone": "string",
+  "photo": {},
+  "role": "string",
+  "role_type": 0,
+  "separation": {
+    "scope": "account"
+  },
+  "shared_phone_number": true,
+  "signature": "string",
+  "tags": [
+    "string"
+  ],
+  "updated_at": "1970-01-01T00:00:00Z",
+  "url": "string",
+  "user_fields": {},
+  "verified": true
+}
+```
+
+The standard User JSON returned by the caller's normal user presenter
+(AgentPresenter for admin callers), not a minimal migration-specific user.
+Common attributes are listed here; the full response also includes standard
+User fields according to caller permissions and account configuration. See
+the [Users JSON format](/api-reference/ticketing/users/users/#json-format).
+Synthetic migration examples show selected-field excerpts, not full captures.
+A user without an email address can have a null email value.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|active|boolean|false|none|Whether the user is active|
+|alias|string \| null|false|none|Display alias, if any|
+|created_at|string(date-time)|false|none|When the persisted user was created|
+|custom_role_id|integer(int64) \| null|false|none|Custom role ID, if applicable|
+|default_group_id|integer(int64) \| null|false|none|Default group ID, if any|
+|details|string \| null|false|none|Additional user details, if any|
+|email|string \| null|false|none|Email address selected for display, or null when unavailable|
+|external_id|string \| null|false|none|External identifier, if any|
+|id|integer(int64)|true|none|ID of the user|
+|last_login_at|string(date-time) \| null|false|none|Last sign-in time, or null if none is recorded|
+|locale|string|false|none|User locale|
+|locale_id|integer(int64)|false|none|User locale ID|
+|name|string|true|none|Display name of the user|
+|notes|string \| null|false|none|User notes, if any|
+|organization_id|integer(int64) \| null|false|none|Default organization ID, if any|
+|phone|string \| null|false|none|Displayed phone number, or null when unavailable|
+|photo|object \| null|false|none|Profile photo attributes, or null when no photo is available|
+|role|string \| null|false|none|User role|
+|role_type|integer \| null|false|none|Role type, if applicable|
+|separation|object|false|read-only|none|
+|shared_phone_number|boolean \| null|false|none|Whether the phone number is shared|
+|signature|string \| null|false|none|Signature, or null when no signature is configured|
+|tags|[string]|false|none|User tags, when included|
+|updated_at|string(date-time)|false|none|When the persisted user was last updated|
+|url|string|false|none|API URL of the user|
+|user_fields|object|false|none|Custom user field values, when included|
+|verified|boolean|false|none|Whether the user has a verified identity|
+
+<h2 id="tocS_BrandUserMigrationUserStatusResponse">BrandUserMigrationUserStatusResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationuserstatusresponse"></a>
+<a id="schema_BrandUserMigrationUserStatusResponse"></a>
+<a id="tocSbrandusermigrationuserstatusresponse"></a>
+<a id="tocsbrandusermigrationuserstatusresponse"></a>
+
+```json
+{
+  "user_migration": {
+    "matching_users": [
+      {
+        "id": 0
+      }
+    ],
+    "migrated_user": {
+      "id": 0
+    },
+    "migration_action": "update",
+    "status": "not_started",
+    "status_info": "string",
+    "user_id": 0
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|user_migration|object|true|none|none|
+
+<h2 id="tocS_BrandUserMigrationUsersResponse">BrandUserMigrationUsersResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationusersresponse"></a>
+<a id="schema_BrandUserMigrationUsersResponse"></a>
+<a id="tocSbrandusermigrationusersresponse"></a>
+<a id="tocsbrandusermigrationusersresponse"></a>
+
+```json
+{
+  "links": {
+    "next": "string",
+    "prev": "string"
+  },
+  "meta": {
+    "after_cursor": "string",
+    "before_cursor": "string",
+    "has_more": true
+  },
+  "remaining_users": [
+    {
+      "matching_users": [
+        {
+          "id": 0
+        }
+      ],
+      "migration_action": "update",
+      "migration_id": "string",
+      "status": "not_started",
+      "status_info": "string",
+      "user_id": 0
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|links|object|false|none|none|
+|meta|object|false|none|none|
+|remaining_users|[object]|true|none|none|
+
+<h2 id="tocS_BrandUserMigrationValidationResult">BrandUserMigrationValidationResult</h2>
+<!-- backwards compatibility -->
+<a id="schemabrandusermigrationvalidationresult"></a>
+<a id="schema_BrandUserMigrationValidationResult"></a>
+<a id="tocSbrandusermigrationvalidationresult"></a>
+<a id="tocsbrandusermigrationvalidationresult"></a>
+
+```json
+{
+  "status": "users_migrations_complete",
+  "success": true,
+  "id": "string",
+  "inconsistencies_count": 0,
+  "next_job_id": "string"
+}
+```
+
+Result of user or reference validation, not a per-user execution result.
+The ID is the parent migration ULID. Reference validation includes
+inconsistencies_count only when findings were evaluated.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|none|none|
+|inconsistencies_count|integer|false|none|none|
+|next_job_id|string \| null|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|next_job_id|string \| null|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|inconsistencies_count|integer|true|none|none|
+|next_job_id|string \| null|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|inconsistencies_count|integer|true|none|none|
+|next_job_id|string \| null|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|users_migrations_complete|
+|status|users_migrations_incomplete|
+|status|invalid_migration_status|
+|status|inconsistencies_detected|
+|status|no_inconsistencies_detected|
+|status|job_disabled|
+|status|users_migrations_complete|
+|success|true|
+|next_job_id|null|
+|status|users_migrations_incomplete|
+|status|invalid_migration_status|
+|status|job_disabled|
+|success|false|
+|inconsistencies_count|0|
+|next_job_id|null|
+|status|no_inconsistencies_detected|
+|success|true|
+|next_job_id|null|
+|status|inconsistencies_detected|
+|success|false|
 
 <h2 id="tocS_BrandUserMigrationsResponse">BrandUserMigrationsResponse</h2>
 <!-- backwards compatibility -->
@@ -69486,6 +73057,45 @@ An object that describes the conditions under which the automation will execute.
 |---|---|---|---|---|
 |group|object|true|none|none|
 
+<h2 id="tocS_CreateManyOrganizationsRequest">CreateManyOrganizationsRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemacreatemanyorganizationsrequest"></a>
+<a id="schema_CreateManyOrganizationsRequest"></a>
+<a id="tocScreatemanyorganizationsrequest"></a>
+<a id="tocscreatemanyorganizationsrequest"></a>
+
+```json
+{
+  "organizations": [
+    {
+      "details": "string",
+      "domain_names": [
+        "string"
+      ],
+      "external_id": "string",
+      "group_id": 0,
+      "name": "string",
+      "notes": "string",
+      "organization_fields": {},
+      "shared_comments": true,
+      "shared_tickets": true,
+      "tags": [
+        "string"
+      ],
+      "ticket_restriction": "restricted"
+    }
+  ]
+}
+```
+
+Accepts an array of up to 100 organization objects.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|organizations|[[OrganizationCreateInput](#schemaorganizationcreateinput)]|true|none|The organizations to create. Each item is an organization input object with the same writable attributes as creating a single organization. The `name` property is the only required property for each item.|
+
 <h2 id="tocS_CreateOrUpdateOrganizationRequest">CreateOrUpdateOrganizationRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemacreateorupdateorganizationrequest"></a>
@@ -69532,30 +73142,21 @@ An object that describes the conditions under which the automation will execute.
 ```json
 {
   "organization": {
-    "created_at": "2009-07-20T22:55:29Z",
-    "details": "This is a kind of organization",
+    "details": "string",
     "domain_names": [
-      "example.com",
-      "test.com"
+      "string"
     ],
-    "external_id": "ABC123",
-    "group_id": null,
-    "id": 35436,
-    "name": "One Organization",
-    "notes": "",
-    "organization_fields": {
-      "org_decimal": 5.2,
-      "org_dropdown": "option_1"
-    },
+    "external_id": "string",
+    "group_id": 0,
+    "name": "string",
+    "notes": "string",
+    "organization_fields": {},
     "shared_comments": true,
     "shared_tickets": true,
     "tags": [
-      "enterprise",
-      "other_tag"
+      "string"
     ],
-    "ticket_restriction": "organization",
-    "updated_at": "2011-05-05T10:38:52Z",
-    "url": "https://company.zendesk.com/api/v2/organizations/35436"
+    "ticket_restriction": "restricted"
   }
 }
 ```
@@ -69564,7 +73165,7 @@ An object that describes the conditions under which the automation will execute.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|organization|[OrganizationObject](#schemaorganizationobject)|true|none|none|
+|organization|[OrganizationCreateInput](#schemaorganizationcreateinput)|true|none|Organization attributes to create. Modeled on the parameters the create endpoints accept; response-only attributes such as `url`, `created_at`, `updated_at`, and `children_count` are not part of the request body. Every property other than `name` is optional.|
 
 <h2 id="tocS_CreateResourceResult">CreateResourceResult</h2>
 <!-- backwards compatibility -->
@@ -80759,6 +84360,59 @@ Bulk-update mode: the attributes in `organization` are applied to **every** orga
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |organization|[OrganizationBulkUpdateInput](#schemaorganizationbulkupdateinput)|true|none|The organization attributes to apply to every organization matched by the `ids` or `external_ids` query parameter. Every property is optional and omitting one leaves the stored values unchanged on every matched organization, but see the per-property notes: several properties replace the stored value wholesale rather than merging into it. An empty object is accepted and changes nothing.<br>An organization named by the query parameter that does not exist in the account is not rejected at the door — it is recorded as an `OrganizationNotFound` failure for that organization in the job results.<br>An agent without edit permission on organizations can only change `notes`; for such an agent every other attribute here is silently ignored and the organization still counts as updated. `organization_fields` is the exception — it is applied for a restricted agent too, with no permission gate on this route.|
+
+<h2 id="tocS_OrganizationCreateInput">OrganizationCreateInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaorganizationcreateinput"></a>
+<a id="schema_OrganizationCreateInput"></a>
+<a id="tocSorganizationcreateinput"></a>
+<a id="tocsorganizationcreateinput"></a>
+
+```json
+{
+  "details": "string",
+  "domain_names": [
+    "string"
+  ],
+  "external_id": "string",
+  "group_id": 0,
+  "name": "string",
+  "notes": "string",
+  "organization_fields": {},
+  "shared_comments": true,
+  "shared_tickets": true,
+  "tags": [
+    "string"
+  ],
+  "ticket_restriction": "restricted"
+}
+```
+
+Organization attributes to create. Modeled on the parameters the create endpoints accept; response-only attributes such as `url`, `created_at`, `updated_at`, and `children_count` are not part of the request body. Every property other than `name` is optional.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|details|string \| null|false|none|Any details about the organization, such as the address. `null` is accepted and leaves the stored value empty.|
+|domain_names|[string] \| string|false|none|Domain names and email addresses to associate with this organization. Accepts either an array of values or a single string of values separated by commas, semicolons or spaces.|
+|external_id|string \| null \| integer|false|none|A unique external id to associate the organization to an external record. The id is case-insensitive — "company1" and "Company1" are considered the same. A value already used by another organization fails with 422.|
+|group_id|integer(int64) \| null|false|none|New tickets from users in this organization are automatically put in this group. `null` unassigns the group.|
+|name|string|true|none|A unique name for the organization. Cannot contain the `\|` character and must be unique within the account; a duplicate fails with 422. Cannot be cleared — an empty string or `null` fails the presence validation with 422.|
+|notes|string \| null|false|none|Any notes you have about the organization. `null` is accepted and leaves the stored value empty.|
+|organization_fields|object \| null|false|none|Custom organization field values, keyed by field key. See [Custom organization fields](/api-reference/ticketing/organizations/organizations/#custom-organization-fields). Only keys matching an existing organization field take effect; unknown keys are silently ignored. Requires the `user_and_organization_fields` account feature; without it the whole map is silently ignored.|
+|shared_comments|boolean|false|none|End users in this organization are able to comment on each other's tickets. Only takes effect when `shared_tickets` is `true`.|
+|shared_tickets|boolean|false|none|End users in this organization are able to see each other's tickets. Deprecated in favor of `ticket_restriction`, which takes precedence when both are sent in the same request.|
+|tags|[string] \| string|false|none|The tags of the organization. Accepts either an array of tags or a single string of space-separated tags. Requires the `user_and_organization_tags` account feature; without it the value is accepted and silently ignored.|
+|ticket_restriction|string \| null|false|none|Which tickets end users in this organization can see. `restricted` hides each end user's tickets from the other end users in the organization; `organization` lets them see each other's tickets; `organization_and_descendants` extends that to end users in descendant organizations and requires the organization hierarchy to be enabled on the account, otherwise it is rejected with 422. `null` is accepted and leaves the restriction derived from `shared_tickets`. Takes precedence over `shared_tickets`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|ticket_restriction|restricted|
+|ticket_restriction|organization|
+|ticket_restriction|organization_and_descendants|
 
 <h2 id="tocS_OrganizationCreateOrUpdateInput">OrganizationCreateOrUpdateInput</h2>
 <!-- backwards compatibility -->
@@ -94140,6 +97794,37 @@ See [Tickets](/api-reference/ticketing/tickets/tickets/) for a detailed example.
 |next_page|string \| null|false|none|none|
 |users|[[UserObject](#schemauserobject)]|false|none|none|
 
+<h2 id="tocS_TimeZoneObject">TimeZoneObject</h2>
+<!-- backwards compatibility -->
+<a id="schematimezoneobject"></a>
+<a id="schema_TimeZoneObject"></a>
+<a id="tocStimezoneobject"></a>
+<a id="tocstimezoneobject"></a>
+
+```json
+{
+  "formatted_offset": "GMT+01:00",
+  "iana_name": "Europe/Copenhagen",
+  "moment_packed": "Europe/Copenhagen|CET CEST|-10 -20|010101010101010101010101010|1BWm0 ko0 dA0 iO0 e00 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0 1cM0 WM0",
+  "name": "Copenhagen",
+  "offset": 60,
+  "translated_name": "Copenhagen",
+  "url": "https://company.zendesk.com/api/v2/time_zones/Copenhagen.json"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|formatted_offset|string|true|none|The time zone's current UTC offset, formatted for display|
+|iana_name|string|true|none|The time zone's full identifier in the IANA Time Zone Database|
+|moment_packed|string \| null|false|none|A packed string containing time zone abbreviations, UTC offsets, and transition times.<br>Only present in the response when the request's `moment` query parameter is true.|
+|name|string|true|none|The time zone's name in ActiveSupport (Rails) short-name format|
+|offset|integer|true|none|The time zone's current UTC offset, in minutes. Reflects daylight-savings time if currently in effect.|
+|translated_name|string|true|none|The time zone's short name, translated into the requester's locale|
+|url|string|true|none|The API url of this time zone|
+
 <h2 id="tocS_TokenRequest">TokenRequest</h2>
 <!-- backwards compatibility -->
 <a id="schematokenrequest"></a>
@@ -96264,6 +99949,61 @@ Error response for the X (Twitter) events webhook.
 |---|---|---|---|---|
 |url|string|false|read-only|none|
 
+<h2 id="tocS_UserBrandSeparationInput">UserBrandSeparationInput</h2>
+<!-- backwards compatibility -->
+<a id="schemauserbrandseparationinput"></a>
+<a id="schema_UserBrandSeparationInput"></a>
+<a id="tocSuserbrandseparationinput"></a>
+<a id="tocsuserbrandseparationinput"></a>
+
+```json
+{
+  "brand_id": 0,
+  "scope": "brand"
+}
+```
+
+A destination brand scope. The brand must be active and currently accept
+users into its separated scope. Supplying brand_id without scope infers
+scope: brand. Numeric-string IDs are coerced to integers by the API.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|brand_id|integer(int64) \| string|true|none|none|
+|scope|string|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|scope|brand|
+
+<h2 id="tocS_UserCloneRequest">UserCloneRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemauserclonerequest"></a>
+<a id="schema_UserCloneRequest"></a>
+<a id="tocSuserclonerequest"></a>
+<a id="tocsuserclonerequest"></a>
+
+```json
+{
+  "user": {
+    "separation": {
+      "brand_id": 0,
+      "scope": "brand"
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|user|object|true|none|none|
+
 <h2 id="tocS_UserCreateInput">UserCreateInput</h2>
 <!-- backwards compatibility -->
 <a id="schemausercreateinput"></a>
@@ -97461,6 +101201,7 @@ validation.
 |created_at|string(date-time)|false|read-only|The time the identity was created|
 |deliverable_state|string|false|read-only|Email identity type only. Indicates if Zendesk sends notifications to the email address. See [Deliverable state](#deliverable-state)|
 |id|integer(int64)|false|read-only|Automatically assigned on creation|
+|mixed_script|boolean|false|read-only|Email identity type only. Indicates whether the email address mixes characters from more than one Unicode script, for example a Greek omicron in an otherwise Latin domain (UTS #39 §5.1). Advisory only. The identity remains deliverable and email is still sent. Only returned to non-end-user callers on accounts with the feature enabled.|
 |ownership|string|false|read-only|Indicates whether the email identity is "owned" or "shared". Only returned to non-end-user callers. See [Shared email](/api-reference/ticketing/users/user_identities/#shared-email).|
 |primary|boolean|false|none|If the identity is the primary identity. *Writable only when creating, not when updating. Use the [Make Identity Primary](#make-identity-primary) endpoint instead|
 |type|string|true|read-only|The type of this identity|
@@ -97795,6 +101536,323 @@ may use any of these identifiers.
 |time_zone|string \| null|false|none|none|
 |user_fields|object \| null|false|none|Values of custom fields in the user's profile|
 |verified|boolean \| null|false|none|none|
+
+<h2 id="tocS_UserMigrationEligibilityResponse">UserMigrationEligibilityResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemausermigrationeligibilityresponse"></a>
+<a id="schema_UserMigrationEligibilityResponse"></a>
+<a id="tocSusermigrationeligibilityresponse"></a>
+<a id="tocsusermigrationeligibilityresponse"></a>
+
+```json
+{
+  "clone": true,
+  "merge": true,
+  "move_references": true,
+  "update": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|clone|boolean|true|none|Whether the source user is eligible to be cloned into the requested scope|
+|merge|boolean|true|none|Whether the source user can be merged into the target user. Always false when no target user is supplied.|
+|move_references|boolean|true|none|Whether the source user's references can be moved to the target user. Always false when no target user is supplied.|
+|update|boolean|true|none|Whether the source user is eligible to be moved in place into the requested scope|
+
+<h2 id="tocS_UserMigrationExecutionResult">UserMigrationExecutionResult</h2>
+<!-- backwards compatibility -->
+<a id="schemausermigrationexecutionresult"></a>
+<a id="schema_UserMigrationExecutionResult"></a>
+<a id="tocSusermigrationexecutionresult"></a>
+<a id="tocsusermigrationexecutionresult"></a>
+
+```json
+{
+  "action": "string",
+  "status": "string",
+  "success": true,
+  "brand_user_migration_id": "string",
+  "error": {
+    "code": "string"
+  },
+  "id": 0,
+  "migrated_user_id": 0
+}
+```
+
+Final per-user execution outcome from UserMigratorJob or a bulk migration.
+Optional attempt IDs identify a row only when that row records this outcome.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|action|string|false|none|none|
+|brand_user_migration_id|string|false|none|Present only when the matching row records this outcome|
+|error|object|false|none|none|
+|id|integer(int64)|true|none|none|
+|migrated_user_id|integer(int64)|false|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|error|object|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|true|none|none|
+|error|object|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|error|object|true|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|action|string|false|none|none|
+|status|string|true|none|none|
+|success|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|action|update|
+|action|clone|
+|action|merge|
+|action|move_references|
+|status|completed|
+|success|true|
+|action|conflict|
+|status|conflicted|
+|success|false|
+|action|ignore|
+|status|ignored|
+|success|false|
+|action|ignore|
+|status|ignored|
+|success|false|
+|status|already_in_flight|
+|success|false|
+|action|update|
+|action|clone|
+|action|merge|
+|action|move_references|
+|status|failed|
+|success|false|
+
+<h2 id="tocS_UserMigrationJobStatus">UserMigrationJobStatus</h2>
+<!-- backwards compatibility -->
+<a id="schemausermigrationjobstatus"></a>
+<a id="schema_UserMigrationJobStatus"></a>
+<a id="tocSusermigrationjobstatus"></a>
+<a id="tocsusermigrationjobstatus"></a>
+
+```json
+{
+  "id": "string",
+  "job_type": "string",
+  "message": "string",
+  "progress": 0,
+  "results": [
+    {
+      "action": "string",
+      "status": "string",
+      "success": true,
+      "brand_user_migration_id": "string",
+      "error": {
+        "code": "string"
+      },
+      "id": 0,
+      "migrated_user_id": 0
+    }
+  ],
+  "status": "queued",
+  "total": 0,
+  "url": "string"
+}
+```
+
+Job status for a user migration or brand-migration validation job. This
+migration-specific view does not extend the shared schema used by unrelated
+jobs. Poll the returned URL and inspect results as well as the outer status.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|string|true|read-only|Job ID, distinct from the parent migration and individual attempt IDs|
+|job_type|string|false|read-only|Localized job type label|
+|message|string \| null|false|read-only|Worker message, or the completion timestamp when no worker message exists|
+|progress|integer \| null|false|read-only|Completed bulk tasks; null while queued and for non-bulk jobs|
+|results|[[BrandUserMigrationJobResult](#schemabrandusermigrationjobresult)] \| [UserMigrationExecutionResult](#schemausermigrationexecutionresult) \| [BrandUserMigrationValidationResult](#schemabrandusermigrationvalidationresult)|false|read-only|Bulk preview and execution jobs return arrays. Individual execution and<br>validation jobs return a single object. Results are null before any result<br>is available; a completed outer status does not imply every item succeeded.<br>|
+|status|string|true|read-only|none|
+|total|integer \| null|false|read-only|Number of tasks for a bulk job; null for a non-bulk job|
+|url|string|true|read-only|URL to poll for progress and results|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|queued|
+|status|working|
+|status|failed|
+|status|completed|
+
+<h2 id="tocS_UserMigrationJobStatusResponse">UserMigrationJobStatusResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemausermigrationjobstatusresponse"></a>
+<a id="schema_UserMigrationJobStatusResponse"></a>
+<a id="tocSusermigrationjobstatusresponse"></a>
+<a id="tocsusermigrationjobstatusresponse"></a>
+
+```json
+{
+  "job_status": {
+    "id": "string",
+    "job_type": "string",
+    "message": "string",
+    "progress": 0,
+    "results": [
+      {
+        "action": "string",
+        "status": "string",
+        "success": true,
+        "brand_user_migration_id": "string",
+        "error": {
+          "code": "string"
+        },
+        "id": 0,
+        "migrated_user_id": 0
+      }
+    ],
+    "status": "queued",
+    "total": 0,
+    "url": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|job_status|[UserMigrationJobStatus](#schemausermigrationjobstatus)|true|none|Job status for a user migration or brand-migration validation job. This<br>migration-specific view does not extend the shared schema used by unrelated<br>jobs. Poll the returned URL and inspect results as well as the outer status.<br>|
+
+<h2 id="tocS_UserMoveReferencesRequest">UserMoveReferencesRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemausermovereferencesrequest"></a>
+<a id="schema_UserMoveReferencesRequest"></a>
+<a id="tocSusermovereferencesrequest"></a>
+<a id="tocsusermovereferencesrequest"></a>
+
+```json
+{
+  "brand": {
+    "id": 0
+  },
+  "user": {
+    "id": 0
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|brand|object|false|none|Selects the brand whose references move. Explicit selection is recommended.<br>If brand.id is omitted, the API uses the source brand for a brand-to-account<br>move, otherwise the destination brand. When the destination is brand-scoped,<br>this must identify that same brand.<br>|
+|user|object|true|none|none|
+
+<h2 id="tocS_UserMoveReferencesResponse">UserMoveReferencesResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemausermovereferencesresponse"></a>
+<a id="schema_UserMoveReferencesResponse"></a>
+<a id="tocSusermovereferencesresponse"></a>
+<a id="tocsusermovereferencesresponse"></a>
+
+```json
+{
+  "brand_user_migration": {
+    "id": "string",
+    "job_status": {
+      "id": "string",
+      "job_type": "string",
+      "message": "string",
+      "progress": 0,
+      "results": [
+        {
+          "action": "string",
+          "status": "string",
+          "success": true,
+          "brand_user_migration_id": "string",
+          "error": {
+            "code": "string"
+          },
+          "id": 0,
+          "migrated_user_id": 0
+        }
+      ],
+      "status": "queued",
+      "total": 0,
+      "url": "string"
+    },
+    "migration_action": "move_references",
+    "migration_id": null,
+    "source_user": {
+      "active": true,
+      "alias": "string",
+      "created_at": "1970-01-01T00:00:00Z",
+      "custom_role_id": 0,
+      "default_group_id": 0,
+      "details": "string",
+      "email": "string",
+      "external_id": "string",
+      "id": 0,
+      "last_login_at": "1970-01-01T00:00:00Z",
+      "locale": "string",
+      "locale_id": 0,
+      "name": "string",
+      "notes": "string",
+      "organization_id": 0,
+      "phone": "string",
+      "photo": {},
+      "role": "string",
+      "role_type": 0,
+      "separation": {
+        "scope": "account"
+      },
+      "shared_phone_number": true,
+      "signature": "string",
+      "tags": [
+        "string"
+      ],
+      "updated_at": "1970-01-01T00:00:00Z",
+      "url": "string",
+      "user_fields": {},
+      "verified": true
+    },
+    "status": "in_progress"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|brand_user_migration|object|true|none|An asynchronous ad-hoc reference move, independent of a brand migration<br>run. migration_id is null and the recorded action remains move_references.<br>Normal acceptance is in_progress; because the row is reloaded after<br>enqueue, a fast worker may already have completed or failed it. The<br>response includes job_status instead of migrated_user in every case.<br>|
 
 <h2 id="tocS_UserObject">UserObject</h2>
 <!-- backwards compatibility -->
@@ -98476,6 +102534,78 @@ the fields you want to update.
 |---|---|---|---|---|
 |user|[UserUpdateInput](#schemauserupdateinput)|true|none|Input schema for updating a user. All fields are optional - only include<br>the fields you want to update.<br>|
 
+<h2 id="tocS_UserUpdateWithSeparationRequest">UserUpdateWithSeparationRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemauserupdatewithseparationrequest"></a>
+<a id="schema_UserUpdateWithSeparationRequest"></a>
+<a id="tocSuserupdatewithseparationrequest"></a>
+<a id="tocsuserupdatewithseparationrequest"></a>
+
+```json
+{
+  "user": {
+    "agent_brand_ids": [
+      0
+    ],
+    "alias": "string",
+    "auto_ownership": true,
+    "custom_role_id": 0,
+    "default_group_id": 0,
+    "details": "string",
+    "email": "string",
+    "external_id": "string",
+    "group_id": 0,
+    "identities": [
+      {
+        "auto_ownership": true,
+        "ownership": "owned",
+        "primary": true,
+        "type": "email",
+        "value": "string",
+        "verification_method": "none",
+        "verified": true
+      }
+    ],
+    "language": "string",
+    "locale": "string",
+    "locale_id": 0,
+    "moderator": true,
+    "name": "string",
+    "notes": "string",
+    "only_private_comments": true,
+    "organization_id": 0,
+    "organization_ids": [
+      0
+    ],
+    "phone": "string",
+    "photo": {},
+    "remote_photo_url": "string",
+    "role": "string",
+    "shared_phone_number": true,
+    "signature": "string",
+    "skip_verify_email": true,
+    "suspended": true,
+    "tags": [
+      "string"
+    ],
+    "ticket_restriction": "string",
+    "time_zone": "string",
+    "user_fields": {},
+    "verified": true,
+    "separation": {
+      "brand_id": 0,
+      "scope": "brand"
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|user|object|true|none|none|
+
 <h2 id="tocS_UserViewExportResponse">UserViewExportResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemauserviewexportresponse"></a>
@@ -98989,6 +103119,32 @@ An object explaining how the ticket was created. See the [Via object reference](
 |---|---|---|---|---|
 |view_category|[ViewCategory](#schemaviewcategory)|false|none|none|
 
+<h2 id="tocS_ViewConditionInput">ViewConditionInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewconditioninput"></a>
+<a id="schema_ViewConditionInput"></a>
+<a id="tocSviewconditioninput"></a>
+<a id="tocsviewconditioninput"></a>
+
+```json
+{
+  "field": "string",
+  "operator": "string",
+  "value": "string"
+}
+```
+
+A single view condition. See the [Conditions reference](/documentation/ticketing/reference-guides/conditions-reference)
+for the fields, operators and values a view accepts.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|field|string \| null|false|none|The ticket property the condition tests, for example "status", "priority", "group_id" or "current_tags".<br>Use "custom_fields_{id}" (or "ticket_fields_{id}") for a custom field. A condition object with no `field`<br>is silently discarded instead of returning an error, and so is one whose `field` is null.<br>|
+|operator|string \| null|false|none|The comparison operator, for example "is", "is_not", "less_than", "greater_than" or "includes". Defaults to "is" when omitted or null|
+|value|string \| null \| [string]|false|none|The value the condition compares against. A scalar and a single-element array are equivalent - the value is<br>always wrapped in an array before it is stored. null is normalized to an empty value, which is what<br>value-less conditions such as "group_is_set_with_no_assignee" expect. Numbers must be sent as strings on<br>this endpoint.<br>|
+
 <h2 id="tocS_ViewCountObject">ViewCountObject</h2>
 <!-- backwards compatibility -->
 <a id="schemaviewcountobject"></a>
@@ -99094,6 +103250,84 @@ An object explaining how the ticket was created. See the [Via object reference](
 |---|---|---|---|---|
 |export|object|false|none|none|
 
+<h2 id="tocS_ViewInput">ViewInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewinput"></a>
+<a id="schema_ViewInput"></a>
+<a id="tocSviewinput"></a>
+<a id="tocsviewinput"></a>
+
+```json
+{
+  "active": true,
+  "all": [
+    {
+      "field": "string",
+      "operator": "string",
+      "value": "string"
+    }
+  ],
+  "any": [
+    {
+      "field": "string",
+      "operator": "string",
+      "value": "string"
+    }
+  ],
+  "conditions": {
+    "all": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "any": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ]
+  },
+  "description": "string",
+  "output": {
+    "columns": [
+      "string"
+    ],
+    "group_by": "string",
+    "group_order": "string",
+    "sort_by": "string",
+    "sort_order": "string"
+  },
+  "position": 0,
+  "restriction": {
+    "id": 0,
+    "ids": [
+      0
+    ],
+    "type": "string"
+  },
+  "title": "string"
+}
+```
+
+The writable attributes accepted when creating a view.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|active|boolean \| null|false|none|Whether the view is displayed. null is accepted and ignored, leaving the view active|
+|all|[[ViewConditionInput](#schemaviewconditioninput)]|false|none|The conditions a ticket must all meet to be included in the view. Required in practice: at least one `all`<br>condition must be on "status", "type", "group_id", "assignee_id", "requester_id", "organization_id",<br>"due_date", "support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD", "CLOSED") or, on<br>accounts with custom statuses, "custom_status_id", otherwise the request fails validation. May also be<br>supplied as `conditions.all`. null is accepted and ignored, exactly as if the property were left out, while an<br>empty array is a real empty condition set and fails that validation. A form-urlencoded client may send the<br>array as an indexed hash (`all[0][field]=status`), which is accepted like the JSON array form - also for<br>`any` and the nested `conditions` arrays<br>|
+|any|[[ViewConditionInput](#schemaviewconditioninput)]|false|none|The conditions a ticket must meet at least one of to be included in the view. May also be supplied as<br>`conditions.any`. null is accepted and ignored, exactly as if the property were left out; an empty array is a<br>real empty condition set<br>|
+|conditions|object \| null|false|none|An alternative way of supplying `all` and `any`, mirroring the `conditions` object of the response. The<br>top-level `all` and `any` properties take precedence when both forms are sent. null is accepted and ignored,<br>exactly as if the property were left out<br>|
+|description|string \| null|false|none|The description of the view. Must not exceed 512 characters. null is accepted and leaves the description empty|
+|output|object|false|none|The columns, grouping and sorting of the view. The object is not partial: of its properties only `columns`<br>falls back to the default column set when it is left out. `group_by`, `group_order`, `sort_by` and<br>`sort_order` are left unset instead of taking their system defaults, so send the complete object if you care<br>how the view is rendered. Omit `output` altogether, or send null, to get the default output<br>|
+|position|integer \| null|false|none|The position of the view relative to the other views. null is accepted and behaves exactly like leaving the<br>property out, which places the view last<br>|
+|restriction|[ViewRestrictionInput](#schemaviewrestrictioninput)|false|none|Who may access the view. Send null to remove any restriction and give every agent in the account access.<br>Omitting the property on an update leaves the current restriction untouched.<br>|
+|title|string|true|none|The title of the view. Must not exceed 255 characters|
+
 <h2 id="tocS_ViewObject">ViewObject</h2>
 <!-- backwards compatibility -->
 <a id="schemaviewobject"></a>
@@ -99175,6 +103409,37 @@ An object explaining how the ticket was created. See the [Via object reference](
 |title|string|false|none|The title of the view|
 |updated_at|string(date-time)|false|read-only|The time the view was last updated|
 
+<h2 id="tocS_ViewOutputInput">ViewOutputInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewoutputinput"></a>
+<a id="schema_ViewOutputInput"></a>
+<a id="tocSviewoutputinput"></a>
+<a id="tocsviewoutputinput"></a>
+
+```json
+{
+  "columns": [
+    "string"
+  ],
+  "group_by": "string",
+  "group_order": "string",
+  "sort_by": "string",
+  "sort_order": "string"
+}
+```
+
+The columns, grouping and sorting used when the view is rendered in the agent interface.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|columns|[string \| integer(int64)]|false|none|The columns to display, in order. System columns are given by name (see [View columns](#view-columns));<br>custom fields by their numeric id or by their title. Entries that resolve to no field, and the "score"<br>column, are silently dropped rather than rejected. A maximum of 15 columns is enforced after that filtering -<br>more than that fails validation. null and an empty array differ, and neither matches omitting the property:<br>`[]` is a real empty column set, while null falls back to "satisfaction_score", "description", "requester",<br>"created", "status", "assignee" - not to the "description", "requester", "created", "updated", "group",<br>"assignee" set an omitted `columns` produces. On the `id` form of `POST /api/v2/views/preview/count` null<br>keeps the referenced view's columns instead<br>|
+|group_by|string \| null|false|none|The column the tickets are grouped by. Unrecognised values are stored without error and simply do not group<br>the view. An explicit null is accepted and leaves the view ungrouped<br>|
+|group_order|string \| null|false|none|The direction the groups are ordered in. "asc" (case-insensitive) orders ascending and any other value,<br>including null, orders descending. Leaving it out orders descending when the output is built from scratch; on<br>the `id` form of `POST /api/v2/views/preview/count` the existing view's grouping direction is kept<br>|
+|sort_by|string \| null|false|none|The column the tickets are sorted by. "id" is stored as "nice_id". An explicit null is accepted and leaves<br>the view unsorted, which on the `id` form of `POST /api/v2/views/preview/count` clears the referenced view's<br>sort rather than keeping it<br>|
+|sort_order|string \| null|false|none|The direction the tickets are sorted in. Send it explicitly, because the two paths disagree on the fallback:<br>when the output is built from scratch only "asc" (case-insensitive) sorts ascending, but on the `id` form of<br>`POST /api/v2/views/preview/count` anything other than "desc", including an absent or null value, sorts<br>ascending<br>|
+
 <h2 id="tocS_ViewPreviewConditionInput">ViewPreviewConditionInput</h2>
 <!-- backwards compatibility -->
 <a id="schemaviewpreviewconditioninput"></a>
@@ -99200,6 +103465,163 @@ A single condition of the previewed view definition. See the
 |field|string|false|none|The ticket property the condition tests, such as "status", "priority", "group_id" or "current_tags".<br>Use "custom_fields_{id}" (or "ticket_fields_{id}") for a custom field. A condition object with no `field`<br>is silently discarded instead of returning an error.<br>|
 |operator|string|false|none|The comparison operator, such as "is", "is_not", "less_than", "greater_than" or "includes". Defaults to "is" when omitted|
 |value|string \| null \| integer(int64) \| [string \| integer(int64)]|false|none|The value the condition compares against. A scalar and a single-element array are equivalent - the value is<br>always wrapped in an array before it is used. null is normalized to an empty value, which is what<br>value-less conditions such as "group_is_set_with_no_assignee" expect<br>|
+
+<h2 id="tocS_ViewPreviewCountConditionInput">ViewPreviewCountConditionInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewpreviewcountconditioninput"></a>
+<a id="schema_ViewPreviewCountConditionInput"></a>
+<a id="tocSviewpreviewcountconditioninput"></a>
+<a id="tocsviewpreviewcountconditioninput"></a>
+
+```json
+{
+  "field": "string",
+  "operator": "string",
+  "value": "string"
+}
+```
+
+A single condition of the previewed view definition. See the
+[Conditions reference](/documentation/ticketing/reference-guides/conditions-reference).
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|field|string \| null|false|none|The ticket property the condition tests, for example "status", "priority", "group_id" or "current_tags".<br>Use "custom_fields_{id}" (or "ticket_fields_{id}") for a custom field. A condition object with no `field`<br>is silently discarded instead of returning an error, and so is one whose `field` is null.<br>|
+|operator|string \| null|false|none|The comparison operator, for example "is", "is_not", "less_than", "greater_than" or "includes". Defaults to "is" when omitted or null|
+|value|string \| null \| integer(int64) \| [string \| integer(int64)]|false|none|The value the condition compares against. A scalar and a single-element array are equivalent - the value is<br>always wrapped in an array before it is used. null is normalized to an empty value, which is what<br>value-less conditions such as "group_is_set_with_no_assignee" expect<br>|
+
+<h2 id="tocS_ViewPreviewCountInput">ViewPreviewCountInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewpreviewcountinput"></a>
+<a id="schema_ViewPreviewCountInput"></a>
+<a id="tocSviewpreviewcountinput"></a>
+<a id="tocsviewpreviewcountinput"></a>
+
+```json
+{
+  "all": [
+    {
+      "field": "string",
+      "operator": "string",
+      "value": "string"
+    }
+  ],
+  "any": [
+    {
+      "field": "string",
+      "operator": "string",
+      "value": "string"
+    }
+  ],
+  "conditions": {
+    "all": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "any": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ]
+  },
+  "id": 0,
+  "output": {
+    "columns": [
+      "string"
+    ],
+    "group_by": "string",
+    "group_order": "string",
+    "sort_by": "string",
+    "sort_order": "string"
+  }
+}
+```
+
+The view definition to count tickets for. Nothing is persisted. Unless `id` is given, at least one `all`
+condition must be on "status", "type", "group_id", "assignee_id", "requester_id", "organization_id", "due_date",
+"support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD", "CLOSED") or, on accounts with
+custom statuses, "custom_status_id", otherwise the definition is rejected as invalid. With `id` the referenced
+view's own conditions are merged in first and can satisfy the requirement on their own. Each of the properties
+below accepts an explicit null, which behaves exactly like leaving that property out.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|all|[[ViewPreviewCountConditionInput](#schemaviewpreviewcountconditioninput)]|false|none|The conditions a ticket must all meet to be counted. May also be supplied as `conditions.all`|
+|any|[[ViewPreviewCountConditionInput](#schemaviewpreviewcountconditioninput)]|false|none|The conditions a ticket must meet at least one of to be counted. May also be supplied as `conditions.any`|
+|conditions|object \| null|false|none|An alternative way of supplying `all` and `any`, mirroring the `conditions` object of the response. The<br>top-level `all` and `any` properties take precedence when both forms are sent<br>|
+|id|integer(int64) \| null \| string|false|none|An existing active view to base the preview on, or the string alias "incoming" for the built-in incoming<br>view. The conditions supplied here are then merged into that view's own conditions rather than replacing<br>them. Inactive views cannot be previewed. A numeric string is accepted for the id and coerced. null is<br>accepted and previews a view built from scratch, the same as leaving the property out<br>|
+|output|object|false|none|The columns, grouping and sorting of the previewed view. It does not change the returned count, but it is<br>still validated, so more than 15 columns fails the request. When `id` is given the supplied properties are<br>merged into that view's own output; otherwise the object is built from scratch, where only `columns` falls<br>back to the default column set and the grouping and sorting properties are left unset<br>|
+
+<h2 id="tocS_ViewPreviewCountRequest">ViewPreviewCountRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewpreviewcountrequest"></a>
+<a id="schema_ViewPreviewCountRequest"></a>
+<a id="tocSviewpreviewcountrequest"></a>
+<a id="tocsviewpreviewcountrequest"></a>
+
+```json
+{
+  "_include_archive": true,
+  "view": {
+    "all": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "any": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "conditions": {
+      "all": [
+        {
+          "field": "string",
+          "operator": "string",
+          "value": "string"
+        }
+      ],
+      "any": [
+        {
+          "field": "string",
+          "operator": "string",
+          "value": "string"
+        }
+      ]
+    },
+    "id": 0,
+    "output": {
+      "columns": [
+        "string"
+      ],
+      "group_by": "string",
+      "group_order": "string",
+      "sort_by": "string",
+      "sort_order": "string"
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|_include_archive|boolean \| null|false|none|Internal. Whether archived tickets are included in the count. Defaults to false, and an explicit null is treated as false|
+|view|[ViewPreviewCountInput](#schemaviewpreviewcountinput)|true|none|The view definition to count tickets for. Nothing is persisted. Unless `id` is given, at least one `all`<br>condition must be on "status", "type", "group_id", "assignee_id", "requester_id", "organization_id", "due_date",<br>"support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD", "CLOSED") or, on accounts with<br>custom statuses, "custom_status_id", otherwise the definition is rejected as invalid. With `id` the referenced<br>view's own conditions are merged in first and can satisfy the requirement on their own. Each of the properties<br>below accepts an explicit null, which behaves exactly like leaving that property out.<br>|
 
 <h2 id="tocS_ViewPreviewInput">ViewPreviewInput</h2>
 <!-- backwards compatibility -->
@@ -99364,6 +103786,76 @@ The columns, grouping and sorting used when the previewed view is rendered.
 |paginate|boolean|false|none|When true, the preview results are paginated using the `page` and `per_page` query parameters|
 |view|[ViewPreviewInput](#schemaviewpreviewinput)|true|none|The view definition to preview. Nothing is persisted. Unless `id` is given, at least one `all` condition must<br>be on "status", "type", "group_id", "assignee_id", "requester_id", "organization_id", "due_date",<br>"support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD", "CLOSED") or, on accounts with<br>custom statuses, "custom_status_id". Otherwise the definition is rejected as invalid. With `id` the referenced<br>view's own conditions are merged in first and can satisfy the requirement on their own.<br>|
 
+<h2 id="tocS_ViewRequest">ViewRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewrequest"></a>
+<a id="schema_ViewRequest"></a>
+<a id="tocSviewrequest"></a>
+<a id="tocsviewrequest"></a>
+
+```json
+{
+  "view": {
+    "active": true,
+    "all": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "any": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "conditions": {
+      "all": [
+        {
+          "field": "string",
+          "operator": "string",
+          "value": "string"
+        }
+      ],
+      "any": [
+        {
+          "field": "string",
+          "operator": "string",
+          "value": "string"
+        }
+      ]
+    },
+    "description": "string",
+    "output": {
+      "columns": [
+        "string"
+      ],
+      "group_by": "string",
+      "group_order": "string",
+      "sort_by": "string",
+      "sort_order": "string"
+    },
+    "position": 0,
+    "restriction": {
+      "id": 0,
+      "ids": [
+        0
+      ],
+      "type": "string"
+    },
+    "title": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|view|[ViewInput](#schemaviewinput)|true|none|The writable attributes accepted when creating a view.|
+
 <h2 id="tocS_ViewResponse">ViewResponse</h2>
 <!-- backwards compatibility -->
 <a id="schemaviewresponse"></a>
@@ -99448,6 +103940,180 @@ The columns, grouping and sorting used when the previewed view is rendered.
 |groups|[object]|false|none|none|
 |rows|[object]|false|none|none|
 |view|[ViewObject](#schemaviewobject)|false|none|none|
+
+<h2 id="tocS_ViewRestrictionInput">ViewRestrictionInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewrestrictioninput"></a>
+<a id="schema_ViewRestrictionInput"></a>
+<a id="tocSviewrestrictioninput"></a>
+<a id="tocsviewrestrictioninput"></a>
+
+```json
+{
+  "id": 0,
+  "ids": [
+    0
+  ],
+  "type": "string"
+}
+```
+
+Who may access the view. Send null to remove any restriction and give every agent in the account access.
+Omitting the property on an update leaves the current restriction untouched.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64) \| string|false|none|The id of the single group or user the view is restricted to. Ignored when `ids` is present. A numeric string<br>is accepted and coerced, as in the example request body on the Create View endpoint<br>|
+|ids|[integer(int64) \| string]|false|none|The ids of the groups the view is restricted to, and the preferred form for `type` "Group". All of them<br>become the view's groups. For `type` "User" only the first id is used. Either `id` or `ids` must resolve to<br>an existing group or user, otherwise the request fails validation. null, like an empty array, falls back to<br>`id`<br>|
+|type|string|true|none|Whether the view is restricted to a user ("User") or to one or more groups ("Group"). The value is<br>normalized before it is checked, so lower case and plural spellings are accepted too. "Account" is also<br>valid, but it requires the account's own id in `id`, so sending `restriction: null` is the usual way to make<br>a view account-wide. Any other value, for example "Role" or "Actor", is rejected with a 400 on<br>`restriction.type`. Omitting `type` still raises a server error rather than returning a 400<br>|
+
+<h2 id="tocS_ViewUpdateInput">ViewUpdateInput</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewupdateinput"></a>
+<a id="schema_ViewUpdateInput"></a>
+<a id="tocSviewupdateinput"></a>
+<a id="tocsviewupdateinput"></a>
+
+```json
+{
+  "active": true,
+  "all": [
+    {
+      "field": "string",
+      "operator": "string",
+      "value": "string"
+    }
+  ],
+  "any": [
+    {
+      "field": "string",
+      "operator": "string",
+      "value": "string"
+    }
+  ],
+  "conditions": {
+    "all": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "any": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ]
+  },
+  "description": "string",
+  "output": {
+    "columns": [
+      "string"
+    ],
+    "group_by": "string",
+    "group_order": "string",
+    "sort_by": "string",
+    "sort_order": "string"
+  },
+  "restriction": {
+    "id": 0,
+    "ids": [
+      0
+    ],
+    "type": "string"
+  },
+  "title": "string"
+}
+```
+
+The writable attributes accepted when updating a view. Every property is optional and anything left out is
+left unchanged, with the exception of the condition and `output` properties noted below.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|active|boolean \| null|false|none|Whether the view is displayed. null is accepted and ignored, leaving the current value unchanged|
+|all|[[ViewConditionInput](#schemaviewconditioninput)]|false|none|The conditions a ticket must all meet to be included in the view. The whole condition set is replaced, so<br>send every condition you want to keep: sending `all` on its own **also clears the view's `any` conditions**.<br>At least one `all` condition must be on "status", "type", "group_id", "assignee_id", "requester_id",<br>"organization_id", "due_date", "support_type", one of the status duration fields ("OPEN", "PENDING", "HOLD",<br>"CLOSED") or, on accounts with custom statuses, "custom_status_id", otherwise the request fails validation -<br>which is why sending `any` on its own always fails. May also be supplied as `conditions.all`. **null and an<br>empty array are not the same thing here**: null is accepted and ignored, leaving the view's conditions<br>untouched, while `[]` is a real replacement with an empty condition set and fails the validation above. There<br>is no way to clear a view's conditions. A form-urlencoded client may send the array as an indexed hash<br>(`all[0][field]=status`), which is accepted like the JSON array form - also for `any` and the nested<br>`conditions` arrays<br>|
+|any|[[ViewConditionInput](#schemaviewconditioninput)]|false|none|The conditions a ticket must meet at least one of to be included in the view. The whole condition set is<br>replaced, so send every condition you want to keep, together with the `all` conditions. May also be supplied<br>as `conditions.any`. **null and an empty array are not the same thing here**: null is accepted and ignored,<br>leaving the view's conditions untouched, while `[]` replaces the `any` set with an empty one<br>|
+|conditions|object \| null|false|none|An alternative way of supplying `all` and `any`, mirroring the `conditions` object of the response. The<br>top-level `all` and `any` properties take precedence when both forms are sent. Supplying only one of<br>`conditions.all` or `conditions.any` clears the other one. null is accepted and ignored, leaving the view's<br>conditions untouched<br>|
+|description|string \| null|false|none|The description of the view. Must not exceed 512 characters. Send null to clear the description|
+|output|object|false|none|The columns, grouping and sorting of the view. **This object is not merged into the current one.** Anything<br>you leave out is discarded: only `columns` falls back to the default column set, while `group_by`,<br>`group_order`, `sort_by` and `sort_order` are cleared rather than defaulted. So sending `output` with only<br>`columns` clears the view's grouping and sorting, and sending it with only `group_by` resets the view's<br>columns to the default set. Send the complete `output` object on every update. Leaving it out keeps the<br>view's current output, and so does sending null - an explicit null is accepted but changes nothing on this<br>endpoint, it does not reset the output<br>|
+|restriction|[ViewRestrictionInput](#schemaviewrestrictioninput)|false|none|Who may access the view. Send null to remove any restriction and give every agent in the account access.<br>Omitting the property on an update leaves the current restriction untouched.<br>|
+|title|string|false|none|The title of the view. Must not exceed 255 characters|
+
+<h2 id="tocS_ViewUpdateRequest">ViewUpdateRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemaviewupdaterequest"></a>
+<a id="schema_ViewUpdateRequest"></a>
+<a id="tocSviewupdaterequest"></a>
+<a id="tocsviewupdaterequest"></a>
+
+```json
+{
+  "view": {
+    "active": true,
+    "all": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "any": [
+      {
+        "field": "string",
+        "operator": "string",
+        "value": "string"
+      }
+    ],
+    "conditions": {
+      "all": [
+        {
+          "field": "string",
+          "operator": "string",
+          "value": "string"
+        }
+      ],
+      "any": [
+        {
+          "field": "string",
+          "operator": "string",
+          "value": "string"
+        }
+      ]
+    },
+    "description": "string",
+    "output": {
+      "columns": [
+        "string"
+      ],
+      "group_by": "string",
+      "group_order": "string",
+      "sort_by": "string",
+      "sort_order": "string"
+    },
+    "restriction": {
+      "id": 0,
+      "ids": [
+        0
+      ],
+      "type": "string"
+    },
+    "title": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|view|[ViewUpdateInput](#schemaviewupdateinput)|true|none|The writable attributes accepted when updating a view. Every property is optional and anything left out is<br>left unchanged, with the exception of the condition and `output` properties noted below.<br>|
 
 <h2 id="tocS_ViewsCountResponse">ViewsCountResponse</h2>
 <!-- backwards compatibility -->

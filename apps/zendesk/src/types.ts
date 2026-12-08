@@ -1,1010 +1,896 @@
 type UserForAdmin = {
-  active?: boolean | undefined
-  agent_brand_ids?: bigint[] | undefined
-  alias?: string | undefined
-  chat_only?: boolean | undefined
-  created_at?: string | undefined
-  custom_role_id?: (bigint | null) | undefined
-  default_group_id?: bigint | undefined
-  details?: string | undefined
-  email?: string | undefined
-  external_id?: (string | null) | undefined
-  iana_time_zone?: string | undefined
-  id?: bigint | undefined
-  last_login_at?: string | undefined
-  locale?: string | undefined
-  locale_id?: bigint | undefined
-  moderator?: boolean | undefined
+  active?: boolean
+  agent_brand_ids?: bigint[]
+  alias?: string
+  chat_only?: boolean
+  created_at?: string
+  custom_role_id?: bigint | null
+  default_group_id?: bigint
+  details?: string
+  email?: string
+  external_id?: string | null
+  iana_time_zone?: string
+  id?: bigint
+  last_login_at?: string
+  locale?: string
+  locale_id?: bigint
+  moderator?: boolean
   name: string
-  notes?: string | undefined
-  only_private_comments?: boolean | undefined
-  organization_id?: (bigint | null) | undefined
-  phone?: (string | null) | undefined
-  photo?: ({ [x: string]: unknown } | null) | undefined
-  remote_photo_url?: string | undefined
-  report_csv?: boolean | undefined
-  restricted_agent?: boolean | undefined
-  role?: string | undefined
-  role_type?: (number | null) | undefined
-  separation?: { brand_id?: bigint | undefined; scope: 'account' | 'brand' } | undefined
-  shared?: boolean | undefined
-  shared_agent?: boolean | undefined
-  shared_phone_number?: (boolean | null) | undefined
-  signature?: string | undefined
-  suspended?: boolean | undefined
-  suspension_details?: ({ channels: ('all' | 'messaging')[] } | null) | undefined
-  tags?: string[] | undefined
-  ticket_restriction?: (string | null) | undefined
-  time_zone?: string | undefined
-  two_factor_auth_enabled?: (boolean | null) | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
-  user_fields?: { [x: string]: unknown } | undefined
-  verified?: boolean | undefined
+  notes?: string
+  only_private_comments?: boolean
+  organization_id?: bigint | null
+  phone?: string | null
+  photo?: { [key: string]: unknown } | null
+  remote_photo_url?: string
+  report_csv?: boolean
+  restricted_agent?: boolean
+  role?: string
+  role_type?: number | null
+  separation?: { brand_id?: bigint; scope: 'account' | 'brand' }
+  shared?: boolean
+  shared_agent?: boolean
+  shared_phone_number?: boolean | null
+  signature?: string
+  suspended?: boolean
+  suspension_details?: { channels: ('all' | 'messaging')[] } | null
+  tags?: string[]
+  ticket_restriction?: string | null
+  time_zone?: string
+  two_factor_auth_enabled?: boolean | null
+  updated_at?: string
+  url?: string
+  user_fields?: { [key: string]: unknown }
+  verified?: boolean
 }
 type UserForEndUser = {
-  created_at?: string | undefined
-  email?: string | undefined
-  iana_time_zone?: string | undefined
-  id?: bigint | undefined
-  locale?: string | undefined
-  locale_id?: bigint | undefined
+  created_at?: string
+  email?: string
+  iana_time_zone?: string
+  id?: bigint
+  locale?: string
+  locale_id?: bigint
   name: string
-  organization_id?: bigint | undefined
-  phone?: string | undefined
-  photo?: { [x: string]: unknown } | undefined
-  role?: string | undefined
-  shared_phone_number?: boolean | undefined
-  time_zone?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
-  verified?: boolean | undefined
+  organization_id?: bigint
+  phone?: string
+  photo?: { [key: string]: unknown }
+  role?: string
+  shared_phone_number?: boolean
+  time_zone?: string
+  updated_at?: string
+  url?: string
+  verified?: boolean
 }
 type UserObject = UserForAdmin | UserForEndUser
-type UsersResponse = { users?: UserObject[] | undefined }
+type UsersResponse = { users?: UserObject[] }
 type ReverseLookupResponse = UsersResponse
 type AccountSettingsEmailObject = {
-  accept_wildcard_emails?: boolean | undefined
-  custom_dkim_domain?: boolean | undefined
-  email_category_outcome_overrides?:
-    | {
-        adult_content?: 'default' | 'accept' | 'suspend' | undefined
-        blocklisted?: 'default' | 'accept' | 'suspend' | undefined
-        marketing?: 'default' | 'accept' | 'suspend' | undefined
-        phishing?: 'default' | 'accept' | 'suspend' | undefined
-        scam?: 'default' | 'accept' | 'suspend' | undefined
-        slightly_spam?: 'default' | 'accept' | 'suspend' | undefined
-        spam?: 'default' | 'accept' | 'suspend' | undefined
-      }
-    | undefined
-  email_hc_ai_agent_comments?: boolean | undefined
-  email_sender_authentication?: boolean | undefined
-  email_sender_authentication_profile?: 'default' | 'enhanced' | 'enhancedAllTraffic' | undefined
-  email_status?: boolean | undefined
-  email_template_photos?: boolean | undefined
-  email_template_selection?: boolean | undefined
-  email_voice_ai_agent_comments?: boolean | undefined
-  gmail_actions?: boolean | undefined
-  gmail_fallback_enabled?: boolean | undefined
-  html_mail_template?: string | undefined
-  mail_delimiter?: string | undefined
-  modern_email_template?: boolean | undefined
-  multi_recipient_email_tickets?: boolean | undefined
-  no_mail_delimiter?: boolean | undefined
-  personalized_replies?: boolean | undefined
-  rich_content_in_emails?: boolean | undefined
-  send_gmail_messages_via_gmail?: boolean | undefined
-  text_mail_template?: string | undefined
+  accept_wildcard_emails?: boolean
+  custom_dkim_domain?: boolean
+  email_category_outcome_overrides?: {
+    adult_content?: 'default' | 'accept' | 'suspend'
+    blocklisted?: 'default' | 'accept' | 'suspend'
+    marketing?: 'default' | 'accept' | 'suspend'
+    phishing?: 'default' | 'accept' | 'suspend'
+    scam?: 'default' | 'accept' | 'suspend'
+    slightly_spam?: 'default' | 'accept' | 'suspend'
+    spam?: 'default' | 'accept' | 'suspend'
+  }
+  email_hc_ai_agent_comments?: boolean
+  email_sender_authentication?: boolean
+  email_sender_authentication_profile?: 'default' | 'enhanced' | 'enhancedAllTraffic'
+  email_status?: boolean
+  email_template_photos?: boolean
+  email_template_selection?: boolean
+  email_voice_ai_agent_comments?: boolean
+  gmail_actions?: boolean
+  gmail_fallback_enabled?: boolean
+  html_mail_template?: string
+  mail_delimiter?: string
+  modern_email_template?: boolean
+  multi_recipient_email_tickets?: boolean
+  no_mail_delimiter?: boolean
+  personalized_replies?: boolean
+  rich_content_in_emails?: boolean
+  send_gmail_messages_via_gmail?: boolean
+  text_mail_template?: string
 }
-type EmailSettingsResponse = {
-  settings?: { email?: AccountSettingsEmailObject | undefined } | undefined
-}
+type EmailSettingsResponse = { settings?: { email?: AccountSettingsEmailObject } }
 type UpdateEmailSettingsRequest = { settings: { email: AccountSettingsEmailObject } }
 type AccountSettingsActiveFeaturesObject = {
-  agent_forwarding?: boolean | undefined
-  allow_ccs?: boolean | undefined
-  allow_email_template_customization?: boolean | undefined
-  automatic_answers?: boolean | undefined
-  bcc_archiving?: boolean | undefined
-  benchmark_opt_out?: boolean | undefined
-  business_hours?: boolean | undefined
-  chat?: boolean | undefined
-  chat_about_my_ticket?: boolean | undefined
-  csat_reason_code?: boolean | undefined
-  custom_dkim_domain?: boolean | undefined
-  customer_context_as_default?: boolean | undefined
-  customer_satisfaction?: boolean | undefined
-  customer_satisfaction_survey?: boolean | undefined
-  dynamic_contents?: boolean | undefined
-  explore?: boolean | undefined
-  explore_on_support_ent_plan?: boolean | undefined
-  explore_on_support_pro_plan?: boolean | undefined
-  facebook?: boolean | undefined
-  facebook_login?: boolean | undefined
-  fallback_composer?: boolean | undefined
-  forum_analytics?: boolean | undefined
-  good_data_and_explore?: boolean | undefined
-  google_login?: boolean | undefined
-  is_abusive?: boolean | undefined
-  light_agents?: boolean | undefined
-  markdown?: boolean | undefined
-  on_hold_status?: boolean | undefined
-  organization_access_enabled?: boolean | undefined
-  rich_content_in_emails?: boolean | undefined
-  sandbox?: boolean | undefined
-  satisfaction_prediction?: boolean | undefined
-  suspended_ticket_notification?: boolean | undefined
-  ticket_forms?: boolean | undefined
-  ticket_tagging?: boolean | undefined
-  topic_suggestion?: boolean | undefined
-  twitter?: boolean | undefined
-  twitter_login?: boolean | undefined
-  user_org_fields?: boolean | undefined
-  user_tagging?: boolean | undefined
-  voice?: boolean | undefined
+  agent_forwarding?: boolean
+  allow_ccs?: boolean
+  allow_email_template_customization?: boolean
+  automatic_answers?: boolean
+  bcc_archiving?: boolean
+  benchmark_opt_out?: boolean
+  business_hours?: boolean
+  chat?: boolean
+  chat_about_my_ticket?: boolean
+  csat_reason_code?: boolean
+  custom_dkim_domain?: boolean
+  customer_context_as_default?: boolean
+  customer_satisfaction?: boolean
+  customer_satisfaction_survey?: boolean
+  dynamic_contents?: boolean
+  explore?: boolean
+  explore_on_support_ent_plan?: boolean
+  explore_on_support_pro_plan?: boolean
+  facebook?: boolean
+  facebook_login?: boolean
+  fallback_composer?: boolean
+  forum_analytics?: boolean
+  good_data_and_explore?: boolean
+  google_login?: boolean
+  is_abusive?: boolean
+  light_agents?: boolean
+  markdown?: boolean
+  on_hold_status?: boolean
+  organization_access_enabled?: boolean
+  rich_content_in_emails?: boolean
+  sandbox?: boolean
+  satisfaction_prediction?: boolean
+  suspended_ticket_notification?: boolean
+  ticket_forms?: boolean
+  ticket_tagging?: boolean
+  topic_suggestion?: boolean
+  twitter?: boolean
+  twitter_login?: boolean
+  user_org_fields?: boolean
+  user_tagging?: boolean
+  voice?: boolean
 }
 type AccountSettingsAgentObject = {
-  agent_home?: boolean | undefined
-  agent_workspace?: boolean | undefined
-  aw_self_serve_migration_enabled?: boolean | undefined
-  focus_mode?: boolean | undefined
-  idle_timeout_enabled?: boolean | undefined
-  unified_agent_statuses?: boolean | undefined
+  agent_home?: boolean
+  agent_workspace?: boolean
+  aw_self_serve_migration_enabled?: boolean
+  focus_mode?: boolean
+  idle_timeout_enabled?: boolean
+  unified_agent_statuses?: boolean
 }
 type AccountSettingsApiObject = {
-  accepted_api_agreement?: boolean | undefined
-  api_password_access_end_users?: boolean | undefined
-  api_token_access?: string | undefined
+  accepted_api_agreement?: boolean
+  api_password_access_end_users?: boolean
+  api_token_access?: string
 }
 type AccountSettingsAppsObject = {
-  create_private?: boolean | undefined
-  create_public?: boolean | undefined
-  use?: boolean | undefined
+  create_private?: boolean
+  create_public?: boolean
+  use?: boolean
 }
-type AccountSettingsBillingObject = { backend?: string | undefined }
+type AccountSettingsBillingObject = { backend?: string }
 type AccountSettingsBrandingObject = {
-  favicon_url?: (string | null) | undefined
-  header_color?: string | undefined
-  header_logo_url?: (string | null) | undefined
-  page_background_color?: string | undefined
-  tab_background_color?: string | undefined
-  text_color?: string | undefined
+  favicon_url?: string | null
+  header_color?: string
+  header_logo_url?: string | null
+  page_background_color?: string
+  tab_background_color?: string
+  text_color?: string
 }
 type AccountSettingsBrandsObject = {
-  brand_user_separation_scope_query_default?: '0' | 'default_brand' | 'all' | 'error' | undefined
-  default_brand_id?: bigint | undefined
-  end_user_across_brand_requests?: boolean | undefined
-  end_user_upgrade_brand_association_behavior?: string | undefined
-  new_agent_brand_association_behavior?: string | undefined
-  require_brand_on_new_tickets?: boolean | undefined
+  brand_user_separation_scope_query_default?: '0' | 'default_brand' | 'all' | 'error'
+  default_brand_id?: bigint
+  end_user_across_brand_requests?: boolean
+  end_user_upgrade_brand_association_behavior?: string
+  new_agent_brand_association_behavior?: string
+  require_brand_on_new_tickets?: boolean
 }
 type AccountSettingsCdnObject = {
-  cdn_provider?: string | undefined
-  fallback_cdn_provider?: string | undefined
-  hosts?: { name?: string | undefined; url?: string | undefined }[] | undefined
+  cdn_provider?: string
+  fallback_cdn_provider?: string
+  hosts?: { name?: string; url?: string }[]
 }
 type AccountSettingsChatObject = {
-  available?: boolean | undefined
-  enabled?: boolean | undefined
-  integrated?: boolean | undefined
-  maximum_request_count?: number | undefined
-  welcome_message?: string | undefined
+  available?: boolean
+  enabled?: boolean
+  integrated?: boolean
+  maximum_request_count?: number
+  welcome_message?: string
 }
-type AccountSettingsCrossSellObject = {
-  show_chat_tooltip?: boolean | undefined
-  xsell_source?: (string | null) | undefined
-}
-type AccountSettingsDeviceObject = {
-  enabled?: boolean | undefined
-  hide_ip?: boolean | undefined
-  hide_location?: boolean | undefined
-}
+type AccountSettingsCrossSellObject = { show_chat_tooltip?: boolean; xsell_source?: string | null }
+type AccountSettingsDeviceObject = { enabled?: boolean; hide_ip?: boolean; hide_location?: boolean }
 type AccountSettingsGoogleAppsObject = {
-  has_google_apps?: boolean | undefined
-  has_google_apps_admin?: boolean | undefined
+  has_google_apps?: boolean
+  has_google_apps_admin?: boolean
 }
-type AccountSettingsGroupObject = { check_group_name_uniqueness?: boolean | undefined }
+type AccountSettingsGroupObject = { check_group_name_uniqueness?: boolean }
 type AccountSettingsKnowledgeObject = {
-  default_search_filters_brands?: string | undefined
-  default_search_filters_categories?: string | undefined
-  default_search_filters_external_content_sources?: string | undefined
-  default_search_filters_locales?: string | undefined
-  default_search_filters_sections?: string | undefined
-  generative_answers?: boolean | undefined
-  require_article_templates?: boolean | undefined
-  search_articles?: boolean | undefined
-  search_community_posts?: boolean | undefined
-  search_external_content?: boolean | undefined
+  default_search_filters_brands?: string
+  default_search_filters_categories?: string
+  default_search_filters_external_content_sources?: string
+  default_search_filters_locales?: string
+  default_search_filters_sections?: string
+  generative_answers?: boolean
+  require_article_templates?: boolean
+  search_articles?: boolean
+  search_community_posts?: boolean
+  search_external_content?: boolean
 }
-type AccountSettingsLimitsObject = { attachment_size?: number | undefined }
-type AccountSettingsLocalizationObject = { locale_ids?: bigint[] | undefined }
-type AccountSettingsLotusObject = {
-  pod_id?: bigint | undefined
-  prefer_lotus?: boolean | undefined
-  reporting?: boolean | undefined
-}
+type AccountSettingsLimitsObject = { attachment_size?: number }
+type AccountSettingsLocalizationObject = { locale_ids?: bigint[] }
+type AccountSettingsLotusObject = { pod_id?: bigint; prefer_lotus?: boolean; reporting?: boolean }
 type AccountSettingsMessageInactivityObject = {
-  default_localized_messages?:
-    | {
-        pre_solved_message_1?: string | undefined
-        pre_solved_message_2?: string | undefined
-        solved_message?: string | undefined
-      }
-    | undefined
-  enabled?: boolean | undefined
-  end_session?: boolean | undefined
-  reminders?:
-    | {
-        message: string
-        tags?: string[] | undefined
-        ticket_status_id?: (bigint | null) | undefined
-        timeout?: (number | null) | undefined
-      }[]
-    | undefined
-  ticket_status_id?: bigint | undefined
-  timeout?: number | undefined
+  default_localized_messages?: {
+    pre_solved_message_1?: string
+    pre_solved_message_2?: string
+    solved_message?: string
+  }
+  enabled?: boolean
+  end_session?: boolean
+  reminders?: {
+    message: string
+    tags?: string[]
+    ticket_status_id?: bigint | null
+    timeout?: number | null
+  }[]
+  ticket_status_id?: bigint
+  timeout?: number
 }
-type AccountSettingsMetricsObject = { account_size?: string | undefined }
+type AccountSettingsMetricsObject = { account_size?: string }
 type AccountSettingsOnboardingObject = {
-  checklist_onboarding_version?: number | undefined
-  onboarding_segments?: (string | null) | undefined
-  product_sign_up?: (string | null) | undefined
+  checklist_onboarding_version?: number
+  onboarding_segments?: string | null
+  product_sign_up?: string | null
 }
 type AccountSettingsRoutingObject = {
-  autorouting_tag?: string | undefined
-  enabled?: boolean | undefined
-  max_email_capacity?: number | undefined
-  max_messaging_capacity?: number | undefined
-  reassignment_messaging_enabled?: boolean | undefined
-  reassignment_messaging_timeout?: number | undefined
-  reassignment_talk_timeout?: number | undefined
+  autorouting_tag?: string
+  enabled?: boolean
+  max_email_capacity?: number
+  max_messaging_capacity?: number
+  reassignment_messaging_enabled?: boolean
+  reassignment_messaging_timeout?: number
+  reassignment_talk_timeout?: number
 }
 type AccountSettingsRuleObject = {
-  macro_most_used?: boolean | undefined
-  macro_order?: string | undefined
-  skill_based_filtered_views?: { [x: string]: unknown }[] | undefined
-  using_skill_based_routing?: boolean | undefined
+  macro_most_used?: boolean
+  macro_order?: string
+  skill_based_filtered_views?: { [key: string]: unknown }[]
+  using_skill_based_routing?: boolean
 }
 type AccountSettingsSideConversationsObject = {
-  email_channel?: boolean | undefined
-  msteams_channel?: boolean | undefined
-  show_in_context_panel?: boolean | undefined
-  slack_channel?: boolean | undefined
-  tickets_channel?: boolean | undefined
+  email_channel?: boolean
+  msteams_channel?: boolean
+  show_in_context_panel?: boolean
+  slack_channel?: boolean
+  tickets_channel?: boolean
 }
-type AccountSettingsStatisticsObject = {
-  forum?: boolean | undefined
-  rule_usage?: boolean | undefined
-  search?: boolean | undefined
-}
+type AccountSettingsStatisticsObject = { forum?: boolean; rule_usage?: boolean; search?: boolean }
 type AccountSettingsTicketFormObject = {
-  raw_ticket_forms_instructions?: string | undefined
-  ticket_forms_instructions?: string | undefined
+  raw_ticket_forms_instructions?: string
+  ticket_forms_instructions?: string
 }
 type AccountSettingsTicketObject = {
-  accepted_new_collaboration_tos?: boolean | undefined
-  agent_collision?: boolean | undefined
-  agent_invitation_enabled?: boolean | undefined
-  agent_ticket_deletion?: boolean | undefined
-  allow_group_reset?: boolean | undefined
-  assign_default_organization?: boolean | undefined
-  assign_tickets_upon_solve?: boolean | undefined
-  auto_translation_enabled?: boolean | undefined
-  auto_updated_ccs_followers_rules?: boolean | undefined
-  chat_sla_enablement?: boolean | undefined
-  collaboration?: boolean | undefined
-  comments_public_by_default?: boolean | undefined
-  default_solved_ticket_reassignment_strategy?: string | undefined
-  default_to_draft_mode?: boolean | undefined
-  email_attachments?: boolean | undefined
-  email_redact_attachments_when_placeholders_disallow?: boolean | undefined
-  emoji_autocompletion?: boolean | undefined
-  follower_and_email_cc_collaborations?: boolean | undefined
-  has_color_text?: boolean | undefined
-  is_first_comment_private_enabled?: boolean | undefined
-  light_agent_email_ccs_allowed?: boolean | undefined
-  list_empty_views?: boolean | undefined
-  list_newest_comments_first?: boolean | undefined
-  markdown_ticket_comments?: boolean | undefined
-  maximum_personal_views_to_list?: number | undefined
-  modern_ticket_reassignment?: boolean | undefined
-  private_attachments?: boolean | undefined
-  rich_text_comments?: boolean | undefined
-  show_modern_ticket_reassignment?: boolean | undefined
-  status_hold?: boolean | undefined
-  tagging?: boolean | undefined
-  using_skill_based_routing?: boolean | undefined
+  accepted_new_collaboration_tos?: boolean
+  agent_collision?: boolean
+  agent_invitation_enabled?: boolean
+  agent_ticket_deletion?: boolean
+  allow_group_reset?: boolean
+  assign_default_organization?: boolean
+  assign_tickets_upon_solve?: boolean
+  auto_translation_enabled?: boolean
+  auto_updated_ccs_followers_rules?: boolean
+  chat_sla_enablement?: boolean
+  collaboration?: boolean
+  comments_public_by_default?: boolean
+  default_solved_ticket_reassignment_strategy?: string
+  default_to_draft_mode?: boolean
+  email_attachments?: boolean
+  email_redact_attachments_when_placeholders_disallow?: boolean
+  emoji_autocompletion?: boolean
+  follower_and_email_cc_collaborations?: boolean
+  has_color_text?: boolean
+  is_first_comment_private_enabled?: boolean
+  light_agent_email_ccs_allowed?: boolean
+  list_empty_views?: boolean
+  list_newest_comments_first?: boolean
+  markdown_ticket_comments?: boolean
+  maximum_personal_views_to_list?: number
+  modern_ticket_reassignment?: boolean
+  private_attachments?: boolean
+  rich_text_comments?: boolean
+  show_modern_ticket_reassignment?: boolean
+  status_hold?: boolean
+  tagging?: boolean
+  using_skill_based_routing?: boolean
 }
-type AccountSettingsTwitterObject = { shorten_url?: string | undefined }
+type AccountSettingsTwitterObject = { shorten_url?: string }
 type AccountSettingsUserObject = {
-  agent_created_welcome_emails?: boolean | undefined
-  end_user_phone_number_validation?: boolean | undefined
-  have_gravatars_enabled?: boolean | undefined
-  language_selection?: boolean | undefined
-  multiple_organizations?: boolean | undefined
-  tagging?: boolean | undefined
-  time_zone_selection?: boolean | undefined
+  agent_created_welcome_emails?: boolean
+  end_user_phone_number_validation?: boolean
+  have_gravatars_enabled?: boolean
+  language_selection?: boolean
+  multiple_organizations?: boolean
+  tagging?: boolean
+  time_zone_selection?: boolean
 }
 type AccountSettingsVoiceObject = {
-  agent_confirmation_when_forwarding?: boolean | undefined
-  agent_wrap_up_after_calls?: boolean | undefined
-  enabled?: boolean | undefined
-  logging?: boolean | undefined
-  maximum_queue_size?: number | undefined
-  maximum_queue_wait_time?: number | undefined
-  only_during_business_hours?: boolean | undefined
-  outbound_enabled?: boolean | undefined
-  recordings_public?: boolean | undefined
-  uk_mobile_forwarding?: boolean | undefined
+  agent_confirmation_when_forwarding?: boolean
+  agent_wrap_up_after_calls?: boolean
+  enabled?: boolean
+  logging?: boolean
+  maximum_queue_size?: number
+  maximum_queue_wait_time?: number
+  only_during_business_hours?: boolean
+  outbound_enabled?: boolean
+  recordings_public?: boolean
+  uk_mobile_forwarding?: boolean
 }
 type AccountSettingsObject = {
-  active_features?: AccountSettingsActiveFeaturesObject | undefined
-  agents?: AccountSettingsAgentObject | undefined
-  api?: AccountSettingsApiObject | undefined
-  apps?: AccountSettingsAppsObject | undefined
-  billing?: AccountSettingsBillingObject | undefined
-  branding?: AccountSettingsBrandingObject | undefined
-  brands?: AccountSettingsBrandsObject | undefined
-  cdn?: AccountSettingsCdnObject | undefined
-  chat?: AccountSettingsChatObject | undefined
-  cross_sell?: AccountSettingsCrossSellObject | undefined
-  device_metadata?: AccountSettingsDeviceObject | undefined
-  email?: AccountSettingsEmailObject | undefined
-  google_apps?: AccountSettingsGoogleAppsObject | undefined
-  groups?: AccountSettingsGroupObject | undefined
-  knowledge?: AccountSettingsKnowledgeObject | undefined
-  limits?: AccountSettingsLimitsObject | undefined
-  localization?: AccountSettingsLocalizationObject | undefined
-  lotus?: AccountSettingsLotusObject | undefined
-  messaging_inactivity?: AccountSettingsMessageInactivityObject | undefined
-  metrics?: AccountSettingsMetricsObject | undefined
-  onboarding?: AccountSettingsOnboardingObject | undefined
-  routing?: AccountSettingsRoutingObject | undefined
-  rule?: AccountSettingsRuleObject | undefined
-  side_conversations?: AccountSettingsSideConversationsObject | undefined
-  statistics?: AccountSettingsStatisticsObject | undefined
-  ticket_form?: AccountSettingsTicketFormObject | undefined
-  tickets?: AccountSettingsTicketObject | undefined
-  twitter?: AccountSettingsTwitterObject | undefined
-  user?: AccountSettingsUserObject | undefined
-  voice?: AccountSettingsVoiceObject | undefined
+  active_features?: AccountSettingsActiveFeaturesObject
+  agents?: AccountSettingsAgentObject
+  api?: AccountSettingsApiObject
+  apps?: AccountSettingsAppsObject
+  billing?: AccountSettingsBillingObject
+  branding?: AccountSettingsBrandingObject
+  brands?: AccountSettingsBrandsObject
+  cdn?: AccountSettingsCdnObject
+  chat?: AccountSettingsChatObject
+  cross_sell?: AccountSettingsCrossSellObject
+  device_metadata?: AccountSettingsDeviceObject
+  email?: AccountSettingsEmailObject
+  google_apps?: AccountSettingsGoogleAppsObject
+  groups?: AccountSettingsGroupObject
+  knowledge?: AccountSettingsKnowledgeObject
+  limits?: AccountSettingsLimitsObject
+  localization?: AccountSettingsLocalizationObject
+  lotus?: AccountSettingsLotusObject
+  messaging_inactivity?: AccountSettingsMessageInactivityObject
+  metrics?: AccountSettingsMetricsObject
+  onboarding?: AccountSettingsOnboardingObject
+  routing?: AccountSettingsRoutingObject
+  rule?: AccountSettingsRuleObject
+  side_conversations?: AccountSettingsSideConversationsObject
+  statistics?: AccountSettingsStatisticsObject
+  ticket_form?: AccountSettingsTicketFormObject
+  tickets?: AccountSettingsTicketObject
+  twitter?: AccountSettingsTwitterObject
+  user?: AccountSettingsUserObject
+  voice?: AccountSettingsVoiceObject
 }
-type AccountSettingsResponse = { settings?: AccountSettingsObject | undefined }
-type AccountSettingsUpdateRequest = {
-  settings: {
-    active_features?:
-      | {
-          access_logs_enabled?: boolean | undefined
-          agent_task_lists?: boolean | undefined
-          allow_ccs?: boolean | undefined
-          approvals_activated?: boolean | undefined
-          approvers_as_end_users?: boolean | undefined
-          audit_logs_gdpr?: boolean | undefined
-          automatic_answers?: boolean | undefined
-          business_hours?: boolean | undefined
-          custom_objects_activated?: boolean | undefined
-          customer_satisfaction?: boolean | undefined
-          release_control_enabled?: boolean | undefined
-          ticket_tagging?: boolean | undefined
-          user_tagging?: boolean | undefined
-        }
-      | undefined
-    agents?:
-      | {
-          agent_dashboard_enabled?: boolean | undefined
-          agent_home?: boolean | undefined
-          agent_workspace?: boolean | undefined
-          ai_async_comment_translations_eap_enabled?: boolean | undefined
-          ai_translation_disclosure_enabled?: boolean | undefined
-          dark_mode_agent_workspace?: boolean | undefined
-          dark_mode_terms_and_conditions_accepted?: boolean | undefined
-          explore_zra_monitoring_assistant_enabled?: boolean | undefined
-          focus_mode?: boolean | undefined
-          idle_timeout_enabled?: boolean | undefined
-          show_user_profile_page_toggle?: boolean | undefined
-          spell_checker_enabled?: boolean | undefined
-          split_view_enabled?: boolean | undefined
-          split_view_tos_accepted?: boolean | undefined
-          suggested_assignees_all_groups?: boolean | undefined
-          suggested_assignees_eap_enabled?: boolean | undefined
-          suggested_assignees_group_ids?: number[] | undefined
-          unified_agent_statuses?: boolean | undefined
-          unified_navigation_enabled?: boolean | undefined
-          unified_navigation_terms_and_conditions_accepted?: boolean | undefined
-        }
-      | undefined
-    ai?:
-      | {
-          admin_copilot_conversational_enabled?: boolean | undefined
-          macro_content_suggestions_title_gen_enabled?: boolean | undefined
-        }
-      | undefined
-    api?:
-      | {
-          accepted_api_agreement?: true | undefined
-          api_password_access?: boolean | undefined
-          api_password_access_end_users?: boolean | undefined
-          api_token_access?: boolean | undefined
-        }
-      | undefined
-    approvals?: { slack_workspace?: string | undefined } | undefined
-    automatic_answers?: { threshold?: string | undefined } | undefined
-    branding?:
-      | {
-          header_color?: string | undefined
-          page_background_color?: string | undefined
-          tab_background_color?: string | undefined
-          text_color?: string | undefined
-        }
-      | undefined
-    brands?:
-      | {
-          brand_user_separation_scope_query_default?: string | undefined
-          default_brand_id?: bigint | undefined
-          end_user_across_brand_requests?: boolean | undefined
-          end_user_upgrade_brand_association_behavior?: string | undefined
-          new_agent_brand_association_behavior?: string | undefined
-          require_brand_on_new_tickets?: boolean | undefined
-        }
-      | undefined
-    cross_sell?: { show_chat_tooltip?: boolean | undefined } | undefined
-    device_metadata?:
-      | {
-          enabled?: boolean | undefined
-          hide_ip?: boolean | undefined
-          hide_location?: boolean | undefined
-        }
-      | undefined
-    email?:
-      | {
-          accept_wildcard_emails?: boolean | undefined
-          custom_dkim_domain?: boolean | undefined
-          email_category_outcome_overrides?:
-            | {
-                adult_content?: 'default' | 'accept' | 'suspend' | undefined
-                blocklisted?: 'default' | 'accept' | 'suspend' | undefined
-                marketing?: 'default' | 'accept' | 'suspend' | undefined
-                phishing?: 'default' | 'accept' | 'suspend' | undefined
-                scam?: 'default' | 'accept' | 'suspend' | undefined
-                slightly_spam?: 'default' | 'accept' | 'suspend' | undefined
-                spam?: 'default' | 'accept' | 'suspend' | undefined
-              }
-            | undefined
-          email_hc_ai_agent_comments?: boolean | undefined
-          email_sender_authentication?: boolean | undefined
-          email_sender_authentication_profile?:
-            | 'default'
-            | 'enhanced'
-            | 'enhancedAllTraffic'
-            | undefined
-          email_status?: boolean | undefined
-          email_template_photos?: boolean | undefined
-          email_template_selection?: boolean | undefined
-          email_voice_ai_agent_comments?: boolean | undefined
-          gmail_actions?: boolean | undefined
-          gmail_fallback_enabled?: boolean | undefined
-          html_mail_template?: string | undefined
-          mail_delimiter?: string | undefined
-          modern_email_template?: boolean | undefined
-          multi_recipient_email_tickets?: boolean | undefined
-          no_mail_delimiter?: boolean | undefined
-          personalized_replies?: boolean | undefined
-          rich_content_in_emails?: boolean | undefined
-          send_gmail_messages_via_gmail?: boolean | undefined
-          text_mail_template?: string | undefined
-        }
-      | undefined
-    google_apps?: { has_google_apps_admin?: boolean | undefined } | undefined
-    groups?: { check_group_name_uniqueness?: boolean | undefined } | undefined
-    it_asset_management?:
-      | { enabled?: boolean | undefined; universal_import_enabled?: boolean | undefined }
-      | undefined
-    knowledge?:
-      | {
-          default_search_filters_brands?: string | undefined
-          default_search_filters_categories?: string | undefined
-          default_search_filters_external_content_sources?: string | undefined
-          default_search_filters_locales?: string | undefined
-          default_search_filters_sections?: string | undefined
-          generative_answers?: boolean | undefined
-          require_article_templates?: boolean | undefined
-          search_articles?: boolean | undefined
-          search_community_posts?: boolean | undefined
-          search_external_content?: boolean | undefined
-        }
-      | undefined
-    localization?:
-      | {
-          default_locale_identifier?: string | undefined
-          locale_ids?: number[] | undefined
-          time_zone?: string | undefined
-          uses_12_hour_clock?: boolean | undefined
-        }
-      | undefined
-    messaging?:
-      | {
-          messaging_end_session?: boolean | undefined
-          messaging_end_user_presence?: boolean | undefined
-          messaging_ticket_subject_template?: 'requester_name' | 'requester_id' | undefined
-          messaging_trust_unverified_claim?: boolean | undefined
-          messaging_use_unverified_email?: boolean | undefined
-        }
-      | undefined
-    messaging_inactivity?:
-      | {
-          enabled?: boolean | undefined
-          end_session?: boolean | undefined
-          reminders?:
-            | {
-                message: string
-                tags?: string[] | undefined
-                ticket_status_id?: (number | null) | undefined
-                timeout?: number | undefined
-              }[]
-            | undefined
-          ticket_status_id?: number | undefined
-          timeout?: number | undefined
-        }
-      | undefined
-    messaging_routing?:
-      | {
-          agents_can_set_max_chats?: boolean | undefined
-          auto_accept?: boolean | undefined
-          distribution_method?: 'pull' | 'push' | undefined
-          enable_pull_at_max?: boolean | undefined
-          enabled?: boolean | undefined
-          idle_reassignment?: boolean | undefined
-          idle_timeout?: number | undefined
-          limit_type?: 'account' | 'agent' | undefined
-          max_concurrent_chats?: number | undefined
-          pause_idle_agents?: boolean | undefined
-          pause_idle_chats?: number | undefined
-          pause_idle_status?: 'away' | 'invisible' | undefined
-          pull?: { limit_concurrent_chats?: boolean | undefined } | undefined
-          push?: { limit_concurrent_chats?: boolean | undefined } | undefined
-        }
-      | undefined
-    notifications?: { notifications_preference_admin_setting?: boolean | undefined } | undefined
-    onboarding?:
-      | {
-          checklist_onboarding_version?: number | undefined
-          onboarding_segments?: string | undefined
-        }
-      | undefined
-    qa?: { quality_score_opted_out?: boolean | undefined } | undefined
-    realtime_insights?:
-      | {
-          anomaly_detection?: boolean | undefined
-          enabled?: boolean | undefined
-          trending_topics_summary?: boolean | undefined
-        }
-      | undefined
-    routing?:
-      | {
-          assignment_method?:
-            | 'highest_spare_capacity'
-            | 'round_robin'
-            | 'highest_percentage_spare_capacity'
-            | undefined
-          auto_accept_messaging_enabled?: boolean | undefined
-          auto_open_email_enabled?: boolean | undefined
-          autorouting_tag?: string | undefined
-          enabled?: boolean | undefined
-          focus_mode_enabled?: boolean | undefined
-          max_email_capacity?: number | undefined
-          max_messaging_capacity?: number | undefined
-          messaging_activity_routing_enabled?: boolean | undefined
-          missed_messaging_assignments?:
-            | {
-                agent_unified_status_id?: number | undefined
-                enabled?: boolean | undefined
-                limit?: number | undefined
-              }
-            | undefined
-          missed_talk_assignments?:
-            | {
-                agent_unified_status_id?: number | undefined
-                enabled?: boolean | undefined
-                limit?: number | undefined
-              }
-            | undefined
-          reassignment_agent_status_change_enabled?: boolean | undefined
-          reassignment_agent_status_change_messaging_agent_statuses?: number[] | undefined
-          reassignment_agent_status_change_messaging_enabled?: boolean | undefined
-          reassignment_agent_status_change_messaging_ticket_priorities?: number[] | undefined
-          reassignment_agent_status_change_support_agent_statuses?: number[] | undefined
-          reassignment_agent_status_change_support_enabled?: boolean | undefined
-          reassignment_agent_status_change_support_ticket_priorities?: number[] | undefined
-          reassignment_messaging_enabled?: boolean | undefined
-          reassignment_messaging_timeout?: number | undefined
-          reassignment_reopened_tickets_enabled?: boolean | undefined
-          reassignment_reopened_tickets_messaging_enabled?: boolean | undefined
-          reassignment_reopened_tickets_messaging_statuses?: number[] | undefined
-          reassignment_reopened_tickets_support_enabled?: boolean | undefined
-          reassignment_reopened_tickets_support_statuses?: number[] | undefined
-          reassignment_talk_timeout?: number | undefined
-          reassignment_through_queues_enabled?: boolean | undefined
-          skills_enabled?: boolean | undefined
-          skills_timeout_enabled?: boolean | undefined
-          skills_timeout_messaging?: number | undefined
-          skills_timeout_support?: number | undefined
-          skills_timeout_talk?: number | undefined
-          throttle_cool_down_time?: number | undefined
-          throttle_enabled_email?: boolean | undefined
-          throttle_enabled_messaging?: boolean | undefined
-          throttle_percentage_email?: number | undefined
-          throttle_percentage_messaging?: number | undefined
-          throttle_ramp_up_time_email?: number | undefined
-          throttle_ramp_up_time_messaging?: number | undefined
-          ticket_sorting_prioritize_sla?: boolean | undefined
-          transform_to_email_enabled?: boolean | undefined
-        }
-      | undefined
-    rule?:
-      | {
-          enable_macro_suggestions?: boolean | undefined
-          macro_most_used?: boolean | undefined
-          macro_order?: 'alphabetical' | 'position' | undefined
-          skill_based_filtered_views?: number[] | number | undefined
-        }
-      | undefined
-    saas_management_enabled?: boolean | undefined
-    sandbox?: { creation_in_progress?: boolean | undefined } | undefined
-    side_conversations?:
-      | {
-          email_channel?: boolean | undefined
-          msteams_channel?: boolean | undefined
-          show_in_context_panel?: boolean | undefined
-          slack_channel?: boolean | undefined
-          tickets_channel?: boolean | undefined
-        }
-      | undefined
-    surveys?: { theming_integration_enabled?: boolean | undefined } | undefined
-    ticket_form?: { ticket_forms_instructions?: string | undefined } | undefined
-    tickets?:
-      | {
-          accepted_new_collaboration_tos?: boolean | undefined
-          agent_can_change_requester?: boolean | undefined
-          agent_email_ccs_become_followers?: boolean | undefined
-          agent_invitation_enabled?: boolean | undefined
-          agent_ticket_deletion?: boolean | undefined
-          allow_group_reset?: boolean | undefined
-          app_shortcuts_context_panel_enabled?: boolean | undefined
-          assign_tickets_upon_solve?: boolean | undefined
-          attachment_otp?: boolean | undefined
-          attachment_otp_duration?: number | undefined
-          attachment_public_duration?: number | undefined
-          attachment_public_expiration?: boolean | undefined
-          audio_recorder_enabled?: boolean | undefined
-          auto_translation_enabled?: boolean | undefined
-          auto_updated_ccs_followers_rules?: boolean | undefined
-          bcc_archive_address?: string | undefined
-          cc_blacklist?: string | undefined
-          cc_email_template?: string | undefined
-          cc_subject_template?: string | undefined
-          ccs_followers_no_rollback?: boolean | undefined
-          ccs_requester_excluded_public_comments?: boolean | undefined
-          chat_sla_enablement?: boolean | undefined
-          collaboration?: boolean | undefined
-          collaborators_addable_only_by_agents?: boolean | undefined
-          collaborators_settable_in_help_center?: boolean | undefined
-          comment_email_ccs_allowed?: boolean | undefined
-          comments_public_by_default?: boolean | undefined
-          copy_original_assignee_and_group_to_followup?: boolean | undefined
-          custom_allowed_attachment_file_types_list?: string | undefined
-          custom_statuses_enabled?: boolean | undefined
-          default_solved_ticket_reassignment_strategy?: string | undefined
-          default_to_draft_mode?: boolean | undefined
-          edit_ticket_skills_permission?: number | undefined
-          email_attachments?: boolean | undefined
-          email_ccs_addable_only_by_agents_via_email?: boolean | undefined
-          email_comments_public?: boolean | undefined
-          email_redact_attachments_when_placeholders_disallow?: boolean | undefined
-          emoji_autocompletion?: boolean | undefined
-          end_user_attachments?: boolean | undefined
-          follower_and_email_cc_collaborations?: boolean | undefined
-          follower_email_template?: string | undefined
-          follower_subject_template?: string | undefined
-          has_color_text?: boolean | undefined
-          is_first_comment_private_enabled?: boolean | undefined
-          light_agent_email_ccs_allowed?: boolean | undefined
-          list_empty_views?: boolean | undefined
-          list_newest_comments_first?: boolean | undefined
-          markdown_ticket_comments?: boolean | undefined
-          messaging_transcript_public?: boolean | undefined
-          modern_ticket_reassignment?: boolean | undefined
-          modify_closed_tickets_customer_setting?: boolean | undefined
-          only_allowed_attachment_file_types?: string | boolean | undefined
-          only_allowed_attachment_file_types_agreement?: string | undefined
-          private_attachments?: boolean | undefined
-          private_end_user_attachments?: boolean | undefined
-          push_solved_ticket_reassignment_strategy_now?: boolean | undefined
-          reengagement?: boolean | undefined
-          render_custom_uri_hyperlinks?: string | undefined
-          rich_text_comments?: boolean | undefined
-          show_modern_ticket_reassignment?: boolean | undefined
-          slack_reaction_ticket_creation?: boolean | undefined
-          sunco_private_attachments_enabled?: boolean | undefined
-          suspended_ticket_notification?:
-            | { email_list?: string | undefined; frequency?: number | undefined }
-            | undefined
-          tagging?: boolean | undefined
-          third_party_end_user_public_comments?: boolean | undefined
-          ticket_auto_tagging?: boolean | undefined
-          ticket_email_ccs_suspension_threshold?: number | undefined
-          ticket_followers_allowed?: boolean | undefined
-          ticket_id_sequence?: string | undefined
-          ticket_tags_via_widget?: boolean | undefined
-        }
-      | undefined
-    user?:
-      | {
-          agent_created_welcome_emails?: boolean | undefined
-          end_user_phone_number_validation?: boolean | undefined
-          have_gravatars_enabled?: boolean | undefined
-          tagging?: boolean | undefined
-        }
-      | undefined
+type AccountSettingsResponse = { settings?: AccountSettingsObject }
+type AccountSettingsActiveFeaturesInput = {
+  access_logs_enabled?: boolean
+  agent_task_lists?: boolean
+  allow_ccs?: boolean
+  approvals_activated?: boolean
+  approvers_as_end_users?: boolean
+  audit_logs_gdpr?: boolean
+  automatic_answers?: boolean
+  business_hours?: boolean
+  custom_objects_activated?: boolean
+  customer_satisfaction?: boolean
+  release_control_enabled?: boolean
+  ticket_tagging?: boolean
+  user_tagging?: boolean
+}
+type AccountSettingsAgentsInput = {
+  agent_dashboard_enabled?: boolean
+  agent_home?: boolean
+  agent_workspace?: boolean
+  ai_async_comment_translations_eap_enabled?: boolean
+  ai_translation_disclosure_enabled?: boolean
+  dark_mode_agent_workspace?: boolean
+  dark_mode_terms_and_conditions_accepted?: boolean
+  explore_zra_monitoring_assistant_enabled?: boolean
+  focus_mode?: boolean
+  idle_timeout_enabled?: boolean
+  show_user_profile_page_toggle?: boolean
+  spell_checker_enabled?: boolean
+  split_view_enabled?: boolean
+  split_view_tos_accepted?: boolean
+  suggested_assignees_all_groups?: boolean
+  suggested_assignees_eap_enabled?: boolean
+  suggested_assignees_group_ids?: number[]
+  unified_agent_statuses?: boolean
+  unified_navigation_enabled?: boolean
+  unified_navigation_terms_and_conditions_accepted?: boolean
+}
+type AccountSettingsAiInput = {
+  admin_copilot_conversational_enabled?: boolean
+  macro_content_suggestions_title_gen_enabled?: boolean
+}
+type AccountSettingsApiInput = {
+  accepted_api_agreement?: true
+  api_password_access?: boolean
+  api_password_access_end_users?: boolean
+  api_token_access?: boolean
+}
+type AccountSettingsApprovalsInput = { slack_workspace?: string }
+type AccountSettingsAutomaticAnswersInput = { threshold?: string }
+type AccountSettingsBrandingInput = {
+  header_color?: string
+  page_background_color?: string
+  tab_background_color?: string
+  text_color?: string
+}
+type AccountSettingsBrandsInput = {
+  brand_user_separation_scope_query_default?: string
+  default_brand_id?: bigint
+  end_user_across_brand_requests?: boolean
+  end_user_upgrade_brand_association_behavior?: string
+  new_agent_brand_association_behavior?: string
+  require_brand_on_new_tickets?: boolean
+}
+type AccountSettingsCrossSellInput = { show_chat_tooltip?: boolean }
+type AccountSettingsDeviceMetadataInput = {
+  enabled?: boolean
+  hide_ip?: boolean
+  hide_location?: boolean
+}
+type AccountSettingsEmailInput = {
+  accept_wildcard_emails?: boolean
+  custom_dkim_domain?: boolean
+  email_category_outcome_overrides?: {
+    adult_content?: 'default' | 'accept' | 'suspend'
+    blocklisted?: 'default' | 'accept' | 'suspend'
+    marketing?: 'default' | 'accept' | 'suspend'
+    phishing?: 'default' | 'accept' | 'suspend'
+    scam?: 'default' | 'accept' | 'suspend'
+    slightly_spam?: 'default' | 'accept' | 'suspend'
+    spam?: 'default' | 'accept' | 'suspend'
   }
+  email_hc_ai_agent_comments?: boolean
+  email_sender_authentication?: boolean
+  email_sender_authentication_profile?: 'default' | 'enhanced' | 'enhancedAllTraffic'
+  email_status?: boolean
+  email_template_photos?: boolean
+  email_template_selection?: boolean
+  email_voice_ai_agent_comments?: boolean
+  gmail_actions?: boolean
+  gmail_fallback_enabled?: boolean
+  html_mail_template?: string
+  mail_delimiter?: string
+  modern_email_template?: boolean
+  multi_recipient_email_tickets?: boolean
+  no_mail_delimiter?: boolean
+  personalized_replies?: boolean
+  rich_content_in_emails?: boolean
+  send_gmail_messages_via_gmail?: boolean
+  text_mail_template?: string
 }
+type AccountSettingsGoogleAppsInput = { has_google_apps_admin?: boolean }
+type AccountSettingsGroupsInput = { check_group_name_uniqueness?: boolean }
+type AccountSettingsItAssetManagementInput = {
+  enabled?: boolean
+  universal_import_enabled?: boolean
+}
+type AccountSettingsKnowledgeInput = {
+  default_search_filters_brands?: string
+  default_search_filters_categories?: string
+  default_search_filters_external_content_sources?: string
+  default_search_filters_locales?: string
+  default_search_filters_sections?: string
+  generative_answers?: boolean
+  require_article_templates?: boolean
+  search_articles?: boolean
+  search_community_posts?: boolean
+  search_external_content?: boolean
+}
+type AccountSettingsLocalizationInput = {
+  default_locale_identifier?: string
+  locale_ids?: number[]
+  time_zone?: string
+  uses_12_hour_clock?: boolean
+}
+type AccountSettingsMessagingInput = {
+  messaging_end_session?: boolean
+  messaging_end_user_presence?: boolean
+  messaging_ticket_subject_template?: 'requester_name' | 'requester_id'
+  messaging_trust_unverified_claim?: boolean
+  messaging_use_unverified_email?: boolean
+}
+type AccountSettingsMessagingInactivityInput = {
+  enabled?: boolean
+  end_session?: boolean
+  reminders?: {
+    message: string
+    tags?: string[]
+    ticket_status_id?: number | null
+    timeout?: number
+  }[]
+  ticket_status_id?: number
+  timeout?: number
+}
+type AccountSettingsMessagingRoutingInput = {
+  agents_can_set_max_chats?: boolean
+  auto_accept?: boolean
+  distribution_method?: 'pull' | 'push'
+  enable_pull_at_max?: boolean
+  enabled?: boolean
+  idle_reassignment?: boolean
+  idle_timeout?: number
+  limit_type?: 'account' | 'agent'
+  max_concurrent_chats?: number
+  pause_idle_agents?: boolean
+  pause_idle_chats?: number
+  pause_idle_status?: 'away' | 'invisible'
+  pull?: { limit_concurrent_chats?: boolean }
+  push?: { limit_concurrent_chats?: boolean }
+}
+type AccountSettingsNotificationsInput = { notifications_preference_admin_setting?: boolean }
+type AccountSettingsOnboardingInput = {
+  checklist_onboarding_version?: number
+  onboarding_segments?: string
+}
+type AccountSettingsQaInput = { quality_score_opted_out?: boolean }
+type AccountSettingsRealtimeInsightsInput = {
+  anomaly_detection?: boolean
+  enabled?: boolean
+  trending_topics_summary?: boolean
+}
+type AccountSettingsRoutingInput = {
+  assignment_method?: 'highest_spare_capacity' | 'round_robin' | 'highest_percentage_spare_capacity'
+  auto_accept_messaging_enabled?: boolean
+  auto_open_email_enabled?: boolean
+  autorouting_tag?: string
+  enabled?: boolean
+  focus_mode_enabled?: boolean
+  max_email_capacity?: number
+  max_messaging_capacity?: number
+  messaging_activity_routing_enabled?: boolean
+  missed_messaging_assignments?: {
+    agent_unified_status_id?: number
+    enabled?: boolean
+    limit?: number
+  }
+  missed_talk_assignments?: { agent_unified_status_id?: number; enabled?: boolean; limit?: number }
+  reassignment_agent_status_change_enabled?: boolean
+  reassignment_agent_status_change_messaging_agent_statuses?: number[]
+  reassignment_agent_status_change_messaging_enabled?: boolean
+  reassignment_agent_status_change_messaging_ticket_priorities?: number[]
+  reassignment_agent_status_change_support_agent_statuses?: number[]
+  reassignment_agent_status_change_support_enabled?: boolean
+  reassignment_agent_status_change_support_ticket_priorities?: number[]
+  reassignment_messaging_enabled?: boolean
+  reassignment_messaging_timeout?: number
+  reassignment_reopened_tickets_enabled?: boolean
+  reassignment_reopened_tickets_messaging_enabled?: boolean
+  reassignment_reopened_tickets_messaging_statuses?: number[]
+  reassignment_reopened_tickets_support_enabled?: boolean
+  reassignment_reopened_tickets_support_statuses?: number[]
+  reassignment_talk_timeout?: number
+  reassignment_through_queues_enabled?: boolean
+  skills_enabled?: boolean
+  skills_timeout_enabled?: boolean
+  skills_timeout_messaging?: number
+  skills_timeout_support?: number
+  skills_timeout_talk?: number
+  throttle_cool_down_time?: number
+  throttle_enabled_email?: boolean
+  throttle_enabled_messaging?: boolean
+  throttle_percentage_email?: number
+  throttle_percentage_messaging?: number
+  throttle_ramp_up_time_email?: number
+  throttle_ramp_up_time_messaging?: number
+  ticket_sorting_prioritize_sla?: boolean
+  transform_to_email_enabled?: boolean
+}
+type AccountSettingsRuleInput = {
+  enable_macro_suggestions?: boolean
+  macro_most_used?: boolean
+  macro_order?: 'alphabetical' | 'position'
+  skill_based_filtered_views?: number[] | number
+}
+type AccountSettingsSandboxInput = { creation_in_progress?: boolean }
+type AccountSettingsSideConversationsInput = {
+  email_channel?: boolean
+  msteams_channel?: boolean
+  show_in_context_panel?: boolean
+  slack_channel?: boolean
+  tickets_channel?: boolean
+}
+type AccountSettingsSurveysInput = { theming_integration_enabled?: boolean }
+type AccountSettingsTicketFormInput = { ticket_forms_instructions?: string }
+type AccountSettingsTicketsInput = {
+  accepted_new_collaboration_tos?: boolean
+  agent_can_change_requester?: boolean
+  agent_email_ccs_become_followers?: boolean
+  agent_invitation_enabled?: boolean
+  agent_ticket_deletion?: boolean
+  allow_group_reset?: boolean
+  app_shortcuts_context_panel_enabled?: boolean
+  assign_tickets_upon_solve?: boolean
+  attachment_otp?: boolean
+  attachment_otp_duration?: number
+  attachment_public_duration?: number
+  attachment_public_expiration?: boolean
+  audio_recorder_enabled?: boolean
+  auto_translation_enabled?: boolean
+  auto_updated_ccs_followers_rules?: boolean
+  bcc_archive_address?: string
+  cc_blacklist?: string
+  cc_email_template?: string
+  cc_subject_template?: string
+  ccs_followers_no_rollback?: boolean
+  ccs_requester_excluded_public_comments?: boolean
+  chat_sla_enablement?: boolean
+  collaboration?: boolean
+  collaborators_addable_only_by_agents?: boolean
+  collaborators_settable_in_help_center?: boolean
+  comment_email_ccs_allowed?: boolean
+  comments_public_by_default?: boolean
+  copy_original_assignee_and_group_to_followup?: boolean
+  custom_allowed_attachment_file_types_list?: string
+  custom_statuses_enabled?: boolean
+  default_solved_ticket_reassignment_strategy?: string
+  default_to_draft_mode?: boolean
+  edit_ticket_skills_permission?: number
+  email_attachments?: boolean
+  email_ccs_addable_only_by_agents_via_email?: boolean
+  email_comments_public?: boolean
+  email_redact_attachments_when_placeholders_disallow?: boolean
+  emoji_autocompletion?: boolean
+  end_user_attachments?: boolean
+  follower_and_email_cc_collaborations?: boolean
+  follower_email_template?: string
+  follower_subject_template?: string
+  has_color_text?: boolean
+  is_first_comment_private_enabled?: boolean
+  light_agent_email_ccs_allowed?: boolean
+  list_empty_views?: boolean
+  list_newest_comments_first?: boolean
+  markdown_ticket_comments?: boolean
+  messaging_transcript_public?: boolean
+  modern_ticket_reassignment?: boolean
+  modify_closed_tickets_customer_setting?: boolean
+  only_allowed_attachment_file_types?: string | boolean
+  only_allowed_attachment_file_types_agreement?: string
+  private_attachments?: boolean
+  private_end_user_attachments?: boolean
+  push_solved_ticket_reassignment_strategy_now?: boolean
+  reengagement?: boolean
+  render_custom_uri_hyperlinks?: string
+  rich_text_comments?: boolean
+  show_modern_ticket_reassignment?: boolean
+  slack_reaction_ticket_creation?: boolean
+  sunco_private_attachments_enabled?: boolean
+  suspended_ticket_notification?: { email_list?: string; frequency?: number }
+  tagging?: boolean
+  third_party_end_user_public_comments?: boolean
+  ticket_auto_tagging?: boolean
+  ticket_email_ccs_suspension_threshold?: number
+  ticket_followers_allowed?: boolean
+  ticket_id_sequence?: string
+  ticket_tags_via_widget?: boolean
+}
+type AccountSettingsUserInput = {
+  agent_created_welcome_emails?: boolean
+  end_user_phone_number_validation?: boolean
+  have_gravatars_enabled?: boolean
+  tagging?: boolean
+}
+type AccountSettingsUpdateInput = {
+  active_features?: AccountSettingsActiveFeaturesInput
+  agents?: AccountSettingsAgentsInput
+  ai?: AccountSettingsAiInput
+  api?: AccountSettingsApiInput
+  approvals?: AccountSettingsApprovalsInput
+  automatic_answers?: AccountSettingsAutomaticAnswersInput
+  branding?: AccountSettingsBrandingInput
+  brands?: AccountSettingsBrandsInput
+  cross_sell?: AccountSettingsCrossSellInput
+  device_metadata?: AccountSettingsDeviceMetadataInput
+  email?: AccountSettingsEmailInput
+  google_apps?: AccountSettingsGoogleAppsInput
+  groups?: AccountSettingsGroupsInput
+  it_asset_management?: AccountSettingsItAssetManagementInput
+  knowledge?: AccountSettingsKnowledgeInput
+  localization?: AccountSettingsLocalizationInput
+  messaging?: AccountSettingsMessagingInput
+  messaging_inactivity?: AccountSettingsMessagingInactivityInput
+  messaging_routing?: AccountSettingsMessagingRoutingInput
+  notifications?: AccountSettingsNotificationsInput
+  onboarding?: AccountSettingsOnboardingInput
+  qa?: AccountSettingsQaInput
+  realtime_insights?: AccountSettingsRealtimeInsightsInput
+  routing?: AccountSettingsRoutingInput
+  rule?: AccountSettingsRuleInput
+  saas_management_enabled?: boolean
+  sandbox?: AccountSettingsSandboxInput
+  side_conversations?: AccountSettingsSideConversationsInput
+  surveys?: AccountSettingsSurveysInput
+  ticket_form?: AccountSettingsTicketFormInput
+  tickets?: AccountSettingsTicketsInput
+  user?: AccountSettingsUserInput
+}
+type AccountSettingsUpdateRequest = { settings: AccountSettingsUpdateInput }
 type TrialAccountRemoteAuthenticationInput = {
-  fingerprint?: (string | null) | undefined
-  remote_login_url?: string | undefined
-  remote_logout_url?: (string | null) | undefined
-  type?: string | undefined
+  fingerprint?: string | null
+  remote_login_url?: string
+  remote_logout_url?: string | null
+  type?: string
 }
-type TrialAccountAgentInput = {
-  email?: string | undefined
-  name?: string | undefined
-  role?: string | undefined
+type TrialAccountInput = {
+  _zd_choose_shard_udupi?: number | null
+  currency?: string | null
+  employee_service_suite_trial?: (boolean | null) | string | number
+  google_apps_domain?: string | null
+  help_desk_size?: string | null
+  language?: string | null
+  multiproduct?: (boolean | null) | string | number
+  name?: string | null
+  remote_authentication?:
+    | TrialAccountRemoteAuthenticationInput
+    | ({ [key: string]: unknown } | null)
+  remote_login_url?: string | null
+  source?: string | null
+  subdomain: string
+  suite_trial?: (boolean | null) | string | number
+  utc_offset?: (number | null) | string
+  zendesk_suite_trial?: (boolean | null) | string | number
 }
-type TrialAccountPartnerInput = { name?: string | undefined; url?: string | undefined }
+type TrialAccountAddressInput = {
+  city?: string | null
+  phone: string | number
+  province?: string | null
+  street?: string | null
+  zip?: string | null
+}
+type TrialAccountAgentInput = { email?: string; name?: string; role?: string }
+type TrialAccountOwnerInput = {
+  email: string
+  is_verified?: (string | null) | boolean | number
+  name: string
+  password?: string | null
+}
+type TrialAccountPartnerInput = { name?: string; url?: string }
 type TrialAccountRequest = {
-  account: {
-    _zd_choose_shard_udupi?: (number | null) | undefined
-    currency?: (string | null) | undefined
-    employee_service_suite_trial?: (boolean | null) | string | number | undefined
-    google_apps_domain?: (string | null) | undefined
-    help_desk_size?: (string | null) | undefined
-    language?: (string | null) | undefined
-    multiproduct?: (boolean | null) | string | number | undefined
-    name?: (string | null) | undefined
-    remote_authentication?:
-      | TrialAccountRemoteAuthenticationInput
-      | ({ [x: string]: unknown } | null)
-      | undefined
-    remote_login_url?: (string | null) | undefined
-    source?: (string | null) | undefined
-    subdomain: string
-    suite_trial?: (boolean | null) | string | number | undefined
-    utc_offset?: (number | null) | string | undefined
-    zendesk_suite_trial?: (boolean | null) | string | number | undefined
-  }
-  address: {
-    city?: (string | null) | undefined
-    phone: string | number
-    province?: (string | null) | undefined
-    street?: (string | null) | undefined
-    zip?: (string | null) | undefined
-  }
-  agents?: (TrialAccountAgentInput[] | null) | undefined
-  force_pod_id?: (string | null) | undefined
-  owner: {
-    email: string
-    is_verified?: (string | null) | boolean | number | undefined
-    name: string
-    password?: (string | null) | undefined
-  }
-  partner?: TrialAccountPartnerInput | ({ [x: string]: unknown } | null) | undefined
-  trial_extras?: ({ [x: string]: unknown } | null) | undefined
+  account: TrialAccountInput
+  address: TrialAccountAddressInput
+  agents?: TrialAccountAgentInput[] | null
+  force_pod_id?: string | null
+  owner: TrialAccountOwnerInput
+  partner?: TrialAccountPartnerInput | ({ [key: string]: unknown } | null)
+  trial_extras?: { [key: string]: unknown } | null
 }
-type TrialAccountObject = {
-  name?: string | undefined
-  subdomain?: string | undefined
-  url?: string | undefined
-}
-type TrialAccountResponse = { account?: TrialAccountObject | undefined }
+type TrialAccountObject = { name?: string; subdomain?: string; url?: string }
+type TrialAccountResponse = { account?: TrialAccountObject }
 type ActivityObject = {
-  actor?: {} | undefined
-  actor_id?: bigint | undefined
-  created_at?: string | undefined
-  id?: bigint | undefined
-  object?: { [x: string]: unknown } | undefined
-  target?: { [x: string]: unknown } | undefined
-  title?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
-  user?: {} | undefined
-  user_id?: bigint | undefined
-  verb?: string | undefined
+  actor?: UserObject
+  actor_id?: bigint
+  created_at?: string
+  id?: bigint
+  object?: { [key: string]: unknown }
+  target?: { [key: string]: unknown }
+  title?: string
+  updated_at?: string
+  url?: string
+  user?: UserObject
+  user_id?: bigint
+  verb?: string
 }
 type ActivitiesResponse = {
-  activities?: ActivityObject[] | undefined
-  actors?: { [x: string]: unknown }[] | undefined
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  users?: { [x: string]: unknown }[] | undefined
+  activities?: ActivityObject[]
+  actors?: { [key: string]: unknown }[]
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  users?: { [key: string]: unknown }[]
 }
-type ActivityResponse = { activity?: ActivityObject | undefined }
-type ActivitiesCountResponse = {
-  count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-}
-type ChannelFrameworkResultStatusObject = {
-  code?: string | undefined
-  description?: string | undefined
-}
+type ActivityResponse = { activity?: ActivityObject }
+type ActivitiesCountResponse = { count?: { refreshed_at?: string; value?: number } }
+type ChannelFrameworkResultStatusObject = { code?: string; description?: string }
 type ChannelFrameworkResultObject = {
-  external_resource_id?: string | undefined
-  status?: ChannelFrameworkResultStatusObject | undefined
+  external_resource_id?: string
+  status?: ChannelFrameworkResultStatusObject
 }
-type ChannelFrameworkPushResultsResponse = { results?: ChannelFrameworkResultObject[] | undefined }
+type ChannelFrameworkPushResultsResponse = { results?: ChannelFrameworkResultObject[] }
 type ApiTokenObject = {
-  active?: boolean | undefined
-  assigned_user_id?: bigint | undefined
-  created_at?: string | undefined
-  description?: (string | null) | undefined
-  id?: bigint | undefined
-  last_used?: (string | null) | undefined
-  token?: string | undefined
-  updated_at?: (string | null) | undefined
-  user_email?: string | undefined
-  user_id?: bigint | undefined
-  user_name?: string | undefined
-  visible_token?: string | undefined
+  active?: boolean
+  assigned_user_id?: bigint
+  created_at?: string
+  description?: string | null
+  id?: bigint
+  last_used?: string | null
+  token?: string
+  updated_at?: string | null
+  user_email?: string
+  user_id?: bigint
+  user_name?: string
+  visible_token?: string
 }
 type ApiTokensResponse = {
-  api_tokens?: ApiTokenObject[] | undefined
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  api_tokens?: ApiTokenObject[]
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
 }
-type ApiTokenErrorResponse = {
-  error?: { message?: string | undefined; title?: string | undefined } | undefined
-}
-type CreateApiTokenRequest = {
-  api_token?: { description?: string | undefined; user_id?: bigint | undefined } | undefined
-}
-type ApiTokenResponse = { api_token?: ApiTokenObject | undefined }
+type ApiTokenErrorResponse = { error?: { message?: string; title?: string } }
+type CreateApiTokenRequest = { api_token?: { description?: string; user_id?: bigint } }
+type ApiTokenResponse = { api_token?: ApiTokenObject }
 type ApiTokenValidationErrorResponse = {
-  description?: string | undefined
-  details?: { [x: string]: { description?: string | undefined }[] } | undefined
-  error?: string | undefined
+  description?: string
+  details?: { [key: string]: { description?: string }[] }
+  error?: string
 }
-type UpdateApiTokenRequest = {
-  api_token: { active?: boolean | undefined; description?: string | undefined }
-}
+type UpdateApiTokenRequest = { api_token: { active?: boolean; description?: string } }
 type ApprovalClarificationFlowMessagesShowResponse = {
-  approval_request_id?: string | undefined
-  clarification_flow_messages?:
-    | {
-        author?:
-          | ({
-              avatar?: (string | null) | undefined
-              id?: (bigint | null) | undefined
-              name?: (string | null) | undefined
-              role?: (string | null) | undefined
-            } | null)
-          | undefined
-        created_at?: string | undefined
-        id?: string | undefined
-        message?: string | undefined
-        via?: 'API' | 'EMAIL' | 'MSTEAMS' | 'SLACK' | 'SUPPORT' | undefined
-      }[]
-    | undefined
+  approval_request_id?: string
+  clarification_flow_messages?: {
+    author?: {
+      avatar?: string | null
+      id?: bigint | null
+      name?: string | null
+      role?: string | null
+    } | null
+    created_at?: string
+    id?: string
+    message?: string
+    via?: 'API' | 'EMAIL' | 'MSTEAMS' | 'SLACK' | 'SUPPORT'
+  }[]
 }
 type ApprovalRequestsListResponse = {
-  approval_requests?:
-    | {
-        approval_workflow_instance_id?: string | undefined
-        assignee_group?: ({ id?: bigint | undefined; name?: string | undefined } | null) | undefined
-        assignee_user?: ({ id?: bigint | undefined; name?: string | undefined } | null) | undefined
-        clarification_flow_messages?:
-          | {
-              author?:
-                | {
-                    avatar?: string | undefined
-                    email?: string | undefined
-                    id?: bigint | undefined
-                    name?: string | undefined
-                    role?: string | undefined
-                  }
-                | undefined
-              created_at?: string | undefined
-              id?: string | undefined
-              message?: string | undefined
-            }[]
-          | undefined
-        created_at?: string | undefined
-        created_by_user?:
-          | {
-              id?: bigint | undefined
-              name?: string | undefined
-              photo?: { content_url?: string | undefined } | undefined
-            }
-          | undefined
-        decided_at?: (string | null) | undefined
-        decisions?:
-          | {
-              decided_at?: string | undefined
-              decided_by_user?:
-                | ({
-                    id?: bigint | undefined
-                    name?: string | undefined
-                    photo?: { content_url?: string | undefined } | undefined
-                  } | null)
-                | undefined
-              decision_notes?: (string | null) | undefined
-              origination_type?:
-                | 'UI_ORIGINATION'
-                | 'API_ORIGINATION'
-                | 'SLACK_ORIGINATION'
-                | 'ACTION_FLOW_ORIGINATION'
-                | 'UNKNOWN_ORIGINATION'
-                | undefined
-              status?: string | undefined
-            }[]
-          | undefined
-        deeplink?: (string | null) | undefined
-        id?: string | undefined
-        message?: string | undefined
-        origination_type?:
-          | 'API_ORIGINATION'
-          | 'UI_ORIGINATION'
-          | 'TRIGGER_ORIGINATION'
-          | 'DATA_IMPORTER_ORIGINATION'
-          | 'TEMPLATE_ORIGINATION'
-          | 'ACTION_FLOW_ORIGINATION'
-          | 'UNKNOWN_ORIGINATION'
-          | undefined
-        status?: string | undefined
-        subject?: string | undefined
-        ticket_id?: (bigint | null) | undefined
-        withdrawn_reason?: (string | null) | undefined
-      }[]
-    | undefined
-  links?: { next?: (string | null) | undefined; prev?: (string | null) | undefined } | undefined
-  meta?:
-    | {
-        after_cursor?: (string | null) | undefined
-        before_cursor?: (string | null) | undefined
-        has_more?: boolean | undefined
-      }
-    | undefined
+  approval_requests?: {
+    approval_workflow_instance_id?: string
+    assignee_group?: { id?: bigint; name?: string } | null
+    assignee_user?: { id?: bigint; name?: string } | null
+    clarification_flow_messages?: {
+      author?: { avatar?: string; email?: string; id?: bigint; name?: string; role?: string }
+      created_at?: string
+      id?: string
+      message?: string
+    }[]
+    created_at?: string
+    created_by_user?: { id?: bigint; name?: string; photo?: { content_url?: string } }
+    decided_at?: string | null
+    decisions?: {
+      decided_at?: string
+      decided_by_user?: { id?: bigint; name?: string; photo?: { content_url?: string } } | null
+      decision_notes?: string | null
+      origination_type?:
+        | 'UI_ORIGINATION'
+        | 'API_ORIGINATION'
+        | 'SLACK_ORIGINATION'
+        | 'EMAIL_ORIGINATION'
+        | 'ACTION_FLOW_ORIGINATION'
+        | 'UNKNOWN_ORIGINATION'
+        | null
+      status?: string
+    }[]
+    deeplink?: string | null
+    id?: string
+    message?: string
+    origination_type?:
+      | 'API_ORIGINATION'
+      | 'UI_ORIGINATION'
+      | 'TRIGGER_ORIGINATION'
+      | 'DATA_IMPORTER_ORIGINATION'
+      | 'TEMPLATE_ORIGINATION'
+      | 'ACTION_FLOW_ORIGINATION'
+      | 'UNKNOWN_ORIGINATION'
+      | null
+    status?: string
+    subject?: string
+    ticket_id?: bigint | null
+    withdrawn_reason?: string | null
+  }[]
+  links?: { next?: string | null; prev?: string | null }
+  meta?: { after_cursor?: string | null; before_cursor?: string | null; has_more?: boolean }
 }
 type ApprovalRequestError = { code: string; title: string }
-type ApprovalRequestErrors = { errors?: ApprovalRequestError[] | undefined }
+type ApprovalRequestErrors = { errors?: ApprovalRequestError[] }
 type ApprovalRequestCreateRequest = {
-  approval_attachment_tokens?: string[] | undefined
+  approval_attachment_tokens?: string[]
   approval_requests?:
-    | (
-        | {
-            assignee_group_id?: (bigint | null) | undefined
-            assignee_user_id?: (bigint | null) | undefined
-          }[]
-        | null
-      )
-    | undefined
-  assignee_group_id?: (bigint | null) | undefined
-  assignee_user_id?: (bigint | null) | undefined
+    | { assignee_group_id?: bigint | null; assignee_user_id?: bigint | null }[]
+    | null
+  assignee_group_id?: bigint | null
+  assignee_user_id?: bigint | null
   message: string
-  metadata?:
-    | ({
-        callback_info?: ({ token?: (string | null) | undefined } | null) | undefined
-        workflow_id?: (string | null) | undefined
-      } | null)
-    | undefined
+  metadata?: {
+    callback_info?: { token?: string | null } | null
+    workflow_id?: string | null
+  } | null
   subject: string
   ticket_id: bigint
 }
 type ApprovalRequestObject = {
-  approval_workflow_instance_id?: string | undefined
-  assignee_group_id?: (bigint | null) | undefined
-  assignee_user_id?: (bigint | null) | undefined
-  created_at?: string | undefined
-  created_by_id?: bigint | undefined
-  id?: string | undefined
-  message?: string | undefined
+  approval_workflow_instance_id?: string
+  assignee_group_id?: bigint | null
+  assignee_user_id?: bigint | null
+  created_at?: string
+  created_by_id?: bigint
+  id?: string
+  message?: string
   origination_type?:
     | 'API_ORIGINATION'
     | 'UI_ORIGINATION'
@@ -1013,1069 +899,774 @@ type ApprovalRequestObject = {
     | 'TEMPLATE_ORIGINATION'
     | 'ACTION_FLOW_ORIGINATION'
     | 'UNKNOWN_ORIGINATION'
-    | undefined
-  status?: string | undefined
-  subject?: string | undefined
-  ticket_id?: bigint | undefined
+    | null
+  status?: string
+  subject?: string
+  ticket_id?: bigint
 }
 type ApprovalRequestCreateResponse = {
-  approval_request?:
-    | {
-        approval_workflow_instance_id?: string | undefined
-        assignee_group_id?: (bigint | null) | undefined
-        assignee_user_id?: (bigint | null) | undefined
-        created_at?: string | undefined
-        created_by_id?: bigint | undefined
-        id?: string | undefined
-        message?: string | undefined
-        origination_type?:
-          | 'API_ORIGINATION'
-          | 'UI_ORIGINATION'
-          | 'TRIGGER_ORIGINATION'
-          | 'DATA_IMPORTER_ORIGINATION'
-          | 'TEMPLATE_ORIGINATION'
-          | 'ACTION_FLOW_ORIGINATION'
-          | 'UNKNOWN_ORIGINATION'
-          | undefined
-        status?: string | undefined
-        subject?: string | undefined
-        ticket_id?: bigint | undefined
-      }
-    | undefined
-  approval_requests?: (ApprovalRequestObject[] | null) | undefined
+  approval_request?: ApprovalRequestObject | null
+  approval_requests?: ApprovalRequestObject[] | null
 }
 type ApprovalRequestShowResponse = {
-  approval_request?:
-    | {
-        approval_workflow_instance_id?: (string | null) | undefined
-        assignee_group?: ({ id?: bigint | undefined; name?: string | undefined } | null) | undefined
-        assignee_user?:
-          | ({
-              id?: bigint | undefined
-              name?: string | undefined
-              photo?: ({ content_url?: string | undefined } | null) | undefined
-            } | null)
-          | undefined
-        clarification_flow_messages?:
-          | {
-              author?:
-                | {
-                    avatar?: string | undefined
-                    id?: (bigint | null) | undefined
-                    name?: (string | null) | undefined
-                    role?: (string | null) | undefined
-                  }
-                | undefined
-              created_at?: string | undefined
-              id?: string | undefined
-              message?: string | undefined
-            }[]
-          | undefined
-        created_at?: string | undefined
-        created_by_user?:
-          | {
-              id?: bigint | undefined
-              name?: string | undefined
-              photo?: ({ content_url?: string | undefined } | null) | undefined
-            }
-          | undefined
-        decided_at?: (string | null) | undefined
-        decisions?:
-          | {
-              decided_at?: string | undefined
-              decided_by_user?:
-                | ({
-                    id?: bigint | undefined
-                    name?: string | undefined
-                    photo?: ({ content_url?: string | undefined } | null) | undefined
-                  } | null)
-                | undefined
-              decision_notes?: (string | null) | undefined
-              origination_type?:
-                | 'UI_ORIGINATION'
-                | 'API_ORIGINATION'
-                | 'SLACK_ORIGINATION'
-                | 'ACTION_FLOW_ORIGINATION'
-                | 'UNKNOWN_ORIGINATION'
-                | undefined
-              status?: string | undefined
-            }[]
-          | undefined
-        id?: string | undefined
-        message?: string | undefined
-        origination_type?:
-          | 'API_ORIGINATION'
-          | 'UI_ORIGINATION'
-          | 'TRIGGER_ORIGINATION'
-          | 'DATA_IMPORTER_ORIGINATION'
-          | 'TEMPLATE_ORIGINATION'
-          | 'ACTION_FLOW_ORIGINATION'
-          | 'UNKNOWN_ORIGINATION'
-          | undefined
-        status?: string | undefined
-        subject?: string | undefined
-        ticket_details?:
-          | {
-              custom_fields?: { [x: string]: unknown }[] | undefined
-              id?: bigint | undefined
-              priority?: (string | null) | undefined
-              requester?: { id?: bigint | undefined; name?: string | undefined } | undefined
-              status?: string | undefined
-            }
-          | undefined
-        withdrawn_reason?: (string | null) | undefined
-      }
-    | undefined
+  approval_request?: {
+    approval_workflow_instance_id?: string | null
+    assignee_group?: { id?: bigint; name?: string } | null
+    assignee_user?: { id?: bigint; name?: string; photo?: { content_url?: string } | null } | null
+    clarification_flow_messages?: {
+      author?: { avatar?: string; id?: bigint | null; name?: string | null; role?: string | null }
+      created_at?: string
+      id?: string
+      message?: string
+    }[]
+    created_at?: string
+    created_by_user?: { id?: bigint; name?: string; photo?: { content_url?: string } | null }
+    decided_at?: string | null
+    decisions?: {
+      decided_at?: string
+      decided_by_user?: {
+        id?: bigint
+        name?: string
+        photo?: { content_url?: string } | null
+      } | null
+      decision_notes?: string | null
+      origination_type?:
+        | 'UI_ORIGINATION'
+        | 'API_ORIGINATION'
+        | 'SLACK_ORIGINATION'
+        | 'EMAIL_ORIGINATION'
+        | 'ACTION_FLOW_ORIGINATION'
+        | 'UNKNOWN_ORIGINATION'
+        | null
+      status?: string
+    }[]
+    id?: string
+    message?: string
+    origination_type?:
+      | 'API_ORIGINATION'
+      | 'UI_ORIGINATION'
+      | 'TRIGGER_ORIGINATION'
+      | 'DATA_IMPORTER_ORIGINATION'
+      | 'TEMPLATE_ORIGINATION'
+      | 'ACTION_FLOW_ORIGINATION'
+      | 'UNKNOWN_ORIGINATION'
+      | null
+    status?: string
+    subject?: string
+    ticket_details?: {
+      custom_fields?: { [key: string]: unknown }[]
+      id?: bigint
+      priority?: string | null
+      requester?: { id?: bigint; name?: string }
+      status?: string
+    }
+    withdrawn_reason?: string | null
+  }
 }
 type ApprovalWorkflowInstanceWithdrawResponse = {
-  approval_requests?:
-    | {
-        approval_workflow_instance_id?: (string | null) | undefined
-        assignee_group?: ({ id?: bigint | undefined; name?: string | undefined } | null) | undefined
-        assignee_user?: ({ id?: bigint | undefined; name?: string | undefined } | null) | undefined
-        created_at?: string | undefined
-        created_by_user?:
-          | {
-              id?: bigint | undefined
-              name?: string | undefined
-              photo?: ({ content_url?: string | undefined } | null) | undefined
-            }
-          | undefined
-        decided_at?: (string | null) | undefined
-        decisions?:
-          | {
-              decided_at?: string | undefined
-              decided_by_user?:
-                | ({
-                    id?: bigint | undefined
-                    name?: string | undefined
-                    photo?: ({ content_url?: string | undefined } | null) | undefined
-                  } | null)
-                | undefined
-              decision_notes?: (string | null) | undefined
-              origination_type?:
-                | 'UI_ORIGINATION'
-                | 'API_ORIGINATION'
-                | 'SLACK_ORIGINATION'
-                | 'ACTION_FLOW_ORIGINATION'
-                | 'UNKNOWN_ORIGINATION'
-                | undefined
-              status?: string | undefined
-            }[]
-          | undefined
-        id?: string | undefined
-        message?: string | undefined
-        origination_type?:
-          | 'API_ORIGINATION'
-          | 'UI_ORIGINATION'
-          | 'TRIGGER_ORIGINATION'
-          | 'DATA_IMPORTER_ORIGINATION'
-          | 'TEMPLATE_ORIGINATION'
-          | 'ACTION_FLOW_ORIGINATION'
-          | 'UNKNOWN_ORIGINATION'
-          | undefined
-        status?: string | undefined
-        subject?: string | undefined
-        ticket_id?: bigint | undefined
-        withdrawn_reason?: (string | null) | undefined
-      }[]
-    | undefined
+  approval_requests?: {
+    approval_workflow_instance_id?: string | null
+    assignee_group?: { id?: bigint; name?: string } | null
+    assignee_user?: { id?: bigint; name?: string } | null
+    created_at?: string
+    created_by_user?: { id?: bigint; name?: string; photo?: { content_url?: string } | null }
+    decided_at?: string | null
+    decisions?: {
+      decided_at?: string
+      decided_by_user?: {
+        id?: bigint
+        name?: string
+        photo?: { content_url?: string } | null
+      } | null
+      decision_notes?: string | null
+      origination_type?:
+        | 'UI_ORIGINATION'
+        | 'API_ORIGINATION'
+        | 'SLACK_ORIGINATION'
+        | 'EMAIL_ORIGINATION'
+        | 'ACTION_FLOW_ORIGINATION'
+        | 'UNKNOWN_ORIGINATION'
+        | null
+      status?: string
+    }[]
+    id?: string
+    message?: string
+    origination_type?:
+      | 'API_ORIGINATION'
+      | 'UI_ORIGINATION'
+      | 'TRIGGER_ORIGINATION'
+      | 'DATA_IMPORTER_ORIGINATION'
+      | 'TEMPLATE_ORIGINATION'
+      | 'ACTION_FLOW_ORIGINATION'
+      | 'UNKNOWN_ORIGINATION'
+      | null
+    status?: string
+    subject?: string
+    ticket_id?: bigint
+    withdrawn_reason?: string | null
+  }[]
 }
 type AttachmentBaseObject = {
-  content_type?: string | undefined
-  content_url?: string | undefined
-  deleted?: boolean | undefined
-  file_name?: string | undefined
-  height?: (number | null) | undefined
-  id?: bigint | undefined
-  inline?: boolean | undefined
-  malware_access_override?: boolean | undefined
-  malware_scan_result?: string | undefined
-  mapped_content_url?: string | undefined
-  size?: number | undefined
-  url?: string | undefined
-  width?: (number | null) | undefined
+  content_type?: string
+  content_url?: string
+  deleted?: boolean
+  file_name?: string
+  height?: number | null
+  id?: bigint
+  inline?: boolean
+  malware_access_override?: boolean
+  malware_scan_result?: string
+  mapped_content_url?: string
+  size?: number
+  url?: string
+  width?: number | null
 }
-type AttachmentObject = {
-  content_type?: string | undefined
-  content_url?: string | undefined
-  deleted?: boolean | undefined
-  file_name?: string | undefined
-  height?: (number | null) | undefined
-  id?: bigint | undefined
-  inline?: boolean | undefined
-  malware_access_override?: boolean | undefined
-  malware_scan_result?: string | undefined
-  mapped_content_url?: string | undefined
-  size?: number | undefined
-  url?: string | undefined
-  width?: (number | null) | undefined
-  thumbnails?: AttachmentBaseObject[] | undefined
-}
-type AttachmentResponse = { attachment?: AttachmentObject | undefined }
-type AttachmentUpdateInput = { malware_access_override?: boolean | undefined }
-type AttachmentUpdateRequest = { attachment?: AttachmentUpdateInput | undefined }
+type AttachmentThumbnails = { thumbnails?: AttachmentBaseObject[] }
+type AttachmentObject = AttachmentBaseObject & AttachmentThumbnails
+type AttachmentResponse = { attachment?: AttachmentObject }
+type AttachmentUpdateInput = { malware_access_override?: boolean }
+type AttachmentUpdateRequest = { attachment?: AttachmentUpdateInput }
 type AuditLogObject = {
-  action?: string | undefined
-  action_label?: string | undefined
-  actor_id?: bigint | undefined
-  actor_name?: string | undefined
-  change_description?: string | undefined
-  created_at?: string | undefined
-  id?: bigint | undefined
-  ip_address?: string | undefined
-  source_id?: bigint | undefined
-  source_label?: string | undefined
-  source_type?: string | undefined
-  url?: string | undefined
+  action?: string
+  action_label?: string
+  actor_id?: bigint
+  actor_name?: string
+  change_description?: string
+  created_at?: string
+  id?: bigint
+  ip_address?: string
+  source_id?: bigint
+  source_label?: string
+  source_type?: string
+  url?: string
 }
-type AuditLogsResponse = { audit_logs?: AuditLogObject[] | undefined }
-type AuditLogResponse = { audit_log?: AuditLogObject | undefined }
+type AuditLogsResponse = { audit_logs?: AuditLogObject[] }
+type AuditLogResponse = { audit_log?: AuditLogObject }
 type TagsByObjectIdResponse = { tags: string[] }
-type ActionObject = {
-  field?: string | undefined
-  value?: string | bigint | boolean | string[] | undefined
-}
-type ConditionObject = {
-  field?: string | undefined
-  operator?: string | undefined
-  value?: string | undefined
-}
-type ConditionsObject = { all?: ConditionObject[] | undefined; any?: ConditionObject[] | undefined }
+type ActionObject = { field?: string; value?: string | bigint | boolean | string[] }
+type ConditionObject = { field?: string; operator?: string; value?: string }
+type ConditionsObject = { all?: ConditionObject[]; any?: ConditionObject[] }
 type AutomationObject = {
-  actions?: ActionObject[] | undefined
-  active?: boolean | undefined
-  conditions?: ConditionsObject | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  id?: bigint | undefined
-  position?: number | undefined
-  raw_title?: string | undefined
-  title?: string | undefined
-  updated_at?: string | undefined
+  actions?: ActionObject[]
+  active?: boolean
+  conditions?: ConditionsObject
+  created_at?: string
+  default?: boolean
+  id?: bigint
+  position?: number
+  raw_title?: string
+  title?: string
+  updated_at?: string
 }
 type AutomationsResponse = {
-  automations?: AutomationObject[] | undefined
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  automations?: AutomationObject[]
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
 }
-type AutomationActionInput = {
-  field?: string | undefined
-  value?: string | number | (string | number)[] | undefined
-}
+type AutomationActionInput = { field?: string; value?: string | number | (string | number)[] }
 type AutomationInput = {
-  actions?: (AutomationActionInput[] | null) | undefined
-  active?: (boolean | null) | undefined
-  all?: (ConditionObject[] | null) | undefined
-  any?: (ConditionObject[] | null) | undefined
-  conditions?: ConditionsObject | ({ [x: string]: unknown } | null) | undefined
-  position?: (number | null) | undefined
-  restriction?: ({ id?: bigint | undefined; type?: string | undefined } | null) | undefined
+  actions?: AutomationActionInput[] | null
+  active?: boolean | null
+  all?: ConditionObject[] | null
+  any?: ConditionObject[] | null
+  conditions?: ConditionsObject | ({ [key: string]: unknown } | null)
+  position?: number | null
+  restriction?: { id?: bigint; type?: string } | null
   title: string
 }
 type AutomationRequest = { automation: AutomationInput }
-type AutomationResponse = { automation?: AutomationObject | undefined }
+type AutomationResponse = { automation?: AutomationObject }
 type AutomationUpdateInput = {
-  actions?: (AutomationActionInput[] | null) | undefined
-  active?: (boolean | null) | undefined
-  all?: (ConditionObject[] | null) | undefined
-  any?: (ConditionObject[] | null) | undefined
-  conditions?: ConditionsObject | ({ [x: string]: unknown } | null) | undefined
-  position?: number | undefined
-  restriction?: ({ id?: bigint | undefined; type?: string | undefined } | null) | undefined
-  title?: string | undefined
+  actions?: AutomationActionInput[] | null
+  active?: boolean | null
+  all?: ConditionObject[] | null
+  any?: ConditionObject[] | null
+  conditions?: ConditionsObject | ({ [key: string]: unknown } | null)
+  position?: number
+  restriction?: { id?: bigint; type?: string } | null
+  title?: string
 }
 type AutomationUpdateRequest = { automation: AutomationUpdateInput }
-type AutomationBulkUpdateItem = {
-  active?: (boolean | null) | undefined
-  id: bigint
-  position?: (number | null) | undefined
-}
+type AutomationBulkUpdateItem = { active?: boolean | null; id: bigint; position?: number | null }
 type AutomationsUpdateManyRequest = { automations: AutomationBulkUpdateItem[] }
-type CollaboratorObject = bigint | string | { email: string; name?: string | undefined }
-type TicketAuditViaObject = {
-  channel?: string | undefined
-  source?: { [x: string]: unknown } | undefined
+type OffsetPaginationObject = {
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
 }
+type CollaboratorObject = bigint | string | { email: string; name?: string }
+type TicketAuditViaObject = { channel?: string; source?: { [key: string]: unknown } }
 type TicketCommentObject = {
-  add_short_url?: boolean | undefined
-  attachments?: AttachmentObject[] | undefined
-  audit_id?: bigint | undefined
-  author_id?: (bigint | null) | undefined
-  body?: string | undefined
-  channel_back?: string | undefined
-  channel_source_id?: (string | null) | undefined
-  created_at?: string | undefined
-  html_body?: string | undefined
-  id?: bigint | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  plain_body?: string | undefined
-  public?: boolean | undefined
-  translate_to?: (string | null) | undefined
-  type?: string | undefined
-  uploads?: string[] | undefined
-  via?: TicketAuditViaObject | undefined
+  add_short_url?: boolean
+  attachments?: AttachmentObject[]
+  audit_id?: bigint
+  author_id?: bigint | null
+  body?: string
+  channel_back?: string
+  channel_source_id?: string | null
+  created_at?: string
+  html_body?: string
+  id?: bigint
+  metadata?: { [key: string]: unknown }
+  plain_body?: string
+  public?: boolean
+  translate_to?: string | null
+  type?: string
+  uploads?: string[]
+  via?: TicketAuditViaObject
 }
 type TicketFieldValueInput = {
   id: bigint | string
-  value?: string | number | boolean | string[] | ({ [x: string]: unknown } | null) | undefined
-}
-type EmailCCObject = {
-  action?: 'put' | 'delete' | undefined
-  user_email?: string | undefined
-  user_id?: bigint | string | undefined
-  user_name?: string | undefined
+  value?: string | number | boolean | string[] | null
 }
 type FollowerObject = {
-  action?: 'put' | 'delete' | undefined
-  user_email?: string | undefined
-  user_id?: bigint | string | undefined
-  user_name?: (string | null) | undefined
+  action?: 'put' | 'delete'
+  user_email?: string
+  user_id?: bigint | string
+  user_name?: string | null
 }
-type SharingAgreementInput = {
-  custom_fields?: TicketFieldValueInput[] | undefined
-  id?: bigint | undefined
+type EmailCCObject = FollowerObject & {
+  action?: 'put' | 'delete'
+  user_email?: string
+  user_name?: string
 }
+type SharingAgreementInput = { custom_fields?: TicketFieldValueInput[]; id?: bigint }
 type ViaObject = {
-  channel?: string | number | undefined
-  source?:
+  channel?: string | number
+  source?: {
+    from?: {
+      address?: string | null
+      id?: bigint | null
+      name?: string | null
+      title?: string | null
+    }
+    rel?: string | null
+    to?: { address?: string; name?: string }
+  }
+}
+type TicketObject = {
+  additional_collaborators?: CollaboratorObject[]
+  allow_attachments?: boolean
+  allow_channelback?: boolean
+  assignee_email?: string
+  assignee_id?: bigint | null
+  attribute_value_ids?: bigint[]
+  brand_id?: bigint | string | null
+  collaborator_ids?: bigint[]
+  collaborators?: CollaboratorObject[]
+  comment?: TicketCommentObject
+  created_at?: string
+  custom_fields?: (TicketFieldValueInput | { [key: string]: unknown })[]
+  custom_status_id?: bigint | null
+  description?: string
+  due_at?: string | null
+  email_cc_ids?: bigint[]
+  email_ccs?: EmailCCObject[] | null
+  encoded_id?: string
+  external_id?: string | null
+  fields?: (TicketFieldValueInput | { [key: string]: unknown })[]
+  follower_ids?: bigint[]
+  followers?: FollowerObject[]
+  followup_ids?: bigint[]
+  forum_topic_id?: bigint
+  from_messaging_channel?: boolean
+  generated_timestamp?: number
+  group_id?: bigint | null
+  has_incidents?: boolean
+  id?: bigint
+  is_public?: boolean
+  macro_id?: bigint
+  macro_ids?: (bigint | string)[]
+  metadata?: { [key: string]: unknown }
+  organization_id?: bigint | null
+  origin_zrn?: string
+  priority?: 'urgent' | 'high' | 'normal' | 'low' | null
+  problem_id?: bigint | null
+  raw_subject?: string
+  recipient?: string | string[] | { email?: string; name?: string }
+  requester?:
+    | string
+    | number
     | {
-        from?:
-          | {
-              address?: (string | null) | undefined
-              id?: (bigint | null) | undefined
-              name?: (string | null) | undefined
-              title?: (string | null) | undefined
-            }
-          | undefined
-        rel?: (string | null) | undefined
-        to?: { address?: string | undefined; name?: string | undefined } | undefined
+        email?: string
+        locale?: string
+        locale_id?: bigint
+        name?: string
+        organization_id?: bigint
+        role?: string
+        verified?: boolean
       }
-    | undefined
+  requester_id?: bigint | null
+  safe_update?: boolean
+  satisfaction_probability?: number
+  satisfaction_rating?: { [key: string]: unknown }
+  sharing_agreement_ids?: bigint[]
+  sharing_agreements?: SharingAgreementInput | SharingAgreementInput[]
+  status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed'
+  subject?: string | null
+  submitter_id?: bigint | null
+  support_type?: 'agent' | 'ai_agent' | null
+  suspended_ticket_id?: bigint
+  suspension_type_id?: bigint
+  system_metadata?: { client?: string; ip_address?: string }
+  tags?: string[] | string
+  tde_workspace?: {
+    previous_workspace?: { id?: bigint; title?: string }
+    type?: 'ADD' | 'CHANGE' | 'DELETE'
+    workspace?: { id?: bigint; title?: string }
+  }
+  ticket_form_id?: bigint | null
+  tpe_voice_comment?: {
+    agent_id?: bigint | null
+    answering_machine_detection_status?: string | null
+    app_id?: bigint
+    app_name?: string | null
+    author_id?: bigint
+    call_connected_at?: string | null
+    call_disposition?: string | null
+    call_ended_at?: string | null
+    call_id?: bigint
+    call_recording_consent?: string | null
+    call_recording_consent_action?: string | null
+    call_recording_consent_keypress?: string | null
+    call_started_at?: string
+    call_type?: string | null
+    callback_number?: string | null
+    callback_requested_at?: string | null
+    completion_status?: string | null
+    connection_attempts?: number | null
+    consultation_time?: number | null
+    direction?: string
+    disconnection_reason?: string | null
+    dnis?: string | null
+    duration?: number | null
+    end_user_id?: bigint | null
+    end_user_location?: string | null
+    exceeded_queue_time?: boolean | null
+    extension?: string | null
+    external_id?: string
+    from_line?: string
+    from_line_nickname?: string | null
+    hold_time?: number | null
+    intent?: string | null
+    ivr_destination_group_name?: string | null
+    ivr_time_spent?: number | null
+    language?: string | null
+    line_type?: string
+    longest_hold_time?: number | null
+    number_of_holds?: number | null
+    outside_business_hours?: boolean | null
+    overflowed_to?: string | null
+    phone_name?: string | null
+    public?: boolean
+    quality_score?: number | null
+    queue_name?: string | null
+    queue_time?: number | null
+    recorded?: boolean
+    recording_time?: number | null
+    recording_type?: string
+    recording_url?: string | null
+    sentiment_agent?: string | null
+    sentiment_call?: string | null
+    sentiment_customer?: string | null
+    sentiment_trend?: string | null
+    short_summary?: string | null
+    summary?: string | null
+    talk_time?: number | null
+    time_to_answer?: number | null
+    title?: string
+    to_line?: string
+    to_line_nickname?: string | null
+    transcript?: string | null
+    via_id?: bigint
+    video_recording_url?: string | null
+    voicemail?: boolean | null
+    voicemail_requested_at?: string | null
+    wait_time?: number | null
+  }
+  type?: 'problem' | 'incident' | 'question' | 'task' | null
+  updated_at?: string
+  updated_stamp?: string
+  url?: string
+  via?: ViaObject
+  via_followup_source_id?: bigint
+  via_id?: bigint
+  voice_comment?: {
+    answered_by_id?: bigint | null
+    call_duration?: number
+    from?: string
+    location?: string | null
+    recording_url?: string | null
+    to?: string
+    transcription_text?: string | null
+  }
 }
-type BookmarkObject = {
-  created_at?: string | undefined
-  id?: bigint | undefined
-  ticket?:
-    | {
-        additional_collaborators?: CollaboratorObject[] | undefined
-        allow_attachments?: boolean | undefined
-        allow_channelback?: boolean | undefined
-        assignee_email?: string | undefined
-        assignee_id?: (bigint | null) | undefined
-        attribute_value_ids?: bigint[] | undefined
-        brand_id?: bigint | string | ({ [x: string]: unknown } | null) | undefined
-        collaborator_ids?: bigint[] | undefined
-        collaborators?: CollaboratorObject[] | undefined
-        comment?: TicketCommentObject | undefined
-        created_at?: string | undefined
-        custom_fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        custom_status_id?: (bigint | null) | undefined
-        description?: string | undefined
-        due_at?: (string | null) | undefined
-        email_cc_ids?: bigint[] | undefined
-        email_ccs?: (EmailCCObject[] | null) | undefined
-        encoded_id?: string | undefined
-        external_id?: (string | null) | undefined
-        fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        follower_ids?: bigint[] | undefined
-        followers?: FollowerObject[] | undefined
-        followup_ids?: bigint[] | undefined
-        forum_topic_id?: bigint | undefined
-        from_messaging_channel?: boolean | undefined
-        generated_timestamp?: number | undefined
-        group_id?: (bigint | null) | undefined
-        has_incidents?: boolean | undefined
-        id?: bigint | undefined
-        is_public?: boolean | undefined
-        macro_id?: bigint | undefined
-        macro_ids?: (bigint | string)[] | undefined
-        metadata?: { [x: string]: unknown } | undefined
-        organization_id?: (bigint | null) | undefined
-        origin_zrn?: string | undefined
-        priority?: 'urgent' | 'high' | 'normal' | 'low' | undefined
-        problem_id?: (bigint | null) | undefined
-        raw_subject?: string | undefined
-        recipient?:
-          | string
-          | string[]
-          | { email?: string | undefined; name?: string | undefined }
-          | undefined
-        requester?:
-          | string
-          | number
-          | {
-              email?: string | undefined
-              locale?: string | undefined
-              locale_id?: bigint | undefined
-              name?: string | undefined
-              organization_id?: bigint | undefined
-              role?: string | undefined
-              verified?: boolean | undefined
-            }
-          | undefined
-        requester_id?: (bigint | null) | undefined
-        safe_update?: boolean | undefined
-        satisfaction_probability?: number | undefined
-        satisfaction_rating?: { [x: string]: unknown } | undefined
-        sharing_agreement_ids?: bigint[] | undefined
-        sharing_agreements?: SharingAgreementInput | SharingAgreementInput[] | undefined
-        status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed' | undefined
-        subject?: (string | null) | undefined
-        submitter_id?: (bigint | null) | undefined
-        support_type?: 'agent' | 'ai_agent' | undefined
-        suspended_ticket_id?: bigint | undefined
-        suspension_type_id?: bigint | undefined
-        system_metadata?:
-          | { client?: string | undefined; ip_address?: string | undefined }
-          | undefined
-        tags?: string[] | string | undefined
-        tde_workspace?:
-          | {
-              previous_workspace?:
-                | { id?: bigint | undefined; title?: string | undefined }
-                | undefined
-              type?: 'ADD' | 'CHANGE' | 'DELETE' | undefined
-              workspace?: { id?: bigint | undefined; title?: string | undefined } | undefined
-            }
-          | undefined
-        ticket_form_id?: (bigint | null) | undefined
-        tpe_voice_comment?:
-          | {
-              agent_id?: (bigint | null) | undefined
-              answering_machine_detection_status?: (string | null) | undefined
-              app_id?: bigint | undefined
-              app_name?: (string | null) | undefined
-              author_id?: bigint | undefined
-              call_connected_at?: (string | null) | undefined
-              call_disposition?: (string | null) | undefined
-              call_ended_at?: (string | null) | undefined
-              call_id?: bigint | undefined
-              call_recording_consent?: (string | null) | undefined
-              call_recording_consent_action?: (string | null) | undefined
-              call_recording_consent_keypress?: (string | null) | undefined
-              call_started_at?: string | undefined
-              call_type?: (string | null) | undefined
-              callback_number?: (string | null) | undefined
-              callback_requested_at?: (string | null) | undefined
-              completion_status?: (string | null) | undefined
-              connection_attempts?: (number | null) | undefined
-              consultation_time?: (number | null) | undefined
-              direction?: string | undefined
-              disconnection_reason?: (string | null) | undefined
-              dnis?: (string | null) | undefined
-              duration?: (number | null) | undefined
-              end_user_id?: (bigint | null) | undefined
-              end_user_location?: (string | null) | undefined
-              exceeded_queue_time?: (boolean | null) | undefined
-              extension?: (string | null) | undefined
-              external_id?: string | undefined
-              from_line?: string | undefined
-              from_line_nickname?: (string | null) | undefined
-              hold_time?: (number | null) | undefined
-              intent?: (string | null) | undefined
-              ivr_destination_group_name?: (string | null) | undefined
-              ivr_time_spent?: (number | null) | undefined
-              language?: (string | null) | undefined
-              line_type?: string | undefined
-              longest_hold_time?: (number | null) | undefined
-              number_of_holds?: (number | null) | undefined
-              outside_business_hours?: (boolean | null) | undefined
-              overflowed_to?: (string | null) | undefined
-              phone_name?: (string | null) | undefined
-              public?: boolean | undefined
-              quality_score?: (number | null) | undefined
-              queue_name?: (string | null) | undefined
-              queue_time?: (number | null) | undefined
-              recorded?: boolean | undefined
-              recording_time?: (number | null) | undefined
-              recording_type?: string | undefined
-              recording_url?: (string | null) | undefined
-              sentiment_agent?: (string | null) | undefined
-              sentiment_call?: (string | null) | undefined
-              sentiment_customer?: (string | null) | undefined
-              sentiment_trend?: (string | null) | undefined
-              short_summary?: (string | null) | undefined
-              summary?: (string | null) | undefined
-              talk_time?: (number | null) | undefined
-              time_to_answer?: (number | null) | undefined
-              title?: string | undefined
-              to_line?: string | undefined
-              to_line_nickname?: (string | null) | undefined
-              transcript?: (string | null) | undefined
-              via_id?: bigint | undefined
-              video_recording_url?: (string | null) | undefined
-              voicemail?: (boolean | null) | undefined
-              voicemail_requested_at?: (string | null) | undefined
-              wait_time?: (number | null) | undefined
-            }
-          | undefined
-        type?: 'problem' | 'incident' | 'question' | 'task' | undefined
-        updated_at?: string | undefined
-        updated_stamp?: string | undefined
-        url?: string | undefined
-        via?: ViaObject | undefined
-        via_followup_source_id?: bigint | undefined
-        via_id?: bigint | undefined
-        voice_comment?:
-          | {
-              answered_by_id?: (bigint | null) | undefined
-              call_duration?: number | undefined
-              from?: string | undefined
-              location?: (string | null) | undefined
-              recording_url?: (string | null) | undefined
-              to?: string | undefined
-              transcription_text?: (string | null) | undefined
-            }
-          | undefined
-      }
-    | undefined
-  url?: string | undefined
-}
-type BookmarksResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  bookmarks?: BookmarkObject[] | undefined
-}
-type BookmarkInput = { ticket_id?: bigint | undefined }
-type BookmarkCreateRequest = { bookmark?: BookmarkInput | undefined }
-type BookmarkResponse = { bookmark?: BookmarkObject | undefined }
+type BookmarkObject = { created_at?: string; id?: bigint; ticket?: TicketObject; url?: string }
+type BookmarksResponse = OffsetPaginationObject & { bookmarks?: BookmarkObject[] }
+type BookmarkInput = { ticket_id?: bigint }
+type BookmarkCreateRequest = { bookmark?: BookmarkInput }
+type BookmarkResponse = { bookmark?: BookmarkObject }
 type BrandAgentObject = {
   brand_id: bigint
-  created_at?: string | undefined
-  id?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  created_at?: string
+  id?: string
+  updated_at?: string
+  url?: string
   user_id: bigint
 }
-type BrandAgentsResponse = { brand_agents?: BrandAgentObject[] | undefined }
+type BrandAgentsResponse = { brand_agents?: BrandAgentObject[] }
 type BrandAgentCreateRequest = { brand_agent: { brand_id: bigint; user_id: bigint } }
-type BrandAgentResponse = { brand_agent?: BrandAgentObject | undefined }
+type BrandAgentResponse = { brand_agent?: BrandAgentObject }
 type BrandObject = {
-  active?: boolean | undefined
-  brand_url?: string | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  has_help_center?: boolean | undefined
-  help_center_state?: 'enabled' | 'disabled' | 'restricted' | undefined
-  host_mapping?: string | undefined
-  id?: bigint | undefined
-  is_deleted?: boolean | undefined
-  logo?: AttachmentObject | undefined
+  active?: boolean
+  brand_url?: string
+  created_at?: string
+  default?: boolean
+  has_help_center?: boolean
+  help_center_state?: 'enabled' | 'disabled' | 'restricted'
+  host_mapping?: string
+  id?: bigint
+  is_deleted?: boolean
+  logo?: AttachmentObject
   name: string
-  signature_template?: string | undefined
+  signature_template?: string
   subdomain: string
-  ticket_form_ids?: bigint[] | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
-  user_separation?: 'account' | 'brand' | undefined
+  ticket_form_ids?: bigint[]
+  updated_at?: string
+  url?: string
+  user_separation?: 'account' | 'brand'
 }
 type BrandPermissionsObject = { brand_id: bigint; can_delete: boolean; can_update: boolean }
-type BrandsResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  brands?: BrandObject[] | undefined
-  permissions?: BrandPermissionsObject[] | undefined
+type BrandsResponse = OffsetPaginationObject & {
+  brands?: BrandObject[]
+  permissions?: BrandPermissionsObject[]
 }
-type BrandCreateRequest = { brand?: BrandObject | undefined }
-type BrandResponse = {
-  brand?: BrandObject | undefined
-  permissions?: BrandPermissionsObject[] | undefined
-}
-type BrandUpdateRequest = { brand?: BrandObject | undefined }
+type BrandCreateRequest = { brand?: BrandObject }
+type BrandResponse = { brand?: BrandObject; permissions?: BrandPermissionsObject[] }
+type BrandUpdateRequest = { brand?: BrandObject }
 type HostMappingObject = {
-  cname?: string | undefined
-  expected_cnames?: string[] | undefined
-  is_valid?: boolean | undefined
-  reason?: string | undefined
+  cname?: string
+  expected_cnames?: string[]
+  is_valid?: boolean
+  reason?: string
 }
 type BrandUserMigrationDirection = {
   from: { scope: 'account' | 'brand' }
   to: { scope: 'account' | 'brand' }
 }
 type BrandUserMigration = {
-  account_id?: number | undefined
-  active?: boolean | undefined
-  brand_id?: number | undefined
-  completed_at?: (string | null) | undefined
-  direction?: BrandUserMigrationDirection | undefined
-  id?: string | undefined
-  jobs?: { id?: string | undefined; type?: string | undefined }[] | undefined
-  mode?: 'manual' | 'auto' | undefined
-  status?: 'in_progress' | 'reconciling' | 'aborted' | 'completed' | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  account_id?: number
+  active?: boolean
+  brand_id?: number
+  completed_at?: string | null
+  direction?: BrandUserMigrationDirection
+  id?: string
+  jobs?: { id?: string; type?: string }[]
+  mode?: 'manual' | 'auto'
+  status?: 'in_progress' | 'reconciling' | 'aborted' | 'completed'
+  updated_at?: string
+  url?: string
 }
-type BrandUserMigrationsResponse = { user_migrations?: BrandUserMigration[] | undefined }
+type BrandUserMigrationsResponse = { user_migrations?: BrandUserMigration[] }
 type BrandUserMigrationCreateRequest = {
   user_migration: { direction: BrandUserMigrationDirection; mode: 'manual' | 'auto' }
 }
-type BrandUserMigrationResponse = { user_migration?: BrandUserMigration | undefined }
-type TwitterChannelObject = {
-  allow_reply?: boolean | undefined
-  avatar_url?: string | undefined
-  brand_id?: bigint | undefined
-  can_reply?: boolean | undefined
-  created_at?: string | undefined
+type BrandUserMigrationResponse = { user_migration?: BrandUserMigration }
+type CursorPaginationMeta = {
+  links?: { next: string | null; prev: string | null }
+  meta?: { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
+}
+type BrandUserMigrationUsersResponse = CursorPaginationMeta & {
+  remaining_users: {
+    matching_users?: { id: bigint }[]
+    migration_action?: 'update' | 'clone' | 'merge' | 'move_references'
+    migration_id?: string
+    status: 'not_started' | 'in_progress' | 'failed' | 'conflicted' | 'completed'
+    status_info?: string
+    user_id: bigint
+  }[]
+}
+type BrandUserMigrationErrorResponse =
+  | { error: { code?: string; message: string; title: string } }
+  | {
+      current_job_ids?: string[]
+      description: string
+      details?: { [key: string]: { description: string; error?: string }[] }
+      error: string
+    }
+type BrandUserMigrationUserStatusResponse = {
+  user_migration: {
+    matching_users?: { id: bigint }[]
+    migrated_user?: { id: bigint }
+    migration_action?: 'update' | 'clone' | 'merge' | 'move_references'
+    status:
+      | 'not_started'
+      | 'in_progress'
+      | 'completed'
+      | 'failed'
+      | 'conflicted'
+      | 'ignored'
+      | 'not_in_migration'
+    status_info?: string
+    user_id: bigint
+  }
+}
+type BrandUserMigrationPreview =
+  | { action?: 'ignore' | 'update' }
+  | { action?: 'clone' }
+  | { action?: 'merge' }
+  | { action?: 'move_references' }
+  | { action?: 'conflict' }
+type BrandUserMigrationPreviewResponse = { user_migration: BrandUserMigrationPreview }
+type BrandUserMigrationScope = { scope: 'account' } | { brand_id: bigint; scope: 'brand' }
+type BrandUserMigrationUser = {
+  active?: boolean
+  alias?: string | null
+  created_at?: string
+  custom_role_id?: bigint | null
+  default_group_id?: bigint | null
+  details?: string | null
+  email?: string | null
+  external_id?: string | null
   id: bigint
-  name?: string | undefined
+  last_login_at?: string | null
+  locale?: string
+  locale_id?: bigint
+  name: string
+  notes?: string | null
+  organization_id?: bigint | null
+  phone?: string | null
+  photo?: { [key: string]: unknown } | null
+  role?: string | null
+  role_type?: number | null
+  separation?: BrandUserMigrationScope
+  shared_phone_number?: boolean | null
+  signature?: string | null
+  tags?: string[]
+  updated_at?: string
+  url?: string
+  user_fields?: { [key: string]: unknown }
+  verified?: boolean
+}
+type BrandUserMigrationResultResponse = {
+  brand_user_migration:
+    | {
+        id: string
+        migrated_user: BrandUserMigrationUser
+        migration_action: 'update' | 'clone' | 'merge' | 'move_references' | null
+        migration_id: string
+        source_user: BrandUserMigrationUser
+        status: 'completed'
+      }
+    | (
+        | {
+            migration_action?: 'update' | 'clone' | 'merge' | 'move_references' | null
+            status?: 'in_progress' | 'completed'
+          }
+        | { status?: 'failed' }
+        | { migration_action?: null; status?: 'conflicted' | 'ignored' }
+      )
+}
+type BrandUserMigrationInconsistenciesResponse = CursorPaginationMeta & {
+  inconsistencies: (
+    | { reference_type?: 'ticket_requester' | 'ticket_collaborator' }
+    | { reference_type?: 'identity' }
+  )[]
+}
+type BrandUserMigrationBatchRequest = { user_ids: (bigint | string)[] }
+type UserMigrationExecutionResult =
+  | {
+      action: 'update' | 'clone' | 'merge' | 'move_references'
+      status?: 'completed'
+      success?: true
+    }
+  | { action: 'conflict'; status?: 'conflicted'; success?: false }
+  | {
+      action: 'ignore'
+      error: {
+        code?:
+          | 'already_at_target_scope'
+          | 'user_not_found'
+          | 'user_not_end_user'
+          | 'user_not_in_source_scope'
+      }
+      status?: 'ignored'
+      success?: false
+    }
+  | {
+      action: 'ignore'
+      error: { code?: 'no_brand_interaction' }
+      status?: 'ignored'
+      success?: false
+    }
+  | {
+      error: { code?: 'migration_already_in_progress' }
+      status?: 'already_in_flight'
+      success?: false
+    }
+  | {
+      action?: 'update' | 'clone' | 'merge' | 'move_references'
+      status?: 'failed'
+      success?: false
+    }
+type BrandUserMigrationPreviewJobResult =
+  | { id: bigint; success: true; user_migration: BrandUserMigrationPreview }
+  | { error: { code: string }; id: bigint; success: false }
+type BrandUserMigrationJobResult = UserMigrationExecutionResult | BrandUserMigrationPreviewJobResult
+type BrandUserMigrationValidationResult =
+  | { status?: 'users_migrations_complete'; success?: true }
+  | {
+      next_job_id?: null
+      status?: 'users_migrations_incomplete' | 'invalid_migration_status' | 'job_disabled'
+      success?: false
+    }
+  | {
+      inconsistencies_count: 0
+      next_job_id?: null
+      status?: 'no_inconsistencies_detected'
+      success?: true
+    }
+  | {
+      inconsistencies_count: number
+      next_job_id?: null
+      status?: 'inconsistencies_detected'
+      success?: false
+    }
+type UserMigrationJobStatus = {
+  id: string
+  job_type?: string
+  message?: string | null
+  progress?: number | null
+  results?:
+    | (BrandUserMigrationJobResult[] | null)
+    | UserMigrationExecutionResult
+    | BrandUserMigrationValidationResult
+  status: 'queued' | 'working' | 'failed' | 'completed'
+  total?: number | null
+  url: string
+}
+type UserMigrationJobStatusResponse = { job_status: UserMigrationJobStatus }
+type TwitterChannelObject = {
+  allow_reply?: boolean
+  avatar_url?: string
+  brand_id?: bigint
+  can_reply?: boolean
+  created_at?: string
+  id: bigint
+  name?: string
   screen_name: string
   twitter_user_id: bigint
-  updated_at?: string | undefined
+  updated_at?: string
 }
-type TwitterChannelsResponse = { monitored_twitter_handles?: TwitterChannelObject[] | undefined }
-type TwitterChannelResponse = { monitored_twitter_handle?: TwitterChannelObject | undefined }
+type TwitterChannelsResponse = { monitored_twitter_handles?: TwitterChannelObject[] }
+type TwitterChannelResponse = { monitored_twitter_handle?: TwitterChannelObject }
 type TwitterChannelTwicketStatusResponse = {
-  statuses?:
-    | {
-        favorited?: boolean | undefined
-        id?: bigint | undefined
-        retweeted?: boolean | undefined
-        user_followed?: boolean | undefined
-      }[]
-    | undefined
+  statuses?: { favorited?: boolean; id?: bigint; retweeted?: boolean; user_followed?: boolean }[]
 }
 type TicketCreateVoicemailTicketVoiceCommentInput = {
-  answered_by_id?: bigint | undefined
-  call_duration?: number | undefined
-  from?: string | undefined
-  location?: string | undefined
-  public?: boolean | undefined
-  recording_type?: 'call' | 'voicemail' | 'ai' | undefined
-  recording_url?: string | undefined
-  started_at?: string | undefined
-  to?: string | undefined
-  transcription_text?: string | undefined
+  answered_by_id?: bigint
+  call_duration?: number
+  from?: string
+  location?: string
+  public?: boolean
+  recording_type?: 'call' | 'voicemail' | 'ai'
+  recording_url?: string
+  started_at?: string
+  to?: string
+  transcription_text?: string
+}
+type TicketCreateVoicemailTicketInput = TicketObject & {
+  additional_tags?: string[]
+  remove_tags?: string[]
+  via_id?: 44n | 45n | 46n
+  voice_comment?: TicketCreateVoicemailTicketVoiceCommentInput
 }
 type TicketCreateVoicemailTicketRequest = {
-  display_to_agent?: number | undefined
-  ticket?:
-    | {
-        additional_collaborators?: CollaboratorObject[] | undefined
-        allow_attachments?: boolean | undefined
-        allow_channelback?: boolean | undefined
-        assignee_email?: string | undefined
-        assignee_id?: (bigint | null) | undefined
-        attribute_value_ids?: bigint[] | undefined
-        brand_id?: bigint | string | ({ [x: string]: unknown } | null) | undefined
-        collaborator_ids?: bigint[] | undefined
-        collaborators?: CollaboratorObject[] | undefined
-        comment?: TicketCommentObject | undefined
-        created_at?: string | undefined
-        custom_fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        custom_status_id?: (bigint | null) | undefined
-        description?: string | undefined
-        due_at?: (string | null) | undefined
-        email_cc_ids?: bigint[] | undefined
-        email_ccs?: (EmailCCObject[] | null) | undefined
-        encoded_id?: string | undefined
-        external_id?: (string | null) | undefined
-        fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        follower_ids?: bigint[] | undefined
-        followers?: FollowerObject[] | undefined
-        followup_ids?: bigint[] | undefined
-        forum_topic_id?: bigint | undefined
-        from_messaging_channel?: boolean | undefined
-        generated_timestamp?: number | undefined
-        group_id?: (bigint | null) | undefined
-        has_incidents?: boolean | undefined
-        id?: bigint | undefined
-        is_public?: boolean | undefined
-        macro_id?: bigint | undefined
-        macro_ids?: (bigint | string)[] | undefined
-        metadata?: { [x: string]: unknown } | undefined
-        organization_id?: (bigint | null) | undefined
-        origin_zrn?: string | undefined
-        priority?: 'urgent' | 'high' | 'normal' | 'low' | undefined
-        problem_id?: (bigint | null) | undefined
-        raw_subject?: string | undefined
-        recipient?:
-          | string
-          | string[]
-          | { email?: string | undefined; name?: string | undefined }
-          | undefined
-        requester?:
-          | string
-          | number
-          | {
-              email?: string | undefined
-              locale?: string | undefined
-              locale_id?: bigint | undefined
-              name?: string | undefined
-              organization_id?: bigint | undefined
-              role?: string | undefined
-              verified?: boolean | undefined
-            }
-          | undefined
-        requester_id?: (bigint | null) | undefined
-        safe_update?: boolean | undefined
-        satisfaction_probability?: number | undefined
-        satisfaction_rating?: { [x: string]: unknown } | undefined
-        sharing_agreement_ids?: bigint[] | undefined
-        sharing_agreements?: SharingAgreementInput | SharingAgreementInput[] | undefined
-        status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed' | undefined
-        subject?: (string | null) | undefined
-        submitter_id?: (bigint | null) | undefined
-        support_type?: 'agent' | 'ai_agent' | undefined
-        suspended_ticket_id?: bigint | undefined
-        suspension_type_id?: bigint | undefined
-        system_metadata?:
-          | { client?: string | undefined; ip_address?: string | undefined }
-          | undefined
-        tags?: string[] | string | undefined
-        tde_workspace?:
-          | {
-              previous_workspace?:
-                | { id?: bigint | undefined; title?: string | undefined }
-                | undefined
-              type?: 'ADD' | 'CHANGE' | 'DELETE' | undefined
-              workspace?: { id?: bigint | undefined; title?: string | undefined } | undefined
-            }
-          | undefined
-        ticket_form_id?: (bigint | null) | undefined
-        tpe_voice_comment?:
-          | {
-              agent_id?: (bigint | null) | undefined
-              answering_machine_detection_status?: (string | null) | undefined
-              app_id?: bigint | undefined
-              app_name?: (string | null) | undefined
-              author_id?: bigint | undefined
-              call_connected_at?: (string | null) | undefined
-              call_disposition?: (string | null) | undefined
-              call_ended_at?: (string | null) | undefined
-              call_id?: bigint | undefined
-              call_recording_consent?: (string | null) | undefined
-              call_recording_consent_action?: (string | null) | undefined
-              call_recording_consent_keypress?: (string | null) | undefined
-              call_started_at?: string | undefined
-              call_type?: (string | null) | undefined
-              callback_number?: (string | null) | undefined
-              callback_requested_at?: (string | null) | undefined
-              completion_status?: (string | null) | undefined
-              connection_attempts?: (number | null) | undefined
-              consultation_time?: (number | null) | undefined
-              direction?: string | undefined
-              disconnection_reason?: (string | null) | undefined
-              dnis?: (string | null) | undefined
-              duration?: (number | null) | undefined
-              end_user_id?: (bigint | null) | undefined
-              end_user_location?: (string | null) | undefined
-              exceeded_queue_time?: (boolean | null) | undefined
-              extension?: (string | null) | undefined
-              external_id?: string | undefined
-              from_line?: string | undefined
-              from_line_nickname?: (string | null) | undefined
-              hold_time?: (number | null) | undefined
-              intent?: (string | null) | undefined
-              ivr_destination_group_name?: (string | null) | undefined
-              ivr_time_spent?: (number | null) | undefined
-              language?: (string | null) | undefined
-              line_type?: string | undefined
-              longest_hold_time?: (number | null) | undefined
-              number_of_holds?: (number | null) | undefined
-              outside_business_hours?: (boolean | null) | undefined
-              overflowed_to?: (string | null) | undefined
-              phone_name?: (string | null) | undefined
-              public?: boolean | undefined
-              quality_score?: (number | null) | undefined
-              queue_name?: (string | null) | undefined
-              queue_time?: (number | null) | undefined
-              recorded?: boolean | undefined
-              recording_time?: (number | null) | undefined
-              recording_type?: string | undefined
-              recording_url?: (string | null) | undefined
-              sentiment_agent?: (string | null) | undefined
-              sentiment_call?: (string | null) | undefined
-              sentiment_customer?: (string | null) | undefined
-              sentiment_trend?: (string | null) | undefined
-              short_summary?: (string | null) | undefined
-              summary?: (string | null) | undefined
-              talk_time?: (number | null) | undefined
-              time_to_answer?: (number | null) | undefined
-              title?: string | undefined
-              to_line?: string | undefined
-              to_line_nickname?: (string | null) | undefined
-              transcript?: (string | null) | undefined
-              via_id?: bigint | undefined
-              video_recording_url?: (string | null) | undefined
-              voicemail?: (boolean | null) | undefined
-              voicemail_requested_at?: (string | null) | undefined
-              wait_time?: (number | null) | undefined
-            }
-          | undefined
-        type?: 'problem' | 'incident' | 'question' | 'task' | undefined
-        updated_at?: string | undefined
-        updated_stamp?: string | undefined
-        url?: string | undefined
-        via?: ViaObject | undefined
-        via_followup_source_id?: bigint | undefined
-        via_id?: 44n | 45n | 46n | undefined
-        voice_comment?: TicketCreateVoicemailTicketVoiceCommentInput | undefined
-        additional_tags?: string[] | undefined
-        remove_tags?: string[] | undefined
-      }
-    | undefined
+  display_to_agent?: number
+  ticket?: TicketCreateVoicemailTicketInput
 }
-type TicketObject = {
-  additional_collaborators?: CollaboratorObject[] | undefined
-  allow_attachments?: boolean | undefined
-  allow_channelback?: boolean | undefined
-  assignee_email?: string | undefined
-  assignee_id?: (bigint | null) | undefined
-  attribute_value_ids?: bigint[] | undefined
-  brand_id?: bigint | string | ({ [x: string]: unknown } | null) | undefined
-  collaborator_ids?: bigint[] | undefined
-  collaborators?: CollaboratorObject[] | undefined
-  comment?: TicketCommentObject | undefined
-  created_at?: string | undefined
-  custom_fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-  custom_status_id?: (bigint | null) | undefined
-  description?: string | undefined
-  due_at?: (string | null) | undefined
-  email_cc_ids?: bigint[] | undefined
-  email_ccs?: (EmailCCObject[] | null) | undefined
-  encoded_id?: string | undefined
-  external_id?: (string | null) | undefined
-  fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-  follower_ids?: bigint[] | undefined
-  followers?: FollowerObject[] | undefined
-  followup_ids?: bigint[] | undefined
-  forum_topic_id?: bigint | undefined
-  from_messaging_channel?: boolean | undefined
-  generated_timestamp?: number | undefined
-  group_id?: (bigint | null) | undefined
-  has_incidents?: boolean | undefined
-  id?: bigint | undefined
-  is_public?: boolean | undefined
-  macro_id?: bigint | undefined
-  macro_ids?: (bigint | string)[] | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  organization_id?: (bigint | null) | undefined
-  origin_zrn?: string | undefined
-  priority?: 'urgent' | 'high' | 'normal' | 'low' | undefined
-  problem_id?: (bigint | null) | undefined
-  raw_subject?: string | undefined
-  recipient?:
-    | string
-    | string[]
-    | { email?: string | undefined; name?: string | undefined }
-    | undefined
-  requester?:
-    | string
-    | number
-    | {
-        email?: string | undefined
-        locale?: string | undefined
-        locale_id?: bigint | undefined
-        name?: string | undefined
-        organization_id?: bigint | undefined
-        role?: string | undefined
-        verified?: boolean | undefined
-      }
-    | undefined
-  requester_id?: (bigint | null) | undefined
-  safe_update?: boolean | undefined
-  satisfaction_probability?: number | undefined
-  satisfaction_rating?: { [x: string]: unknown } | undefined
-  sharing_agreement_ids?: bigint[] | undefined
-  sharing_agreements?: SharingAgreementInput | SharingAgreementInput[] | undefined
-  status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed' | undefined
-  subject?: (string | null) | undefined
-  submitter_id?: (bigint | null) | undefined
-  support_type?: 'agent' | 'ai_agent' | undefined
-  suspended_ticket_id?: bigint | undefined
-  suspension_type_id?: bigint | undefined
-  system_metadata?: { client?: string | undefined; ip_address?: string | undefined } | undefined
-  tags?: string[] | string | undefined
-  tde_workspace?:
-    | {
-        previous_workspace?: { id?: bigint | undefined; title?: string | undefined } | undefined
-        type?: 'ADD' | 'CHANGE' | 'DELETE' | undefined
-        workspace?: { id?: bigint | undefined; title?: string | undefined } | undefined
-      }
-    | undefined
-  ticket_form_id?: (bigint | null) | undefined
-  tpe_voice_comment?:
-    | {
-        agent_id?: (bigint | null) | undefined
-        answering_machine_detection_status?: (string | null) | undefined
-        app_id?: bigint | undefined
-        app_name?: (string | null) | undefined
-        author_id?: bigint | undefined
-        call_connected_at?: (string | null) | undefined
-        call_disposition?: (string | null) | undefined
-        call_ended_at?: (string | null) | undefined
-        call_id?: bigint | undefined
-        call_recording_consent?: (string | null) | undefined
-        call_recording_consent_action?: (string | null) | undefined
-        call_recording_consent_keypress?: (string | null) | undefined
-        call_started_at?: string | undefined
-        call_type?: (string | null) | undefined
-        callback_number?: (string | null) | undefined
-        callback_requested_at?: (string | null) | undefined
-        completion_status?: (string | null) | undefined
-        connection_attempts?: (number | null) | undefined
-        consultation_time?: (number | null) | undefined
-        direction?: string | undefined
-        disconnection_reason?: (string | null) | undefined
-        dnis?: (string | null) | undefined
-        duration?: (number | null) | undefined
-        end_user_id?: (bigint | null) | undefined
-        end_user_location?: (string | null) | undefined
-        exceeded_queue_time?: (boolean | null) | undefined
-        extension?: (string | null) | undefined
-        external_id?: string | undefined
-        from_line?: string | undefined
-        from_line_nickname?: (string | null) | undefined
-        hold_time?: (number | null) | undefined
-        intent?: (string | null) | undefined
-        ivr_destination_group_name?: (string | null) | undefined
-        ivr_time_spent?: (number | null) | undefined
-        language?: (string | null) | undefined
-        line_type?: string | undefined
-        longest_hold_time?: (number | null) | undefined
-        number_of_holds?: (number | null) | undefined
-        outside_business_hours?: (boolean | null) | undefined
-        overflowed_to?: (string | null) | undefined
-        phone_name?: (string | null) | undefined
-        public?: boolean | undefined
-        quality_score?: (number | null) | undefined
-        queue_name?: (string | null) | undefined
-        queue_time?: (number | null) | undefined
-        recorded?: boolean | undefined
-        recording_time?: (number | null) | undefined
-        recording_type?: string | undefined
-        recording_url?: (string | null) | undefined
-        sentiment_agent?: (string | null) | undefined
-        sentiment_call?: (string | null) | undefined
-        sentiment_customer?: (string | null) | undefined
-        sentiment_trend?: (string | null) | undefined
-        short_summary?: (string | null) | undefined
-        summary?: (string | null) | undefined
-        talk_time?: (number | null) | undefined
-        time_to_answer?: (number | null) | undefined
-        title?: string | undefined
-        to_line?: string | undefined
-        to_line_nickname?: (string | null) | undefined
-        transcript?: (string | null) | undefined
-        via_id?: bigint | undefined
-        video_recording_url?: (string | null) | undefined
-        voicemail?: (boolean | null) | undefined
-        voicemail_requested_at?: (string | null) | undefined
-        wait_time?: (number | null) | undefined
-      }
-    | undefined
-  type?: 'problem' | 'incident' | 'question' | 'task' | undefined
-  updated_at?: string | undefined
-  updated_stamp?: string | undefined
-  url?: string | undefined
-  via?: ViaObject | undefined
-  via_followup_source_id?: bigint | undefined
-  via_id?: bigint | undefined
-  voice_comment?:
-    | {
-        answered_by_id?: (bigint | null) | undefined
-        call_duration?: number | undefined
-        from?: string | undefined
-        location?: (string | null) | undefined
-        recording_url?: (string | null) | undefined
-        to?: string | undefined
-        transcription_text?: (string | null) | undefined
-      }
-    | undefined
-}
-type TicketResponse = { ticket?: TicketObject | undefined }
+type TicketResponse = { ticket?: TicketObject }
 type WhatsappTemplateObject = {
-  category?: (string | null) | undefined
-  components?: ({ [x: string]: unknown }[] | null) | undefined
-  created_at?: string | undefined
+  category?: string | null
+  components?: { [key: string]: unknown }[] | null
+  created_at?: string
   id: string
-  integrations: { id: string; name?: (string | null) | undefined }[]
+  integrations: { id: string; name?: string | null }[]
   is_active: boolean
   language: string
   name: string
   status: 'approved'
   template_id: string
-  updated_at?: string | undefined
+  updated_at?: string
 }
 type WhatsappTemplatesResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  syncing?: boolean | undefined
-  whatsapp_templates?: WhatsappTemplateObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  syncing?: boolean
+  whatsapp_templates?: WhatsappTemplateObject[]
 }
 type WhatsappTemplateLanguagesResponse = {
-  integration_id?: (string | null) | undefined
-  whatsapp_template_languages?: { code: string; label: string }[] | undefined
+  integration_id?: string | null
+  whatsapp_template_languages?: { code: string; label: string }[]
 }
 type TicketChatCommentRedactionResponse = {
-  chat_event?:
-    | {
-        id?: bigint | undefined
-        type?: string | undefined
-        value?:
-          | {
-              chat_id?: string | undefined
-              history?: { [x: string]: unknown }[] | undefined
-              visitor_id?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
+  chat_event?: {
+    id?: bigint
+    type?: string
+    value?: { chat_id?: string; history?: { [key: string]: unknown }[]; visitor_id?: string }
+  }
 }
-type TicketRedactionConflictError = { description?: string | undefined; error?: string | undefined }
-type TicketCommentResponse = { comment?: TicketCommentObject | undefined }
+type TicketRedactionConflictError = { description?: string; error?: string }
+type TicketCommentResponse = { comment?: TicketCommentObject }
 type CountryObject = {
-  calling_code?: string | undefined
+  calling_code?: string
   code: string
   id: number
   name: string
-  region?: string | undefined
+  region?: string
 }
 type CustomObject = {
-  allows_attachments?: boolean | undefined
-  allows_photos?: boolean | undefined
-  created_at?: string | undefined
-  created_by_user_id?: string | undefined
-  description?: string | undefined
+  allows_attachments?: boolean
+  allows_photos?: boolean
+  created_at?: string
+  created_by_user_id?: string
+  description?: string
   include_in_list_view: boolean
   key: string
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  raw_title_pluralized?: string | undefined
+  raw_description?: string
+  raw_title?: string
+  raw_title_pluralized?: string
   title: string
   title_pluralized: string
-  updated_at?: string | undefined
-  updated_by_user_id?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  updated_by_user_id?: string
+  url?: string
 }
-type CustomObjectsResponse = { custom_objects?: CustomObject[] | undefined }
+type CustomObjectsResponse = { custom_objects?: CustomObject[] }
 type CustomObjectCreateInput = {
-  allows_attachments?: boolean | undefined
-  allows_photos?: boolean | undefined
-  description?: string | undefined
-  include_in_list_view?: boolean | undefined
-  key?: string | undefined
-  title?: string | undefined
-  title_pluralized?: string | undefined
+  allows_attachments?: boolean
+  allows_photos?: boolean
+  description?: string
+  include_in_list_view?: boolean
+  key?: string
+  title?: string
+  title_pluralized?: string
 }
-type CustomObjectsCreateRequest = { custom_object?: CustomObjectCreateInput | undefined }
-type CustomObjectResponse = { custom_object?: CustomObject | undefined }
+type CustomObjectsCreateRequest = { custom_object?: CustomObjectCreateInput }
+type CustomObjectResponse = { custom_object?: CustomObject }
 type CustomObjectUpdateInput = {
-  allows_attachments?: boolean | undefined
-  allows_photos?: boolean | undefined
-  description?: string | undefined
-  include_in_list_view?: boolean | undefined
-  title?: string | undefined
-  title_pluralized?: string | undefined
+  allows_attachments?: boolean
+  allows_photos?: boolean
+  description?: string
+  include_in_list_view?: boolean
+  title?: string
+  title_pluralized?: string
 }
-type CustomObjectsUpdateRequest = { custom_object?: CustomObjectUpdateInput | undefined }
+type CustomObjectsUpdateRequest = { custom_object?: CustomObjectUpdateInput }
 type AccessRuleCondition = {
-  field?: string | undefined
+  field?: string
   operator?:
     | 'is'
     | 'is_not'
@@ -2087,303 +1678,239 @@ type AccessRuleCondition = {
     | 'not_includes'
     | 'matches'
     | 'present'
-    | undefined
-  value?: string | number | number | boolean | ({ [x: string]: unknown } | null) | undefined
+  value?: string | number | number | boolean | null
 }
 type AccessRule = {
-  conditions?:
-    | { all?: AccessRuleCondition[] | undefined; any?: AccessRuleCondition[] | undefined }
-    | undefined
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  title?: string | undefined
-  updated_at?: string | undefined
+  conditions?: { all?: AccessRuleCondition[]; any?: AccessRuleCondition[] }
+  created_at?: string
+  description?: string
+  id?: bigint
+  title?: string
+  updated_at?: string
 }
-type AccessRulesResponse = { access_rules?: AccessRule[] | undefined }
+type AccessRulesResponse = { access_rules?: AccessRule[] }
 type AccessRuleCreateRequest = {
-  access_rule?:
-    | {
-        conditions?:
-          | { all?: AccessRuleCondition[] | undefined; any?: AccessRuleCondition[] | undefined }
-          | undefined
-        description?: string | undefined
-        title?: string | undefined
-      }
-    | undefined
+  access_rule?: {
+    conditions?: { all?: AccessRuleCondition[]; any?: AccessRuleCondition[] }
+    description?: string
+    title?: string
+  }
 }
-type AccessRuleResponse = { access_rule?: AccessRule | undefined }
+type AccessRuleResponse = { access_rule?: AccessRule }
 type AccessRuleUpdateRequest = {
-  access_rule?:
-    | {
-        conditions?:
-          | { all?: AccessRuleCondition[] | undefined; any?: AccessRuleCondition[] | undefined }
-          | undefined
-        description?: string | undefined
-        title?: string | undefined
-      }
-    | undefined
+  access_rule?: {
+    conditions?: { all?: AccessRuleCondition[]; any?: AccessRuleCondition[] }
+    description?: string
+    title?: string
+  }
 }
 type AccessRuleFieldDefinition = {
-  group?: string | undefined
-  metadata?:
-    | {
-        collection_key?: string | undefined
-        field_id?: (bigint | null) | undefined
-        item_key?: string | undefined
-        source?: (string | null) | undefined
-        url?: string | undefined
-      }
-    | undefined
-  nullable?: boolean | undefined
-  operators?:
-    | {
-        format?: string | undefined
-        terminal?: boolean | undefined
-        title?: string | undefined
-        value?: string | undefined
-      }[]
-    | undefined
-  repeatable?: boolean | undefined
-  subject?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  values?:
-    | {
-        dynamic?: boolean | undefined
-        enabled?: boolean | undefined
-        title?: string | undefined
-        value?: string | undefined
-      }[]
-    | undefined
+  group?: string
+  metadata?: {
+    collection_key?: string
+    field_id?: bigint | null
+    item_key?: string
+    source?: string | null
+    url?: string
+  }
+  nullable?: boolean
+  operators?: { format?: string; terminal?: boolean; title?: string; value?: string }[]
+  repeatable?: boolean
+  subject?: string
+  title?: string
+  type?: string
+  values?: { dynamic?: boolean; enabled?: boolean; title?: string; value?: string }[]
 }
 type AccessRuleDefinitionsResponse = {
-  definitions?:
-    | {
-        conditions_all?: AccessRuleFieldDefinition[] | undefined
-        conditions_any?: AccessRuleFieldDefinition[] | undefined
-      }
-    | undefined
+  definitions?: {
+    conditions_all?: AccessRuleFieldDefinition[]
+    conditions_any?: AccessRuleFieldDefinition[]
+  }
 }
 type CustomFieldOptionObject = {
-  allow_solving?: boolean | undefined
-  default?: boolean | undefined
-  id?: bigint | undefined
+  allow_solving?: boolean
+  default?: boolean
+  id?: bigint
   name: string
-  position?: number | undefined
-  raw_name?: string | undefined
-  url?: string | undefined
+  position?: number
+  raw_name?: string
+  url?: string
   value: string
 }
-type CustomObjectFieldPropertiesObject = {
-  allowed_currencies?: string[] | undefined
-  autoincrement_enabled?: boolean | undefined
-  autoincrement_next_sequence?: number | undefined
-  autoincrement_padding?: number | undefined
-  autoincrement_prefix?: string | undefined
-  cascade_permissions_enabled?: boolean | undefined
-  is_unique?: boolean | undefined
-  rollup_aggregated_field?: (string | null) | undefined
-  rollup_aggregated_field_title?: string | undefined
-  rollup_aggregation_type?: 'COUNT' | 'SUM' | 'MIN' | 'MAX' | undefined
-  rollup_child_object?: string | undefined
-  rollup_filter_criteria?: ({ [x: string]: unknown } | null) | undefined
-}
-type CustomObjectField = {
-  active?: boolean | undefined
-  created_at?: string | undefined
-  custom_field_options?: CustomFieldOptionObject[] | undefined
-  description?: string | undefined
-  id?: bigint | undefined
+type CustomFieldObject = {
+  active?: boolean
+  created_at?: string
+  custom_field_options?: CustomFieldOptionObject[]
+  description?: string
+  id?: bigint
   key: string
-  position?: number | undefined
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  regexp_for_validation?: (string | null) | undefined
-  relationship_filter?: { [x: string]: unknown } | undefined
-  system?: boolean | undefined
-  tag?: string | undefined
+  position?: number
+  raw_description?: string
+  raw_title?: string
+  regexp_for_validation?: string | null
+  relationship_filter?: { [key: string]: unknown }
+  system?: boolean
+  tag?: string
   title: string
   type: string
-  updated_at?: string | undefined
-  url?: string | undefined
-  properties?: CustomObjectFieldPropertiesObject | undefined
-  readonly?: boolean | undefined
-  relationship_target_type?: string | undefined
-  required?: boolean | undefined
+  updated_at?: string
+  url?: string
 }
-type CustomObjectFieldsResponse = { custom_object_fields?: CustomObjectField[] | undefined }
-type CustomObjectFieldsCreateRequest = { custom_object_field?: CustomObjectField | undefined }
-type CustomObjectFieldResponse = { custom_object_field?: CustomObjectField | undefined }
+type CustomObjectFieldPropertiesObject = {
+  allowed_currencies?: string[]
+  autoincrement_enabled?: boolean
+  autoincrement_next_sequence?: number
+  autoincrement_padding?: number
+  autoincrement_prefix?: string
+  cascade_permissions_enabled?: boolean
+  is_unique?: boolean
+  rollup_aggregated_field?: string | null
+  rollup_aggregated_field_title?: string
+  rollup_aggregation_type?: 'COUNT' | 'SUM' | 'MIN' | 'MAX'
+  rollup_child_object?: string
+  rollup_filter_criteria?: { [key: string]: unknown } | null
+}
+type CustomObjectField = CustomFieldObject & {
+  properties?: CustomObjectFieldPropertiesObject
+  readonly?: boolean
+  relationship_target_type?: string
+  required?: boolean
+}
+type CustomObjectFieldsResponse = { custom_object_fields?: CustomObjectField[] }
+type CustomObjectFieldsCreateRequest = { custom_object_field?: CustomObjectField }
+type CustomObjectFieldResponse = { custom_object_field?: CustomObjectField }
 type CustomObjectFieldOptionInput = {
   id: bigint | (string | null)
-  name?: string | undefined
-  raw_name?: string | undefined
-  value?: string | undefined
+  name?: string
+  raw_name?: string
+  value?: string
 }
 type CustomObjectFieldFilterConditionInput = {
-  field?: string | undefined
-  operator?: string | undefined
-  value?: (string | null) | string[] | undefined
+  field?: string
+  operator?: string
+  value?: (string | null) | string[]
 }
 type CustomObjectFieldRelationshipFilterInput = {
-  all?: CustomObjectFieldFilterConditionInput[] | undefined
-  any?: CustomObjectFieldFilterConditionInput[] | undefined
+  all?: CustomObjectFieldFilterConditionInput[]
+  any?: CustomObjectFieldFilterConditionInput[]
 }
 type CustomObjectFieldUpdateInput = {
-  active?: boolean | undefined
-  custom_field_options?: (CustomObjectFieldOptionInput[] | null) | undefined
-  description?: string | undefined
-  position?: number | undefined
-  properties?: CustomObjectFieldPropertiesObject | ({ [x: string]: unknown } | null) | undefined
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  regexp_for_validation?: string | undefined
+  active?: boolean
+  custom_field_options?: CustomObjectFieldOptionInput[] | null
+  description?: string
+  position?: number
+  properties?: CustomObjectFieldPropertiesObject | ({ [key: string]: unknown } | null)
+  raw_description?: string
+  raw_title?: string
+  regexp_for_validation?: string
   relationship_filter?:
     | CustomObjectFieldRelationshipFilterInput
-    | ({ [x: string]: unknown } | null)
-    | undefined
-  required?: boolean | undefined
-  tag?: string | undefined
-  title?: string | undefined
+    | ({ [key: string]: unknown } | null)
+  required?: boolean
+  tag?: string
+  title?: string
 }
-type CustomObjectFieldsUpdateRequest = {
-  custom_object_field?: CustomObjectFieldUpdateInput | undefined
-}
+type CustomObjectFieldsUpdateRequest = { custom_object_field?: CustomObjectFieldUpdateInput }
 type CustomObjectFieldsReorderRequest = { custom_object_field_ids: string[] }
 type CustomObjectRecord = {
-  created_at?: string | undefined
-  created_by_user_id?: string | undefined
-  custom_object_fields?: { [x: string]: unknown } | undefined
-  custom_object_key?: string | undefined
-  external_id?: (string | null) | undefined
-  id?: string | undefined
+  created_at?: string
+  created_by_user_id?: string
+  custom_object_fields?: { [key: string]: unknown }
+  custom_object_key?: string
+  external_id?: string | null
+  id?: string
   name: string
-  photo?: ({ [x: string]: unknown } | null) | undefined
-  updated_at?: string | undefined
-  updated_by_user_id?: string | undefined
-  url?: string | undefined
+  photo?: { [key: string]: unknown } | null
+  updated_at?: string
+  updated_by_user_id?: string
+  url?: string
 }
 type CustomObjectRecordsBulkCreateRequest = {
-  job?:
-    | {
-        action?: string | undefined
-        items?: (CustomObjectRecord | string)[] | undefined
-        unique_field_key?: string | undefined
-      }
-    | undefined
+  job?: { action?: string; items?: (CustomObjectRecord | string)[]; unique_field_key?: string }
 }
 type CustomObjectRecordsJobsResponse = {
-  job_status?:
-    | {
-        id?: string | undefined
-        message?: (string | null) | undefined
-        progress?: (number | null) | undefined
-        results?: (CustomObjectRecord[] | null) | undefined
-        status?: string | undefined
-        total?: number | undefined
-        url?: string | undefined
-      }
-    | undefined
+  job_status?: {
+    id?: string
+    message?: string | null
+    progress?: number | null
+    results?: CustomObjectRecord[] | null
+    status?: string
+    total?: number
+    url?: string
+  }
 }
-type CustomObjectLimitsResponse = { count?: number | undefined; limit?: number | undefined }
-type PermissionAction = { allowed?: boolean | undefined; rule_id?: (bigint | null) | undefined }
+type CustomObjectLimitsResponse = { count?: number; limit?: number }
+type PermissionAction = { allowed?: boolean; rule_id?: bigint | null }
 type PermissionPolicy = {
-  id?: string | undefined
-  records?:
-    | {
-        create?: PermissionAction | undefined
-        delete?: PermissionAction | undefined
-        read?: PermissionAction | undefined
-        update?: PermissionAction | undefined
-      }
-    | undefined
-  role_name?: string | undefined
+  id?: string
+  records?: {
+    create?: PermissionAction
+    delete?: PermissionAction
+    read?: PermissionAction
+    update?: PermissionAction
+  }
+  role_name?: string
 }
-type PermissionPoliciesResponse = { policies?: PermissionPolicy[] | undefined }
-type PermissionPolicyResponse = { policy?: PermissionPolicy | undefined }
+type PermissionPoliciesResponse = { policies?: PermissionPolicy[] }
+type PermissionPolicyResponse = { policy?: PermissionPolicy }
 type PermissionPolicyUpdateRequest = {
-  policy?:
-    | {
-        records?:
-          | {
-              create?: PermissionAction | undefined
-              delete?: PermissionAction | undefined
-              read?: PermissionAction | undefined
-              update?: PermissionAction | undefined
-            }
-          | undefined
-      }
-    | undefined
+  policy?: {
+    records?: {
+      create?: PermissionAction
+      delete?: PermissionAction
+      read?: PermissionAction
+      update?: PermissionAction
+    }
+  }
 }
 type CustomObjectRecordsResponse = {
-  count?: number | undefined
-  custom_object_records?: CustomObjectRecord[] | undefined
-  links?: { next: string | null; prev: string | null } | undefined
-  meta?:
-    | { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
-    | undefined
+  count?: number
+  custom_object_records?: CustomObjectRecord[]
+  links?: { next: string | null; prev: string | null }
+  meta?: { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
 }
-type CustomObjectRecordsCreateRequest = { custom_object_record?: CustomObjectRecord | undefined }
-type CustomObjectRecordResponse = { custom_object_record?: CustomObjectRecord | undefined }
-type CustomObjectRecordsUpsertRequest = { custom_object_record?: CustomObjectRecord | undefined }
+type CustomObjectRecordsCreateRequest = { custom_object_record?: CustomObjectRecord }
+type CustomObjectRecordResponse = { custom_object_record?: CustomObjectRecord }
+type CustomObjectRecordsUpsertRequest = { custom_object_record?: CustomObjectRecord }
 type CustomObjectRecordUpdateInput = {
-  custom_object_fields?: ({ [x: string]: unknown } | null) | undefined
-  external_id?: (string | null) | undefined
-  name?: (string | null) | undefined
-  photo?: ({ uploaded_data?: string | undefined } | null) | undefined
+  custom_object_fields?: { [key: string]: unknown } | null
+  external_id?: string | null
+  name?: string | null
+  photo?: { uploaded_data?: string } | null
 }
 type CustomObjectRecordsUpdateRequest = {
-  custom_object_record?:
-    | CustomObjectRecordUpdateInput
-    | ({ [x: string]: unknown } | null)
-    | undefined
+  custom_object_record?: CustomObjectRecordUpdateInput | ({ [key: string]: unknown } | null)
 }
 type CustomObjectRecordAttachment = {
-  content_type?: string | undefined
-  content_url?: string | undefined
-  created_at?: string | undefined
-  created_by?: string | undefined
-  custom_object_record_id?: string | undefined
-  filename?: string | undefined
-  id?: string | undefined
-  malware_access_override?: boolean | undefined
-  malware_scan_completed_at?: (string | null) | undefined
-  malware_scan_status?:
-    | 'malware_found'
-    | 'malware_not_found'
-    | 'failed_to_scan'
-    | 'not_scanned'
-    | undefined
-  size?: number | undefined
+  content_type?: string
+  content_url?: string
+  created_at?: string
+  created_by?: string
+  custom_object_record_id?: string
+  filename?: string
+  id?: string
+  malware_access_override?: boolean
+  malware_scan_completed_at?: string | null
+  malware_scan_status?: 'malware_found' | 'malware_not_found' | 'failed_to_scan' | 'not_scanned'
+  size?: number
 }
 type CustomObjectRecordAttachmentsResponse = {
-  custom_object_record_attachments?: CustomObjectRecordAttachment[] | undefined
+  custom_object_record_attachments?: CustomObjectRecordAttachment[]
 }
 type CustomObjectRecordAttachmentResponse = {
-  custom_object_record_attachment?: CustomObjectRecordAttachment | undefined
+  custom_object_record_attachment?: CustomObjectRecordAttachment
 }
 type CustomObjectRecordAttachmentUpdateRequest = {
   custom_object_record_attachment: { malware_access_override: boolean }
 }
 type CustomObjectRecordFilteredSearchCondition = {
-  field_key?:
-    | ({
-        operator?: string | undefined
-        value?: string | number | (string | number)[] | undefined
-      } | null)
-    | undefined
+  field_key?: { operator?: string; value?: string | number | (string | number)[] } | null
 }
 type CustomObjectRecordsFilteredSearchRequestBasic = {
-  filter?: CustomObjectRecordFilteredSearchCondition | undefined
+  filter?: CustomObjectRecordFilteredSearchCondition
 }
-type CustomObjectRecordFilterExpressionLevel1 = {
-  field_key?:
-    | ({
-        operator?: string | undefined
-        value?: string | number | (string | number)[] | undefined
-      } | null)
-    | undefined
+type CustomObjectRecordFilterExpressionLevel1 = CustomObjectRecordFilteredSearchCondition & {
+  [key: string]: unknown
 }
 type CustomObjectRecordFilterExpressionLevel2 =
   | CustomObjectRecordFilterExpressionLevel1
@@ -2406,346 +1933,271 @@ type CustomObjectRecordFilterExpression =
   | { $and: CustomObjectRecordFilterExpressionLevel5[] }
   | { $or: CustomObjectRecordFilterExpressionLevel5[] }
 type CustomObjectRecordsFilteredSearchRequestComplex = {
-  filter?:
-    | {
-        $and?: CustomObjectRecordFilterExpression[] | undefined
-        $or?: CustomObjectRecordFilterExpression[] | undefined
-      }
-    | undefined
+  filter?: {
+    $and?: CustomObjectRecordFilterExpression[]
+    $or?: CustomObjectRecordFilterExpression[]
+  }
 }
-type TriggerActionObject = {
-  field?: string | undefined
-  value?: string | number | (string | number)[] | undefined
-}
+type TriggerActionObject = { field?: string; value?: string | number | (string | number)[] }
 type TriggerConditionObject = {
-  field?: string | undefined
-  operator?: string | undefined
-  value?: string | number | (string | number)[] | undefined
+  field?: string
+  operator?: string
+  value?: string | number | (string | number)[]
 }
 type TriggerConditionsObject = {
-  all?: (TriggerConditionObject[] | null) | undefined
-  any?: (TriggerConditionObject[] | null) | undefined
+  all?: TriggerConditionObject[] | null
+  any?: TriggerConditionObject[] | null
 }
 type ObjectTriggerObject = {
   actions: TriggerActionObject[]
-  active?: boolean | undefined
+  active?: boolean
   conditions: TriggerConditionsObject
-  created_at?: string | undefined
-  default?: boolean | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  position?: number | undefined
-  raw_title?: string | undefined
+  created_at?: string
+  default?: boolean
+  description?: string
+  id?: bigint
+  position?: number
+  raw_title?: string
   title: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
 type ObjectTriggersResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  triggers?: ObjectTriggerObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  triggers?: ObjectTriggerObject[]
 }
-type ObjectTriggerRequest = {
-  trigger?:
-    | {
-        actions: TriggerActionObject[]
-        active?: boolean | undefined
-        conditions: TriggerConditionsObject
-        created_at?: string | undefined
-        default?: boolean | undefined
-        description?: string | undefined
-        id?: bigint | undefined
-        position?: number | undefined
-        raw_title?: string | undefined
-        title: string
-        updated_at?: string | undefined
-        url?: string | undefined
-      }
-    | undefined
+type ObjectTriggerRequest = { trigger?: ObjectTriggerObject }
+type ObjectTriggerResponse = { trigger?: ObjectTriggerObject }
+type ObjectTriggerUpdateObject = {
+  actions?: TriggerActionObject[]
+  active?: boolean
+  conditions?: TriggerConditionsObject
+  created_at?: string
+  default?: boolean
+  description?: string
+  id?: bigint
+  position?: number
+  raw_title?: string
+  title?: string
+  updated_at?: string
+  url?: string
 }
-type ObjectTriggerResponse = { trigger?: ObjectTriggerObject | undefined }
-type ObjectTriggerUpdateRequest = {
-  trigger?:
-    | {
-        actions?: TriggerActionObject[] | undefined
-        active?: boolean | undefined
-        conditions?: TriggerConditionsObject | undefined
-        created_at?: string | undefined
-        default?: boolean | undefined
-        description?: string | undefined
-        id?: bigint | undefined
-        position?: number | undefined
-        raw_title?: string | undefined
-        title?: string | undefined
-        updated_at?: string | undefined
-        url?: string | undefined
-      }
-    | undefined
-}
+type ObjectTriggerUpdateRequest = { trigger?: ObjectTriggerUpdateObject }
 type ObjectTriggerActionDefinitionObject = {
-  group?: string | undefined
-  nullable?: boolean | undefined
-  repeatable?: boolean | undefined
-  subject?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  values?:
-    | {
-        enabled?: boolean | undefined
-        format?: string | undefined
-        title?: string | undefined
-        value?: string | undefined
-      }[]
-    | undefined
+  group?: string
+  nullable?: boolean
+  repeatable?: boolean
+  subject?: string
+  title?: string
+  type?: string
+  values?: { enabled?: boolean; format?: string; title?: string; value?: string }[]
 }
 type ObjectTriggerConditionDefinitionObjectAll = {
-  group?: string | undefined
-  nullable?: boolean | undefined
-  operators?:
-    | {
-        format?: string | undefined
-        terminal?: boolean | undefined
-        title?: string | undefined
-        value?: string | undefined
-      }[]
-    | undefined
-  repeatable?: boolean | undefined
-  subject?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  values?:
-    | { enabled?: boolean | undefined; title?: string | undefined; value?: string | undefined }[]
-    | undefined
+  group?: string
+  nullable?: boolean
+  operators?: { format?: string; terminal?: boolean; title?: string; value?: string }[]
+  repeatable?: boolean
+  subject?: string
+  title?: string
+  type?: string
+  values?: { enabled?: boolean; title?: string; value?: string }[]
 }
 type ObjectTriggerConditionDefinitionObjectAny = {
-  group?: string | undefined
-  nullable?: boolean | undefined
-  operators?:
-    | {
-        format?: string | undefined
-        terminal?: boolean | undefined
-        title?: string | undefined
-        value?: string | undefined
-      }[]
-    | undefined
-  repeatable?: boolean | undefined
-  subject?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  values?:
-    | { enabled?: boolean | undefined; title?: string | undefined; value?: string | undefined }[]
-    | undefined
+  group?: string
+  nullable?: boolean
+  operators?: { format?: string; terminal?: boolean; title?: string; value?: string }[]
+  repeatable?: boolean
+  subject?: string
+  title?: string
+  type?: string
+  values?: { enabled?: boolean; title?: string; value?: string }[]
 }
 type ObjectTriggerDefinitionObject = {
-  actions?: ObjectTriggerActionDefinitionObject[] | undefined
-  conditions_all?: ObjectTriggerConditionDefinitionObjectAll[] | undefined
-  conditions_any?: ObjectTriggerConditionDefinitionObjectAny[] | undefined
+  actions?: ObjectTriggerActionDefinitionObject[]
+  conditions_all?: ObjectTriggerConditionDefinitionObjectAll[]
+  conditions_any?: ObjectTriggerConditionDefinitionObjectAny[]
 }
-type ObjectTriggerDefinitionResponse = { definitions?: ObjectTriggerDefinitionObject | undefined }
-type ObjectTriggerBulkUpdateItem = {
-  active?: boolean | undefined
-  id: bigint
-  position?: number | undefined
-}
-type ObjectTriggerBulkUpdateRequest = { triggers?: ObjectTriggerBulkUpdateItem[] | undefined }
+type ObjectTriggerDefinitionResponse = { definitions?: ObjectTriggerDefinitionObject }
+type ObjectTriggerBulkUpdateItem = { active?: boolean; id: bigint; position?: number }
+type ObjectTriggerBulkUpdateRequest = { triggers?: ObjectTriggerBulkUpdateItem[] }
 type CustomRoleConfigurationObject = {
-  actions_access?: string | undefined
-  ai_agents?: { role?: string | undefined } | undefined
-  analytics?:
-    | {
-        access?: string | undefined
-        brands_ticket_access?: string | undefined
-        export_analytics_data?: boolean | undefined
-        groups_ticket_access?: string | undefined
-        manage_custom_alerts?: boolean | undefined
-        manage_custom_datasets?: boolean | undefined
-        ticket_access_selected_brands?: string[] | undefined
-        ticket_access_selected_groups?: string[] | undefined
-        use_ai_dashboard_builder?: boolean | undefined
-        use_ai_dataset_builder?: boolean | undefined
-        use_analyst_copilot?: boolean | undefined
-        use_conversational_assistant?: boolean | undefined
-        use_deep_exploration?: boolean | undefined
-        view_zra_anomaly_detection?: boolean | undefined
-        view_zra_trending_topics?: boolean | undefined
-      }
-    | undefined
-  assign_agent_statuses?: boolean | undefined
-  assign_tickets_to_any_group?: boolean | undefined
-  brands_ticket_access?: string | undefined
-  capacity_rules_access?: string | undefined
-  change_management_access?: string | undefined
-  chat_access?: boolean | undefined
-  delete_brands?: boolean | undefined
-  end_user_list_access?: string | undefined
-  end_user_profile_access?: string | undefined
-  execute_it_asset_management_actions?: boolean | undefined
-  explore_access?: string | undefined
-  export_views?: boolean | undefined
-  forum_access?: string | undefined
-  forum_access_restricted_content?: boolean | undefined
-  group_access?: boolean | undefined
-  groups_ticket_access?: string | undefined
-  it_asset_management_access?: boolean | undefined
-  light_agent?: boolean | undefined
-  macro_access?: string | undefined
-  manage_api_credentials?: boolean | undefined
-  manage_approval_requests?: boolean | undefined
-  manage_brands?: string | undefined
-  manage_business_rules?: boolean | undefined
-  manage_change_management_configuration?: boolean | undefined
-  manage_contextual_workspaces?: boolean | undefined
-  manage_deletion_schedules?: string | undefined
-  manage_dynamic_content?: boolean | undefined
-  manage_end_user_settings?: boolean | undefined
-  manage_extensions_and_channels?: boolean | undefined
-  manage_facebook?: boolean | undefined
-  manage_ip_bans?: boolean | undefined
-  manage_it_asset_configuration?: boolean | undefined
-  manage_macro_content_suggestions?: boolean | undefined
-  manage_malicious_attachments?: boolean | undefined
-  manage_organization_fields?: boolean | undefined
-  manage_support_apps?: boolean | undefined
-  manage_ticket_fields?: boolean | undefined
-  manage_ticket_forms?: boolean | undefined
-  manage_ticket_settings?: boolean | undefined
-  manage_user_fields?: boolean | undefined
-  manage_user_own_contacts?: boolean | undefined
-  manage_user_own_forwarding_numbers?: boolean | undefined
-  manage_user_own_photo?: boolean | undefined
-  mask_end_user_email?: boolean | undefined
-  mask_end_user_name?: boolean | undefined
-  mask_end_user_phone?: boolean | undefined
-  moderate_forums?: boolean | undefined
-  modify_closed_tickets?: boolean | undefined
-  organization_editing?: boolean | undefined
-  organization_notes_editing?: boolean | undefined
-  read_macro_content_suggestions?: boolean | undefined
-  report_access?: string | undefined
-  side_conversation_create?: boolean | undefined
-  ticket_access?: string | undefined
-  ticket_comment_access?: string | undefined
-  ticket_deletion?: boolean | undefined
-  ticket_editing?: boolean | undefined
-  ticket_merge?: boolean | undefined
-  ticket_tag_editing?: boolean | undefined
-  twitter_search_access?: boolean | undefined
-  update_user_own_alias?: boolean | undefined
-  update_user_own_name?: boolean | undefined
-  update_user_own_signature?: boolean | undefined
-  use_conversational_assistance?: boolean | undefined
-  user_view_access?: string | undefined
-  view_access?: string | undefined
-  view_access_logs?: boolean | undefined
-  view_audit_logs?: boolean | undefined
-  view_deleted_tickets?: boolean | undefined
-  view_filter_tickets?: boolean | undefined
-  view_reduced_count?: boolean | undefined
-  voice_access?: boolean | undefined
-  voice_dashboard_access?: boolean | undefined
+  actions_access?: string
+  ai_agents?: { role?: string }
+  analytics?: {
+    access?: string
+    brands_ticket_access?: string
+    export_analytics_data?: boolean
+    groups_ticket_access?: string
+    manage_custom_alerts?: boolean
+    manage_custom_datasets?: boolean
+    ticket_access_selected_brands?: string[]
+    ticket_access_selected_groups?: string[]
+    use_ai_dashboard_builder?: boolean
+    use_ai_dataset_builder?: boolean
+    use_analyst_copilot?: boolean
+    use_conversational_assistant?: boolean
+    use_deep_exploration?: boolean
+    view_zra_anomaly_detection?: boolean
+    view_zra_trending_topics?: boolean
+  }
+  assign_agent_statuses?: boolean
+  assign_tickets_to_any_group?: boolean
+  brands_ticket_access?: string
+  capacity_rules_access?: string
+  change_management_access?: string
+  chat_access?: boolean
+  delete_brands?: boolean
+  end_user_list_access?: string
+  end_user_profile_access?: string
+  execute_it_asset_management_actions?: boolean
+  explore_access?: string
+  export_views?: boolean
+  forum_access?: string
+  forum_access_restricted_content?: boolean
+  group_access?: boolean
+  groups_ticket_access?: string
+  it_asset_management_access?: boolean
+  light_agent?: boolean
+  macro_access?: string
+  manage_api_credentials?: boolean
+  manage_approval_requests?: boolean
+  manage_brands?: string
+  manage_business_rules?: boolean
+  manage_change_management_configuration?: boolean
+  manage_contextual_workspaces?: boolean
+  manage_deletion_schedules?: string
+  manage_dynamic_content?: boolean
+  manage_end_user_settings?: boolean
+  manage_extensions_and_channels?: boolean
+  manage_facebook?: boolean
+  manage_ip_bans?: boolean
+  manage_it_asset_configuration?: boolean
+  manage_macro_content_suggestions?: boolean
+  manage_malicious_attachments?: boolean
+  manage_organization_fields?: boolean
+  manage_support_apps?: boolean
+  manage_ticket_fields?: boolean
+  manage_ticket_forms?: boolean
+  manage_ticket_settings?: boolean
+  manage_user_fields?: boolean
+  manage_user_own_contacts?: boolean
+  manage_user_own_forwarding_numbers?: boolean
+  manage_user_own_photo?: boolean
+  mask_end_user_email?: boolean
+  mask_end_user_name?: boolean
+  mask_end_user_phone?: boolean
+  moderate_forums?: boolean
+  modify_closed_tickets?: boolean
+  organization_editing?: boolean
+  organization_notes_editing?: boolean
+  read_macro_content_suggestions?: boolean
+  report_access?: string
+  side_conversation_create?: boolean
+  ticket_access?: string
+  ticket_comment_access?: string
+  ticket_deletion?: boolean
+  ticket_editing?: boolean
+  ticket_merge?: boolean
+  ticket_tag_editing?: boolean
+  twitter_search_access?: boolean
+  update_user_own_alias?: boolean
+  update_user_own_name?: boolean
+  update_user_own_signature?: boolean
+  use_conversational_assistance?: boolean
+  user_view_access?: string
+  view_access?: string
+  view_access_logs?: boolean
+  view_audit_logs?: boolean
+  view_deleted_tickets?: boolean
+  view_filter_tickets?: boolean
+  view_reduced_count?: boolean
+  voice_access?: boolean
+  voice_dashboard_access?: boolean
 }
 type CustomRoleObject = {
-  configuration?: CustomRoleConfigurationObject | undefined
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: bigint | undefined
+  configuration?: CustomRoleConfigurationObject
+  created_at?: string
+  description?: string
+  id?: bigint
   name: string
   role_type: number
-  team_member_count?: number | undefined
-  updated_at?: string | undefined
+  team_member_count?: number
+  updated_at?: string
 }
-type CustomRolesResponse = { custom_roles?: CustomRoleObject[] | undefined }
-type CustomRoleResponse = { custom_role?: CustomRoleObject | undefined }
-type BulkUpdateDefaultCustomStatusRequest = { ids?: string | undefined }
-type BulkUpdateDefaultCustomStatusResponse = { [x: string]: unknown }
+type CustomRolesResponse = { custom_roles?: CustomRoleObject[] }
+type CustomRoleResponse = { custom_role?: CustomRoleObject }
+type BulkUpdateDefaultCustomStatusRequest = { ids?: string }
+type BulkUpdateDefaultCustomStatusResponse = { [key: string]: unknown }
 type CustomStatusObject = {
-  active?: boolean | undefined
+  active?: boolean
   agent_label: string
-  created_at?: string | undefined
-  default?: boolean | undefined
-  description?: string | undefined
-  end_user_description?: string | undefined
-  end_user_label?: string | undefined
-  id?: bigint | undefined
-  raw_agent_label?: string | undefined
-  raw_description?: string | undefined
-  raw_end_user_description?: string | undefined
-  raw_end_user_label?: string | undefined
+  created_at?: string
+  default?: boolean
+  description?: string
+  end_user_description?: string
+  end_user_label?: string
+  id?: bigint
+  raw_agent_label?: string
+  raw_description?: string
+  raw_end_user_description?: string
+  raw_end_user_label?: string
   status_category: 'new' | 'open' | 'pending' | 'hold' | 'solved'
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
-type CustomStatusesResponse = { custom_statuses?: CustomStatusObject[] | undefined }
-type CustomStatusCreateInput = {
-  active?: boolean | undefined
-  agent_label?: string | undefined
-  description?: string | undefined
-  end_user_description?: string | undefined
-  end_user_label?: string | undefined
+type CustomStatusesResponse = { custom_statuses?: CustomStatusObject[] }
+type CustomStatusUpdateInput = {
+  active?: boolean
+  agent_label?: string
+  description?: string
+  end_user_description?: string
+  end_user_label?: string
+}
+type CustomStatusCreateInput = CustomStatusUpdateInput & {
   status_category: 'new' | 'open' | 'pending' | 'hold' | 'solved'
 }
 type CustomStatusCreateRequest = { custom_status: CustomStatusCreateInput }
-type CustomStatusResponse = { custom_status?: CustomStatusObject | undefined }
-type CustomStatusUpdateInput = {
-  active?: boolean | undefined
-  agent_label?: string | undefined
-  description?: string | undefined
-  end_user_description?: string | undefined
-  end_user_label?: string | undefined
-}
-type CustomStatusUpdateRequest = { custom_status?: CustomStatusUpdateInput | undefined }
-type TicketFormStatusObject = {
-  custom_status_id?: bigint | undefined
-  id?: string | undefined
-  ticket_form_id?: bigint | undefined
-}
-type TicketFormStatusesResponse = { ticket_form_statuses?: TicketFormStatusObject[] | undefined }
+type CustomStatusResponse = { custom_status?: CustomStatusObject }
+type CustomStatusUpdateRequest = { custom_status?: CustomStatusUpdateInput }
+type TicketFormStatusObject = { custom_status_id?: bigint; id?: string; ticket_form_id?: bigint }
+type TicketFormStatusesResponse = { ticket_form_statuses?: TicketFormStatusObject[] }
 type ListDeletedTicketsResponse = {
-  deleted_tickets?:
-    | {
-        actor?: { id?: bigint | undefined; name?: string | undefined } | undefined
-        deleted_at?: string | undefined
-        description?: string | undefined
-        id?: bigint | undefined
-        previous_state?: string | undefined
-        subject?: (string | null) | undefined
-      }[]
-    | undefined
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  links?: { next?: (string | null) | undefined; prev?: (string | null) | undefined } | undefined
-  meta?:
-    | {
-        after_cursor?: (string | null) | undefined
-        before_cursor?: (string | null) | undefined
-        has_more?: boolean | undefined
-      }
-    | undefined
-}
+  deleted_tickets?: {
+    actor?: { id?: bigint; name?: string }
+    deleted_at?: string
+    description?: string
+    id?: bigint
+    previous_state?: string
+    subject?: string | null
+  }[]
+} & OffsetPaginationObject & {
+    links?: { next?: string | null; prev?: string | null }
+    meta?: { after_cursor?: string | null; before_cursor?: string | null; has_more?: boolean }
+  }
 type CreateResourceResult = { id: bigint; index: number }
 type UpdateResourceResult = {
   action: string
-  errors?: string | undefined
+  errors?: string
   id: bigint
   status: string
   success: boolean
-  title?: string | undefined
+  title?: string
 }
 type FailedResult = { action: string; details: string; error: string; id: bigint; success: boolean }
 type JobStatusResultObject = CreateResourceResult | UpdateResourceResult | FailedResult
 type JobStatusObject = {
-  id?: string | undefined
-  job_type?: string | undefined
-  message?: (string | null) | undefined
-  progress?: (number | null) | undefined
-  results?: (JobStatusResultObject[] | null) | { success: boolean } | undefined
-  status?: string | undefined
-  total?: (number | null) | undefined
-  url?: string | undefined
+  id?: string
+  job_type?: string
+  message?: string | null
+  progress?: number | null
+  results?: (JobStatusResultObject[] | null) | { success: boolean }
+  status?: string
+  total?: number | null
+  url?: string
 }
-type JobStatusResponse = { job_status?: JobStatusObject | undefined }
+type JobStatusResponse = { job_status?: JobStatusObject }
 type DeletedUserObject = {
   active: boolean
   created_at: string
@@ -2756,128 +2208,160 @@ type DeletedUserObject = {
   name: string
   organization_id: bigint | null
   phone: string | null
-  photo: { [x: string]: unknown } | null
+  photo: { [key: string]: unknown } | null
   role: string
-  separation?:
-    | ({ brand_id?: bigint | undefined; scope?: 'account' | 'brand' | undefined } | null)
-    | undefined
+  separation?: { brand_id?: bigint; scope?: 'account' | 'brand' } | null
   shared_phone_number: string | null
   time_zone: string
   updated_at: string
   url: string
 }
-type DeletedUsersResponse = { deleted_users?: DeletedUserObject[] | undefined }
-type DeletedUserResponse = { deleted_user?: DeletedUserObject | undefined }
-type CountResponse = {
-  count?: { refreshed_at?: (string | null) | undefined; value?: number | undefined } | undefined
-}
+type DeletedUsersResponse = { deleted_users?: DeletedUserObject[] }
+type DeletedUserResponse = { deleted_user?: DeletedUserObject }
+type CountResponse = { count?: { refreshed_at?: string | null; value?: number } }
 type DeletionSchedule = {
-  active?: boolean | undefined
-  conditions?: ConditionsObject | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  object?: string | undefined
-  title?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  active?: boolean
+  conditions?: ConditionsObject
+  created_at?: string
+  default?: boolean
+  description?: string
+  id?: bigint
+  object?: string
+  title?: string
+  updated_at?: string
+  url?: string
 }
 type DynamicContentVariantObject = {
-  active?: boolean | undefined
+  active?: boolean
   content: string
-  created_at?: string | undefined
-  default?: boolean | undefined
-  id?: bigint | undefined
+  created_at?: string
+  default?: boolean
+  id?: bigint
   locale_id: bigint
-  outdated?: boolean | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  outdated?: boolean
+  updated_at?: string
+  url?: string
 }
 type DynamicContentObject = {
-  created_at?: string | undefined
+  created_at?: string
   default_locale_id: bigint
-  id?: bigint | undefined
+  id?: bigint
   name: string
-  outdated?: boolean | undefined
-  placeholder?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  outdated?: boolean
+  placeholder?: string
+  updated_at?: string
+  url?: string
   variants: DynamicContentVariantObject[]
 }
-type DynamicContentsResponse = { items?: DynamicContentObject[] | undefined }
+type DynamicContentsResponse = { items?: DynamicContentObject[] }
 type DynamicContentItemVariantInput = {
   content: string
-  default?: (boolean | null) | undefined
+  default?: boolean | null
   locale_id: bigint
 }
 type DynamicContentInput = {
-  content?: string | undefined
-  default_locale_id?: (bigint | null) | undefined
+  content?: string
+  default_locale_id?: bigint | null
   name: string
-  variants?: (DynamicContentItemVariantInput[] | null) | undefined
+  variants?: DynamicContentItemVariantInput[] | null
 }
 type DynamicContentRequest = { item: DynamicContentInput }
-type DynamicContentResponse = { item?: DynamicContentObject | undefined }
-type DynamicContentUpdateInput = { name?: string | undefined }
+type DynamicContentResponse = { item?: DynamicContentObject }
+type DynamicContentUpdateInput = { name?: string }
 type DynamicContentUpdateRequest = { item: DynamicContentUpdateInput }
-type DynamicContentVariantsResponse = { variants?: DynamicContentVariantObject[] | undefined }
+type DynamicContentVariantsResponse = { variants?: DynamicContentVariantObject[] }
 type DynamicContentVariantInput = {
-  active?: (boolean | null) | undefined
+  active?: boolean | null
   content: string
-  default?: (boolean | null) | undefined
+  default?: boolean | null
   locale_id: bigint
 }
 type DynamicContentVariantRequest = { variant: DynamicContentVariantInput }
-type DynamicContentVariantResponse = { variant?: DynamicContentVariantObject | undefined }
+type DynamicContentVariantResponse = { variant?: DynamicContentVariantObject }
 type DynamicContentVariantUpdateInput = {
-  active?: (boolean | null) | undefined
-  content?: string | undefined
-  default?: (boolean | null) | undefined
+  active?: boolean | null
+  content?: string
+  default?: boolean | null
 }
 type DynamicContentVariantUpdateRequest = {
-  variant: DynamicContentVariantUpdateInput | ({ [x: string]: unknown } | null)
+  variant: DynamicContentVariantUpdateInput | ({ [key: string]: unknown } | null)
 }
 type DynamicContentVariantsCreateManyRequest = { variants: DynamicContentVariantInput[] }
 type DynamicContentVariantBulkUpdateItem = {
-  active?: (boolean | null) | undefined
-  content?: string | undefined
-  default?: (boolean | null) | undefined
+  active?: boolean | null
+  content?: string
+  default?: boolean | null
   id: bigint
 }
 type DynamicContentVariantsUpdateManyRequest = { variants: DynamicContentVariantBulkUpdateItem[] }
+type EmailNotificationTemplateObject = {
+  body?: string
+  brand_ids?: string[]
+  created_at?: string
+  default?: boolean
+  default_body?: string
+  default_subject?: string
+  id?: string
+  subject?: string
+  template_name?: string
+  updated_at?: string
+  url?: string
+}
+type EmailNotificationTemplatesResponse = {
+  email_notification_templates?: EmailNotificationTemplateObject[]
+} & CursorPaginationMeta
+type EmailNotificationTemplateRequestError = { description?: string; error?: string }
+type EmailNotificationTemplateNotFoundError = { error?: { message?: string; title?: string } }
+type EmailNotificationTemplateCreateRequest = {
+  email_notification_template: {
+    body: string
+    brand_ids?: string[] | null
+    subject: string
+    template_name: string
+  }
+}
+type EmailNotificationTemplateResponse = {
+  email_notification_template?: EmailNotificationTemplateObject
+}
+type EmailNotificationTemplateRecordInvalidError = {
+  description?: string
+  details?: { [key: string]: string[] }
+  error?: string
+}
+type EmailNotificationTemplateUpdateRequest = {
+  email_notification_template: {
+    body?: string
+    brand_ids?: string[] | null
+    subject?: string
+    template_name?: string
+  }
+}
 type RecipientObject = {
-  delivery_status?:
-    | {
-        code?: string | undefined
-        id?: bigint | undefined
-        message?: string | undefined
-        name?: string | undefined
-      }
-    | undefined
-  email_address?: string | undefined
-  user_id?: bigint | undefined
+  delivery_status?: { code?: string; id?: bigint; message?: string; name?: string }
+  email_address?: string
+  user_id?: bigint
 }
 type EmailNotificationObject = {
-  comment_id?: bigint | undefined
-  created_at?: string | undefined
-  email_id?: string | undefined
-  message_id?: string | undefined
-  notification_id?: bigint | undefined
-  recipients?: RecipientObject[] | undefined
-  ticket_id?: bigint | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  comment_id?: bigint
+  created_at?: string
+  email_id?: string
+  message_id?: string
+  notification_id?: bigint
+  recipients?: RecipientObject[]
+  ticket_id?: bigint
+  updated_at?: string
+  url?: string
 }
-type EmailNotificationsResponse = { email_notifications?: EmailNotificationObject[] | undefined }
-type EmailNotificationResponse = { email_notification?: EmailNotificationObject | undefined }
+type EmailNotificationsResponse = { email_notifications?: EmailNotificationObject[] }
+type EmailNotificationResponse = { email_notification?: EmailNotificationObject }
 type UserIdentityObject = {
-  brand_id?: bigint | undefined
-  created_at?: string | undefined
-  deliverable_state?: string | undefined
-  id?: bigint | undefined
-  ownership?: 'owned' | 'shared' | undefined
-  primary?: boolean | undefined
+  brand_id?: bigint
+  created_at?: string
+  deliverable_state?: string
+  id?: bigint
+  mixed_script?: boolean
+  ownership?: 'owned' | 'shared'
+  primary?: boolean
   type:
     | 'email'
     | 'twitter'
@@ -2889,20 +2373,20 @@ type UserIdentityObject = {
     | 'foreign'
     | 'sdk'
     | 'messaging'
-  undeliverable_count?: number | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  undeliverable_count?: number
+  updated_at?: string
+  url?: string
   user_id: bigint
   value: string
-  verification_method?: 'none' | 'low' | 'sso' | 'embed' | 'full' | undefined
-  verified?: boolean | undefined
-  verified_at?: (string | null) | undefined
+  verification_method?: 'none' | 'low' | 'sso' | 'embed' | 'full'
+  verified?: boolean
+  verified_at?: string | null
 }
-type UserIdentitiesResponse = { identities?: UserIdentityObject[] | undefined }
+type UserIdentitiesResponse = { identities?: UserIdentityObject[] }
 type EndUserIdentityCreateInput = {
-  auto_ownership?: (boolean | null) | undefined
-  ownership?: 'owned' | 'shared' | null | undefined
-  primary?: (boolean | null) | undefined
+  auto_ownership?: boolean | null
+  ownership?: 'owned' | 'shared' | null
+  primary?: boolean | null
   type:
     | 'email'
     | 'twitter'
@@ -2913,341 +2397,268 @@ type EndUserIdentityCreateInput = {
     | 'messaging'
     | 'slack'
   value: string
-  verification_method?: 'none' | 'low' | null | undefined
-  verified?: (boolean | null) | undefined
+  verification_method?: 'none' | 'low' | null
+  verified?: boolean | null
 }
 type EndUserIdentityCreateRequest = { identity: EndUserIdentityCreateInput }
-type UserIdentityResponse = { identity?: UserIdentityObject | undefined }
+type UserIdentityResponse = { identity?: UserIdentityObject }
 type GroupMembershipObject = {
-  created_at?: string | undefined
-  default?: boolean | undefined
+  created_at?: string
+  default?: boolean
   group_id: bigint
-  id?: bigint | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  id?: bigint
+  updated_at?: string
+  url?: string
   user_id: bigint
 }
-type GroupMembershipsResponse = { group_memberships?: GroupMembershipObject[] | undefined }
+type GroupMembershipsResponse = { group_memberships?: GroupMembershipObject[] }
 type CreateGroupMembershipRequest = {
-  group_membership: { default?: boolean | undefined; group_id: bigint; user_id: bigint }
+  group_membership: { default?: boolean; group_id: bigint; user_id: bigint }
 }
-type GroupMembershipResponse = { group_membership?: GroupMembershipObject | undefined }
+type GroupMembershipResponse = { group_membership?: GroupMembershipObject }
 type BulkCreateGroupMembershipsRequest = {
-  group_memberships: { default?: boolean | undefined; group_id: bigint; user_id: bigint }[]
+  group_memberships: { default?: boolean; group_id: bigint; user_id: bigint }[]
 }
 type GroupSLAPolicyFilterConditionObject = {
-  field?: string | undefined
-  operator?: string | undefined
-  value?: (string | number)[] | undefined
+  field?: string
+  operator?: string
+  value?: (string | number)[]
 }
 type GroupSLAPolicyFilterObject = {
-  all?: GroupSLAPolicyFilterConditionObject[] | undefined
-  any?: GroupSLAPolicyFilterConditionObject[] | undefined
+  all?: GroupSLAPolicyFilterConditionObject[]
+  any?: GroupSLAPolicyFilterConditionObject[]
 }
 type GroupSLAPolicyMetricObject = {
-  business_hours?: boolean | undefined
-  metric?: string | undefined
-  priority?: string | undefined
-  target?: number | undefined
-  target_in_seconds?: number | undefined
+  business_hours?: boolean
+  metric?: string
+  priority?: string
+  target?: number
+  target_in_seconds?: number
 }
 type GroupSLAPolicyObject = {
-  created_at?: string | undefined
-  description?: string | undefined
+  created_at?: string
+  description?: string
   filter: GroupSLAPolicyFilterObject
-  id?: string | undefined
-  policy_metrics?: GroupSLAPolicyMetricObject[] | undefined
-  position?: number | undefined
+  id?: string
+  policy_metrics?: GroupSLAPolicyMetricObject[]
+  position?: number
   title: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
 type GroupSLAPoliciesResponse = {
-  count?: number | undefined
-  group_sla_policies?: GroupSLAPolicyObject[] | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  count?: number
+  group_sla_policies?: GroupSLAPolicyObject[]
+  next_page?: string | null
+  previous_page?: string | null
 }
 type GroupSLAPolicyFilterConditionInput = {
-  field?: (string | null) | undefined
-  operator?: (string | null) | undefined
-  value?: (string | null) | number | (string | number)[] | undefined
+  field?: string | null
+  operator?: string | null
+  value?: (string | null) | number | (string | number)[]
 }
 type GroupSLAPolicyFilterInput = {
-  all?: (GroupSLAPolicyFilterConditionInput[] | null) | undefined
-  any?: (GroupSLAPolicyFilterConditionInput[] | null) | undefined
+  all?: GroupSLAPolicyFilterConditionInput[] | null
+  any?: GroupSLAPolicyFilterConditionInput[] | null
 }
-type GroupSLAPolicyMetricInput = { [x: string]: unknown } | { [x: string]: unknown }
+type GroupSLAPolicyMetricInput = { [key: string]: unknown } | { [key: string]: unknown }
 type GroupSLAPolicyInput = {
-  description?: string | undefined
+  description?: string
   filter: GroupSLAPolicyFilterInput
-  policy_metrics?: (GroupSLAPolicyMetricInput[] | null) | undefined
-  position?: (number | null) | undefined
+  policy_metrics?: GroupSLAPolicyMetricInput[] | null
+  position?: number | null
   title: string
 }
 type GroupSLAPolicyRequest = { group_sla_policy: GroupSLAPolicyInput }
-type GroupSLAPolicyResponse = { group_sla_policy?: GroupSLAPolicyObject | undefined }
+type GroupSLAPolicyResponse = { group_sla_policy?: GroupSLAPolicyObject }
 type GroupSLAPolicyUpdateInput = {
-  description?: (string | null) | undefined
-  filter?: GroupSLAPolicyFilterInput | ({ [x: string]: unknown } | null) | undefined
-  policy_metrics?: (GroupSLAPolicyMetricInput[] | null) | undefined
-  position?: (number | null) | undefined
-  title?: (string | null) | undefined
+  description?: string | null
+  filter?: GroupSLAPolicyFilterInput | ({ [key: string]: unknown } | null)
+  policy_metrics?: GroupSLAPolicyMetricInput[] | null
+  position?: number | null
+  title?: string | null
 }
 type GroupSLAPolicyUpdateRequest = { group_sla_policy: GroupSLAPolicyUpdateInput }
 type GroupSLAPolicyFilterDefinitionResponse = {
-  definitions?:
-    | {
-        all?:
-          | {
-              group?: string | undefined
-              operators?: { title?: string | undefined; value?: string | undefined }[] | undefined
-              output_key?: (string | null) | undefined
-              target?: (string | null) | undefined
-              title?: string | undefined
-              title_for_field?: string | undefined
-              value?: string | undefined
-              values?:
-                | {
-                    list?:
-                      | { title?: string | undefined; value?: string | number | undefined }[]
-                      | undefined
-                    type?: string | undefined
-                  }
-                | undefined
-            }[]
-          | undefined
-        any?:
-          | {
-              group?: string | undefined
-              operators?: { title?: string | undefined; value?: string | undefined }[] | undefined
-              output_key?: (string | null) | undefined
-              target?: (string | null) | undefined
-              title?: string | undefined
-              title_for_field?: string | undefined
-              value?: string | undefined
-              values?:
-                | {
-                    list?:
-                      | { title?: string | undefined; value?: string | number | undefined }[]
-                      | undefined
-                    type?: string | undefined
-                  }
-                | undefined
-            }[]
-          | undefined
-      }
-    | undefined
+  definitions?: {
+    all?: {
+      group?: string
+      operators?: { title?: string; value?: string }[]
+      output_key?: string | null
+      target?: string | null
+      title?: string
+      title_for_field?: string
+      value?: string
+      values?: { list?: { title?: string; value?: string | number }[]; type?: string }
+    }[]
+    any?: {
+      group?: string
+      operators?: { title?: string; value?: string }[]
+      output_key?: string | null
+      target?: string | null
+      title?: string
+      title_for_field?: string
+      value?: string
+      values?: { list?: { title?: string; value?: string | number }[]; type?: string }
+    }[]
+  }
 }
 type GroupSLAPolicyReorderRequest = { group_sla_policy_ids: string[] }
 type GroupObject = {
-  created_at?: string | undefined
-  default?: boolean | undefined
-  deleted?: boolean | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  is_public?: boolean | undefined
+  created_at?: string
+  default?: boolean
+  deleted?: boolean
+  description?: string
+  id?: bigint
+  is_public?: boolean
   name: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
-type GroupsResponse = { groups?: GroupObject[] | undefined }
-type CreateGroupRequest = {
-  group: { description?: string | undefined; is_public?: boolean | undefined; name: string }
-}
-type GroupResponse = { group?: GroupObject | undefined }
-type UpdateGroupRequest = {
-  group: {
-    description?: string | undefined
-    is_public?: boolean | undefined
-    name?: string | undefined
-  }
-}
+type GroupsResponse = { groups?: GroupObject[] }
+type CreateGroupRequest = { group: { description?: string; is_public?: boolean; name: string } }
+type GroupResponse = { group?: GroupObject }
+type UpdateGroupRequest = { group: { description?: string; is_public?: boolean; name?: string } }
 type AvailableAgentsResponse = {
-  users?:
-    | {
-        custom_role_id?: (bigint | null) | undefined
-        email?: string | undefined
-        entitlements?: (string[] | null) | undefined
-        id?: bigint | undefined
-        name?: string | undefined
-        photo_url?: (string | null) | undefined
-        role?: string | undefined
-        role_type?: (number | null) | undefined
-        suspended?: boolean | undefined
-      }[]
-    | undefined
-  links?: { next: string | null; prev: string | null } | undefined
-  meta?:
-    | { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
-    | undefined
-}
-type GroupsCountObject = {
-  count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-}
+  users?: {
+    custom_role_id?: bigint | null
+    email?: string
+    entitlements?: string[] | null
+    id?: bigint
+    name?: string
+    photo_url?: string | null
+    role?: string
+    role_type?: number | null
+    suspended?: boolean
+  }[]
+} & CursorPaginationMeta
+type GroupsCountObject = { count?: { refreshed_at?: string; value?: number } }
 type TicketPriorityEnum = 'urgent' | 'high' | 'normal' | 'low'
 type TicketImportInput = {
-  assignee_id?: bigint | undefined
-  brand_id?: (bigint | null) | undefined
-  collaborators?: CollaboratorObject[] | undefined
-  comment?:
-    | {
-        value?: string | undefined
-        add_short_url?: boolean | undefined
-        attachments?: AttachmentObject[] | undefined
-        audit_id?: bigint | undefined
-        author_id?: (bigint | null) | undefined
-        body?: string | undefined
-        channel_back?: string | undefined
-        channel_source_id?: (string | null) | undefined
-        created_at?: string | undefined
-        html_body?: string | undefined
-        id?: bigint | undefined
-        metadata?: { [x: string]: unknown } | undefined
-        plain_body?: string | undefined
-        public?: boolean | undefined
-        translate_to?: (string | null) | undefined
-        type?: string | undefined
-        uploads?: string[] | undefined
-        via?: TicketAuditViaObject | undefined
-      }
-    | undefined
-  comments?:
-    | {
-        author_id?: (bigint | null) | undefined
-        body?: string | undefined
-        created_at?: string | undefined
-        html_body?: string | undefined
-        metadata?: { [x: string]: unknown } | undefined
-        public?: boolean | undefined
-        value?: string | undefined
-      }[]
-    | undefined
-  created_at?: string | undefined
-  custom_fields?: TicketFieldValueInput[] | undefined
-  custom_status_id?: bigint | undefined
-  description?: string | undefined
-  email_ccs?: (EmailCCObject[] | null) | undefined
-  external_id?: string | undefined
-  followers?: FollowerObject[] | undefined
-  group_id?: bigint | undefined
-  priority?: TicketPriorityEnum | undefined
-  recipient?: string | undefined
-  requester_id?: bigint | undefined
-  solved_at?: string | undefined
-  status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed' | undefined
-  subject?: string | undefined
-  submitter_id?: (bigint | null) | undefined
-  tags?: string[] | undefined
-  type?: 'question' | 'incident' | 'problem' | 'task' | undefined
-  updated_at?: string | undefined
-  via?: { channel?: string | undefined; source?: { [x: string]: unknown } | undefined } | undefined
+  assignee_id?: bigint
+  brand_id?: bigint | null
+  collaborators?: CollaboratorObject[]
+  comment?: { value?: string } & TicketCommentObject
+  comments?: {
+    author_id?: bigint | null
+    body?: string
+    created_at?: string
+    html_body?: string
+    metadata?: { [key: string]: unknown }
+    public?: boolean
+    value?: string
+  }[]
+  created_at?: string
+  custom_fields?: TicketFieldValueInput[]
+  custom_status_id?: bigint
+  description?: string
+  email_ccs?: EmailCCObject[] | null
+  external_id?: string
+  followers?: FollowerObject[]
+  group_id?: bigint
+  priority?: TicketPriorityEnum
+  recipient?: string
+  requester_id?: bigint
+  solved_at?: string
+  status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed'
+  subject?: string
+  submitter_id?: bigint | null
+  tags?: string[]
+  type?: 'question' | 'incident' | 'problem' | 'task' | null
+  updated_at?: string
+  via?: { channel?: string; source?: { [key: string]: unknown } }
 }
-type TicketImportRequest = { ticket?: TicketImportInput | undefined }
-type TicketBulkImportRequest = { tickets?: TicketImportInput[] | undefined }
+type TicketImportRequest = { ticket?: TicketImportInput }
+type TicketBulkImportRequest = { tickets?: TicketImportInput[] }
 type TimeBasedExportIncrementalTicketsResponse = {
-  count?: number | undefined
-  end_of_stream?: boolean | undefined
-  end_time?: number | undefined
-  next_page?: (string | null) | undefined
-  tickets?: TicketObject[] | undefined
+  count?: number
+  end_of_stream?: boolean
+  end_time?: number
+  next_page?: string | null
+  tickets?: TicketObject[]
 }
 type IncrementalCustomObjectRecordsResponse = {
-  after_cursor?: (string | null) | undefined
-  after_url?: (string | null) | undefined
-  before_cursor?: (string | null) | undefined
-  before_url?: (string | null) | undefined
-  custom_object_records?:
-    | {
-        created_at?: string | undefined
-        created_by_user_id?: string | undefined
-        custom_object_fields?: { [x: string]: unknown } | undefined
-        custom_object_key?: string | undefined
-        external_id?: (string | null) | undefined
-        id?: string | undefined
-        name?: string | undefined
-        updated_at?: string | undefined
-        updated_by_user_id?: string | undefined
-        url?: string | undefined
-      }[]
-    | undefined
-  filter?: ({ exclude_deleted?: boolean | undefined } | null) | undefined
-  meta?: { has_more?: boolean | undefined } | undefined
+  after_cursor?: string | null
+  after_url?: string | null
+  before_cursor?: string | null
+  before_url?: string | null
+  custom_object_records?: {
+    created_at?: string
+    created_by_user_id?: string
+    custom_object_fields?: { [key: string]: unknown }
+    custom_object_key?: string
+    external_id?: string | null
+    id?: string
+    name?: string
+    updated_at?: string
+    updated_by_user_id?: string
+    url?: string
+  }[]
+  filter?: { exclude_deleted?: boolean } | null
+  meta?: { has_more?: boolean }
 }
 type OrganizationObject = {
-  children_count?: number | undefined
-  created_at?: string | undefined
-  details?: (string | null) | undefined
-  domain_names?: string[] | undefined
-  external_id?: (string | null) | undefined
-  group_id?: (bigint | null) | undefined
-  id?: bigint | undefined
+  children_count?: number
+  created_at?: string
+  details?: string | null
+  domain_names?: string[]
+  external_id?: string | null
+  group_id?: bigint | null
+  id?: bigint
   name: string
-  notes?: (string | null) | undefined
-  organization_fields?:
-    | ({
-        [x: string]: string | number | boolean | string[] | ({ [x: string]: unknown } | null)
-      } | null)
-    | undefined
-  shared_comments?: boolean | undefined
-  shared_tickets?: boolean | undefined
-  tags?: string[] | undefined
-  ticket_restriction?: 'restricted' | 'organization' | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  notes?: string | null
+  organization_fields?: { [key: string]: string | number | boolean | string[] | null } | null
+  shared_comments?: boolean
+  shared_tickets?: boolean
+  tags?: string[]
+  ticket_restriction?: 'restricted' | 'organization'
+  updated_at?: string
+  url?: string
 }
 type ExportIncrementalOrganizationsResponse = {
-  count?: number | undefined
-  end_of_stream?: boolean | undefined
-  end_time?: number | undefined
-  next_page?: (string | null) | undefined
-  organizations?: OrganizationObject[] | undefined
+  count?: number
+  end_of_stream?: boolean
+  end_time?: number
+  next_page?: string | null
+  organizations?: OrganizationObject[]
 }
 type IncrementalSkillBasedRoutingAttributeValue = {
-  attribute_id?: string | undefined
-  id?: string | undefined
-  name?: string | undefined
-  time?: string | undefined
-  type?: string | undefined
+  attribute_id?: string
+  id?: string
+  name?: string
+  time?: string
+  type?: string
 }
 type IncrementalSkillBasedRoutingAttribute = {
-  id?: string | undefined
-  name?: string | undefined
-  time?: string | undefined
-  type?: string | undefined
+  id?: string
+  name?: string
+  time?: string
+  type?: string
 }
 type IncrementalSkillBasedRoutingInstanceValue = {
-  attribute_value_id?: string | undefined
-  id?: string | undefined
-  instance_id?: string | undefined
-  time?: string | undefined
-  type?: string | undefined
+  attribute_value_id?: string
+  id?: string
+  instance_id?: string
+  time?: string
+  type?: string
 }
 type IncrementalSkillBasedRouting = {
-  attribute_values?: IncrementalSkillBasedRoutingAttributeValue[] | undefined
-  attributes?: IncrementalSkillBasedRoutingAttribute[] | undefined
-  count?: number | undefined
-  end_time?: number | undefined
-  instance_values?: IncrementalSkillBasedRoutingInstanceValue[] | undefined
-  next_page?: string | undefined
+  attribute_values?: IncrementalSkillBasedRoutingAttributeValue[]
+  attributes?: IncrementalSkillBasedRoutingAttribute[]
+  count?: number
+  end_time?: number
+  instance_values?: IncrementalSkillBasedRoutingInstanceValue[]
+  next_page?: string
 }
 type TicketMetricEventBaseObject = {
-  deleted?: boolean | undefined
-  group_sla?:
-    | ({
-        business_hours?: boolean | undefined
-        policy?:
-          | {
-              description?: (string | null) | undefined
-              id?: string | undefined
-              title?: (string | null) | undefined
-            }
-          | undefined
-        target?: number | undefined
-      } | null)
-    | undefined
-  id?: bigint | undefined
-  instance_id?: bigint | undefined
+  deleted?: boolean
+  group_sla?: {
+    business_hours?: boolean
+    policy?: { description?: string | null; id?: string; title?: string | null }
+    target?: number
+  } | null
+  id?: bigint
+  instance_id?: bigint
   metric?:
     | 'agent_work_time'
     | 'pausable_update_time'
@@ -3256,24 +2667,15 @@ type TicketMetricEventBaseObject = {
     | 'requester_wait_time'
     | 'resolution_time'
     | 'group_ownership_time'
-    | undefined
-  sla?:
-    | ({
-        business_hours?: boolean | undefined
-        policy?:
-          | {
-              description?: (string | null) | undefined
-              id?: bigint | undefined
-              title?: (string | null) | undefined
-            }
-          | undefined
-        target?: number | undefined
-        target_in_seconds?: number | undefined
-      } | null)
-    | undefined
-  status?: { [x: string]: unknown } | undefined
-  ticket_id?: bigint | undefined
-  time?: string | undefined
+  sla?: {
+    business_hours?: boolean
+    policy?: { description?: string | null; id?: bigint; title?: string | null }
+    target?: number
+    target_in_seconds?: number
+  } | null
+  status?: { [key: string]: unknown }
+  ticket_id?: bigint
+  time?: string
   type?:
     | 'activate'
     | 'pause'
@@ -3283,507 +2685,371 @@ type TicketMetricEventBaseObject = {
     | 'breach'
     | 'update_status'
     | 'measure'
-    | undefined
 }
 type ExportIncrementalTicketEventsResponse = {
-  count?: number | undefined
-  end_of_stream?: boolean | undefined
-  end_time?: number | undefined
-  next_page?: (string | null) | undefined
-  ticket_events?: TicketMetricEventBaseObject[] | undefined
+  count?: number
+  end_of_stream?: boolean
+  end_time?: number
+  next_page?: string | null
+  ticket_events?: TicketMetricEventBaseObject[]
 }
-type TicketMetricEventsResponse = {
-  ticket_metric_events?: TicketMetricEventBaseObject[] | undefined
-  count?: number | undefined
-  end_of_stream?: boolean | undefined
-  end_time?: (number | null) | undefined
-  links?: { next?: (string | null) | undefined; prev?: (string | null) | undefined } | undefined
-  meta?:
-    | {
-        after_cursor?: (string | null) | undefined
-        before_cursor?: (string | null) | undefined
-        has_more?: boolean | undefined
-      }
-    | undefined
-  next_page?: (string | null) | undefined
+type TicketMetricEventsResponse = { ticket_metric_events?: TicketMetricEventBaseObject[] } & {
+  count?: number
+  end_of_stream?: boolean
+  end_time?: number | null
+  links?: { next?: string | null; prev?: string | null }
+  meta?: { after_cursor?: string | null; before_cursor?: string | null; has_more?: boolean }
+  next_page?: string | null
 }
 type CursorBasedExportIncrementalTicketsResponse = {
-  after_cursor?: (string | null) | undefined
-  after_url?: (string | null) | undefined
-  before_cursor?: (string | null) | undefined
-  before_url?: (string | null) | undefined
-  end_of_stream?: boolean | undefined
-  tickets?: TicketObject[] | undefined
+  after_cursor?: string | null
+  after_url?: string | null
+  before_cursor?: string | null
+  before_url?: string | null
+  end_of_stream?: boolean
+  tickets?: TicketObject[]
 }
 type TimeBasedExportIncrementalUsersResponse = {
-  count?: number | undefined
-  end_of_stream?: boolean | undefined
-  end_time?: number | undefined
-  next_page?: (string | null) | undefined
-  users?: UserObject[] | undefined
+  count?: number
+  end_of_stream?: boolean
+  end_time?: number
+  next_page?: string | null
+  users?: UserObject[]
 }
 type CursorBasedExportIncrementalUsersResponse = {
-  after_cursor?: (string | null) | undefined
-  after_url?: (string | null) | undefined
-  before_cursor?: (string | null) | undefined
-  before_url?: (string | null) | undefined
-  end_of_stream?: boolean | undefined
-  users?: UserObject[] | undefined
+  after_cursor?: string | null
+  after_url?: string | null
+  before_cursor?: string | null
+  before_url?: string | null
+  end_of_stream?: boolean
+  users?: UserObject[]
 }
 type ItamAssetType = {
-  created_by_user_id?: bigint | undefined
-  description?: (string | null) | undefined
-  display_icon_url?: (string | null) | undefined
-  external_id?: (string | null) | undefined
-  field_keys?: string[] | undefined
-  hierarchy_depth?: number | undefined
-  icon_url?: (string | null) | undefined
-  id?: string | undefined
-  is_standard?: boolean | undefined
+  created_by_user_id?: bigint
+  description?: string | null
+  display_icon_url?: string | null
+  external_id?: string | null
+  field_keys?: string[]
+  hierarchy_depth?: number
+  icon_url?: string | null
+  id?: string
+  is_standard?: boolean
   name: string
-  parent_id?: (string | null) | undefined
-  photo?: ({ [x: string]: unknown } | null) | undefined
-  updated_by_user_id?: bigint | undefined
-  url?: string | undefined
+  parent_id?: string | null
+  photo?: { [key: string]: unknown } | null
+  updated_by_user_id?: bigint
+  url?: string
 }
-type ItamAssetTypesResponse = { asset_types?: ItamAssetType[] | undefined }
-type ItamAssetTypeCreateRequest = { asset_type?: ItamAssetType | undefined }
-type ItamAssetTypeResponse = { asset_type?: ItamAssetType | undefined }
+type ItamAssetTypesResponse = { asset_types?: ItamAssetType[] }
+type ItamAssetTypeCreateRequest = { asset_type?: ItamAssetType }
+type ItamAssetTypeResponse = { asset_type?: ItamAssetType }
 type ItamRecordInvalidError = {
   description: string
-  details: { [x: string]: { description?: string | undefined; error?: string | undefined }[] }
+  details: { [key: string]: { description?: string; error?: string }[] }
   error: string
 }
 type ItamAssetTypeUpdateRequest = {
-  asset_type?:
-    | {
-        description?: (string | null) | undefined
-        external_id?: (string | null) | undefined
-        name?: string | undefined
-        photo?: ({ [x: string]: unknown } | null) | undefined
-      }
-    | undefined
+  asset_type?: {
+    description?: string | null
+    external_id?: string | null
+    name?: string
+    photo?: { [key: string]: unknown } | null
+  }
 }
-type ItamAssetField = {
-  active?: boolean | undefined
-  created_at?: string | undefined
-  custom_field_options?: CustomFieldOptionObject[] | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  key: string
-  position?: number | undefined
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  regexp_for_validation?: (string | null) | undefined
-  relationship_filter?: { [x: string]: unknown } | undefined
-  system?: boolean | undefined
-  tag?: string | undefined
-  title: string
-  type: string
-  updated_at?: string | undefined
-  url?: string | undefined
-  properties?: CustomObjectFieldPropertiesObject | undefined
-  readonly?: boolean | undefined
-  relationship_target_type?: string | undefined
-  required?: boolean | undefined
-}
-type ItamAssetTypeFieldsResponse = { fields?: ItamAssetField[] | undefined }
-type ItamAssetFieldResponse = { field?: ItamAssetField | undefined }
+type ItamAssetField = CustomObjectField
+type ItamAssetTypeFieldsResponse = { fields?: ItamAssetField[] }
+type ItamAssetFieldResponse = { field?: ItamAssetField }
 type ItamAsset = {
-  asset_tag?: (string | null) | undefined
-  asset_type_icon_url?: (string | null) | undefined
+  asset_tag?: string | null
+  asset_type_icon_url?: string | null
   asset_type_id: string
-  created_at?: string | undefined
-  created_by_user_id?: bigint | undefined
-  custom_field_values?: { [x: string]: unknown } | undefined
-  external_id?: (string | null) | undefined
-  id?: string | undefined
-  location_id?: (string | null) | undefined
-  manufacturer?: (string | null) | undefined
-  model?: (string | null) | undefined
+  created_at?: string
+  created_by_user_id?: bigint
+  custom_field_values?: { [key: string]: unknown }
+  external_id?: string | null
+  id?: string
+  location_id?: string | null
+  manufacturer?: string | null
+  model?: string | null
   name: string
-  notes?: (string | null) | undefined
-  organization_id?: (bigint | null) | undefined
-  purchase_cost?: number | string | ({ [x: string]: unknown } | null) | undefined
-  purchase_date?: (string | null) | undefined
-  serial_number?: (string | null) | undefined
+  notes?: string | null
+  organization_id?: bigint | null
+  purchase_cost?: number | string | null
+  purchase_date?: string | null
+  serial_number?: string | null
   status_id: string
-  updated_at?: string | undefined
-  updated_by_user_id?: bigint | undefined
-  url?: string | undefined
-  user_id?: (bigint | null) | undefined
-  vendor?: (string | null) | undefined
-  warranty_expiration?: (string | null) | undefined
+  updated_at?: string
+  updated_by_user_id?: bigint
+  url?: string
+  user_id?: bigint | null
+  vendor?: string | null
+  warranty_expiration?: string | null
 }
 type ItamAssetsResponse = {
-  assets?: ItamAsset[] | undefined
-  links?: { next: string | null; prev: string | null } | undefined
-  meta?:
-    | { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
-    | undefined
+  assets?: ItamAsset[]
+  links?: { next: string | null; prev: string | null }
+  meta?: { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
 }
-type ItamAssetCreateRequest = { asset?: ItamAsset | undefined }
-type ItamAssetResponse = { asset?: ItamAsset | undefined }
+type ItamAssetCreateRequest = { asset?: ItamAsset }
+type ItamAssetResponse = { asset?: ItamAsset }
 type ItamAssetUpdateRequest = {
   asset: {
-    asset_tag?: (string | null) | undefined
-    asset_type_id?: string | undefined
-    custom_field_values?: ({ [x: string]: unknown } | null) | undefined
-    external_id?: (string | null) | undefined
-    location_id?: (string | null) | undefined
-    manufacturer?: (string | null) | undefined
-    model?: (string | null) | undefined
-    name?: string | undefined
-    notes?: (string | null) | undefined
-    organization_id?: (bigint | null) | undefined
-    purchase_cost?: (number | null) | undefined
-    purchase_date?: (string | null) | undefined
-    serial_number?: (string | null) | undefined
-    status_id?: string | undefined
-    user_id?: (bigint | null) | undefined
-    vendor?: (string | null) | undefined
-    warranty_expiration?: (string | null) | undefined
+    asset_tag?: string | null
+    asset_type_id?: string
+    custom_field_values?: { [key: string]: unknown } | null
+    external_id?: string | null
+    location_id?: string | null
+    manufacturer?: string | null
+    model?: string | null
+    name?: string
+    notes?: string | null
+    organization_id?: bigint | null
+    purchase_cost?: number | null
+    purchase_date?: string | null
+    serial_number?: string | null
+    status_id?: string
+    user_id?: bigint | null
+    vendor?: string | null
+    warranty_expiration?: string | null
   }
 }
 type ItamAssetBulkJobRequest = {
-  job?:
-    | {
-        action?: 'create' | 'update' | 'delete' | 'delete_by_external_id' | undefined
-        items?: (ItamAsset | string)[] | undefined
-      }
-    | undefined
+  job?: {
+    action?: 'create' | 'update' | 'delete' | 'delete_by_external_id'
+    items?: (ItamAsset | string)[]
+  }
 }
 type ItamAssetBulkJobResponse = {
-  job_status?:
-    | {
-        id?: string | undefined
-        message?: (string | null) | undefined
-        progress?: (number | null) | undefined
-        results?: (ItamAsset[] | null) | undefined
-        status?: string | undefined
-        total?: number | undefined
-        url?: string | undefined
-      }
-    | undefined
+  job_status?: {
+    id?: string
+    message?: string | null
+    progress?: number | null
+    results?: ItamAsset[] | null
+    status?: string
+    total?: number
+    url?: string
+  }
 }
 type ItamAssetFilteredSearchCondition = {
-  field_key?:
-    | ({
-        operator?: string | undefined
-        value?: string | number | (string | number)[] | undefined
-      } | null)
-    | undefined
+  field_key?: { operator?: string; value?: string | number | (string | number)[] } | null
 }
-type ItamAssetFilteredSearchRequestBasic = { filter?: ItamAssetFilteredSearchCondition | undefined }
+type ItamAssetFilteredSearchRequestBasic = { filter?: ItamAssetFilteredSearchCondition }
 type ItamAssetFilteredSearchRequestComplex = {
-  filter?:
-    | {
-        $and?: ItamAssetFilteredSearchCondition[] | undefined
-        $or?: ItamAssetFilteredSearchCondition[] | undefined
-      }
-    | undefined
+  filter?: { $and?: ItamAssetFilteredSearchCondition[]; $or?: ItamAssetFilteredSearchCondition[] }
 }
-type ItamAssetFieldsResponse = {
-  fields?: ItamAssetField[] | undefined
-  links?: { next: string | null; prev: string | null } | undefined
-  meta?:
-    | { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
-    | undefined
-}
+type ItamAssetFieldsResponse = { fields?: ItamAssetField[] } & CursorPaginationMeta
 type ItamAssetFieldGlobalCreateRequest = {
-  asset_type_ids?: string[] | 'all' | 'none' | undefined
-  field?: ItamAssetField | undefined
+  asset_type_ids?: string[] | 'all' | 'none'
+  field?: ItamAssetField
 }
 type ItamAssetFieldGlobalUpdateRequest = {
-  asset_type_ids?: string[] | 'all' | 'none' | undefined
-  field?: ItamAssetField | undefined
+  asset_type_ids?: string[] | 'all' | 'none'
+  field?: ItamAssetField
 }
 type ItamAssetLocation = {
-  created_at?: string | undefined
-  external_id?: (string | null) | undefined
-  id?: string | undefined
+  created_at?: string
+  external_id?: string | null
+  id?: string
   name: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
-type ItamAssetLocationsResponse = {
-  locations?: ItamAssetLocation[] | undefined
-  links?: { next: string | null; prev: string | null } | undefined
-  meta?:
-    | { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
-    | undefined
-}
-type ItamAssetLocationCreateRequest = { location?: ItamAssetLocation | undefined }
-type ItamAssetLocationResponse = { location?: ItamAssetLocation | undefined }
-type ItamAssetLocationUpdateRequest = {
-  location?: { external_id?: (string | null) | undefined; name?: string | undefined } | undefined
-}
+type ItamAssetLocationsResponse = { locations?: ItamAssetLocation[] } & CursorPaginationMeta
+type ItamAssetLocationCreateRequest = { location?: ItamAssetLocation }
+type ItamAssetLocationResponse = { location?: ItamAssetLocation }
+type ItamAssetLocationUpdateRequest = { location?: { external_id?: string | null; name?: string } }
 type ItamAssetStatus = {
-  category?: 'available' | 'in_use' | 'unavailable' | 'end_of_life' | undefined
-  created_at?: string | undefined
-  description?: (string | null) | undefined
-  external_id?: (string | null) | undefined
-  id?: string | undefined
-  is_standard?: boolean | undefined
+  category?: 'available' | 'in_use' | 'unavailable' | 'end_of_life'
+  created_at?: string
+  description?: string | null
+  external_id?: string | null
+  id?: string
+  is_standard?: boolean
   name: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
-type ItamAssetStatusesResponse = { statuses?: ItamAssetStatus[] | undefined }
+type ItamAssetStatusesResponse = { statuses?: ItamAssetStatus[] }
 type ItamAssetStatusCreateRequest = {
-  status?:
-    | {
-        category: 'available' | 'in_use' | 'unavailable' | 'end_of_life'
-        description?: (string | null) | undefined
-        external_id?: (string | null) | undefined
-        name: string
-      }
-    | undefined
+  status?: {
+    category: 'available' | 'in_use' | 'unavailable' | 'end_of_life'
+    description?: string | null
+    external_id?: string | null
+    name: string
+  }
 }
-type ItamAssetStatusResponse = { status?: ItamAssetStatus | undefined }
+type ItamAssetStatusResponse = { status?: ItamAssetStatus }
 type ItamAssetStatusUpdateRequest = {
-  status?:
-    | {
-        description?: (string | null) | undefined
-        external_id?: (string | null) | undefined
-        name?: string | undefined
-      }
-    | undefined
+  status?: { description?: string | null; external_id?: string | null; name?: string }
 }
-type JobStatusesResponse = {
-  links?: { next: string | null; prev: string | null } | undefined
-  meta?:
-    | { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
-    | undefined
-  count?: number | undefined
+type JobStatusesResponse = CursorPaginationMeta & {
+  count?: number
   job_statuses: JobStatusObject[]
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  next_page?: string | null
+  previous_page?: string | null
 }
 type LocaleObject = {
-  created_at?: string | undefined
-  id?: bigint | undefined
-  locale?: string | undefined
-  name?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  created_at?: string
+  id?: bigint
+  locale?: string
+  name?: string
+  updated_at?: string
+  url?: string
 }
-type LocalesResponse = { locales?: LocaleObject[] | undefined }
-type LocaleResponse = { locale?: LocaleObject | undefined }
-type MacroObject = {
+type LocalesResponse = { locales?: LocaleObject[] }
+type LocaleResponse = { locale?: LocaleObject }
+type MacroCommonObject = {
   actions: ActionObject[]
-  active?: boolean | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  description?: (string | null) | undefined
-  id?: bigint | undefined
-  position?: number | undefined
-  raw_title?: string | undefined
-  restriction?: ({ [x: string]: unknown } | null) | undefined
+  active?: boolean
+  created_at?: string
+  default?: boolean
+  description?: string | null
+  id?: bigint
+  position?: number
+  raw_title?: string
+  restriction?: { [key: string]: unknown } | null
   title: string
-  updated_at?: string | undefined
-  url?: string | undefined
-  app_installation?: (string | null) | undefined
-  attachments?: bigint[] | undefined
-  categories?: (string | null) | undefined
-  permissions?: ({ can_edit?: boolean | undefined } | null) | undefined
-  usage_1h?: number | undefined
-  usage_7d?: number | undefined
-  usage_24h?: number | undefined
-  usage_30d?: number | undefined
-  valid?: boolean | undefined
+  updated_at?: string
+  url?: string
 }
-type MacrosResponse = {
-  macros?: MacroObject[] | undefined
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  links?: { next?: (string | null) | undefined; prev?: (string | null) | undefined } | undefined
-  meta?:
-    | {
-        after_cursor?: (string | null) | undefined
-        before_cursor?: (string | null) | undefined
-        has_more?: boolean | undefined
-      }
-    | undefined
+type MacroObject = MacroCommonObject & {
+  app_installation?: string | null
+  attachments?: bigint[]
+  categories?: string | null
+  permissions?: { can_edit?: boolean } | null
+  usage_1h?: number
+  usage_7d?: number
+  usage_24h?: number
+  usage_30d?: number
+  valid?: boolean
 }
+type MacrosResponse = { macros?: MacroObject[] } & OffsetPaginationObject & {
+    links?: { next?: string | null; prev?: string | null }
+    meta?: { after_cursor?: string | null; before_cursor?: string | null; has_more?: boolean }
+  }
 type MacroInput = {
   actions: ActionObject[]
-  active?: boolean | undefined
-  attachments?: bigint[] | undefined
-  description?: (string | null) | undefined
-  position?: number | undefined
-  restriction?:
-    | ({
-        id?: bigint | string | undefined
-        ids?: (bigint | string)[] | undefined
-        type?: string | undefined
-      } | null)
-    | undefined
+  active?: boolean
+  attachments?: bigint[]
+  description?: string | null
+  position?: number
+  restriction?: { id?: bigint | string; ids?: (bigint | string)[]; type?: string } | null
   title: string
 }
-type MacroResponse = { macro?: MacroObject | undefined }
+type MacroResponse = { macro?: MacroObject }
 type MacroApplyTicketResponse = {
-  result?:
-    | {
-        ticket?:
-          | {
-              assignee_id?: bigint | undefined
-              comment?:
-                | {
-                    body?: string | undefined
-                    public?: boolean | undefined
-                    scoped_body?: string[][] | undefined
-                  }
-                | undefined
-              fields?:
-                | {
-                    id: bigint
-                    value?: (string | null) | number | boolean | string[] | undefined
-                  }[]
-                | undefined
-              group_id?: bigint | undefined
-              id?: bigint | undefined
-              url?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
+  result?: {
+    ticket?: {
+      assignee_id?: bigint
+      comment?: { body?: string; public?: boolean; scoped_body?: string[][] }
+      fields?: { id: bigint; value?: (string | null) | number | boolean | string[] }[]
+      group_id?: bigint
+      id?: bigint
+      url?: string
+    }
+  }
 }
 type MacroAttachmentObject = {
-  content_type?: string | undefined
-  content_url?: string | undefined
-  created_at?: string | undefined
-  filename?: string | undefined
-  id?: bigint | undefined
-  size?: number | undefined
+  content_type?: string
+  content_url?: string
+  created_at?: string
+  filename?: string
+  id?: bigint
+  size?: number
 }
-type MacroAttachmentsResponse = { macro_attachments?: MacroAttachmentObject[] | undefined }
-type MacroAttachmentResponse = { macro_attachment?: MacroAttachmentObject | undefined }
-type MacroCategoriesResponse = { categories?: string[] | undefined }
+type MacroAttachmentsResponse = { macro_attachments?: MacroAttachmentObject[] }
+type MacroAttachmentResponse = { macro_attachment?: MacroAttachmentObject }
+type MacroCategoriesResponse = { categories?: string[] }
 type MostUsedMacroObject = {
-  active?: boolean | undefined
-  availability_type?: string | undefined
-  created_at?: string | undefined
-  description?: (string | null) | undefined
-  id?: bigint | undefined
-  position?: number | undefined
-  raw_title?: string | undefined
-  title?: string | undefined
-  updated_at?: string | undefined
+  active?: boolean
+  availability_type?: string
+  created_at?: string
+  description?: string | null
+  id?: bigint
+  position?: number
+  raw_title?: string
+  title?: string
+  updated_at?: string
 }
-type MostUsedMacrosResponse = { most_used_macros?: MostUsedMacroObject[] | undefined }
-type MacroUpdateManyInput = {
-  macros?: { active?: boolean | undefined; id: bigint; position?: number | undefined }[] | undefined
-}
+type MostUsedMacrosResponse = { most_used_macros?: MostUsedMacroObject[] }
+type MacroUpdateManyInput = { macros?: { active?: boolean; id: bigint; position?: number }[] }
 type OAuthClientObject = {
-  company?: string | undefined
-  created_at?: string | undefined
-  description?: string | undefined
-  global?: boolean | undefined
-  id?: bigint | undefined
+  company?: string
+  created_at?: string
+  description?: string
+  global?: boolean
+  id?: bigint
   identifier: string
-  kind?: string | undefined
-  logo_url?: string | undefined
+  kind?: string
+  logo_url?: string
   name: string
-  redirect_uri?: string[] | undefined
-  scope?: string | undefined
-  secret?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  redirect_uri?: string[]
+  scope?: string
+  secret?: string
+  updated_at?: string
+  url?: string
   user_id: bigint
 }
-type OAuthClientsResponse = { clients?: OAuthClientObject[] | undefined }
-type OauthClientResponse = { client?: OAuthClientObject | undefined }
+type OAuthClientsResponse = { clients?: OAuthClientObject[] }
+type OauthClientResponse = { client?: OAuthClientObject }
 type GlobalClientObject = {
-  company?: string | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  identifier?: string | undefined
-  kind?: string | undefined
-  logo_url?: string | undefined
-  name?: string | undefined
+  company?: string
+  description?: string
+  id?: bigint
+  identifier?: string
+  kind?: string
+  logo_url?: string
+  name?: string
 }
-type GlobalClientsResponse = { global_clients?: GlobalClientObject[] | undefined }
-type GlobalClientResponse = { global_client?: GlobalClientObject | undefined }
-type GlobalClientTokenSummaryObject = {
-  id?: bigint | undefined
-  last_used_at?: string | undefined
-  tokens_count?: number | undefined
-}
-type GlobalClientsTokenSummaryResponse = {
-  global_clients?: GlobalClientTokenSummaryObject[] | undefined
-}
+type GlobalClientsResponse = { global_clients?: GlobalClientObject[] }
+type GlobalClientResponse = { global_client?: GlobalClientObject }
+type GlobalClientTokenSummaryObject = { id?: bigint; last_used_at?: string; tokens_count?: number }
+type GlobalClientsTokenSummaryResponse = { global_clients?: GlobalClientTokenSummaryObject[] }
 type OauthTokenObject = {
-  client_id?: bigint | undefined
-  created_at?: string | undefined
-  expires_at?: string | undefined
-  id?: bigint | undefined
-  refresh_token?: string | undefined
-  refresh_token_expires_at?: string | undefined
-  scopes?: string[] | undefined
-  token?: string | undefined
-  url?: string | undefined
-  used_at?: string | undefined
-  user_id?: bigint | undefined
+  client_id?: bigint
+  created_at?: string
+  expires_at?: string
+  id?: bigint
+  refresh_token?: string
+  refresh_token_expires_at?: string
+  scopes?: string[]
+  token?: string
+  url?: string
+  used_at?: string
+  user_id?: bigint
 }
-type OAuthTokensResponse = { tokens?: OauthTokenObject[] | undefined }
-type OAuthTokenResponse = { token?: OauthTokenObject | undefined }
+type OAuthTokensResponse = { tokens?: OauthTokenObject[] }
+type OAuthTokenResponse = { token?: OauthTokenObject }
 type OAuthTokensDeleteManyRequest = { token_ids: bigint[] }
-type OrganizationFieldObject = {
-  active?: boolean | undefined
-  created_at?: string | undefined
-  custom_field_options?: CustomFieldOptionObject[] | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  key: string
-  position?: number | undefined
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  regexp_for_validation?: (string | null) | undefined
-  relationship_filter?: { [x: string]: unknown } | undefined
-  system?: boolean | undefined
-  tag?: string | undefined
-  title: string
-  type: string
-  updated_at?: string | undefined
-  url?: string | undefined
-  relationship_target_type?: string | undefined
-}
+type OrganizationFieldObject = CustomFieldObject & { relationship_target_type?: string }
 type OrganizationFieldsResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  organization_fields?: OrganizationFieldObject[] | undefined
-  previous_page?: (string | null) | undefined
+  count?: number
+  next_page?: string | null
+  organization_fields?: OrganizationFieldObject[]
+  previous_page?: string | null
 }
-type OrganizationFieldOptionInput = {
-  name?: string | undefined
-  raw_name?: (string | null) | undefined
-  value: string
-}
+type OrganizationFieldOptionInput = { name?: string; raw_name?: string | null; value: string }
 type OrganizationFieldRelationshipFilterCondition = {
-  field?: (string | null) | undefined
-  operator?: (string | null) | undefined
-  value?: (string | null) | string[] | undefined
+  field?: string | null
+  operator?: string | null
+  value?: (string | null) | string[]
 }
 type OrganizationFieldInput = {
-  active?: (boolean | null) | undefined
-  custom_field_options?: (OrganizationFieldOptionInput[] | null) | undefined
-  description?: (string | null) | undefined
+  active?: boolean | null
+  custom_field_options?: OrganizationFieldOptionInput[] | null
+  description?: string | null
   key: string
-  position?: (number | null) | undefined
-  raw_description?: (string | null) | undefined
-  raw_title?: (string | null) | undefined
-  regexp_for_validation?: (string | null) | undefined
-  relationship_filter?:
-    | ({
-        all?: (OrganizationFieldRelationshipFilterCondition[] | null) | undefined
-        any?: (OrganizationFieldRelationshipFilterCondition[] | null) | undefined
-      } | null)
-    | undefined
-  relationship_target_type?: (string | null) | undefined
-  tag?: (string | null) | undefined
-  title?: string | undefined
+  position?: number | null
+  raw_description?: string | null
+  raw_title?: string | null
+  regexp_for_validation?: string | null
+  relationship_filter?: {
+    all?: OrganizationFieldRelationshipFilterCondition[] | null
+    any?: OrganizationFieldRelationshipFilterCondition[] | null
+  } | null
+  relationship_target_type?: string | null
+  tag?: string | null
+  title?: string
   type?:
     | 'checkbox'
     | 'date'
@@ -3797,875 +3063,702 @@ type OrganizationFieldInput = {
     | 'multiselect'
     | 'lookup'
     | null
-    | undefined
 }
 type OrganizationFieldRequest = { organization_field: OrganizationFieldInput }
-type OrganizationFieldResponse = { organization_field?: OrganizationFieldObject | undefined }
+type OrganizationFieldResponse = { organization_field?: OrganizationFieldObject }
 type OrganizationFieldOptionUpdateInput = {
   id: (bigint | null) | string
-  name?: string | undefined
-  raw_name?: (string | null) | undefined
-  value?: string | undefined
+  name?: string
+  raw_name?: string | null
+  value?: string
 }
 type OrganizationFieldUpdateInput = {
-  active?: (boolean | null) | undefined
-  custom_field_options?: (OrganizationFieldOptionUpdateInput[] | null) | undefined
-  description?: (string | null) | undefined
-  position?: number | undefined
-  raw_description?: (string | null) | undefined
-  raw_title?: (string | null) | undefined
-  regexp_for_validation?: (string | null) | undefined
-  relationship_filter?:
-    | ({
-        all?: (OrganizationFieldRelationshipFilterCondition[] | null) | undefined
-        any?: (OrganizationFieldRelationshipFilterCondition[] | null) | undefined
-      } | null)
-    | undefined
-  tag?: (string | null) | undefined
-  title?: string | undefined
+  active?: boolean | null
+  custom_field_options?: OrganizationFieldOptionUpdateInput[] | null
+  description?: string | null
+  position?: number
+  raw_description?: string | null
+  raw_title?: string | null
+  regexp_for_validation?: string | null
+  relationship_filter?: {
+    all?: OrganizationFieldRelationshipFilterCondition[] | null
+    any?: OrganizationFieldRelationshipFilterCondition[] | null
+  } | null
+  tag?: string | null
+  title?: string
 }
-type OrganizationFieldUpdateRequest = {
-  organization_field?: OrganizationFieldUpdateInput | undefined
-}
+type OrganizationFieldUpdateRequest = { organization_field?: OrganizationFieldUpdateInput }
 type OrganizationFieldsReorderRequest = { organization_field_ids: (bigint | string)[] }
 type OrganizationMembershipObject = {
-  created_at?: string | undefined
+  created_at?: string
   default: boolean | null
-  id?: bigint | undefined
+  id?: bigint
   organization_id: bigint
-  organization_name?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  organization_name?: string
+  updated_at?: string
+  url?: string
   user_id: bigint
-  view_tickets?: boolean | undefined
+  view_tickets?: boolean
 }
-type OrganizationMembershipsResponse = {
-  organization_memberships?: OrganizationMembershipObject[] | undefined
-}
-type OrganizationMembershipInput = {
-  organization_id?: bigint | undefined
-  user_id?: bigint | undefined
-}
+type OrganizationMembershipsResponse = { organization_memberships?: OrganizationMembershipObject[] }
+type OrganizationMembershipInput = { organization_id?: bigint; user_id?: bigint }
 type OrganizationMembershipRequest = {
-  organization_id?: bigint | undefined
+  organization_id?: bigint
   organization_membership: OrganizationMembershipInput
-  user_id?: bigint | undefined
+  user_id?: bigint
 }
-type OrganizationMembershipResponse = {
-  organization_membership?: OrganizationMembershipObject | undefined
-}
+type OrganizationMembershipResponse = { organization_membership?: OrganizationMembershipObject }
 type OrganizationMembershipCreateManyItemInput = {
-  organization_id?: (bigint | null) | undefined
-  user_id?: (bigint | null) | undefined
+  organization_id?: bigint | null
+  user_id?: bigint | null
 }
 type OrganizationMembershipCreateManyRequest = {
   organization_memberships: OrganizationMembershipCreateManyItemInput[]
 }
 type OrganizationMergeResponse = {
-  organization_merge?:
-    | {
-        id: string
-        loser_id: bigint
-        status: 'new' | 'in_progress' | 'error' | 'complete'
-        url: string
-        winner_id: bigint
-      }
-    | undefined
+  organization_merge?: {
+    id: string
+    loser_id: bigint
+    status: 'new' | 'in_progress' | 'error' | 'complete'
+    url: string
+    winner_id: bigint
+  }
 }
 type OrganizationSubscriptionObject = {
-  created_at?: string | undefined
-  id?: bigint | undefined
-  organization_id?: bigint | undefined
-  user_id?: bigint | undefined
+  created_at?: string
+  id?: bigint
+  organization_id?: bigint
+  user_id?: bigint
 }
-type OrganizationSubscriptionsResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  organization_subscriptions?: OrganizationSubscriptionObject[] | undefined
+type OrganizationSubscriptionsResponse = OffsetPaginationObject & {
+  organization_subscriptions?: OrganizationSubscriptionObject[]
 }
-type OrganizationSubscriptionInput = {
-  organization_id?: bigint | undefined
-  user_id?: bigint | undefined
-}
+type OrganizationSubscriptionInput = { organization_id?: bigint; user_id?: bigint }
 type OrganizationSubscriptionCreateRequest = {
-  organization_subscription?: OrganizationSubscriptionInput | undefined
+  organization_subscription?: OrganizationSubscriptionInput
 }
 type OrganizationSubscriptionResponse = {
-  organization_subscription?: OrganizationSubscriptionObject | undefined
+  organization_subscription?: OrganizationSubscriptionObject
 }
 type OrganizationsResponse = {
-  count?: number | undefined
-  links?: { next?: (string | null) | undefined; prev?: (string | null) | undefined } | undefined
-  meta?:
-    | {
-        after_cursor?: (string | null) | undefined
-        before_cursor?: (string | null) | undefined
-        has_more?: boolean | undefined
-      }
-    | undefined
-  next_page?: (string | null) | undefined
-  organizations?: OrganizationObject[] | undefined
-  previous_page?: (string | null) | undefined
+  count?: number
+  links?: { next?: string | null; prev?: string | null }
+  meta?: { after_cursor?: string | null; before_cursor?: string | null; has_more?: boolean }
+  next_page?: string | null
+  organizations?: OrganizationObject[]
+  previous_page?: string | null
 }
-type CreateOrganizationRequest = { organization: OrganizationObject }
-type OrganizationResponse = { organization?: OrganizationObject | undefined }
+type OrganizationCreateInput = {
+  details?: string | null
+  domain_names?: string[] | string
+  external_id?: (string | null) | number
+  group_id?: bigint | null
+  name: string
+  notes?: string | null
+  organization_fields?: { [key: string]: unknown } | null
+  shared_comments?: boolean
+  shared_tickets?: boolean
+  tags?: string[] | string
+  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | null
+}
+type CreateOrganizationRequest = { organization: OrganizationCreateInput }
+type OrganizationResponse = { organization?: OrganizationObject }
 type OrganizationUpdateInput = {
-  details?: (string | null) | undefined
-  domain_names?: (string[] | null) | string | undefined
-  external_id?: (string | null) | number | undefined
-  group_id?: (bigint | null) | undefined
-  name?: string | undefined
-  notes?: (string | null) | undefined
-  organization_fields?: ({ [x: string]: unknown } | null) | undefined
-  shared_comments?: boolean | undefined
-  shared_tickets?: boolean | undefined
-  tags?: (string[] | null) | string | undefined
-  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | undefined
+  details?: string | null
+  domain_names?: (string[] | null) | string
+  external_id?: (string | null) | number
+  group_id?: bigint | null
+  name?: string
+  notes?: string | null
+  organization_fields?: { [key: string]: unknown } | null
+  shared_comments?: boolean
+  shared_tickets?: boolean
+  tags?: (string[] | null) | string
+  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | null
 } | null
-type UpdateOrganizationRequest = { organization?: OrganizationUpdateInput | undefined }
+type UpdateOrganizationRequest = { organization?: OrganizationUpdateInput }
 type Error = {
   code: string
-  detail?: string | undefined
-  id?: string | undefined
-  links?: { [x: string]: unknown } | undefined
-  source?: { [x: string]: unknown } | undefined
-  status?: string | undefined
+  detail?: string
+  id?: string
+  links?: { [key: string]: unknown }
+  source?: { [key: string]: unknown }
+  status?: string
   title: string
 }
-type Errors = { errors?: Error[] | undefined }
-type OrganizationMergeRequest = {
-  organization_merge?: { winner_id?: bigint | undefined } | undefined
-}
+type Errors = { errors?: Error[] }
+type OrganizationMergeRequest = { organization_merge?: { winner_id?: bigint } }
 type OrganizationMergeListResponse = {
-  organization_merges?:
-    | {
-        id?: string | undefined
-        loser_id?: bigint | undefined
-        status?: 'new' | 'in_progress' | 'error' | 'complete' | undefined
-        url?: string | undefined
-        winner_id?: bigint | undefined
-      }[]
-    | undefined
+  organization_merges?: {
+    id?: string
+    loser_id?: bigint
+    status?: 'new' | 'in_progress' | 'error' | 'complete'
+    url?: string
+    winner_id?: bigint
+  }[]
 }
-type OrganizationMetadataObject = {
-  tickets_count?: number | undefined
-  users_count?: number | undefined
-}
-type OrganizationsRelatedResponse = {
-  organization_related?: OrganizationMetadataObject | undefined
-}
+type OrganizationMetadataObject = { tickets_count?: number; users_count?: number }
+type OrganizationsRelatedResponse = { organization_related?: OrganizationMetadataObject }
 type RequestObject = {
-  assignee_id?: (bigint | null) | undefined
-  can_be_solved_by_me?: boolean | undefined
-  can_comment?: boolean | undefined
-  can_update_ccs?: boolean | undefined
-  collaborator_ids?: bigint[] | undefined
-  created_at?: string | undefined
-  custom_fields?:
-    | {
-        id?: bigint | undefined
-        value?: string | number | boolean | string[] | ({ [x: string]: unknown } | null) | undefined
-      }[]
-    | undefined
-  custom_status_id?: bigint | undefined
-  description?: string | undefined
-  due_at?: (string | null) | undefined
-  email_cc_ids?: bigint[] | undefined
-  fields?:
-    | {
-        id?: bigint | undefined
-        value?: string | number | boolean | string[] | ({ [x: string]: unknown } | null) | undefined
-      }[]
-    | undefined
-  followup_source_id?: (bigint | null) | undefined
-  group_id?: bigint | undefined
-  id?: bigint | undefined
-  is_public?: boolean | undefined
-  organization_id?: bigint | undefined
-  priority?: string | undefined
-  recipient?: (string | null) | undefined
-  requester_id?: bigint | undefined
-  solved?: boolean | undefined
-  status?: string | undefined
+  assignee_id?: bigint | null
+  can_be_solved_by_me?: boolean
+  can_comment?: boolean
+  can_update_ccs?: boolean
+  collaborator_ids?: bigint[]
+  created_at?: string
+  custom_fields?: { id?: bigint; value?: string | number | boolean | string[] | null }[]
+  custom_status_id?: bigint
+  description?: string
+  due_at?: string | null
+  email_cc_ids?: bigint[]
+  fields?: { id?: bigint; value?: string | number | boolean | string[] | null }[]
+  followup_source_id?: bigint | null
+  group_id?: bigint
+  id?: bigint
+  is_public?: boolean
+  organization_id?: bigint
+  priority?: string
+  recipient?: string | null
+  requester_id?: bigint
+  solved?: boolean
+  status?: string
   subject: string
-  ticket_form_id?: bigint | undefined
-  type?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
-  via?: TicketAuditViaObject | undefined
+  ticket_form_id?: bigint
+  type?: string
+  updated_at?: string
+  url?: string
+  via?: TicketAuditViaObject
 }
 type RequestsResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  requests?: RequestObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  requests?: RequestObject[]
 }
-type TagsRequest = { tags?: (string[] | null) | string | undefined }
+type TagsRequest = { tags?: (string[] | null) | string }
 type TagsAddRequest = {
-  safe_update?: (boolean | null) | undefined
-  tags?: (string[] | null) | string | undefined
-  updated_stamp?: (string | null) | undefined
-  via?:
-    | ({ author_zrn?: (string | null) | undefined; channel?: (string | null) | undefined } | null)
-    | undefined
+  safe_update?: boolean | null
+  tags?: (string[] | null) | string
+  updated_stamp?: string | null
+  via?: { author_zrn?: string | null; channel?: string | null } | null
 }
-type TicketsResponse = { tickets?: TicketObject[] | undefined }
-type CountOrganizationObject = { refreshed_at?: string | undefined; value?: number | undefined }
-type CountOrganizationResponse = { count?: CountOrganizationObject | undefined }
+type TicketsResponse = { tickets?: TicketObject[] }
+type CountOrganizationObject = { refreshed_at?: string; value?: number }
+type CountOrganizationResponse = { count?: CountOrganizationObject }
+type CreateManyOrganizationsRequest = { organizations: OrganizationCreateInput[] }
 type OrganizationCreateOrUpdateInput = {
-  details?: (string | null) | undefined
-  domain_names?: (string[] | null) | string | undefined
-  external_id?: (string | null) | number | undefined
-  group_id?: (bigint | null) | undefined
-  id?: bigint | (string | null) | undefined
-  name?: string | undefined
-  notes?: (string | null) | undefined
-  organization_fields?: ({ [x: string]: unknown } | null) | undefined
-  shared_comments?: boolean | undefined
-  shared_tickets?: boolean | undefined
-  tags?: (string[] | null) | string | undefined
-  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | undefined
+  details?: string | null
+  domain_names?: (string[] | null) | string
+  external_id?: (string | null) | number
+  group_id?: bigint | null
+  id?: bigint | (string | null)
+  name?: string
+  notes?: string | null
+  organization_fields?: { [key: string]: unknown } | null
+  shared_comments?: boolean
+  shared_tickets?: boolean
+  tags?: (string[] | null) | string
+  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | null
 }
 type CreateOrUpdateOrganizationRequest = { organization: OrganizationCreateOrUpdateInput }
 type OrganizationBulkUpdateInput = {
-  details?: (string | null) | undefined
-  domain_names?: (string[] | null) | string | undefined
-  external_id?: (string | null) | number | undefined
-  group_id?: (bigint | null) | undefined
-  name?: string | undefined
-  notes?: (string | null) | undefined
-  organization_fields?: ({ [x: string]: unknown } | null) | undefined
-  shared_comments?: boolean | undefined
-  shared_tickets?: boolean | undefined
-  tags?: (string[] | null) | string | undefined
-  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | undefined
+  details?: string | null
+  domain_names?: (string[] | null) | string
+  external_id?: (string | null) | number
+  group_id?: bigint | null
+  name?: string
+  notes?: string | null
+  organization_fields?: { [key: string]: unknown } | null
+  shared_comments?: boolean
+  shared_tickets?: boolean
+  tags?: (string[] | null) | string
+  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | null
 }
 type OrganizationBulkUpdateRequest = { organization: OrganizationBulkUpdateInput }
 type OrganizationBatchUpdateItemInput = {
-  details?: (string | null) | undefined
-  domain_names?: (string[] | null) | string | undefined
-  external_id?: (string | null) | number | undefined
-  group_id?: (bigint | null) | undefined
-  id?: bigint | (string | null) | undefined
-  name?: string | undefined
-  notes?: (string | null) | undefined
-  organization_fields?: { [x: string]: unknown } | undefined
-  shared_comments?: boolean | undefined
-  shared_tickets?: boolean | undefined
-  tags?: (string[] | null) | string | undefined
-  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | undefined
+  details?: string | null
+  domain_names?: (string[] | null) | string
+  external_id?: (string | null) | number
+  group_id?: bigint | null
+  id?: bigint | (string | null)
+  name?: string
+  notes?: string | null
+  organization_fields?: { [key: string]: unknown }
+  shared_comments?: boolean
+  shared_tickets?: boolean
+  tags?: (string[] | null) | string
+  ticket_restriction?: 'restricted' | 'organization' | 'organization_and_descendants' | null
 }
 type OrganizationBatchUpdateRequest = { organizations: OrganizationBatchUpdateItemInput[] }
-type ListTicketProblemsResponse = { [x: string]: unknown }
+type ListTicketProblemsResponse = { [key: string]: unknown }
 type PushNotificationDevicesInput = string[]
-type PushNotificationDevicesRequest = {
-  push_notification_devices?: PushNotificationDevicesInput | undefined
-}
+type PushNotificationDevicesRequest = { push_notification_devices?: PushNotificationDevicesInput }
 type QueueObject = {
-  created_at?: string | undefined
-  definition?:
-    | {
-        all?:
-          | {
-              field?: string | undefined
-              operator?: string | undefined
-              value?: string | undefined
-            }[]
-          | undefined
-        any?:
-          | {
-              field?: string | undefined
-              operator?: string | undefined
-              value?: string | undefined
-            }[]
-          | undefined
-      }
-    | undefined
-  description?: string | undefined
-  id?: string | undefined
-  name?: string | undefined
-  order?: number | undefined
-  primary_groups?:
-    | {
-        count?: number | undefined
-        groups?: { id?: bigint | undefined; name?: string | undefined }[] | undefined
-      }
-    | undefined
-  priority?: number | undefined
-  secondary_groups?:
-    | {
-        count?: number | undefined
-        groups?: { id?: bigint | undefined; name?: string | undefined }[] | undefined
-      }
-    | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  created_at?: string
+  definition?: {
+    all?: { field?: string; operator?: string; value?: string }[]
+    any?: { field?: string; operator?: string; value?: string }[]
+  }
+  description?: string
+  id?: string
+  name?: string
+  order?: number
+  primary_groups?: { count?: number; groups?: { id?: bigint; name?: string }[] }
+  priority?: number
+  secondary_groups?: { count?: number; groups?: { id?: bigint; name?: string }[] }
+  updated_at?: string
+  url?: string
 }
-type QueuesResponse = { queues?: QueueObject[] | undefined }
+type QueuesResponse = { queues?: QueueObject[] }
 type QueueConditionInput = {
   field: string
-  operator?: (string | null) | undefined
-  value?: string | number | (string | number)[] | undefined
+  operator?: string | null
+  value?: string | number | (string | number)[]
 }
 type QueueDefinitionInput = {
-  all?: (QueueConditionInput[] | null) | undefined
-  any?: (QueueConditionInput[] | null) | undefined
+  all?: QueueConditionInput[] | null
+  any?: QueueConditionInput[] | null
 }
-type QueueSubqueueInput = { [x: string]: unknown } | { [x: string]: unknown }
+type QueueSubqueueInput = { [key: string]: unknown } | { [key: string]: unknown }
 type QueueInput = {
   definition: QueueDefinitionInput
-  description?: (string | null) | undefined
+  description?: string | null
   name: string
-  predictive_routing?: boolean | undefined
-  primary_groups_id?: (bigint[] | null) | undefined
-  priority?: (number | null) | undefined
-  secondary_groups_id?: (bigint[] | null) | undefined
-  subqueues?: (QueueSubqueueInput[] | null) | undefined
+  predictive_routing?: boolean
+  primary_groups_id?: bigint[] | null
+  priority?: number | null
+  secondary_groups_id?: bigint[] | null
+  subqueues?: QueueSubqueueInput[] | null
 }
 type QueueRequest = { queue: QueueInput }
-type QueueResponse = { queue?: QueueObject | undefined }
+type QueueResponse = { queue?: QueueObject }
 type QueueUpdateInput = {
-  definition?: QueueDefinitionInput | ({ [x: string]: unknown } | null) | undefined
-  description?: (string | null) | undefined
-  name?: string | undefined
-  predictive_routing?: boolean | undefined
-  primary_groups_id?: (bigint[] | null) | undefined
-  priority?: (number | null) | undefined
-  secondary_groups_id?: (bigint[] | null) | undefined
-  subqueues?: (QueueSubqueueInput[] | null) | undefined
+  definition?: QueueDefinitionInput | ({ [key: string]: unknown } | null)
+  description?: string | null
+  name?: string
+  predictive_routing?: boolean
+  primary_groups_id?: bigint[] | null
+  priority?: number | null
+  secondary_groups_id?: bigint[] | null
+  subqueues?: QueueSubqueueInput[] | null
 }
 type QueueUpdateRequest = { queue: QueueUpdateInput }
 type DefinitionsResponse = {
-  definitions?:
-    | {
-        conditions_all?:
-          | {
-              group?: string | undefined
-              nullable?: boolean | undefined
-              operators?:
-                | {
-                    terminal?: boolean | undefined
-                    title?: string | undefined
-                    value?: string | undefined
-                  }[]
-                | undefined
-              repeatable?: boolean | undefined
-              subject?: string | undefined
-              title?: string | undefined
-              type?: string | undefined
-              values?:
-                | {
-                    enabled?: boolean | undefined
-                    title?: string | undefined
-                    value?: string | undefined
-                  }[]
-                | undefined
-            }[]
-          | undefined
-        conditions_any?:
-          | {
-              group?: string | undefined
-              nullable?: boolean | undefined
-              operators?:
-                | {
-                    terminal?: boolean | undefined
-                    title?: string | undefined
-                    value?: string | undefined
-                  }[]
-                | undefined
-              repeatable?: boolean | undefined
-              subject?: string | undefined
-              title?: string | undefined
-              type?: string | undefined
-              values?:
-                | {
-                    enabled?: boolean | undefined
-                    title?: string | undefined
-                    value?: string | undefined
-                  }[]
-                | undefined
-            }[]
-          | undefined
-      }
-    | undefined
+  definitions?: {
+    conditions_all?: {
+      group?: string
+      nullable?: boolean
+      operators?: { terminal?: boolean; title?: string; value?: string }[]
+      repeatable?: boolean
+      subject?: string
+      title?: string
+      type?: string
+      values?: { enabled?: boolean; title?: string; value?: string }[]
+    }[]
+    conditions_any?: {
+      group?: string
+      nullable?: boolean
+      operators?: { terminal?: boolean; title?: string; value?: string }[]
+      repeatable?: boolean
+      subject?: string
+      title?: string
+      type?: string
+      values?: { enabled?: boolean; title?: string; value?: string }[]
+    }[]
+  }
 }
 type QueuesReorderRequest = { queue_ids: string[] }
 type SupportAddressObject = {
-  brand_id?: bigint | undefined
-  cname_status?: 'unknown' | 'verified' | 'failed' | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  dns_results?: 'verified' | 'failed' | undefined
-  domain_verification_code?: string | undefined
-  domain_verification_status?: 'unknown' | 'verified' | 'failed' | undefined
+  brand_id?: bigint
+  cname_status?: 'unknown' | 'verified' | 'failed'
+  created_at?: string
+  default?: boolean
+  dns_results?: 'verified' | 'failed'
+  domain_verification_code?: string
+  domain_verification_status?: 'unknown' | 'verified' | 'failed'
   email: string
-  forwarding_status?: 'unknown' | 'waiting' | 'verified' | 'failed' | undefined
-  id?: bigint | undefined
-  name?: string | undefined
-  spf_status?: 'unknown' | 'verified' | 'failed' | undefined
-  updated_at?: string | undefined
+  forwarding_status?: 'unknown' | 'waiting' | 'verified' | 'failed'
+  id?: bigint
+  name?: string
+  spf_status?: 'unknown' | 'verified' | 'failed'
+  updated_at?: string
 }
-type SupportAddressesResponse = { recipient_addresses?: SupportAddressObject[] | undefined }
-type SupportAddressResponse = { recipient_address?: SupportAddressObject | undefined }
+type SupportAddressesResponse = { recipient_addresses?: SupportAddressObject[] }
+type SupportAddressResponse = { recipient_address?: SupportAddressObject }
 type TriggerConditionDefinitionObjectAll = {
-  group?: string | undefined
-  nullable?: boolean | undefined
-  operators?:
-    | { terminal?: boolean | undefined; title?: string | undefined; value?: string | undefined }[]
-    | undefined
-  repeatable?: boolean | undefined
-  subject?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  values?:
-    | { enabled?: boolean | undefined; title?: string | undefined; value?: string | undefined }[]
-    | undefined
+  group?: string
+  nullable?: boolean
+  operators?: { terminal?: boolean; title?: string; value?: string }[]
+  repeatable?: boolean
+  subject?: string
+  title?: string
+  type?: string
+  values?: { enabled?: boolean; title?: string; value?: string }[]
 }
 type TriggerConditionDefinitionObjectAny = {
-  group?: string | undefined
-  nullable?: boolean | undefined
-  operators?:
-    | { terminal?: boolean | undefined; title?: string | undefined; value?: string | undefined }[]
-    | undefined
-  repeatable?: boolean | undefined
-  subject?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
+  group?: string
+  nullable?: boolean
+  operators?: { terminal?: boolean; title?: string; value?: string }[]
+  repeatable?: boolean
+  subject?: string
+  title?: string
+  type?: string
 }
 type RelationshipFilterDefinition = {
-  conditions_all?: TriggerConditionDefinitionObjectAll[] | undefined
-  conditions_any?: TriggerConditionDefinitionObjectAny[] | undefined
+  conditions_all?: TriggerConditionDefinitionObjectAll[]
+  conditions_any?: TriggerConditionDefinitionObjectAny[]
 }
-type RelationshipFilterDefinitionResponse = {
-  definitions?: RelationshipFilterDefinition | undefined
-}
+type RelationshipFilterDefinitionResponse = { definitions?: RelationshipFilterDefinition }
 type RemoteAuthenticationObject = {
   agent: boolean
   agent_primary: boolean
-  auth_flow?: 'PKCE' | 'authorization_code' | undefined
+  auth_flow?: 'PKCE' | 'authorization_code'
   auth_mode: 2 | 3 | 4
-  auth_mode_name?: 'saml' | 'jwt' | 'oidc' | undefined
-  auth_url?: string | undefined
-  auto_discovery?: boolean | undefined
-  brand_id?: bigint | undefined
+  auth_mode_name?: 'saml' | 'jwt' | 'oidc'
+  auth_url?: string
+  auto_discovery?: boolean
+  brand_id?: bigint
   can_display_button_to_end_users: boolean
   can_display_button_to_team_members: boolean
-  client_id?: string | undefined
+  client_id?: string
   end_user: boolean
   end_user_primary: boolean
-  fingerprint?: string | undefined
-  id?: bigint | undefined
-  ip_ranges?: (string | null) | undefined
-  is_active?: boolean | undefined
-  issuer_url?: string | undefined
-  jwks_url?: string | undefined
-  label?: string | undefined
-  masked_client_secret?: string | undefined
-  masked_secret?: string | undefined
+  fingerprint?: string
+  id?: bigint
+  ip_ranges?: string | null
+  is_active?: boolean
+  issuer_url?: string
+  jwks_url?: string
+  label?: string
+  masked_client_secret?: string
+  masked_secret?: string
   name: string
-  priority?: number | undefined
+  priority?: number
   remote_login_url: string
   remote_logout_url: string
-  scope?: string | undefined
-  token_url?: string | undefined
-  update_external_ids?: boolean | undefined
-  user_info_url?: string | undefined
+  scope?: string
+  token_url?: string
+  update_external_ids?: boolean
+  user_info_url?: string
 }
-type RemoteAuthenticationsResponse = {
-  remote_authentications?: RemoteAuthenticationObject[] | undefined
-}
+type RemoteAuthenticationsResponse = { remote_authentications?: RemoteAuthenticationObject[] }
 type RequestEmailCCInput = {
-  action?: (string | null) | number | undefined
-  user_email?: (string | null) | undefined
-  user_id?: (bigint | null) | string | undefined
-  user_name?: (string | null) | undefined
+  action?: (string | null) | number
+  user_email?: string | null
+  user_id?: (bigint | null) | string
+  user_name?: string | null
 }
 type RequestViaInput = {
-  channel?: (string | null) | number | undefined
-  source?: (bigint | null) | string | { rel?: string | undefined } | undefined
+  channel?: (string | null) | number
+  source?: (bigint | null) | string | { rel?: string }
 }
 type RequestInput = {
   collaborators?:
-    | (bigint | string | { email?: string | undefined; name?: string | undefined } | string[])[]
+    | (bigint | string | { email?: string; name?: string } | string[])[]
     | string
     | bigint
-    | ({ [x: string]: unknown } | null)
-    | undefined
-  comment: { [x: string]: unknown } | { [x: string]: unknown } | { [x: string]: unknown }
+    | ({ [key: string]: unknown } | null)
+  comment: { [key: string]: unknown } | { [key: string]: unknown } | { [key: string]: unknown }
   custom_fields?:
-    | (({ [x: string]: unknown } | string | number | boolean)[] | null)
-    | { [x: string]: unknown }
+    | (({ [key: string]: unknown } | string | number | boolean)[] | null)
+    | { [key: string]: unknown }
     | string
     | number
     | boolean
-    | undefined
-  due_at?: (string | null) | undefined
-  email_ccs?: (RequestEmailCCInput[] | null) | undefined
+  due_at?: string | null
+  email_ccs?: RequestEmailCCInput[] | null
   fields?:
-    | (({ [x: string]: unknown } | string | number | boolean)[] | null)
-    | { [x: string]: unknown }
+    | (({ [key: string]: unknown } | string | number | boolean)[] | null)
+    | { [key: string]: unknown }
     | string
     | number
     | boolean
-    | undefined
-  metadata?: ({ [x: string]: unknown } | null) | undefined
-  organization_id?: (bigint | null) | undefined
-  priority?: 'low' | 'normal' | 'high' | 'urgent' | null | undefined
-  recipient?: string | undefined
-  requester?:
-    | ({
-        email?: string | undefined
-        locale?: string | undefined
-        locale_id?: number | undefined
-        name?: string | undefined
-      } | null)
-    | undefined
-  safe_update?: (boolean | null) | undefined
-  solved?: (boolean | null) | undefined
-  subject?: string | undefined
-  system_metadata?:
-    | ({ client?: (string | null) | undefined; ip_address?: (string | null) | undefined } | null)
-    | undefined
-  tags?: (string[] | null) | string | undefined
-  ticket_form_id?: (bigint | null) | undefined
-  type?: 'question' | 'incident' | 'problem' | 'task' | null | undefined
-  updated_stamp?: (string | null) | undefined
-  via?: RequestViaInput | ({ [x: string]: unknown } | null) | undefined
-  via_followup_source_id?: (bigint | null) | undefined
-  via_id?: (bigint | null) | undefined
+  metadata?: { [key: string]: unknown } | null
+  organization_id?: bigint | null
+  priority?: 'low' | 'normal' | 'high' | 'urgent' | null
+  recipient?: string
+  requester?: { email?: string; locale?: string; locale_id?: number; name?: string } | null
+  safe_update?: boolean | null
+  solved?: boolean | null
+  subject?: string
+  system_metadata?: { client?: string | null; ip_address?: string | null } | null
+  tags?: (string[] | null) | string
+  ticket_form_id?: bigint | null
+  type?: 'question' | 'incident' | 'problem' | 'task' | null
+  updated_stamp?: string | null
+  via?: RequestViaInput | ({ [key: string]: unknown } | null)
+  via_followup_source_id?: bigint | null
+  via_id?: bigint | null
 }
 type RequestCreateRequest = { request: RequestInput }
-type RequestResponse = { request?: RequestObject | undefined }
+type RequestResponse = { request?: RequestObject }
 type RequestCommentInput = {
-  body?: (string | null) | undefined
-  html_body?: (string | null) | undefined
-  uploads?: (string[] | null) | string | undefined
-  value?: (string | null) | undefined
+  body?: string | null
+  html_body?: string | null
+  uploads?: (string[] | null) | string
+  value?: string | null
 }
 type RequestUpdateInput = {
   additional_collaborators?:
-    | (bigint | string | { email?: string | undefined; name?: string | undefined } | string[])[]
+    | (bigint | string | { email?: string; name?: string } | string[])[]
     | string
     | bigint
-    | ({ [x: string]: unknown } | null)
-    | undefined
-  comment?: RequestCommentInput | ({ [x: string]: unknown } | null) | undefined
-  email_ccs?: (RequestEmailCCInput[] | null) | undefined
-  organization_id?: (bigint | null) | undefined
-  safe_update?: (boolean | null) | undefined
-  solved?: (boolean | null) | undefined
-  system_metadata?:
-    | ({ client?: (string | null) | undefined; ip_address?: (string | null) | undefined } | null)
-    | undefined
-  updated_stamp?: (string | null) | undefined
-  via?: RequestViaInput | ({ [x: string]: unknown } | null) | undefined
+    | ({ [key: string]: unknown } | null)
+  comment?: RequestCommentInput | ({ [key: string]: unknown } | null)
+  email_ccs?: RequestEmailCCInput[] | null
+  organization_id?: bigint | null
+  safe_update?: boolean | null
+  solved?: boolean | null
+  system_metadata?: { client?: string | null; ip_address?: string | null } | null
+  updated_stamp?: string | null
+  via?: RequestViaInput | ({ [key: string]: unknown } | null)
 }
-type RequestUpdateRequest = { request?: RequestUpdateInput | undefined }
-type TicketCommentsResponse = { comments?: TicketCommentObject[] | undefined }
+type RequestUpdateRequest = { request?: RequestUpdateInput }
+type TicketCommentsResponse = { comments?: TicketCommentObject[] }
 type ResourceCollectionObject = {
-  created_at?: string | undefined
-  id?: bigint | undefined
-  resources?:
-    | {
-        deleted?: boolean | undefined
-        identifier?: string | undefined
-        resource_id?: bigint | undefined
-        type?: string | undefined
-      }[]
-    | undefined
-  updated_at?: string | undefined
+  created_at?: string
+  id?: bigint
+  resources?: { deleted?: boolean; identifier?: string; resource_id?: bigint; type?: string }[]
+  updated_at?: string
 }
 type ResourceCollectionsResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  resource_collections?: ResourceCollectionObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  resource_collections?: ResourceCollectionObject[]
 }
-type ResourceCollectionResponse = { resource_collection?: ResourceCollectionObject | undefined }
+type ResourceCollectionResponse = { resource_collection?: ResourceCollectionObject }
 type SkillBasedRoutingAttributeValueObject = {
-  agent_skill_priority?: 'NORMAL' | 'HIGH' | undefined
-  attribute_id?: string | undefined
-  created_at?: string | undefined
-  id?: string | undefined
-  name?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  agent_skill_priority?: 'NORMAL' | 'HIGH'
+  attribute_id?: string
+  created_at?: string
+  id?: string
+  name?: string
+  updated_at?: string
+  url?: string
 }
 type SkillBasedRoutingAttributeValuesResponse = {
-  attribute_values?: SkillBasedRoutingAttributeValueObject[] | undefined
+  attribute_values?: SkillBasedRoutingAttributeValueObject[]
 }
 type SkillBasedRoutingAttributeValueWithoutPriorityObject = {
-  attribute_id?: string | undefined
-  created_at?: string | undefined
-  id?: string | undefined
-  name?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  attribute_id?: string
+  created_at?: string
+  id?: string
+  name?: string
+  updated_at?: string
+  url?: string
 }
 type SkillBasedRoutingAttributeValuesWithoutPriorityResponse = {
-  attribute_values?: SkillBasedRoutingAttributeValueWithoutPriorityObject[] | undefined
+  attribute_values?: SkillBasedRoutingAttributeValueWithoutPriorityObject[]
 }
 type ManySkillBasedRoutingAttributeValues = {
-  agent_id?: bigint | undefined
-  agent_skill_priority?: 'NORMAL' | 'HIGH' | undefined
-  attribute_id?: string | undefined
-  attribute_value_id?: string | undefined
-  created_at?: string | undefined
-  id?: string | undefined
-  name?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  agent_id?: bigint
+  agent_skill_priority?: 'NORMAL' | 'HIGH'
+  attribute_id?: string
+  attribute_value_id?: string
+  created_at?: string
+  id?: string
+  name?: string
+  updated_at?: string
+  url?: string
 }
 type ManySkillBasedRoutingAttributeValuesResponse = {
-  count?: number | undefined
-  instance_values?: ManySkillBasedRoutingAttributeValues[] | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  count?: number
+  instance_values?: ManySkillBasedRoutingAttributeValues[]
+  next_page?: string | null
+  previous_page?: string | null
 }
-type SkillBasedRoutingAttributeValuesError = {
-  error?: { message?: string | undefined; title?: string | undefined } | undefined
-}
+type SkillBasedRoutingAttributeValuesError = { error?: { message?: string; title?: string } }
 type BulkSkillBasedRoutingAttributeValueJob = {
   action: string
-  attributes: { attribute_values?: SkillBasedRoutingAttributeValueObject[] | undefined }
+  attributes: { attribute_values?: SkillBasedRoutingAttributeValueObject[] }
   items: number[]
 }
-type BulkSkillBasedRoutingAttributeValuesRequest = {
-  job?: BulkSkillBasedRoutingAttributeValueJob | undefined
-}
+type BulkSkillBasedRoutingAttributeValuesRequest = { job?: BulkSkillBasedRoutingAttributeValueJob }
 type SkillBasedRoutingAttributeObject = {
-  created_at?: string | undefined
-  id?: string | undefined
+  created_at?: string
+  id?: string
   name: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
 type SkillBasedRoutingAttributesResponse = {
-  attributes?: SkillBasedRoutingAttributeObject[] | undefined
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  attributes?: SkillBasedRoutingAttributeObject[]
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
 }
-type SkillBasedRoutingAttributeResponse = {
-  attribute?: SkillBasedRoutingAttributeObject | undefined
-}
+type SkillBasedRoutingAttributeResponse = { attribute?: SkillBasedRoutingAttributeObject }
 type SkillBasedRoutingAttributeValueResponse = {
-  attribute_value?: SkillBasedRoutingAttributeValueObject | undefined
+  attribute_value?: SkillBasedRoutingAttributeValueObject
 }
 type SkillBasedRoutingAttributeDefinitions = {
-  definitions?:
-    | {
-        conditions_all?: { subject?: string | undefined; title?: string | undefined }[] | undefined
-        conditions_any?: { subject?: string | undefined; title?: string | undefined }[] | undefined
-      }
-    | undefined
+  definitions?: {
+    conditions_all?: { subject?: string; title?: string }[]
+    conditions_any?: { subject?: string; title?: string }[]
+  }
 }
-type SkillBasedRoutingTicketFulfilledResponse = { fulfilled_ticket_ids?: bigint[] | undefined }
-type SkillBasedRoutingAttributeValueIdsRequest = {
-  attribute_value_ids?: (string[] | null) | undefined
-}
+type SkillBasedRoutingTicketFulfilledResponse = { fulfilled_ticket_ids?: bigint[] }
+type SkillBasedRoutingAttributeValueIdsRequest = { attribute_value_ids?: string[] | null }
 type SatisfactionRatingObject = {
   assignee_id: bigint
-  comment?: string | undefined
-  created_at?: string | undefined
+  comment?: string
+  created_at?: string
   group_id: bigint
-  id?: bigint | undefined
-  reason?: string | undefined
-  reason_code?: number | undefined
-  reason_id?: bigint | undefined
+  id?: bigint
+  reason?: string
+  reason_code?: number
+  reason_id?: bigint
   requester_id: bigint
   score: string
   ticket_id: bigint
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
-type SatisfactionRatingsResponse = { satisfaction_ratings?: SatisfactionRatingObject[] | undefined }
-type SatisfactionRatingResponse = { satisfaction_rating?: SatisfactionRatingObject | undefined }
-type SatisfactionRatingsCountResponse = {
-  count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-}
+type SatisfactionRatingsResponse = { satisfaction_ratings?: SatisfactionRatingObject[] }
+type SatisfactionRatingResponse = { satisfaction_rating?: SatisfactionRatingObject }
+type SatisfactionRatingsCountResponse = { count?: { refreshed_at?: string; value?: number } }
 type SatisfactionReasonObject = {
-  created_at?: string | undefined
-  deleted_at?: string | undefined
-  id?: bigint | undefined
-  raw_value?: string | undefined
-  reason_code?: number | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  created_at?: string
+  deleted_at?: string
+  id?: bigint
+  raw_value?: string
+  reason_code?: number
+  updated_at?: string
+  url?: string
   value: string
 }
-type SatisfactionReasonsResponse = { satisfaction_reasons?: SatisfactionReasonObject[] | undefined }
-type SatisfactionReasonResponse = { satisfaction_reason?: SatisfactionReasonObject | undefined }
+type SatisfactionReasonsResponse = { satisfaction_reasons?: SatisfactionReasonObject[] }
+type SatisfactionReasonResponse = { satisfaction_reason?: SatisfactionReasonObject }
 type SavedSearchObject = {
   created_at: string
-  filters?: string | undefined
+  filters?: string
   id: string
   name: string
   query: string
   type: 'ticket' | 'user' | 'organization' | 'side_conversation' | 'article'
-  updated_at?: string | undefined
+  updated_at?: string
 }
-type SavedSearchesResponse = { saved_searches?: SavedSearchObject[] | undefined }
+type SavedSearchesResponse = { saved_searches?: SavedSearchObject[] }
 type SavedSearchInput = {
-  filters?: string | undefined
+  filters?: string
   name: string
   query: string
   type: 'ticket' | 'user' | 'organization' | 'side_conversation' | 'article'
 }
-type SavedSearchResponse = { saved_search?: SavedSearchObject | undefined }
-type SavedSearchError = { description?: string | undefined; error?: string | undefined }
+type SavedSearchResponse = { saved_search?: SavedSearchObject }
+type SavedSearchError = { description?: string; error?: string }
 type SavedSearchValidationError = {
-  description?: string | undefined
-  details?:
-    | { [x: string]: { description?: string | undefined; error?: string | undefined }[] }
-    | undefined
-  error?: string | undefined
+  description?: string
+  details?: { [key: string]: { description?: string; error?: string }[] }
+  error?: string
 }
 type SearchResultObject = {
-  created_at?: string | undefined
-  default?: boolean | undefined
-  deleted?: boolean | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  name?: string | undefined
-  result_type?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  created_at?: string
+  default?: boolean
+  deleted?: boolean
+  description?: string
+  id?: bigint
+  name?: string
+  result_type?: string
+  updated_at?: string
+  url?: string
 }
 type SearchResponse = {
-  count?: number | undefined
-  facets?: (string | null) | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  results?: SearchResultObject[] | undefined
+  count?: number
+  facets?: string | null
+  next_page?: string | null
+  previous_page?: string | null
+  results?: SearchResultObject[]
 }
-type SearchCountResponse = { count?: number | undefined }
+type SearchCountResponse = { count?: number }
 type SearchExportResponse = {
-  facets?: (string | null) | undefined
-  links?: { next?: (string | null) | undefined; prev?: (string | null) | undefined } | undefined
-  meta?:
-    | {
-        after_cursor?: (string | null) | undefined
-        before_cursor?: (string | null) | undefined
-        has_more?: boolean | undefined
-      }
-    | undefined
-  results?: SearchResultObject[] | undefined
+  facets?: string | null
+  links?: { next?: string | null; prev?: string | null }
+  meta?: { after_cursor?: string | null; before_cursor?: string | null; has_more?: boolean }
+  results?: SearchResultObject[]
+}
+type RoleAuthenticationObject = {
+  enforce_sso?: boolean
+  google_login?: boolean
+  office_365_login?: boolean
+  primary_external_auth?: string | null
+  remote_login?: boolean
+  security_policy_id?: bigint
+  security_policy_name?: 'low' | 'medium' | 'high' | 'recommended' | 'custom'
+  sso_auto_redirect?: boolean
+  two_factor_enforce?: boolean
+  zendesk_login?: boolean
 }
 type SecuritySettingsObject = {
-  admins_can_set_user_passwords?: boolean | undefined
-  agent_session_timeout?: number | undefined
-  assumable?: boolean | undefined
-  assumable_account_type?: boolean | undefined
-  assumption_duration?: 'off' | 'day' | 'week' | 'month' | 'year' | 'always' | undefined
-  assumption_expiration?: (string | null) | undefined
-  authentication?:
-    | {
-        agent?:
-          | {
-              enforce_sso?: boolean | undefined
-              google_login?: boolean | undefined
-              office_365_login?: boolean | undefined
-              primary_external_auth?: (string | null) | undefined
-              remote_login?: boolean | undefined
-              security_policy_id?: bigint | undefined
-              security_policy_name?:
-                | 'low'
-                | 'medium'
-                | 'high'
-                | 'recommended'
-                | 'custom'
-                | undefined
-              sso_auto_redirect?: boolean | undefined
-              two_factor_enforce?: boolean | undefined
-              zendesk_login?: boolean | undefined
-              office_365_allowed_tids?: string | undefined
-              office_365_enforce_tid?: boolean | undefined
-              password?:
-                | {
-                    disallow_local_part_from_email?: boolean | undefined
-                    failed_attempts_allowed?: number | undefined
-                    is_available?: boolean | undefined
-                    max_sequence?: (number | null) | undefined
-                    password_complexity?: number | undefined
-                    password_duration?: (number | null) | undefined
-                    password_history_length?: (number | null) | undefined
-                    password_in_mixed_case?: boolean | undefined
-                    password_length?: number | undefined
-                  }
-                | undefined
-              remote_bypass?: number | undefined
-            }
-          | undefined
-        end_user?:
-          | {
-              enforce_sso?: boolean | undefined
-              google_login?: boolean | undefined
-              office_365_login?: boolean | undefined
-              primary_external_auth?: (string | null) | undefined
-              remote_login?: boolean | undefined
-              security_policy_id?: bigint | undefined
-              security_policy_name?:
-                | 'low'
-                | 'medium'
-                | 'high'
-                | 'recommended'
-                | 'custom'
-                | undefined
-              sso_auto_redirect?: boolean | undefined
-              two_factor_enforce?: boolean | undefined
-              zendesk_login?: boolean | undefined
-              facebook_login?: boolean | undefined
-            }
-          | undefined
+  admins_can_set_user_passwords?: boolean
+  agent_session_timeout?: number
+  assumable?: boolean
+  assumable_account_type?: boolean
+  assumption_duration?: 'off' | 'day' | 'week' | 'month' | 'year' | 'always'
+  assumption_expiration?: string | null
+  authentication?: {
+    agent?: RoleAuthenticationObject & {
+      office_365_allowed_tids?: string
+      office_365_enforce_tid?: boolean
+      password?: {
+        disallow_local_part_from_email?: boolean
+        failed_attempts_allowed?: number
+        is_available?: boolean
+        max_sequence?: number | null
+        password_complexity?: number
+        password_duration?: number | null
+        password_history_length?: number | null
+        password_in_mixed_case?: boolean
+        password_length?: number
       }
-    | undefined
-  csp_blocking_enabled?: boolean | undefined
-  email_agent_when_sensitive_fields_changed?: boolean | undefined
-  end_user_session_timeout?: number | undefined
-  ip?:
-    | {
-        enable_agent_ip_restrictions?: boolean | undefined
-        ip_ranges?: string | undefined
-        ip_restriction_enabled?: boolean | undefined
-      }
-    | undefined
-  maximum_session_duration?: number | undefined
-  maximum_session_duration_enabled?: boolean | undefined
-  mobile_app_access?: boolean | undefined
-  mobile_app_session_timeout?: number | undefined
-  two_factor_last_update?: string | undefined
+      remote_bypass?: number
+    }
+    end_user?: RoleAuthenticationObject & { facebook_login?: boolean }
+  }
+  csp_blocking_enabled?: boolean
+  email_agent_when_sensitive_fields_changed?: boolean
+  end_user_session_timeout?: number
+  ip?: {
+    enable_agent_ip_restrictions?: boolean
+    ip_ranges?: string
+    ip_restriction_enabled?: boolean
+  }
+  maximum_session_duration?: number
+  maximum_session_duration_enabled?: boolean
+  mobile_app_access?: boolean
+  mobile_app_session_timeout?: number
+  two_factor_last_update?: string
 }
-type SecuritySettingsResponse = { security_settings?: SecuritySettingsObject | undefined }
+type SecuritySettingsResponse = { security_settings?: SecuritySettingsObject }
 type SessionObject = {
-  authenticated_at?: (string | null) | undefined
+  authenticated_at?: string | null
   id: bigint
-  last_seen_at?: (string | null) | undefined
-  url?: (string | null) | undefined
-  user_id?: (bigint | null) | undefined
+  last_seen_at?: string | null
+  url?: string | null
+  user_id?: bigint | null
 }
-type SessionsResponse = { sessions?: SessionObject[] | undefined }
+type SessionsResponse = { sessions?: SessionObject[] }
 type SharingAgreementObject = {
-  created_at?: string | undefined
-  id?: bigint | undefined
-  name?: string | undefined
-  partner_name?: (string | null) | undefined
-  remote_subdomain?: string | undefined
-  status?: string | undefined
-  type?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  created_at?: string
+  id?: bigint
+  name?: string
+  partner_name?: string | null
+  remote_subdomain?: string
+  status?: string
+  type?: string
+  updated_at?: string
+  url?: string
 }
-type SharingAgreementsResponse = { sharing_agreements?: SharingAgreementObject[] | undefined }
+type SharingAgreementsResponse = { sharing_agreements?: SharingAgreementObject[] }
 type SharingAgreementCreateInput = {
-  allows_public_comments?: boolean | undefined
+  allows_public_comments?: boolean
   remote_subdomain: string
-  sync_custom_fields?: boolean | undefined
-  sync_tags?: boolean | undefined
+  sync_custom_fields?: boolean
+  sync_tags?: boolean
 }
 type SharingAgreementCreateRequest = { sharing_agreement: SharingAgreementCreateInput }
-type SharingAgreementResponse = { sharing_agreement?: SharingAgreementObject | undefined }
+type SharingAgreementResponse = { sharing_agreement?: SharingAgreementObject }
 type SharingAgreementUpdateInput = {
   status?:
     | 'pending'
@@ -4677,617 +3770,460 @@ type SharingAgreementUpdateInput = {
     | 'configuration_error'
     | ''
     | null
-    | undefined
 }
 type SharingAgreementUpdateRequest = { sharing_agreement: SharingAgreementUpdateInput }
 type TicketSkipObject = {
-  created_at?: string | undefined
-  id?: bigint | undefined
-  reason?: string | undefined
-  ticket?:
-    | {
-        additional_collaborators?: CollaboratorObject[] | undefined
-        allow_attachments?: boolean | undefined
-        allow_channelback?: boolean | undefined
-        assignee_email?: string | undefined
-        assignee_id?: (bigint | null) | undefined
-        attribute_value_ids?: bigint[] | undefined
-        brand_id?: bigint | string | ({ [x: string]: unknown } | null) | undefined
-        collaborator_ids?: bigint[] | undefined
-        collaborators?: CollaboratorObject[] | undefined
-        comment?: TicketCommentObject | undefined
-        created_at?: string | undefined
-        custom_fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        custom_status_id?: (bigint | null) | undefined
-        description?: string | undefined
-        due_at?: (string | null) | undefined
-        email_cc_ids?: bigint[] | undefined
-        email_ccs?: (EmailCCObject[] | null) | undefined
-        encoded_id?: string | undefined
-        external_id?: (string | null) | undefined
-        fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        follower_ids?: bigint[] | undefined
-        followers?: FollowerObject[] | undefined
-        followup_ids?: bigint[] | undefined
-        forum_topic_id?: bigint | undefined
-        from_messaging_channel?: boolean | undefined
-        generated_timestamp?: number | undefined
-        group_id?: (bigint | null) | undefined
-        has_incidents?: boolean | undefined
-        id?: bigint | undefined
-        is_public?: boolean | undefined
-        macro_id?: bigint | undefined
-        macro_ids?: (bigint | string)[] | undefined
-        metadata?: { [x: string]: unknown } | undefined
-        organization_id?: (bigint | null) | undefined
-        origin_zrn?: string | undefined
-        priority?: 'urgent' | 'high' | 'normal' | 'low' | undefined
-        problem_id?: (bigint | null) | undefined
-        raw_subject?: string | undefined
-        recipient?:
-          | string
-          | string[]
-          | { email?: string | undefined; name?: string | undefined }
-          | undefined
-        requester?:
-          | string
-          | number
-          | {
-              email?: string | undefined
-              locale?: string | undefined
-              locale_id?: bigint | undefined
-              name?: string | undefined
-              organization_id?: bigint | undefined
-              role?: string | undefined
-              verified?: boolean | undefined
-            }
-          | undefined
-        requester_id?: (bigint | null) | undefined
-        safe_update?: boolean | undefined
-        satisfaction_probability?: number | undefined
-        satisfaction_rating?: { [x: string]: unknown } | undefined
-        sharing_agreement_ids?: bigint[] | undefined
-        sharing_agreements?: SharingAgreementInput | SharingAgreementInput[] | undefined
-        status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed' | undefined
-        subject?: (string | null) | undefined
-        submitter_id?: (bigint | null) | undefined
-        support_type?: 'agent' | 'ai_agent' | undefined
-        suspended_ticket_id?: bigint | undefined
-        suspension_type_id?: bigint | undefined
-        system_metadata?:
-          | { client?: string | undefined; ip_address?: string | undefined }
-          | undefined
-        tags?: string[] | string | undefined
-        tde_workspace?:
-          | {
-              previous_workspace?:
-                | { id?: bigint | undefined; title?: string | undefined }
-                | undefined
-              type?: 'ADD' | 'CHANGE' | 'DELETE' | undefined
-              workspace?: { id?: bigint | undefined; title?: string | undefined } | undefined
-            }
-          | undefined
-        ticket_form_id?: (bigint | null) | undefined
-        tpe_voice_comment?:
-          | {
-              agent_id?: (bigint | null) | undefined
-              answering_machine_detection_status?: (string | null) | undefined
-              app_id?: bigint | undefined
-              app_name?: (string | null) | undefined
-              author_id?: bigint | undefined
-              call_connected_at?: (string | null) | undefined
-              call_disposition?: (string | null) | undefined
-              call_ended_at?: (string | null) | undefined
-              call_id?: bigint | undefined
-              call_recording_consent?: (string | null) | undefined
-              call_recording_consent_action?: (string | null) | undefined
-              call_recording_consent_keypress?: (string | null) | undefined
-              call_started_at?: string | undefined
-              call_type?: (string | null) | undefined
-              callback_number?: (string | null) | undefined
-              callback_requested_at?: (string | null) | undefined
-              completion_status?: (string | null) | undefined
-              connection_attempts?: (number | null) | undefined
-              consultation_time?: (number | null) | undefined
-              direction?: string | undefined
-              disconnection_reason?: (string | null) | undefined
-              dnis?: (string | null) | undefined
-              duration?: (number | null) | undefined
-              end_user_id?: (bigint | null) | undefined
-              end_user_location?: (string | null) | undefined
-              exceeded_queue_time?: (boolean | null) | undefined
-              extension?: (string | null) | undefined
-              external_id?: string | undefined
-              from_line?: string | undefined
-              from_line_nickname?: (string | null) | undefined
-              hold_time?: (number | null) | undefined
-              intent?: (string | null) | undefined
-              ivr_destination_group_name?: (string | null) | undefined
-              ivr_time_spent?: (number | null) | undefined
-              language?: (string | null) | undefined
-              line_type?: string | undefined
-              longest_hold_time?: (number | null) | undefined
-              number_of_holds?: (number | null) | undefined
-              outside_business_hours?: (boolean | null) | undefined
-              overflowed_to?: (string | null) | undefined
-              phone_name?: (string | null) | undefined
-              public?: boolean | undefined
-              quality_score?: (number | null) | undefined
-              queue_name?: (string | null) | undefined
-              queue_time?: (number | null) | undefined
-              recorded?: boolean | undefined
-              recording_time?: (number | null) | undefined
-              recording_type?: string | undefined
-              recording_url?: (string | null) | undefined
-              sentiment_agent?: (string | null) | undefined
-              sentiment_call?: (string | null) | undefined
-              sentiment_customer?: (string | null) | undefined
-              sentiment_trend?: (string | null) | undefined
-              short_summary?: (string | null) | undefined
-              summary?: (string | null) | undefined
-              talk_time?: (number | null) | undefined
-              time_to_answer?: (number | null) | undefined
-              title?: string | undefined
-              to_line?: string | undefined
-              to_line_nickname?: (string | null) | undefined
-              transcript?: (string | null) | undefined
-              via_id?: bigint | undefined
-              video_recording_url?: (string | null) | undefined
-              voicemail?: (boolean | null) | undefined
-              voicemail_requested_at?: (string | null) | undefined
-              wait_time?: (number | null) | undefined
-            }
-          | undefined
-        type?: 'problem' | 'incident' | 'question' | 'task' | undefined
-        updated_at?: string | undefined
-        updated_stamp?: string | undefined
-        url?: string | undefined
-        via?: ViaObject | undefined
-        via_followup_source_id?: bigint | undefined
-        via_id?: bigint | undefined
-        voice_comment?:
-          | {
-              answered_by_id?: (bigint | null) | undefined
-              call_duration?: number | undefined
-              from?: string | undefined
-              location?: (string | null) | undefined
-              recording_url?: (string | null) | undefined
-              to?: string | undefined
-              transcription_text?: (string | null) | undefined
-            }
-          | undefined
-      }
-    | undefined
-  ticket_id?: bigint | undefined
-  updated_at?: string | undefined
-  user_id?: bigint | undefined
+  created_at?: string
+  id?: bigint
+  reason?: string
+  ticket?: TicketObject
+  ticket_id?: bigint
+  updated_at?: string
+  user_id?: bigint
 }
-type TicketSkipsResponse = { skips?: TicketSkipObject[] | undefined }
-type TicketSkipCreateInput = { skip: { reason?: string | undefined; ticket_id: bigint } }
-type TicketSkipCreation = { skip?: TicketSkipObject | undefined }
+type TicketSkipsResponse = { skips?: TicketSkipObject[] }
+type TicketSkipCreateInput = { skip: { reason?: string; ticket_id: bigint } }
+type TicketSkipCreation = { skip?: TicketSkipObject }
 type SLAPolicyFilterConditionObject = {
-  field?: string | undefined
-  operator?: string | undefined
-  value?: string | (string | number)[] | undefined
+  field?: string
+  operator?: string
+  value?: string | (string | number)[]
 }
 type SLAPolicyFilterObject = {
-  all?: SLAPolicyFilterConditionObject[] | undefined
-  any?: SLAPolicyFilterConditionObject[] | undefined
+  all?: SLAPolicyFilterConditionObject[]
+  any?: SLAPolicyFilterConditionObject[]
 }
 type SLAPolicyMetricObject = {
-  business_hours?: boolean | undefined
-  metric?: string | undefined
-  priority?: string | undefined
-  target?: number | undefined
+  business_hours?: boolean
+  metric?: string
+  priority?: string
+  target?: number
 }
 type SLAPolicyObject = {
-  created_at?: string | undefined
-  description?: string | undefined
+  created_at?: string
+  description?: string
   filter: SLAPolicyFilterObject
-  id?: bigint | undefined
-  policy_metrics?: SLAPolicyMetricObject[] | undefined
-  position?: number | undefined
+  id?: bigint
+  policy_metrics?: SLAPolicyMetricObject[]
+  position?: number
   title: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
 type SLAPoliciesResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  sla_policies?: SLAPolicyObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  sla_policies?: SLAPolicyObject[]
 }
 type SLAPolicyFilterConditionInput = {
-  field?: string | undefined
-  operator?: string | undefined
-  value?: (string | null) | number | (string | number)[] | undefined
+  field?: string
+  operator?: string
+  value?: (string | null) | number | (string | number)[]
 }
 type SLAPolicyFilterInput = {
-  all?: (SLAPolicyFilterConditionInput[] | null) | undefined
-  any?: (SLAPolicyFilterConditionInput[] | null) | undefined
+  all?: SLAPolicyFilterConditionInput[] | null
+  any?: SLAPolicyFilterConditionInput[] | null
 }
 type SLAPolicyMetricSettingsInput = {
-  first_reply_time?:
-    | {
-        activate_on_agent_created_ticket_for_self?: boolean | undefined
-        activate_on_agent_ticket_created_for_end_user_with_internal_note?: boolean | undefined
-        activate_on_light_agent_on_email_forward_ticket_from_end_user?: boolean | undefined
-        activate_on_ticket_created_for_end_user?: boolean | undefined
-        fulfill_on_agent_internal_note?: boolean | undefined
-      }
-    | undefined
-  next_reply_time?:
-    | {
-        activate_on_agent_requested_ticket_with_public_comment_or_internal_note?:
-          | boolean
-          | undefined
-        activate_on_end_user_added_internal_note?: boolean | undefined
-        activate_on_light_agent_internal_note?: boolean | undefined
-        fulfill_on_non_requesting_agent_internal_note_after_activation?: boolean | undefined
-      }
-    | undefined
-  periodic_update_time?: { activate_on_agent_internal_note?: boolean | undefined } | undefined
+  first_reply_time?: {
+    activate_on_agent_created_ticket_for_self?: boolean
+    activate_on_agent_ticket_created_for_end_user_with_internal_note?: boolean
+    activate_on_light_agent_on_email_forward_ticket_from_end_user?: boolean
+    activate_on_ticket_created_for_end_user?: boolean
+    fulfill_on_agent_internal_note?: boolean
+  }
+  next_reply_time?: {
+    activate_on_agent_requested_ticket_with_public_comment_or_internal_note?: boolean
+    activate_on_end_user_added_internal_note?: boolean
+    activate_on_light_agent_internal_note?: boolean
+    fulfill_on_non_requesting_agent_internal_note_after_activation?: boolean
+  }
+  periodic_update_time?: { activate_on_agent_internal_note?: boolean }
 }
 type SLAPolicyMetricInput = {
-  business_hours?: boolean | undefined
-  metric?: string | undefined
-  priority?: string | undefined
-  target?: number | undefined
-  target_in_seconds?: number | undefined
+  business_hours?: boolean
+  metric?: string
+  priority?: string
+  target?: number
+  target_in_seconds?: number
 }
 type SLAPolicyTriggerInput = {
-  actions?: { [x: string]: unknown }[] | undefined
-  active?: boolean | undefined
+  actions?: { [key: string]: unknown }[]
+  active?: boolean
   conditions: string
-  description?: string | undefined
+  description?: string
 }
 type SLAPolicyInput = {
-  description?: (string | null) | undefined
+  description?: string | null
   filter: SLAPolicyFilterInput
-  metric_settings?: SLAPolicyMetricSettingsInput | ({ [x: string]: unknown } | null) | undefined
-  policy_metrics?: (SLAPolicyMetricInput[] | null) | undefined
-  policy_triggers?: (SLAPolicyTriggerInput[] | null) | undefined
-  position?: (number | null) | undefined
+  metric_settings?: SLAPolicyMetricSettingsInput | ({ [key: string]: unknown } | null)
+  policy_metrics?: SLAPolicyMetricInput[] | null
+  policy_triggers?: SLAPolicyTriggerInput[] | null
+  position?: number | null
   title: string
 }
 type SLAPolicyRequest = { sla_policy: SLAPolicyInput }
-type SLAPolicyResponse = { sla_policy?: SLAPolicyObject | undefined }
+type SLAPolicyResponse = { sla_policy?: SLAPolicyObject }
 type SLAPolicyUpdateInput = {
-  description?: (string | null) | undefined
-  filter?: SLAPolicyFilterInput | ({ [x: string]: unknown } | null) | undefined
-  metric_settings?: SLAPolicyMetricSettingsInput | ({ [x: string]: unknown } | null) | undefined
-  policy_metrics?: (SLAPolicyMetricInput[] | null) | undefined
-  policy_triggers?: (SLAPolicyTriggerInput[] | null) | undefined
-  position?: (number | null) | undefined
-  title?: (string | null) | undefined
+  description?: string | null
+  filter?: SLAPolicyFilterInput | ({ [key: string]: unknown } | null)
+  metric_settings?: SLAPolicyMetricSettingsInput | ({ [key: string]: unknown } | null)
+  policy_metrics?: SLAPolicyMetricInput[] | null
+  policy_triggers?: SLAPolicyTriggerInput[] | null
+  position?: number | null
+  title?: string | null
 }
 type SLAPolicyUpdateRequest = { sla_policy: SLAPolicyUpdateInput }
 type SLAPolicyFilterDefinitionResponse = {
-  definitions?:
-    | {
-        all?:
-          | {
-              group?: string | undefined
-              operators?: { title?: string | undefined; value?: string | undefined }[] | undefined
-              output_key?: (string | null) | undefined
-              target?: (string | null) | undefined
-              title?: string | undefined
-              title_for_field?: string | undefined
-              value?: string | undefined
-              values?:
-                | {
-                    list?:
-                      | { title?: string | undefined; value?: (string | null) | undefined }[]
-                      | undefined
-                    type?: string | undefined
-                  }
-                | undefined
-            }[]
-          | undefined
-        any?:
-          | {
-              group?: string | undefined
-              operators?: { title?: string | undefined; value?: string | undefined }[] | undefined
-              output_key?: (string | null) | undefined
-              target?: (string | null) | undefined
-              title?: string | undefined
-              title_for_field?: string | undefined
-              value?: string | undefined
-              values?:
-                | {
-                    list?:
-                      | { title?: string | undefined; value?: (string | null) | undefined }[]
-                      | undefined
-                    type?: string | undefined
-                  }
-                | undefined
-            }[]
-          | undefined
-      }
-    | undefined
+  definitions?: {
+    all?: {
+      group?: string
+      operators?: { title?: string; value?: string }[]
+      output_key?: string | null
+      target?: string | null
+      title?: string
+      title_for_field?: string
+      value?: string
+      values?: { list?: { title?: string; value?: string | null }[]; type?: string }
+    }[]
+    any?: {
+      group?: string
+      operators?: { title?: string; value?: string }[]
+      output_key?: string | null
+      target?: string | null
+      title?: string
+      title_for_field?: string
+      value?: string
+      values?: { list?: { title?: string; value?: string | null }[]; type?: string }
+    }[]
+  }
 }
-type SLAPoliciesReorderRequest = { sla_policy_ids?: (bigint[] | null) | undefined }
+type SLAPoliciesReorderRequest = { sla_policy_ids?: bigint[] | null }
+type AuthorObject = { email?: string; id?: bigint; name?: string }
 type SuspendedTicketObject = {
-  attachments?: (AttachmentObject[] | null) | undefined
-  author?:
-    | { email?: string | undefined; id?: bigint | undefined; name?: string | undefined }
-    | undefined
-  brand_id?: bigint | undefined
-  cause?: string | undefined
-  cause_id?: bigint | undefined
-  content?: string | undefined
-  content_html?: string | undefined
-  created_at?: string | undefined
-  error_messages?: ({ [x: string]: unknown }[] | null) | undefined
-  id?: bigint | undefined
-  message_id?: string | undefined
-  recipient?: string | undefined
-  subject?: string | undefined
-  ticket_id?: bigint | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
-  via?: ViaObject | undefined
+  attachments?: AttachmentObject[] | null
+  author?: AuthorObject
+  brand_id?: bigint
+  cause?: string
+  cause_id?: bigint
+  content?: string
+  content_html?: string
+  created_at?: string
+  error_messages?: { [key: string]: unknown }[] | null
+  id?: bigint
+  message_id?: string
+  recipient?: string
+  subject?: string
+  ticket_id?: bigint
+  updated_at?: string
+  url?: string
+  via?: ViaObject
 }
-type SuspendedTicketsResponse = { suspended_tickets?: SuspendedTicketObject[] | undefined }
-type SuspendedTicketResponse = { suspended_ticket?: SuspendedTicketObject | undefined }
-type RecoverSuspendedTicketResponse = { ticket?: TicketObject | undefined }
+type SuspendedTicketsResponse = { suspended_tickets?: SuspendedTicketObject[] }
+type SuspendedTicketResponse = { suspended_ticket?: SuspendedTicketObject }
+type RecoverSuspendedTicketResponse = { ticket?: TicketObject }
 type SuspendedTicketsAttachmentsResponse = {
-  upload?: { attachments?: AttachmentObject[] | undefined; token?: string | undefined } | undefined
+  upload?: { attachments?: AttachmentObject[]; token?: string }
 }
-type SuspendedTicketsExportResponse = {
-  export?: { status?: string | undefined; view_id?: string | undefined } | undefined
-}
-type RecoverSuspendedTicketsResponse = { tickets?: TicketObject[] | undefined }
-type TagListTagObject = { count?: number | undefined; name?: string | undefined }
+type SuspendedTicketsExportResponse = { export?: { status?: string; view_id?: string } }
+type RecoverSuspendedTicketsResponse = { tickets?: TicketObject[] }
+type TagListTagObject = { count?: number; name?: string }
 type TagsResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  tags?: TagListTagObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  tags?: TagListTagObject[]
 }
-type TagCountObject = { refreshed_at?: string | undefined; value?: number | undefined }
-type TagCountResponse = { count?: TagCountObject | undefined }
+type TagCountObject = { refreshed_at?: string; value?: number }
+type TagCountResponse = { count?: TagCountObject }
 type TargetFailureObject = {
-  consecutive_failure_count?: number | undefined
-  created_at?: string | undefined
-  id?: bigint | undefined
-  raw_request?: string | undefined
-  raw_response?: string | undefined
-  status_code?: number | undefined
-  target_name?: string | undefined
-  url?: string | undefined
+  consecutive_failure_count?: number
+  created_at?: string
+  id?: bigint
+  raw_request?: string
+  raw_response?: string
+  status_code?: number
+  target_name?: string
+  url?: string
 }
-type TargetFailuresResponse = { target_failures?: TargetFailureObject[] | undefined }
-type TargetFailureResponse = { target_failure?: TargetFailureObject | undefined }
-type TargetObject = {
-  active?: boolean | undefined
-  created_at?: string | undefined
-  id?: bigint | undefined
+type TargetFailuresResponse = { target_failures?: TargetFailureObject[] }
+type TargetFailureResponse = { target_failure?: TargetFailureObject }
+type TargetCommonFields = {
+  active?: boolean
+  created_at?: string
+  id?: bigint
   title: string
   type: string
 }
-type TargetsResponse = { targets?: TargetObject[] | undefined }
-type TargetResponse = { target?: TargetObject | undefined }
+type TargetBasecamp = {
+  message_id?: string
+  password?: string
+  project_id: string
+  resource: string
+  target_url: string
+  todo_list_id?: string
+  token: string
+  username?: string
+}
+type TargetCampfire = {
+  preserve_format?: boolean
+  room: string
+  ssl?: boolean
+  subdomain: string
+  token: string
+}
+type TargetClickatell = {
+  api_id: string
+  attribute?: string
+  from?: string
+  method?: string
+  password: string
+  target_url?: string
+  to: string
+  us_small_business_account?: string
+  username: string
+}
+type TargetEmail = { email: string; subject: string }
+type TargetFlowdock = { api_token: string }
+type TargetGetSatisfaction = {
+  account_name: string
+  email: string
+  password: string
+  target_url?: string
+}
+type TargetJira = { password: string; target_url: string; username: string }
+type TargetPivotal = {
+  owner_by?: string
+  project_id: string
+  requested_by?: string
+  story_labels?: string
+  story_title: string
+  story_type: string
+  token: string
+}
+type TargetTwitter = { secret?: string; token?: string }
+type TargetURL = {
+  attribute: string
+  method?: string
+  password?: string
+  target_url: string
+  username?: string
+}
+type TargetHTTP = {
+  content_type: string
+  method: string
+  password?: string
+  target_url: string
+  username?: string
+}
+type TargetYammer = { group_id?: string; token?: string }
+type TargetObject = TargetCommonFields &
+  (
+    | TargetBasecamp
+    | TargetCampfire
+    | TargetClickatell
+    | TargetEmail
+    | TargetFlowdock
+    | TargetGetSatisfaction
+    | TargetJira
+    | TargetPivotal
+    | TargetTwitter
+    | TargetURL
+    | TargetHTTP
+    | TargetYammer
+  )
+type TargetsResponse = { targets?: TargetObject[] }
+type TargetResponse = { target?: TargetObject }
 type TaskObject = {
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
+  created_at?: string
+  description?: string
+  id?: string
   name: string
-  position?: number | undefined
-  required?: boolean | undefined
-  updated_at?: string | undefined
+  position?: number
+  required?: boolean
+  updated_at?: string
 }
 type TaskListTemplateObject = {
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  is_active?: boolean | undefined
-  is_required?: boolean | undefined
+  created_at?: string
+  description?: string
+  id?: string
+  is_active?: boolean
+  is_required?: boolean
   name: string
-  task_count?: number | undefined
-  tasks?: TaskObject[] | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  task_count?: number
+  tasks?: TaskObject[]
+  updated_at?: string
+  url?: string
 }
 type TaskListTemplatesResponse = {
-  links?: { next: string | null; prev: string | null } | undefined
-  meta?:
-    | { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
-    | undefined
-  task_list_templates?: TaskListTemplateObject[] | undefined
+  links?: { next: string | null; prev: string | null }
+  meta?: { after_cursor: string | null; before_cursor: string | null; has_more: boolean }
+  task_list_templates?: TaskListTemplateObject[]
 }
-type TaskListTemplateCreateRequest = { task_list_template?: TaskListTemplateObject | undefined }
-type TaskListTemplateResponse = { task_list_template?: TaskListTemplateObject | undefined }
+type TaskListTemplateCreateRequest = { task_list_template?: TaskListTemplateObject }
+type TaskListTemplateResponse = { task_list_template?: TaskListTemplateObject }
 type TaskListTemplateUpdateRequest = {
   task_list_template: {
-    description?: string | undefined
-    is_active?: boolean | undefined
-    is_required?: boolean | undefined
-    name?: string | undefined
-    tasks?:
-      | (
-          | { _destroy: true; id: string }
-          | {
-              description?: string | undefined
-              id: string
-              name?: string | undefined
-              position?: number | undefined
-              required?: boolean | undefined
-            }
-          | {
-              description?: string | undefined
-              name: string
-              position?: number | undefined
-              required?: boolean | undefined
-            }
-        )[]
-      | undefined
+    description?: string
+    is_active?: boolean
+    is_required?: boolean
+    name?: string
+    tasks?: (
+      | { _destroy: true; id: string }
+      | { description?: string; id: string; name?: string; position?: number; required?: boolean }
+      | { description?: string; name: string; position?: number; required?: boolean }
+    )[]
   }
 }
 type TasksByTaskListTemplateIdResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  tasks?: TaskObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  tasks?: TaskObject[]
 }
 type TaskListInstanceObject = {
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  is_completed?: boolean | undefined
-  is_required?: boolean | undefined
-  name?: string | undefined
-  task_count?: number | undefined
-  ticket_id?: string | undefined
-  updated_at?: string | undefined
+  created_at?: string
+  description?: string
+  id?: string
+  is_completed?: boolean
+  is_required?: boolean
+  name?: string
+  task_count?: number
+  ticket_id?: string
+  updated_at?: string
 }
-type TaskListInstanceResponse = { task_list?: TaskListInstanceObject | undefined }
-type TaskListInstanceUpdateRequest = {
-  task_list?: { description?: string | undefined; name?: string | undefined } | undefined
-}
+type TaskListInstanceResponse = { task_list?: TaskListInstanceObject }
+type TaskListInstanceUpdateRequest = { task_list?: { description?: string; name?: string } }
 type TaskItemInstanceObject = {
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  is_completed?: boolean | undefined
-  is_custom?: boolean | undefined
+  created_at?: string
+  description?: string
+  id?: string
+  is_completed?: boolean
+  is_custom?: boolean
   name: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
 type TaskItemInstancesResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  task_items?: TaskItemInstanceObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  task_items?: TaskItemInstanceObject[]
 }
-type TaskItemCreateRequest = {
-  task_item?: { description?: string | undefined; name: string } | undefined
-}
-type TaskItemInstanceResponse = { task_item?: TaskItemInstanceObject | undefined }
+type TaskItemCreateRequest = { task_item?: { description?: string; name: string } }
+type TaskItemInstanceResponse = { task_item?: TaskItemInstanceObject }
 type TaskItemUpdateRequest = {
-  task_item?:
-    | {
-        completed?: boolean | undefined
-        description?: string | undefined
-        name?: string | undefined
-      }
-    | undefined
+  task_item?: { completed?: boolean; description?: string; name?: string }
 }
 type TicketAuditObject = {
-  author_id?: bigint | undefined
-  created_at?: string | undefined
-  events?: { [x: string]: unknown }[] | undefined
-  id?: bigint | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  ticket_id?: bigint | undefined
-  via?: TicketAuditViaObject | undefined
+  author_id?: bigint
+  created_at?: string
+  events?: { [key: string]: unknown }[]
+  id?: bigint
+  metadata?: { [key: string]: unknown }
+  ticket_id?: bigint
+  via?: TicketAuditViaObject
 }
 type TicketAuditsResponse = {
-  after_cursor?: string | undefined
-  after_url?: string | undefined
-  audits?: TicketAuditObject[] | undefined
-  before_cursor?: string | undefined
-  before_url?: string | undefined
+  after_cursor?: string
+  after_url?: string
+  audits?: TicketAuditObject[]
+  before_cursor?: string
+  before_url?: string
 }
 type TicketContentPin = {
-  account_id?: number | undefined
-  content_id?: string | undefined
-  content_type?: string | undefined
-  created_at?: string | undefined
-  id?: string | undefined
-  locale?: (string | null) | undefined
-  ticket_id?: number | undefined
-  url?: string | undefined
+  account_id?: number
+  content_id?: string
+  content_type?: string
+  created_at?: string
+  id?: string
+  locale?: string | null
+  ticket_id?: number
+  url?: string
 }
 type TicketFieldCustomStatusObject = {
-  active?: boolean | undefined
-  agent_label?: string | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  description?: string | undefined
-  end_user_description?: string | undefined
-  end_user_label?: string | undefined
-  id?: bigint | undefined
-  status_category?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  active?: boolean
+  agent_label?: string
+  created_at?: string
+  default?: boolean
+  description?: string
+  end_user_description?: string
+  end_user_label?: string
+  id?: bigint
+  status_category?: 'new' | 'open' | 'pending' | 'hold' | 'solved'
+  updated_at?: string
+  url?: string
 }
-type SystemFieldOptionObject = { name?: string | undefined; value?: string | undefined }
+type SystemFieldOptionObject = { name?: string; value?: string }
 type TicketFieldObject = {
-  active?: boolean | undefined
-  active_forms_count?: number | undefined
-  agent_can_edit?: boolean | undefined
-  agent_description?: string | undefined
-  collapsed_for_agents?: boolean | undefined
-  created_at?: string | undefined
-  creator_app_name?: string | undefined
-  creator_user_id?: bigint | undefined
-  custom_field_options?: CustomFieldOptionObject[] | undefined
-  custom_statuses?: TicketFieldCustomStatusObject[] | undefined
-  description?: string | undefined
-  editable_in_portal?: boolean | undefined
-  id?: bigint | undefined
-  key?: (string | null) | undefined
-  max_selections?: number | undefined
-  position?: number | undefined
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  raw_title_in_portal?: string | undefined
-  regexp_for_validation?: (string | null) | undefined
-  relationship_filter?: { [x: string]: unknown } | undefined
-  relationship_target_publicly_listable?: boolean | undefined
-  relationship_target_type?: string | undefined
-  removable?: boolean | undefined
-  required?: boolean | undefined
-  required_in_portal?: boolean | undefined
-  sub_type_id?: bigint | undefined
-  system_field_options?: SystemFieldOptionObject[] | undefined
-  tag?: (string | null) | undefined
+  active?: boolean
+  active_forms_count?: number
+  agent_can_edit?: boolean
+  agent_description?: string
+  collapsed_for_agents?: boolean
+  created_at?: string
+  creator_app_name?: string
+  creator_user_id?: bigint
+  custom_field_options?: CustomFieldOptionObject[]
+  custom_statuses?: TicketFieldCustomStatusObject[]
+  description?: string
+  editable_in_portal?: boolean
+  id?: bigint
+  key?: string | null
+  max_selections?: number
+  position?: number
+  raw_description?: string
+  raw_title?: string
+  raw_title_in_portal?: string
+  regexp_for_validation?: string | null
+  relationship_filter?: { [key: string]: unknown }
+  relationship_target_publicly_listable?: boolean
+  relationship_target_type?: string
+  removable?: boolean
+  required?: boolean
+  required_in_portal?: boolean
+  sub_type_id?: bigint
+  system_field_options?: SystemFieldOptionObject[]
+  tag?: string | null
   title: string
-  title_in_portal?: string | undefined
+  title_in_portal?: string
   type: string
-  updated_at?: string | undefined
-  url?: string | undefined
-  visible_in_portal?: boolean | undefined
+  updated_at?: string
+  url?: string
+  visible_in_portal?: boolean
 }
-type TicketFieldsResponse = { ticket_fields?: TicketFieldObject[] | undefined }
+type TicketFieldsResponse = { ticket_fields?: TicketFieldObject[] }
 type TicketFieldOptionInput = {
-  default?: boolean | undefined
-  name?: string | undefined
-  raw_name?: string | undefined
-  value?: string | undefined
+  default?: boolean
+  name?: string
+  raw_name?: string
+  value?: string
 }
-type TicketFieldRelationshipFilterCondition = {
-  field?: string | undefined
-  operator?: string | undefined
-  value?: { [x: string]: unknown } | undefined
-}
+type TicketFieldRelationshipFilterCondition = { field?: string; operator?: string; value?: any }
 type TicketFieldInput = {
-  active?: boolean | undefined
-  agent_description?: string | undefined
-  collapsed_for_agents?: boolean | undefined
-  custom_field_options?: TicketFieldOptionInput[] | undefined
-  description?: string | undefined
-  editable_in_portal?: boolean | undefined
-  position?: number | undefined
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  raw_title_in_portal?: string | undefined
-  regexp_for_validation?: string | undefined
-  relationship_filter?:
-    | {
-        all?: TicketFieldRelationshipFilterCondition[] | undefined
-        any?: TicketFieldRelationshipFilterCondition[] | undefined
-      }
-    | undefined
-  relationship_target_type?: string | undefined
-  required?: boolean | undefined
-  required_in_portal?: boolean | undefined
-  sub_type_id?: number | undefined
-  tag?: string | undefined
+  active?: boolean
+  agent_description?: string
+  collapsed_for_agents?: boolean
+  custom_field_options?: TicketFieldOptionInput[]
+  description?: string
+  editable_in_portal?: boolean
+  position?: number
+  raw_description?: string
+  raw_title?: string
+  raw_title_in_portal?: string
+  regexp_for_validation?: string
+  relationship_filter?: {
+    all?: TicketFieldRelationshipFilterCondition[]
+    any?: TicketFieldRelationshipFilterCondition[]
+  }
+  relationship_target_type?: string
+  required?: boolean
+  required_in_portal?: boolean
+  sub_type_id?: number
+  tag?: string
   title: string
-  title_in_portal?: string | undefined
+  title_in_portal?: string
   type?:
     | 'checkbox'
     | 'partialcreditcard'
@@ -5302,972 +4238,507 @@ type TicketFieldInput = {
     | 'multiselect'
     | 'lookup'
     | 'multi_lookup'
-    | undefined
-  visible_in_portal?: boolean | undefined
+  visible_in_portal?: boolean
 }
 type TicketFieldRequest = { ticket_field: TicketFieldInput }
-type TicketFieldResponse = { ticket_field?: TicketFieldObject | undefined }
+type TicketFieldResponse = { ticket_field?: TicketFieldObject }
 type TicketFieldOptionUpdateInput = {
-  default?: boolean | undefined
-  id?: bigint | string | undefined
-  name?: string | undefined
-  raw_name?: string | undefined
-  value?: string | undefined
+  default?: boolean
+  id?: bigint | string
+  name?: string
+  raw_name?: string
+  value?: string
 }
 type TicketFieldUpdateInput = {
-  active?: boolean | undefined
-  agent_description?: string | undefined
-  collapsed_for_agents?: boolean | undefined
-  custom_field_options?: TicketFieldOptionUpdateInput[] | undefined
-  description?: string | undefined
-  editable_in_portal?: boolean | undefined
-  position?: number | undefined
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  raw_title_in_portal?: string | undefined
-  regexp_for_validation?: string | undefined
-  relationship_filter?:
-    | {
-        all?: TicketFieldRelationshipFilterCondition[] | undefined
-        any?: TicketFieldRelationshipFilterCondition[] | undefined
-      }
-    | undefined
-  required?: boolean | undefined
-  required_in_portal?: boolean | undefined
-  sub_type_id?: number | undefined
-  tag?: string | undefined
-  title?: string | undefined
-  title_in_portal?: string | undefined
-  visible_in_portal?: boolean | undefined
+  active?: boolean
+  agent_description?: string
+  collapsed_for_agents?: boolean
+  custom_field_options?: TicketFieldOptionUpdateInput[]
+  description?: string
+  editable_in_portal?: boolean
+  position?: number
+  raw_description?: string
+  raw_title?: string
+  raw_title_in_portal?: string
+  regexp_for_validation?: string
+  relationship_filter?: {
+    all?: TicketFieldRelationshipFilterCondition[]
+    any?: TicketFieldRelationshipFilterCondition[]
+  }
+  required?: boolean
+  required_in_portal?: boolean
+  sub_type_id?: number
+  tag?: string
+  title?: string
+  title_in_portal?: string
+  visible_in_portal?: boolean
 }
 type TicketFieldUpdateRequest = { ticket_field: TicketFieldUpdateInput }
 type CustomFieldOptionsResponse = {
-  count?: number | undefined
-  custom_field_options?: CustomFieldOptionObject[] | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  count?: number
+  custom_field_options?: CustomFieldOptionObject[]
+  next_page?: string | null
+  previous_page?: string | null
 }
-type CustomFieldOptionResponse = { custom_field_option?: CustomFieldOptionObject | undefined }
-type TicketFieldCountResponse = {
-  count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-}
+type CustomFieldOptionResponse = { custom_field_option?: CustomFieldOptionObject }
+type TicketFieldCountResponse = { count?: { refreshed_at?: string; value?: number } }
 type TicketFieldsShowManyResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
   ticket_fields: TicketFieldObject[]
 }
 type TicketFormObject = {
-  active?: boolean | undefined
-  agent_conditions?: { [x: string]: unknown }[] | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  deleted_at?: string | undefined
-  display_name?: string | undefined
-  end_user_conditions?: { [x: string]: unknown }[] | undefined
-  end_user_visible?: boolean | undefined
-  form_type?: 'standard' | 'service_catalog' | undefined
-  id?: bigint | undefined
-  in_all_brands?: boolean | undefined
+  active?: boolean
+  agent_conditions?: { [key: string]: unknown }[]
+  created_at?: string
+  default?: boolean
+  deleted_at?: string
+  display_name?: string
+  end_user_conditions?: { [key: string]: unknown }[]
+  end_user_visible?: boolean
+  form_type?: 'standard' | 'service_catalog'
+  id?: bigint
+  in_all_brands?: boolean
   name: string
-  position?: number | undefined
-  raw_display_name?: string | undefined
-  raw_name?: string | undefined
-  restricted_brand_ids?: bigint[] | undefined
-  ticket_field_ids?: bigint[] | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  position?: number
+  raw_display_name?: string
+  raw_name?: string
+  restricted_brand_ids?: bigint[]
+  ticket_field_ids?: bigint[]
+  updated_at?: string
+  url?: string
 }
-type TicketFormsResponse = { ticket_forms?: TicketFormObject[] | undefined }
+type TicketFormsResponse = { ticket_forms?: TicketFormObject[] }
 type TicketFormAgentConditionObject = {
   child_fields: {
     id: bigint
-    is_required?: (boolean | null) | undefined
-    required_on_statuses?:
-      | ({
-          custom_statuses?: bigint[] | undefined
-          statuses?: (('new' | 'open' | 'pending' | 'hold' | 'solved')[] | null) | undefined
-          type?: 'ALL_STATUSES' | 'SOME_STATUSES' | 'NO_STATUSES' | null | undefined
-        } | null)
-      | undefined
+    is_required?: boolean | null
+    required_on_statuses?: {
+      custom_statuses?: bigint[]
+      statuses?: ('new' | 'open' | 'pending' | 'hold' | 'solved')[] | null
+      type?: 'ALL_STATUSES' | 'SOME_STATUSES' | 'NO_STATUSES' | null
+    } | null
   }[]
   parent_field_id: bigint
   value: (string | null) | boolean
 }
 type TicketFormEndUserConditionObject = {
-  child_fields: { id: bigint; is_required?: (boolean | null) | undefined }[]
+  child_fields: { id: bigint; is_required?: boolean | null }[]
   parent_field_id: bigint
   value: (string | null) | boolean
 }
 type TicketFormInput = {
-  active?: boolean | undefined
-  agent_conditions?: (TicketFormAgentConditionObject[] | null) | undefined
-  default?: boolean | undefined
-  display_name?: (string | null) | undefined
-  end_user_conditions?: (TicketFormEndUserConditionObject[] | null) | undefined
-  end_user_visible?: boolean | undefined
-  form_type?: 'standard' | 'service_catalog' | null | undefined
-  in_all_brands?: (boolean | null) | undefined
-  name?: string | undefined
-  position?: (number | null) | undefined
-  raw_display_name?: (string | null) | undefined
-  raw_name?: (string | null) | undefined
-  restricted_brand_ids?: (bigint[] | null) | undefined
-  ticket_field_ids?: (bigint[] | null) | undefined
+  active?: boolean
+  agent_conditions?: TicketFormAgentConditionObject[] | null
+  default?: boolean
+  display_name?: string | null
+  end_user_conditions?: TicketFormEndUserConditionObject[] | null
+  end_user_visible?: boolean
+  form_type?: 'standard' | 'service_catalog' | null
+  in_all_brands?: boolean | null
+  name?: string
+  position?: number | null
+  raw_display_name?: string | null
+  raw_name?: string | null
+  restricted_brand_ids?: bigint[] | null
+  ticket_field_ids?: bigint[] | null
 }
 type TicketFormRequest = { ticket_form: TicketFormInput }
-type TicketFormResponse = { ticket_form?: TicketFormObject | undefined }
+type TicketFormResponse = { ticket_form?: TicketFormObject }
 type TicketFormUpdateInput = {
-  active?: boolean | undefined
-  agent_conditions?: (TicketFormAgentConditionObject[] | null) | undefined
-  default?: boolean | undefined
-  display_name?: (string | null) | undefined
-  end_user_conditions?: (TicketFormEndUserConditionObject[] | null) | undefined
-  end_user_visible?: boolean | undefined
-  in_all_brands?: (boolean | null) | undefined
-  name?: string | undefined
-  position?: number | undefined
-  raw_display_name?: (string | null) | undefined
-  raw_name?: (string | null) | undefined
-  restricted_brand_ids?: (bigint[] | null) | undefined
-  ticket_field_ids?: (bigint[] | null) | undefined
+  active?: boolean
+  agent_conditions?: TicketFormAgentConditionObject[] | null
+  default?: boolean
+  display_name?: string | null
+  end_user_conditions?: TicketFormEndUserConditionObject[] | null
+  end_user_visible?: boolean
+  in_all_brands?: boolean | null
+  name?: string
+  position?: number
+  raw_display_name?: string | null
+  raw_name?: string | null
+  restricted_brand_ids?: bigint[] | null
+  ticket_field_ids?: bigint[] | null
 }
 type TicketFormUpdateRequest = { ticket_form: TicketFormUpdateInput }
-type CloneTicketFormRequest = { prepend_clone_title?: (boolean | null) | undefined }
+type CloneTicketFormRequest = { prepend_clone_title?: boolean | null }
 type TicketFormStatusesCreateParams = { custom_status_id: bigint }
 type TicketFormStatusesParams = { ticket_form_status: TicketFormStatusesCreateParams[] }
-type TicketFormStatusesUpdateParams = {
-  _destroy?: string | undefined
-  custom_status_id?: bigint | undefined
-  id?: string | undefined
-}
+type TicketFormStatusesUpdateParams = { _destroy?: string; custom_status_id?: bigint; id?: string }
 type UpdateTicketFormStatusesParams = { ticket_form_status: TicketFormStatusesUpdateParams[] }
 type ReorderTicketFormsRequest = { ticket_form_ids: bigint[] }
+type TicketMetricTimeObject = { business?: number; calendar?: number }
 type TicketMetricObject = {
-  agent_wait_time_in_minutes?:
-    | { business?: number | undefined; calendar?: number | undefined }
-    | undefined
-  assigned_at?: string | undefined
-  assignee_stations?: number | undefined
-  assignee_updated_at?: string | undefined
-  created_at?: string | undefined
-  custom_status_updated_at?: string | undefined
-  first_resolution_time_in_minutes?:
-    | { business?: number | undefined; calendar?: number | undefined }
-    | undefined
-  full_resolution_time_in_minutes?:
-    | { business?: number | undefined; calendar?: number | undefined }
-    | undefined
-  group_stations?: number | undefined
-  id?: bigint | undefined
-  initially_assigned_at?: string | undefined
-  latest_comment_added_at?: string | undefined
-  on_hold_time_in_minutes?:
-    | { business?: number | undefined; calendar?: number | undefined }
-    | undefined
-  reopens?: number | undefined
-  replies?: number | undefined
-  reply_time_in_minutes?:
-    | { business?: number | undefined; calendar?: number | undefined }
-    | undefined
-  reply_time_in_seconds?:
-    | { business?: number | undefined; calendar?: number | undefined }
-    | undefined
-  requester_updated_at?: string | undefined
-  requester_wait_time_in_minutes?:
-    | { business?: number | undefined; calendar?: number | undefined }
-    | undefined
-  solved_at?: string | undefined
-  status_updated_at?: string | undefined
-  ticket_id?: bigint | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  agent_wait_time_in_minutes?: TicketMetricTimeObject
+  assigned_at?: string
+  assignee_stations?: number
+  assignee_updated_at?: string
+  created_at?: string
+  custom_status_updated_at?: string
+  first_resolution_time_in_minutes?: TicketMetricTimeObject
+  full_resolution_time_in_minutes?: TicketMetricTimeObject
+  group_stations?: number
+  id?: bigint
+  initially_assigned_at?: string
+  latest_comment_added_at?: string
+  on_hold_time_in_minutes?: TicketMetricTimeObject
+  reopens?: number
+  replies?: number
+  reply_time_in_minutes?: TicketMetricTimeObject
+  reply_time_in_seconds?: TicketMetricTimeObject
+  requester_updated_at?: string
+  requester_wait_time_in_minutes?: TicketMetricTimeObject
+  solved_at?: string
+  status_updated_at?: string
+  ticket_id?: bigint
+  updated_at?: string
+  url?: string
 }
-type TicketMetricsResponse = { ticket_metrics?: TicketMetricObject[] | undefined }
-type TicketMetricsByTicketMetricIdResponse = { ticket_metric?: TicketMetricObject | undefined }
-type TicketCreateRequest = {
-  system_metadata?: { [x: string]: unknown } | undefined
-  ticket: TicketObject
-}
-type TicketUpdateRequest = {
-  system_metadata?: { [x: string]: unknown } | undefined
-  ticket?: TicketObject | undefined
-}
+type TicketMetricsResponse = { ticket_metrics?: TicketMetricObject[] }
+type TicketMetricsByTicketMetricIdResponse = { ticket_metric?: TicketMetricObject }
+type TicketCreateRequest = { system_metadata?: { [key: string]: unknown }; ticket: TicketObject }
+type TicketUpdateRequest = { system_metadata?: { [key: string]: unknown }; ticket?: TicketObject }
 type AuditObject = {
-  author_id?: bigint | undefined
-  created_at?: string | undefined
-  events?:
-    | {
-        body?: string | undefined
-        field_name?: string | undefined
-        id?: bigint | undefined
-        type?: string | undefined
-        value?: string | number | undefined
-      }[]
-    | undefined
-  id?: bigint | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  ticket_id?: bigint | undefined
-  via?: ViaObject | undefined
+  author_id?: bigint
+  created_at?: string
+  events?: {
+    body?: string
+    field_name?: string
+    id?: bigint
+    type?: string
+    value?: string | number
+  }[]
+  id?: bigint
+  metadata?: { [key: string]: unknown }
+  ticket_id?: bigint
+  via?: ViaObject
 }
-type TicketUpdateResponse = { audit?: AuditObject | undefined; ticket?: TicketObject | undefined }
+type TicketUpdateResponse = { audit?: AuditObject; ticket?: TicketObject }
 type TicketAuditsResponseNoneCursor = {
-  audits?: TicketAuditObject[] | undefined
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
+  audits?: TicketAuditObject[]
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
 }
-type TicketAuditResponse = { audit?: TicketAuditObject | undefined }
-type TicketAuditsCountResponse = {
-  count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-}
-type ListTicketCollaboratorsResponse = { [x: string]: unknown }
-type TicketCommentsCountResponse = {
-  count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-}
+type TicketAuditResponse = { audit?: TicketAuditObject }
+type TicketAuditsCountResponse = { count?: { refreshed_at?: string; value?: number } }
+type ListTicketCollaboratorsResponse = { [key: string]: unknown }
+type TicketCommentsCountResponse = { count?: { refreshed_at?: string; value?: number } }
 type ConversationLogObject = {
   attachments: AttachmentObject[]
-  author: {
-    type?: string | undefined
-    'zen:sunco:user_id'?: (string | null) | undefined
-    'zen:support:user_id'?: bigint | undefined
-  }
-  content: { [x: string]: unknown }
+  author: { type?: string; 'zen:sunco:user_id'?: string | null; 'zen:support:user_id'?: bigint }
+  content: { [key: string]: unknown }
   created_at: string
   id: string
-  metadata: { [x: string]: unknown }
+  metadata: { [key: string]: unknown }
   reference: string
   type: string
 }
 type ConversationLogResponse = {
-  events?: ConversationLogObject[] | undefined
-  links?: { next?: (string | null) | undefined; prev?: (string | null) | undefined } | undefined
-  meta?:
-    | {
-        after_cursor?: (string | null) | undefined
-        before_cursor?: (string | null) | undefined
-        has_more?: boolean | undefined
-      }
-    | undefined
+  events?: ConversationLogObject[]
+  links?: { next?: string | null; prev?: string | null }
+  meta?: { after_cursor?: string | null; before_cursor?: string | null; has_more?: boolean }
 }
-type ListTicketEmailCCsResponse = { [x: string]: unknown }
-type ListTicketFollowersResponse = { [x: string]: unknown }
-type ListTicketIncidentsResponse = { [x: string]: unknown }
+type ListTicketEmailCCsResponse = { [key: string]: unknown }
+type ListTicketFollowersResponse = { [key: string]: unknown }
+type ListTicketIncidentsResponse = { [key: string]: unknown }
 type TicketMergeInput = {
   ids: number[]
-  source_comment?: string | undefined
-  source_comment_is_public?: boolean | undefined
-  target_comment?: string | undefined
-  target_comment_is_public?: boolean | undefined
+  source_comment?: string
+  source_comment_is_public?: boolean
+  target_comment?: string
+  target_comment_is_public?: boolean
 }
 type ParentTicketTaskItemObject = {
-  description?: (string | null) | undefined
-  name?: string | undefined
-  task_item_id?: string | undefined
+  description?: string | null
+  name?: string
+  task_item_id?: string
 }
 type ParentTicketTaskReferenceObject = {
-  parent_ticket_id?: (number | null) | undefined
-  private?: boolean | undefined
-  status?: (string | null) | undefined
-  task_items?: ParentTicketTaskItemObject[] | undefined
+  parent_ticket_id?: number | null
+  private?: boolean
+  status?: string | null
+  task_items?: ParentTicketTaskItemObject[]
 }
-type ParentTicketTasksResponse = {
-  parent_ticket_tasks?: ParentTicketTaskReferenceObject[] | undefined
-}
+type ParentTicketTasksResponse = { parent_ticket_tasks?: ParentTicketTaskReferenceObject[] }
 type TicketRelatedInformation = {
-  followup_source_ids?: string[] | undefined
-  from_archive?: boolean | undefined
-  incidents?: number | undefined
-  jira_issue_ids?: string[] | undefined
-  topic_id?: (string | null) | undefined
+  followup_source_ids?: string[]
+  from_archive?: boolean
+  incidents?: number
+  jira_issue_ids?: string[]
+  topic_id?: string | null
 }
 type SatisfactionRatingInput = {
-  comment?: (string | null) | undefined
-  reason_code?: (bigint | null) | undefined
+  comment?: string | null
+  reason_code?: bigint | null
   score: 'good' | 'bad'
 }
 type SatisfactionRatingRequest = { satisfaction_rating: SatisfactionRatingInput }
 type SubticketCreateRequest = {
   subticket: {
-    assignee_id?: bigint | undefined
-    comment: { body: string; public?: boolean | undefined }
-    requester_id?: bigint | undefined
-    status?: 'new' | 'open' | 'pending' | 'hold' | undefined
+    assignee_id?: bigint
+    comment: { body: string; public?: boolean }
+    requester_id?: bigint
+    status?: 'new' | 'open' | 'pending' | 'hold'
     subject: string
   }
 }
-type TaskObjectLinkUserObject = { id?: bigint | undefined; name?: string | undefined }
+type TaskObjectLinkUserObject = { id?: bigint; name?: string }
 type TaskObjectLinkObject = {
-  created_at?: string | undefined
-  created_by?: TaskObjectLinkUserObject | undefined
-  id?: string | undefined
-  linked_object_status?: (string | null) | undefined
-  nice_id?: (number | null) | undefined
-  object_type?: 'Ticket' | undefined
-  private?: boolean | undefined
-  task_item_instance_id?: string | undefined
-  updated_at?: string | undefined
-  updated_by?: TaskObjectLinkUserObject | undefined
+  created_at?: string
+  created_by?: TaskObjectLinkUserObject
+  id?: string
+  linked_object_status?: string | null
+  nice_id?: number | null
+  object_type?: 'Ticket'
+  private?: boolean
+  task_item_instance_id?: string
+  updated_at?: string
+  updated_by?: TaskObjectLinkUserObject
 }
 type SubticketCreateResponse = {
-  subticket?: { id?: number | undefined } | undefined
-  task_object_link?: TaskObjectLinkObject | undefined
+  subticket?: { id?: number }
+  task_object_link?: TaskObjectLinkObject
 }
-type TaskObjectLinksResponse = { task_object_links?: TaskObjectLinkObject[] | undefined }
+type TaskObjectLinksResponse = { task_object_links?: TaskObjectLinkObject[] }
 type TaskObjectLinkCreateRequest = { link: { linked_object_id: string; object_type: 'Ticket' } }
-type TaskObjectLinkResponse = { task_object_link?: TaskObjectLinkObject | undefined }
+type TaskObjectLinkResponse = { task_object_link?: TaskObjectLinkObject }
 type TaskListObject = {
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: string | undefined
-  is_required?: boolean | undefined
-  name?: string | undefined
-  task_count?: number | undefined
-  task_list_template_id?: (string | null) | undefined
-  ticket_id?: string | undefined
-  updated_at?: string | undefined
+  created_at?: string
+  description?: string
+  id?: string
+  is_required?: boolean
+  name?: string
+  task_count?: number
+  task_list_template_id?: string | null
+  ticket_id?: string
+  updated_at?: string
 }
 type TaskListByTicketIdResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  task_lists?: TaskListObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  task_lists?: TaskListObject[]
 }
 type TaskListCreateRequest = {
-  task_list?:
-    | {
-        description?: string | undefined
-        name?: string | undefined
-        task_list_template_id?: string | undefined
-      }
-    | undefined
+  task_list?: { description?: string; name?: string; task_list_template_id?: string }
 }
-type TaskListCreateResponse = { task_list?: TaskListObject | undefined }
+type TaskListCreateResponse = { task_list?: TaskListObject }
 type TaskListValidationErrorResponse = {
-  description?: string | undefined
-  details?: { [x: string]: { description?: string | undefined }[] } | undefined
-  error?: string | undefined
+  description?: string
+  details?: { [key: string]: { description?: string }[] }
+  error?: string
 }
-type TicketsCreateRequest = { tickets?: TicketObject[] | undefined }
+type TicketsCreateRequest = { tickets?: TicketObject[] }
 type TicketsUpdateRequest =
+  | { ticket: TicketObject & { additional_tags?: string[]; remove_tags?: string[] } }
   | {
-      ticket: {
-        additional_collaborators?: CollaboratorObject[] | undefined
-        allow_attachments?: boolean | undefined
-        allow_channelback?: boolean | undefined
-        assignee_email?: string | undefined
-        assignee_id?: (bigint | null) | undefined
-        attribute_value_ids?: bigint[] | undefined
-        brand_id?: bigint | string | ({ [x: string]: unknown } | null) | undefined
-        collaborator_ids?: bigint[] | undefined
-        collaborators?: CollaboratorObject[] | undefined
-        comment?: TicketCommentObject | undefined
-        created_at?: string | undefined
-        custom_fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        custom_status_id?: (bigint | null) | undefined
-        description?: string | undefined
-        due_at?: (string | null) | undefined
-        email_cc_ids?: bigint[] | undefined
-        email_ccs?: (EmailCCObject[] | null) | undefined
-        encoded_id?: string | undefined
-        external_id?: (string | null) | undefined
-        fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        follower_ids?: bigint[] | undefined
-        followers?: FollowerObject[] | undefined
-        followup_ids?: bigint[] | undefined
-        forum_topic_id?: bigint | undefined
-        from_messaging_channel?: boolean | undefined
-        generated_timestamp?: number | undefined
-        group_id?: (bigint | null) | undefined
-        has_incidents?: boolean | undefined
-        id?: bigint | undefined
-        is_public?: boolean | undefined
-        macro_id?: bigint | undefined
-        macro_ids?: (bigint | string)[] | undefined
-        metadata?: { [x: string]: unknown } | undefined
-        organization_id?: (bigint | null) | undefined
-        origin_zrn?: string | undefined
-        priority?: 'urgent' | 'high' | 'normal' | 'low' | undefined
-        problem_id?: (bigint | null) | undefined
-        raw_subject?: string | undefined
-        recipient?:
-          | string
-          | string[]
-          | { email?: string | undefined; name?: string | undefined }
-          | undefined
-        requester?:
-          | string
-          | number
-          | {
-              email?: string | undefined
-              locale?: string | undefined
-              locale_id?: bigint | undefined
-              name?: string | undefined
-              organization_id?: bigint | undefined
-              role?: string | undefined
-              verified?: boolean | undefined
-            }
-          | undefined
-        requester_id?: (bigint | null) | undefined
-        safe_update?: boolean | undefined
-        satisfaction_probability?: number | undefined
-        satisfaction_rating?: { [x: string]: unknown } | undefined
-        sharing_agreement_ids?: bigint[] | undefined
-        sharing_agreements?: SharingAgreementInput | SharingAgreementInput[] | undefined
-        status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed' | undefined
-        subject?: (string | null) | undefined
-        submitter_id?: (bigint | null) | undefined
-        support_type?: 'agent' | 'ai_agent' | undefined
-        suspended_ticket_id?: bigint | undefined
-        suspension_type_id?: bigint | undefined
-        system_metadata?:
-          | { client?: string | undefined; ip_address?: string | undefined }
-          | undefined
-        tags?: string[] | string | undefined
-        tde_workspace?:
-          | {
-              previous_workspace?:
-                | { id?: bigint | undefined; title?: string | undefined }
-                | undefined
-              type?: 'ADD' | 'CHANGE' | 'DELETE' | undefined
-              workspace?: { id?: bigint | undefined; title?: string | undefined } | undefined
-            }
-          | undefined
-        ticket_form_id?: (bigint | null) | undefined
-        tpe_voice_comment?:
-          | {
-              agent_id?: (bigint | null) | undefined
-              answering_machine_detection_status?: (string | null) | undefined
-              app_id?: bigint | undefined
-              app_name?: (string | null) | undefined
-              author_id?: bigint | undefined
-              call_connected_at?: (string | null) | undefined
-              call_disposition?: (string | null) | undefined
-              call_ended_at?: (string | null) | undefined
-              call_id?: bigint | undefined
-              call_recording_consent?: (string | null) | undefined
-              call_recording_consent_action?: (string | null) | undefined
-              call_recording_consent_keypress?: (string | null) | undefined
-              call_started_at?: string | undefined
-              call_type?: (string | null) | undefined
-              callback_number?: (string | null) | undefined
-              callback_requested_at?: (string | null) | undefined
-              completion_status?: (string | null) | undefined
-              connection_attempts?: (number | null) | undefined
-              consultation_time?: (number | null) | undefined
-              direction?: string | undefined
-              disconnection_reason?: (string | null) | undefined
-              dnis?: (string | null) | undefined
-              duration?: (number | null) | undefined
-              end_user_id?: (bigint | null) | undefined
-              end_user_location?: (string | null) | undefined
-              exceeded_queue_time?: (boolean | null) | undefined
-              extension?: (string | null) | undefined
-              external_id?: string | undefined
-              from_line?: string | undefined
-              from_line_nickname?: (string | null) | undefined
-              hold_time?: (number | null) | undefined
-              intent?: (string | null) | undefined
-              ivr_destination_group_name?: (string | null) | undefined
-              ivr_time_spent?: (number | null) | undefined
-              language?: (string | null) | undefined
-              line_type?: string | undefined
-              longest_hold_time?: (number | null) | undefined
-              number_of_holds?: (number | null) | undefined
-              outside_business_hours?: (boolean | null) | undefined
-              overflowed_to?: (string | null) | undefined
-              phone_name?: (string | null) | undefined
-              public?: boolean | undefined
-              quality_score?: (number | null) | undefined
-              queue_name?: (string | null) | undefined
-              queue_time?: (number | null) | undefined
-              recorded?: boolean | undefined
-              recording_time?: (number | null) | undefined
-              recording_type?: string | undefined
-              recording_url?: (string | null) | undefined
-              sentiment_agent?: (string | null) | undefined
-              sentiment_call?: (string | null) | undefined
-              sentiment_customer?: (string | null) | undefined
-              sentiment_trend?: (string | null) | undefined
-              short_summary?: (string | null) | undefined
-              summary?: (string | null) | undefined
-              talk_time?: (number | null) | undefined
-              time_to_answer?: (number | null) | undefined
-              title?: string | undefined
-              to_line?: string | undefined
-              to_line_nickname?: (string | null) | undefined
-              transcript?: (string | null) | undefined
-              via_id?: bigint | undefined
-              video_recording_url?: (string | null) | undefined
-              voicemail?: (boolean | null) | undefined
-              voicemail_requested_at?: (string | null) | undefined
-              wait_time?: (number | null) | undefined
-            }
-          | undefined
-        type?: 'problem' | 'incident' | 'question' | 'task' | undefined
-        updated_at?: string | undefined
-        updated_stamp?: string | undefined
-        url?: string | undefined
-        via?: ViaObject | undefined
-        via_followup_source_id?: bigint | undefined
-        via_id?: bigint | undefined
-        voice_comment?:
-          | {
-              answered_by_id?: (bigint | null) | undefined
-              call_duration?: number | undefined
-              from?: string | undefined
-              location?: (string | null) | undefined
-              recording_url?: (string | null) | undefined
-              to?: string | undefined
-              transcription_text?: (string | null) | undefined
-            }
-          | undefined
-        additional_tags?: string[] | undefined
-        remove_tags?: string[] | undefined
-      }
+      tickets: (TicketObject & { additional_tags?: string[]; id: bigint; remove_tags?: string[] })[]
     }
-  | {
-      tickets: {
-        additional_collaborators?: CollaboratorObject[] | undefined
-        allow_attachments?: boolean | undefined
-        allow_channelback?: boolean | undefined
-        assignee_email?: string | undefined
-        assignee_id?: (bigint | null) | undefined
-        attribute_value_ids?: bigint[] | undefined
-        brand_id?: bigint | string | ({ [x: string]: unknown } | null) | undefined
-        collaborator_ids?: bigint[] | undefined
-        collaborators?: CollaboratorObject[] | undefined
-        comment?: TicketCommentObject | undefined
-        created_at?: string | undefined
-        custom_fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        custom_status_id?: (bigint | null) | undefined
-        description?: string | undefined
-        due_at?: (string | null) | undefined
-        email_cc_ids?: bigint[] | undefined
-        email_ccs?: (EmailCCObject[] | null) | undefined
-        encoded_id?: string | undefined
-        external_id?: (string | null) | undefined
-        fields?: (TicketFieldValueInput | { [x: string]: unknown })[] | undefined
-        follower_ids?: bigint[] | undefined
-        followers?: FollowerObject[] | undefined
-        followup_ids?: bigint[] | undefined
-        forum_topic_id?: bigint | undefined
-        from_messaging_channel?: boolean | undefined
-        generated_timestamp?: number | undefined
-        group_id?: (bigint | null) | undefined
-        has_incidents?: boolean | undefined
-        id: bigint
-        is_public?: boolean | undefined
-        macro_id?: bigint | undefined
-        macro_ids?: (bigint | string)[] | undefined
-        metadata?: { [x: string]: unknown } | undefined
-        organization_id?: (bigint | null) | undefined
-        origin_zrn?: string | undefined
-        priority?: 'urgent' | 'high' | 'normal' | 'low' | undefined
-        problem_id?: (bigint | null) | undefined
-        raw_subject?: string | undefined
-        recipient?:
-          | string
-          | string[]
-          | { email?: string | undefined; name?: string | undefined }
-          | undefined
-        requester?:
-          | string
-          | number
-          | {
-              email?: string | undefined
-              locale?: string | undefined
-              locale_id?: bigint | undefined
-              name?: string | undefined
-              organization_id?: bigint | undefined
-              role?: string | undefined
-              verified?: boolean | undefined
-            }
-          | undefined
-        requester_id?: (bigint | null) | undefined
-        safe_update?: boolean | undefined
-        satisfaction_probability?: number | undefined
-        satisfaction_rating?: { [x: string]: unknown } | undefined
-        sharing_agreement_ids?: bigint[] | undefined
-        sharing_agreements?: SharingAgreementInput | SharingAgreementInput[] | undefined
-        status?: 'new' | 'open' | 'pending' | 'hold' | 'solved' | 'closed' | undefined
-        subject?: (string | null) | undefined
-        submitter_id?: (bigint | null) | undefined
-        support_type?: 'agent' | 'ai_agent' | undefined
-        suspended_ticket_id?: bigint | undefined
-        suspension_type_id?: bigint | undefined
-        system_metadata?:
-          | { client?: string | undefined; ip_address?: string | undefined }
-          | undefined
-        tags?: string[] | string | undefined
-        tde_workspace?:
-          | {
-              previous_workspace?:
-                | { id?: bigint | undefined; title?: string | undefined }
-                | undefined
-              type?: 'ADD' | 'CHANGE' | 'DELETE' | undefined
-              workspace?: { id?: bigint | undefined; title?: string | undefined } | undefined
-            }
-          | undefined
-        ticket_form_id?: (bigint | null) | undefined
-        tpe_voice_comment?:
-          | {
-              agent_id?: (bigint | null) | undefined
-              answering_machine_detection_status?: (string | null) | undefined
-              app_id?: bigint | undefined
-              app_name?: (string | null) | undefined
-              author_id?: bigint | undefined
-              call_connected_at?: (string | null) | undefined
-              call_disposition?: (string | null) | undefined
-              call_ended_at?: (string | null) | undefined
-              call_id?: bigint | undefined
-              call_recording_consent?: (string | null) | undefined
-              call_recording_consent_action?: (string | null) | undefined
-              call_recording_consent_keypress?: (string | null) | undefined
-              call_started_at?: string | undefined
-              call_type?: (string | null) | undefined
-              callback_number?: (string | null) | undefined
-              callback_requested_at?: (string | null) | undefined
-              completion_status?: (string | null) | undefined
-              connection_attempts?: (number | null) | undefined
-              consultation_time?: (number | null) | undefined
-              direction?: string | undefined
-              disconnection_reason?: (string | null) | undefined
-              dnis?: (string | null) | undefined
-              duration?: (number | null) | undefined
-              end_user_id?: (bigint | null) | undefined
-              end_user_location?: (string | null) | undefined
-              exceeded_queue_time?: (boolean | null) | undefined
-              extension?: (string | null) | undefined
-              external_id?: string | undefined
-              from_line?: string | undefined
-              from_line_nickname?: (string | null) | undefined
-              hold_time?: (number | null) | undefined
-              intent?: (string | null) | undefined
-              ivr_destination_group_name?: (string | null) | undefined
-              ivr_time_spent?: (number | null) | undefined
-              language?: (string | null) | undefined
-              line_type?: string | undefined
-              longest_hold_time?: (number | null) | undefined
-              number_of_holds?: (number | null) | undefined
-              outside_business_hours?: (boolean | null) | undefined
-              overflowed_to?: (string | null) | undefined
-              phone_name?: (string | null) | undefined
-              public?: boolean | undefined
-              quality_score?: (number | null) | undefined
-              queue_name?: (string | null) | undefined
-              queue_time?: (number | null) | undefined
-              recorded?: boolean | undefined
-              recording_time?: (number | null) | undefined
-              recording_type?: string | undefined
-              recording_url?: (string | null) | undefined
-              sentiment_agent?: (string | null) | undefined
-              sentiment_call?: (string | null) | undefined
-              sentiment_customer?: (string | null) | undefined
-              sentiment_trend?: (string | null) | undefined
-              short_summary?: (string | null) | undefined
-              summary?: (string | null) | undefined
-              talk_time?: (number | null) | undefined
-              time_to_answer?: (number | null) | undefined
-              title?: string | undefined
-              to_line?: string | undefined
-              to_line_nickname?: (string | null) | undefined
-              transcript?: (string | null) | undefined
-              via_id?: bigint | undefined
-              video_recording_url?: (string | null) | undefined
-              voicemail?: (boolean | null) | undefined
-              voicemail_requested_at?: (string | null) | undefined
-              wait_time?: (number | null) | undefined
-            }
-          | undefined
-        type?: 'problem' | 'incident' | 'question' | 'task' | undefined
-        updated_at?: string | undefined
-        updated_stamp?: string | undefined
-        url?: string | undefined
-        via?: ViaObject | undefined
-        via_followup_source_id?: bigint | undefined
-        via_id?: bigint | undefined
-        voice_comment?:
-          | {
-              answered_by_id?: (bigint | null) | undefined
-              call_duration?: number | undefined
-              from?: string | undefined
-              location?: (string | null) | undefined
-              recording_url?: (string | null) | undefined
-              to?: string | undefined
-              transcription_text?: (string | null) | undefined
-            }
-          | undefined
-        additional_tags?: string[] | undefined
-        remove_tags?: string[] | undefined
-      }[]
-    }
-type TriggerCategoryRuleCounts = {
-  active_count?: bigint | undefined
-  inactive_count?: bigint | undefined
+type TimeZoneObject = {
+  formatted_offset: string
+  iana_name: string
+  moment_packed?: string | null
+  name: string
+  offset: number
+  translated_name: string
+  url: string
+}
+type TriggerCategoryRuleCounts = { active_count?: bigint; inactive_count?: bigint }
+type TriggerCategoriesResponse = { trigger_categories?: TriggerCategoryRuleCounts[] }
+type Pagination = {
+  links?: { next?: string; prev?: string }
+  meta?: { after_cursor?: string; before_cursor?: string; has_more?: boolean }
 }
 type TriggerCategory = {
-  created_at?: string | undefined
-  id?: string | undefined
-  name?: string | undefined
-  position?: bigint | undefined
-  updated_at?: string | undefined
+  created_at?: string
+  id?: string
+  name?: string
+  position?: bigint
+  updated_at?: string
 }
-type TriggerCategoryResponse = { trigger_category?: TriggerCategory | undefined }
-type TriggerCategoryRequest = { name?: string | undefined; position?: bigint | undefined }
+type TriggerCategoryResponse = { trigger_category?: TriggerCategory }
+type TriggerCategoryRequest = { name?: string; position?: bigint }
 type TriggerCategoryBatchRequest = { id: string; position: bigint }
-type TriggerBatchRequest = {
-  active?: boolean | undefined
-  category_id?: string | undefined
-  id: string
-  position?: bigint | undefined
-}
+type TriggerBatchRequest = { active?: boolean; category_id?: string; id: string; position?: bigint }
 type BatchJobRequest = {
-  job?:
-    | {
-        action?: 'patch' | undefined
-        items?:
-          | {
-              trigger_categories?: TriggerCategoryBatchRequest[] | undefined
-              triggers?: TriggerBatchRequest[] | undefined
-            }
-          | undefined
-      }
-    | undefined
+  job?: {
+    action?: 'patch'
+    items?: { trigger_categories?: TriggerCategoryBatchRequest[]; triggers?: TriggerBatchRequest[] }
+  }
 }
-type BatchErrorItem = {
-  code: string
-  detail?: string | undefined
-  id?: string | undefined
-  links?: { [x: string]: unknown } | undefined
-  source?: { [x: string]: unknown } | undefined
-  status?: string | undefined
-  title: string
-  trigger_id?: string | undefined
-}
+type BatchErrorItem = Error & { trigger_id?: string }
 type TriggerObject = {
   actions: TriggerActionObject[]
-  active?: boolean | undefined
-  all?: TriggerConditionObject[] | undefined
-  any?: TriggerConditionObject[] | undefined
-  brand_id?: bigint | undefined
-  category?: { name?: string | undefined; position?: number | undefined } | undefined
-  category_id?: (string | null) | undefined
-  conditions?: TriggerConditionsObject | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  position?: number | undefined
-  raw_title?: string | undefined
-  restriction?: ({ [x: string]: unknown } | null) | undefined
+  active?: boolean
+  all?: TriggerConditionObject[]
+  any?: TriggerConditionObject[]
+  brand_id?: bigint
+  category?: { name?: string; position?: number }
+  category_id?: string | null
+  conditions?: TriggerConditionsObject
+  created_at?: string
+  default?: boolean
+  description?: string
+  id?: bigint
+  position?: number
+  raw_title?: string
+  restriction?: { [key: string]: unknown } | null
   title: string
-  updated_at?: string | undefined
-  url?: string | undefined
+  updated_at?: string
+  url?: string
 }
 type BatchJobResponse = {
-  errors?: BatchErrorItem[] | undefined
-  results?:
-    | { trigger_categories?: TriggerCategory[] | undefined; triggers?: TriggerObject[] | undefined }
-    | undefined
-  status?: 'complete' | 'failed' | undefined
+  errors?: BatchErrorItem[]
+  results?: { trigger_categories?: TriggerCategory[]; triggers?: TriggerObject[] }
+  status?: 'complete' | 'failed'
 }
 type TriggersResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  triggers?: TriggerObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  triggers?: TriggerObject[]
 }
-type TriggerWithCategoryRequest = { trigger?: TriggerObject | undefined }
-type TriggerResponse = { trigger?: TriggerObject | undefined }
+type TriggerWithCategoryRequest = { trigger?: TriggerObject }
+type TriggerResponse = { trigger?: TriggerObject }
 type TriggerUpdateObject = {
-  actions?: TriggerActionObject[] | undefined
-  active?: boolean | undefined
-  all?: TriggerConditionObject[] | undefined
-  any?: TriggerConditionObject[] | undefined
-  brand_id?: bigint | undefined
-  category?: { name?: string | undefined; position?: number | undefined } | undefined
-  category_id?: (string | null) | undefined
-  conditions?: TriggerConditionsObject | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  position?: number | undefined
-  raw_title?: string | undefined
-  restriction?: ({ [x: string]: unknown } | null) | undefined
-  title?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  actions?: TriggerActionObject[]
+  active?: boolean
+  all?: TriggerConditionObject[]
+  any?: TriggerConditionObject[]
+  brand_id?: bigint
+  category?: { name?: string; position?: number }
+  category_id?: string | null
+  conditions?: TriggerConditionsObject
+  created_at?: string
+  default?: boolean
+  description?: string
+  id?: bigint
+  position?: number
+  raw_title?: string
+  restriction?: { [key: string]: unknown } | null
+  title?: string
+  updated_at?: string
+  url?: string
 }
-type TriggerUpdateRequest = { trigger?: TriggerUpdateObject | undefined }
+type TriggerUpdateRequest = { trigger?: TriggerUpdateObject }
 type TriggerSnapshotObject = {
-  actions?: TriggerActionObject[] | undefined
-  active?: boolean | undefined
-  category_name?: (string | null) | undefined
-  conditions?: TriggerConditionsObject | undefined
-  description?: (string | null) | undefined
-  title?: string | undefined
-}
-type TriggerChangeObject = {
-  change?: string | undefined
-  content?: boolean | (string | null) | number | (string | number | boolean)[] | undefined
-}
-type TriggerActionDiffObject = {
-  field?: TriggerChangeObject[] | undefined
-  value?: TriggerChangeObject[] | undefined
-}
-type TriggerConditionDiffObject = {
-  field?: TriggerChangeObject[] | undefined
-  operator?: TriggerChangeObject[] | undefined
-  value?: TriggerChangeObject[] | undefined
-}
-type TriggerConditionsDiffObject = {
-  all?: (TriggerConditionDiffObject[] | null) | undefined
-  any?: (TriggerConditionDiffObject[] | null) | undefined
-}
-type TriggerRevisionsResponse = {
-  after_cursor?: (string | null) | undefined
-  after_url?: (string | null) | undefined
-  before_cursor?: (string | null) | undefined
-  before_url?: (string | null) | undefined
-  count?: number | undefined
-  trigger_revisions?:
-    | {
-        author_id?: bigint | undefined
-        created_at?: string | undefined
-        id?: bigint | undefined
-        snapshot?: TriggerSnapshotObject | undefined
-        url?: string | undefined
-        diff?:
-          | {
-              actions?: TriggerActionDiffObject[] | undefined
-              active?: TriggerChangeObject[] | undefined
-              category_name?: TriggerChangeObject[] | undefined
-              conditions?: TriggerConditionsDiffObject | undefined
-              description?: TriggerChangeObject[] | undefined
-              source_id?: bigint | undefined
-              target_id?: bigint | undefined
-              title?: TriggerChangeObject[] | undefined
-            }
-          | undefined
-      }[]
-    | undefined
-  users?: UserObject[] | undefined
-}
-type TriggerRevisionErrorResponse = {
-  error?: { message?: string | undefined; title?: string | undefined } | undefined
+  actions?: TriggerActionObject[]
+  active?: boolean
+  category_name?: string | null
+  conditions?: TriggerConditionsObject
+  description?: string | null
+  title?: string
 }
 type TriggerRevisionObject = {
-  author_id?: bigint | undefined
-  created_at?: string | undefined
-  id?: bigint | undefined
-  snapshot?: TriggerSnapshotObject | undefined
-  url?: string | undefined
+  author_id?: bigint
+  created_at?: string
+  id?: bigint
+  snapshot?: TriggerSnapshotObject
+  url?: string
 }
-type TriggerRevisionResponse = {
-  trigger_revision?: TriggerRevisionObject | undefined
-  users?: UserObject[] | undefined
+type TriggerChangeObject = {
+  change?: string
+  content?: boolean | (string | null) | number | (string | number | boolean)[]
 }
+type TriggerActionDiffObject = { field?: TriggerChangeObject[]; value?: TriggerChangeObject[] }
+type TriggerConditionDiffObject = {
+  field?: TriggerChangeObject[]
+  operator?: TriggerChangeObject[]
+  value?: TriggerChangeObject[]
+}
+type TriggerConditionsDiffObject = {
+  all?: TriggerConditionDiffObject[] | null
+  any?: TriggerConditionDiffObject[] | null
+}
+type TriggerRevisionsResponse = {
+  after_cursor?: string | null
+  after_url?: string | null
+  before_cursor?: string | null
+  before_url?: string | null
+  count?: number
+  trigger_revisions?: (TriggerRevisionObject & {
+    diff?: {
+      actions?: TriggerActionDiffObject[]
+      active?: TriggerChangeObject[]
+      category_name?: TriggerChangeObject[]
+      conditions?: TriggerConditionsDiffObject
+      description?: TriggerChangeObject[]
+      source_id?: bigint
+      target_id?: bigint
+      title?: TriggerChangeObject[]
+    }
+  })[]
+  users?: UserObject[]
+}
+type TriggerRevisionErrorResponse = { error?: { message?: string; title?: string } }
+type TriggerRevisionResponse = { trigger_revision?: TriggerRevisionObject; users?: UserObject[] }
 type TriggerActionDefinitionObject = {
-  group?: string | undefined
-  nullable?: boolean | undefined
-  repeatable?: boolean | undefined
-  subject?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  values?:
-    | { enabled?: boolean | undefined; title?: string | undefined; value?: string | undefined }[]
-    | undefined
+  group?: string
+  nullable?: boolean
+  repeatable?: boolean
+  subject?: string
+  title?: string
+  type?: string
+  values?: { enabled?: boolean; title?: string; value?: string }[]
 }
 type TriggerDefinitionObject = {
-  actions?: TriggerActionDefinitionObject[] | undefined
-  conditions_all?: TriggerConditionDefinitionObjectAll[] | undefined
-  conditions_any?: TriggerConditionDefinitionObjectAny[] | undefined
+  actions?: TriggerActionDefinitionObject[]
+  conditions_all?: TriggerConditionDefinitionObjectAll[]
+  conditions_any?: TriggerConditionDefinitionObjectAny[]
 }
-type TriggerDefinitionResponse = { definitions?: TriggerDefinitionObject | undefined }
-type TriggerLimitsResponse = { count?: bigint | undefined; limit?: bigint | undefined }
+type TriggerDefinitionResponse = { definitions?: TriggerDefinitionObject }
+type TriggerLimitsResponse = { count?: bigint; limit?: bigint }
 type TriggerReorderRequest = { trigger_ids: bigint[] }
 type TriggerBulkUpdateItem = {
-  active?: boolean | undefined
-  category_id?: string | undefined
+  active?: boolean
+  category_id?: string
   id: bigint
-  position?: number | undefined
+  position?: number
 }
-type TriggerBulkUpdateRequest = { triggers?: TriggerBulkUpdateItem[] | undefined }
+type TriggerBulkUpdateRequest = { triggers?: TriggerBulkUpdateItem[] }
 type TriggerValidationResponse = {
-  errors?:
-    | { code?: string | undefined; field?: string | undefined; message?: string | undefined }[]
-    | undefined
-  valid?: boolean | undefined
+  errors?: { code?: string; field?: string; message?: string }[]
+  valid?: boolean
 }
 type AttachmentUploadResponse = {
-  upload?:
-    | {
-        attachment?: AttachmentObject | undefined
-        attachments?: AttachmentObject[] | undefined
-        token?: string | undefined
-      }
-    | undefined
+  upload?: { attachment?: AttachmentObject; attachments?: AttachmentObject[]; token?: string }
 }
-type UserFieldObject = {
-  active?: boolean | undefined
-  created_at?: string | undefined
-  custom_field_options?: CustomFieldOptionObject[] | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  key: string
-  position?: number | undefined
-  raw_description?: string | undefined
-  raw_title?: string | undefined
-  regexp_for_validation?: (string | null) | undefined
-  relationship_filter?: { [x: string]: unknown } | undefined
-  system?: boolean | undefined
-  tag?: string | undefined
-  title: string
-  type: string
-  updated_at?: string | undefined
-  url?: string | undefined
-  relationship_target_type?: string | undefined
-}
+type UserFieldObject = CustomFieldObject & { relationship_target_type?: string }
 type UserFieldsResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  user_fields?: UserFieldObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  user_fields?: UserFieldObject[]
 }
-type UserFieldOptionInput = { name: string; raw_name?: (string | null) | undefined; value: string }
-type UserFieldPermissionsRoleInput = {
-  role_id?: bigint | undefined
-  scopes?: ('read' | 'update')[] | undefined
-}
+type UserFieldOptionInput = { name: string; raw_name?: string | null; value: string }
+type UserFieldPermissionsRoleInput = { role_id?: bigint; scopes?: ('read' | 'update')[] }
 type UserFieldPermissionsInput = {
-  restrict_access_by_role?: (boolean | null) | undefined
-  roles?: (UserFieldPermissionsRoleInput[] | null) | undefined
+  restrict_access_by_role?: boolean | null
+  roles?: UserFieldPermissionsRoleInput[] | null
 } | null
 type UserFieldRelationshipFilterCondition = {
-  field?: (string | null) | undefined
-  operator?: (string | null) | undefined
-  value?: (string | null) | string[] | undefined
+  field?: string | null
+  operator?: string | null
+  value?: (string | null) | string[]
 }
 type UserFieldInput = {
-  active?: (boolean | null) | undefined
-  custom_field_options?: (UserFieldOptionInput[] | null) | undefined
-  description?: (string | null) | undefined
+  active?: boolean | null
+  custom_field_options?: UserFieldOptionInput[] | null
+  description?: string | null
   key: string
-  permissions?: UserFieldPermissionsInput | undefined
-  position?: (number | null) | undefined
-  raw_description?: (string | null) | undefined
-  raw_title?: (string | null) | undefined
-  regexp_for_validation?: string | undefined
-  relationship_filter?:
-    | ({
-        all?: (UserFieldRelationshipFilterCondition[] | null) | undefined
-        any?: (UserFieldRelationshipFilterCondition[] | null) | undefined
-      } | null)
-    | undefined
-  relationship_target_type?: (string | null) | undefined
-  tag?: (string | null) | undefined
+  permissions?: UserFieldPermissionsInput
+  position?: number | null
+  raw_description?: string | null
+  raw_title?: string | null
+  regexp_for_validation?: string
+  relationship_filter?: {
+    all?: UserFieldRelationshipFilterCondition[] | null
+    any?: UserFieldRelationshipFilterCondition[] | null
+  } | null
+  relationship_target_type?: string | null
+  tag?: string | null
   title: string
   type?:
     | 'checkbox'
@@ -6281,47 +4752,45 @@ type UserFieldInput = {
     | 'tagger'
     | 'multiselect'
     | 'lookup'
-    | undefined
+    | null
 }
 type UserFieldRequest = { user_field: UserFieldInput }
-type UserFieldResponse = { user_field?: UserFieldObject | undefined }
+type UserFieldResponse = { user_field?: UserFieldObject }
 type UserFieldOptionUpdateInput = {
   id: bigint | (string | null)
-  name?: string | undefined
-  raw_name?: (string | null) | undefined
-  value?: string | undefined
+  name?: string
+  raw_name?: string | null
+  value?: string
 }
 type UserFieldUpdateInput = {
-  active?: (boolean | null) | undefined
-  custom_field_options?: (UserFieldOptionUpdateInput[] | null) | undefined
-  description?: (string | null) | undefined
-  permissions?: UserFieldPermissionsInput | undefined
-  position?: number | undefined
-  raw_description?: (string | null) | undefined
-  raw_title?: (string | null) | undefined
-  regexp_for_validation?: string | undefined
-  relationship_filter?:
-    | ({
-        all?: (UserFieldRelationshipFilterCondition[] | null) | undefined
-        any?: (UserFieldRelationshipFilterCondition[] | null) | undefined
-      } | null)
-    | undefined
-  tag?: (string | null) | undefined
-  title?: string | undefined
+  active?: boolean | null
+  custom_field_options?: UserFieldOptionUpdateInput[] | null
+  description?: string | null
+  permissions?: UserFieldPermissionsInput
+  position?: number
+  raw_description?: string | null
+  raw_title?: string | null
+  regexp_for_validation?: string
+  relationship_filter?: {
+    all?: UserFieldRelationshipFilterCondition[] | null
+    any?: UserFieldRelationshipFilterCondition[] | null
+  } | null
+  tag?: string | null
+  title?: string
 }
 type UserFieldUpdateRequest = { user_field: UserFieldUpdateInput }
 type UserFieldOptionCreateOrUpdateInput = {
-  id?: (bigint | null) | undefined
+  id?: bigint | null
   name: string
-  position?: number | undefined
-  value?: string | undefined
+  position?: number
+  value?: string
 }
 type UserFieldOptionRequest = { custom_field_option: UserFieldOptionCreateOrUpdateInput }
 type UserFieldsReorderRequest = { user_field_ids: bigint[] }
 type UserIdentityInput = {
-  auto_ownership?: boolean | undefined
-  ownership?: 'owned' | 'shared' | undefined
-  primary?: boolean | undefined
+  auto_ownership?: boolean
+  ownership?: 'owned' | 'shared'
+  primary?: boolean
   type:
     | 'email'
     | 'twitter'
@@ -6334,124 +4803,138 @@ type UserIdentityInput = {
     | 'sdk'
     | 'messaging'
   value: string
-  verification_method?: 'none' | 'low' | 'sso' | 'embed' | 'full' | undefined
-  verified?: boolean | undefined
+  verification_method?: 'none' | 'low' | 'sso' | 'embed' | 'full'
+  verified?: boolean
 }
 type UserCreateInput = {
-  active_brand_id?: (bigint | null) | undefined
-  agent_brand_ids?: bigint[] | undefined
-  alias?: (string | null) | undefined
-  auto_ownership?: boolean | undefined
-  custom_role_id?: (bigint | null) | undefined
-  default_group_id?: (bigint | null) | undefined
-  details?: (string | null) | undefined
-  email?: string | undefined
-  external_id?: (string | null) | undefined
-  group_id?: (bigint | null) | undefined
-  group_ids?: bigint[] | undefined
-  identities?: UserIdentityInput[] | undefined
-  language?: (string | null) | undefined
-  locale?: (string | null) | undefined
-  locale_id?: (bigint | null) | undefined
-  moderator?: (boolean | null) | undefined
+  active_brand_id?: bigint | null
+  agent_brand_ids?: bigint[]
+  alias?: string | null
+  auto_ownership?: boolean
+  custom_role_id?: bigint | null
+  default_group_id?: bigint | null
+  details?: string | null
+  email?: string
+  external_id?: string | null
+  group_id?: bigint | null
+  group_ids?: bigint[]
+  identities?: UserIdentityInput[]
+  language?: string | null
+  locale?: string | null
+  locale_id?: bigint | null
+  moderator?: boolean | null
   name: string
-  notes?: (string | null) | undefined
-  only_private_comments?: (boolean | null) | undefined
-  organization?: { name: string } | undefined
-  organization_id?: (bigint | null) | undefined
-  organization_ids?: (bigint[] | null) | undefined
-  organization_name?: (string | null) | undefined
-  password?: string | undefined
-  phone?: (string | null) | undefined
-  remote_photo_url?: (string | null) | undefined
-  role?: string | undefined
-  separation?: { scope: 'account' } | { brand_id: bigint; scope: 'brand' } | undefined
-  shared_phone_number?: (boolean | null) | undefined
-  signature?: (string | null) | undefined
-  skip_verify_email?: (boolean | null) | undefined
-  suspended?: (boolean | null) | undefined
-  tags?: (string[] | null) | undefined
-  ticket_restriction?: (string | null) | undefined
-  time_zone?: (string | null) | undefined
-  user_fields?: ({ [x: string]: unknown } | null) | undefined
-  verified?: (boolean | null) | undefined
+  notes?: string | null
+  only_private_comments?: boolean | null
+  organization?: { name: string }
+  organization_id?: bigint | null
+  organization_ids?: bigint[] | null
+  organization_name?: string | null
+  password?: string
+  phone?: string | null
+  remote_photo_url?: string | null
+  role?: string
+  separation?: { scope: 'account' } | { brand_id: bigint; scope: 'brand' }
+  shared_phone_number?: boolean | null
+  signature?: string | null
+  skip_verify_email?: boolean | null
+  suspended?: boolean | null
+  tags?: string[] | null
+  ticket_restriction?: string | null
+  time_zone?: string | null
+  user_fields?: { [key: string]: unknown } | null
+  verified?: boolean | null
 }
 type UserMergeInput = {
-  active_brand_id?: (bigint | null) | undefined
-  agent_brand_ids?: bigint[] | undefined
-  alias?: (string | null) | undefined
-  custom_role_id?: (bigint | null) | undefined
-  default_group_id?: (bigint | null) | undefined
-  details?: (string | null) | undefined
-  email?: string | undefined
-  external_id?: (string | null) | undefined
-  group_id?: (bigint | null) | undefined
-  group_ids?: bigint[] | undefined
-  id?: bigint | undefined
-  identities?: UserIdentityInput[] | undefined
-  language?: (string | null) | undefined
-  locale?: (string | null) | undefined
-  locale_id?: (bigint | null) | undefined
-  moderator?: (boolean | null) | undefined
-  name?: string | undefined
-  notes?: (string | null) | undefined
-  only_private_comments?: (boolean | null) | undefined
-  organization?: { name: string } | undefined
-  organization_id?: (bigint | null) | undefined
-  organization_ids?: (bigint[] | null) | undefined
-  organization_name?: (string | null) | undefined
-  password?: string | undefined
-  phone?: (string | null) | undefined
-  remote_photo_url?: (string | null) | undefined
-  role?: string | undefined
-  shared_phone_number?: (boolean | null) | undefined
-  signature?: (string | null) | undefined
-  skip_verify_email?: (boolean | null) | undefined
-  suspended?: (boolean | null) | undefined
-  tags?: (string[] | null) | undefined
-  ticket_restriction?: (string | null) | undefined
-  time_zone?: (string | null) | undefined
-  user_fields?: ({ [x: string]: unknown } | null) | undefined
-  verified?: (boolean | null) | undefined
+  active_brand_id?: bigint | null
+  agent_brand_ids?: bigint[]
+  alias?: string | null
+  custom_role_id?: bigint | null
+  default_group_id?: bigint | null
+  details?: string | null
+  email?: string
+  external_id?: string | null
+  group_id?: bigint | null
+  group_ids?: bigint[]
+  id?: bigint
+  identities?: UserIdentityInput[]
+  language?: string | null
+  locale?: string | null
+  locale_id?: bigint | null
+  moderator?: boolean | null
+  name?: string
+  notes?: string | null
+  only_private_comments?: boolean | null
+  organization?: { name: string }
+  organization_id?: bigint | null
+  organization_ids?: bigint[] | null
+  organization_name?: string | null
+  password?: string
+  phone?: string | null
+  remote_photo_url?: string | null
+  role?: string
+  shared_phone_number?: boolean | null
+  signature?: string | null
+  skip_verify_email?: boolean | null
+  suspended?: boolean | null
+  tags?: string[] | null
+  ticket_restriction?: string | null
+  time_zone?: string | null
+  user_fields?: { [key: string]: unknown } | null
+  verified?: boolean | null
 }
 type UserInput = UserCreateInput | UserMergeInput
 type UserRequest = { user: UserInput }
-type UserResponse = { user?: UserObject | undefined }
+type UserResponse = { user?: UserObject }
 type UserUpdateInput = {
-  agent_brand_ids?: (bigint[] | null) | undefined
-  alias?: (string | null) | undefined
-  auto_ownership?: boolean | undefined
-  custom_role_id?: (bigint | null) | undefined
-  default_group_id?: (bigint | null) | undefined
-  details?: (string | null) | undefined
-  email?: string | undefined
-  external_id?: (string | null) | undefined
-  group_id?: (bigint | null) | undefined
-  identities?: UserIdentityInput[] | undefined
-  language?: (string | null) | undefined
-  locale?: (string | null) | undefined
-  locale_id?: (bigint | null) | undefined
-  moderator?: (boolean | null) | undefined
-  name?: string | undefined
-  notes?: (string | null) | undefined
-  only_private_comments?: (boolean | null) | undefined
-  organization_id?: (bigint | null) | undefined
-  organization_ids?: (bigint[] | null) | undefined
-  phone?: (string | null) | undefined
-  photo?: ({ [x: string]: unknown } | null) | undefined
-  remote_photo_url?: (string | null) | undefined
-  role?: string | undefined
-  shared_phone_number?: (boolean | null) | undefined
-  signature?: (string | null) | undefined
-  skip_verify_email?: (boolean | null) | undefined
-  suspended?: (boolean | null) | undefined
-  tags?: (string[] | null) | undefined
-  ticket_restriction?: (string | null) | undefined
-  time_zone?: (string | null) | undefined
-  user_fields?: ({ [x: string]: unknown } | null) | undefined
-  verified?: (boolean | null) | undefined
+  agent_brand_ids?: bigint[] | null
+  alias?: string | null
+  auto_ownership?: boolean
+  custom_role_id?: bigint | null
+  default_group_id?: bigint | null
+  details?: string | null
+  email?: string
+  external_id?: string | null
+  group_id?: bigint | null
+  identities?: UserIdentityInput[]
+  language?: string | null
+  locale?: string | null
+  locale_id?: bigint | null
+  moderator?: boolean | null
+  name?: string
+  notes?: string | null
+  only_private_comments?: boolean | null
+  organization_id?: bigint | null
+  organization_ids?: bigint[] | null
+  phone?: string | null
+  photo?: { [key: string]: unknown } | null
+  remote_photo_url?: string | null
+  role?: string
+  shared_phone_number?: boolean | null
+  signature?: string | null
+  skip_verify_email?: boolean | null
+  suspended?: boolean | null
+  tags?: string[] | null
+  ticket_restriction?: string | null
+  time_zone?: string | null
+  user_fields?: { [key: string]: unknown } | null
+  verified?: boolean | null
 }
-type UserUpdateRequest = { user: UserUpdateInput }
+type UserBrandSeparationInput = { brand_id: bigint | string; scope?: 'brand' }
+type UserUpdateWithSeparationRequest = {
+  user: UserUpdateInput & { separation?: UserBrandSeparationInput | { scope: 'account' } }
+}
+type UserCloneRequest = { user: { separation: UserBrandSeparationInput } }
+type AdHocUserMigrationResponse = {
+  brand_user_migration: {
+    id: string
+    job_status: UserMigrationJobStatus
+    migration_action: 'clone'
+    migration_id: null
+    source_user: BrandUserMigrationUser
+    status: 'in_progress' | 'completed' | 'failed'
+  }
+}
 type ComplianceDeletionStatusObject = {
   account_subdomain: string
   action: string
@@ -6461,27 +4944,25 @@ type ComplianceDeletionStatusObject = {
   user_id: bigint
 }
 type ComplianceDeletionStatusesResponse = {
-  compliance_deletion_statuses?: ComplianceDeletionStatusObject[] | undefined
+  compliance_deletion_statuses?: ComplianceDeletionStatusObject[]
 }
-type UserEntitlementObject = { is_active?: boolean | undefined; name?: string | undefined }
+type UserEntitlementObject = { is_active?: boolean; name?: string }
 type UserEntitlementsFullResponse = {
-  entitlements?:
-    | {
-        chat?: UserEntitlementObject | undefined
-        explore?: UserEntitlementObject | undefined
-        guide?: UserEntitlementObject | undefined
-        talk?: UserEntitlementObject | undefined
-      }
-    | undefined
+  entitlements?: {
+    chat?: UserEntitlementObject
+    explore?: UserEntitlementObject
+    guide?: UserEntitlementObject
+    talk?: UserEntitlementObject
+  }
 }
 type CreateUserGroupMembershipRequest = {
-  group_membership: { default?: boolean | undefined; group_id: bigint }
+  group_membership: { default?: boolean; group_id: bigint }
 }
 type UserIdentityCreateInput = {
-  auto_ownership?: (boolean | null) | undefined
-  ownership?: 'owned' | 'shared' | null | undefined
-  primary?: (boolean | null) | undefined
-  skip_verify_email?: (boolean | null) | undefined
+  auto_ownership?: boolean | null
+  ownership?: 'owned' | 'shared' | null
+  primary?: boolean | null
+  skip_verify_email?: boolean | null
   type:
     | 'email'
     | 'twitter'
@@ -6492,40 +4973,49 @@ type UserIdentityCreateInput = {
     | 'messaging'
     | 'slack'
   value: string
-  verification_method?: 'none' | 'low' | null | undefined
-  verified?: (boolean | null) | undefined
+  verification_method?: 'none' | 'low' | null
+  verified?: boolean | null
 }
 type UserIdentityCreateRequest = { identity: UserIdentityCreateInput }
 type UserIdentityUpdateInput = {
-  auto_ownership?: (boolean | null) | undefined
-  deliverable_state?: 'deliverable' | null | undefined
-  ownership?: 'owned' | 'shared' | null | undefined
-  value?: (string | null) | undefined
-  verification_method?: 'none' | 'low' | null | undefined
-  verified?: (boolean | null) | undefined
+  auto_ownership?: boolean | null
+  deliverable_state?: 'deliverable' | null
+  ownership?: 'owned' | 'shared' | null
+  value?: string | null
+  verification_method?: 'none' | 'low' | null
+  verified?: boolean | null
 }
-type UserIdentityUpdateRequest = { identity?: UserIdentityUpdateInput | null | undefined }
+type UserIdentityUpdateRequest = { identity?: UserIdentityUpdateInput | null }
+type UserMoveReferencesRequest = { brand?: { id?: bigint }; user: { id: bigint } }
+type UserMoveReferencesResponse = {
+  brand_user_migration: {
+    id: string
+    job_status: UserMigrationJobStatus
+    migration_action: 'move_references'
+    migration_id: null
+    source_user: BrandUserMigrationUser
+    status: 'in_progress' | 'completed' | 'failed'
+  }
+}
 type UserOrganizationMembershipInput = { organization_id: bigint }
 type UserOrganizationMembershipRequest = {
   organization_membership: UserOrganizationMembershipInput
 }
-type UserPasswordRequirementsResponse = { requirements?: string[] | undefined }
+type UserPasswordRequirementsResponse = { requirements?: string[] }
 type UserRelatedObject = {
-  assigned_tickets?: number | undefined
-  ccd_tickets?: number | undefined
-  organization_subscriptions?: number | undefined
-  requested_tickets?: number | undefined
+  assigned_tickets?: number
+  ccd_tickets?: number
+  organization_subscriptions?: number
+  requested_tickets?: number
 }
-type UserRelatedResponse = { user_related?: UserRelatedObject | undefined }
-type SessionResponse = { session?: SessionObject[] | undefined }
-type SuspendedUserSummaryObject = {
-  email?: string | undefined
-  id?: bigint | undefined
-  name?: string | undefined
-}
+type UserRelatedResponse = { user_related?: UserRelatedObject }
+type SessionResponse = { session?: SessionObject[] }
+type SuspendedByAgentSummaryObject = { id?: bigint; name?: string }
+type SuspendedByActorObject = { id?: string; zrn_type?: 'agent' | 'messaging_trigger' }
+type SuspendedUserSummaryObject = { email?: string; id?: bigint; name?: string }
 type SuspensionObject = {
-  additional_comments?: (string | null) | undefined
-  id?: string | undefined
+  additional_comments?: string | null
+  id?: string
   reason?:
     | 'abusive_language'
     | 'uncooperative'
@@ -6534,19 +5024,17 @@ type SuspensionObject = {
     | 'parental_time_off'
     | 'sabbatical'
     | 'other_reason'
-    | undefined
-  suspended_at?: string | undefined
-  suspended_by?: { id?: bigint | undefined; name?: string | undefined } | undefined
-  suspended_by_actor?:
-    | { id?: string | undefined; zrn_type?: 'agent' | 'messaging_trigger' | undefined }
-    | undefined
-  suspended_channels?: ('all' | 'messaging')[] | undefined
-  suspended_user?: SuspendedUserSummaryObject | undefined
+    | null
+  suspended_at?: string
+  suspended_by?: SuspendedByAgentSummaryObject
+  suspended_by_actor?: SuspendedByActorObject
+  suspended_channels?: ('all' | 'messaging')[]
+  suspended_user?: SuspendedUserSummaryObject
 }
 type SuspensionResponse = { suspension: SuspensionObject }
 type SuspensionCreateRequest = {
   suspension: {
-    additional_comments?: string | undefined
+    additional_comments?: string
     reason?:
       | 'abusive_language'
       | 'uncooperative'
@@ -6555,14 +5043,13 @@ type SuspensionCreateRequest = {
       | 'parental_time_off'
       | 'sabbatical'
       | 'other_reason'
-      | undefined
-    suspended_by_actor_zrn?: string | undefined
-    suspended_channels?: ('all' | 'messaging')[] | undefined
+    suspended_by_actor_zrn?: string
+    suspended_channels?: ('all' | 'messaging')[]
   }
 }
 type SuspensionUpdateRequest = {
   suspension: {
-    additional_comments?: string | undefined
+    additional_comments?: string
     reason?:
       | 'abusive_language'
       | 'uncooperative'
@@ -6571,156 +5058,187 @@ type SuspensionUpdateRequest = {
       | 'parental_time_off'
       | 'sabbatical'
       | 'other_reason'
-      | undefined
-    suspended_channels?: ('all' | 'messaging')[] | undefined
+    suspended_channels?: ('all' | 'messaging')[]
   }
 }
 type UsersRequest = { users: UserInput[] }
-type CurrentUserResponse = { user?: { authenticity_token?: string | undefined } | undefined }
-type RenewSessionResponse = { authenticity_token?: string | undefined }
+type CurrentUserResponse = { user?: UserObject & { authenticity_token?: string } }
+type RenewSessionResponse = { authenticity_token?: string }
 type UserSettingsResponse = {
-  settings?:
-    | {
-        admin_center?: { has_admin_center_side_nav_open?: boolean | undefined } | undefined
-        agent_home_pinned_views?: (number[] | null) | undefined
-        lotus?:
-          | {
-              agent_workspace_theme_preference?: '0' | '1' | '2' | undefined
-              agent_workspace_theme_preference_for_conversation_panel?: '0' | '1' | '2' | undefined
-              keyboard_shortcuts_enabled?: boolean | undefined
-              macro_shortcuts_enabled?: boolean | undefined
-              show_onboarding_tooltips?: boolean | undefined
-              two_factor_authentication?: boolean | undefined
-            }
-          | undefined
-        shared_views_order?: (number[] | null) | undefined
-      }
-    | undefined
+  settings?: {
+    admin_center?: { has_admin_center_side_nav_open?: boolean }
+    agent_home_pinned_views?: number[] | null
+    lotus?: {
+      agent_workspace_theme_preference?: '0' | '1' | '2'
+      agent_workspace_theme_preference_for_conversation_panel?: '0' | '1' | '2'
+      keyboard_shortcuts_enabled?: boolean
+      macro_shortcuts_enabled?: boolean
+      show_onboarding_tooltips?: boolean
+      two_factor_authentication?: boolean
+    }
+    shared_views_order?: number[] | null
+  }
 }
 type UserSettingsUpdateRequest = {
   settings: {
-    admin_center?: { has_admin_center_side_nav_open?: boolean | undefined } | undefined
-    agent_home_pinned_views?: (number[] | null) | undefined
-    lotus?:
-      | {
-          agent_workspace_theme_preference?: '0' | '1' | '2' | undefined
-          agent_workspace_theme_preference_for_conversation_panel?: '0' | '1' | '2' | undefined
-          keyboard_shortcuts_enabled?: boolean | undefined
-          macro_shortcuts_enabled?: boolean | undefined
-          show_onboarding_tooltips?: boolean | undefined
-        }
-      | undefined
-    shared_views_order?: (number[] | null) | undefined
+    admin_center?: { has_admin_center_side_nav_open?: boolean }
+    agent_home_pinned_views?: number[] | null
+    lotus?: {
+      agent_workspace_theme_preference?: '0' | '1' | '2'
+      agent_workspace_theme_preference_for_conversation_panel?: '0' | '1' | '2'
+      keyboard_shortcuts_enabled?: boolean
+      macro_shortcuts_enabled?: boolean
+      show_onboarding_tooltips?: boolean
+    }
+    shared_views_order?: number[] | null
   }
 }
+type UserUpdateRequest = { user: UserUpdateInput }
 type ViewObject = {
-  active?: boolean | undefined
-  conditions?: { [x: string]: unknown } | undefined
-  created_at?: string | undefined
-  default?: boolean | undefined
-  description?: string | undefined
-  execution?: { [x: string]: unknown } | undefined
-  id?: bigint | undefined
-  position?: number | undefined
-  restriction?: { [x: string]: unknown } | undefined
-  title?: string | undefined
-  updated_at?: string | undefined
+  active?: boolean
+  conditions?: { [key: string]: unknown }
+  created_at?: string
+  default?: boolean
+  description?: string
+  execution?: { [key: string]: unknown }
+  id?: bigint
+  position?: number
+  restriction?: { [key: string]: unknown }
+  title?: string
+  updated_at?: string
 }
 type ViewsResponse = {
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-  views?: ViewObject[] | undefined
+  count?: number
+  next_page?: string | null
+  previous_page?: string | null
+  views?: ViewObject[]
 }
+type ViewConditionInput = {
+  field?: string | null
+  operator?: string | null
+  value?: (string | null) | string[]
+}
+type ViewOutputInput = {
+  columns?: (string | bigint)[] | null
+  group_by?: string | null
+  group_order?: string | null
+  sort_by?: string | null
+  sort_order?: string | null
+} | null
+type ViewRestrictionInput = {
+  id?: bigint | string
+  ids?: (bigint | string)[] | null
+  type: string
+} | null
+type ViewInput = {
+  active?: boolean | null
+  all?: ViewConditionInput[] | null
+  any?: ViewConditionInput[] | null
+  conditions?: { all?: ViewConditionInput[] | null; any?: ViewConditionInput[] | null } | null
+  description?: string | null
+  output?: ViewOutputInput
+  position?: number | null
+  restriction?: ViewRestrictionInput
+  title: string
+}
+type ViewRequest = { view: ViewInput }
 type ViewResponse = {
-  columns?: { [x: string]: unknown }[] | undefined
-  groups?: { [x: string]: unknown }[] | undefined
-  rows?: { [x: string]: unknown }[] | undefined
-  view?: ViewObject | undefined
+  columns?: { [key: string]: unknown }[]
+  groups?: { [key: string]: unknown }[]
+  rows?: { [key: string]: unknown }[]
+  view?: ViewObject
 }
+type ViewUpdateInput = {
+  active?: boolean | null
+  all?: ViewConditionInput[] | null
+  any?: ViewConditionInput[] | null
+  conditions?: { all?: ViewConditionInput[] | null; any?: ViewConditionInput[] | null } | null
+  description?: string | null
+  output?: ViewOutputInput
+  restriction?: ViewRestrictionInput
+  title?: string
+}
+type ViewUpdateRequest = { view: ViewUpdateInput }
 type ViewCountObject = {
-  active?: boolean | undefined
-  fresh?: boolean | undefined
-  pretty?: string | undefined
-  url?: string | undefined
-  value?: (number | null) | undefined
-  view_id?: bigint | undefined
+  active?: boolean
+  fresh?: boolean
+  pretty?: string
+  url?: string
+  value?: number | null
+  view_id?: bigint
 }
-type ViewCountResponse = { view_count?: ViewCountObject | undefined }
-type ViewExportResponse = {
-  export?: { status?: string | undefined; view_id?: bigint | undefined } | undefined
-}
-type ViewsCountResponse = {
-  count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-}
-type ViewCountsResponse = { view_counts?: ViewCountObject[] | undefined }
+type ViewCountResponse = { view_count?: ViewCountObject }
+type ViewExportResponse = { export?: { status?: string; view_id?: bigint } }
+type ViewsCountResponse = { count?: { refreshed_at?: string; value?: number } }
+type ViewCountsResponse = { view_counts?: ViewCountObject[] }
 type ViewPreviewConditionInput = {
-  field?: string | undefined
-  operator?: string | undefined
-  value?: (string | null) | bigint | (string | bigint)[] | undefined
+  field?: string
+  operator?: string
+  value?: (string | null) | bigint | (string | bigint)[]
+}
+type ViewPreviewOutputInput = {
+  columns?: (string | bigint)[]
+  group_by?: string
+  group_order?: string
+  sort_by?: string
+  sort_order?: string
 }
 type ViewPreviewInput = {
-  all?: ViewPreviewConditionInput[] | undefined
-  any?: ViewPreviewConditionInput[] | undefined
-  conditions?:
-    | {
-        all?: ViewPreviewConditionInput[] | undefined
-        any?: ViewPreviewConditionInput[] | undefined
-      }
-    | undefined
-  id?: bigint | string | undefined
-  output?:
-    | {
-        columns?: (string | bigint)[] | undefined
-        group_by?: string | undefined
-        group_order?: string | undefined
-        sort_by?: string | undefined
-        sort_order?: string | undefined
-      }
-    | undefined
+  all?: ViewPreviewConditionInput[]
+  any?: ViewPreviewConditionInput[]
+  conditions?: { all?: ViewPreviewConditionInput[]; any?: ViewPreviewConditionInput[] }
+  id?: bigint | string
+  output?: ViewPreviewOutputInput
 }
-type ViewPreviewRequest = {
-  _include_archive?: boolean | undefined
-  paginate?: boolean | undefined
-  view: ViewPreviewInput
+type ViewPreviewRequest = { _include_archive?: boolean; paginate?: boolean; view: ViewPreviewInput }
+type ViewPreviewCountConditionInput = {
+  field?: string | null
+  operator?: string | null
+  value?: (string | null) | bigint | (string | bigint)[]
 }
+type ViewPreviewCountInput = {
+  all?: ViewPreviewCountConditionInput[] | null
+  any?: ViewPreviewCountConditionInput[] | null
+  conditions?: {
+    all?: ViewPreviewCountConditionInput[] | null
+    any?: ViewPreviewCountConditionInput[] | null
+  } | null
+  id?: (bigint | null) | string
+  output?: ViewOutputInput
+}
+type ViewPreviewCountRequest = { _include_archive?: boolean | null; view: ViewPreviewCountInput }
 type WorkspaceObject = {
-  activated?: boolean | undefined
-  apps?: { [x: string]: unknown }[] | undefined
-  conditions?: ConditionsObject | undefined
-  created_at?: string | undefined
-  description?: string | undefined
-  id?: bigint | undefined
-  macro_ids?: bigint[] | undefined
-  macros?: number[] | undefined
-  position?: number | undefined
-  prefer_workspace_app_order?: boolean | undefined
-  selected_macros?: MacroObject[] | undefined
-  ticket_form_id?: bigint | undefined
-  title?: string | undefined
-  updated_at?: string | undefined
-  url?: string | undefined
+  activated?: boolean
+  apps?: { [key: string]: unknown }[]
+  conditions?: ConditionsObject
+  created_at?: string
+  description?: string
+  id?: bigint
+  macro_ids?: bigint[]
+  macros?: number[]
+  position?: number
+  prefer_workspace_app_order?: boolean
+  selected_macros?: MacroObject[]
+  ticket_form_id?: bigint
+  title?: string
+  updated_at?: string
+  url?: string
 }
-type WorkspaceResponse = {
-  workspaces?: WorkspaceObject[] | undefined
-  count?: number | undefined
-  next_page?: (string | null) | undefined
-  previous_page?: (string | null) | undefined
-}
+type WorkspaceResponse = { workspaces?: WorkspaceObject[] } & OffsetPaginationObject
 type WorkspaceInput = {
-  conditions?: ConditionsObject | undefined
-  description?: string | undefined
-  macros?: number[] | undefined
-  ticket_form_id?: number | undefined
-  title?: string | undefined
+  conditions?: ConditionsObject
+  description?: string
+  macros?: number[]
+  ticket_form_id?: number
+  title?: string
 }
 type OAuthTokenForGrantTypesObject = {
-  access_token?: string | undefined
-  expires_in?: number | undefined
-  refresh_token?: string | undefined
-  refresh_token_expires_in?: number | undefined
-  scope?: string | undefined
-  token_type?: string | undefined
+  access_token?: string
+  expires_in?: number
+  refresh_token?: string
+  refresh_token_expires_in?: number
+  scope?: string
+  token_type?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -6728,7 +5246,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/:target_type/:target_id/relationship_fields/:field_id/:source_type': {
       $get: {
         input: {
-          param: { target_type: string; target_id: bigint; field_id: bigint; source_type: string }
+          param: { target_type: string; target_id: unknown; field_id: unknown; source_type: string }
         }
         output: ReverseLookupResponse
         outputFormat: 'json'
@@ -6747,7 +5265,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: UpdateEmailSettingsRequest }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -6755,7 +5273,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/account/settings': {
       $get: {
-        input: { query: { authenticity_token?: string | undefined } }
+        input: { query: { authenticity_token?: string } }
         output: AccountSettingsResponse
         outputFormat: 'json'
         status: 200
@@ -6780,7 +5298,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/accounts/available': {
       $get: {
         input: { query: { subdomain: string } }
-        output: { success?: boolean | undefined }
+        output: { success?: boolean }
         outputFormat: 'json'
         status: 200
       }
@@ -6790,18 +5308,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            since?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-            per_page?: number | undefined
-            include?: string | undefined
+            since?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            sort?: string
+            per_page?: unknown
+            include?: string
           }
         }
         output: ActivitiesResponse
@@ -6812,7 +5323,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/activities/:activity_id': {
       $get: {
-        input: { param: { activity_id: bigint } }
+        input: { param: { activity_id: unknown } }
         output: ActivityResponse
         outputFormat: 'json'
         status: 200
@@ -6843,19 +5354,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/api_tokens': {
       $get:
         | {
-            input: { query: { include_users?: boolean | undefined } }
+            input: { query: { include_users?: string } }
             output: ApiTokensResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { include_users?: boolean | undefined } }
+            input: { query: { include_users?: string } }
             output: ApiTokenErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { query: { include_users?: boolean | undefined } }
+            input: { query: { include_users?: string } }
             output: {}
             outputFormat: string
             status: 404
@@ -6885,40 +5396,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/api_tokens/:id': {
       $put:
         | {
-            input: { param: { id: bigint } } & { json: UpdateApiTokenRequest }
+            input: { param: { id: unknown } } & { json: UpdateApiTokenRequest }
             output: ApiTokenResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: UpdateApiTokenRequest }
+            input: { param: { id: unknown } } & { json: UpdateApiTokenRequest }
             output: ApiTokenErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } } & { json: UpdateApiTokenRequest }
+            input: { param: { id: unknown } } & { json: UpdateApiTokenRequest }
             output: ApiTokenErrorResponse
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { id: bigint } } & { json: UpdateApiTokenRequest }
+            input: { param: { id: unknown } } & { json: UpdateApiTokenRequest }
             output: ApiTokenValidationErrorResponse
             outputFormat: 'json'
             status: 422
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 400 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 400 }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ApiTokenErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: ApiTokenErrorResponse
             outputFormat: 'json'
             status: 404
@@ -6932,8 +5443,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 approval_request_id: string
                 message: string
-                raw?: ({ [x: string]: unknown } | null) | undefined
-                via?: 'SUPPORT' | 'SLACK' | '' | undefined
+                raw?: any | null
+                via?: 'SUPPORT' | 'SLACK' | '' | null
               }
             }
             output: ApprovalClarificationFlowMessagesShowResponse
@@ -6945,13 +5456,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 approval_request_id: string
                 message: string
-                raw?: ({ [x: string]: unknown } | null) | undefined
-                via?: 'SUPPORT' | 'SLACK' | '' | undefined
+                raw?: any | null
+                via?: 'SUPPORT' | 'SLACK' | '' | null
               }
             }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 400
           }
@@ -6960,11 +5469,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 approval_request_id: string
                 message: string
-                raw?: ({ [x: string]: unknown } | null) | undefined
-                via?: 'SUPPORT' | 'SLACK' | '' | undefined
+                raw?: any | null
+                via?: 'SUPPORT' | 'SLACK' | '' | null
               }
             }
-            output: { errors?: string | undefined }
+            output: { errors?: string }
             outputFormat: 'json'
             status: 403
           }
@@ -6973,13 +5482,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 approval_request_id: string
                 message: string
-                raw?: ({ [x: string]: unknown } | null) | undefined
-                via?: 'SUPPORT' | 'SLACK' | '' | undefined
+                raw?: any | null
+                via?: 'SUPPORT' | 'SLACK' | '' | null
               }
             }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 404
           }
@@ -6988,11 +5495,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 approval_request_id: string
                 message: string
-                raw?: ({ [x: string]: unknown } | null) | undefined
-                via?: 'SUPPORT' | 'SLACK' | '' | undefined
+                raw?: any | null
+                via?: 'SUPPORT' | 'SLACK' | '' | null
               }
             }
-            output: { error?: string | undefined; errors?: { [x: string]: unknown } | undefined }
+            output: { error?: string; errors?: any }
             outputFormat: 'json'
             status: 422
           }
@@ -7008,15 +5515,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { approval_request_id: string } }
-            output: { errors?: string | undefined }
+            output: { errors?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { approval_request_id: string } }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 404
           }
@@ -7027,12 +5532,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'filter[status]'?: string | undefined
-                'filter[assignee_user_id]'?: string | undefined
-                'filter[assignee_group_id]'?: string | undefined
-                before_cursor?: string | undefined
-                after_cursor?: string | undefined
-                include?: string | undefined
+                'filter[status]'?: string
+                'filter[assignee_user_id]'?: string
+                'filter[assignee_group_id]'?: string
+                before_cursor?: string
+                after_cursor?: string
+                include?: string
               }
             }
             output: ApprovalRequestsListResponse
@@ -7042,12 +5547,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                'filter[status]'?: string | undefined
-                'filter[assignee_user_id]'?: string | undefined
-                'filter[assignee_group_id]'?: string | undefined
-                before_cursor?: string | undefined
-                after_cursor?: string | undefined
-                include?: string | undefined
+                'filter[status]'?: string
+                'filter[assignee_user_id]'?: string
+                'filter[assignee_group_id]'?: string
+                before_cursor?: string
+                after_cursor?: string
+                include?: string
               }
             }
             output: ApprovalRequestErrors
@@ -7079,15 +5584,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workflow_instance_id: string; id: string } }
-            output: { errors?: string | undefined }
+            output: { errors?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { workflow_instance_id: string; id: string } }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 404
           }
@@ -7097,7 +5600,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { workflow_instance_id: string; id: string } } & {
-              json: { notes?: string | undefined; status: string }
+              json: { notes?: string; status: string }
             }
             output: ApprovalRequestShowResponse
             outputFormat: 'json'
@@ -7105,37 +5608,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workflow_instance_id: string; id: string } } & {
-              json: { notes?: string | undefined; status: string }
+              json: { notes?: string; status: string }
             }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { workflow_instance_id: string; id: string } } & {
-              json: { notes?: string | undefined; status: string }
+              json: { notes?: string; status: string }
             }
-            output: { errors?: string | undefined }
+            output: { errors?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { workflow_instance_id: string; id: string } } & {
-              json: { notes?: string | undefined; status: string }
+              json: { notes?: string; status: string }
             }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { workflow_instance_id: string; id: string } } & {
-              json: { notes?: string | undefined; status: string }
+              json: { notes?: string; status: string }
             }
-            output: { errors?: string[] | undefined }
+            output: { errors?: string[] }
             outputFormat: 'json'
             status: 422
           }
@@ -7155,9 +5654,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workflow_instance_id: string } } & {
               json: { withdrawn_reason: string }
             }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 400
           }
@@ -7165,7 +5662,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workflow_instance_id: string } } & {
               json: { withdrawn_reason: string }
             }
-            output: { errors?: string[] | undefined }
+            output: { errors?: string[] }
             outputFormat: 'json'
             status: 403
           }
@@ -7173,7 +5670,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workflow_instance_id: string } } & {
               json: { withdrawn_reason: string }
             }
-            output: { errors?: string[] | undefined }
+            output: { errors?: string[] }
             outputFormat: 'json'
             status: 404
           }
@@ -7181,7 +5678,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { workflow_instance_id: string } } & {
               json: { withdrawn_reason: string }
             }
-            output: { errors?: string[] | undefined }
+            output: { errors?: string[] }
             outputFormat: 'json'
             status: 422
           }
@@ -7189,19 +5686,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/attachments/:attachment_id': {
       $get: {
-        input: { param: { attachment_id: bigint } }
+        input: { param: { attachment_id: unknown } }
         output: AttachmentResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { attachment_id: bigint } } & { json: AttachmentUpdateRequest }
+        input: { param: { attachment_id: unknown } } & { json: AttachmentUpdateRequest }
         output: AttachmentResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { attachment_id: bigint } }
+        input: { param: { attachment_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -7212,24 +5709,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            'ids[]'?: bigint[] | undefined
-            'filter[source_type]'?: string | undefined
-            'filter[source_id]'?: bigint | undefined
-            'filter[actor_id]'?: bigint | undefined
-            'filter[ip_address]'?: string | undefined
-            'filter[created_at]'?: string | undefined
-            'filter[action]'?: string | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            sort?: string | undefined
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
+            'ids[]'?: unknown
+            'filter[source_type]'?: string
+            'filter[source_id]'?: unknown
+            'filter[actor_id]'?: unknown
+            'filter[ip_address]'?: string
+            'filter[created_at]'?: string
+            'filter[action]'?: string
+            sort_by?: string
+            sort_order?: string
+            sort?: string
+            page?: { after?: string; before?: string; size?: number }
+            per_page?: unknown
           }
         }
         output: AuditLogsResponse
@@ -7240,7 +5731,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/audit_logs/:audit_log_id': {
       $get: {
-        input: { param: { audit_log_id: bigint } }
+        input: { param: { audit_log_id: unknown } }
         output: AuditLogResponse
         outputFormat: 'json'
         status: 200
@@ -7251,12 +5742,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: {
           query: {
-            'filter[source_type]'?: string | undefined
-            'filter[source_id]'?: bigint | undefined
-            'filter[actor_id]'?: bigint | undefined
-            'filter[ip_address]'?: string | undefined
-            'filter[created_at]'?: string | undefined
-            'filter[action]'?: string | undefined
+            'filter[source_type]'?: string
+            'filter[source_id]'?: unknown
+            'filter[actor_id]'?: unknown
+            'filter[ip_address]'?: string
+            'filter[created_at]'?: string
+            'filter[action]'?: string
           }
         }
         output: string
@@ -7267,15 +5758,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/autocomplete/tags': {
       $get: {
-        input: { query: { name?: string | undefined } }
+        input: { query: { name?: string } }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { per_page?: number | undefined; name?: string | undefined } } & {
-          json: { name?: string | undefined }
-        }
+        input: { query: { per_page?: unknown; name?: string } } & { json: { name?: string } }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
@@ -7286,18 +5775,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            active?: boolean | undefined
-            include?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            active?: string
+            include?: string
           }
         }
         output: AutomationsResponse
@@ -7314,19 +5796,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/automations/:automation_id': {
       $get: {
-        input: { param: { automation_id: bigint } }
+        input: { param: { automation_id: unknown } }
         output: AutomationResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { automation_id: bigint } } & { json: AutomationUpdateRequest }
+        input: { param: { automation_id: unknown } } & { json: AutomationUpdateRequest }
         output: AutomationResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { automation_id: bigint } }
+        input: { param: { automation_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -7339,7 +5821,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/automations/destroy_many': {
       $delete: {
-        input: { query: { ids?: bigint[] | undefined } }
+        input: { query: { ids?: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -7351,10 +5833,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: {
           query: {
             query: string
-            active?: boolean | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            include?: string | undefined
+            active?: string
+            sort_by?: string
+            sort_order?: string
+            include?: string
           }
         }
         output: AutomationsResponse
@@ -7391,7 +5873,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/bookmarks/:bookmark_id': {
       $delete: {
-        input: { param: { bookmark_id: bigint } }
+        input: { param: { bookmark_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -7402,16 +5884,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
           }
         }
         output: BrandAgentsResponse
@@ -7445,19 +5920,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            assignable_from?: bigint | undefined
-            include_deleted?: boolean | undefined
-            include?: 'permissions' | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            assignable_from?: unknown
+            include_deleted?: string
+            include?: 'permissions'
           }
         }
         output: BrandsResponse
@@ -7474,19 +5942,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/brands/:brand_id': {
       $get: {
-        input: { param: { brand_id: bigint } } & { query: { include?: string | undefined } }
+        input: { param: { brand_id: unknown } } & { query: { include?: string } }
         output: BrandResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { brand_id: bigint } } & { json: BrandUpdateRequest }
+        input: { param: { brand_id: unknown } } & { json: BrandUpdateRequest }
         output: BrandResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { brand_id: bigint } }
+        input: { param: { brand_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -7495,7 +5963,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/brands/:brand_id/agents': {
       $get: {
-        input: { param: { brand_id: bigint } }
+        input: { param: { brand_id: unknown } }
         output: BrandAgentsResponse
         outputFormat: 'json'
         status: 200
@@ -7504,7 +5972,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/brands/:brand_id/check_host_mapping': {
       $get: {
-        input: { param: { brand_id: bigint } }
+        input: { param: { brand_id: unknown } }
         output: HostMappingObject
         outputFormat: 'json'
         status: 200
@@ -7513,13 +5981,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/brands/:brand_id/logo': {
       $put: {
-        input: { param: { brand_id: bigint } } & { form: { 'brand[logo][uploaded_data]': File } }
+        input: { param: { brand_id: unknown } } & { form: { 'brand[logo][uploaded_data]': File } }
         output: BrandResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { brand_id: bigint } }
+        input: { param: { brand_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -7528,30 +5996,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/brands/:brand_id/user_migrations': {
       $get: {
-        input: { param: { brand_id: bigint } }
+        input: { param: { brand_id: unknown } }
         output: BrandUserMigrationsResponse
         outputFormat: 'json'
         status: 200
       }
       $post:
         | {
-            input: { param: { brand_id: bigint } } & { json: BrandUserMigrationCreateRequest }
+            input: { param: { brand_id: unknown } } & { json: BrandUserMigrationCreateRequest }
             output: BrandUserMigrationResponse
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { brand_id: bigint } } & { json: BrandUserMigrationCreateRequest }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { brand_id: unknown } } & { json: BrandUserMigrationCreateRequest }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { brand_id: bigint } } & { json: BrandUserMigrationCreateRequest }
+            input: { param: { brand_id: unknown } } & { json: BrandUserMigrationCreateRequest }
             output: {
-              description?: string | undefined
-              details?: { [x: string]: { description?: string | undefined }[] } | undefined
-              error?: string | undefined
+              description?: string
+              details?: { [key: string]: { description?: string }[] }
+              error?: string
             }
             outputFormat: 'json'
             status: 422
@@ -7560,11 +6028,213 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/brands/:brand_id/user_migrations/:migration_id': {
       $get: {
-        input: { param: { brand_id: bigint; migration_id: string } }
+        input: { param: { brand_id: unknown; migration_id: string } }
         output: BrandUserMigrationResponse
         outputFormat: 'json'
         status: 200
       }
+    }
+  } & {
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users': {
+      $get:
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } } & {
+              query: {
+                page?: { after?: string; before?: string; size?: number }
+                status?:
+                  | 'not_started'
+                  | 'in_progress'
+                  | 'failed'
+                  | 'conflicted'
+                  | 'completed'
+                  | 'all'
+              }
+            }
+            output: BrandUserMigrationUsersResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } } & {
+              query: {
+                page?: { after?: string; before?: string; size?: number }
+                status?:
+                  | 'not_started'
+                  | 'in_progress'
+                  | 'failed'
+                  | 'conflicted'
+                  | 'completed'
+                  | 'all'
+              }
+            }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 422
+          }
+    }
+  } & {
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/:user_id': {
+      $get:
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: BrandUserMigrationUserStatusResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: { description?: string; error: string }
+            outputFormat: 'json'
+            status: 404
+          }
+    }
+  } & {
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/:user_id/migrate': {
+      $get:
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: BrandUserMigrationPreviewResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: { error: { message: string; title: string } }
+            outputFormat: 'json'
+            status: 503
+          }
+      $post:
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: BrandUserMigrationResultResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: BrandUserMigrationPreviewResponse | BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string; user_id: unknown } }
+            output: { error: { message: string; title: string } }
+            outputFormat: 'json'
+            status: 503
+          }
+    }
+  } & {
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/inconsistent': {
+      $get: {
+        input: { param: { brand_id: unknown; migration_id: string } } & {
+          query: { page?: { after?: string; before?: string; size?: number } }
+        }
+        output: BrandUserMigrationInconsistenciesResponse
+        outputFormat: 'json'
+        status: 200
+      }
+    }
+  } & {
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/migrate_many': {
+      $post:
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } } & {
+              json: BrandUserMigrationBatchRequest
+            }
+            output: UserMigrationJobStatusResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } } & {
+              json: BrandUserMigrationBatchRequest
+            }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } } & {
+              json: BrandUserMigrationBatchRequest
+            }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 429
+          }
+    }
+  } & {
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/preview_many': {
+      $post:
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } } & {
+              json: BrandUserMigrationBatchRequest
+            }
+            output: UserMigrationJobStatusResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } } & {
+              json: BrandUserMigrationBatchRequest
+            }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } } & {
+              json: BrandUserMigrationBatchRequest
+            }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 429
+          }
+    }
+  } & {
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/validations': {
+      $post:
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } }
+            output: UserMigrationJobStatusResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } }
+            output: { description: string; error: 'Invalid migration status' }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { brand_id: unknown; migration_id: string } }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 429
+          }
     }
   } & {
     '/api/v2/brands/check_host_mapping': {
@@ -7582,7 +6252,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/channels/twitter/monitored_twitter_handles/:monitored_twitter_handle_id': {
       $get: {
-        input: { param: { monitored_twitter_handle_id: bigint } }
+        input: { param: { monitored_twitter_handle_id: unknown } }
         output: TwitterChannelResponse
         outputFormat: 'json'
         status: 200
@@ -7595,7 +6265,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/channels/twitter/tickets/:comment_id/statuses': {
       $get: {
-        input: { param: { comment_id: bigint } } & { query: { ids?: string | undefined } }
+        input: { param: { comment_id: unknown } } & { query: { ids?: string } }
         output: TwitterChannelTwicketStatusResponse
         outputFormat: 'json'
         status: 200
@@ -7605,13 +6275,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/channels/voice/agents/:agent_id/tickets/:ticket_id/display': {
       $post:
         | {
-            input: { param: { agent_id: bigint; ticket_id: bigint } }
+            input: { param: { agent_id: unknown; ticket_id: unknown } }
             output: string
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { agent_id: bigint; ticket_id: bigint } }
+            input: { param: { agent_id: unknown; ticket_id: unknown } }
             output: string
             outputFormat: 'json'
             status: 404
@@ -7621,13 +6291,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/channels/voice/agents/:agent_id/users/:user_id/display': {
       $post:
         | {
-            input: { param: { agent_id: bigint; user_id: bigint } }
+            input: { param: { agent_id: unknown; user_id: unknown } }
             output: string
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { agent_id: bigint; user_id: bigint } }
+            input: { param: { agent_id: unknown; user_id: unknown } }
             output: string
             outputFormat: 'json'
             status: 404
@@ -7667,20 +6337,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?:
-                  | number
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                per_page?: number | undefined
-                integration_id?: string | undefined
-                is_active?: boolean | undefined
-                category?: string | undefined
-                language?: string | undefined
-                name?: string | undefined
+                page?: number | { after?: string; before?: string; size?: number }
+                per_page?: unknown
+                integration_id?: string
+                is_active?: string
+                category?: string
+                language?: string
+                name?: string
               }
             }
             output: WhatsappTemplatesResponse
@@ -7690,23 +6353,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?:
-                  | number
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                per_page?: number | undefined
-                integration_id?: string | undefined
-                is_active?: boolean | undefined
-                category?: string | undefined
-                language?: string | undefined
-                name?: string | undefined
+                page?: number | { after?: string; before?: string; size?: number }
+                per_page?: unknown
+                integration_id?: string
+                is_active?: string
+                category?: string
+                language?: string
+                name?: string
               }
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -7716,25 +6372,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { template_id: string } } & { json: { is_active: boolean } }
-            output: { whatsapp_template?: WhatsappTemplateObject | undefined }
+            output: { whatsapp_template?: WhatsappTemplateObject }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { template_id: string } } & { json: { is_active: boolean } }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { template_id: string } } & { json: { is_active: boolean } }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { template_id: string } } & { json: { is_active: boolean } }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -7743,14 +6399,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/channels/whatsapp_templates/languages': {
       $get:
         | {
-            input: { query: { integration_id?: string | undefined } }
+            input: { query: { integration_id?: string } }
             output: WhatsappTemplateLanguagesResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { integration_id?: string | undefined } }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { query: { integration_id?: string } }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -7766,19 +6422,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: { is_active: boolean; template_ids: string[] } }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { json: { is_active: boolean; template_ids: string[] } }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { json: { is_active: boolean; template_ids: string[] } }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -7792,8 +6448,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/chat_file_redactions/:ticket_id': {
       $put: {
-        input: { param: { ticket_id: bigint } } & {
-          json: { [x: string]: unknown } | { [x: string]: unknown }
+        input: { param: { ticket_id: unknown } } & {
+          json: { [key: string]: unknown } | { [key: string]: unknown }
         }
         output: TicketChatCommentRedactionResponse
         outputFormat: 'json'
@@ -7804,16 +6460,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/chat_redactions/:ticket_id': {
       $put:
         | {
-            input: { param: { ticket_id: bigint } } & {
-              json: { [x: string]: unknown } | { [x: string]: unknown }
+            input: { param: { ticket_id: unknown } } & {
+              json: { [key: string]: unknown } | { [key: string]: unknown }
             }
             output: TicketChatCommentRedactionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { ticket_id: bigint } } & {
-              json: { [x: string]: unknown } | { [x: string]: unknown }
+            input: { param: { ticket_id: unknown } } & {
+              json: { [key: string]: unknown } | { [key: string]: unknown }
             }
             output: TicketRedactionConflictError
             outputFormat: 'json'
@@ -7824,38 +6480,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/comment_redactions/:ticket_comment_id': {
       $put:
         | {
-            input: { param: { ticket_comment_id: bigint } } & {
-              json: {
-                external_attachment_urls?: string[] | undefined
-                html_body?: string | undefined
-                ticket_id: bigint
-              }
+            input: { param: { ticket_comment_id: unknown } } & {
+              json: { external_attachment_urls?: string[]; html_body?: string; ticket_id: bigint }
             }
             output: TicketCommentResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { ticket_comment_id: bigint } } & {
-              json: {
-                external_attachment_urls?: string[] | undefined
-                html_body?: string | undefined
-                ticket_id: bigint
-              }
+            input: { param: { ticket_comment_id: unknown } } & {
+              json: { external_attachment_urls?: string[]; html_body?: string; ticket_id: bigint }
             }
             output: TicketRedactionConflictError
             outputFormat: 'json'
             status: 409
           }
         | {
-            input: { param: { ticket_comment_id: bigint } } & {
-              json: {
-                external_attachment_urls?: string[] | undefined
-                html_body?: string | undefined
-                ticket_id: bigint
-              }
+            input: { param: { ticket_comment_id: unknown } } & {
+              json: { external_attachment_urls?: string[]; html_body?: string; ticket_id: bigint }
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 429
           }
@@ -7864,7 +6508,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/countries.json': {
       $get: {
         input: {}
-        output: { countries?: CountryObject[] | undefined }
+        output: { countries?: CountryObject[] }
         outputFormat: 'json'
         status: 200
       }
@@ -7872,8 +6516,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/countries/:id.json': {
       $get: {
-        input: { param: { id: number } }
-        output: { country?: CountryObject | undefined }
+        input: { param: { id: unknown } }
+        output: { country?: CountryObject }
         outputFormat: 'json'
         status: 200
       }
@@ -7881,7 +6525,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/custom_objects': {
       $get: {
-        input: { query: { include_ui_path?: boolean | undefined } }
+        input: { query: { include_ui_path?: string } }
         output: CustomObjectsResponse
         outputFormat: 'json'
         status: 200
@@ -7897,10 +6541,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/custom_objects/:custom_object_key': {
       $get: {
         input: { param: { custom_object_key: string } } & {
-          query: {
-            include_permissions_metadata?: boolean | undefined
-            include_ui_path?: boolean | undefined
-          }
+          query: { include_permissions_metadata?: string; include_ui_path?: string }
         }
         output: CustomObjectResponse
         outputFormat: 'json'
@@ -7970,7 +6611,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/custom_objects/:custom_object_key/fields': {
       $get: {
         input: { param: { custom_object_key: string } } & {
-          query: { include_standard_fields?: boolean | undefined }
+          query: { include_standard_fields?: string }
         }
         output: CustomObjectFieldsResponse
         outputFormat: 'json'
@@ -7987,7 +6628,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/custom_objects/:custom_object_key/fields/:custom_object_field_key_or_id': {
       $get: {
         input: { param: { custom_object_key: string; custom_object_field_key_or_id: string } } & {
-          query: { include_standard_fields?: boolean | undefined }
+          query: { include_standard_fields?: string }
         }
         output: CustomObjectFieldResponse
         outputFormat: 'json'
@@ -8032,7 +6673,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { custom_object_key: string } } & {
               json: CustomObjectRecordsBulkCreateRequest
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8095,12 +6736,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                'filter[ids]'?: string | undefined
-                'filter[external_ids]'?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                'filter[ids]'?: string
+                'filter[external_ids]'?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             }
             output: CustomObjectRecordsResponse
@@ -8110,12 +6751,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                'filter[ids]'?: string | undefined
-                'filter[external_ids]'?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                'filter[ids]'?: string
+                'filter[external_ids]'?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             }
             output: {}
@@ -8125,12 +6766,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                'filter[ids]'?: string | undefined
-                'filter[external_ids]'?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                'filter[ids]'?: string
+                'filter[external_ids]'?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             }
             output: {}
@@ -8146,9 +6787,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch: {
         input: { param: { custom_object_key: string } } & {
           query: {
-            external_id?: string | undefined
-            name?: string | undefined
-            unique_field_value?: { [x: string]: string } | undefined
+            external_id?: string
+            name?: string
+            unique_field_value?: { [key: string]: string }
           }
         } & { json: CustomObjectRecordsUpsertRequest }
         output: CustomObjectRecordResponse
@@ -8158,9 +6799,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete: {
         input: { param: { custom_object_key: string } } & {
           query: {
-            external_id?: string | undefined
-            name?: string | undefined
-            unique_field_value?: { [x: string]: string } | undefined
+            external_id?: string
+            name?: string
+            unique_field_value?: { [key: string]: string }
           }
         }
         output: {}
@@ -8215,7 +6856,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { custom_object_key: string; record_id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8244,7 +6885,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { custom_object_key: string; record_id: string } } & {
               form: { uploaded_data: File }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8264,7 +6905,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { custom_object_key: string; record_id: string; id: string } } & {
               json: CustomObjectRecordAttachmentUpdateRequest
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8277,7 +6918,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { custom_object_key: string; record_id: string; id: string } }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -8287,23 +6928,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { custom_object_key: string; record_id: string; id: string } } & {
-              query: { inline?: boolean | undefined }
+              query: { inline?: string }
             }
-            output: File
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { custom_object_key: string; record_id: string; id: string } } & {
-              query: { inline?: boolean | undefined }
+              query: { inline?: string }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { custom_object_key: string; record_id: string; id: string } } & {
-              query: { inline?: boolean | undefined }
+              query: { inline?: string }
             }
             output: {}
             outputFormat: string
@@ -8311,7 +6952,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { custom_object_key: string; record_id: string; id: string } } & {
-              query: { inline?: boolean | undefined }
+              query: { inline?: string }
             }
             output: {}
             outputFormat: string
@@ -8324,16 +6965,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                name?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
-                field_id?: string | undefined
-                source?: string | undefined
-                'filter[dynamic_values]'?: { [x: string]: number } | undefined
-                requester_id?: bigint | undefined
-                assignee_id?: bigint | undefined
-                organization_id?: bigint | undefined
+                name?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
+                field_id?: string
+                source?: string
+                'filter[dynamic_values]'?: { [key: string]: number }
+                requester_id?: unknown
+                assignee_id?: unknown
+                organization_id?: unknown
+                ticket_id?: string
               }
             }
             output: CustomObjectRecordsResponse
@@ -8343,16 +6985,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                name?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
-                field_id?: string | undefined
-                source?: string | undefined
-                'filter[dynamic_values]'?: { [x: string]: number } | undefined
-                requester_id?: bigint | undefined
-                assignee_id?: bigint | undefined
-                organization_id?: bigint | undefined
+                name?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
+                field_id?: string
+                source?: string
+                'filter[dynamic_values]'?: { [key: string]: number }
+                requester_id?: unknown
+                assignee_id?: unknown
+                organization_id?: unknown
+                ticket_id?: string
               }
             }
             output: {}
@@ -8362,16 +7005,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                name?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
-                field_id?: string | undefined
-                source?: string | undefined
-                'filter[dynamic_values]'?: { [x: string]: number } | undefined
-                requester_id?: bigint | undefined
-                assignee_id?: bigint | undefined
-                organization_id?: bigint | undefined
+                name?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
+                field_id?: string
+                source?: string
+                'filter[dynamic_values]'?: { [key: string]: number }
+                requester_id?: unknown
+                assignee_id?: unknown
+                organization_id?: unknown
+                ticket_id?: string
               }
             }
             output: {}
@@ -8384,11 +7028,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { custom_object_key: string } }
-            output: {
-              count?:
-                | { [x: string]: { refreshed_at?: string | undefined; value?: number | undefined } }
-                | undefined
-            }
+            output: { count?: { [key: string]: { refreshed_at?: string; value?: number } } }
             outputFormat: 'json'
             status: 200
           }
@@ -8405,11 +7045,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                query?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                query?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             }
             output: CustomObjectRecordsResponse
@@ -8419,11 +7059,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                query?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                query?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             }
             output: {}
@@ -8433,11 +7073,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                query?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                query?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             }
             output: {}
@@ -8448,11 +7088,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                query?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                query?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             } & {
               json:
@@ -8466,11 +7106,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                query?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                query?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             } & {
               json:
@@ -8484,11 +7124,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                query?: string | undefined
-                sort?: string | undefined
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                query?: string
+                sort?: string
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             } & {
               json:
@@ -8506,9 +7146,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                external_id?: string | undefined
-                name?: string | undefined
-                unique_field_value?: { [x: string]: string } | undefined
+                external_id?: string
+                name?: string
+                unique_field_value?: { [key: string]: string }
               }
             }
             output: CustomObjectRecordResponse
@@ -8518,9 +7158,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                external_id?: string | undefined
-                name?: string | undefined
-                unique_field_value?: { [x: string]: string } | undefined
+                external_id?: string
+                name?: string
+                unique_field_value?: { [key: string]: string }
               }
             }
             output: {}
@@ -8530,9 +7170,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                external_id?: string | undefined
-                name?: string | undefined
-                unique_field_value?: { [x: string]: string } | undefined
+                external_id?: string
+                name?: string
+                unique_field_value?: { [key: string]: string }
               }
             }
             output: {}
@@ -8545,9 +7185,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put: {
         input: { param: { custom_object_key: string } } & {
           query: {
-            external_id?: string | undefined
-            name?: string | undefined
-            unique_field_value?: { [x: string]: string } | undefined
+            external_id?: string
+            name?: string
+            unique_field_value?: { [key: string]: string }
           }
         } & { json: CustomObjectRecordsUpsertRequest }
         output: CustomObjectRecordResponse
@@ -8557,9 +7197,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch: {
         input: { param: { custom_object_key: string } } & {
           query: {
-            external_id?: string | undefined
-            name?: string | undefined
-            unique_field_value?: { [x: string]: string } | undefined
+            external_id?: string
+            name?: string
+            unique_field_value?: { [key: string]: string }
           }
         } & { json: CustomObjectRecordsUpsertRequest }
         output: CustomObjectRecordResponse
@@ -8571,11 +7211,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/custom_objects/:custom_object_key/triggers': {
       $get: {
         input: { param: { custom_object_key: string } } & {
-          query: {
-            active?: boolean | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-          }
+          query: { active?: string; sort_by?: string; sort_order?: string }
         }
         output: ObjectTriggersResponse
         outputFormat: 'json'
@@ -8591,13 +7227,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/custom_objects/:custom_object_key/triggers/:trigger_id': {
       $get: {
-        input: { param: { custom_object_key: string; trigger_id: bigint } }
+        input: { param: { custom_object_key: string; trigger_id: unknown } }
         output: ObjectTriggerResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { custom_object_key: string; trigger_id: bigint } } & {
+        input: { param: { custom_object_key: string; trigger_id: unknown } } & {
           json: ObjectTriggerUpdateRequest
         }
         output: ObjectTriggerResponse
@@ -8605,7 +7241,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { custom_object_key: string; trigger_id: bigint } }
+        input: { param: { custom_object_key: string; trigger_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -8615,7 +7251,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/custom_objects/:custom_object_key/triggers/active': {
       $get: {
         input: { param: { custom_object_key: string } } & {
-          query: { sort_by?: string | undefined; sort_order?: string | undefined }
+          query: { sort_by?: string; sort_order?: string }
         }
         output: ObjectTriggersResponse
         outputFormat: 'json'
@@ -8645,13 +7281,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: { param: { custom_object_key: string } } & {
           query: {
-            query?: string | undefined
-            filter?: string | undefined
-            active?: boolean | undefined
-            sort?: string | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            include?: string | undefined
+            query?: string
+            filter?: string
+            active?: string
+            sort?: string
+            sort_by?: string
+            sort_order?: string
+            include?: string
           }
         }
         output: ObjectTriggersResponse
@@ -8684,19 +7320,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/custom_roles/:custom_role_id': {
       $get: {
-        input: { param: { custom_role_id: bigint } }
+        input: { param: { custom_role_id: unknown } }
         output: CustomRoleResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { custom_role_id: bigint } }
+        input: { param: { custom_role_id: unknown } }
         output: CustomRoleResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { custom_role_id: bigint } }
+        input: { param: { custom_role_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -8714,13 +7350,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/custom_statuses': {
       $get: {
-        input: {
-          query: {
-            status_categories?: string | undefined
-            active?: boolean | undefined
-            default?: boolean | undefined
-          }
-        }
+        input: { query: { status_categories?: string; active?: string; default?: string } }
         output: CustomStatusesResponse
         outputFormat: 'json'
         status: 200
@@ -8735,19 +7365,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/custom_statuses/:custom_status_id': {
       $get: {
-        input: { param: { custom_status_id: bigint } }
+        input: { param: { custom_status_id: unknown } }
         output: CustomStatusResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { custom_status_id: bigint } } & { json: CustomStatusUpdateRequest }
+        input: { param: { custom_status_id: unknown } } & { json: CustomStatusUpdateRequest }
         output: CustomStatusResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { custom_status_id: bigint } }
+        input: { param: { custom_status_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -8756,8 +7386,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/custom_statuses/:custom_status_id/ticket_form_statuses': {
       $post: {
-        input: { param: { custom_status_id: bigint } } & {
-          json: { ticket_form_status?: { ticket_form_id?: bigint | undefined }[] | undefined }
+        input: { param: { custom_status_id: unknown } } & {
+          json: { ticket_form_status?: { ticket_form_id?: bigint }[] }
         }
         output: TicketFormStatusesResponse
         outputFormat: 'json'
@@ -8767,7 +7397,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/custom_statuses/show_many': {
       $get: {
-        input: { query: { ids?: string | undefined } }
+        input: { query: { ids?: string } }
         output: CustomStatusesResponse
         outputFormat: 'json'
         status: 200
@@ -8790,18 +7420,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'group'
               | 'assignee'
               | 'assignee.name'
-              | undefined
-            sort_order?: 'asc' | 'desc' | undefined
-            support_type_scope?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
+            sort_order?: 'asc' | 'desc'
+            support_type_scope?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
           }
         }
         output: ListDeletedTicketsResponse
@@ -8812,7 +7434,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/deleted_tickets/:ticket_id': {
       $delete: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -8821,7 +7443,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/deleted_tickets/:ticket_id/restore': {
       $put: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
@@ -8845,18 +7467,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            limit?: number | undefined
-            order?: 'asc' | 'desc' | 'ASC' | 'DESC' | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            limit?: unknown
+            order?: 'asc' | 'desc' | 'ASC' | 'DESC'
           }
         }
         output: DeletedUsersResponse
@@ -8867,13 +7482,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/deleted_users/:deleted_user_id': {
       $get: {
-        input: { param: { deleted_user_id: bigint } }
+        input: { param: { deleted_user_id: unknown } }
         output: DeletedUserResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { deleted_user_id: bigint } }
+        input: { param: { deleted_user_id: unknown } }
         output: DeletedUserResponse
         outputFormat: 'json'
         status: 200
@@ -8887,13 +7502,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/deletion_schedules': {
       $get: {
         input: {}
-        output: { deletion_schedules?: DeletionSchedule[] | undefined }
+        output: { deletion_schedules?: DeletionSchedule[] }
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { json: { deletion_schedule?: DeletionSchedule | undefined } }
-        output: { deletion_schedule?: DeletionSchedule | undefined }
+        input: { json: { deletion_schedule?: DeletionSchedule } }
+        output: { deletion_schedule?: DeletionSchedule }
         outputFormat: 'json'
         status: 201
       }
@@ -8901,21 +7516,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/deletion_schedules/:deletion_schedule_id': {
       $get: {
-        input: { param: { deletion_schedule_id: bigint } }
-        output: { deletion_schedule?: DeletionSchedule | undefined }
+        input: { param: { deletion_schedule_id: unknown } }
+        output: { deletion_schedule?: DeletionSchedule }
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { deletion_schedule_id: bigint } } & {
-          json: { deletion_schedule?: DeletionSchedule | undefined }
+        input: { param: { deletion_schedule_id: unknown } } & {
+          json: { deletion_schedule?: DeletionSchedule }
         }
-        output: { deletion_schedule?: DeletionSchedule | undefined }
+        output: { deletion_schedule?: DeletionSchedule }
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { deletion_schedule_id: bigint } }
+        input: { param: { deletion_schedule_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -8926,16 +7541,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
           }
         }
         output: DynamicContentsResponse
@@ -8952,13 +7560,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/dynamic_content/items/:dynamic_content_item_id': {
       $get: {
-        input: { param: { dynamic_content_item_id: bigint } }
+        input: { param: { dynamic_content_item_id: unknown } }
         output: DynamicContentResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { dynamic_content_item_id: bigint } } & {
+        input: { param: { dynamic_content_item_id: unknown } } & {
           json: DynamicContentUpdateRequest
         }
         output: DynamicContentResponse
@@ -8966,7 +7574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { dynamic_content_item_id: bigint } }
+        input: { param: { dynamic_content_item_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -8975,18 +7583,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/dynamic_content/items/:dynamic_content_item_id/variants': {
       $get: {
-        input: { param: { dynamic_content_item_id: bigint } } & {
+        input: { param: { dynamic_content_item_id: unknown } } & {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
           }
         }
         output: DynamicContentVariantsResponse
@@ -8994,7 +7595,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { dynamic_content_item_id: bigint } } & {
+        input: { param: { dynamic_content_item_id: unknown } } & {
           json: DynamicContentVariantRequest
         }
         output: DynamicContentVariantResponse
@@ -9005,21 +7606,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/dynamic_content/items/:dynamic_content_item_id/variants/:dynamic_content_variant_id': {
       $get: {
-        input: { param: { dynamic_content_item_id: bigint; dynamic_content_variant_id: bigint } }
+        input: { param: { dynamic_content_item_id: unknown; dynamic_content_variant_id: unknown } }
         output: DynamicContentVariantResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
         input: {
-          param: { dynamic_content_item_id: bigint; dynamic_content_variant_id: bigint }
+          param: { dynamic_content_item_id: unknown; dynamic_content_variant_id: unknown }
         } & { json: DynamicContentVariantUpdateRequest }
         output: DynamicContentVariantResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { dynamic_content_item_id: bigint; dynamic_content_variant_id: bigint } }
+        input: { param: { dynamic_content_item_id: unknown; dynamic_content_variant_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -9028,7 +7629,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/dynamic_content/items/:dynamic_content_item_id/variants/create_many': {
       $post: {
-        input: { param: { dynamic_content_item_id: bigint } } & {
+        input: { param: { dynamic_content_item_id: unknown } } & {
           json: DynamicContentVariantsCreateManyRequest
         }
         output: JobStatusResponse
@@ -9039,7 +7640,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/dynamic_content/items/:dynamic_content_item_id/variants/update_many': {
       $put: {
-        input: { param: { dynamic_content_item_id: bigint } } & {
+        input: { param: { dynamic_content_item_id: unknown } } & {
           json: DynamicContentVariantsUpdateManyRequest
         }
         output: JobStatusResponse
@@ -9050,24 +7651,210 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/dynamic_content/items/show_many': {
       $get: {
-        input: { query: { identifiers?: string | undefined } }
+        input: { query: { identifiers?: string } }
         output: DynamicContentsResponse
         outputFormat: 'json'
         status: 200
       }
     }
   } & {
+    '/api/v2/email_notification_templates': {
+      $get:
+        | {
+            input: {
+              query: {
+                filter?: { brand_ids?: string }
+                sort?: 'created_at' | '-created_at' | 'updated_at' | '-updated_at'
+                page?: { after?: string; before?: string; size?: number }
+              }
+            }
+            output: EmailNotificationTemplatesResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                filter?: { brand_ids?: string }
+                sort?: 'created_at' | '-created_at' | 'updated_at' | '-updated_at'
+                page?: { after?: string; before?: string; size?: number }
+              }
+            }
+            output: EmailNotificationTemplateRequestError
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: {
+                filter?: { brand_ids?: string }
+                sort?: 'created_at' | '-created_at' | 'updated_at' | '-updated_at'
+                page?: { after?: string; before?: string; size?: number }
+              }
+            }
+            output: EmailNotificationTemplateNotFoundError
+            outputFormat: 'json'
+            status: 404
+          }
+      $post:
+        | {
+            input: { query: { reassign_brands?: string } } & {
+              json: EmailNotificationTemplateCreateRequest
+            }
+            output: EmailNotificationTemplateResponse
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: { query: { reassign_brands?: string } } & {
+              json: EmailNotificationTemplateCreateRequest
+            }
+            output: EmailNotificationTemplateNotFoundError
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { query: { reassign_brands?: string } } & {
+              json: EmailNotificationTemplateCreateRequest
+            }
+            output: EmailNotificationTemplateRecordInvalidError
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { query: { reassign_brands?: string } } & {
+              json: EmailNotificationTemplateCreateRequest
+            }
+            output: EmailNotificationTemplateRequestError
+            outputFormat: 'json'
+            status: 429
+          }
+    }
+  } & {
+    '/api/v2/email_notification_templates/:email_notification_template_id': {
+      $get:
+        | {
+            input: { param: { email_notification_template_id: string } }
+            output: EmailNotificationTemplateResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { email_notification_template_id: string } }
+            output: EmailNotificationTemplateNotFoundError
+            outputFormat: 'json'
+            status: 404
+          }
+      $put:
+        | {
+            input: { param: { email_notification_template_id: string } } & {
+              query: { reassign_brands?: string }
+            } & { json: EmailNotificationTemplateUpdateRequest }
+            output: EmailNotificationTemplateResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { email_notification_template_id: string } } & {
+              query: { reassign_brands?: string }
+            } & { json: EmailNotificationTemplateUpdateRequest }
+            output: EmailNotificationTemplateNotFoundError
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { email_notification_template_id: string } } & {
+              query: { reassign_brands?: string }
+            } & { json: EmailNotificationTemplateUpdateRequest }
+            output: EmailNotificationTemplateRecordInvalidError
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { email_notification_template_id: string } } & {
+              query: { reassign_brands?: string }
+            } & { json: EmailNotificationTemplateUpdateRequest }
+            output: EmailNotificationTemplateRequestError
+            outputFormat: 'json'
+            status: 429
+          }
+      $delete:
+        | {
+            input: { param: { email_notification_template_id: string } }
+            output: {}
+            outputFormat: string
+            status: 204
+          }
+        | {
+            input: { param: { email_notification_template_id: string } }
+            output: EmailNotificationTemplateNotFoundError
+            outputFormat: 'json'
+            status: 404
+          }
+        | {
+            input: { param: { email_notification_template_id: string } }
+            output: EmailNotificationTemplateRequestError
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { email_notification_template_id: string } }
+            output: EmailNotificationTemplateRequestError
+            outputFormat: 'json'
+            status: 429
+          }
+    }
+  } & {
+    '/api/v2/email_notification_templates/show_many': {
+      $get:
+        | {
+            input: {
+              query: {
+                ids?: string
+                brand_ids?: string
+                sort?: 'created_at' | '-created_at' | 'updated_at' | '-updated_at'
+                page?: { after?: string; before?: string; size?: number }
+              }
+            }
+            output: EmailNotificationTemplatesResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                ids?: string
+                brand_ids?: string
+                sort?: 'created_at' | '-created_at' | 'updated_at' | '-updated_at'
+                page?: { after?: string; before?: string; size?: number }
+              }
+            }
+            output: EmailNotificationTemplateRequestError
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              query: {
+                ids?: string
+                brand_ids?: string
+                sort?: 'created_at' | '-created_at' | 'updated_at' | '-updated_at'
+                page?: { after?: string; before?: string; size?: number }
+              }
+            }
+            output: EmailNotificationTemplateNotFoundError
+            outputFormat: 'json'
+            status: 404
+          }
+    }
+  } & {
     '/api/v2/email_notifications': {
       $get: {
         input: {
           query: {
-            filter: {
-              comment_id?: bigint | undefined
-              notification_id?: bigint | undefined
-              ticket_id?: bigint | undefined
-            }
-            per_page?: number | undefined
-            sort?: string | undefined
+            filter: { comment_id?: bigint; notification_id?: bigint; ticket_id?: bigint }
+            per_page?: unknown
+            sort?: string
           }
         }
         output: EmailNotificationsResponse
@@ -9078,7 +7865,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/email_notifications/:notification_id': {
       $get: {
-        input: { param: { notification_id: bigint } }
+        input: { param: { notification_id: unknown } }
         output: EmailNotificationResponse
         outputFormat: 'json'
         status: 200
@@ -9087,13 +7874,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/email_notifications/show_many': {
       $get: {
-        input: {
-          query: {
-            ids?: string | undefined
-            comment_ids?: string | undefined
-            ticket_ids?: string | undefined
-          }
-        }
+        input: { query: { ids?: string; comment_ids?: string; ticket_ids?: string } }
         output: EmailNotificationsResponse
         outputFormat: 'json'
         status: 200
@@ -9102,19 +7883,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/end_users/:user_id/identities': {
       $get: {
-        input: { param: { user_id: bigint } } & {
-          query: { 'type[]'?: ('email' | 'phone_number')[] | undefined }
-        }
+        input: { param: { user_id: unknown } } & { query: { 'type[]'?: unknown } }
         output: UserIdentitiesResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { user_id: bigint } } & {
-          query: {
-            brand_id?: bigint | undefined
-            'type[]'?: ('email' | 'phone_number')[] | undefined
-          }
+        input: { param: { user_id: unknown } } & {
+          query: { brand_id?: unknown; 'type[]'?: unknown }
         } & { json: EndUserIdentityCreateRequest }
         output: UserIdentityResponse
         outputFormat: 'json'
@@ -9124,13 +7900,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/end_users/:user_id/identities/:user_identity_id': {
       $get: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } }
+        input: { param: { user_id: unknown; user_identity_id: unknown } }
         output: UserIdentityResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } }
+        input: { param: { user_id: unknown; user_identity_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -9139,7 +7915,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/end_users/:user_id/identities/:user_identity_id/make_primary': {
       $put: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } }
+        input: { param: { user_id: unknown; user_identity_id: unknown } }
         output: UserIdentitiesResponse
         outputFormat: 'json'
         status: 200
@@ -9148,7 +7924,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/end_users/:user_id/identities/:user_identity_id/request_verification': {
       $put: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } }
+        input: { param: { user_id: unknown; user_identity_id: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
@@ -9159,17 +7935,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include?: string
           }
         }
         output: GroupMembershipsResponse
@@ -9186,13 +7955,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/group_memberships/:group_membership_id': {
       $get: {
-        input: { param: { group_membership_id: bigint } }
+        input: { param: { group_membership_id: unknown } }
         output: GroupMembershipResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { group_membership_id: bigint } }
+        input: { param: { group_membership_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -9214,7 +7983,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/group_memberships/destroy_many': {
       $delete: {
-        input: { query: { ids?: string | undefined } }
+        input: { query: { ids?: string } }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -9226,17 +7995,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: GroupSLAPoliciesResponse; outputFormat: 'json'; status: 200 }
         | {
             input: {}
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: {}
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 403
           }
@@ -9258,25 +8023,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { group_sla_policy_id: string } }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { group_sla_policy_id: string } }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { group_sla_policy_id: string } }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 404
           }
@@ -9319,23 +8078,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: GroupSLAPolicyReorderRequest }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { json: GroupSLAPolicyReorderRequest }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { json: GroupSLAPolicyReorderRequest }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 422
           }
@@ -9345,20 +8100,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            exclude_deleted?: boolean | undefined
-            include?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
+            exclude_deleted?: string
+            include?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
           }
         }
         output: GroupsResponse
@@ -9375,19 +8123,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/groups/:group_id': {
       $get: {
-        input: { param: { group_id: bigint } } & { query: { include?: string | undefined } }
+        input: { param: { group_id: unknown } } & { query: { include?: string } }
         output: GroupResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { group_id: bigint } } & { json: UpdateGroupRequest }
+        input: { param: { group_id: unknown } } & { json: UpdateGroupRequest }
         output: GroupResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { group_id: bigint } }
+        input: { param: { group_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -9396,7 +8144,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/groups/:group_id/memberships': {
       $get: {
-        input: { param: { group_id: bigint } }
+        input: { param: { group_id: unknown } }
         output: GroupMembershipsResponse
         outputFormat: 'json'
         status: 200
@@ -9405,7 +8153,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/groups/:group_id/memberships/assignable': {
       $get: {
-        input: { param: { group_id: bigint } }
+        input: { param: { group_id: unknown } }
         output: GroupMembershipsResponse
         outputFormat: 'json'
         status: 200
@@ -9414,12 +8162,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/groups/:group_id/users': {
       $get: {
-        input: { param: { group_id: bigint } } & {
+        input: { param: { group_id: unknown } } & {
           query: {
-            role?: string | undefined
-            'role[]'?: string[] | undefined
-            permission_set?: bigint | undefined
-            external_id?: string | undefined
+            role?: string
+            'role[]'?: unknown
+            permission_set?: unknown
+            external_id?: string
           }
         }
         output: UsersResponse
@@ -9430,12 +8178,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/groups/:group_id/users/count': {
       $get: {
-        input: { param: { group_id: bigint } } & {
-          query: {
-            role?: string | undefined
-            'role[]'?: string[] | undefined
-            permission_set?: bigint | undefined
-          }
+        input: { param: { group_id: unknown } } & {
+          query: { role?: string; 'role[]'?: unknown; permission_set?: unknown }
         }
         output: CountResponse
         outputFormat: 'json'
@@ -9461,16 +8205,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                sort?: string | undefined
-                include_boundary_indicators?: boolean | undefined
-                include_item_cursors?: boolean | undefined
+                page?: { after?: string; before?: string; size?: number }
+                sort?: string
+                include_boundary_indicators?: string
+                include_item_cursors?: string
               }
             }
             output: AvailableAgentsResponse
@@ -9480,19 +8218,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                sort?: string | undefined
-                include_boundary_indicators?: boolean | undefined
-                include_item_cursors?: boolean | undefined
+                page?: { after?: string; before?: string; size?: number }
+                sort?: string
+                include_boundary_indicators?: string
+                include_item_cursors?: string
               }
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 403
           }
@@ -9508,9 +8240,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/imports/tickets': {
       $post: {
-        input: { query: { archive_immediately?: boolean | undefined } } & {
-          json: TicketImportRequest
-        }
+        input: { query: { archive_immediately?: string } } & { json: TicketImportRequest }
         output: TicketResponse
         outputFormat: 'json'
         status: 201
@@ -9519,9 +8249,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/imports/tickets/create_many': {
       $post: {
-        input: { query: { archive_immediately?: boolean | undefined } } & {
-          json: TicketBulkImportRequest
-        }
+        input: { query: { archive_immediately?: string } } & { json: TicketBulkImportRequest }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -9530,7 +8258,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/incremental/:incremental_resource/sample': {
       $get: {
-        input: { param: { incremental_resource: string } } & { query: { start_time: number } }
+        input: { param: { incremental_resource: string } } & { query: { start_time: unknown } }
         output: TimeBasedExportIncrementalTicketsResponse
         outputFormat: 'json'
         status: 200
@@ -9542,10 +8270,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                start_time?: number | undefined
-                cursor?: string | undefined
-                per_page?: number | undefined
-                'filter[exclude_deleted]'?: boolean | undefined
+                start_time?: unknown
+                cursor?: string
+                per_page?: unknown
+                'filter[exclude_deleted]'?: string
               }
             }
             output: IncrementalCustomObjectRecordsResponse
@@ -9555,105 +8283,65 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                start_time?: number | undefined
-                cursor?: string | undefined
-                per_page?: number | undefined
-                'filter[exclude_deleted]'?: boolean | undefined
+                start_time?: unknown
+                cursor?: string
+                per_page?: unknown
+                'filter[exclude_deleted]'?: string
               }
             }
-            output: {
-              errors?:
-                | {
-                    code?: string | undefined
-                    status?: string | undefined
-                    title?: string | undefined
-                  }[]
-                | undefined
-            }
+            output: { errors?: { code?: string; status?: string; title?: string }[] }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                start_time?: number | undefined
-                cursor?: string | undefined
-                per_page?: number | undefined
-                'filter[exclude_deleted]'?: boolean | undefined
+                start_time?: unknown
+                cursor?: string
+                per_page?: unknown
+                'filter[exclude_deleted]'?: string
               }
             }
-            output: {
-              errors?:
-                | {
-                    code?: string | undefined
-                    status?: string | undefined
-                    title?: string | undefined
-                  }[]
-                | undefined
-            }
+            output: { errors?: { code?: string; status?: string; title?: string }[] }
             outputFormat: 'json'
             status: 401
           }
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                start_time?: number | undefined
-                cursor?: string | undefined
-                per_page?: number | undefined
-                'filter[exclude_deleted]'?: boolean | undefined
+                start_time?: unknown
+                cursor?: string
+                per_page?: unknown
+                'filter[exclude_deleted]'?: string
               }
             }
-            output: {
-              errors?:
-                | {
-                    code?: string | undefined
-                    status?: string | undefined
-                    title?: string | undefined
-                  }[]
-                | undefined
-            }
+            output: { errors?: { code?: string; status?: string; title?: string }[] }
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                start_time?: number | undefined
-                cursor?: string | undefined
-                per_page?: number | undefined
-                'filter[exclude_deleted]'?: boolean | undefined
+                start_time?: unknown
+                cursor?: string
+                per_page?: unknown
+                'filter[exclude_deleted]'?: string
               }
             }
-            output: {
-              errors?:
-                | {
-                    code?: string | undefined
-                    status?: string | undefined
-                    title?: string | undefined
-                  }[]
-                | undefined
-            }
+            output: { errors?: { code?: string; status?: string; title?: string }[] }
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { custom_object_key: string } } & {
               query: {
-                start_time?: number | undefined
-                cursor?: string | undefined
-                per_page?: number | undefined
-                'filter[exclude_deleted]'?: boolean | undefined
+                start_time?: unknown
+                cursor?: string
+                per_page?: unknown
+                'filter[exclude_deleted]'?: string
               }
             }
-            output: {
-              errors?:
-                | {
-                    code?: string | undefined
-                    status?: string | undefined
-                    title?: string | undefined
-                  }[]
-                | undefined
-            }
+            output: { errors?: { code?: string; status?: string; title?: string }[] }
             outputFormat: 'json'
             status: 429
           }
@@ -9661,7 +8349,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/incremental/organizations': {
       $get: {
-        input: { query: { start_time: number; per_page?: number | undefined } }
+        input: { query: { start_time: unknown; per_page?: unknown } }
         output: ExportIncrementalOrganizationsResponse
         outputFormat: 'json'
         status: 200
@@ -9682,13 +8370,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/incremental/ticket_events': {
       $get: {
-        input: {
-          query: {
-            include?: string | undefined
-            start_time: number
-            support_type_scope?: string | undefined
-          }
-        }
+        input: { query: { include?: string; start_time: unknown; support_type_scope?: string } }
         output: ExportIncrementalTicketEventsResponse
         outputFormat: 'json'
         status: 200
@@ -9700,17 +8382,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start_time: number
-                include_changes?: boolean | undefined
-                exclude_deleted?: boolean | undefined
-                page?:
-                  | number
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
+                start_time: unknown
+                include_changes?: string
+                exclude_deleted?: string
+                page?: number | { after?: string; before?: string; size?: number }
               }
             }
             output: TicketMetricEventsResponse
@@ -9720,22 +8395,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                start_time: number
-                include_changes?: boolean | undefined
-                exclude_deleted?: boolean | undefined
-                page?:
-                  | number
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
+                start_time: unknown
+                include_changes?: string
+                exclude_deleted?: string
+                page?: number | { after?: string; before?: string; size?: number }
               }
             }
-            output: {
-              error?: { code?: string | undefined; message: string; title: string } | undefined
-            }
+            output: { error?: { code?: string; message: string; title: string } }
             outputFormat: 'json'
             status: 403
           }
@@ -9743,7 +8409,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/incremental/tickets': {
       $get: {
-        input: { query: { start_time: number; support_type_scope?: string | undefined } }
+        input: { query: { start_time: unknown; support_type_scope?: string } }
         output: TimeBasedExportIncrementalTicketsResponse
         outputFormat: 'json'
         status: 200
@@ -9752,13 +8418,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/incremental/tickets/cursor': {
       $get: {
-        input: {
-          query: {
-            start_time?: number | undefined
-            cursor?: string | undefined
-            support_type_scope?: string | undefined
-          }
-        }
+        input: { query: { start_time?: unknown; cursor?: string; support_type_scope?: string } }
         output: CursorBasedExportIncrementalTicketsResponse
         outputFormat: 'json'
         status: 200
@@ -9767,7 +8427,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/incremental/users': {
       $get: {
-        input: { query: { start_time: number; per_page?: number | undefined } }
+        input: { query: { start_time: unknown; per_page?: unknown } }
         output: TimeBasedExportIncrementalUsersResponse
         outputFormat: 'json'
         status: 200
@@ -9776,13 +8436,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/incremental/users/cursor': {
       $get: {
-        input: {
-          query: {
-            start_time?: number | undefined
-            cursor?: string | undefined
-            per_page?: number | undefined
-          }
-        }
+        input: { query: { start_time?: unknown; cursor?: string; per_page?: unknown } }
         output: CursorBasedExportIncrementalUsersResponse
         outputFormat: 'json'
         status: 200
@@ -9852,7 +8506,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/it_asset_management/asset_types/:asset_type_id/fields/:asset_type_field_id': {
       $get: {
-        input: { param: { asset_type_id: string; asset_type_field_id: bigint } }
+        input: { param: { asset_type_id: string; asset_type_field_id: unknown } }
         output: ItamAssetFieldResponse
         outputFormat: 'json'
         status: 200
@@ -9864,15 +8518,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                'filter[ids]'?: string | undefined
-                'filter[external_ids]'?: string | undefined
+                page?: { after?: string; before?: string; size?: number }
+                'filter[ids]'?: string
+                'filter[external_ids]'?: string
               }
             }
             output: ItamAssetsResponse
@@ -9882,18 +8530,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                'filter[ids]'?: string | undefined
-                'filter[external_ids]'?: string | undefined
+                page?: { after?: string; before?: string; size?: number }
+                'filter[ids]'?: string
+                'filter[external_ids]'?: string
               }
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -9954,10 +8596,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: {
           query: {
             query: string
-            sort?: string | undefined
-            'page[before]'?: string | undefined
-            'page[after]'?: string | undefined
-            'page[size]'?: number | undefined
+            sort?: string
+            'page[before]'?: string
+            'page[after]'?: string
+            'page[size]'?: unknown
           }
         }
         output: ItamAssetsResponse
@@ -9967,11 +8609,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: {
           query: {
-            query?: string | undefined
-            sort?: string | undefined
-            'page[before]'?: string | undefined
-            'page[after]'?: string | undefined
-            'page[size]'?: number | undefined
+            query?: string
+            sort?: string
+            'page[before]'?: string
+            'page[after]'?: string
+            'page[size]'?: unknown
           }
         } & { json: ItamAssetFilteredSearchRequestBasic | ItamAssetFilteredSearchRequestComplex }
         output: ItamAssetsResponse
@@ -9982,17 +8624,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/it_asset_management/fields': {
       $get: {
-        input: {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-          }
-        }
+        input: { query: { page?: { after?: string; before?: string; size?: number } } }
         output: ItamAssetFieldsResponse
         outputFormat: 'json'
         status: 200
@@ -10007,29 +8639,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/it_asset_management/fields/:id': {
       $get: {
-        input: { param: { id: bigint } }
+        input: { param: { id: unknown } }
         output: ItamAssetFieldResponse
         outputFormat: 'json'
         status: 200
       }
       $patch:
         | {
-            input: { param: { id: bigint } } & { json: ItamAssetFieldGlobalUpdateRequest }
+            input: { param: { id: unknown } } & { json: ItamAssetFieldGlobalUpdateRequest }
             output: ItamAssetFieldResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: bigint } } & { json: ItamAssetFieldGlobalUpdateRequest }
-            output: { error?: string | undefined }
+            input: { param: { id: unknown } } & { json: ItamAssetFieldGlobalUpdateRequest }
+            output: { error?: string }
             outputFormat: 'json'
             status: 422
           }
       $delete:
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: bigint } }
-            output: { error?: string | undefined }
+            input: { param: { id: unknown } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 422
           }
@@ -10038,34 +8670,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/it_asset_management/locations': {
       $get:
         | {
-            input: {
-              query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-              }
-            }
+            input: { query: { page?: { after?: string; before?: string; size?: number } } }
             output: ItamAssetLocationsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-              }
-            }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { query: { page?: { after?: string; before?: string; size?: number } } }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -10161,17 +8773,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/job_statuses': {
       $get: {
-        input: {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-          }
-        }
+        input: { query: { page?: { after?: string; before?: string; size?: number } } }
         output: JobStatusesResponse
         outputFormat: 'json'
         status: 200
@@ -10181,7 +8783,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/job_statuses/:job_status_id': {
       $get: {
         input: { param: { job_status_id: string } }
-        output: JobStatusResponse
+        output: JobStatusResponse | UserMigrationJobStatusResponse
         outputFormat: 'json'
         status: 200
       }
@@ -10229,24 +8831,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            include?: string | undefined
-            access?: string | undefined
-            active?: boolean | undefined
-            category?: number | undefined
-            group_id?: bigint | undefined
-            only_viewable?: boolean | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            sort?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
+            include?: string
+            access?: string
+            active?: string
+            category?: unknown
+            group_id?: unknown
+            only_viewable?: string
+            sort_by?: string
+            sort_order?: string
+            sort?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
           }
         }
         output: MacrosResponse
@@ -10255,14 +8850,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $post:
         | {
-            input: { json: { macro?: MacroInput | undefined } }
-            output: { macro?: MacroObject | undefined }
+            input: { json: { macro?: MacroInput } }
+            output: { macro?: MacroObject }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { macro?: MacroInput | undefined } }
-            output: { macro?: MacroObject | undefined }
+            input: { json: { macro?: MacroInput } }
+            output: { macro?: MacroObject }
             outputFormat: 'json'
             status: 201
           }
@@ -10270,19 +8865,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/macros/:macro_id': {
       $get: {
-        input: { param: { macro_id: bigint } }
+        input: { param: { macro_id: unknown } }
         output: MacroResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { macro_id: bigint } } & { json: { macro?: MacroInput | undefined } }
-        output: { macro?: MacroObject | undefined }
+        input: { param: { macro_id: unknown } } & { json: { macro?: MacroInput } }
+        output: { macro?: MacroObject }
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { macro_id: bigint } }
+        input: { param: { macro_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -10291,9 +8886,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/macros/:macro_id/apply': {
       $get: {
-        input: { param: { macro_id: bigint } } & {
-          query: { normalize_comment?: boolean | undefined }
-        }
+        input: { param: { macro_id: unknown } } & { query: { normalize_comment?: string } }
         output: MacroApplyTicketResponse
         outputFormat: 'json'
         status: 200
@@ -10302,13 +8895,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/macros/:macro_id/attachments': {
       $get: {
-        input: { param: { macro_id: bigint } }
+        input: { param: { macro_id: unknown } }
         output: MacroAttachmentsResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { macro_id: bigint } }
+        input: { param: { macro_id: unknown } }
         output: MacroAttachmentResponse
         outputFormat: 'json'
         status: 201
@@ -10318,7 +8911,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/macros/actions': {
       $get: {
         input: {}
-        output: { actions?: { [x: string]: unknown }[] | undefined }
+        output: { actions?: { [key: string]: unknown }[] }
         outputFormat: 'json'
         status: 200
       }
@@ -10328,22 +8921,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            include?: string | undefined
-            access?: string | undefined
-            category?: number | undefined
-            group_id?: bigint | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
+            include?: string
+            access?: string
+            category?: unknown
+            group_id?: unknown
+            sort_by?: string
+            sort_order?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
           }
         }
         output: MacrosResponse
@@ -10358,7 +8944,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/macros/attachments/:attachment_id': {
       $get: {
-        input: { param: { attachment_id: bigint } }
+        input: { param: { attachment_id: unknown } }
         output: MacroAttachmentResponse
         outputFormat: 'json'
         status: 200
@@ -10367,9 +8953,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/macros/attachments/:attachment_id/content': {
       $get: {
-        input: { param: { attachment_id: bigint } }
-        output: File
-        outputFormat: 'text'
+        input: { param: { attachment_id: unknown } }
+        output: {}
+        outputFormat: string
         status: 200
       }
     }
@@ -10381,34 +8967,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/macros/definitions': {
       $get: {
         input: {}
-        output: { definitions?: { actions?: { [x: string]: unknown }[] | undefined } | undefined }
+        output: { definitions?: { actions?: { [key: string]: unknown }[] } }
         outputFormat: 'json'
         status: 200
       }
     }
   } & {
     '/api/v2/macros/destroy_many': {
-      $delete: {
-        input: { query: { ids: bigint[] } }
-        output: {}
-        outputFormat: string
-        status: 204
-      }
+      $delete: { input: { query: { ids: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/v2/macros/groups': {
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
           }
         }
         output: GroupsResponse
@@ -10423,7 +8997,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/macros/new': {
       $get: {
-        input: { query: { macro_id: bigint; ticket_id: bigint } }
+        input: { query: { macro_id: unknown; ticket_id: unknown } }
         output: MacroResponse
         outputFormat: 'json'
         status: 200
@@ -10434,14 +9008,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            include?: string | undefined
-            access?: string | undefined
-            active?: boolean | undefined
-            category?: number | undefined
-            group_id?: bigint | undefined
-            only_viewable?: boolean | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
+            include?: string
+            access?: string
+            active?: string
+            category?: unknown
+            group_id?: unknown
+            only_viewable?: string
+            sort_by?: string
+            sort_order?: string
             query: string
           }
         }
@@ -10463,16 +9037,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/oauth/clients': {
       $get: {
         input: {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-          }
+          query: { page?: { after?: string; before?: string; size?: number }; sort?: string }
         }
         output: OAuthClientsResponse
         outputFormat: 'json'
@@ -10483,19 +9048,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/oauth/clients/:oauth_client_id': {
       $get: {
-        input: { param: { oauth_client_id: bigint } }
+        input: { param: { oauth_client_id: unknown } }
         output: OauthClientResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { oauth_client_id: bigint } }
+        input: { param: { oauth_client_id: unknown } }
         output: OauthClientResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { oauth_client_id: bigint } }
+        input: { param: { oauth_client_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -10504,7 +9069,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/oauth/clients/:oauth_client_id/generate_secret': {
       $put: {
-        input: { param: { oauth_client_id: bigint } }
+        input: { param: { oauth_client_id: unknown } }
         output: OauthClientResponse
         outputFormat: 'json'
         status: 200
@@ -10514,16 +9079,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/oauth/global_clients': {
       $get: {
         input: {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-          }
+          query: { page?: { after?: string; before?: string; size?: number }; sort?: string }
         }
         output: GlobalClientsResponse
         outputFormat: 'json'
@@ -10533,7 +9089,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/oauth/global_clients/:global_client_id': {
       $get: {
-        input: { param: { global_client_id: bigint } }
+        input: { param: { global_client_id: unknown } }
         output: GlobalClientResponse
         outputFormat: 'json'
         status: 200
@@ -10542,9 +9098,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/oauth/global_clients/token_summary': {
       $get: {
-        input: {
-          query: { global_client_id?: bigint | undefined; include_expired?: boolean | undefined }
-        }
+        input: { query: { global_client_id?: unknown; include_expired?: string } }
         output: GlobalClientsTokenSummaryResponse
         outputFormat: 'json'
         status: 200
@@ -10555,17 +9109,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-            client_id?: bigint | undefined
-            global_client_id?: bigint | undefined
-            all?: boolean | undefined
+            page?: { after?: string; before?: string; size?: number }
+            sort?: string
+            client_id?: unknown
+            global_client_id?: unknown
+            all?: string
           }
         }
         output: OAuthTokensResponse
@@ -10576,13 +9124,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/oauth/tokens/:oauth_token_id': {
       $get: {
-        input: { param: { oauth_token_id: bigint } }
+        input: { param: { oauth_token_id: unknown } }
         output: OAuthTokenResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { oauth_token_id: bigint } }
+        input: { param: { oauth_token_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -10606,16 +9154,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/organization_fields': {
       $get: {
         input: {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            resolve_dc?: boolean | undefined
-          }
+          query: { page?: { after?: string; before?: string; size?: number }; resolve_dc?: string }
         }
         output: OrganizationFieldsResponse
         outputFormat: 'json'
@@ -10631,13 +9170,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organization_fields/:organization_field_id': {
       $get: {
-        input: { param: { organization_field_id: bigint | string } }
+        input: { param: { organization_field_id: unknown } }
         output: OrganizationFieldResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { organization_field_id: bigint | string } } & {
+        input: { param: { organization_field_id: unknown } } & {
           json: OrganizationFieldUpdateRequest
         }
         output: OrganizationFieldResponse
@@ -10645,7 +9184,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { organization_field_id: bigint | string } }
+        input: { param: { organization_field_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -10665,17 +9204,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include?: string
           }
         }
         output: OrganizationMembershipsResponse
@@ -10692,13 +9224,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organization_memberships/:organization_membership_id': {
       $get: {
-        input: { param: { organization_membership_id: bigint } }
+        input: { param: { organization_membership_id: unknown } }
         output: OrganizationMembershipResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { organization_membership_id: bigint } }
+        input: { param: { organization_membership_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -10716,7 +9248,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organization_memberships/destroy_many': {
       $delete: {
-        input: { query: { ids?: bigint[] | undefined } }
+        input: { query: { ids?: unknown } }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -10749,13 +9281,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organization_subscriptions/:organization_subscription_id': {
       $get: {
-        input: { param: { organization_subscription_id: bigint } }
+        input: { param: { organization_subscription_id: unknown } }
         output: OrganizationSubscriptionResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { organization_subscription_id: bigint } }
+        input: { param: { organization_subscription_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -10766,18 +9298,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
           }
         }
         output: OrganizationsResponse
@@ -10794,11 +9319,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id': {
       $get: {
-        input: { param: { organization_id: bigint } } & {
+        input: { param: { organization_id: unknown } } & {
           query: {
-            include?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
+            include?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
           }
         }
         output: OrganizationResponse
@@ -10807,19 +9332,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $put:
         | {
-            input: { param: { organization_id: bigint } } & { json: UpdateOrganizationRequest }
+            input: { param: { organization_id: unknown } } & { json: UpdateOrganizationRequest }
             output: OrganizationResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { organization_id: bigint } } & { json: UpdateOrganizationRequest }
+            input: { param: { organization_id: unknown } } & { json: UpdateOrganizationRequest }
             output: Errors
             outputFormat: 'json'
             status: 429
           }
       $delete: {
-        input: { param: { organization_id: bigint } }
+        input: { param: { organization_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -10828,7 +9353,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/merge': {
       $post: {
-        input: { param: { organization_id: bigint } } & { json: OrganizationMergeRequest }
+        input: { param: { organization_id: unknown } } & { json: OrganizationMergeRequest }
         output: OrganizationMergeResponse
         outputFormat: 'json'
         status: 200
@@ -10837,7 +9362,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/merges': {
       $get: {
-        input: { param: { organization_id: bigint } }
+        input: { param: { organization_id: unknown } }
         output: OrganizationMergeListResponse
         outputFormat: 'json'
         status: 200
@@ -10846,7 +9371,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/organization_memberships': {
       $get: {
-        input: { param: { organization_id: bigint } }
+        input: { param: { organization_id: unknown } }
         output: OrganizationMembershipsResponse
         outputFormat: 'json'
         status: 200
@@ -10855,7 +9380,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/related': {
       $get: {
-        input: { param: { organization_id: bigint } }
+        input: { param: { organization_id: unknown } }
         output: OrganizationsRelatedResponse
         outputFormat: 'json'
         status: 200
@@ -10864,8 +9389,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/requests': {
       $get: {
-        input: { param: { organization_id: bigint } } & {
-          query: { sort_by?: string | undefined; sort_order?: string | undefined }
+        input: { param: { organization_id: unknown } } & {
+          query: { sort_by?: string; sort_order?: string }
         }
         output: RequestsResponse
         outputFormat: 'json'
@@ -10875,7 +9400,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/subscriptions': {
       $get: {
-        input: { param: { organization_id: bigint } }
+        input: { param: { organization_id: unknown } }
         output: OrganizationSubscriptionsResponse
         outputFormat: 'json'
         status: 200
@@ -10884,25 +9409,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/tags': {
       $get: {
-        input: { param: { organization_id: bigint } }
+        input: { param: { organization_id: unknown } }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { organization_id: bigint } } & { json: TagsRequest }
+        input: { param: { organization_id: unknown } } & { json: TagsRequest }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 201
       }
       $put: {
-        input: { param: { organization_id: bigint } } & { json: TagsAddRequest }
+        input: { param: { organization_id: unknown } } & { json: TagsAddRequest }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { organization_id: bigint } }
+        input: { param: { organization_id: unknown } }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
@@ -10911,7 +9436,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/tickets': {
       $get: {
-        input: { param: { organization_id: bigint } }
+        input: { param: { organization_id: unknown } }
         output: TicketsResponse
         outputFormat: 'json'
         status: 200
@@ -10920,10 +9445,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/tickets/count': {
       $get: {
-        input: { param: { organization_id: bigint } }
-        output: {
-          count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-        }
+        input: { param: { organization_id: unknown } }
+        output: { count?: { refreshed_at?: string; value?: number } }
         outputFormat: 'json'
         status: 200
       }
@@ -10931,23 +9454,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/users': {
       $get: {
-        input: { param: { organization_id: bigint } } & {
+        input: { param: { organization_id: unknown } } & {
           query: {
-            role?: string | undefined
-            'role[]'?: string[] | undefined
-            permission_set?: bigint | undefined
-            external_id?: string | undefined
-            sort_by?: 'id' | 'name' | 'created_at' | 'updated_at' | undefined
-            sort_order?: 'asc' | 'desc' | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
+            role?: string
+            'role[]'?: unknown
+            permission_set?: unknown
+            external_id?: string
+            sort_by?: 'id' | 'name' | 'created_at' | 'updated_at'
+            sort_order?: 'asc' | 'desc'
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
           }
         }
         output: UsersResponse
@@ -10958,12 +9474,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/:organization_id/users/count': {
       $get: {
-        input: { param: { organization_id: bigint } } & {
-          query: {
-            role?: string | undefined
-            'role[]'?: string[] | undefined
-            permission_set?: bigint | undefined
-          }
+        input: { param: { organization_id: unknown } } & {
+          query: { role?: string; 'role[]'?: unknown; permission_set?: unknown }
         }
         output: CountResponse
         outputFormat: 'json'
@@ -10977,10 +9489,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 name: string
-                field_id?: string | undefined
-                source?: string | undefined
-                include_boundary_indicators?: boolean | undefined
-                include_item_cursors?: boolean | undefined
+                field_id?: string
+                source?: string
+                'filter[dynamic_values]'?: { [key: string]: string }
+                requester_id?: unknown
+                assignee_id?: unknown
+                organization_id?: unknown
+                ticket_id?: string
+                include_boundary_indicators?: string
+                include_item_cursors?: string
               }
             }
             output: OrganizationsResponse
@@ -10991,10 +9508,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 name: string
-                field_id?: string | undefined
-                source?: string | undefined
-                include_boundary_indicators?: boolean | undefined
-                include_item_cursors?: boolean | undefined
+                field_id?: string
+                source?: string
+                'filter[dynamic_values]'?: { [key: string]: string }
+                requester_id?: unknown
+                assignee_id?: unknown
+                organization_id?: unknown
+                ticket_id?: string
+                include_boundary_indicators?: string
+                include_item_cursors?: string
               }
             }
             output: Errors
@@ -11005,10 +9527,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 name: string
-                field_id?: string | undefined
-                source?: string | undefined
-                include_boundary_indicators?: boolean | undefined
-                include_item_cursors?: boolean | undefined
+                field_id?: string
+                source?: string
+                'filter[dynamic_values]'?: { [key: string]: string }
+                requester_id?: unknown
+                assignee_id?: unknown
+                organization_id?: unknown
+                ticket_id?: string
+                include_boundary_indicators?: string
+                include_item_cursors?: string
               }
             }
             output: Errors
@@ -11019,12 +9546,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/count': {
       $get: {
-        input: {
-          query: {
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
-          }
-        }
+        input: { query: { include_boundary_indicators?: string; include_item_cursors?: string } }
         output: CountOrganizationResponse
         outputFormat: 'json'
         status: 200
@@ -11032,7 +9554,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v2/organizations/create_many': {
-      $post: { input: {}; output: JobStatusResponse; outputFormat: 'json'; status: 200 }
+      $post: {
+        input: { json: CreateManyOrganizationsRequest }
+        output: JobStatusResponse
+        outputFormat: 'json'
+        status: 200
+      }
     }
   } & {
     '/api/v2/organizations/create_or_update': {
@@ -11053,7 +9580,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/destroy_many': {
       $delete: {
-        input: { query: { ids?: string | undefined; external_ids?: string | undefined } }
+        input: { query: { ids?: string; external_ids?: string } }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -11062,7 +9589,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/search': {
       $get: {
-        input: { query: { external_id?: number | undefined; name?: string | undefined } }
+        input: { query: { external_id?: unknown; name?: string } }
         output: OrganizationsResponse
         outputFormat: 'json'
         status: 200
@@ -11071,7 +9598,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/show_many': {
       $get: {
-        input: { query: { ids?: string | undefined; external_ids?: string | undefined } }
+        input: { query: { ids?: string; external_ids?: string } }
         output: OrganizationsResponse
         outputFormat: 'json'
         status: 200
@@ -11080,7 +9607,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/organizations/update_many': {
       $put: {
-        input: { query: { ids?: string | undefined; external_ids?: string | undefined } } & {
+        input: { query: { ids?: string; external_ids?: string } } & {
           json: OrganizationBulkUpdateRequest | OrganizationBatchUpdateRequest
         }
         output: JobStatusResponse
@@ -11093,18 +9620,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
           }
         }
         output: ListTicketProblemsResponse
@@ -11115,7 +9635,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/problems/autocomplete': {
       $post: {
-        input: { query: { text?: string | undefined } } & { json: { text?: string | undefined } }
+        input: { query: { text?: string } } & { json: { text?: string } }
         output: ListTicketProblemsResponse
         outputFormat: 'json'
         status: 200
@@ -11179,17 +9699,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include?: string
           }
         }
         output: SupportAddressesResponse
@@ -11201,19 +9714,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/recipient_addresses/:support_address_id': {
       $get: {
-        input: { param: { support_address_id: bigint } }
+        input: { param: { support_address_id: unknown } }
         output: SupportAddressResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { support_address_id: bigint } }
+        input: { param: { support_address_id: unknown } }
         output: SupportAddressResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { support_address_id: bigint } }
+        input: { param: { support_address_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -11222,7 +9735,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/recipient_addresses/:support_address_id/verify': {
       $put: {
-        input: { param: { support_address_id: bigint } }
+        input: { param: { support_address_id: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
@@ -11231,7 +9744,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/relationships/definitions/:target_type': {
       $get: {
-        input: { param: { target_type: string } } & { query: { source_type?: string | undefined } }
+        input: { param: { target_type: string } } & { query: { source_type?: string } }
         output: RelationshipFilterDefinitionResponse
         outputFormat: 'json'
         status: 200
@@ -11240,7 +9753,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/remote_authentications': {
       $get: {
-        input: { query: { brand_id?: bigint | undefined } }
+        input: { query: { brand_id?: unknown } }
         output: RemoteAuthenticationsResponse
         outputFormat: 'json'
         status: 200
@@ -11251,18 +9764,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            status?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
+            sort_by?: string
+            sort_order?: string
+            status?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
           }
         }
         output: RequestsResponse
@@ -11279,13 +9785,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/requests/:request_id': {
       $get: {
-        input: { param: { request_id: bigint } }
+        input: { param: { request_id: unknown } }
         output: RequestResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { request_id: bigint } } & { json: RequestUpdateRequest }
+        input: { param: { request_id: unknown } } & { json: RequestUpdateRequest }
         output: RequestResponse
         outputFormat: 'json'
         status: 200
@@ -11294,9 +9800,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/requests/:request_id/comments': {
       $get: {
-        input: { param: { request_id: bigint } } & {
-          query: { since?: string | undefined; role?: string | undefined }
-        }
+        input: { param: { request_id: unknown } } & { query: { since?: string; role?: string } }
         output: TicketCommentsResponse
         outputFormat: 'json'
         status: 200
@@ -11305,7 +9809,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/requests/:request_id/comments/:ticket_comment_id': {
       $get: {
-        input: { param: { request_id: bigint; ticket_comment_id: bigint } }
+        input: { param: { request_id: unknown; ticket_comment_id: unknown } }
         output: TicketCommentResponse
         outputFormat: 'json'
         status: 200
@@ -11314,7 +9818,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/requests/ccd': {
       $get: {
-        input: { query: { sort_by?: string | undefined; sort_order?: string | undefined } }
+        input: { query: { sort_by?: string; sort_order?: string } }
         output: RequestsResponse
         outputFormat: 'json'
         status: 200
@@ -11323,7 +9827,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/requests/open': {
       $get: {
-        input: { query: { sort_by?: string | undefined; sort_order?: string | undefined } }
+        input: { query: { sort_by?: string; sort_order?: string } }
         output: RequestsResponse
         outputFormat: 'json'
         status: 200
@@ -11332,7 +9836,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/requests/search': {
       $get: {
-        input: { query: { query?: string | undefined } }
+        input: { query: { query?: string } }
         output: RequestsResponse
         outputFormat: 'json'
         status: 200
@@ -11341,7 +9845,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/requests/solved': {
       $get: {
-        input: { query: { sort_by?: string | undefined; sort_order?: string | undefined } }
+        input: { query: { sort_by?: string; sort_order?: string } }
         output: RequestsResponse
         outputFormat: 'json'
         status: 200
@@ -11350,7 +9854,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/resource_collections': {
       $get: {
-        input: { query: { per_page?: number | undefined } }
+        input: { query: { per_page?: unknown } }
         output: ResourceCollectionsResponse
         outputFormat: 'json'
         status: 200
@@ -11360,19 +9864,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/resource_collections/:resource_collection_id': {
       $get: {
-        input: { param: { resource_collection_id: bigint } }
+        input: { param: { resource_collection_id: unknown } }
         output: ResourceCollectionResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { resource_collection_id: bigint } }
+        input: { param: { resource_collection_id: unknown } }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { resource_collection_id: bigint } }
+        input: { param: { resource_collection_id: unknown } }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -11381,13 +9885,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/routing/agents/:user_id/instance_values': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: SkillBasedRoutingAttributeValuesResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { user_id: bigint } } & { json: { attribute_value_ids: string[] } }
+        input: { param: { user_id: unknown } } & { json: { attribute_value_ids: string[] } }
         output: SkillBasedRoutingAttributeValuesWithoutPriorityResponse
         outputFormat: 'json'
         status: 200
@@ -11400,9 +9904,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 'filter[agent_ids]': string
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             }
             output: ManySkillBasedRoutingAttributeValuesResponse
@@ -11413,9 +9917,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 'filter[agent_ids]': string
-                'page[before]'?: string | undefined
-                'page[after]'?: string | undefined
-                'page[size]'?: number | undefined
+                'page[before]'?: string
+                'page[after]'?: string
+                'page[size]'?: unknown
               }
             }
             output: SkillBasedRoutingAttributeValuesError
@@ -11442,7 +9946,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/routing/attributes': {
       $get: {
-        input: { query: { include?: string | undefined } }
+        input: { query: { include?: string } }
         output: SkillBasedRoutingAttributesResponse
         outputFormat: 'json'
         status: 200
@@ -11529,7 +10033,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/routing/requirements/fulfilled': {
       $get: {
-        input: { query: { ticket_ids: bigint } }
+        input: { query: { ticket_ids: unknown } }
         output: SkillBasedRoutingTicketFulfilledResponse
         outputFormat: 'json'
         status: 200
@@ -11538,14 +10042,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/routing/tickets/:ticket_id/instance_values': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: SkillBasedRoutingAttributeValuesResponse
         outputFormat: 'json'
         status: 200
       }
       $post:
         | {
-            input: { param: { ticket_id: bigint } } & {
+            input: { param: { ticket_id: unknown } } & {
               json: SkillBasedRoutingAttributeValueIdsRequest
             }
             output: SkillBasedRoutingAttributeValuesResponse
@@ -11553,38 +10057,34 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { ticket_id: bigint } } & {
+            input: { param: { ticket_id: unknown } } & {
               json: SkillBasedRoutingAttributeValueIdsRequest
             }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { ticket_id: bigint } } & {
+            input: { param: { ticket_id: unknown } } & {
               json: SkillBasedRoutingAttributeValueIdsRequest
             }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { ticket_id: bigint } } & {
+            input: { param: { ticket_id: unknown } } & {
               json: SkillBasedRoutingAttributeValueIdsRequest
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { ticket_id: bigint } } & {
+            input: { param: { ticket_id: unknown } } & {
               json: SkillBasedRoutingAttributeValueIdsRequest
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 422
           }
@@ -11594,16 +10094,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
           }
         }
         output: SatisfactionRatingsResponse
@@ -11614,7 +10107,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/satisfaction_ratings/:satisfaction_rating_id': {
       $get: {
-        input: { param: { satisfaction_rating_id: bigint } }
+        input: { param: { satisfaction_rating_id: unknown } }
         output: SatisfactionRatingResponse
         outputFormat: 'json'
         status: 200
@@ -11636,7 +10129,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/satisfaction_reasons/:satisfaction_reason_id': {
       $get: {
-        input: { param: { satisfaction_reason_id: bigint } }
+        input: { param: { satisfaction_reason_id: unknown } }
         output: SatisfactionReasonResponse
         outputFormat: 'json'
         status: 200
@@ -11719,10 +10212,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: {
           query: {
             query: string
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            brand_id?: 'all' | bigint | undefined
-            include?: string | undefined
+            sort_by?: string
+            sort_order?: string
+            brand_id?: unknown
+            include?: string
           }
         }
         output: SearchResponse
@@ -11733,7 +10226,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/search/count': {
       $get: {
-        input: { query: { query: string; brand_id?: 'all' | bigint | undefined } }
+        input: { query: { query: string; brand_id?: unknown } }
         output: SearchCountResponse
         outputFormat: 'json'
         status: 200
@@ -11745,10 +10238,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: {
           query: {
             query: string
-            'page[size]'?: number | undefined
-            'page[after]'?: string | undefined
+            'page[size]'?: unknown
+            'page[after]'?: string
             'filter[type]': string
-            include?: string | undefined
+            include?: string
           }
         }
         output: SearchExportResponse
@@ -11759,7 +10252,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/security_settings': {
       $get: {
-        input: { query: { brand_id?: bigint | undefined } }
+        input: { query: { brand_id?: unknown } }
         output: SecuritySettingsResponse
         outputFormat: 'json'
         status: 200
@@ -11769,16 +10262,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/sessions': {
       $get: {
         input: {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-          }
+          query: { page?: { after?: string; before?: string; size?: number }; sort?: string }
         }
         output: SessionsResponse
         outputFormat: 'json'
@@ -11798,19 +10282,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/sharing_agreements/:sharing_agreement_id': {
       $get: {
-        input: { param: { sharing_agreement_id: bigint } }
+        input: { param: { sharing_agreement_id: unknown } }
         output: SharingAgreementResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { sharing_agreement_id: bigint } } & { json: SharingAgreementUpdateRequest }
+        input: { param: { sharing_agreement_id: unknown } } & {
+          json: SharingAgreementUpdateRequest
+        }
         output: SharingAgreementResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { sharing_agreement_id: bigint } }
+        input: { param: { sharing_agreement_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -11819,15 +10305,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/skips': {
       $get: {
-        input: { query: { sort_order?: 'asc' | 'desc' | undefined } }
+        input: { query: { sort_order?: 'asc' | 'desc' } }
         output: TicketSkipsResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { query: { sort_order?: 'asc' | 'desc' | undefined } } & {
-          json: TicketSkipCreateInput
-        }
+        input: { query: { sort_order?: 'asc' | 'desc' } } & { json: TicketSkipCreateInput }
         output: TicketSkipCreation
         outputFormat: 'json'
         status: 201
@@ -11846,19 +10330,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/slas/policies/:sla_policy_id': {
       $get: {
-        input: { param: { sla_policy_id: bigint } }
+        input: { param: { sla_policy_id: unknown } }
         output: SLAPolicyResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { sla_policy_id: bigint } } & { json: SLAPolicyUpdateRequest }
+        input: { param: { sla_policy_id: unknown } } & { json: SLAPolicyUpdateRequest }
         output: SLAPolicyResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { sla_policy_id: bigint } }
+        input: { param: { sla_policy_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -11887,17 +10371,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort_by?: string
+            sort_order?: string
           }
         }
         output: SuspendedTicketsResponse
@@ -11908,23 +10385,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/suspended_tickets/:id': {
       $get: {
-        input: { param: { id: bigint } }
+        input: { param: { id: unknown } }
         output: SuspendedTicketResponse
         outputFormat: 'json'
         status: 200
       }
-      $delete: { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 204 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
     }
   } & {
     '/api/v2/suspended_tickets/:id/recover': {
       $put:
         | {
-            input: { param: { id: bigint } }
+            input: { param: { id: unknown } }
             output: RecoverSuspendedTicketResponse
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: bigint } }; output: {}; outputFormat: string; status: 422 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 422 }
     }
   } & {
     '/api/v2/suspended_tickets/attachments': {
@@ -11940,7 +10417,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { query: { ids: string } } & {
-              json: { author?: { email?: string | undefined; id?: bigint | undefined } | undefined }
+              json: { author?: { email?: string; id?: bigint } }
             }
             output: JobStatusResponse
             outputFormat: 'json'
@@ -11948,9 +10425,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { query: { ids: string } } & {
-              json: { author?: { email?: string | undefined; id?: bigint | undefined } | undefined }
+              json: { author?: { email?: string; id?: bigint } }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 422
           }
@@ -11982,16 +10459,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
           }
         }
         output: TagsResponse
@@ -12010,7 +10480,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/target_failures/:target_failure_id': {
       $get: {
-        input: { param: { target_failure_id: bigint } }
+        input: { param: { target_failure_id: unknown } }
         output: TargetFailureResponse
         outputFormat: 'json'
         status: 200
@@ -12024,19 +10494,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/targets/:target_id': {
       $get: {
-        input: { param: { target_id: bigint } }
+        input: { param: { target_id: unknown } }
         output: TargetResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { target_id: bigint } }
+        input: { param: { target_id: unknown } }
         output: TargetResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { target_id: bigint } }
+        input: { param: { target_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -12147,11 +10617,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/ticket_audits': {
       $get: {
         input: {
-          query: {
-            'page[before]'?: string | undefined
-            'page[after]'?: string | undefined
-            'page[size]'?: number | undefined
-          }
+          query: { 'page[before]'?: string; 'page[after]'?: string; 'page[size]'?: unknown }
         }
         output: TicketAuditsResponse
         outputFormat: 'json'
@@ -12161,8 +10627,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/ticket_content_pins': {
       $get: {
-        input: { query: { ticket_id?: string | undefined } }
-        output: { count?: number | undefined; ticket_content_pins?: TicketContentPin[] | undefined }
+        input: { query: { ticket_id?: string } }
+        output: { count?: number; ticket_content_pins?: TicketContentPin[] }
         outputFormat: 'json'
         status: 200
       }
@@ -12170,70 +10636,60 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                ticket_content_pin?:
-                  | {
-                      content_id: string
-                      content_type: string
-                      locale?: string | undefined
-                      ticket_id: string
-                    }
-                  | undefined
+                ticket_content_pin?: {
+                  content_id: string
+                  content_type: string
+                  locale?: string
+                  ticket_id: string
+                }
               }
             }
-            output: { ticket_content_pin?: TicketContentPin | undefined }
+            output: { ticket_content_pin?: TicketContentPin }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: {
               json: {
-                ticket_content_pin?:
-                  | {
-                      content_id: string
-                      content_type: string
-                      locale?: string | undefined
-                      ticket_id: string
-                    }
-                  | undefined
+                ticket_content_pin?: {
+                  content_id: string
+                  content_type: string
+                  locale?: string
+                  ticket_id: string
+                }
               }
             }
-            output: {
-              error?: { message?: string | undefined; title?: string | undefined } | undefined
-            }
+            output: { error?: { message?: string; title?: string } }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: {
               json: {
-                ticket_content_pin?:
-                  | {
-                      content_id: string
-                      content_type: string
-                      locale?: string | undefined
-                      ticket_id: string
-                    }
-                  | undefined
+                ticket_content_pin?: {
+                  content_id: string
+                  content_type: string
+                  locale?: string
+                  ticket_id: string
+                }
               }
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 409
           }
         | {
             input: {
               json: {
-                ticket_content_pin?:
-                  | {
-                      content_id: string
-                      content_type: string
-                      locale?: string | undefined
-                      ticket_id: string
-                    }
-                  | undefined
+                ticket_content_pin?: {
+                  content_id: string
+                  content_type: string
+                  locale?: string
+                  ticket_id: string
+                }
               }
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 422
           }
@@ -12243,13 +10699,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { content_pin_id: string } }
-            output: { ticket_content_pin?: TicketContentPin | undefined }
+            output: { ticket_content_pin?: TicketContentPin }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { content_pin_id: string } }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -12259,21 +10715,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            locale?: string | undefined
-            creator?: boolean | undefined
-            active_forms_count?: boolean | undefined
-            only_system_fields?: boolean | undefined
-            include_anonymous_availability?: boolean | undefined
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
+            locale?: string
+            creator?: string
+            active_forms_count?: string
+            only_system_fields?: string
+            include_anonymous_availability?: string
+            page?: { after?: string; before?: string; size?: number }
+            sort?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
           }
         }
         output: TicketFieldsResponse
@@ -12290,21 +10740,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/ticket_fields/:ticket_field_id': {
       $get: {
-        input: { param: { ticket_field_id: bigint } } & { query: { creator?: boolean | undefined } }
+        input: { param: { ticket_field_id: unknown } } & { query: { creator?: string } }
         output: TicketFieldResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { ticket_field_id: bigint } } & {
-          query: { creator?: boolean | undefined }
-        } & { json: TicketFieldUpdateRequest }
+        input: { param: { ticket_field_id: unknown } } & { query: { creator?: string } } & {
+          json: TicketFieldUpdateRequest
+        }
         output: TicketFieldResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { ticket_field_id: bigint } } & { query: { creator?: boolean | undefined } }
+        input: { param: { ticket_field_id: unknown } } & { query: { creator?: string } }
         output: {}
         outputFormat: string
         status: 204
@@ -12313,20 +10763,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/ticket_fields/:ticket_field_id/options': {
       $get: {
-        input: { param: { ticket_field_id: bigint } }
+        input: { param: { ticket_field_id: unknown } }
         output: CustomFieldOptionsResponse
         outputFormat: 'json'
         status: 200
       }
       $post:
         | {
-            input: { param: { ticket_field_id: bigint } } & {
+            input: { param: { ticket_field_id: unknown } } & {
               json: {
                 custom_field_option: {
-                  id?: (bigint | null) | undefined
+                  id?: bigint | null
                   name: string
-                  position?: number | undefined
-                  value?: string | undefined
+                  position?: number
+                  value?: string
                 }
               }
             }
@@ -12335,13 +10785,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { ticket_field_id: bigint } } & {
+            input: { param: { ticket_field_id: unknown } } & {
               json: {
                 custom_field_option: {
-                  id?: (bigint | null) | undefined
+                  id?: bigint | null
                   name: string
-                  position?: number | undefined
-                  value?: string | undefined
+                  position?: number
+                  value?: string
                 }
               }
             }
@@ -12353,13 +10803,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/ticket_fields/:ticket_field_id/options/:ticket_field_option_id': {
       $get: {
-        input: { param: { ticket_field_id: bigint; ticket_field_option_id: bigint } }
+        input: { param: { ticket_field_id: unknown; ticket_field_option_id: unknown } }
         output: CustomFieldOptionResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { ticket_field_id: bigint; ticket_field_option_id: bigint } }
+        input: { param: { ticket_field_id: unknown; ticket_field_option_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -12383,10 +10833,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            ids?: string | undefined
-            keys?: string | undefined
-            creator?: boolean | undefined
-            exclude_sub_selection_options?: boolean | undefined
+            ids?: string
+            keys?: string
+            creator?: string
+            exclude_sub_selection_options?: string
           }
         }
         output: TicketFieldsShowManyResponse
@@ -12398,10 +10848,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/ticket_form_statuses': {
       $get: {
         input: {
-          query: {
-            ticket_form_id?: string | undefined
-            filter?: { custom_status_id?: string | undefined; id?: string | undefined } | undefined
-          }
+          query: { ticket_form_id?: string; filter?: { custom_status_id?: string; id?: string } }
         }
         output: TicketFormStatusesResponse
         outputFormat: 'json'
@@ -12422,24 +10869,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            active?: boolean | undefined
-            end_user_visible?: boolean | undefined
-            fallback_to_default?: boolean | undefined
-            form_type?: 'standard' | 'service_catalog' | 'all' | undefined
-            associated_to_brand?: boolean | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
-            locale?: string | undefined
+            active?: string
+            end_user_visible?: string
+            fallback_to_default?: string
+            form_type?: 'standard' | 'service_catalog' | 'all'
+            associated_to_brand?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
+            locale?: string
           }
         }
         output: TicketFormsResponse
@@ -12456,19 +10896,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/ticket_forms/:ticket_form_id': {
       $get: {
-        input: { param: { ticket_form_id: bigint } }
+        input: { param: { ticket_form_id: unknown } }
         output: TicketFormResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { ticket_form_id: bigint } } & { json: TicketFormUpdateRequest }
+        input: { param: { ticket_form_id: unknown } } & { json: TicketFormUpdateRequest }
         output: TicketFormResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { ticket_form_id: bigint } }
+        input: { param: { ticket_form_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -12477,7 +10917,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/ticket_forms/:ticket_form_id/clone': {
       $post: {
-        input: { param: { ticket_form_id: bigint } } & { json: CloneTicketFormRequest }
+        input: { param: { ticket_form_id: unknown } } & { json: CloneTicketFormRequest }
         output: TicketFormResponse
         outputFormat: 'json'
         status: 200
@@ -12486,25 +10926,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/ticket_forms/:ticket_form_id/ticket_form_statuses': {
       $get: {
-        input: { param: { ticket_form_id: bigint } }
+        input: { param: { ticket_form_id: unknown } }
         output: TicketFormStatusesResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { ticket_form_id: bigint } } & { json: TicketFormStatusesParams }
+        input: { param: { ticket_form_id: unknown } } & { json: TicketFormStatusesParams }
         output: TicketFormStatusesResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { ticket_form_id: bigint } } & { json: UpdateTicketFormStatusesParams }
+        input: { param: { ticket_form_id: unknown } } & { json: UpdateTicketFormStatusesParams }
         output: TicketFormStatusesResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { ticket_form_id: bigint } } & { json: { id?: string[] | undefined } }
+        input: { param: { ticket_form_id: unknown } } & { json: { id?: string[] } }
         output: {}
         outputFormat: string
         status: 204
@@ -12513,20 +10953,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/ticket_forms/:ticket_form_id/ticket_form_statuses/:ticket_form_status_id': {
       $put: {
-        input: { param: { ticket_form_id: bigint; ticket_form_status_id: string } } & {
-          json: {
-            ticket_form_status: {
-              _destroy?: string | undefined
-              custom_status_id?: bigint | undefined
-            }
-          }
+        input: { param: { ticket_form_id: unknown; ticket_form_status_id: string } } & {
+          json: { ticket_form_status: { _destroy?: string; custom_status_id?: bigint } }
         }
         output: TicketFormStatusesResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { ticket_form_id: bigint; ticket_form_status_id: string } }
+        input: { param: { ticket_form_id: unknown; ticket_form_status_id: string } }
         output: {}
         outputFormat: string
         status: 204
@@ -12547,12 +10982,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: {
           query: {
             ids: string
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
-            active?: boolean | undefined
-            end_user_visible?: boolean | undefined
-            fallback_to_default?: boolean | undefined
-            associated_to_brand?: boolean | undefined
+            include_boundary_indicators?: string
+            include_item_cursors?: string
+            active?: string
+            end_user_visible?: string
+            fallback_to_default?: string
+            associated_to_brand?: string
           }
         }
         output: TicketFormsResponse
@@ -12564,16 +10999,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/ticket_metrics': {
       $get: {
         input: {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-          }
+          query: { page?: { after?: string; before?: string; size?: number }; sort?: string }
         }
         output: TicketMetricsResponse
         outputFormat: 'json'
@@ -12594,7 +11020,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            external_id?: string | undefined
+            external_id?: string
             sort_by?:
               | 'id'
               | 'subject'
@@ -12607,20 +11033,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'group'
               | 'assignee'
               | 'assignee.name'
-              | undefined
-            sort_order?: 'asc' | 'desc' | undefined
-            support_type_scope?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include?: string | undefined
+            sort_order?: 'asc' | 'desc'
+            support_type_scope?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include?: string
           }
         }
         output: TicketsResponse
@@ -12628,7 +11046,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { query: { include?: string | undefined } } & { json: TicketCreateRequest }
+        input: { query: { include?: string } } & { json: TicketCreateRequest }
         output: TicketResponse
         outputFormat: 'json'
         status: 201
@@ -12637,11 +11055,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id': {
       $get: {
-        input: { param: { ticket_id: bigint } } & {
+        input: { param: { ticket_id: unknown } } & {
           query: {
-            include?: string | undefined
-            reduced_payload_size?: boolean | undefined
-            remove_duplicate_fields?: boolean | undefined
+            include?: string
+            reduced_payload_size?: string
+            remove_duplicate_fields?: string
           }
         }
         output: TicketResponse
@@ -12650,25 +11068,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $put:
         | {
-            input: { param: { ticket_id: bigint } } & { json: TicketUpdateRequest }
+            input: { param: { ticket_id: unknown } } & { json: TicketUpdateRequest }
             output: TicketUpdateResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { ticket_id: bigint } } & { json: TicketUpdateRequest }
+            input: { param: { ticket_id: unknown } } & { json: TicketUpdateRequest }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { ticket_id: bigint } } & { json: TicketUpdateRequest }
+            input: { param: { ticket_id: unknown } } & { json: TicketUpdateRequest }
             output: {}
             outputFormat: string
             status: 409
           }
       $delete: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -12677,22 +11095,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/audits': {
       $get: {
-        input: { param: { ticket_id: bigint } } & {
+        input: { param: { ticket_id: unknown } } & {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-            include?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
-            filter_events?: string[] | undefined
-            sort_order?: 'asc' | 'desc' | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            sort?: string
+            include?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
+            filter_events?: unknown
+            sort_order?: 'asc' | 'desc'
           }
         }
         output: TicketAuditsResponseNoneCursor
@@ -12703,7 +11114,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/audits/:ticket_audit_id': {
       $get: {
-        input: { param: { ticket_id: bigint; ticket_audit_id: bigint } }
+        input: { param: { ticket_id: unknown; ticket_audit_id: unknown } }
         output: TicketAuditResponse
         outputFormat: 'json'
         status: 200
@@ -12712,7 +11123,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/audits/:ticket_audit_id/make_private': {
       $put: {
-        input: { param: { ticket_id: bigint; ticket_audit_id: bigint } }
+        input: { param: { ticket_id: unknown; ticket_audit_id: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
@@ -12721,7 +11132,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/audits/count': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: TicketAuditsCountResponse
         outputFormat: 'json'
         status: 200
@@ -12730,7 +11141,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/collaborators': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: ListTicketCollaboratorsResponse
         outputFormat: 'json'
         status: 200
@@ -12739,20 +11150,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/comments': {
       $get: {
-        input: { param: { ticket_id: bigint } } & {
+        input: { param: { ticket_id: unknown } } & {
           query: {
-            include_inline_images?: boolean | undefined
-            include?: string | undefined
-            per_page?: number | undefined
-            sort_order?: 'asc' | 'desc' | undefined
-            sort?: 'created_at' | '-created_at' | undefined
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
+            include_inline_images?: string
+            include?: string
+            per_page?: unknown
+            sort_order?: 'asc' | 'desc'
+            sort?: 'created_at' | '-created_at'
+            page?: { after?: string; before?: string; size?: number }
           }
         }
         output: TicketCommentsResponse
@@ -12763,7 +11168,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/comments/:comment_id/attachments/:attachment_id/redact': {
       $put: {
-        input: { param: { ticket_id: bigint; comment_id: bigint; attachment_id: bigint } }
+        input: { param: { ticket_id: unknown; comment_id: unknown; attachment_id: unknown } }
         output: AttachmentResponse
         outputFormat: 'json'
         status: 200
@@ -12772,7 +11177,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/comments/:ticket_comment_id/make_private': {
       $put: {
-        input: { param: { ticket_id: bigint; ticket_comment_id: bigint } }
+        input: { param: { ticket_id: unknown; ticket_comment_id: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
@@ -12781,7 +11186,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/comments/:ticket_comment_id/redact': {
       $put: {
-        input: { param: { ticket_id: bigint; ticket_comment_id: bigint } } & {
+        input: { param: { ticket_id: unknown; ticket_comment_id: unknown } } & {
           json: { text: string }
         }
         output: TicketCommentResponse
@@ -12792,7 +11197,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/comments/count': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: TicketCommentsCountResponse
         outputFormat: 'json'
         status: 200
@@ -12801,17 +11206,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/conversation_log': {
       $get: {
-        input: { param: { ticket_id: bigint } } & {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-          }
+        input: { param: { ticket_id: unknown } } & {
+          query: { page?: { after?: string; before?: string; size?: number }; sort?: string }
         }
         output: ConversationLogResponse
         outputFormat: 'json'
@@ -12821,7 +11217,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/email_ccs': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: ListTicketEmailCCsResponse
         outputFormat: 'json'
         status: 200
@@ -12830,7 +11226,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/followers': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: ListTicketFollowersResponse
         outputFormat: 'json'
         status: 200
@@ -12839,18 +11235,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/group_slas/policy_metrics': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: {
-          policy_metrics?:
-            | {
-                breach_at?: (string | null) | undefined
-                days?: number | undefined
-                hours?: number | undefined
-                metric?: string | undefined
-                minutes?: number | undefined
-                stage?: string | undefined
-              }[]
-            | undefined
+          policy_metrics?: {
+            breach_at?: string | null
+            days?: number
+            hours?: number
+            metric?: string
+            minutes?: number
+            stage?: string
+          }[]
         }
         outputFormat: 'json'
         status: 200
@@ -12859,7 +11253,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/incidents': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: ListTicketIncidentsResponse
         outputFormat: 'json'
         status: 200
@@ -12868,8 +11262,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/macros/:macro_id/apply': {
       $get: {
-        input: { param: { macro_id: bigint; ticket_id: bigint } } & {
-          query: { normalize_comment?: boolean | undefined }
+        input: { param: { macro_id: unknown; ticket_id: unknown } } & {
+          query: { normalize_comment?: string }
         }
         output: MacroApplyTicketResponse
         outputFormat: 'json'
@@ -12879,7 +11273,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/mark_as_spam': {
       $put: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
@@ -12888,7 +11282,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/merge': {
       $post: {
-        input: { param: { ticket_id: bigint } } & { json: TicketMergeInput }
+        input: { param: { ticket_id: unknown } } & { json: TicketMergeInput }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -12897,15 +11291,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/metric_events': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: {
-          [x: string]: {
-            id?: bigint | undefined
-            instance_id?: bigint | undefined
-            metric?: string | undefined
-            ticket_id?: bigint | undefined
-            time?: string | undefined
-            type?: string | undefined
+          [key: string]: {
+            id?: bigint
+            instance_id?: bigint
+            metric?: string
+            ticket_id?: bigint
+            time?: string
+            type?: string
           }[]
         }
         outputFormat: 'json'
@@ -12915,7 +11309,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/metrics': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: TicketMetricsByTicketMetricIdResponse
         outputFormat: 'json'
         status: 200
@@ -12924,7 +11318,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/parent_ticket_tasks': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: ParentTicketTasksResponse
         outputFormat: 'json'
         status: 200
@@ -12933,7 +11327,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/related': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: TicketRelatedInformation
         outputFormat: 'json'
         status: 200
@@ -12942,7 +11336,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/satisfaction_rating': {
       $post: {
-        input: { param: { ticket_id: bigint } } & { json: SatisfactionRatingRequest }
+        input: { param: { ticket_id: unknown } } & { json: SatisfactionRatingRequest }
         output: SatisfactionRatingResponse
         outputFormat: 'json'
         status: 200
@@ -12951,9 +11345,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/skips': {
       $get: {
-        input: { param: { ticket_id: bigint } } & {
-          query: { sort_order?: 'asc' | 'desc' | undefined }
-        }
+        input: { param: { ticket_id: unknown } } & { query: { sort_order?: 'asc' | 'desc' } }
         output: TicketSkipsResponse
         outputFormat: 'json'
         status: 200
@@ -12962,18 +11354,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/slas/policy_metrics': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: {
-          policy_metrics?:
-            | {
-                breach_at?: (string | null) | undefined
-                days?: number | undefined
-                hours?: number | undefined
-                metric?: string | undefined
-                minutes?: number | undefined
-                stage?: string | undefined
-              }[]
-            | undefined
+          policy_metrics?: {
+            breach_at?: string | null
+            days?: number
+            hours?: number
+            metric?: string
+            minutes?: number
+            stage?: string
+          }[]
         }
         outputFormat: 'json'
         status: 200
@@ -12982,25 +11372,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/tags': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { ticket_id: bigint } } & { json: TagsRequest }
+        input: { param: { ticket_id: unknown } } & { json: TagsRequest }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 201
       }
       $put: {
-        input: { param: { ticket_id: bigint } } & { json: TagsAddRequest }
+        input: { param: { ticket_id: unknown } } & { json: TagsAddRequest }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { ticket_id: bigint } } & { query: { tags?: string | undefined } }
+        input: { param: { ticket_id: unknown } } & { query: { tags?: string } }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
@@ -13009,7 +11399,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/task_items/:task_item_id/subticket': {
       $post: {
-        input: { param: { ticket_id: bigint; task_item_id: string } } & {
+        input: { param: { ticket_id: unknown; task_item_id: string } } & {
           json: SubticketCreateRequest
         }
         output: SubticketCreateResponse
@@ -13020,13 +11410,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/task_items/:task_item_id/task_links': {
       $get: {
-        input: { param: { ticket_id: bigint; task_item_id: string } }
+        input: { param: { ticket_id: unknown; task_item_id: string } }
         output: TaskObjectLinksResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { ticket_id: bigint; task_item_id: string } } & {
+        input: { param: { ticket_id: unknown; task_item_id: string } } & {
           json: TaskObjectLinkCreateRequest
         }
         output: TaskObjectLinkResponse
@@ -13037,7 +11427,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/task_items/:task_item_id/task_links/:task_object_link_id': {
       $delete: {
-        input: { param: { ticket_id: bigint; task_item_id: string; task_object_link_id: string } }
+        input: { param: { ticket_id: unknown; task_item_id: string; task_object_link_id: string } }
         output: {}
         outputFormat: string
         status: 204
@@ -13046,20 +11436,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/:ticket_id/task_lists': {
       $get: {
-        input: { param: { ticket_id: bigint } }
+        input: { param: { ticket_id: unknown } }
         output: TaskListByTicketIdResponse
         outputFormat: 'json'
         status: 200
       }
       $post:
         | {
-            input: { param: { ticket_id: bigint } } & { json: TaskListCreateRequest }
+            input: { param: { ticket_id: unknown } } & { json: TaskListCreateRequest }
             output: TaskListCreateResponse
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { ticket_id: bigint } } & { json: TaskListCreateRequest }
+            input: { param: { ticket_id: unknown } } & { json: TaskListCreateRequest }
             output: TaskListValidationErrorResponse
             outputFormat: 'json'
             status: 422
@@ -13070,10 +11460,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            name?: string | undefined
-            support_type_scope?: string | undefined
-            field_id?: string | undefined
-            source?: string | undefined
+            name?: string
+            support_type_scope?: string
+            field_id?: string
+            source?: string
+            'filter[dynamic_values]'?: { [key: string]: string }
+            requester_id?: unknown
+            assignee_id?: unknown
+            organization_id?: unknown
+            ticket_id?: string
           }
         }
         output: TicketsResponse
@@ -13085,9 +11480,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/tickets/count': {
       $get: {
         input: {}
-        output: {
-          count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-        }
+        output: { count?: { refreshed_at?: string; value?: number } }
         outputFormat: 'json'
         status: 200
       }
@@ -13142,7 +11535,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/show_many': {
       $get: {
-        input: { query: { ids: string; include?: string | undefined } }
+        input: { query: { ids: string; include?: string } }
         output: TicketsResponse
         outputFormat: 'json'
         status: 200
@@ -13151,11 +11544,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tickets/update_many': {
       $put: {
-        input: { query: { ids?: string | undefined } } & { json: TicketsUpdateRequest }
+        input: { query: { ids?: string } } & { json: TicketsUpdateRequest }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
       }
+    }
+  } & {
+    '/api/v2/time_zones.json': {
+      $get: {
+        input: { query: { moment?: string } }
+        output: OffsetPaginationObject & { time_zones?: TimeZoneObject[] }
+        outputFormat: 'json'
+        status: 200
+      }
+    }
+  } & {
+    '/api/v2/time_zones/:time_zone.json': {
+      $get:
+        | {
+            input: { param: { time_zone: string } } & { query: { moment?: string } }
+            output: { time_zone?: TimeZoneObject }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { time_zone: string } } & { query: { moment?: string } }
+            output: { description?: string; error?: string }
+            outputFormat: 'json'
+            status: 404
+          }
     }
   } & {
     '/api/v2/trigger_categories': {
@@ -13163,13 +11581,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
+                page?: { after?: string; before?: string; size?: number }
                 sort?:
                   | 'position'
                   | '-position'
@@ -13179,34 +11591,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '-created_at'
                   | 'updated_at'
                   | '-updated_at'
-                  | undefined
-                include?: 'rule_counts' | undefined
+                include?: 'rule_counts'
               }
             }
-            output: {
-              trigger_categories?: TriggerCategoryRuleCounts[] | undefined
-              links?: { next?: string | undefined; prev?: string | undefined } | undefined
-              meta?:
-                | {
-                    after_cursor?: string | undefined
-                    before_cursor?: string | undefined
-                    has_more?: boolean | undefined
-                  }
-                | undefined
-            }
+            output: TriggerCategoriesResponse & Pagination
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
+                page?: { after?: string; before?: string; size?: number }
                 sort?:
                   | 'position'
                   | '-position'
@@ -13216,8 +11611,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '-created_at'
                   | 'updated_at'
                   | '-updated_at'
-                  | undefined
-                include?: 'rule_counts' | undefined
+                include?: 'rule_counts'
               }
             }
             output: Errors
@@ -13227,13 +11621,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                page?:
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
+                page?: { after?: string; before?: string; size?: number }
                 sort?:
                   | 'position'
                   | '-position'
@@ -13243,8 +11631,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | '-created_at'
                   | 'updated_at'
                   | '-updated_at'
-                  | undefined
-                include?: 'rule_counts' | undefined
+                include?: 'rule_counts'
               }
             }
             output: Errors
@@ -13253,31 +11640,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: {
-              json: {
-                trigger_category?: { name: string; position?: bigint | undefined } | undefined
-              }
-            }
+            input: { json: { trigger_category?: { name: string; position?: bigint } } }
             output: TriggerCategoryResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              json: {
-                trigger_category?: { name: string; position?: bigint | undefined } | undefined
-              }
-            }
+            input: { json: { trigger_category?: { name: string; position?: bigint } } }
             output: Errors
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              json: {
-                trigger_category?: { name: string; position?: bigint | undefined } | undefined
-              }
-            }
+            input: { json: { trigger_category?: { name: string; position?: bigint } } }
             output: Errors
             outputFormat: 'json'
             status: 403
@@ -13301,7 +11676,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { trigger_category_id: string } } & {
-              json: { trigger_category?: TriggerCategoryRequest | undefined }
+              json: { trigger_category?: TriggerCategoryRequest }
             }
             output: TriggerCategoryResponse
             outputFormat: 'json'
@@ -13309,7 +11684,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { trigger_category_id: string } } & {
-              json: { trigger_category?: TriggerCategoryRequest | undefined }
+              json: { trigger_category?: TriggerCategoryRequest }
             }
             output: Errors
             outputFormat: 'json'
@@ -13317,7 +11692,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { trigger_category_id: string } } & {
-              json: { trigger_category?: TriggerCategoryRequest | undefined }
+              json: { trigger_category?: TriggerCategoryRequest }
             }
             output: Errors
             outputFormat: 'json'
@@ -13364,21 +11739,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            active?: boolean | undefined
-            sort?: string | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            category_id?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            include?: string | undefined
+            active?: string
+            sort?: string
+            sort_by?: string
+            sort_order?: string
+            category_id?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            include?: string
           }
         }
         output: TriggersResponse
@@ -13395,19 +11763,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/triggers/:trigger_id': {
       $get: {
-        input: { param: { trigger_id: bigint } }
+        input: { param: { trigger_id: unknown } }
         output: TriggerResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { trigger_id: bigint } } & { json: TriggerUpdateRequest }
+        input: { param: { trigger_id: unknown } } & { json: TriggerUpdateRequest }
         output: TriggerResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { trigger_id: bigint } }
+        input: { param: { trigger_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -13417,52 +11785,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/triggers/:trigger_id/revisions': {
       $get:
         | {
-            input: { param: { trigger_id: bigint } } & {
-              query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                order?: 'asc' | 'desc' | undefined
-                include?: string | undefined
-              }
+            input: { param: { trigger_id: unknown } } & {
+              query: { limit?: unknown; cursor?: string; order?: 'asc' | 'desc'; include?: string }
             }
             output: TriggerRevisionsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { trigger_id: bigint } } & {
-              query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                order?: 'asc' | 'desc' | undefined
-                include?: string | undefined
-              }
+            input: { param: { trigger_id: unknown } } & {
+              query: { limit?: unknown; cursor?: string; order?: 'asc' | 'desc'; include?: string }
             }
             output: TriggerRevisionErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { trigger_id: bigint } } & {
-              query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                order?: 'asc' | 'desc' | undefined
-                include?: string | undefined
-              }
+            input: { param: { trigger_id: unknown } } & {
+              query: { limit?: unknown; cursor?: string; order?: 'asc' | 'desc'; include?: string }
             }
             output: TriggerRevisionErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { trigger_id: bigint } } & {
-              query: {
-                limit?: number | undefined
-                cursor?: string | undefined
-                order?: 'asc' | 'desc' | undefined
-                include?: string | undefined
-              }
+            input: { param: { trigger_id: unknown } } & {
+              query: { limit?: unknown; cursor?: string; order?: 'asc' | 'desc'; include?: string }
             }
             output: TriggerRevisionErrorResponse
             outputFormat: 'json'
@@ -13473,32 +11821,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/triggers/:trigger_id/revisions/:trigger_revision_id': {
       $get:
         | {
-            input: { param: { trigger_id: bigint; trigger_revision_id: bigint } } & {
-              query: { include?: string | undefined }
+            input: { param: { trigger_id: unknown; trigger_revision_id: unknown } } & {
+              query: { include?: string }
             }
             output: TriggerRevisionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { trigger_id: bigint; trigger_revision_id: bigint } } & {
-              query: { include?: string | undefined }
+            input: { param: { trigger_id: unknown; trigger_revision_id: unknown } } & {
+              query: { include?: string }
             }
             output: TriggerRevisionErrorResponse
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { trigger_id: bigint; trigger_revision_id: bigint } } & {
-              query: { include?: string | undefined }
+            input: { param: { trigger_id: unknown; trigger_revision_id: unknown } } & {
+              query: { include?: string }
             }
             output: TriggerRevisionErrorResponse
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { trigger_id: bigint; trigger_revision_id: bigint } } & {
-              query: { include?: string | undefined }
+            input: { param: { trigger_id: unknown; trigger_revision_id: unknown } } & {
+              query: { include?: string }
             }
             output: TriggerRevisionErrorResponse
             outputFormat: 'json'
@@ -13509,12 +11857,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/triggers/active': {
       $get: {
         input: {
-          query: {
-            sort?: string | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            category_id?: string | undefined
-          }
+          query: { sort?: string; sort_by?: string; sort_order?: string; category_id?: string }
         }
         output: TriggersResponse
         outputFormat: 'json'
@@ -13547,13 +11890,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            query?: string | undefined
-            filter?: string | undefined
-            active?: boolean | undefined
-            sort?: string | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            include?: string | undefined
+            query?: string
+            filter?: string
+            active?: string
+            sort?: string
+            sort_by?: string
+            sort_order?: string
+            include?: string
           }
         }
         output: TriggersResponse
@@ -13573,9 +11916,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/triggers/validate': {
       $post: {
-        input: {
-          json: { fail_on_validate?: boolean | undefined; trigger?: TriggerObject | undefined }
-        }
+        input: { json: { fail_on_validate?: boolean; trigger?: TriggerObject } }
         output: TriggerValidationResponse
         outputFormat: 'json'
         status: 200
@@ -13603,16 +11944,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/user_fields': {
       $get: {
         input: {
-          query: {
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            resolve_dc?: boolean | undefined
-          }
+          query: { page?: { after?: string; before?: string; size?: number }; resolve_dc?: string }
         }
         output: UserFieldsResponse
         outputFormat: 'json'
@@ -13628,19 +11960,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/user_fields/:user_field_id': {
       $get: {
-        input: { param: { user_field_id: bigint | string } }
+        input: { param: { user_field_id: unknown } }
         output: UserFieldResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { user_field_id: bigint | string } } & { json: UserFieldUpdateRequest }
+        input: { param: { user_field_id: unknown } } & { json: UserFieldUpdateRequest }
         output: UserFieldResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { user_field_id: bigint | string } }
+        input: { param: { user_field_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -13649,20 +11981,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/user_fields/:user_field_id/options': {
       $get: {
-        input: { param: { user_field_id: bigint | string } }
+        input: { param: { user_field_id: unknown } }
         output: CustomFieldOptionsResponse
         outputFormat: 'json'
         status: 200
       }
       $post:
         | {
-            input: { param: { user_field_id: bigint | string } } & { json: UserFieldOptionRequest }
+            input: { param: { user_field_id: unknown } } & { json: UserFieldOptionRequest }
             output: CustomFieldOptionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_field_id: bigint | string } } & { json: UserFieldOptionRequest }
+            input: { param: { user_field_id: unknown } } & { json: UserFieldOptionRequest }
             output: CustomFieldOptionResponse
             outputFormat: 'json'
             status: 201
@@ -13671,13 +12003,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/user_fields/:user_field_id/options/:user_field_option_id': {
       $get: {
-        input: { param: { user_field_id: bigint | string; user_field_option_id: bigint } }
+        input: { param: { user_field_id: unknown; user_field_option_id: unknown } }
         output: CustomFieldOptionResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { user_field_id: bigint | string; user_field_option_id: bigint } }
+        input: { param: { user_field_id: unknown; user_field_option_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -13695,7 +12027,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/user_fields/show_many': {
       $get: {
-        input: { query: { keys?: string | undefined } }
+        input: { query: { keys?: string } }
         output: UserFieldsResponse
         outputFormat: 'json'
         status: 200
@@ -13706,24 +12038,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            role?: string | undefined
-            'role[]'?: string[] | undefined
-            permission_set?: bigint | undefined
-            external_id?: string | undefined
-            include?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
-            brand_id?: 'all' | bigint | undefined
+            role?: string
+            'role[]'?: unknown
+            permission_set?: unknown
+            external_id?: string
+            include?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
+            brand_id?: unknown
           }
         }
         output: UsersResponse
@@ -13740,21 +12065,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id': {
       $get: {
-        input: { param: { user_id: bigint } } & { query: { include?: string | undefined } }
+        input: { param: { user_id: unknown } } & { query: { include?: string } }
         output: UserResponse
         outputFormat: 'json'
         status: 200
       }
-      $put: {
-        input: { param: { user_id: bigint } } & { json: UserUpdateRequest } & {
-          form: { [x: string]: unknown }
-        }
-        output: UserResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $put:
+        | {
+            input: { param: { user_id: unknown } } & { json: UserUpdateWithSeparationRequest } & {
+              form: { [key: string]: unknown }
+            }
+            output: UserResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserUpdateWithSeparationRequest } & {
+              form: { [key: string]: unknown }
+            }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserUpdateWithSeparationRequest } & {
+              form: { [key: string]: unknown }
+            }
+            output: string
+            outputFormat: 'text'
+            status: 429
+          }
       $delete: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: UserResponse
         outputFormat: 'json'
         status: 200
@@ -13763,7 +12105,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/brand_agents': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: BrandAgentsResponse
         outputFormat: 'json'
         status: 200
@@ -13772,16 +12114,50 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/brand_agents/:brand_agent_id': {
       $get: {
-        input: { param: { user_id: bigint; brand_agent_id: string } }
+        input: { param: { user_id: unknown; brand_agent_id: string } }
         output: BrandAgentResponse
         outputFormat: 'json'
         status: 200
       }
     }
   } & {
+    '/api/v2/users/:user_id/clone': {
+      $post:
+        | {
+            input: { param: { user_id: unknown } } & { json: UserCloneRequest }
+            output: AdHocUserMigrationResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserCloneRequest }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserCloneRequest }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserCloneRequest }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserCloneRequest }
+            output: string
+            outputFormat: 'text'
+            status: 429
+          }
+    }
+  } & {
     '/api/v2/users/:user_id/compliance_deletion_statuses': {
       $get: {
-        input: { param: { user_id: bigint } } & { query: { application?: string | undefined } }
+        input: { param: { user_id: unknown } } & { query: { application?: string } }
         output: ComplianceDeletionStatusesResponse
         outputFormat: 'json'
         status: 200
@@ -13791,20 +12167,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/users/:user_id/entitlements/full': {
       $get:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: UserEntitlementsFullResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
-            output: { error?: string | undefined }
+            input: { param: { user_id: unknown } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } }
-            output: { error?: string | undefined }
+            input: { param: { user_id: unknown } }
+            output: { error?: string }
             outputFormat: 'json'
             status: 503
           }
@@ -13812,18 +12188,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/group_memberships': {
       $get: {
-        input: { param: { user_id: bigint } } & {
+        input: { param: { user_id: unknown } } & {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            include?: string | undefined
-            per_page?: number | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            include?: string
+            per_page?: unknown
           }
         }
         output: GroupMembershipsResponse
@@ -13831,7 +12200,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { user_id: bigint } } & { json: CreateUserGroupMembershipRequest }
+        input: { param: { user_id: unknown } } & { json: CreateUserGroupMembershipRequest }
         output: GroupMembershipResponse
         outputFormat: 'json'
         status: 201
@@ -13840,13 +12209,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/group_memberships/:group_membership_id': {
       $get: {
-        input: { param: { user_id: bigint; group_membership_id: bigint } }
+        input: { param: { user_id: unknown; group_membership_id: unknown } }
         output: GroupMembershipResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { user_id: bigint; group_membership_id: bigint } }
+        input: { param: { user_id: unknown; group_membership_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -13855,7 +12224,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/group_memberships/:group_membership_id/make_default': {
       $put: {
-        input: { param: { user_id: bigint; group_membership_id: bigint } }
+        input: { param: { user_id: unknown; group_membership_id: unknown } }
         output: GroupMembershipsResponse
         outputFormat: 'json'
         status: 200
@@ -13864,21 +12233,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/groups': {
       $get: {
-        input: { param: { user_id: bigint } } & {
+        input: { param: { user_id: unknown } } & {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            sort?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
-            exclude_deleted?: boolean | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            sort?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
+            exclude_deleted?: string
           }
         }
         output: GroupsResponse
@@ -13889,7 +12251,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/groups/count': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: GroupsCountObject
         outputFormat: 'json'
         status: 200
@@ -13898,32 +12260,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/identities': {
       $get: {
-        input: { param: { user_id: bigint } } & {
+        input: { param: { user_id: unknown } } & {
           query: {
-            type?:
-              | (
-                  | 'agent_forwarding'
-                  | 'any_channel'
-                  | 'email'
-                  | 'facebook'
-                  | 'foreign'
-                  | 'messaging'
-                  | 'microsoft'
-                  | 'phone_number'
-                  | 'sdk'
-                  | 'twitter'
-                )[]
-              | undefined
-            page?:
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort?: string | undefined
-            include_boundary_indicators?: boolean | undefined
-            include_item_cursors?: boolean | undefined
+            type?: unknown
+            page?: { after?: string; before?: string; size?: number }
+            sort?: string
+            include_boundary_indicators?: string
+            include_item_cursors?: string
           }
         }
         output: UserIdentitiesResponse
@@ -13931,7 +12274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $post: {
-        input: { param: { user_id: bigint } } & { query: { brand_id?: bigint | undefined } } & {
+        input: { param: { user_id: unknown } } & { query: { brand_id?: unknown } } & {
           json: UserIdentityCreateRequest
         }
         output: UserIdentityResponse
@@ -13942,13 +12285,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/identities/:user_identity_id': {
       $get: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } }
+        input: { param: { user_id: unknown; user_identity_id: unknown } }
         output: UserIdentityResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } } & {
+        input: { param: { user_id: unknown; user_identity_id: unknown } } & {
           json: UserIdentityUpdateRequest
         }
         output: UserIdentityResponse
@@ -13956,7 +12299,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         status: 200
       }
       $delete: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } }
+        input: { param: { user_id: unknown; user_identity_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -13965,7 +12308,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/identities/:user_identity_id/make_primary': {
       $put: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } }
+        input: { param: { user_id: unknown; user_identity_id: unknown } }
         output: UserIdentitiesResponse
         outputFormat: 'json'
         status: 200
@@ -13974,8 +12317,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/identities/:user_identity_id/request_verification': {
       $put: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } } & {
-          query: { brand_id?: bigint | undefined }
+        input: { param: { user_id: unknown; user_identity_id: unknown } } & {
+          query: { brand_id?: unknown }
         }
         output: string
         outputFormat: 'json'
@@ -13985,7 +12328,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/identities/:user_identity_id/verify': {
       $put: {
-        input: { param: { user_id: bigint; user_identity_id: bigint } }
+        input: { param: { user_id: unknown; user_identity_id: unknown } }
         output: UserIdentityResponse
         outputFormat: 'json'
         status: 200
@@ -13993,23 +12336,76 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v2/users/:user_id/merge': {
-      $put: {
-        input: { param: { user_id: bigint } } & { json: UserRequest }
-        output: UserResponse
-        outputFormat: 'json'
-        status: 200
-      }
+      $put:
+        | {
+            input: { param: { user_id: unknown } } & { json: { user: { id: bigint } } }
+            output: UserResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: { user: { id: bigint } } }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: { user: { id: bigint } } }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: { user: { id: bigint } } }
+            output: string
+            outputFormat: 'text'
+            status: 429
+          }
+    }
+  } & {
+    '/api/v2/users/:user_id/move_references': {
+      $post:
+        | {
+            input: { param: { user_id: unknown } } & { json: UserMoveReferencesRequest }
+            output: UserMoveReferencesResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserMoveReferencesRequest }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 409
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserMoveReferencesRequest }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 422
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserMoveReferencesRequest }
+            output: BrandUserMigrationErrorResponse
+            outputFormat: 'json'
+            status: 429
+          }
+        | {
+            input: { param: { user_id: unknown } } & { json: UserMoveReferencesRequest }
+            output: string
+            outputFormat: 'text'
+            status: 429
+          }
     }
   } & {
     '/api/v2/users/:user_id/organization_memberships': {
       $get: {
-        input: { param: { user_id: bigint } } & { query: { include?: string | undefined } }
+        input: { param: { user_id: unknown } } & { query: { include?: string } }
         output: OrganizationMembershipsResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { user_id: bigint } } & { json: UserOrganizationMembershipRequest }
+        input: { param: { user_id: unknown } } & { json: UserOrganizationMembershipRequest }
         output: OrganizationMembershipResponse
         outputFormat: 'json'
         status: 201
@@ -14018,13 +12414,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/organization_memberships/:organization_membership_id': {
       $get: {
-        input: { param: { user_id: bigint; organization_membership_id: bigint } }
+        input: { param: { user_id: unknown; organization_membership_id: unknown } }
         output: OrganizationMembershipResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { user_id: bigint; organization_membership_id: bigint } }
+        input: { param: { user_id: unknown; organization_membership_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -14033,7 +12429,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/organization_memberships/:organization_membership_id/make_default': {
       $put: {
-        input: { param: { user_id: bigint; organization_membership_id: bigint } }
+        input: { param: { user_id: unknown; organization_membership_id: unknown } }
         output: OrganizationMembershipsResponse
         outputFormat: 'json'
         status: 200
@@ -14042,7 +12438,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/organization_subscriptions': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: OrganizationSubscriptionsResponse
         outputFormat: 'json'
         status: 200
@@ -14052,20 +12448,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/users/:user_id/organizations': {
       $get:
         | {
-            input: { param: { user_id: bigint } } & {
+            input: { param: { user_id: unknown } } & {
               query: {
-                page?:
-                  | number
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                per_page?: number | undefined
-                sort?: string | undefined
-                include_boundary_indicators?: boolean | undefined
-                include_item_cursors?: boolean | undefined
+                page?: number | { after?: string; before?: string; size?: number }
+                per_page?: unknown
+                sort?: string
+                include_boundary_indicators?: string
+                include_item_cursors?: string
               }
             }
             output: OrganizationsResponse
@@ -14073,44 +12462,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } } & {
+            input: { param: { user_id: unknown } } & {
               query: {
-                page?:
-                  | number
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                per_page?: number | undefined
-                sort?: string | undefined
-                include_boundary_indicators?: boolean | undefined
-                include_item_cursors?: boolean | undefined
+                page?: number | { after?: string; before?: string; size?: number }
+                per_page?: unknown
+                sort?: string
+                include_boundary_indicators?: string
+                include_item_cursors?: string
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { user_id: bigint } } & {
+            input: { param: { user_id: unknown } } & {
               query: {
-                page?:
-                  | number
-                  | {
-                      after?: string | undefined
-                      before?: string | undefined
-                      size?: number | undefined
-                    }
-                  | undefined
-                per_page?: number | undefined
-                sort?: string | undefined
-                include_boundary_indicators?: boolean | undefined
-                include_item_cursors?: boolean | undefined
+                page?: number | { after?: string; before?: string; size?: number }
+                per_page?: unknown
+                sort?: string
+                include_boundary_indicators?: string
+                include_item_cursors?: string
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -14118,7 +12493,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/organizations/:organization_id': {
       $delete: {
-        input: { param: { organization_id: bigint; user_id: bigint } }
+        input: { param: { organization_id: unknown; user_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -14127,7 +12502,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/organizations/:organization_id/make_default': {
       $put: {
-        input: { param: { user_id: bigint; organization_id: bigint } }
+        input: { param: { user_id: unknown; organization_id: unknown } }
         output: OrganizationMembershipResponse
         outputFormat: 'json'
         status: 200
@@ -14136,7 +12511,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/organizations/count': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: CountOrganizationResponse
         outputFormat: 'json'
         status: 200
@@ -14145,13 +12520,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/password': {
       $post: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { user_id: bigint } } & { query: { brand_id?: bigint | undefined } }
+        input: { param: { user_id: unknown } } & { query: { brand_id?: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
@@ -14160,7 +12535,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/password/requirements': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: UserPasswordRequirementsResponse
         outputFormat: 'json'
         status: 200
@@ -14169,7 +12544,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/related': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: UserRelatedResponse
         outputFormat: 'json'
         status: 200
@@ -14178,12 +12553,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/requests': {
       $get: {
-        input: { param: { user_id: bigint } } & {
-          query: {
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            status?: string | undefined
-          }
+        input: { param: { user_id: unknown } } & {
+          query: { sort_by?: string; sort_order?: string; status?: string }
         }
         output: RequestsResponse
         outputFormat: 'json'
@@ -14193,13 +12564,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/sessions': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: SessionsResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -14208,13 +12579,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/sessions/:session_id': {
       $get: {
-        input: { param: { session_id: bigint; user_id: bigint } }
+        input: { param: { session_id: unknown; user_id: unknown } }
         output: SessionResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { session_id: bigint; user_id: bigint } }
+        input: { param: { session_id: unknown; user_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -14223,9 +12594,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/skips': {
       $get: {
-        input: { param: { user_id: bigint } } & {
-          query: { sort_order?: 'asc' | 'desc' | undefined }
-        }
+        input: { param: { user_id: unknown } } & { query: { sort_order?: 'asc' | 'desc' } }
         output: TicketSkipsResponse
         outputFormat: 'json'
         status: 200
@@ -14235,78 +12604,78 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/users/:user_id/suspension': {
       $get:
         | {
-            input: { param: { user_id: bigint } }
+            input: { param: { user_id: unknown } }
             output: SuspensionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
       $post:
         | {
-            input: { param: { user_id: bigint } } & { json: SuspensionCreateRequest }
+            input: { param: { user_id: unknown } } & { json: SuspensionCreateRequest }
             output: SuspensionResponse
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { user_id: bigint } } & { json: SuspensionCreateRequest }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } } & { json: SuspensionCreateRequest }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } } & { json: SuspensionCreateRequest }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } } & { json: SuspensionCreateRequest }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } } & { json: SuspensionCreateRequest }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } } & { json: SuspensionCreateRequest }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 422
           }
       $put:
         | {
-            input: { param: { user_id: bigint } } & { json: SuspensionUpdateRequest }
+            input: { param: { user_id: unknown } } & { json: SuspensionUpdateRequest }
             output: SuspensionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user_id: bigint } } & { json: SuspensionUpdateRequest }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } } & { json: SuspensionUpdateRequest }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } } & { json: SuspensionUpdateRequest }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } } & { json: SuspensionUpdateRequest }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { user_id: bigint } } & { json: SuspensionUpdateRequest }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } } & { json: SuspensionUpdateRequest }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 422
           }
       $delete:
-        | { input: { param: { user_id: bigint } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { user_id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { user_id: bigint } }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { user_id: bigint } }
-            output: { description?: string | undefined; error?: string | undefined }
+            input: { param: { user_id: unknown } }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 404
           }
@@ -14314,25 +12683,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/tags': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
       }
       $post: {
-        input: { param: { user_id: bigint } } & { json: TagsRequest }
+        input: { param: { user_id: unknown } } & { json: TagsRequest }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 201
       }
       $put: {
-        input: { param: { user_id: bigint } } & { json: TagsAddRequest }
+        input: { param: { user_id: unknown } } & { json: TagsAddRequest }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: TagsByObjectIdResponse
         outputFormat: 'json'
         status: 200
@@ -14341,7 +12710,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/tickets/assigned': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: TicketsResponse
         outputFormat: 'json'
         status: 200
@@ -14350,10 +12719,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/tickets/assigned/count': {
       $get: {
-        input: { param: { user_id: bigint } }
-        output: {
-          count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-        }
+        input: { param: { user_id: unknown } }
+        output: { count?: { refreshed_at?: string; value?: number } }
         outputFormat: 'json'
         status: 200
       }
@@ -14361,7 +12728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/tickets/ccd': {
       $get: {
-        input: { param: { user_id: bigint } }
+        input: { param: { user_id: unknown } }
         output: TicketsResponse
         outputFormat: 'json'
         status: 200
@@ -14370,10 +12737,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/tickets/ccd/count': {
       $get: {
-        input: { param: { user_id: bigint } }
-        output: {
-          count?: { refreshed_at?: string | undefined; value?: number | undefined } | undefined
-        }
+        input: { param: { user_id: unknown } }
+        output: { count?: { refreshed_at?: string; value?: number } }
         outputFormat: 'json'
         status: 200
       }
@@ -14381,7 +12746,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/tickets/followed': {
       $get: {
-        input: { param: { user_id: bigint } } & {
+        input: { param: { user_id: unknown } } & {
           query: {
             sort_by?:
               | 'id'
@@ -14395,18 +12760,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'group'
               | 'assignee'
               | 'assignee.name'
-              | undefined
-            sort_order?: 'asc' | 'desc' | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            exclude_archived?: boolean | undefined
+            sort_order?: 'asc' | 'desc'
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            exclude_archived?: string
           }
         }
         output: TicketsResponse
@@ -14417,7 +12774,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/:user_id/tickets/requested': {
       $get: {
-        input: { param: { user_id: bigint } } & {
+        input: { param: { user_id: unknown } } & {
           query: {
             sort_by?:
               | 'id'
@@ -14431,20 +12788,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'group'
               | 'assignee'
               | 'assignee.name'
-              | undefined
-            sort_order?: 'asc' | 'desc' | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            include?: string | undefined
-            exclude_archived?: boolean | undefined
-            exclude_count?: boolean | undefined
+            sort_order?: 'asc' | 'desc'
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            include?: string
+            exclude_archived?: string
+            exclude_count?: string
           }
         }
         output: TicketsResponse
@@ -14458,14 +12807,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                phone?: string | undefined
-                filter?: 'assignable' | 'requester' | undefined
-                field_id?: string | undefined
-                source?: string | undefined
-                include?: string | undefined
-                per_page?: number | undefined
-                brand_id?: 'all' | bigint | undefined
+                name?: string
+                phone?: string
+                filter?: 'assignable' | 'requester'
+                field_id?: string
+                source?: string
+                'filter[dynamic_values]'?: { [key: string]: string }
+                requester_id?: unknown
+                assignee_id?: unknown
+                organization_id?: unknown
+                ticket_id?: string
+                include?: string
+                per_page?: unknown
+                brand_id?: unknown
               }
             }
             output: UsersResponse
@@ -14475,40 +12829,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                phone?: string | undefined
-                filter?: 'assignable' | 'requester' | undefined
-                field_id?: string | undefined
-                source?: string | undefined
-                include?: string | undefined
-                per_page?: number | undefined
-                brand_id?: 'all' | bigint | undefined
+                name?: string
+                phone?: string
+                filter?: 'assignable' | 'requester'
+                field_id?: string
+                source?: string
+                'filter[dynamic_values]'?: { [key: string]: string }
+                requester_id?: unknown
+                assignee_id?: unknown
+                organization_id?: unknown
+                ticket_id?: string
+                include?: string
+                per_page?: unknown
+                brand_id?: unknown
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
       $post:
         | {
-            input: {
-              query: {
-                include?: string | undefined
-                filter?: string | undefined
-                per_page?: number | undefined
-              }
-            } & {
+            input: { query: { include?: string; filter?: string; per_page?: unknown } } & {
               json: {
-                brand_id?: 'all' | bigint | undefined
-                field_id?: bigint | undefined
+                assignee_id?: bigint
+                brand_id?: 'all' | bigint
+                field_id?: bigint
                 filter?:
                   | 'assignable'
                   | 'requester'
-                  | { dynamic_values?: { [x: string]: unknown } | undefined }
-                  | undefined
-                name?: string | undefined
-                phone?: string | undefined
-                source?: string | undefined
+                  | { dynamic_values?: { [key: string]: unknown } }
+                name?: string
+                organization_id?: bigint
+                phone?: string
+                requester_id?: bigint
+                source?: string
+                ticket_id?: string
               }
             }
             output: UsersResponse
@@ -14516,52 +12872,46 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: {
-              query: {
-                include?: string | undefined
-                filter?: string | undefined
-                per_page?: number | undefined
-              }
-            } & {
+            input: { query: { include?: string; filter?: string; per_page?: unknown } } & {
               json: {
-                brand_id?: 'all' | bigint | undefined
-                field_id?: bigint | undefined
+                assignee_id?: bigint
+                brand_id?: 'all' | bigint
+                field_id?: bigint
                 filter?:
                   | 'assignable'
                   | 'requester'
-                  | { dynamic_values?: { [x: string]: unknown } | undefined }
-                  | undefined
-                name?: string | undefined
-                phone?: string | undefined
-                source?: string | undefined
+                  | { dynamic_values?: { [key: string]: unknown } }
+                name?: string
+                organization_id?: bigint
+                phone?: string
+                requester_id?: bigint
+                source?: string
+                ticket_id?: string
               }
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              query: {
-                include?: string | undefined
-                filter?: string | undefined
-                per_page?: number | undefined
-              }
-            } & {
+            input: { query: { include?: string; filter?: string; per_page?: unknown } } & {
               json: {
-                brand_id?: 'all' | bigint | undefined
-                field_id?: bigint | undefined
+                assignee_id?: bigint
+                brand_id?: 'all' | bigint
+                field_id?: bigint
                 filter?:
                   | 'assignable'
                   | 'requester'
-                  | { dynamic_values?: { [x: string]: unknown } | undefined }
-                  | undefined
-                name?: string | undefined
-                phone?: string | undefined
-                source?: string | undefined
+                  | { dynamic_values?: { [key: string]: unknown } }
+                name?: string
+                organization_id?: bigint
+                phone?: string
+                requester_id?: bigint
+                source?: string
+                ticket_id?: string
               }
             }
-            output: { description?: string | undefined; error?: string | undefined }
+            output: { description?: string; error?: string }
             outputFormat: 'json'
             status: 500
           }
@@ -14570,12 +12920,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/users/count': {
       $get: {
         input: {
-          query: {
-            role?: string | undefined
-            'role[]'?: string[] | undefined
-            permission_set?: bigint | undefined
-            brand_id?: 'all' | bigint | undefined
-          }
+          query: { role?: string; 'role[]'?: unknown; permission_set?: unknown; brand_id?: unknown }
         }
         output: CountResponse
         outputFormat: 'json'
@@ -14609,13 +12954,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/destroy_many': {
       $delete: {
-        input: {
-          query: {
-            ids?: string | undefined
-            external_ids?: string | undefined
-            brand_id?: '0' | bigint | undefined
-          }
-        }
+        input: { query: { ids?: string; external_ids?: string; brand_id?: unknown } }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -14624,7 +12963,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/logout_many': {
       $post: {
-        input: { query: { ids?: string | undefined } }
+        input: { query: { ids?: string } }
         output: string
         outputFormat: 'json'
         status: 202
@@ -14633,7 +12972,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/me': {
       $get: {
-        input: { query: { include?: string | undefined } }
+        input: { query: { include?: string } }
         output: CurrentUserResponse
         outputFormat: 'json'
         status: 200
@@ -14667,13 +13006,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { json: UserSettingsUpdateRequest }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { json: UserSettingsUpdateRequest }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 401
           }
@@ -14687,12 +13026,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?: number | undefined
-            per_page?: number | undefined
-            query?: string | undefined
-            external_id?: string | undefined
-            brand_id?: 'all' | bigint | undefined
-            include?: string | undefined
+            page?: unknown
+            per_page?: unknown
+            query?: string
+            external_id?: string
+            brand_id?: unknown
+            include?: string
           }
         }
         output: UsersResponse
@@ -14706,11 +13045,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                ids?: string | undefined
-                external_ids?: string | undefined
-                include_deleted?: boolean | undefined
-                brand_id?: bigint | undefined
-                include?: string | undefined
+                ids?: string
+                external_ids?: string
+                include_deleted?: string
+                brand_id?: unknown
+                include?: string
               }
             }
             output: UsersResponse
@@ -14720,14 +13059,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                ids?: string | undefined
-                external_ids?: string | undefined
-                include_deleted?: boolean | undefined
-                brand_id?: bigint | undefined
-                include?: string | undefined
+                ids?: string
+                external_ids?: string
+                include_deleted?: string
+                brand_id?: unknown
+                include?: string
               }
             }
-            output: { error?: string | undefined }
+            output: { error?: string }
             outputFormat: 'json'
             status: 400
           }
@@ -14735,13 +13074,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/users/update_many': {
       $put: {
-        input: {
-          query: {
-            ids?: string | undefined
-            external_ids?: string | undefined
-            brand_id?: bigint | undefined
-          }
-        } & { json: UserUpdateRequest | UsersRequest }
+        input: { query: { ids?: string; external_ids?: string; brand_id?: unknown } } & {
+          json: UserUpdateRequest | UsersRequest
+        }
         output: JobStatusResponse
         outputFormat: 'json'
         status: 200
@@ -14752,47 +13087,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            access?: string | undefined
-            active?: boolean | undefined
-            group_id?: bigint | undefined
-            sort?: string | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
+            access?: string
+            active?: string
+            group_id?: unknown
+            sort?: string
+            sort_by?: string
+            sort_order?: string
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
           }
         }
         output: ViewsResponse
         outputFormat: 'json'
         status: 200
       }
-      $post: { input: {}; output: ViewResponse; outputFormat: 'json'; status: 200 }
+      $post: {
+        input: { json: ViewRequest }
+        output: ViewResponse
+        outputFormat: 'json'
+        status: 200
+      }
     }
   } & {
     '/api/v2/views/:view_id': {
       $get: {
-        input: { param: { view_id: bigint | 'incoming' | 'my' | 'my_groups' } } & {
-          query: { include?: string | undefined }
-        }
+        input: { param: { view_id: unknown } } & { query: { include?: string } }
         output: ViewResponse
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { view_id: bigint | 'incoming' | 'my' | 'my_groups' } }
+        input: { param: { view_id: unknown } } & { json: ViewUpdateRequest }
         output: ViewResponse
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { view_id: bigint | 'incoming' | 'my' | 'my_groups' } }
+        input: { param: { view_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -14801,7 +13132,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/views/:view_id/count': {
       $get: {
-        input: { param: { view_id: bigint | 'incoming' | 'my' | 'my_groups' } }
+        input: { param: { view_id: unknown } }
         output: ViewCountResponse
         outputFormat: 'json'
         status: 200
@@ -14810,21 +13141,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/views/:view_id/execute': {
       $get: {
-        input: { param: { view_id: bigint | 'incoming' | 'my' | 'my_groups' } } & {
+        input: { param: { view_id: unknown } } & {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            include?: string | undefined
-            exclude?: string | undefined
-            group_by?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            sort_by?: string
+            sort_order?: string
+            include?: string
+            exclude?: string
+            group_by?: string
           }
         }
         output: ViewResponse
@@ -14835,7 +13159,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/views/:view_id/export': {
       $get: {
-        input: { param: { view_id: bigint } }
+        input: { param: { view_id: unknown } }
         output: ViewExportResponse
         outputFormat: 'json'
         status: 200
@@ -14844,8 +13168,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/views/:view_id/tickets': {
       $get: {
-        input: { param: { view_id: bigint | 'incoming' | 'my' | 'my_groups' } } & {
-          query: { sort_by?: string | undefined; sort_order?: string | undefined }
+        input: { param: { view_id: unknown } } & {
+          query: { sort_by?: string; sort_order?: string }
         }
         output: TicketsResponse
         outputFormat: 'json'
@@ -14856,12 +13180,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/views/active': {
       $get: {
         input: {
-          query: {
-            access?: string | undefined
-            group_id?: bigint | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-          }
+          query: { access?: string; group_id?: unknown; sort_by?: string; sort_order?: string }
         }
         output: ViewsResponse
         outputFormat: 'json'
@@ -14892,15 +13211,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {}
         output: {
-          definitions?:
-            | {
-                conditions_all?: { [x: string]: unknown }[] | undefined
-                conditions_any?: { [x: string]: unknown }[] | undefined
-                groupables?: { [x: string]: unknown }[] | undefined
-                output?: { [x: string]: unknown }[] | undefined
-                sortables?: { [x: string]: unknown }[] | undefined
-              }
-            | undefined
+          definitions?: {
+            conditions_all?: { [key: string]: unknown }[]
+            conditions_any?: { [key: string]: unknown }[]
+            groupables?: { [key: string]: unknown }[]
+            output?: { [key: string]: unknown }[]
+            sortables?: { [key: string]: unknown }[]
+          }
         }
         outputFormat: 'json'
         status: 200
@@ -14915,17 +13232,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post: {
         input: {
           query: {
-            page?:
-              | number
-              | {
-                  after?: string | undefined
-                  before?: string | undefined
-                  size?: number | undefined
-                }
-              | undefined
-            per_page?: number | undefined
-            include?: string | undefined
-            exclude?: string | undefined
+            page?: number | { after?: string; before?: string; size?: number }
+            per_page?: unknown
+            include?: string
+            exclude?: string
           }
         } & { json: ViewPreviewRequest }
         output: ViewResponse
@@ -14935,7 +13245,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v2/views/preview/count': {
-      $post: { input: {}; output: ViewCountResponse; outputFormat: 'json'; status: 200 }
+      $post: {
+        input: { json: ViewPreviewCountRequest }
+        output: ViewCountResponse
+        outputFormat: 'json'
+        status: 200
+      }
     }
   } & {
     '/api/v2/views/search': {
@@ -14943,12 +13258,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         input: {
           query: {
             query: string
-            access?: string | undefined
-            active?: boolean | undefined
-            group_id?: bigint | undefined
-            sort_by?: string | undefined
-            sort_order?: string | undefined
-            include?: string | undefined
+            access?: string
+            active?: string
+            group_id?: unknown
+            sort_by?: string
+            sort_order?: string
+            include?: string
           }
         }
         output: ViewsResponse
@@ -14959,7 +13274,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/views/show_many': {
       $get: {
-        input: { query: { ids: string; active?: boolean | undefined } }
+        input: { query: { ids: string; active?: string } }
         output: ViewsResponse
         outputFormat: 'json'
         status: 200
@@ -14973,8 +13288,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/workspaces': {
       $get: { input: {}; output: WorkspaceResponse; outputFormat: 'json'; status: 200 }
       $post: {
-        input: { json: { workspace?: WorkspaceInput | undefined } }
-        output: { workspace?: WorkspaceObject | undefined }
+        input: { json: { workspace?: WorkspaceInput } }
+        output: { workspace?: WorkspaceObject }
         outputFormat: 'json'
         status: 201
       }
@@ -14982,21 +13297,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/workspaces/:workspace_id': {
       $get: {
-        input: { param: { workspace_id: bigint } }
-        output: { workspace?: WorkspaceObject | undefined }
+        input: { param: { workspace_id: unknown } }
+        output: { workspace?: WorkspaceObject }
         outputFormat: 'json'
         status: 200
       }
       $put: {
-        input: { param: { workspace_id: bigint } } & {
-          json: { workspace?: WorkspaceInput | undefined }
-        }
-        output: { workspace?: WorkspaceObject | undefined }
+        input: { param: { workspace_id: unknown } } & { json: { workspace?: WorkspaceInput } }
+        output: { workspace?: WorkspaceObject }
         outputFormat: 'json'
         status: 200
       }
       $delete: {
-        input: { param: { workspace_id: bigint } }
+        input: { param: { workspace_id: unknown } }
         output: {}
         outputFormat: string
         status: 204
@@ -15005,7 +13318,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/workspaces/destroy_many': {
       $delete: {
-        input: { query: { ids: bigint[] } }
+        input: { query: { ids: unknown } }
         output: string
         outputFormat: 'json'
         status: 200
@@ -15014,7 +13327,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/workspaces/reorder': {
       $put: {
-        input: { json: { ids?: number[] | undefined } }
+        input: { json: { ids?: number[] } }
         output: string
         outputFormat: 'json'
         status: 200

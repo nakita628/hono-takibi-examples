@@ -46,7 +46,7 @@ Trigger a test for a specific webhook subscription identified by the subscriptio
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|appId|path|string|true|none|
+|appId|path|integer(int32)|true|none|
 |subscription-id|path|integer(int64)|true|The unique identifier of the webhook subscription to test.|
 
 > Example responses
@@ -208,7 +208,7 @@ Retrieve the list of webhook subscriptions for a specific app identified by the 
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|appId|path|string|true|none|
+|appId|path|integer(int32)|true|none|
 
 > Example responses
 
@@ -265,7 +265,7 @@ null
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|appId|path|string|true|none|
+|appId|path|integer(int32)|true|none|
 |body|body|[WebhookSubscriptionRequest](#schemawebhooksubscriptionrequest)|true|none|
 |» webhookUrl|body|string|true|The URL to which webhook events will be sent. This must be a valid URL in string format.|
 
@@ -321,7 +321,7 @@ Remove a specific webhook subscription for a given app. This operation is useful
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|appId|path|string|true|none|
+|appId|path|integer(int32)|true|none|
 |subscription-id|path|integer(int64)|true|The unique identifier of the webhook subscription to delete.|
 
 > Example responses

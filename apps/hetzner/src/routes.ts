@@ -83,7 +83,7 @@ const ServiceTCPSchema = z
               .exactOptional()
               .openapi({
                 description:
-                  'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                  'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                 example: ['2??', '3??'],
               }),
             tls: z
@@ -197,7 +197,7 @@ const ServiceHTTPProtocolSchema = z
               .exactOptional()
               .openapi({
                 description:
-                  'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                  'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                 example: ['2??', '3??'],
               }),
             tls: z
@@ -352,7 +352,7 @@ const ServiceHTTPSProtocolSchema = z
               .exactOptional()
               .openapi({
                 description:
-                  'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                  'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                 example: ['2??', '3??'],
               }),
             tls: z
@@ -19953,7 +19953,7 @@ export const getLoadBalancersRoute = createRoute({
                                           .exactOptional()
                                           .openapi({
                                             description:
-                                              'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                              'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                             example: ['2??', '3??'],
                                           }),
                                         tls: z
@@ -20102,7 +20102,7 @@ export const getLoadBalancersRoute = createRoute({
                                           .exactOptional()
                                           .openapi({
                                             description:
-                                              'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                              'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                             example: ['2??', '3??'],
                                           }),
                                         tls: z
@@ -20301,7 +20301,7 @@ export const getLoadBalancersRoute = createRoute({
                                           .exactOptional()
                                           .openapi({
                                             description:
-                                              'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                              'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                             example: ['2??', '3??'],
                                           }),
                                         tls: z
@@ -21203,7 +21203,7 @@ export const postLoadBalancersRoute = createRoute({
                                     .exactOptional()
                                     .openapi({
                                       description:
-                                        'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                        'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                       example: ['2??', '3??'],
                                     }),
                                   tls: z
@@ -21346,7 +21346,7 @@ export const postLoadBalancersRoute = createRoute({
                                     .exactOptional()
                                     .openapi({
                                       description:
-                                        'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                        'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                       example: ['2??', '3??'],
                                     }),
                                   tls: z
@@ -21538,7 +21538,7 @@ export const postLoadBalancersRoute = createRoute({
                                     .exactOptional()
                                     .openapi({
                                       description:
-                                        'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                        'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                       example: ['2??', '3??'],
                                     }),
                                   tls: z
@@ -22489,7 +22489,7 @@ export const postLoadBalancersRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z
@@ -22632,7 +22632,7 @@ export const postLoadBalancersRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z
@@ -22825,7 +22825,7 @@ export const postLoadBalancersRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z
@@ -25025,7 +25025,7 @@ export const getLoadBalancersIdRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z
@@ -25168,7 +25168,7 @@ export const getLoadBalancersIdRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z
@@ -25361,7 +25361,7 @@ export const getLoadBalancersIdRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z
@@ -26653,7 +26653,7 @@ export const putLoadBalancersIdRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z
@@ -26796,7 +26796,7 @@ export const putLoadBalancersIdRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z
@@ -26989,7 +26989,7 @@ export const putLoadBalancersIdRoute = createRoute({
                                         .exactOptional()
                                         .openapi({
                                           description:
-                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.',
+                                            'List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.',
                                           example: ['2??', '3??'],
                                         }),
                                       tls: z

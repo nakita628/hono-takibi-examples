@@ -1,8 +1,8 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
-import { postIndexPhpOcmNotificationsRoute, postIndexPhpOcmSharesRoute } from './routes'
+import { postIndexPhpOcmSharesRoute, postIndexPhpOcmNotificationsRoute } from './routes'
 import {
-  postIndexPhpOcmNotificationsRouteHandler,
   postIndexPhpOcmSharesRouteHandler,
+  postIndexPhpOcmNotificationsRouteHandler,
 } from './handlers'
 
 const app = new OpenAPIHono()

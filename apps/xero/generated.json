@@ -15,14 +15,14 @@
     }
   },
   "configs/xero-app-store.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "b317258664a50b269ac5f7459ee1cf8422c6c7c2e69d64678b96bf4a79786040",
     "sources": {
       "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-app-store.yaml": {
-        "etag": "W/\"9c90ca3f87e8cc3ab2504d7e7cb5c741684910f543ce6ea9bb7fd8c10b594e3d\"",
-        "sha256": "bb369c97a5ff122b8b277284c3647bdc1228b5c7c5f673aa175ee83e13a6b5df"
+        "etag": "W/\"42fec267a78d9939d872a0f3b34c857b2ffdb708a59a62bacbcd140635218fd1\"",
+        "sha256": "1c6a17373d4fc71bcea95e606b070c6887a9d29eb5b15f1eff5eb4adc1cea96d"
       }
     },
     "typecheck": {
@@ -45,14 +45,14 @@
     }
   },
   "configs/xero-identity.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "1359df4a6e66d3020c22dda8f04610538f80a012a5968e5f0d11c6415998df5e",
     "sources": {
       "https://raw.githubusercontent.com/XeroAPI/Xero-OpenAPI/master/xero-identity.yaml": {
-        "etag": "W/\"c60c1af5f4d4e89893dcb072e003c64698d04da3c5ac198fd208378a114e814c\"",
-        "sha256": "6038b643d83904f31eb2bf7d1f843548428c1b084a1e628da79370b4e8949f06"
+        "etag": "W/\"05c115a6220a8146c0667431736173c48ccbf17c8380953c879d8c7f0bcf1f08\"",
+        "sha256": "3d19481febfc55c534a09c44e68943a449c51bbf278be7105432e2b3c8e8b38f"
       }
     },
     "typecheck": {

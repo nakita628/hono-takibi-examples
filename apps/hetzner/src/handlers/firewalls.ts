@@ -1,17 +1,17 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteFirewallsIdRoute,
-  getFirewallsActionsIdRoute,
-  getFirewallsActionsRoute,
-  getFirewallsIdActionsActionIdRoute,
-  getFirewallsIdActionsRoute,
-  getFirewallsIdRoute,
   getFirewallsRoute,
+  postFirewallsRoute,
+  getFirewallsActionsRoute,
+  getFirewallsActionsIdRoute,
+  getFirewallsIdRoute,
+  putFirewallsIdRoute,
+  deleteFirewallsIdRoute,
+  getFirewallsIdActionsRoute,
   postFirewallsIdActionsApplyToResourcesRoute,
   postFirewallsIdActionsRemoveFromResourcesRoute,
   postFirewallsIdActionsSetRulesRoute,
-  postFirewallsRoute,
-  putFirewallsIdRoute,
+  getFirewallsIdActionsActionIdRoute,
 } from '../routes'
 
 export const getFirewallsRouteHandler: RouteHandler<typeof getFirewallsRoute> = async (c) => {

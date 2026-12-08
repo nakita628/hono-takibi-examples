@@ -1084,7 +1084,7 @@ type ProjectType = {
   permissions?: z.infer<typeof ProjectPermissionsSchema>
   projectCategory?: z.infer<typeof ProjectCategorySchema>
   projectTypeKey?: 'software' | 'service_desk' | 'business' | 'product_discovery'
-  properties?: { [key: string]: unknown }
+  properties?: { [key: string]: any }
   retentionTillDate?: string
   roles?: { [key: string]: string }
   self?: string
@@ -5181,672 +5181,6 @@ type PageBeanComponentWithIssueCountType = {
   values?: z.infer<typeof ComponentWithIssueCountSchema>[]
 }
 
-const CustomFieldContextDefaultValueCascadingOptionSchema = z
-  .object({
-    cascadingOptionId: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The ID of the default cascading option.' }),
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    optionId: z.string().openapi({ description: 'The ID of the default option.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a cascading select custom field.',
-    required: ['contextId', 'optionId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueCascadingOption')
-
-const CustomFieldContextDefaultValueMultipleOptionSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    optionIds: z
-      .array(z.string().openapi({ description: 'The list of IDs of the default options.' }))
-      .openapi({ description: 'The list of IDs of the default options.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a multi-select custom field.',
-    required: ['contextId', 'optionIds', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueMultipleOption')
-
-const CustomFieldContextDefaultValueSingleOptionSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    optionId: z.string().openapi({ description: 'The ID of the default option.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a single select custom field.',
-    required: ['contextId', 'optionId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueSingleOption')
-
-const UserFilterSchema = z
-  .object({
-    enabled: z.boolean().openapi({ description: 'Whether the filter is enabled.' }),
-    groups: z
-      .array(
-        z
-          .string()
-          .openapi({
-            description:
-              'User groups autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 groups can be provided.',
-          }),
-      )
-      .superRefine((items, ctx) => {
-        const seen = new Map()
-        for (const [i, val] of items.entries()) {
-          const key = JSON.stringify(val)
-          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
-          else seen.set(key, i)
-        }
-      })
-      .exactOptional()
-      .openapi({
-        description:
-          'User groups autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 groups can be provided.',
-      }),
-    roleIds: z
-      .array(
-        z
-          .preprocess(
-            (val) =>
-              typeof val === 'number' && Number.isSafeInteger(val)
-                ? BigInt(val)
-                : typeof val === 'string' && /^-?\d+$/.test(val)
-                  ? BigInt(val)
-                  : val,
-            z.int64(),
-          )
-          .openapi({
-            type: 'integer',
-            format: 'int64',
-            description:
-              'Roles that autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 roles can be provided.',
-          }),
-      )
-      .superRefine((items, ctx) => {
-        const seen = new Map()
-        for (const [i, val] of items.entries()) {
-          const key = JSON.stringify(val)
-          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
-          else seen.set(key, i)
-        }
-      })
-      .exactOptional()
-      .openapi({
-        description:
-          'Roles that autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 roles can be provided.',
-      }),
-  })
-  .openapi({
-    description: 'Filter for a User Picker (single) custom field.',
-    required: ['enabled'],
-  })
-  .openapi('UserFilter')
-
-const CustomFieldContextSingleUserPickerDefaultsSchema = z
-  .object({
-    accountId: z.string().openapi({ description: 'The ID of the default user.' }),
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    type: z.string(),
-    userFilter: UserFilterSchema,
-  })
-  .openapi({
-    description: 'Defaults for a User Picker (single) custom field.',
-    required: ['accountId', 'contextId', 'type', 'userFilter'],
-  })
-  .openapi('CustomFieldContextSingleUserPickerDefaults')
-
-const CustomFieldContextDefaultValueMultiUserPickerSchema = z
-  .object({
-    accountIds: z
-      .array(z.string().openapi({ description: 'The IDs of the default users.' }))
-      .openapi({ description: 'The IDs of the default users.' }),
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a User Picker (multiple) custom field.',
-    required: ['accountIds', 'contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueMultiUserPicker')
-
-const CustomFieldContextDefaultValueSingleGroupPickerSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    groupId: z.string().openapi({ description: 'The ID of the the default group.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a group picker custom field.',
-    required: ['contextId', 'groupId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueSingleGroupPicker')
-
-const CustomFieldContextDefaultValueMultipleGroupPickerSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    groupIds: z
-      .array(z.string().openapi({ description: 'The IDs of the default groups.' }))
-      .superRefine((items, ctx) => {
-        const seen = new Map()
-        for (const [i, val] of items.entries()) {
-          const key = JSON.stringify(val)
-          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
-          else seen.set(key, i)
-        }
-      })
-      .openapi({ description: 'The IDs of the default groups.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a multiple group picker custom field.',
-    required: ['contextId', 'groupIds', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueMultipleGroupPicker')
-
-const CustomFieldContextDefaultValueDateSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    date: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The default date in ISO format. Ignored if `useCurrent` is true.' }),
-    type: z.string(),
-    useCurrent: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({ description: 'Whether to use the current date.' }),
-  })
-  .openapi({
-    description: 'The default value for a Date custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueDate')
-
-const CustomFieldContextDefaultValueDateTimeSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    dateTime: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'The default date-time in ISO format. Ignored if `useCurrent` is true.',
-      }),
-    type: z.string(),
-    useCurrent: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({ description: 'Whether to use the current date.' }),
-  })
-  .openapi({
-    description: 'The default value for a date time custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueDateTime')
-
-const CustomFieldContextDefaultValueURLSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    type: z.string(),
-    url: z.string().openapi({ description: 'The default URL.' }),
-  })
-  .openapi({
-    description: 'The default value for a URL custom field.',
-    required: ['contextId', 'type', 'url'],
-  })
-  .openapi('CustomFieldContextDefaultValueURL')
-
-const CustomFieldContextDefaultValueProjectSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    projectId: z.string().openapi({ description: 'The ID of the default project.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a project custom field.',
-    required: ['contextId', 'projectId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueProject')
-
-const CustomFieldContextDefaultValueFloatSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    number: z.float64().openapi({ description: 'The default floating-point number.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'Default value for a float (number) custom field.',
-    required: ['contextId', 'number', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueFloat')
-
-const CustomFieldContextDefaultValueLabelsSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    labels: z
-      .array(z.string().openapi({ description: 'The default labels value.' }))
-      .openapi({ description: 'The default labels value.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'Default value for a labels custom field.',
-    required: ['contextId', 'labels', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueLabels')
-
-const CustomFieldContextDefaultValueTextFieldSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    text: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The default text. The maximum length is 254 characters.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default text for a text custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueTextField')
-
-const CustomFieldContextDefaultValueTextAreaSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    text: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "The default text. The maximum length is the instance's text field character limit.",
-      }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default text for a text area custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueTextArea')
-
-const CustomFieldContextDefaultValueLongTextSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    text: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "The default text. Line breaks are preserved. The maximum length is the instance's text field character limit.",
-      }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default text for a plain text paragraph custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueLongText')
-
-const CustomFieldContextDefaultValueReadOnlySchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    text: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The default text. The maximum length is 255 characters.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default text for a read only custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueReadOnly')
-
-const CustomFieldContextDefaultValueSingleVersionPickerSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    type: z.string(),
-    versionId: z.string().openapi({ description: 'The ID of the default version.' }),
-    versionOrder: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.',
-      }),
-  })
-  .openapi({
-    description: 'The default value for a version picker custom field.',
-    required: ['contextId', 'type', 'versionId'],
-  })
-  .openapi('CustomFieldContextDefaultValueSingleVersionPicker')
-
-const CustomFieldContextDefaultValueMultipleVersionPickerSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    type: z.string(),
-    versionIds: z
-      .array(z.string().openapi({ description: 'The IDs of the default versions.' }))
-      .superRefine((items, ctx) => {
-        const seen = new Map()
-        for (const [i, val] of items.entries()) {
-          const key = JSON.stringify(val)
-          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
-          else seen.set(key, i)
-        }
-      })
-      .openapi({ description: 'The IDs of the default versions.' }),
-    versionOrder: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.',
-      }),
-  })
-  .openapi({
-    description: 'The default value for a multiple version picker custom field.',
-    required: ['contextId', 'type', 'versionIds'],
-  })
-  .openapi('CustomFieldContextDefaultValueMultipleVersionPicker')
-
-const CustomFieldContextDefaultValueForgeStringFieldSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    text: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The default text. The maximum length is 254 characters.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default text for a Forge string custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeStringField')
-
-const CustomFieldContextDefaultValueForgeMultiStringFieldSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    type: z.string(),
-    values: z
-      .array(
-        z
-          .string()
-          .openapi({
-            description: 'List of string values. The maximum length for a value is 254 characters.',
-          }),
-      )
-      .exactOptional()
-      .openapi({
-        description: 'List of string values. The maximum length for a value is 254 characters.',
-      }),
-  })
-  .openapi({
-    description: 'The default text for a Forge collection of strings custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeMultiStringField')
-
-const CustomFieldContextDefaultValueForgeObjectFieldSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    object: z.looseObject({}).exactOptional().openapi({ description: 'The default JSON object.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a Forge object custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeObjectField')
-
-const CustomFieldContextDefaultValueForgeDateTimeFieldSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    dateTime: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'The default date-time in ISO format. Ignored if `useCurrent` is true.',
-      }),
-    type: z.string(),
-    useCurrent: z
-      .boolean()
-      .default(false)
-      .exactOptional()
-      .openapi({ description: 'Whether to use the current date.' }),
-  })
-  .openapi({
-    description: 'The default value for a Forge date time custom field.',
-    required: ['contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeDateTimeField')
-
-const CustomFieldContextDefaultValueForgeGroupFieldSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    groupId: z.string().openapi({ description: 'The ID of the the default group.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a Forge group custom field.',
-    required: ['contextId', 'groupId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeGroupField')
-
-const CustomFieldContextDefaultValueForgeMultiGroupFieldSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    groupIds: z
-      .array(z.string().openapi({ description: 'The IDs of the default groups.' }))
-      .superRefine((items, ctx) => {
-        const seen = new Map()
-        for (const [i, val] of items.entries()) {
-          const key = JSON.stringify(val)
-          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
-          else seen.set(key, i)
-        }
-      })
-      .openapi({ description: 'The IDs of the default groups.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'The default value for a Forge collection of groups custom field.',
-    required: ['contextId', 'groupIds', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeMultiGroupField')
-
-const CustomFieldContextDefaultValueForgeNumberFieldSchema = z
-  .object({
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    number: z.float64().openapi({ description: 'The default floating-point number.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'Default value for a Forge number custom field.',
-    required: ['contextId', 'number', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeNumberField')
-
-const CustomFieldContextDefaultValueForgeUserFieldSchema = z
-  .object({
-    accountId: z.string().openapi({ description: 'The ID of the default user.' }),
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    type: z.string(),
-    userFilter: UserFilterSchema,
-  })
-  .openapi({
-    description: 'Defaults for a Forge user custom field.',
-    required: ['accountId', 'contextId', 'type', 'userFilter'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeUserField')
-
-const CustomFieldContextDefaultValueForgeMultiUserFieldSchema = z
-  .object({
-    accountIds: z
-      .array(z.string().openapi({ description: 'The IDs of the default users.' }))
-      .openapi({ description: 'The IDs of the default users.' }),
-    contextId: z.string().openapi({ description: 'The ID of the context.' }),
-    type: z.string(),
-  })
-  .openapi({
-    description: 'Defaults for a Forge collection of users custom field.',
-    required: ['accountIds', 'contextId', 'type'],
-  })
-  .openapi('CustomFieldContextDefaultValueForgeMultiUserField')
-
-const CustomFieldContextDefaultValueSchema = (() => {
-  const Schema = z.xor([
-    CustomFieldContextDefaultValueCascadingOptionSchema,
-    CustomFieldContextDefaultValueMultipleOptionSchema,
-    CustomFieldContextDefaultValueSingleOptionSchema,
-    CustomFieldContextSingleUserPickerDefaultsSchema,
-    CustomFieldContextDefaultValueMultiUserPickerSchema,
-    CustomFieldContextDefaultValueSingleGroupPickerSchema,
-    CustomFieldContextDefaultValueMultipleGroupPickerSchema,
-    CustomFieldContextDefaultValueDateSchema,
-    CustomFieldContextDefaultValueDateTimeSchema,
-    CustomFieldContextDefaultValueURLSchema,
-    CustomFieldContextDefaultValueProjectSchema,
-    CustomFieldContextDefaultValueFloatSchema,
-    CustomFieldContextDefaultValueLabelsSchema,
-    CustomFieldContextDefaultValueTextFieldSchema,
-    CustomFieldContextDefaultValueTextAreaSchema,
-    CustomFieldContextDefaultValueLongTextSchema,
-    CustomFieldContextDefaultValueReadOnlySchema,
-    CustomFieldContextDefaultValueSingleVersionPickerSchema,
-    CustomFieldContextDefaultValueMultipleVersionPickerSchema,
-    CustomFieldContextDefaultValueForgeStringFieldSchema,
-    CustomFieldContextDefaultValueForgeMultiStringFieldSchema,
-    CustomFieldContextDefaultValueForgeObjectFieldSchema,
-    CustomFieldContextDefaultValueForgeDateTimeFieldSchema,
-    CustomFieldContextDefaultValueForgeGroupFieldSchema,
-    CustomFieldContextDefaultValueForgeMultiGroupFieldSchema,
-    CustomFieldContextDefaultValueForgeNumberFieldSchema,
-    CustomFieldContextDefaultValueForgeUserFieldSchema,
-    CustomFieldContextDefaultValueForgeMultiUserFieldSchema,
-  ])
-  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-    ;((ctx) => {
-      const o = ctx.value
-      if (typeof o !== 'object' || o === null || Array.isArray(o)) return
-      for (const k of Object.keys(o)) {
-        ctx.issues.push({ code: 'custom', path: [k], input: o })
-      }
-    })(ctx)
-    return val
-  }, Schema)
-})()
-  .openapi({ additionalProperties: false })
-  .openapi({
-    discriminator: {
-      propertyName: 'type',
-      mapping: {
-        datepicker: '#/components/schemas/CustomFieldContextDefaultValueDate',
-        datetimepicker: '#/components/schemas/CustomFieldContextDefaultValueDateTime',
-        float: '#/components/schemas/CustomFieldContextDefaultValueFloat',
-        'forge.datetime': '#/components/schemas/CustomFieldContextDefaultValueForgeDateTimeField',
-        'forge.group': '#/components/schemas/CustomFieldContextDefaultValueForgeGroupField',
-        'forge.group.list':
-          '#/components/schemas/CustomFieldContextDefaultValueForgeMultiGroupField',
-        'forge.number': '#/components/schemas/CustomFieldContextDefaultValueForgeNumberField',
-        'forge.object': '#/components/schemas/CustomFieldContextDefaultValueForgeObjectField',
-        'forge.string': '#/components/schemas/CustomFieldContextDefaultValueForgeStringField',
-        'forge.string.list':
-          '#/components/schemas/CustomFieldContextDefaultValueForgeMultiStringField',
-        'forge.user': '#/components/schemas/CustomFieldContextDefaultValueForgeUserField',
-        'forge.user.list': '#/components/schemas/CustomFieldContextDefaultValueForgeMultiUserField',
-        'grouppicker.multiple':
-          '#/components/schemas/CustomFieldContextDefaultValueMultipleGroupPicker',
-        'grouppicker.single':
-          '#/components/schemas/CustomFieldContextDefaultValueSingleGroupPicker',
-        labels: '#/components/schemas/CustomFieldContextDefaultValueLabels',
-        longtext: '#/components/schemas/CustomFieldContextDefaultValueLongText',
-        'multi.user.select': '#/components/schemas/CustomFieldContextDefaultValueMultiUserPicker',
-        'option.cascading': '#/components/schemas/CustomFieldContextDefaultValueCascadingOption',
-        'option.multiple': '#/components/schemas/CustomFieldContextDefaultValueMultipleOption',
-        'option.single': '#/components/schemas/CustomFieldContextDefaultValueSingleOption',
-        project: '#/components/schemas/CustomFieldContextDefaultValueProject',
-        readonly: '#/components/schemas/CustomFieldContextDefaultValueReadOnly',
-        'single.user.select': '#/components/schemas/CustomFieldContextSingleUserPickerDefaults',
-        textarea: '#/components/schemas/CustomFieldContextDefaultValueTextArea',
-        textfield: '#/components/schemas/CustomFieldContextDefaultValueTextField',
-        url: '#/components/schemas/CustomFieldContextDefaultValueURL',
-        'version.multiple':
-          '#/components/schemas/CustomFieldContextDefaultValueMultipleVersionPicker',
-        'version.single': '#/components/schemas/CustomFieldContextDefaultValueSingleVersionPicker',
-      },
-    },
-  })
-  .openapi('CustomFieldContextDefaultValue')
-
-const IssueTypeDefaultValueSchema = z
-  .strictObject({
-    isAnyIssueType: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'True when this default value applies to every issue type covered by the context (no specific issue type). Only present when true; omitted otherwise.',
-      }),
-    issueTypeId: z
-      .string()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'The ID of the issue type this default value applies to. Null when isAnyIssueType is true.',
-      }),
-    value: CustomFieldContextDefaultValueSchema.exactOptional(),
-  })
-  .openapi({
-    description: 'A default value associated with an issue type within a context.',
-    required: [],
-  })
-  .openapi('IssueTypeDefaultValue')
-
-const ContextDefaultValuesSchema = z
-  .strictObject({
-    contextId: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({ type: 'integer', format: 'int64', description: 'The ID of the context.' }),
-    defaultValues: z
-      .array(IssueTypeDefaultValueSchema)
-      .exactOptional()
-      .openapi({
-        description:
-          'Per-issue-type default values for this context. May contain a single entry for unconverted contexts, or one entry per issue type for converted contexts.',
-      }),
-  })
-  .openapi({
-    description: 'Default values grouped by custom field context.',
-    required: ['contextId'],
-  })
-  .openapi('ContextDefaultValues')
-
-type PageBeanContextDefaultValuesType = {
-  isLast?: boolean
-  maxResults?: number
-  nextPage?: string
-  self?: string
-  startAt?: bigint
-  total?: bigint
-  values?: z.infer<typeof ContextDefaultValuesSchema>[]
-}
-
 const DashboardSchema: z.ZodType<DashboardType> = z
   .strictObject({
     automaticRefreshMs: z
@@ -7463,8 +6797,42 @@ const WorkflowDocumentStatusDTOSchema = z
   .openapi({ description: 'The statuses stored for the specified version.', required: [] })
   .openapi('WorkflowDocumentStatusDTO')
 
+const WorkflowChangeSummarySchema = z
+  .strictObject({
+    fromVersion: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'The workflow version that the update was made from.',
+      }),
+    summary: z.string().exactOptional().openapi({ description: 'The description of the changes.' }),
+    writtenAt: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The timestamp when the description was last written.' }),
+  })
+  .openapi({
+    description: 'A description of the changes that a workflow update made, provided by a user.',
+    required: [],
+  })
+  .openapi('WorkflowChangeSummary')
+
 const WorkflowDocumentDTOSchema = z
   .strictObject({
+    changeSummary: WorkflowChangeSummarySchema.exactOptional().openapi({
+      description:
+        'The description of the changes made by the update that created this workflow version. This is omitted if no description was provided.',
+    }),
     created: z.string().exactOptional(),
     description: z.string().exactOptional(),
     id: z.string().exactOptional(),
@@ -7801,6 +7169,15 @@ const StatusMappingDTOSchema = z
 
 const WorkflowUpdateSchema = z
   .looseObject({
+    changeSummary: z
+      .string()
+      .max(2048)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "A description of the changes made by this update, shown against the new version in the workflow's history. It can't contain control characters, and a blank value is treated as not provided.",
+      }),
     defaultStatusMappings: z
       .array(StatusMigrationSchema)
       .exactOptional()
@@ -7987,13 +7364,12 @@ const AddGroupBeanSchema = z
 
 const AddIssueTypesToContextSchema = z
   .strictObject({
-    defaultValue: CustomFieldContextDefaultValueSchema.exactOptional(),
     isAnyIssueType: z
       .boolean()
       .exactOptional()
       .openapi({
         description:
-          'Whether to add or retain the any-issue-type mapping. At least one of this property or issueTypeIds is required. Defaults to false.',
+          'Whether to replace applicability with all issue types. Mutually exclusive with specific issueTypeIds. Defaults to false.',
       }),
     issueTypeIds: z
       .array(
@@ -11124,6 +10500,604 @@ const ContextSchema = z
   .openapi({ description: 'A context.', required: [] })
   .openapi('Context')
 
+const IssueTypeDefaultValueCascadingOptionPayloadSchema = z
+  .object({
+    cascadingOptionId: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The ID of the default cascading option.' }),
+    optionId: z.string().openapi({ description: 'The ID of the default option.' }),
+    type: z.literal('option.cascading'),
+  })
+  .openapi({
+    description: 'The default value for a cascading select custom field.',
+    required: ['optionId', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueCascadingOptionPayload')
+
+const IssueTypeDefaultValueMultipleOptionPayloadSchema = z
+  .object({
+    optionIds: z
+      .array(z.string().openapi({ description: 'The list of IDs of the default options.' }))
+      .openapi({ description: 'The list of IDs of the default options.' }),
+    type: z.literal('option.multiple'),
+  })
+  .openapi({
+    description: 'The default value for a multi-select custom field.',
+    required: ['optionIds', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueMultipleOptionPayload')
+
+const IssueTypeDefaultValueSingleOptionPayloadSchema = z
+  .object({
+    optionId: z.string().openapi({ description: 'The ID of the default option.' }),
+    type: z.literal('option.single'),
+  })
+  .openapi({
+    description: 'The default value for a single select custom field.',
+    required: ['optionId', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueSingleOptionPayload')
+
+const IssueTypeDefaultValueSingleUserPickerPayloadSchema = z
+  .object({
+    accountId: z.string().openapi({ description: 'The ID of the default user.' }),
+    type: z.literal('single.user.select'),
+  })
+  .openapi({
+    description: 'Defaults for a User Picker (single) custom field.',
+    required: ['accountId', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueSingleUserPickerPayload')
+
+const IssueTypeDefaultValueMultiUserPickerPayloadSchema = z
+  .object({
+    accountIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default users.' }))
+      .openapi({ description: 'The IDs of the default users.' }),
+    type: z.literal('multi.user.select'),
+  })
+  .openapi({
+    description: 'The default value for a User Picker (multiple) custom field.',
+    required: ['accountIds', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueMultiUserPickerPayload')
+
+const IssueTypeDefaultValueSingleGroupPickerPayloadSchema = z
+  .object({
+    groupId: z.string().openapi({ description: 'The ID of the the default group.' }),
+    type: z.literal('grouppicker.single'),
+  })
+  .openapi({
+    description: 'The default value for a group picker custom field.',
+    required: ['groupId', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueSingleGroupPickerPayload')
+
+const IssueTypeDefaultValueMultipleGroupPickerPayloadSchema = z
+  .object({
+    groupIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default groups.' }))
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .openapi({ description: 'The IDs of the default groups.' }),
+    type: z.literal('grouppicker.multiple'),
+  })
+  .openapi({
+    description: 'The default value for a multiple group picker custom field.',
+    required: ['groupIds', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueMultipleGroupPickerPayload')
+
+const IssueTypeDefaultValueDatePickerPayloadSchema = z
+  .object({
+    date: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default date in ISO format. Ignored if `useCurrent` is true.' }),
+    type: z.literal('datepicker'),
+    useCurrent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'Whether to use the current date.' }),
+  })
+  .openapi({ description: 'The default value for a Date custom field.', required: ['type'] })
+  .openapi('IssueTypeDefaultValueDatePickerPayload')
+
+const IssueTypeDefaultValueDateTimePickerPayloadSchema = z
+  .object({
+    dateTime: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The default date-time in ISO format. Ignored if `useCurrent` is true.',
+      }),
+    type: z.literal('datetimepicker'),
+    useCurrent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'Whether to use the current date.' }),
+  })
+  .openapi({ description: 'The default value for a date time custom field.', required: ['type'] })
+  .openapi('IssueTypeDefaultValueDateTimePickerPayload')
+
+const IssueTypeDefaultValueUrlPayloadSchema = z
+  .object({ type: z.literal('url'), url: z.string().openapi({ description: 'The default URL.' }) })
+  .openapi({ description: 'The default value for a URL custom field.', required: ['type', 'url'] })
+  .openapi('IssueTypeDefaultValueUrlPayload')
+
+const IssueTypeDefaultValueProjectPayloadSchema = z
+  .object({
+    projectId: z.string().openapi({ description: 'The ID of the default project.' }),
+    type: z.literal('project'),
+  })
+  .openapi({
+    description: 'The default value for a project custom field.',
+    required: ['projectId', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueProjectPayload')
+
+const IssueTypeDefaultValueFloatPayloadSchema = z
+  .object({
+    number: z.float64().openapi({ description: 'The default floating-point number.' }),
+    type: z.literal('float'),
+  })
+  .openapi({
+    description: 'Default value for a float (number) custom field.',
+    required: ['number', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueFloatPayload')
+
+const IssueTypeDefaultValueLabelsPayloadSchema = z
+  .object({
+    labels: z
+      .array(z.string().openapi({ description: 'The default labels value.' }))
+      .openapi({ description: 'The default labels value.' }),
+    type: z.literal('labels'),
+  })
+  .openapi({
+    description: 'Default value for a labels custom field.',
+    required: ['labels', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueLabelsPayload')
+
+const IssueTypeDefaultValueTextFieldPayloadSchema = z
+  .object({
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default text. The maximum length is 254 characters.' }),
+    type: z.literal('textfield'),
+  })
+  .openapi({ description: 'The default text for a text custom field.', required: ['type'] })
+  .openapi('IssueTypeDefaultValueTextFieldPayload')
+
+const IssueTypeDefaultValueTextAreaPayloadSchema = z
+  .object({
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The default text. The maximum length is the instance's text field character limit.",
+      }),
+    type: z.literal('textarea'),
+  })
+  .openapi({ description: 'The default text for a text area custom field.', required: ['type'] })
+  .openapi('IssueTypeDefaultValueTextAreaPayload')
+
+const IssueTypeDefaultValueLongTextPayloadSchema = z
+  .object({
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The default text. Line breaks are preserved. The maximum length is the instance's text field character limit.",
+      }),
+    type: z.literal('longtext'),
+  })
+  .openapi({
+    description: 'The default text for a plain text paragraph custom field.',
+    required: ['type'],
+  })
+  .openapi('IssueTypeDefaultValueLongTextPayload')
+
+const IssueTypeDefaultValueReadOnlyPayloadSchema = z
+  .object({
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default text. The maximum length is 255 characters.' }),
+    type: z.literal('readonly'),
+  })
+  .openapi({ description: 'The default text for a read only custom field.', required: ['type'] })
+  .openapi('IssueTypeDefaultValueReadOnlyPayload')
+
+const IssueTypeDefaultValueSingleVersionPayloadSchema = z
+  .object({
+    type: z.literal('version.single'),
+    versionId: z.string().openapi({ description: 'The ID of the default version.' }),
+  })
+  .openapi({
+    description: 'The default value for a version picker custom field.',
+    required: ['type', 'versionId'],
+  })
+  .openapi('IssueTypeDefaultValueSingleVersionPayload')
+
+const IssueTypeDefaultValueMultipleVersionPayloadSchema = z
+  .object({
+    type: z.literal('version.multiple'),
+    versionIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default versions.' }))
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .openapi({ description: 'The IDs of the default versions.' }),
+  })
+  .openapi({
+    description: 'The default value for a multiple version picker custom field.',
+    required: ['type', 'versionIds'],
+  })
+  .openapi('IssueTypeDefaultValueMultipleVersionPayload')
+
+const IssueTypeDefaultValueForgeStringFieldPayloadSchema = z
+  .object({
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default text. The maximum length is 254 characters.' }),
+    type: z.literal('forge.string'),
+  })
+  .openapi({ description: 'The default text for a Forge string custom field.', required: ['type'] })
+  .openapi('IssueTypeDefaultValueForgeStringFieldPayload')
+
+const IssueTypeDefaultValueForgeMultiStringFieldPayloadSchema = z
+  .object({
+    type: z.literal('forge.string.list'),
+    values: z
+      .array(
+        z
+          .string()
+          .openapi({
+            description: 'List of string values. The maximum length for a value is 254 characters.',
+          }),
+      )
+      .exactOptional()
+      .openapi({
+        description: 'List of string values. The maximum length for a value is 254 characters.',
+      }),
+  })
+  .openapi({
+    description: 'The default text for a Forge collection of strings custom field.',
+    required: ['type'],
+  })
+  .openapi('IssueTypeDefaultValueForgeMultiStringFieldPayload')
+
+const IssueTypeDefaultValueForgeObjectFieldPayloadSchema = z
+  .object({
+    object: z.looseObject({}).exactOptional().openapi({ description: 'The default JSON object.' }),
+    type: z.literal('forge.object'),
+  })
+  .openapi({
+    description: 'The default value for a Forge object custom field.',
+    required: ['type'],
+  })
+  .openapi('IssueTypeDefaultValueForgeObjectFieldPayload')
+
+const IssueTypeDefaultValueForgeDateFieldPayloadSchema = z
+  .object({
+    date: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default date in ISO format. Ignored if `useCurrent` is true.' }),
+    type: z.literal('forge.date'),
+    useCurrent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'Whether to use the current date.' }),
+  })
+  .openapi({ description: 'The default value for a Forge date custom field.', required: ['type'] })
+  .openapi('IssueTypeDefaultValueForgeDateFieldPayload')
+
+const IssueTypeDefaultValueForgeDateTimeFieldPayloadSchema = z
+  .object({
+    dateTime: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The default date-time in ISO format. Ignored if `useCurrent` is true.',
+      }),
+    type: z.literal('forge.datetime'),
+    useCurrent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'Whether to use the current date.' }),
+  })
+  .openapi({
+    description: 'The default value for a Forge date time custom field.',
+    required: ['type'],
+  })
+  .openapi('IssueTypeDefaultValueForgeDateTimeFieldPayload')
+
+const IssueTypeDefaultValueForgeGroupFieldPayloadSchema = z
+  .object({
+    groupId: z.string().openapi({ description: 'The ID of the the default group.' }),
+    type: z.literal('forge.group'),
+  })
+  .openapi({
+    description: 'The default value for a Forge group custom field.',
+    required: ['groupId', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueForgeGroupFieldPayload')
+
+const IssueTypeDefaultValueForgeMultiGroupFieldPayloadSchema = z
+  .object({
+    groupIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default groups.' }))
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .openapi({ description: 'The IDs of the default groups.' }),
+    type: z.literal('forge.group.list'),
+  })
+  .openapi({
+    description: 'The default value for a Forge collection of groups custom field.',
+    required: ['groupIds', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueForgeMultiGroupFieldPayload')
+
+const IssueTypeDefaultValueForgeNumberFieldPayloadSchema = z
+  .object({
+    number: z.float64().openapi({ description: 'The default floating-point number.' }),
+    type: z.literal('forge.number'),
+  })
+  .openapi({
+    description: 'Default value for a Forge number custom field.',
+    required: ['number', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueForgeNumberFieldPayload')
+
+const IssueTypeDefaultValueForgeUserFieldPayloadSchema = z
+  .object({
+    accountId: z.string().openapi({ description: 'The ID of the default user.' }),
+    type: z.literal('forge.user'),
+  })
+  .openapi({
+    description: 'Defaults for a Forge user custom field.',
+    required: ['accountId', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueForgeUserFieldPayload')
+
+const IssueTypeDefaultValueForgeMultiUserFieldPayloadSchema = z
+  .object({
+    accountIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default users.' }))
+      .openapi({ description: 'The IDs of the default users.' }),
+    type: z.literal('forge.user.list'),
+  })
+  .openapi({
+    description: 'Defaults for a Forge collection of users custom field.',
+    required: ['accountIds', 'type'],
+  })
+  .openapi('IssueTypeDefaultValueForgeMultiUserFieldPayload')
+
+const IssueTypeDefaultValuePayloadSchema = z
+  .discriminatedUnion('type', [
+    IssueTypeDefaultValueCascadingOptionPayloadSchema,
+    IssueTypeDefaultValueMultipleOptionPayloadSchema,
+    IssueTypeDefaultValueSingleOptionPayloadSchema,
+    IssueTypeDefaultValueSingleUserPickerPayloadSchema,
+    IssueTypeDefaultValueMultiUserPickerPayloadSchema,
+    IssueTypeDefaultValueSingleGroupPickerPayloadSchema,
+    IssueTypeDefaultValueMultipleGroupPickerPayloadSchema,
+    IssueTypeDefaultValueDatePickerPayloadSchema,
+    IssueTypeDefaultValueDateTimePickerPayloadSchema,
+    IssueTypeDefaultValueUrlPayloadSchema,
+    IssueTypeDefaultValueProjectPayloadSchema,
+    IssueTypeDefaultValueFloatPayloadSchema,
+    IssueTypeDefaultValueLabelsPayloadSchema,
+    IssueTypeDefaultValueTextFieldPayloadSchema,
+    IssueTypeDefaultValueTextAreaPayloadSchema,
+    IssueTypeDefaultValueLongTextPayloadSchema,
+    IssueTypeDefaultValueReadOnlyPayloadSchema,
+    IssueTypeDefaultValueSingleVersionPayloadSchema,
+    IssueTypeDefaultValueMultipleVersionPayloadSchema,
+    IssueTypeDefaultValueForgeStringFieldPayloadSchema,
+    IssueTypeDefaultValueForgeMultiStringFieldPayloadSchema,
+    IssueTypeDefaultValueForgeObjectFieldPayloadSchema,
+    IssueTypeDefaultValueForgeDateFieldPayloadSchema,
+    IssueTypeDefaultValueForgeDateTimeFieldPayloadSchema,
+    IssueTypeDefaultValueForgeGroupFieldPayloadSchema,
+    IssueTypeDefaultValueForgeMultiGroupFieldPayloadSchema,
+    IssueTypeDefaultValueForgeNumberFieldPayloadSchema,
+    IssueTypeDefaultValueForgeUserFieldPayloadSchema,
+    IssueTypeDefaultValueForgeMultiUserFieldPayloadSchema,
+  ])
+  .nullable()
+  .openapi({
+    description: "The default value. The shape depends on the custom field's type.",
+    discriminator: {
+      propertyName: 'type',
+      mapping: {
+        datepicker: '#/components/schemas/IssueTypeDefaultValueDatePickerPayload',
+        datetimepicker: '#/components/schemas/IssueTypeDefaultValueDateTimePickerPayload',
+        float: '#/components/schemas/IssueTypeDefaultValueFloatPayload',
+        'forge.date': '#/components/schemas/IssueTypeDefaultValueForgeDateFieldPayload',
+        'forge.datetime': '#/components/schemas/IssueTypeDefaultValueForgeDateTimeFieldPayload',
+        'forge.group': '#/components/schemas/IssueTypeDefaultValueForgeGroupFieldPayload',
+        'forge.group.list': '#/components/schemas/IssueTypeDefaultValueForgeMultiGroupFieldPayload',
+        'forge.number': '#/components/schemas/IssueTypeDefaultValueForgeNumberFieldPayload',
+        'forge.object': '#/components/schemas/IssueTypeDefaultValueForgeObjectFieldPayload',
+        'forge.string': '#/components/schemas/IssueTypeDefaultValueForgeStringFieldPayload',
+        'forge.string.list':
+          '#/components/schemas/IssueTypeDefaultValueForgeMultiStringFieldPayload',
+        'forge.user': '#/components/schemas/IssueTypeDefaultValueForgeUserFieldPayload',
+        'forge.user.list': '#/components/schemas/IssueTypeDefaultValueForgeMultiUserFieldPayload',
+        'grouppicker.multiple':
+          '#/components/schemas/IssueTypeDefaultValueMultipleGroupPickerPayload',
+        'grouppicker.single': '#/components/schemas/IssueTypeDefaultValueSingleGroupPickerPayload',
+        labels: '#/components/schemas/IssueTypeDefaultValueLabelsPayload',
+        longtext: '#/components/schemas/IssueTypeDefaultValueLongTextPayload',
+        'multi.user.select': '#/components/schemas/IssueTypeDefaultValueMultiUserPickerPayload',
+        'option.cascading': '#/components/schemas/IssueTypeDefaultValueCascadingOptionPayload',
+        'option.multiple': '#/components/schemas/IssueTypeDefaultValueMultipleOptionPayload',
+        'option.single': '#/components/schemas/IssueTypeDefaultValueSingleOptionPayload',
+        project: '#/components/schemas/IssueTypeDefaultValueProjectPayload',
+        readonly: '#/components/schemas/IssueTypeDefaultValueReadOnlyPayload',
+        'single.user.select': '#/components/schemas/IssueTypeDefaultValueSingleUserPickerPayload',
+        textarea: '#/components/schemas/IssueTypeDefaultValueTextAreaPayload',
+        textfield: '#/components/schemas/IssueTypeDefaultValueTextFieldPayload',
+        url: '#/components/schemas/IssueTypeDefaultValueUrlPayload',
+        'version.multiple': '#/components/schemas/IssueTypeDefaultValueMultipleVersionPayload',
+        'version.single': '#/components/schemas/IssueTypeDefaultValueSingleVersionPayload',
+      },
+    },
+  })
+  .openapi('IssueTypeDefaultValuePayload')
+
+const IssueTypeDefaultValueUpdateSchema = z
+  .strictObject({
+    isAnyIssueType: z
+      .boolean()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'True when targeting the base default, independently of context applicability.',
+      }),
+    issueTypeId: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'The ID of the issue type this default value applies to.' }),
+    operation: z
+      .enum(['set', 'removeOverride'])
+      .nullable()
+      .default('set')
+      .exactOptional()
+      .openapi({ description: 'The write operation. Defaults to set when omitted or null.' }),
+    value: z
+      .xor([IssueTypeDefaultValuePayloadSchema])
+      .nullable()
+      .exactOptional()
+      .openapi({ description: "The default value. The shape depends on the custom field's type." }),
+  })
+  .openapi({
+    description:
+      'A default value update for one issue-type scope in a context. The value is required for set. Null clears the base default; removeOverride allows null or an omitted value. Non-null versionOrder and userFilter are unsupported. Do not set contextId inside the value; use contextId on the enclosing context update.',
+    required: [],
+  })
+  .openapi('IssueTypeDefaultValueUpdate')
+
+const ContextDefaultValueUpdateSchema = z
+  .strictObject({
+    contextId: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', description: 'The ID of the context.' }),
+    defaultValues: z
+      .array(IssueTypeDefaultValueUpdateSchema)
+      .openapi({ description: 'The default values to update.' }),
+    mode: z
+      .enum(['merge', 'replace'])
+      .default('merge')
+      .exactOptional()
+      .openapi({ description: 'How to handle omitted defaults.' }),
+  })
+  .openapi({
+    description: 'Updates for one custom field context.',
+    required: ['contextId', 'defaultValues'],
+  })
+  .openapi('ContextDefaultValueUpdate')
+
+const IssueTypeDefaultValueSchema = z
+  .strictObject({
+    isAnyIssueType: z
+      .boolean()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'True when this entry is the base default scope, independently of context applicability. Only present when true; omitted otherwise.',
+      }),
+    issueTypeId: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'The ID of the issue type this default value applies to. Null when isAnyIssueType is true.',
+      }),
+    value: z
+      .xor([IssueTypeDefaultValuePayloadSchema])
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "The default value, or null when unset. The shape depends on the custom field's type.",
+      }),
+  })
+  .openapi({
+    description: 'A default value associated with an issue type within a context.',
+    required: [],
+  })
+  .openapi('IssueTypeDefaultValue')
+
+const ContextDefaultValuesSchema = z
+  .strictObject({
+    contextId: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({ type: 'integer', format: 'int64', description: 'The ID of the context.' }),
+    defaultValues: z
+      .array(IssueTypeDefaultValueSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'The base default and explicitly stored issue-type overrides for this context. Inherited defaults are not duplicated.',
+      }),
+  })
+  .openapi({
+    description: 'Default values grouped by custom field context.',
+    required: ['contextId'],
+  })
+  .openapi('ContextDefaultValues')
+
 const ContextForProjectAndIssueTypeSchema = z
   .strictObject({
     contextId: z.string().openapi({ description: 'The ID of the custom field context.' }),
@@ -12533,55 +12507,626 @@ const CustomFieldContextSchema = z
   })
   .openapi('CustomFieldContext')
 
+const CustomFieldContextDefaultValueCascadingOptionSchema = z
+  .object({
+    cascadingOptionId: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The ID of the default cascading option.' }),
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    optionId: z.string().openapi({ description: 'The ID of the default option.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a cascading select custom field.',
+    required: ['contextId', 'optionId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueCascadingOption')
+
+const CustomFieldContextDefaultValueMultipleOptionSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    optionIds: z
+      .array(z.string().openapi({ description: 'The list of IDs of the default options.' }))
+      .openapi({ description: 'The list of IDs of the default options.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a multi-select custom field.',
+    required: ['contextId', 'optionIds', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueMultipleOption')
+
+const CustomFieldContextDefaultValueSingleOptionSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    optionId: z.string().openapi({ description: 'The ID of the default option.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a single select custom field.',
+    required: ['contextId', 'optionId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueSingleOption')
+
+const UserFilterSchema = z
+  .object({
+    enabled: z.boolean().openapi({ description: 'Whether the filter is enabled.' }),
+    groups: z
+      .array(
+        z
+          .string()
+          .openapi({
+            description:
+              'User groups autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 groups can be provided.',
+          }),
+      )
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'User groups autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 groups can be provided.',
+      }),
+    roleIds: z
+      .array(
+        z
+          .preprocess(
+            (val) =>
+              typeof val === 'number' && Number.isSafeInteger(val)
+                ? BigInt(val)
+                : typeof val === 'string' && /^-?\d+$/.test(val)
+                  ? BigInt(val)
+                  : val,
+            z.int64(),
+          )
+          .openapi({
+            type: 'integer',
+            format: 'int64',
+            description:
+              'Roles that autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 roles can be provided.',
+          }),
+      )
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'Roles that autocomplete suggestion users must belong to. If not provided, the default values are used. A maximum of 10 roles can be provided.',
+      }),
+  })
+  .openapi({
+    deprecated: true,
+    description: 'Filter for a User Picker (single) custom field.',
+    required: ['enabled'],
+  })
+  .openapi('UserFilter')
+
+const CustomFieldContextSingleUserPickerDefaultsSchema = z
+  .object({
+    accountId: z.string().openapi({ description: 'The ID of the default user.' }),
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    type: z.string(),
+    userFilter: UserFilterSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Defaults for a User Picker (single) custom field.',
+    required: ['accountId', 'contextId', 'type'],
+  })
+  .openapi('CustomFieldContextSingleUserPickerDefaults')
+
+const CustomFieldContextDefaultValueMultiUserPickerSchema = z
+  .object({
+    accountIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default users.' }))
+      .openapi({ description: 'The IDs of the default users.' }),
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a User Picker (multiple) custom field.',
+    required: ['accountIds', 'contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueMultiUserPicker')
+
+const CustomFieldContextDefaultValueSingleGroupPickerSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    groupId: z.string().openapi({ description: 'The ID of the the default group.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a group picker custom field.',
+    required: ['contextId', 'groupId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueSingleGroupPicker')
+
+const CustomFieldContextDefaultValueMultipleGroupPickerSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    groupIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default groups.' }))
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .openapi({ description: 'The IDs of the default groups.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a multiple group picker custom field.',
+    required: ['contextId', 'groupIds', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueMultipleGroupPicker')
+
+const CustomFieldContextDefaultValueDateSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    date: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default date in ISO format. Ignored if `useCurrent` is true.' }),
+    type: z.string(),
+    useCurrent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'Whether to use the current date.' }),
+  })
+  .openapi({
+    description: 'The default value for a Date custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueDate')
+
+const CustomFieldContextDefaultValueDateTimeSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    dateTime: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The default date-time in ISO format. Ignored if `useCurrent` is true.',
+      }),
+    type: z.string(),
+    useCurrent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'Whether to use the current date.' }),
+  })
+  .openapi({
+    description: 'The default value for a date time custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueDateTime')
+
+const CustomFieldContextDefaultValueURLSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    type: z.string(),
+    url: z.string().openapi({ description: 'The default URL.' }),
+  })
+  .openapi({
+    description: 'The default value for a URL custom field.',
+    required: ['contextId', 'type', 'url'],
+  })
+  .openapi('CustomFieldContextDefaultValueURL')
+
+const CustomFieldContextDefaultValueProjectSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    projectId: z.string().openapi({ description: 'The ID of the default project.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a project custom field.',
+    required: ['contextId', 'projectId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueProject')
+
+const CustomFieldContextDefaultValueFloatSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    number: z.float64().openapi({ description: 'The default floating-point number.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'Default value for a float (number) custom field.',
+    required: ['contextId', 'number', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueFloat')
+
+const CustomFieldContextDefaultValueLabelsSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    labels: z
+      .array(z.string().openapi({ description: 'The default labels value.' }))
+      .openapi({ description: 'The default labels value.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'Default value for a labels custom field.',
+    required: ['contextId', 'labels', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueLabels')
+
+const CustomFieldContextDefaultValueTextFieldSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default text. The maximum length is 254 characters.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default text for a text custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueTextField')
+
+const CustomFieldContextDefaultValueTextAreaSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The default text. The maximum length is the instance's text field character limit.",
+      }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default text for a text area custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueTextArea')
+
+const CustomFieldContextDefaultValueLongTextSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The default text. Line breaks are preserved. The maximum length is the instance's text field character limit.",
+      }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default text for a plain text paragraph custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueLongText')
+
+const CustomFieldContextDefaultValueReadOnlySchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default text. The maximum length is 255 characters.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default text for a read only custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueReadOnly')
+
+const CustomFieldContextDefaultValueSingleVersionPickerSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    type: z.string(),
+    versionId: z.string().openapi({ description: 'The ID of the default version.' }),
+    versionOrder: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          'Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.',
+      }),
+  })
+  .openapi({
+    description: 'The default value for a version picker custom field.',
+    required: ['contextId', 'type', 'versionId'],
+  })
+  .openapi('CustomFieldContextDefaultValueSingleVersionPicker')
+
+const CustomFieldContextDefaultValueMultipleVersionPickerSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    type: z.string(),
+    versionIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default versions.' }))
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .openapi({ description: 'The IDs of the default versions.' }),
+    versionOrder: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          'Legacy singular defaultValue API only. The order the pickable versions are displayed in. If not provided, the released-first order is used. Available version orders are `"releasedFirst"` and `"unreleasedFirst"`.',
+      }),
+  })
+  .openapi({
+    description: 'The default value for a multiple version picker custom field.',
+    required: ['contextId', 'type', 'versionIds'],
+  })
+  .openapi('CustomFieldContextDefaultValueMultipleVersionPicker')
+
+const CustomFieldContextDefaultValueForgeStringFieldSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    text: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The default text. The maximum length is 254 characters.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default text for a Forge string custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeStringField')
+
+const CustomFieldContextDefaultValueForgeMultiStringFieldSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    type: z.string(),
+    values: z
+      .array(
+        z
+          .string()
+          .openapi({
+            description: 'List of string values. The maximum length for a value is 254 characters.',
+          }),
+      )
+      .exactOptional()
+      .openapi({
+        description: 'List of string values. The maximum length for a value is 254 characters.',
+      }),
+  })
+  .openapi({
+    description: 'The default text for a Forge collection of strings custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeMultiStringField')
+
+const CustomFieldContextDefaultValueForgeObjectFieldSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    object: z.looseObject({}).exactOptional().openapi({ description: 'The default JSON object.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a Forge object custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeObjectField')
+
+const CustomFieldContextDefaultValueForgeDateTimeFieldSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    dateTime: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'The default date-time in ISO format. Ignored if `useCurrent` is true.',
+      }),
+    type: z.string(),
+    useCurrent: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({ description: 'Whether to use the current date.' }),
+  })
+  .openapi({
+    description: 'The default value for a Forge date time custom field.',
+    required: ['contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeDateTimeField')
+
+const CustomFieldContextDefaultValueForgeGroupFieldSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    groupId: z.string().openapi({ description: 'The ID of the the default group.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a Forge group custom field.',
+    required: ['contextId', 'groupId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeGroupField')
+
+const CustomFieldContextDefaultValueForgeMultiGroupFieldSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    groupIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default groups.' }))
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .openapi({ description: 'The IDs of the default groups.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'The default value for a Forge collection of groups custom field.',
+    required: ['contextId', 'groupIds', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeMultiGroupField')
+
+const CustomFieldContextDefaultValueForgeNumberFieldSchema = z
+  .object({
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    number: z.float64().openapi({ description: 'The default floating-point number.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'Default value for a Forge number custom field.',
+    required: ['contextId', 'number', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeNumberField')
+
+const CustomFieldContextDefaultValueForgeUserFieldSchema = z
+  .object({
+    accountId: z.string().openapi({ description: 'The ID of the default user.' }),
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    type: z.string(),
+    userFilter: UserFilterSchema.exactOptional(),
+  })
+  .openapi({
+    description: 'Defaults for a Forge user custom field.',
+    required: ['accountId', 'contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeUserField')
+
+const CustomFieldContextDefaultValueForgeMultiUserFieldSchema = z
+  .object({
+    accountIds: z
+      .array(z.string().openapi({ description: 'The IDs of the default users.' }))
+      .openapi({ description: 'The IDs of the default users.' }),
+    contextId: z.string().openapi({ description: 'The ID of the context.' }),
+    type: z.string(),
+  })
+  .openapi({
+    description: 'Defaults for a Forge collection of users custom field.',
+    required: ['accountIds', 'contextId', 'type'],
+  })
+  .openapi('CustomFieldContextDefaultValueForgeMultiUserField')
+
+const CustomFieldContextDefaultValueSchema = (() => {
+  const Schema = z.xor([
+    CustomFieldContextDefaultValueCascadingOptionSchema,
+    CustomFieldContextDefaultValueMultipleOptionSchema,
+    CustomFieldContextDefaultValueSingleOptionSchema,
+    CustomFieldContextSingleUserPickerDefaultsSchema,
+    CustomFieldContextDefaultValueMultiUserPickerSchema,
+    CustomFieldContextDefaultValueSingleGroupPickerSchema,
+    CustomFieldContextDefaultValueMultipleGroupPickerSchema,
+    CustomFieldContextDefaultValueDateSchema,
+    CustomFieldContextDefaultValueDateTimeSchema,
+    CustomFieldContextDefaultValueURLSchema,
+    CustomFieldContextDefaultValueProjectSchema,
+    CustomFieldContextDefaultValueFloatSchema,
+    CustomFieldContextDefaultValueLabelsSchema,
+    CustomFieldContextDefaultValueTextFieldSchema,
+    CustomFieldContextDefaultValueTextAreaSchema,
+    CustomFieldContextDefaultValueLongTextSchema,
+    CustomFieldContextDefaultValueReadOnlySchema,
+    CustomFieldContextDefaultValueSingleVersionPickerSchema,
+    CustomFieldContextDefaultValueMultipleVersionPickerSchema,
+    CustomFieldContextDefaultValueForgeStringFieldSchema,
+    CustomFieldContextDefaultValueForgeMultiStringFieldSchema,
+    CustomFieldContextDefaultValueForgeObjectFieldSchema,
+    CustomFieldContextDefaultValueForgeDateTimeFieldSchema,
+    CustomFieldContextDefaultValueForgeGroupFieldSchema,
+    CustomFieldContextDefaultValueForgeMultiGroupFieldSchema,
+    CustomFieldContextDefaultValueForgeNumberFieldSchema,
+    CustomFieldContextDefaultValueForgeUserFieldSchema,
+    CustomFieldContextDefaultValueForgeMultiUserFieldSchema,
+  ])
+  return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+    ;((ctx) => {
+      const o = ctx.value
+      if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+      for (const k of Object.keys(o)) {
+        ctx.issues.push({ code: 'custom', path: [k], input: o })
+      }
+    })(ctx)
+    return val
+  }, Schema)
+})()
+  .openapi({ additionalProperties: false })
+  .openapi({
+    discriminator: {
+      propertyName: 'type',
+      mapping: {
+        datepicker: '#/components/schemas/CustomFieldContextDefaultValueDate',
+        datetimepicker: '#/components/schemas/CustomFieldContextDefaultValueDateTime',
+        float: '#/components/schemas/CustomFieldContextDefaultValueFloat',
+        'forge.datetime': '#/components/schemas/CustomFieldContextDefaultValueForgeDateTimeField',
+        'forge.group': '#/components/schemas/CustomFieldContextDefaultValueForgeGroupField',
+        'forge.group.list':
+          '#/components/schemas/CustomFieldContextDefaultValueForgeMultiGroupField',
+        'forge.number': '#/components/schemas/CustomFieldContextDefaultValueForgeNumberField',
+        'forge.object': '#/components/schemas/CustomFieldContextDefaultValueForgeObjectField',
+        'forge.string': '#/components/schemas/CustomFieldContextDefaultValueForgeStringField',
+        'forge.string.list':
+          '#/components/schemas/CustomFieldContextDefaultValueForgeMultiStringField',
+        'forge.user': '#/components/schemas/CustomFieldContextDefaultValueForgeUserField',
+        'forge.user.list': '#/components/schemas/CustomFieldContextDefaultValueForgeMultiUserField',
+        'grouppicker.multiple':
+          '#/components/schemas/CustomFieldContextDefaultValueMultipleGroupPicker',
+        'grouppicker.single':
+          '#/components/schemas/CustomFieldContextDefaultValueSingleGroupPicker',
+        labels: '#/components/schemas/CustomFieldContextDefaultValueLabels',
+        longtext: '#/components/schemas/CustomFieldContextDefaultValueLongText',
+        'multi.user.select': '#/components/schemas/CustomFieldContextDefaultValueMultiUserPicker',
+        'option.cascading': '#/components/schemas/CustomFieldContextDefaultValueCascadingOption',
+        'option.multiple': '#/components/schemas/CustomFieldContextDefaultValueMultipleOption',
+        'option.single': '#/components/schemas/CustomFieldContextDefaultValueSingleOption',
+        project: '#/components/schemas/CustomFieldContextDefaultValueProject',
+        readonly: '#/components/schemas/CustomFieldContextDefaultValueReadOnly',
+        'single.user.select': '#/components/schemas/CustomFieldContextSingleUserPickerDefaults',
+        textarea: '#/components/schemas/CustomFieldContextDefaultValueTextArea',
+        textfield: '#/components/schemas/CustomFieldContextDefaultValueTextField',
+        url: '#/components/schemas/CustomFieldContextDefaultValueURL',
+        'version.multiple':
+          '#/components/schemas/CustomFieldContextDefaultValueMultipleVersionPicker',
+        'version.single': '#/components/schemas/CustomFieldContextDefaultValueSingleVersionPicker',
+      },
+    },
+  })
+  .openapi('CustomFieldContextDefaultValue')
+
 const CustomFieldContextDefaultValueUpdateSchema = z
   .strictObject({ defaultValues: z.array(CustomFieldContextDefaultValueSchema).exactOptional() })
   .openapi({ description: 'Default values to update.', required: [] })
   .openapi('CustomFieldContextDefaultValueUpdate')
 
-const IssueTypeDefaultValueUpdateSchema = z
-  .strictObject({
-    contextId: z
-      .preprocess(
-        (val) =>
-          typeof val === 'number' && Number.isSafeInteger(val)
-            ? BigInt(val)
-            : typeof val === 'string' && /^-?\d+$/.test(val)
-              ? BigInt(val)
-              : val,
-        z.int64(),
-      )
-      .openapi({ type: 'integer', format: 'int64', description: 'The ID of the context.' }),
-    isAnyIssueType: z
-      .boolean()
-      .nullable()
-      .exactOptional()
-      .openapi({
-        description:
-          'True when this is the catch-all default for issue types without a specific default.',
-      }),
-    issueTypeId: z
-      .string()
-      .nullable()
-      .exactOptional()
-      .openapi({ description: 'The ID of the issue type this default value applies to.' }),
-    value: CustomFieldContextDefaultValueSchema.exactOptional(),
-  })
-  .openapi({
-    description: 'A default value update for one issue-type scope in a context.',
-    required: ['contextId'],
-  })
-  .openapi('IssueTypeDefaultValueUpdate')
-
 const CustomFieldContextDefaultValuesUpdateSchema = z
   .strictObject({
-    defaultValues: z
-      .array(IssueTypeDefaultValueUpdateSchema)
-      .exactOptional()
-      .openapi({ description: 'The default values to update.' }),
+    contexts: z
+      .array(ContextDefaultValueUpdateSchema)
+      .openapi({ description: 'The contexts to update.' }),
   })
   .openapi({
     description: 'Default value updates grouped by context and issue type.',
-    required: [],
+    required: ['contexts'],
   })
   .openapi('CustomFieldContextDefaultValuesUpdate')
 
@@ -19810,7 +20355,7 @@ const PageBeanContextSchema = z
   .openapi({ description: 'A page of items.', required: [] })
   .openapi('PageBeanContext')
 
-const PageBeanContextDefaultValuesSchema: z.ZodType<PageBeanContextDefaultValuesType> = z
+const PageBeanContextDefaultValuesSchema = z
   .strictObject({
     isLast: z
       .boolean()
@@ -23506,16 +24051,7 @@ const PageBeanWorkflowSchemeSchema: z.ZodType<PageBeanWorkflowSchemeType> = z
   .openapi('PageBeanWorkflowScheme')
 
 const WorkflowIdSchema = z
-  .strictObject({
-    draft: z
-      .boolean()
-      .exactOptional()
-      .openapi({
-        description:
-          "**Deprecated:** Whether the workflow is in the draft state. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).",
-      }),
-    name: z.string().openapi({ description: 'The name of the workflow.' }),
-  })
+  .strictObject({ name: z.string().openapi({ description: 'The name of the workflow.' }) })
   .openapi({ description: 'Properties that identify a workflow.', required: ['name'] })
   .openapi('WorkflowId')
 
@@ -25947,6 +26483,10 @@ const ServerInformationSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'The display URL of the Jira instance.' }),
+    displayUrlCSMHelpSeeker: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The display URL of the CSM support site.' }),
     displayUrlConfluence: z
       .string()
       .exactOptional()
@@ -28277,6 +28817,10 @@ const WorkflowElementReferenceSchema = z
 
 const WorkflowHistoryItemDTOSchema = z
   .strictObject({
+    changeSummary: WorkflowChangeSummarySchema.exactOptional().openapi({
+      description:
+        'The description of the changes made by the update that created this workflow version. This is omitted if no description was provided, or if the version is an intermediate workflow state.',
+    }),
     isIntermediate: z
       .boolean()
       .exactOptional()
@@ -35542,7 +36086,7 @@ export const postRestApi3ExpressionEvaluateRoute = createRoute({
   tags: ['Jira expressions'],
   summary: 'Evaluate Jira expression using enhanced search API',
   description:
-    "Evaluates a Jira expression and returns its value. The difference between this and `eval` is that this endpoint uses the enhanced search API when evaluating JQL queries. This API is eventually consistent, unlike the strongly consistent `eval` API. This allows for better performance and scalability. In addition, this API's response for JQL evaluation is based on a scrolling view (backed by a `nextPageToken`) instead of a paginated view (backed by `startAt` and `totalCount`).\n\nThis resource can be used to test Jira expressions that you plan to use elsewhere, or to fetch data in a flexible way. Consult the [Jira expressions documentation](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/) for more details.\n\n#### Context variables ####\n\nThe following context variables are available to Jira expressions evaluated by this resource. Their presence depends on various factors; usually you need to manually request them in the context object sent in the payload, but some of them are added automatically under certain conditions.\n\n *  `user` ([User](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user)): The current user. Always available and equal to `null` if the request is anonymous.\n *  `app` ([App](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#app)): The [Connect app](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) that made the request. Available only for authenticated requests made by Connect apps (read more here: [Authentication for Connect apps](https://developer.atlassian.com/cloud/jira/platform/security-for-connect-apps/)).\n *  `issue` ([Issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): The current issue. Available only when the issue is provided in the request context object.\n *  `issues` ([List](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#list) of [Issues](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): A collection of issues matching a JQL query. Available only when JQL is provided in the request context object.\n *  `project` ([Project](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#project)): The current project. Available only when the project is provided in the request context object.\n *  `sprint` ([Sprint](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#sprint)): The current sprint. Available only when the sprint is provided in the request context object.\n *  `board` ([Board](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#board)): The current board. Available only when the board is provided in the request context object.\n *  `serviceDesk` ([ServiceDesk](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#servicedesk)): The current service desk. Available only when the service desk is provided in the request context object.\n *  `customerRequest` ([CustomerRequest](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#customerrequest)): The current customer request. Available only when the customer request is provided in the request context object.\n\nIn addition, you can pass custom context variables along with their types. You can then access them from the Jira expression by key. You can use the following variables in a custom context:\n\n *  `user`: A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID.\n *  `issue`: An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression.\n *  `json`: A JSON object containing custom content.\n *  `list`: A JSON list of `user`, `issue`, or `json` variable types.\n\nThis operation can be accessed anonymously.\n\n**[Permissions](#permissions) required**: None. However, an expression may return different results for different users depending on their permissions. For example, different users may see different comments on the same issue.  \nPermission to access Jira Software is required to access Jira Software context variables (`board` and `sprint`) or fields (for example, `issue.sprint`).",
+    "Evaluates a Jira expression and returns its value. The difference between this and `eval` is that this endpoint uses the enhanced search API when evaluating JQL queries. This API is eventually consistent, unlike the strongly consistent `eval` API. This allows for better performance and scalability. In addition, this API's response for JQL evaluation is based on a scrolling view (backed by a `nextPageToken`) instead of a paginated view (backed by `startAt` and `totalCount`).\n\nThis resource can be used to test Jira expressions that you plan to use elsewhere, or to fetch data in a flexible way. Consult the [Jira expressions documentation](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/) for more details.\n\n#### Context variables ####\n\nThe following context variables are available to Jira expressions evaluated by this resource. Their presence depends on various factors; usually you need to manually request them in the context object sent in the payload, but some of them are added automatically under certain conditions.\n\n *  `user` ([User](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user)): The current user. Always available and equal to `null` if the request is anonymous.\n *  `app` ([App](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#app)): The [Connect app](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) that made the request. Available only for authenticated requests made by Connect apps (read more here: [Authentication for Connect apps](https://developer.atlassian.com/cloud/jira/platform/security-for-connect-apps/)).\n *  `issue` ([Issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): The current issue. Available only when the issue is provided in the request context object.\n *  `issues` ([List](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#list) of [Issues](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue)): A collection of issues matching a JQL query. Available only when JQL is provided in the request context object.\n *  `project` ([Project](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#project)): The current project. Available only when the project is provided in the request context object.\n *  `sprint` ([Sprint](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#sprint)): The current sprint. Available only when the sprint is provided in the request context object.\n *  `board` ([Board](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#board)): The current board. Available only when the board is provided in the request context object.\n *  `serviceDesk` ([ServiceDesk](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#servicedesk)): The current service desk. Available only when the service desk is provided in the request context object.\n *  `customerRequest` ([CustomerRequest](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#customerrequest)): The current customer request. Available only when the customer request is provided in the request context object.\n\nIn addition, you can pass custom context variables along with their types. You can then access them from the Jira expression by key. You can use the following variables in a custom context:\n\n *  `user`: A [user](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#user) specified as an Atlassian account ID.\n *  `issue`: An [issue](https://developer.atlassian.com/cloud/jira/platform/jira-expressions-type-reference#issue) specified by ID or key. All the fields of the issue object are available in the Jira expression.\n *  `json`: A JSON object containing custom content.\n *  `list`: A JSON list of `user`, `issue`, or `json` variable types.\n\nThis operation can be accessed anonymously. **Anonymous access is deprecated and will be removed on 7 June 2027.** After that date, anonymous requests will be rejected and requests must be authenticated. Until then, anonymous responses include `Deprecation`, `Sunset`, and `Link` headers. [More details](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3612)\n\n**[Permissions](#permissions) required**: None. However, an expression may return different results for different users depending on their permissions. For example, different users may see different comments on the same issue.  \nPermission to access Jira Software is required to access Jira Software context variables (`board` and `sprint`) or fields (for example, `issue.sprint`).",
   operationId: 'evaluateJSISJiraExpression',
   request: {
     query: z.object({
@@ -36557,7 +37101,7 @@ export const getRestApi3FieldFieldIdContextDefaultValueRoute = createRoute({
   tags: ['Issue custom field contexts'],
   summary: 'Get custom field contexts default values',
   description:
-    'Returns a [paginated](#pagination) list of defaults for a custom field. The results can be filtered by `contextId`, otherwise all values are returned. If no defaults are set for a context, nothing is returned.  \nThe returned object depends on type of the custom field:\n\n *  `CustomFieldContextDefaultValueDate` (type `datepicker`) for date fields.\n *  `CustomFieldContextDefaultValueDateTime` (type `datetimepicker`) for date-time fields.\n *  `CustomFieldContextDefaultValueSingleOption` (type `option.single`) for single choice select lists and radio buttons.\n *  `CustomFieldContextDefaultValueMultipleOption` (type `option.multiple`) for multiple choice select lists and checkboxes.\n *  `CustomFieldContextDefaultValueCascadingOption` (type `option.cascading`) for cascading select lists.\n *  `CustomFieldContextSingleUserPickerDefaults` (type `single.user.select`) for single users.\n *  `CustomFieldContextDefaultValueMultiUserPicker` (type `multi.user.select`) for user lists.\n *  `CustomFieldContextDefaultValueSingleGroupPicker` (type `grouppicker.single`) for single choice group pickers.\n *  `CustomFieldContextDefaultValueMultipleGroupPicker` (type `grouppicker.multiple`) for multiple choice group pickers.\n *  `CustomFieldContextDefaultValueURL` (type `url`) for URLs.\n *  `CustomFieldContextDefaultValueProject` (type `project`) for project pickers.\n *  `CustomFieldContextDefaultValueFloat` (type `float`) for floats (floating-point numbers).\n *  `CustomFieldContextDefaultValueLabels` (type `labels`) for labels.\n *  `CustomFieldContextDefaultValueTextField` (type `textfield`) for text fields.\n *  `CustomFieldContextDefaultValueTextArea` (type `textarea`) for text area fields.\n *  `CustomFieldContextDefaultValueLongText` (type `longtext`) for plain text paragraph fields.\n *  `CustomFieldContextDefaultValueReadOnly` (type `readonly`) for read only (text) fields.\n *  `CustomFieldContextDefaultValueMultipleVersion` (type `version.multiple`) for single choice version pickers.\n *  `CustomFieldContextDefaultValueSingleVersion` (type `version.single`) for multiple choice version pickers.\n\nForge custom fields [types](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field-type/#data-types) are also supported, returning:\n\n *  `CustomFieldContextDefaultValueForgeStringFieldBean` (type `forge.string`) for Forge string fields.\n *  `CustomFieldContextDefaultValueForgeMultiStringFieldBean` (type `forge.string.list`) for Forge string collection fields.\n *  `CustomFieldContextDefaultValueForgeObjectFieldBean` (type `forge.object`) for Forge object fields.\n *  `CustomFieldContextDefaultValueForgeDateTimeFieldBean` (type `forge.datetime`) for Forge date-time fields.\n *  `CustomFieldContextDefaultValueForgeGroupFieldBean` (type `forge.group`) for Forge group fields.\n *  `CustomFieldContextDefaultValueForgeMultiGroupFieldBean` (type `forge.group.list`) for Forge group collection fields.\n *  `CustomFieldContextDefaultValueForgeNumberFieldBean` (type `forge.number`) for Forge number fields.\n *  `CustomFieldContextDefaultValueForgeUserFieldBean` (type `forge.user`) for Forge user fields.\n *  `CustomFieldContextDefaultValueForgeMultiUserFieldBean` (type `forge.user.list`) for Forge user collection fields.\n\n**Deprecated:** This API is deprecated and will be removed in October 2026. A replacement API that supports multiple default values per issue type within a context is coming soon. See the deprecation notice [CHANGE-3082](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3082) for more details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Returns a [paginated](#pagination) list of defaults for a custom field. The results can be filtered by `contextId`, otherwise all values are returned. Only the base default for each context is returned; issue-type overrides are not included. Use `GET /rest/api/3/field/{fieldId}/context/defaultValues` to retrieve those overrides. An unset base default is represented by an object containing the type and contextId without value properties.  \nThe returned object depends on type of the custom field:\n\n *  `CustomFieldContextDefaultValueDate` (type `datepicker`) for date fields.\n *  `CustomFieldContextDefaultValueDateTime` (type `datetimepicker`) for date-time fields.\n *  `CustomFieldContextDefaultValueSingleOption` (type `option.single`) for single choice select lists and radio buttons.\n *  `CustomFieldContextDefaultValueMultipleOption` (type `option.multiple`) for multiple choice select lists and checkboxes.\n *  `CustomFieldContextDefaultValueCascadingOption` (type `option.cascading`) for cascading select lists.\n *  `CustomFieldContextSingleUserPickerDefaults` (type `single.user.select`) for single users.\n *  `CustomFieldContextDefaultValueMultiUserPicker` (type `multi.user.select`) for user lists.\n *  `CustomFieldContextDefaultValueSingleGroupPicker` (type `grouppicker.single`) for single choice group pickers.\n *  `CustomFieldContextDefaultValueMultipleGroupPicker` (type `grouppicker.multiple`) for multiple choice group pickers.\n *  `CustomFieldContextDefaultValueURL` (type `url`) for URLs.\n *  `CustomFieldContextDefaultValueProject` (type `project`) for project pickers.\n *  `CustomFieldContextDefaultValueFloat` (type `float`) for floats (floating-point numbers).\n *  `CustomFieldContextDefaultValueLabels` (type `labels`) for labels.\n *  `CustomFieldContextDefaultValueTextField` (type `textfield`) for text fields.\n *  `CustomFieldContextDefaultValueTextArea` (type `textarea`) for text area fields.\n *  `CustomFieldContextDefaultValueLongText` (type `longtext`) for plain text paragraph fields.\n *  `CustomFieldContextDefaultValueReadOnly` (type `readonly`) for read only (text) fields.\n *  `CustomFieldContextDefaultValueMultipleVersion` (type `version.multiple`) for single choice version pickers.\n *  `CustomFieldContextDefaultValueSingleVersion` (type `version.single`) for multiple choice version pickers.\n\nForge custom fields [types](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field-type/#data-types) are also supported, returning:\n\n *  `CustomFieldContextDefaultValueForgeStringFieldBean` (type `forge.string`) for Forge string fields.\n *  `CustomFieldContextDefaultValueForgeMultiStringFieldBean` (type `forge.string.list`) for Forge string collection fields.\n *  `CustomFieldContextDefaultValueForgeObjectFieldBean` (type `forge.object`) for Forge object fields.\n *  `CustomFieldContextDefaultValueForgeDateTimeFieldBean` (type `forge.datetime`) for Forge date-time fields.\n *  `CustomFieldContextDefaultValueForgeGroupFieldBean` (type `forge.group`) for Forge group fields.\n *  `CustomFieldContextDefaultValueForgeMultiGroupFieldBean` (type `forge.group.list`) for Forge group collection fields.\n *  `CustomFieldContextDefaultValueForgeNumberFieldBean` (type `forge.number`) for Forge number fields.\n *  `CustomFieldContextDefaultValueForgeUserFieldBean` (type `forge.user`) for Forge user fields.\n *  `CustomFieldContextDefaultValueForgeMultiUserFieldBean` (type `forge.user.list`) for Forge user collection fields.\n\n**Deprecated:** This API is deprecated and will be removed in October 2026. A replacement API that supports multiple default values per issue type within a context is coming soon. See the deprecation notice [CHANGE-3082](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3082) for more details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'getDefaultValues',
   request: {
     params: z.object({
@@ -36670,10 +37214,7 @@ export const getRestApi3FieldFieldIdContextDefaultValueRoute = createRoute({
         },
       },
     },
-    400: {
-      description:
-        "Returned if one or more of the field's contexts have different default values per issue type, which this endpoint cannot represent. Use `GET /rest/api/3/field/{fieldId}/context/defaultvalues` instead.",
-    },
+    400: { description: 'Returned if the request is invalid or the field type is unsupported.' },
     401: { description: 'Returned if the authentication credentials are incorrect or missing.' },
     403: { description: 'Returned if the user does not have the required permissions.' },
     404: { description: 'Returned if the custom field is not found.' },
@@ -36743,7 +37284,7 @@ export const getRestApi3FieldFieldIdContextDefaultValuesRoute = createRoute({
   tags: ['Issue custom field contexts'],
   summary: 'Get default values for a custom field grouped by context and issue type',
   description:
-    'Returns a paginated list of default values grouped by custom field context.\n\nEach returned `ContextDefaultValuesBean` has a `contextId` and a `defaultValues` list of `IssueTypeDefaultValueBean` entries - one per issue-type-scoped default value configured for the context. An entry with `"isAnyIssueType": true` represents the catch-all default that applies to every issue type covered by the context that is not covered by a more specific entry; a non-null `issueTypeId` represents a default that only applies to that issue type.\n\nFor contexts that have not been converted to the multiple-contexts data model, exactly one entry is returned per context with `isAnyIssueType=true`. For converted contexts, one entry is returned per configured per-issue-type default.\n\nThe value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field\'s type (see the list of supported types on that endpoint).\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    "Returns a paginated list of default values grouped by custom field context.\n\nEach context includes its base default with `isAnyIssueType=true`, even in a restricted context or when unset (`value: null`). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by `issueTypeId` limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.\n\nThe value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint). The response omits the picker settings `versionOrder` and `userFilter`.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
   operationId: 'getContextDefaultValues',
   request: {
     params: z.object({
@@ -36818,7 +37359,7 @@ export const getRestApi3FieldFieldIdContextDefaultValuesRoute = createRoute({
         .openapi({
           param: {
             description:
-              'The IDs of the issue types to restrict the returned per-issue-type default values to. If omitted, default values for every issue type are returned. This filter never removes the catch-all `isAnyIssueType` entry of a context.',
+              'The IDs of the issue types whose stored overrides are returned. If omitted, all stored overrides are returned. Each returned context includes its base default regardless of this filter.',
             in: 'query',
             name: 'issueTypeId',
             schema: { items: { default: '', type: 'string' }, type: 'array', uniqueItems: true },
@@ -36874,6 +37415,10 @@ export const getRestApi3FieldFieldIdContextDefaultValuesRoute = createRoute({
       description: 'Returned if the request is successful.',
       content: { 'application/json': { schema: PageBeanContextDefaultValuesSchema } },
     },
+    400: {
+      description:
+        'Returned if the request is invalid or the field type does not support retrieving default values.',
+    },
     401: { description: 'Returned if the authentication credentials are incorrect or missing.' },
     403: {
       description:
@@ -36890,7 +37435,7 @@ export const putRestApi3FieldFieldIdContextDefaultValuesRoute = createRoute({
   tags: ['Issue custom field contexts'],
   summary: 'Set default values for a custom field by context and issue type',
   description:
-    'Updates default values for individual issue types in custom field contexts.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\nEach entry targets either one issue type through \\{@code issueTypeId\\}, or the catch-all configuration through \\{@code isAnyIssueType=true\\}. A null value removes the default for that target. Entries not included in the request are left unchanged.',
+    'Updates default values for individual issue types in custom field contexts.\n\nOnly tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.\n\nEach entry targets either one issue type through `issueTypeId`, or the catch-all configuration through `isAnyIssueType=true`. Null clears the base default. The value may omit `versionOrder` and `userFilter` or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to `set`, which requires a value. `operation="removeOverride"` requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.',
   operationId: 'setContextDefaultValues',
   request: {
     params: z.object({
@@ -36898,7 +37443,7 @@ export const putRestApi3FieldFieldIdContextDefaultValuesRoute = createRoute({
         .string()
         .openapi({
           param: {
-            description: 'The ID of the custom field, for example \\{@code customfield\\_10000\\}.',
+            description: 'The ID of the custom field, for example `customfield_10000`.',
             in: 'path',
             name: 'fieldId',
             required: true,
@@ -36926,7 +37471,10 @@ export const putRestApi3FieldFieldIdContextDefaultValuesRoute = createRoute({
       description:
         'Returned if the user cannot administer the custom field, or the feature is not enabled for the tenant.',
     },
-    404: { description: 'Returned if the custom field or a context is not found.' },
+    404: {
+      description:
+        'Returned if the custom field, a context, or a referenced option, user, group, project, or version is not found. An option from another context is treated as not found.',
+    },
   },
   security: [{ basicAuth: [] }, { OAuth2: ['manage:jira-configuration'] }],
 })
@@ -37394,7 +37942,7 @@ export const putRestApi3FieldFieldIdContextContextIdIssuetypeRoute = createRoute
   tags: ['Issue custom field contexts'],
   summary: 'Add issue types to context',
   description:
-    'Adds issue types to a custom field context, appending the issue types to the issue types list.\n\nA custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless \\{@code isAnyIssueType\\} is true. A supplied \\{@code defaultValue\\} applies to newly added mappings. If omitted, the default value of the first existing issue type mapping is copied. Existing mappings retain their defaults.\n\nIf any of the issue types exists in the custom field context, the operation fails and no issue types are added.\n\nThis API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Adds issue types to a custom field context, appending the issue types to the issue types list.\n\nA custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. Specific IDs and `isAnyIssueType=true` are mutually exclusive.\n\nIf any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting `isAnyIssueType=true` when the context already applies to all issue types also returns HTTP 400.\n\nThis API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'addIssueTypesToContext',
   request: {
     params: z.object({
@@ -46148,6 +46696,7 @@ export const postRestApi3IssueIssueIdOrKeyVotesRoute = createRoute({
     400: { description: 'Returned if the request is invalid.' },
     401: { description: 'Returned if the authentication credentials are incorrect or missing.' },
     404: { description: 'Returned if:\n\n *  voting is disabled.\n *  the issue is not found.' },
+    413: { description: 'Returned if the per-issue voter limit of 50,000 has been reached.' },
   },
   security: [{ basicAuth: [] }, { OAuth2: ['write:jira-work'] }, {}],
 })
@@ -46235,7 +46784,7 @@ export const postRestApi3IssueIssueIdOrKeyWatchersRoute = createRoute({
   tags: ['Issue watchers'],
   summary: 'Add watcher',
   description:
-    'Adds a user as a watcher of an issue by passing the account ID of the user. For example, `"5b10ac8d82e05b22cc7d4ef5"`. If no user is specified the calling user is added.\n\nThis operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.\n *  To add users other than themselves to the watchlist, *Manage watcher list* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.',
+    'Adds a user as a watcher of an issue by passing the account ID of the user. For example, `"5b10ac8d82e05b22cc7d4ef5"`. If no user is specified the calling user is added.\n\nThis operation is idempotent. If the user is already a watcher of the issue, the request succeeds and makes no change, so there is no need to check the watcher list before calling it.\n\nThis operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.\n *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.\n *  To add users other than themselves to the watchlist, *Manage watcher list* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project that the issue is in.',
   operationId: 'addWatcher',
   request: {
     params: z.object({
@@ -46260,7 +46809,8 @@ export const postRestApi3IssueIssueIdOrKeyWatchersRoute = createRoute({
   },
   responses: {
     204: {
-      description: 'Returned if the request is successful.',
+      description:
+        'Returned if the request is successful, including when the user is already a watcher of the issue.',
       content: { 'application/json': { schema: z.any() } },
     },
     400: { description: 'Returned if the request is invalid.' },
@@ -47800,7 +48350,7 @@ export const postRestApi3IssuesecurityschemesRoute = createRoute({
   tags: ['Issue security schemes'],
   summary: 'Create issue security scheme',
   description:
-    "Creates a security scheme with security scheme levels and levels' members. You can create up to 100 security scheme levels and security scheme levels' members per request.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+    "Creates a security scheme with security scheme levels and levels' members. You can create up to 100 security scheme levels and security scheme levels' members per request.\n\nFor `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
   operationId: 'createIssueSecurityScheme',
   request: {
     body: {
@@ -47832,7 +48382,8 @@ export const postRestApi3IssuesecurityschemesRoute = createRoute({
       },
     },
     400: {
-      description: 'Returned if the request is invalid.',
+      description:
+        'Returned if the request is invalid, including when a `groupCF` member references a custom field type deprecated for group grants.',
       content: {
         'application/json': {
           schema: ErrorCollectionSchema,
@@ -48394,7 +48945,7 @@ export const getRestApi3IssuesecurityschemesSearchRoute = createRoute({
   tags: ['Issue security schemes'],
   summary: 'Search issue security schemes',
   description:
-    'Returns a [paginated](#pagination) list of issue security schemes.  \nIf you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use \\{@link IssueSecuritySchemeResource\\#searchProjectsUsingSecuritySchemes(String, String, Set, Set)\\} to obtain all projects related to scheme.\n\nOnly issue security schemes in the context of classic projects are returned.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Returns a [paginated](#pagination) list of issue security schemes.  \nIf you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use [Get projects using issue security schemes](#api-rest-api-3-issuesecurityschemes-project-get) to obtain all projects related to scheme.\n\nOnly issue security schemes in the context of classic projects are returned.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'searchSecuritySchemes',
   request: {
     query: z.object({
@@ -48820,7 +49371,7 @@ export const putRestApi3IssuesecurityschemesSchemeIdLevelRoute = createRoute({
   tags: ['Issue security schemes'],
   summary: 'Add issue security levels',
   description:
-    "Adds levels and levels' members to the issue security scheme. You can add up to 100 levels per request.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+    "Adds levels and levels' members to the issue security scheme. You can add up to 100 levels per request.\n\nFor `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
   operationId: 'addSecurityLevel',
   request: {
     params: z.object({
@@ -48864,7 +49415,8 @@ export const putRestApi3IssuesecurityschemesSchemeIdLevelRoute = createRoute({
       content: { 'application/json': { schema: z.any() } },
     },
     400: {
-      description: 'Returned if the request is invalid.',
+      description:
+        'Returned if the request is invalid, including when a `groupCF` member references a custom field type deprecated for group grants.',
       content: {
         'application/json': {
           schema: ErrorCollectionSchema,
@@ -49093,7 +49645,7 @@ export const putRestApi3IssuesecurityschemesSchemeIdLevelLevelIdMemberRoute = cr
   tags: ['Issue security schemes'],
   summary: 'Add issue security level members',
   description:
-    'Adds members to the issue security level. You can add up to 100 members per request.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Adds members to the issue security level. You can add up to 100 members per request.\n\nFor a `groupCF` member, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](../api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types. This validation does not remove existing members or prevent their retrieval or removal.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'addSecurityLevelMembers',
   request: {
     params: z.object({
@@ -49138,7 +49690,8 @@ export const putRestApi3IssuesecurityschemesSchemeIdLevelLevelIdMemberRoute = cr
       content: { 'application/json': { schema: z.any() } },
     },
     400: {
-      description: 'Returned if the request is invalid.',
+      description:
+        'Returned if the request is invalid, including when a `groupCF` member references a custom field type deprecated for group grants.',
       content: {
         'application/json': {
           schema: ErrorCollectionSchema,
@@ -53360,7 +53913,7 @@ export const getRestApi3PermissionschemeRoute = createRoute({
   tags: ['Permission schemes'],
   summary: 'Get all permission schemes',
   description:
-    'Returns all permission schemes.\n\n### About permission schemes and grants ###\n\nA permission scheme is a collection of permission grants. A permission grant consists of a `holder` and a `permission`.\n\n#### Holder object ####\n\nThe `holder` object contains information about the user or group being granted the permission. For example, the *Administer projects* permission is granted to a group named *Teams in space administrators*. In this case, the type is `"type": "group"`, and the parameter is the group name, `"parameter": "Teams in space administrators"` and the value is group ID, `"value": "ca85fac0-d974-40ca-a615-7af99c48d24f"`.\n\nThe `holder` object is defined by the following properties:\n\n *  `type` Identifies the user or group (see the list of types below).\n *  `parameter` As a group\'s name can change, use of `value` is recommended. The value of this property depends on the `type`. For example, if the `type` is a group, then you need to specify the group name.\n *  `value` The value of this property depends on the `type`. If the `type` is a group, then you need to specify the group ID. For other `type` it has the same value as `parameter`\n\nThe following `types` are available. The expected values for `parameter` and `value` are given in parentheses (some types may not have a `parameter` or `value`):\n\n *  `anyone` Grant for anonymous users.\n *  `applicationRole` Grant for users with access to the specified application (application name, application name). See [Update product access settings](https://confluence.atlassian.com/x/3YxjL) for more information.\n *  `assignee` Grant for the user currently assigned to an issue.\n *  `group` Grant for the specified group (`parameter` : group name, `value` : group ID).\n *  `groupCustomField` Grant for a user in the group selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID).\n *  `projectLead` Grant for a project lead.\n *  `projectRole` Grant for the specified project role (`parameter` :project role ID, `value` : project role ID).\n *  `reporter` Grant for the user who reported the issue.\n *  `sd.customer.portal.only` Jira Service Desk only. Grants customers permission to access the customer portal but not Jira. See [Customizing Jira Service Desk permissions](https://confluence.atlassian.com/x/24dKLg) for more information.\n *  `user` Grant for the specified user (`parameter` : user ID - historically this was the userkey but that is deprecated and the account ID should be used, `value` : user ID).\n *  `userCustomField` Grant for a user selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID).\n\n#### Built-in permissions ####\n\nThe [built-in Jira permissions](https://confluence.atlassian.com/x/yodKLg) are listed below. Apps can also define custom permissions. See the [project permission](https://developer.atlassian.com/cloud/jira/platform/modules/project-permission/) and [global permission](https://developer.atlassian.com/cloud/jira/platform/modules/global-permission/) module documentation for more information.\n\n**Administration permissions**\n\n *  `ADMINISTER_PROJECTS`\n *  `EDIT_WORKFLOW`\n *  `EDIT_ISSUE_LAYOUT`\n\n**Project permissions**\n\n *  `BROWSE_PROJECTS`\n *  `MANAGE_SPRINTS_PERMISSION` (Jira Software only)\n *  `SERVICEDESK_AGENT` (Jira Service Desk only)\n *  `VIEW_DEV_TOOLS` (Jira Software only)\n *  `VIEW_READONLY_WORKFLOW`\n\n**Issue permissions**\n\n *  `ASSIGNABLE_USER`\n *  `ASSIGN_ISSUES`\n *  `CLOSE_ISSUES`\n *  `CREATE_ISSUES`\n *  `DELETE_ISSUES`\n *  `EDIT_ISSUES`\n *  `LINK_ISSUES`\n *  `MODIFY_REPORTER`\n *  `MOVE_ISSUES`\n *  `RESOLVE_ISSUES`\n *  `SCHEDULE_ISSUES`\n *  `SET_ISSUE_SECURITY`\n *  `TRANSITION_ISSUES`\n\n**Voters and watchers permissions**\n\n *  `MANAGE_WATCHERS`\n *  `VIEW_VOTERS_AND_WATCHERS`\n\n**Comments permissions**\n\n *  `ADD_COMMENTS`\n *  `DELETE_ALL_COMMENTS`\n *  `DELETE_OWN_COMMENTS`\n *  `EDIT_ALL_COMMENTS`\n *  `EDIT_OWN_COMMENTS`\n\n**Attachments permissions**\n\n *  `CREATE_ATTACHMENTS`\n *  `DELETE_ALL_ATTACHMENTS`\n *  `DELETE_OWN_ATTACHMENTS`\n\n**Time tracking permissions**\n\n *  `DELETE_ALL_WORKLOGS`\n *  `DELETE_OWN_WORKLOGS`\n *  `EDIT_ALL_WORKLOGS`\n *  `EDIT_OWN_WORKLOGS`\n *  `WORK_ON_ISSUES`\n\n**[Permissions](#permissions) required:** Permission to access Jira.',
+    'Returns all permission schemes.\n\n### About permission schemes and grants ###\n\nA permission scheme is a collection of permission grants. A permission grant consists of a `holder` and a `permission`.\n\n#### Holder object ####\n\nThe `holder` object contains information about the user or group being granted the permission. For example, the *Administer projects* permission is granted to a group named *Teams in space administrators*. In this case, the type is `"type": "group"`, and the parameter is the group name, `"parameter": "Teams in space administrators"` and the value is group ID, `"value": "ca85fac0-d974-40ca-a615-7af99c48d24f"`.\n\nThe `holder` object is defined by the following properties:\n\n *  `type` Identifies the user or group (see the list of types below).\n *  `parameter` As a group\'s name can change, use of `value` is recommended. The value of this property depends on the `type`. For example, if the `type` is a group, then you need to specify the group name.\n *  `value` The value of this property depends on the `type`. If the `type` is a group, then you need to specify the group ID. For other `type` it has the same value as `parameter`\n\nThe following `types` are available. The expected values for `parameter` and `value` are given in parentheses (some types may not have a `parameter` or `value`):\n\n *  `anyone` Grant for anonymous users.\n *  `applicationRole` Grant for users with access to the specified application (application name, application name). See [Update product access settings](https://confluence.atlassian.com/x/3YxjL) for more information.\n *  `assignee` Grant for the user currently assigned to an issue.\n *  `group` Grant for the specified group (`parameter` : group name, `value` : group ID).\n *  `groupCustomField` Grant for a user in the group selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID).\n *  `projectLead` Grant for a project lead.\n *  `projectRole` Grant for the specified project role (`parameter` :project role ID, `value` : project role ID).\n *  `reporter` Grant for the user who reported the issue.\n *  `sd.customer.portal.only` Jira Service Desk only. Grants customers permission to access the customer portal but not Jira. See [Customizing Jira Service Desk permissions](https://confluence.atlassian.com/x/24dKLg) for more information.\n *  `user` Grant for the specified user (`parameter` : user ID - historically this was the userkey but that is deprecated and the account ID should be used, `value` : user ID).\n *  `userCustomField` Grant for a user selected in the specified custom field (`parameter` : custom field ID, `value` : custom field ID).\n\n#### Group custom field grants ####\n\nFor new `groupCustomField` grants, use a Group Picker (single group) or Group Picker (multiple groups) custom field. The following custom field types are deprecated for group grants:\n\n *  Select List (single choice)\n *  Select List (multiple choices)\n *  Radio Buttons\n *  Checkboxes\n *  Date Time Picker\n *  Short text (plain text only), previously Text Field (single line)\n *  Category\n *  Epic Status\n\nRequests that create group custom field grants referencing these types return `400 Bad Request`. This restriction also applies to `groupCF` members added to issue security levels. It does not deprecate these field types for other uses or change user custom field grants.\n\nThis validation does not remove existing grants or prevent their retrieval or deletion.\n\n#### Built-in permissions ####\n\nThe [built-in Jira permissions](https://confluence.atlassian.com/x/yodKLg) are listed below. Apps can also define custom permissions. See the [project permission](https://developer.atlassian.com/cloud/jira/platform/modules/project-permission/) and [global permission](https://developer.atlassian.com/cloud/jira/platform/modules/global-permission/) module documentation for more information.\n\n**Administration permissions**\n\n *  `ADMINISTER_PROJECTS`\n *  `EDIT_WORKFLOW`\n *  `EDIT_ISSUE_LAYOUT`\n\n**Project permissions**\n\n *  `BROWSE_PROJECTS`\n *  `MANAGE_SPRINTS_PERMISSION` (Jira Software only)\n *  `SERVICEDESK_AGENT` (Jira Service Desk only)\n *  `VIEW_DEV_TOOLS` (Jira Software only)\n *  `VIEW_READONLY_WORKFLOW`\n\n**Issue permissions**\n\n *  `ASSIGNABLE_USER`\n *  `ASSIGN_ISSUES`\n *  `CLOSE_ISSUES`\n *  `CREATE_ISSUES`\n *  `DELETE_ISSUES`\n *  `EDIT_ISSUES`\n *  `LINK_ISSUES`\n *  `MODIFY_REPORTER`\n *  `MOVE_ISSUES`\n *  `RESOLVE_ISSUES`\n *  `SCHEDULE_ISSUES`\n *  `SET_ISSUE_SECURITY`\n *  `TRANSITION_ISSUES`\n\n**Voters and watchers permissions**\n\n *  `MANAGE_WATCHERS`\n *  `VIEW_VOTERS_AND_WATCHERS`\n\n**Comments permissions**\n\n *  `ADD_COMMENTS`\n *  `DELETE_ALL_COMMENTS`\n *  `DELETE_OWN_COMMENTS`\n *  `EDIT_ALL_COMMENTS`\n *  `EDIT_OWN_COMMENTS`\n\n**Attachments permissions**\n\n *  `CREATE_ATTACHMENTS`\n *  `DELETE_ALL_ATTACHMENTS`\n *  `DELETE_OWN_ATTACHMENTS`\n\n**Time tracking permissions**\n\n *  `DELETE_ALL_WORKLOGS`\n *  `DELETE_OWN_WORKLOGS`\n *  `EDIT_ALL_WORKLOGS`\n *  `EDIT_OWN_WORKLOGS`\n *  `WORK_ON_ISSUES`\n\n**[Permissions](#permissions) required:** Permission to access Jira.',
   operationId: 'getAllPermissionSchemes',
   request: {
     query: z.object({
@@ -53401,7 +53954,7 @@ export const postRestApi3PermissionschemeRoute = createRoute({
   tags: ['Permission schemes'],
   summary: 'Create permission scheme',
   description:
-    'Creates a new permission scheme. You can create a permission scheme with or without defining a set of permission grants.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Creates a new permission scheme. You can create a permission scheme with or without defining a set of permission grants.\n\nFor group custom field grants, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'createPermissionScheme',
   request: {
     query: z.object({
@@ -53454,7 +54007,10 @@ export const postRestApi3PermissionschemeRoute = createRoute({
         },
       },
     },
-    400: { description: 'Returned if the request is invalid.' },
+    400: {
+      description:
+        'Returned if the request is invalid, including when a group custom field grant references a custom field type deprecated for group grants.',
+    },
     401: { description: 'Returned if the authentication credentials are incorrect or missing.' },
     403: {
       description:
@@ -53539,7 +54095,7 @@ export const putRestApi3PermissionschemeSchemeIdRoute = createRoute({
   tags: ['Permission schemes'],
   summary: 'Update permission scheme',
   description:
-    'Updates a permission scheme. Below are some important things to note when using this resource:\n\n *  If a permissions list is present in the request, then it is set in the permission scheme, overwriting *all existing* grants.\n *  If you want to update only the name and description, then do not send a permissions list in the request.\n *  Sending an empty list will remove all permission grants from the permission scheme.\n\nIf you want to add or delete a permission grant instead of updating the whole list, see [Create permission grant](#api-rest-api-3-permissionscheme-schemeId-permission-post) or [Delete permission scheme entity](#api-rest-api-3-permissionscheme-schemeId-permission-permissionId-delete).\n\nSee [About permission schemes and grants](../api-group-permission-schemes/#about-permission-schemes-and-grants) for more details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Updates a permission scheme. Below are some important things to note when using this resource:\n\n *  If a permissions list is present in the request, then it is set in the permission scheme, overwriting *all existing* grants.\n *  If you want to update only the name and description, then do not send a permissions list in the request.\n *  Sending an empty list will remove all permission grants from the permission scheme.\n *  New group custom field grants referencing deprecated field types return `400 Bad Request`. Use Group Picker (single group) or Group Picker (multiple groups) custom fields. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types. Existing grants that are unchanged in the request are not rejected by this validation.\n\nIf you want to add or delete a permission grant instead of updating the whole list, see [Create permission grant](#api-rest-api-3-permissionscheme-schemeId-permission-post) or [Delete permission scheme entity](#api-rest-api-3-permissionscheme-schemeId-permission-permissionId-delete).\n\nSee [About permission schemes and grants](../api-group-permission-schemes/#about-permission-schemes-and-grants) for more details.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'updatePermissionScheme',
   request: {
     params: z.object({
@@ -53609,6 +54165,10 @@ export const putRestApi3PermissionschemeSchemeIdRoute = createRoute({
             '{"description":"description","id":10000,"name":"Example permission scheme","permissions":[{"holder":{"expand":"group","parameter":"jira-core-users","type":"group","value":"ca85fac0-d974-40ca-a615-7af99c48d24f"},"id":10000,"permission":"ADMINISTER_PROJECTS","self":"https://your-domain.atlassian.net/rest/api/3/permissionscheme/permission/10000"}],"self":"https://your-domain.atlassian.net/rest/api/3/permissionscheme/10000"}',
         },
       },
+    },
+    400: {
+      description:
+        'Returned if the request is invalid, including when a new group custom field grant references a custom field type deprecated for group grants.',
     },
     401: { description: 'Returned if the authentication credentials are incorrect or missing.' },
     403: {
@@ -53732,7 +54292,7 @@ export const postRestApi3PermissionschemeSchemeIdPermissionRoute = createRoute({
   tags: ['Permission schemes'],
   summary: 'Create permission grant',
   description:
-    'Creates a permission grant in a permission scheme.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Creates a permission grant in a permission scheme.\n\nFor a group custom field grant, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](#group-custom-field-grants) for the deprecated field types.\n\n**[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'createPermissionGrant',
   request: {
     params: z.object({
@@ -53801,7 +54361,7 @@ export const postRestApi3PermissionschemeSchemeIdPermissionRoute = createRoute({
     },
     400: {
       description:
-        'Returned if the value for expand is invalid or the same permission grant is present.',
+        'Returned if the value for expand is invalid, the same permission grant is present, or a group custom field grant references a custom field type deprecated for group grants.',
     },
     401: { description: 'Returned if the authentication credentials are incorrect or missing.' },
     403: { description: 'Returned if the user does not have the necessary permission.' },
@@ -55214,7 +55774,7 @@ export const getRestApi3PoliciesRoute = createRoute({
   tags: ['Policies'],
   summary: 'Get all policies',
   description:
-    'Returns a paginated summary of all known policies, including their names, descriptions, and which projects each policy is assigned to.\n\nOmit cursor for the first page and pass the returned \\{@code nextPageCursor\\} for subsequent pages. The legacy \\{@code startAt\\} and \\{@code total\\} fields are null because an offset and total are not available in cursor mode.',
+    'Returns a paginated summary of all known policies, including their names, descriptions, and which projects each policy is assigned to.\n\nOmit cursor for the first page and pass the returned `nextPageCursor` for subsequent pages. The legacy `startAt` and `total` fields are null because an offset and total are not available in cursor mode.',
   operationId: 'listPolicies',
   request: {
     query: z.object({
@@ -57414,8 +57974,7 @@ export const getRestApi3ProjectTemplateLiveTemplateRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description:
-              'optional - The \\{@link String\\} containing the project key linked to the custom template to retrieve',
+            description: 'optional - The project key linked to the custom template to retrieve',
             in: 'query',
             name: 'projectId',
             schema: { type: 'string' },
@@ -57427,8 +57986,7 @@ export const getRestApi3ProjectTemplateLiveTemplateRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description:
-              'optional - The \\{@link String\\} containing the key of the custom template to retrieve',
+            description: 'optional - The key of the custom template to retrieve',
             in: 'query',
             name: 'templateKey',
             schema: { type: 'string' },
@@ -57460,8 +58018,7 @@ export const deleteRestApi3ProjectTemplateRemoveTemplateRoute = createRoute({
         .string()
         .openapi({
           param: {
-            description:
-              'The \\{@link String\\} containing the key of the custom template to remove',
+            description: 'The key of the custom template to remove',
             in: 'query',
             name: 'templateKey',
             required: true,
@@ -57844,7 +58401,7 @@ export const getRestApi3ProjectSearchRoute = createRoute({
         .openapi({
           param: {
             description:
-              'EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list.',
+              'A list of project properties to return for the project. This parameter accepts a comma-separated list.',
             in: 'query',
             name: 'properties',
             schema: { items: { $ref: '#/components/schemas/StringList' }, type: 'array' },
@@ -57857,12 +58414,33 @@ export const getRestApi3ProjectSearchRoute = createRoute({
         .openapi({
           param: {
             description:
-              'EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.',
+              'A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.',
             in: 'query',
             name: 'propertyQuery',
             schema: { type: 'string' },
             required: false,
           },
+        }),
+      nullsLast: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            description:
+              'EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by.',
+            in: 'query',
+            name: 'nullsLast',
+            schema: {
+              default: false,
+              description:
+                'EXPERIMENTAL. Sort projects without a last issue update last when ordering by lastIssueUpdatedTime. Ignored for other orderBy fields. Requires expand=insight.',
+              type: 'boolean',
+            },
+            required: false,
+          },
+          description:
+            'EXPERIMENTAL. Sort projects without a last issue update last when ordering by lastIssueUpdatedTime. Ignored for other orderBy fields. Requires expand=insight.',
         }),
     }),
   },
@@ -58525,7 +59103,7 @@ export const getRestApi3ProjectProjectIdOrKeyClassificationConfigRoute = createR
   tags: ['Project classification levels'],
   summary: 'Get the classification configuration for a project',
   description:
-    "Returns the consolidated classification configuration for a project's admin settings page.\n\nThis includes permitted classification levels (with status), the project's default classification level, the organization's default classification level, and the container override setting.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
+    "Returns the consolidated classification configuration for a project's admin settings page.\n\nThis includes permitted classification levels (with status), the project's default classification level, the organization's default classification level, and the container override setting.\n\n**[Permissions](#permissions) required:** any **one** of the following is sufficient.\n\n *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).",
   operationId: 'getProjectClassificationConfig',
   request: {
     params: z.object({
@@ -58565,7 +59143,7 @@ export const getRestApi3ProjectProjectIdOrKeyClassificationLevelDefaultRoute = c
   tags: ['Project classification levels'],
   summary: 'Get the default data classification level of a project',
   description:
-    'Returns the default data classification for a project.\n\n**[Permissions](#permissions) required:**\n\n *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Returns the default data classification for a project.\n\n**[Permissions](#permissions) required:** any **one** of the following is sufficient.\n\n *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'getDefaultProjectClassification',
   request: {
     params: z.object({
@@ -58605,7 +59183,7 @@ export const putRestApi3ProjectProjectIdOrKeyClassificationLevelDefaultRoute = c
   tags: ['Project classification levels'],
   summary: 'Update the default data classification level of a project',
   description:
-    'Updates the default data classification level for a project.\n\n**[Permissions](#permissions) required:**\n\n *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Updates the default data classification level for a project.\n\n**[Permissions](#permissions) required:** any **one** of the following is sufficient.\n\n *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'updateDefaultProjectClassification',
   request: {
     params: z.object({
@@ -58651,7 +59229,7 @@ export const deleteRestApi3ProjectProjectIdOrKeyClassificationLevelDefaultRoute 
   tags: ['Project classification levels'],
   summary: 'Remove the default data classification level from a project',
   description:
-    'Remove the default data classification level for a project.\n\n**[Permissions](#permissions) required:**\n\n *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
+    'Remove the default data classification level for a project.\n\n**[Permissions](#permissions) required:** any **one** of the following is sufficient.\n\n *  *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.\n *  *Administer jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).',
   operationId: 'removeDefaultProjectClassification',
   request: {
     params: z.object({
@@ -68995,7 +69573,7 @@ export const postRestApi3WorkflowHistoryRoute = createRoute({
         'application/json': {
           schema: WorkflowHistoryReadResponseDTOSchema,
           example:
-            '{"statuses":[{"description":"An example status description.","id":"10003","name":"To Do","scope":{"type":"GLOBAL"},"statusCategory":"To Do Category","statusReference":"10003"}],"workflows":[{"created":"2025-10-20 02:32:12.410331","description":"An example workflow description.","id":"c5ef565c-1b1e-427e-bc3b-e677b0dc027c","lastUpdateAuthorAAID":"123456789","name":"Example Workflow","scope":{"type":"GLOBAL"},"startPointLayout":{"x":20.0,"y":40.0},"statuses":[{"deprecated":false,"layout":{"x":10.0,"y":20.0},"properties":{},"statusReference":"10003"}],"transitions":[],"updated":"2025-11-21 03:20:39.15096","version":{"id":"93a7cb12-c503-442a-9e09-654eb7f4dfe2","versionNumber":4}}]}',
+            '{"statuses":[{"description":"An example status description.","id":"10003","name":"To Do","scope":{"type":"GLOBAL"},"statusCategory":"To Do Category","statusReference":"10003"}],"workflows":[{"changeSummary":{"fromVersion":3,"summary":"Added a Done status and a transition to it.","writtenAt":"2025-11-21 03:20:39.672"},"created":"2025-10-20 02:32:12.410331","description":"An example workflow description.","id":"c5ef565c-1b1e-427e-bc3b-e677b0dc027c","lastUpdateAuthorAAID":"123456789","name":"Example Workflow","scope":{"type":"GLOBAL"},"startPointLayout":{"x":20.0,"y":40.0},"statuses":[{"deprecated":false,"layout":{"x":10.0,"y":20.0},"properties":{},"statusReference":"10003"}],"transitions":[],"updated":"2025-11-21 03:20:39.15096","version":{"id":"93a7cb12-c503-442a-9e09-654eb7f4dfe2","versionNumber":4}}]}',
         },
       },
     },
@@ -69049,7 +69627,7 @@ export const postRestApi3WorkflowHistoryListRoute = createRoute({
         'application/json': {
           schema: WorkflowHistoryListResponseDTOSchema,
           example:
-            '{"entries":[{"isIntermediate":false,"workflowId":"c5ef565c-1b1e-427e-bc3b-e677b0dc027c","workflowVersion":4,"writtenAt":"2025-11-20 02:21:19.598"},{"isIntermediate":true,"workflowId":"c5ef565c-1b1e-427e-bc3b-e677b0dc027c","workflowVersion":3,"writtenAt":"2025-11-19 02:23:17.465"}]}',
+            '{"entries":[{"changeSummary":{"fromVersion":3,"summary":"Added a Done status and a transition to it.","writtenAt":"2025-11-20 02:21:20.112"},"isIntermediate":false,"workflowId":"c5ef565c-1b1e-427e-bc3b-e677b0dc027c","workflowVersion":4,"writtenAt":"2025-11-20 02:21:19.598"},{"isIntermediate":true,"workflowId":"c5ef565c-1b1e-427e-bc3b-e677b0dc027c","workflowVersion":3,"writtenAt":"2025-11-19 02:23:17.465"}]}',
         },
       },
     },
@@ -69222,19 +69800,6 @@ export const getRestApi3WorkflowRuleConfigRoute = createRoute({
             required: false,
           },
         }),
-      draft: z
-        .stringbool()
-        .exactOptional()
-        .openapi({
-          param: {
-            description:
-              "**Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).",
-            in: 'query',
-            name: 'draft',
-            schema: { type: 'boolean' },
-            required: false,
-          },
-        }),
       expand: z
         .string()
         .exactOptional()
@@ -69283,7 +69848,7 @@ export const putRestApi3WorkflowRuleConfigRoute = createRoute({
   tags: ['Workflow transition rules'],
   summary: 'Update workflow transition rule configurations',
   description:
-    'Updates configuration of workflow transition rules. The following rule types are supported:\n\n *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)\n *  [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/)\n *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)\n\nOnly rules created by the calling [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) app can be updated.\n\nTo assist with app migration, this operation can be used to:\n\n *  Disable a rule.\n *  Add a `tag`. Use this to filter rules in the [Get workflow transition rule configurations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-transition-rules/#api-rest-api-3-workflow-rule-config-get).\n\nRules are enabled if the `disabled` parameter is not provided.\n\n**Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).\n\n**[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.',
+    'Updates configuration of workflow transition rules. The following rule types are supported:\n\n *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)\n *  [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/)\n *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)\n\nOnly rules created by the calling [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) app can be updated.\n\nTo assist with app migration, this operation can be used to:\n\n *  Disable a rule.\n *  Add a `tag`. Use this to filter rules in the [Get workflow transition rule configurations](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-transition-rules/#api-rest-api-3-workflow-rule-config-get).\n\nRules are enabled if the `disabled` parameter is not provided.\n\n**[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.',
   operationId: 'updateWorkflowTransitionRuleConfigurations',
   request: {
     body: {
@@ -69335,7 +69900,7 @@ export const putRestApi3WorkflowRuleConfigRoute = createRoute({
         'application/json': {
           schema: WorkflowTransitionRulesUpdateErrorsSchema,
           example:
-            '{"updateResults":[{"workflowId":{"name":"Workflow with one rule not updated","draft":false},"ruleUpdateErrors":{"example-rule-id":["The rule with this id does not exist: example-rule-id"]},"updateErrors":[]},{"workflowId":{"name":"Workflow with all rules successfully updated","draft":true},"ruleUpdateErrors":{},"updateErrors":[]},{"workflowId":{"name":"Non-existing workflow","draft":false},"ruleUpdateErrors":{},"updateErrors":["Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}"]}]}',
+            '{"updateResults":[{"workflowId":{"name":"Workflow with one rule not updated","draft":false},"ruleUpdateErrors":{"example-rule-id":["The rule with this id does not exist: example-rule-id"]},"updateErrors":[]},{"workflowId":{"name":"Workflow with all rules successfully updated","draft":false},"ruleUpdateErrors":{},"updateErrors":[]},{"workflowId":{"name":"Non-existing workflow","draft":false},"ruleUpdateErrors":{},"updateErrors":["Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}"]}]}',
         },
       },
     },
@@ -69360,7 +69925,7 @@ export const putRestApi3WorkflowRuleConfigDeleteRoute = createRoute({
   tags: ['Workflow transition rules'],
   summary: 'Delete workflow transition rule configurations',
   description:
-    'Deletes workflow transition rules from one or more workflows. These rule types are supported:\n\n *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)\n *  [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/)\n *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)\n\nOnly rules created by the calling Connect app can be deleted.\n\n**Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).\n\n**[Permissions](#permissions) required:** Only Connect apps can use this operation.',
+    'Deletes workflow transition rules from one or more workflows. These rule types are supported:\n\n *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)\n *  [conditions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-condition/)\n *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)\n\nOnly rules created by the calling Connect app can be deleted.\n\n**[Permissions](#permissions) required:** Only Connect apps can use this operation.',
   operationId: 'deleteWorkflowTransitionRuleConfigurations',
   request: {
     body: {
@@ -69391,7 +69956,7 @@ export const putRestApi3WorkflowRuleConfigDeleteRoute = createRoute({
         'application/json': {
           schema: WorkflowTransitionRulesUpdateErrorsSchema,
           example:
-            '{"updateResults":[{"workflowId":{"name":"Workflow with one rule not updated","draft":false},"ruleUpdateErrors":{"example-rule-id":["The rule with this id does not exist: example-rule-id"]},"updateErrors":[]},{"workflowId":{"name":"Workflow with all rules successfully updated","draft":true},"ruleUpdateErrors":{},"updateErrors":[]},{"workflowId":{"name":"Non-existing workflow","draft":false},"ruleUpdateErrors":{},"updateErrors":["Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}"]}]}',
+            '{"updateResults":[{"workflowId":{"name":"Workflow with one rule not updated","draft":false},"ruleUpdateErrors":{"example-rule-id":["The rule with this id does not exist: example-rule-id"]},"updateErrors":[]},{"workflowId":{"name":"Workflow with all rules successfully updated","draft":false},"ruleUpdateErrors":{},"updateErrors":[]},{"workflowId":{"name":"Non-existing workflow","draft":false},"ruleUpdateErrors":{},"updateErrors":["Workflow not found: WorkflowIdBean{name=Non-existing workflow, draft=false}"]}]}',
         },
       },
     },
@@ -70562,6 +71127,7 @@ export const postRestApi3WorkflowsUpdateRoute = createRoute({
             ],
             workflows: [
               {
+                changeSummary: 'Added a Done status and a transition to it.',
                 defaultStatusMappings: [
                   { newStatusReference: '10011', oldStatusReference: '10010' },
                 ],
@@ -70717,6 +71283,7 @@ export const postRestApi3WorkflowsUpdateValidationRoute = createRoute({
               ],
               workflows: [
                 {
+                  changeSummary: 'Added a Done status and a transition to it.',
                   defaultStatusMappings: [
                     { newStatusReference: '10011', oldStatusReference: '10010' },
                   ],

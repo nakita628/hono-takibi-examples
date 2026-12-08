@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteSshKeysIdRoute,
-  getSshKeysIdRoute,
   getSshKeysRoute,
   postSshKeysRoute,
+  getSshKeysIdRoute,
   putSshKeysIdRoute,
+  deleteSshKeysIdRoute,
 } from '../routes'
 
 export const getSshKeysRouteHandler: RouteHandler<typeof getSshKeysRoute> = async (c) => {

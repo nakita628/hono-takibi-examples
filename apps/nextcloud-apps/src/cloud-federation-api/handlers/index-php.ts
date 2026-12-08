@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { postIndexPhpOcmNotificationsRoute, postIndexPhpOcmSharesRoute } from '../routes'
+import type { postIndexPhpOcmSharesRoute, postIndexPhpOcmNotificationsRoute } from '../routes'
 
 export const postIndexPhpOcmSharesRouteHandler: RouteHandler<
   typeof postIndexPhpOcmSharesRoute

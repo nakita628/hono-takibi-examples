@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -92,7 +84,6 @@ export function injectAutomationEmailTemplates202609<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -100,7 +91,7 @@ export function injectAutomationEmailTemplates202609<
       ...getAutomationEmailTemplates202609QueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostAutomationEmailTemplates202609MutationKey() {
@@ -154,7 +145,6 @@ export function injectPostAutomationEmailTemplates202609<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -167,7 +157,7 @@ export function injectPostAutomationEmailTemplates202609<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAutomationEmailTemplates202609FoldersQueryKey(
@@ -258,7 +248,6 @@ export function injectAutomationEmailTemplates202609Folders<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -266,7 +255,7 @@ export function injectAutomationEmailTemplates202609Folders<
       ...getAutomationEmailTemplates202609FoldersQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAutomationEmailTemplates202609TemplateIdQueryKey(
@@ -363,7 +352,6 @@ export function injectAutomationEmailTemplates202609TemplateId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -374,7 +362,7 @@ export function injectAutomationEmailTemplates202609TemplateId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchAutomationEmailTemplates202609TemplateIdMutationKey() {
@@ -444,7 +432,6 @@ export function injectPatchAutomationEmailTemplates202609TemplateId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -457,5 +444,5 @@ export function injectPatchAutomationEmailTemplates202609TemplateId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

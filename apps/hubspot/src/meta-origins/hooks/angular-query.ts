@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -98,7 +90,6 @@ export function injectMetaNetworkOrigins202609IpRanges<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -106,7 +97,7 @@ export function injectMetaNetworkOrigins202609IpRanges<
       ...getMetaNetworkOrigins202609IpRangesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMetaNetworkOrigins202609IpRangesSimpleQueryKey(
@@ -203,7 +194,6 @@ export function injectMetaNetworkOrigins202609IpRangesSimple<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -214,7 +204,7 @@ export function injectMetaNetworkOrigins202609IpRangesSimple<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdQueryKey(
@@ -314,7 +304,6 @@ export function injectMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -325,7 +314,7 @@ export function injectMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdMutationKey() {
@@ -401,7 +390,6 @@ export function injectPostMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -415,7 +403,7 @@ export function injectPostMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAp
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdMutationKey() {
@@ -494,7 +482,6 @@ export function injectDeleteMetaNetworkOrigins202609IpRangesWebhookSubscriptions
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -508,7 +495,7 @@ export function injectDeleteMetaNetworkOrigins202609IpRangesWebhookSubscriptions
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTestMutationKey() {
@@ -587,7 +574,6 @@ export function injectPostMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAp
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -601,5 +587,5 @@ export function injectPostMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAp
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

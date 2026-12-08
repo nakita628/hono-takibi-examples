@@ -201,9 +201,15 @@
     "config": "e89ef816e5812c85ef0c36778cfdb61e48db16d8b179abd9cd8fab2830f6fa2a",
     "sources": {
       "https://raw.githubusercontent.com/Adyen/adyen-openapi/main/json/BalancePlatformReportNotification-v1.json": {
-        "etag": "W/\"669ddb1e8ddb93a5912414116b6acf53fe4b4485d567236f8ec59d4895d0d7fd\"",
-        "sha256": "9f2e72f66de053ac393a6f12ef1d2ec05c9666962510622b1be1a3ad8c5fb9d9"
+        "etag": "W/\"002be0714a930f6b1ae84c641feb3376e05647c4519d08ddc7f70c72c62acd7e\"",
+        "sha256": "1859e9efca58fd8e5b833f35f8966f89e5870320de523c6ea41706cbb3528bdd",
+        "canonical": "e66fbe9676dc1eef7bd26e9f361b54e36ba8fbb08ff102fcac035bc7eee85356"
       }
+    },
+    "failed": {
+      "hono-takibi": "0.35.25",
+      "date": "2026-12-08",
+      "error": "[00:20:51.263] ERROR (#1): TypeError: Cannot convert undefined or null to object"
     },
     "typecheck": {
       "errors": 0

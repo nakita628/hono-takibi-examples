@@ -2,7 +2,7 @@
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
-Provide federated file sharing across servers
+Enables federated file sharing across compatible servers
 
 License: agpl
 

@@ -21,7 +21,6 @@ Base URLs:
 
 |Scope|Scope Description|
 |---|---|
-|cpq.quotes.read||
 |cpq.quotes.write||
 |crm.objects.quotes.read||
 |crm.objects.quotes.write||
@@ -76,7 +75,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cpq.quotes.write ), oauth2 ( Scopes: crm.objects.quotes.read ), oauth2 ( Scopes: tax_rates.read ), oauth2 ( Scopes: crm.objects.quotes.write ), oauth2 ( Scopes: cpq.quotes.read )
+oauth2 ( Scopes: cpq.quotes.write ), oauth2 ( Scopes: crm.objects.quotes.read ), oauth2 ( Scopes: tax_rates.read ), oauth2 ( Scopes: crm.objects.quotes.write )
 </aside>
 
 ## Get a specific tax rate
@@ -124,7 +123,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cpq.quotes.write ), oauth2 ( Scopes: crm.objects.quotes.read ), oauth2 ( Scopes: tax_rates.read ), oauth2 ( Scopes: crm.objects.quotes.write ), oauth2 ( Scopes: cpq.quotes.read )
+oauth2 ( Scopes: cpq.quotes.write ), oauth2 ( Scopes: crm.objects.quotes.read ), oauth2 ( Scopes: tax_rates.read ), oauth2 ( Scopes: crm.objects.quotes.write )
 </aside>
 
 # Schemas

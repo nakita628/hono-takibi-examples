@@ -23,7 +23,6 @@ Base URLs:
 |---|---|
 |cms.source_code.read||
 |cms.source_code.write||
-|content||
 |marketplace_validation||
 
 <h1 id="cms-source-code-advanced">Advanced</h1>
@@ -83,7 +82,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content ), oauth2 ( Scopes: cms.source_code.write )
+oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.source_code.write )
 </aside>
 
 ## Get extraction status
@@ -131,7 +130,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content ), oauth2 ( Scopes: cms.source_code.write )
+oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.source_code.write )
 </aside>
 
 ## Create or update a file
@@ -189,7 +188,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.source_code.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.source_code.write ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Create a file
@@ -251,7 +250,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.source_code.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.source_code.write ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Validate the contents of a file
@@ -301,7 +300,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content ), oauth2 ( Scopes: cms.source_code.write )
+oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: cms.source_code.write )
 </aside>
 
 <h1 id="cms-source-code-basic">Basic</h1>
@@ -344,7 +343,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Delete a file
@@ -387,7 +386,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.source_code.write ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.source_code.write ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 ## Get the metadata for a file
@@ -437,7 +436,7 @@ null
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
-oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation ), oauth2 ( Scopes: content )
+oauth2 ( Scopes: cms.source_code.read ), oauth2 ( Scopes: marketplace_validation )
 </aside>
 
 # Schemas

@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
+    "generated": true,
+    "config": "371734d7d51bd671441472dc946bf95daad702d9e188f78c86e17441ea081a6f",
+    "sources": {
+      "https://raw.githubusercontent.com/dunglas/mercure/main/spec/openapi.yaml": {
+        "etag": "W/\"0c051e4e05463888d51e1afce09693d54dc0db97b0fac787a00351c10be99747\"",
+        "sha256": "867a8e573c08de7108a531a6573907ab7e56d1bcc00d713d3f99793ab0975433"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

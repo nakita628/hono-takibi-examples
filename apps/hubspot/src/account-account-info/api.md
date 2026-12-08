@@ -22,6 +22,7 @@ Base URLs:
 |Scope|Scope Description|
 |---|---|
 |account-info.security.read||
+|account.audit_logs.read||
 |oauth||
 
 <h1 id="account-account-info-basic">Basic</h1>

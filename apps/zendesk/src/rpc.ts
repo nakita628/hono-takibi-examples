@@ -440,6 +440,113 @@ export async function getApiV2BrandsBrandIdUserMigrationsMigrationId(
   )
 }
 
+export async function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsers(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.$get(args, options),
+  )
+}
+
+export async function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserId(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[':user_id'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrate(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[
+      ':user_id'
+    ].migrate.$get(args, options),
+  )
+}
+
+export async function postApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrate(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[
+      ':user_id'
+    ].migrate.$post(args, options),
+  )
+}
+
+export async function getApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistent(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.inconsistent.$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateMany(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.migrate_many.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewMany(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.preview_many.$post(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function postApiV2BrandsBrandIdUserMigrationsMigrationIdValidations(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].validations.$post(
+      args,
+      options,
+    ),
+  )
+}
+
 export async function getApiV2BrandsCheckHostMapping(
   args: InferRequestType<typeof client.api.v2.brands.check_host_mapping.$get>,
   options?: ClientRequestOptions,
@@ -1526,6 +1633,71 @@ export async function getApiV2DynamicContentItemsShowMany(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.api.v2.dynamic_content.items.show_many.$get(args, options))
+}
+
+export async function getApiV2EmailNotificationTemplates(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.email_notification_templates.$get(args, options))
+}
+
+export async function postApiV2EmailNotificationTemplates(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.email_notification_templates.$post(args, options))
+}
+
+export async function getApiV2EmailNotificationTemplatesEmailNotificationTemplateId(
+  args: InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.email_notification_templates[':email_notification_template_id'].$get(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function putApiV2EmailNotificationTemplatesEmailNotificationTemplateId(
+  args: InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.email_notification_templates[':email_notification_template_id'].$put(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function deleteApiV2EmailNotificationTemplatesEmailNotificationTemplateId(
+  args: InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.email_notification_templates[':email_notification_template_id'].$delete(
+      args,
+      options,
+    ),
+  )
+}
+
+export async function getApiV2EmailNotificationTemplatesShowMany(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.show_many.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.api.v2.email_notification_templates.show_many.$get(args, options),
+  )
 }
 
 export async function getApiV2EmailNotifications(
@@ -2806,8 +2978,11 @@ export async function getApiV2OrganizationsCount(
   return await parseResponse(client.api.v2.organizations.count.$get(args, options))
 }
 
-export async function postApiV2OrganizationsCreateMany(options?: ClientRequestOptions) {
-  return await parseResponse(client.api.v2.organizations.create_many.$post(undefined, options))
+export async function postApiV2OrganizationsCreateMany(
+  args: InferRequestType<typeof client.api.v2.organizations.create_many.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.organizations.create_many.$post(args, options))
 }
 
 export async function postApiV2OrganizationsCreateOrUpdate(
@@ -4407,6 +4582,20 @@ export async function putApiV2TicketsUpdateMany(
   return await parseResponse(client.api.v2.tickets.update_many.$put(args, options))
 }
 
+export async function getApiV2TimeZonesJson(
+  args: InferRequestType<(typeof client.api.v2)['time_zones.json']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2['time_zones.json'].$get(args, options))
+}
+
+export async function getApiV2TimeZonesTimeZoneJson(
+  args: InferRequestType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.time_zones[':time_zone.json'].$get(args, options))
+}
+
 export async function getApiV2TriggerCategories(
   args: InferRequestType<typeof client.api.v2.trigger_categories.$get>,
   options?: ClientRequestOptions,
@@ -4724,6 +4913,13 @@ export async function getApiV2UsersUserIdBrandAgentsBrandAgentId(
   )
 }
 
+export async function postApiV2UsersUserIdClone(
+  args: InferRequestType<(typeof client.api.v2.users)[':user_id']['clone']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.users[':user_id'].clone.$post(args, options))
+}
+
 export async function getApiV2UsersUserIdComplianceDeletionStatuses(
   args: InferRequestType<
     (typeof client.api.v2.users)[':user_id']['compliance_deletion_statuses']['$get']
@@ -4900,6 +5096,13 @@ export async function putApiV2UsersUserIdMerge(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.api.v2.users[':user_id'].merge.$put(args, options))
+}
+
+export async function postApiV2UsersUserIdMoveReferences(
+  args: InferRequestType<(typeof client.api.v2.users)[':user_id']['move_references']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.users[':user_id'].move_references.$post(args, options))
 }
 
 export async function getApiV2UsersUserIdOrganizationMemberships(
@@ -5330,8 +5533,11 @@ export async function getApiV2Views(
   return await parseResponse(client.api.v2.views.$get(args, options))
 }
 
-export async function postApiV2Views(options?: ClientRequestOptions) {
-  return await parseResponse(client.api.v2.views.$post(undefined, options))
+export async function postApiV2Views(
+  args: InferRequestType<typeof client.api.v2.views.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.views.$post(args, options))
 }
 
 export async function getApiV2ViewsViewId(
@@ -5423,8 +5629,11 @@ export async function postApiV2ViewsPreview(
   return await parseResponse(client.api.v2.views.preview.$post(args, options))
 }
 
-export async function postApiV2ViewsPreviewCount(options?: ClientRequestOptions) {
-  return await parseResponse(client.api.v2.views.preview.count.$post(undefined, options))
+export async function postApiV2ViewsPreviewCount(
+  args: InferRequestType<typeof client.api.v2.views.preview.count.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.v2.views.preview.count.$post(args, options))
 }
 
 export async function getApiV2ViewsSearch(

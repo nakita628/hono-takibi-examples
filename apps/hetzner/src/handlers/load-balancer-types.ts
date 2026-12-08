@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getLoadBalancerTypesIdRoute, getLoadBalancerTypesRoute } from '../routes'
+import type { getLoadBalancerTypesRoute, getLoadBalancerTypesIdRoute } from '../routes'
 
 export const getLoadBalancerTypesRouteHandler: RouteHandler<
   typeof getLoadBalancerTypesRoute

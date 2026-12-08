@@ -1,13 +1,14 @@
 {
   "configs/account-account-info.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "c222f8915702dbf918a87e533ea34bdc9b5171d8fa5c7609ef60278ba705dcc9",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Account/Account%20Info/Rollouts/318954/2026-09/accountInfo.json": {
-        "etag": "W/\"9a624a47f62ea6445520b02812890e420ddbca777e73c31ddd1297285cfd8f1e\"",
-        "sha256": "daf3614b0ae7cec4b88a3b8a74c3e709a541c02c09e7f5cffa94472b69d266d2"
+        "etag": "W/\"fc3073735283620099e2815bd942be9d602d14de39ed840dc700d0c6cc8f6223\"",
+        "sha256": "dd5e38c6a22b4f1d04c3ac6fb7874a2031234c927923ea793e792dd65f46e97b",
+        "canonical": "87e8fe433f391cb99efb3d69589380818d42417318bc137a1d3015d7c008f4ba"
       }
     },
     "typecheck": {
@@ -62,14 +63,15 @@
     }
   },
   "configs/automation-email-templates.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "bff6c660b442fdf85678692255bce4ea56dc0408dd16c7c06ed4a511ebc5c344",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Automation/Email%20Templates/Rollouts/321889/2026-09/emailTemplates.json": {
-        "etag": "W/\"2116bc7bc0eea6a9d2da75dc2a8b2d5bec60666b237e1d5933c0ea72926e1128\"",
-        "sha256": "baa3aa33a32e71b9dcaad3cfe85cd58e7a680445656963d2b6f72f84296a0593"
+        "etag": "W/\"7c2763a942771b7af76e2cef2ef5b6812ba182f0c45e6e5f85198670383bc01c\"",
+        "sha256": "66edf4292ab1a9671669fd74934e76f8d6cb96caa16aad84e0486971c74915cb",
+        "canonical": "1307aed2429abe9470e87329439c0723bb9c161437e3841bd0d073215d85fafd"
       }
     },
     "typecheck": {
@@ -137,14 +139,15 @@
     }
   },
   "configs/cms-cms-content-audit.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "304b51be9f3d130c5c57846cf02cb0eda985a398500bf7414bd03d54d116ebf4",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CMS/Cms%20Content%20Audit/Rollouts/144888/2026-09/cmsContentAudit.json": {
-        "etag": "W/\"0b169540d3885c10b4b1b0190d2e6093ea4314d054d054f42b94921ffd9fd6c6\"",
-        "sha256": "8f47ddb9b03565b2670381041c36182b42ad77f1a6b1b5a4a86b3d0532ea2283"
+        "etag": "W/\"9cb925e57f6d0a952015a894959b26ce940eecde9665244d84a9a37bb051c445\"",
+        "sha256": "b2ae07cdeaef9fb2c38cf38239bd58a8cc67d389d3ec338677ae45ca98dc5f6a",
+        "canonical": "ba6431064d7b86fab45e3035cddf38017c95053f754f3dd5344311901c898d0f"
       }
     },
     "typecheck": {
@@ -245,14 +248,15 @@
     }
   },
   "configs/cms-source-code.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "b4df3109270ed9a3bb6c05b0bceda955c90ce637e9f4b17804b01c4ecad68d26",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CMS/Source%20Code/Rollouts/140886/2026-09/sourceCode.json": {
-        "etag": "W/\"c521e7ac99cefea1b9a11a12e0cfb4f8727bb68400a4429d008781a1d444df87\"",
-        "sha256": "66faf709910fcb87248b0f24d760761f96e70140c4bcac0c6646826d28a0ae31"
+        "etag": "W/\"6f716fd1811fd85366e8450711eb0811a319663c55c3ccb965eb66611d9044a4\"",
+        "sha256": "65d62c32636715da7f8d1f602b8ae473a815d0801175d8023bcebae631c36715",
+        "canonical": "0231a9ec6be09a4af07978e960936a8ecbacc19840dfbbd7ae9e2977a28f4b08"
       }
     },
     "typecheck": {
@@ -321,14 +325,15 @@
     }
   },
   "configs/commerce-paymentsaccounts.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "1baf2888ece63aa69e0d6e704b7c362df38fea65276ffd17260dfd3675cfe690",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Commerce/Paymentsaccounts/Rollouts/320893/2026-09/paymentsaccounts.json": {
-        "etag": "W/\"f1de5cee6572b84e7d3e14374ce98dd32a3f4cb4c2c243a555794282c51513c6\"",
-        "sha256": "9d58d20dba63fa80e908d361508da70722bc6e3f3ff3a563c05df33d0ee04636"
+        "etag": "W/\"1fda53985f95f8fbe640da32564ad6363c93b60661351f929c100e1ca118e7a8\"",
+        "sha256": "dff542957bfb2714ea51ce95c61afcc0a8ef324e2b3fa43b74c0751ecd72a60d",
+        "canonical": "8b4dcae6570f783f2d2da24cbe592b18392f4c40a8c82ad790ba4796ea75eb3b"
       }
     },
     "typecheck": {
@@ -652,14 +657,15 @@
     }
   },
   "configs/crm-deal-splits.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "3bdbcdcf15e206af66f38ea3d4c8febad5f27e78a1cd8c4a410f1be833517eb1",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Deal%20Splits/Rollouts/157885/2026-09/dealSplits.json": {
-        "etag": "W/\"3e4b9d8e770c8f148a877a084c2b142317936506d221b5b82200575237ec49ac\"",
-        "sha256": "a6e4367d4367658bad8f7de20de375db5653666b5e072e4229fd5dfbcb0ee3b9"
+        "etag": "W/\"4e60bfe73a8abaf94f6bdc29d48652e191d5f2fc2869f7f6f7e9db0cb32ba831\"",
+        "sha256": "7d1c8b7f3d412bac5dbed6aa097644b90a568c6f74854024b2072d3a22a5909d",
+        "canonical": "1e20f07c5d38d747e904e4c0e330b905e443845cc78afae426160c26727d7d33"
       }
     },
     "typecheck": {
@@ -1372,14 +1378,15 @@
     }
   },
   "configs/crm-video-conferencing-extension.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "787d1481f3298d7b1d1cf52a39c33ae4e4acbfdbd0af811ac23a9f8f95c7900f",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/CRM/Video%20Conferencing%20Extension/Rollouts/148903/2026-09/videoConferencingExtension.json": {
-        "etag": "W/\"0dc083a73f741fff57c7de8cd1dfc6161e55a5b9f678d9cd0e04de66574d409a\"",
-        "sha256": "f296880fc2e95c89893230093783e1b9ce67d13f20906f33783f6eb09e92f855"
+        "etag": "W/\"87c4afaf6530d97a7710010700898c9acba602bbfa034e3418ef90f286c492c6\"",
+        "sha256": "e95a5749bac2c0c805044ebc7160f874711aa139dd1402a833a17cba2e28fc72",
+        "canonical": "35fc579dfa65389407167cd4658348b2453abdd1dc9bb8366174d5c052143e36"
       }
     },
     "typecheck": {
@@ -1537,14 +1544,15 @@
     }
   },
   "configs/meta-origins.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "9ca4adc7a879600d5ea19efd5fc969fcf03e6af4d6600827c96648d59bd6780f",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Meta/Origins/Rollouts/302900/2026-09/origins.json": {
-        "etag": "W/\"217504086c7a7d4b255ce83a567426f683630bae14f7c38c55588ea02e49655f\"",
-        "sha256": "bf7f0f793cba22a857d6aa3ca03285a79b0b150b9ab39718f553a240ab3f84c3"
+        "etag": "W/\"f82f7f7b9090d096a200c7a34ad9671157f7632742084eefaf318cbb3133ed80\"",
+        "sha256": "c6f6a8e879b5468d9a93814f9a5a080df3a2e0fc2ac2d889a20d828c6a846c9e",
+        "canonical": "70c9dc9d45489ba4105fe1b131d2b42017244bc2eca5bd85b1a4e1b809937877"
       }
     },
     "typecheck": {
@@ -1582,14 +1590,15 @@
     }
   },
   "configs/settings-tax-rates.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.25",
+    "date": "2026-12-08",
     "generated": true,
     "config": "c6f920b7f9588fee3cb410099b3e60ab26787978212c527bc6c38022a5b4d7cd",
     "sources": {
       "https://raw.githubusercontent.com/HubSpot/HubSpot-public-api-spec-collection/main/PublicApiSpecs/Settings/Tax%20Rates/Rollouts/207908/2026-09/taxRates.json": {
-        "etag": "W/\"ab13de1dccfd3c1ef0b3d363a74ead3c990c3ea9139bb64b76def19c4cbbdbeb\"",
-        "sha256": "f0b6d4e1cbb88b1328f6444fa3c93a93f578186751a9b7f5e51de582d6d45353"
+        "etag": "W/\"b1ff8fe1482180d9ff3d77b69152d2796101dd6dd11557e745e8a89e04c39b19\"",
+        "sha256": "34ad7c9e19923cd14534c06f29929f50a638982342f9858d2926e6aa084fc77d",
+        "canonical": "e4934a12e71d663bb16c24032059e43f6b3c41232dc7c8fc985177ed7b82d203"
       }
     },
     "typecheck": {

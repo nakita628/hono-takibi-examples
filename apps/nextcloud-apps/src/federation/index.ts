@@ -1,21 +1,21 @@
 import { OpenAPIHono } from '@hono/zod-openapi'
 import {
-  deleteOcsV2PhpAppsFederationTrustedServersIdRoute,
   getOcsV2PhpAppsFederationApiV1SharedSecretRoute,
-  getOcsV2PhpAppsFederationTrustedServersRoute,
-  getOcsV2PhpCloudSharedSecretRoute,
   postOcsV2PhpAppsFederationApiV1RequestSharedSecretRoute,
-  postOcsV2PhpAppsFederationTrustedServersRoute,
+  getOcsV2PhpCloudSharedSecretRoute,
   postOcsV2PhpCloudSharedSecretRoute,
+  postOcsV2PhpAppsFederationTrustedServersRoute,
+  getOcsV2PhpAppsFederationTrustedServersRoute,
+  deleteOcsV2PhpAppsFederationTrustedServersIdRoute,
 } from './routes'
 import {
-  deleteOcsV2PhpAppsFederationTrustedServersIdRouteHandler,
   getOcsV2PhpAppsFederationApiV1SharedSecretRouteHandler,
-  getOcsV2PhpAppsFederationTrustedServersRouteHandler,
-  getOcsV2PhpCloudSharedSecretRouteHandler,
   postOcsV2PhpAppsFederationApiV1RequestSharedSecretRouteHandler,
-  postOcsV2PhpAppsFederationTrustedServersRouteHandler,
+  getOcsV2PhpCloudSharedSecretRouteHandler,
   postOcsV2PhpCloudSharedSecretRouteHandler,
+  postOcsV2PhpAppsFederationTrustedServersRouteHandler,
+  getOcsV2PhpAppsFederationTrustedServersRouteHandler,
+  deleteOcsV2PhpAppsFederationTrustedServersIdRouteHandler,
 } from './handlers'
 
 const app = new OpenAPIHono()

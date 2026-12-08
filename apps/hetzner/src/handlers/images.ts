@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteImagesIdRoute,
-  getImagesActionsIdRoute,
-  getImagesActionsRoute,
-  getImagesIdActionsActionIdRoute,
-  getImagesIdActionsRoute,
-  getImagesIdRoute,
   getImagesRoute,
-  postImagesIdActionsChangeProtectionRoute,
+  getImagesActionsRoute,
+  getImagesActionsIdRoute,
+  getImagesIdRoute,
   putImagesIdRoute,
+  deleteImagesIdRoute,
+  getImagesIdActionsRoute,
+  postImagesIdActionsChangeProtectionRoute,
+  getImagesIdActionsActionIdRoute,
 } from '../routes'
 
 export const getImagesRouteHandler: RouteHandler<typeof getImagesRoute> = async (c) => {

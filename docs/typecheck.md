@@ -6,7 +6,7 @@ the repository's (`strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAcc
 no CI: `scripts/typecheck.sh` records each result in the app's `generated.json`, and `scripts/typecheck.mjs write`
 writes this file from them.
 
-Generated with hono-takibi 0.35.25 (21), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12), 0.35.6 (16), 0.33.7 (1943); each app's `generated.json` has the version of each document. 2050 documents: 2016 with no errors, 30 with errors, 4 not checked.
+Generated with hono-takibi 0.35.25 (43), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12), 0.35.6 (16), 0.33.7 (1924); each app's `generated.json` has the version of each document. 2053 documents: 2018 with no errors, 31 with errors, 4 not checked.
 
 ## Errors
 
@@ -39,6 +39,7 @@ Generated with hono-takibi 0.35.25 (21), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12
 | [apis-guru-misc](../apps/apis-guru-misc) · wealthreader | 1 | `hooks/*` | TS2589 ×1 | deep types (TS2589) |
 | [datadog](../apps/datadog) | 1 | `client.ts` | TS2589 ×1 | deep types (TS2589) |
 | [exa](../apps/exa) | 1 | `index.ts` | TS2589 ×1 | deep types (TS2589) |
+| [fire-business](../apps/fire-business) | 1 | `hooks/*` | TS2589 ×1 | deep types (TS2589) |
 | [kserve-open-inference](../apps/kserve-open-inference) | 1 | `client.ts` | TS2589 ×1 | spec: `tensor_data` is a recursive array, so the client type is TS2589 |
 | [supabase](../apps/supabase) | 1 | `client.ts` | TS2589 ×1 | deep types (TS2589) |
 | [trello](../apps/trello) | 1 | `routes.ts` | TS2769 ×1 | spec: the `attachments` query parameter is `type: string` with a boolean branch in `oneOf` and `default: false`, which the string type rules out |
@@ -101,6 +102,7 @@ Generated with hono-takibi 0.35.25 (21), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12
 - [cloud-hypervisor](../apps/cloud-hypervisor)
 - [cohere](../apps/cohere)
 - [coinbase-cdp](../apps/coinbase-cdp)
+- [color-name-api](../apps/color-name-api)
 - [comfyui](../apps/comfyui)
 - [confluence](../apps/confluence)
 - [congress-gov](../apps/congress-gov)
@@ -203,6 +205,7 @@ Generated with hono-takibi 0.35.25 (21), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12
 - [meilisearch](../apps/meilisearch)
 - [memos](../apps/memos)
 - [meraki](../apps/meraki)
+- [mercure](../apps/mercure)
 - [mermade-openapi3-examples](../apps/mermade-openapi3-examples): 3-0-cyclical, 3-0-deprecated, 3-0-extensionseverywhere, 3-0-externalpathitemref, 3-0-fuzz1-50aea792-0425-474d-938b-fc8a7387739a, 3-0-fuzz1-f8c97f2c-efa9-4a93-bd39-e7008df12b47, 3-0-gluecon-example1-from-different-parameters-md, 3-0-gluecon-example1-from-fixed-file-md, 3-0-gluecon-example1-from-fixed-multipart-md, 3-0-gluecon-example1-from-improved-examples-md, 3-0-gluecon-example1-from-improved-pathdescriptions-md, 3-0-gluecon-example1-from-improved-securityschemes-md, 3-0-gluecon-example1-from-improved-serverseverywhere-md, 3-0-gluecon-example1-from-new-callbacks-md, 3-0-gluecon-example1-from-new-links-md, 3-0-gluecon-example2-from-different-parameters-md, 3-0-gluecon-example2-from-different-requestbody-md, 3-0-gluecon-example2-from-different-servers-md, 3-0-gluecon-example2-from-fixed-multipart-md, 3-0-gluecon-example2-from-improved-securityschemes-md, 3-0-gluecon-example2-from-new-callbacks-md, 3-0-gluecon-example2-from-new-links-md, 3-0-gluecon-example3-from-different-parameters-md, 3-0-gluecon-example3-from-different-servers-md, 3-0-gluecon-example4-from-different-parameters-md, 3-0-gluecon-example5-from-different-parameters-md, 3-0-hello, 3-0-minimal, 3-0-nonbearerhttpsec, 3-0-oai-api-with-examples, 3-0-oai-callback-example, 3-0-oai-link-example, 3-0-oai-petstore, 3-0-oai-petstore-expanded, 3-0-oai-uber, 3-0-oai-uspto, 3-0-openapi, 3-0-swagger2openapi-openapi, 3-1-mega, 3-1-minimal-hooks, 3-1-minimal-paths, 3-1-path-no-response, 3-1-path-var-empty-pathitem, 3-1-schema
 - [microsoft-ccf](../apps/microsoft-ccf): app, gov, node
 - [microsoft-mcp-gateway](../apps/microsoft-mcp-gateway)

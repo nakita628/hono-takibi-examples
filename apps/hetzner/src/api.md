@@ -9176,7 +9176,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » *oneOf*|object|false|none|none|
@@ -9194,7 +9194,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » http|object|true|none|Configuration option for protocol http.|
@@ -9217,7 +9217,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » http|object|true|none|Configuration option for protocol https.|
@@ -9554,7 +9554,7 @@ Creates a Load Balancer.
 |» » » » domain|body|string \| null|true|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|body|string|true|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|body|string|false|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|body|[string]|false|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|body|[string]|false|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|body|boolean|false|Use HTTPS for health check.|
 |» » protocol|body|string|true|none|
 |» » *oneOf*|body|object|false|none|
@@ -9572,7 +9572,7 @@ Creates a Load Balancer.
 |» » » » domain|body|string \| null|true|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|body|string|true|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|body|string|false|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|body|[string]|false|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|body|[string]|false|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|body|boolean|false|Use HTTPS for health check.|
 |» » protocol|body|string|true|none|
 |» » http|body|object|true|Configuration option for protocol http.|
@@ -9595,7 +9595,7 @@ Creates a Load Balancer.
 |» » » » domain|body|string \| null|true|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|body|string|true|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|body|string|false|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|body|[string]|false|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|body|[string]|false|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|body|boolean|false|Use HTTPS for health check.|
 |» » protocol|body|string|true|none|
 |» » http|body|object|true|Configuration option for protocol https.|
@@ -9931,7 +9931,7 @@ Status Code **201**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » *oneOf*|object|false|none|none|
@@ -9949,7 +9949,7 @@ Status Code **201**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » http|object|true|none|Configuration option for protocol http.|
@@ -9972,7 +9972,7 @@ Status Code **201**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » http|object|true|none|Configuration option for protocol https.|
@@ -10396,7 +10396,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » *oneOf*|object|false|none|none|
@@ -10414,7 +10414,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » http|object|true|none|Configuration option for protocol http.|
@@ -10437,7 +10437,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » http|object|true|none|Configuration option for protocol https.|
@@ -10898,7 +10898,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » *oneOf*|object|false|none|none|
@@ -10916,7 +10916,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » http|object|true|none|Configuration option for protocol http.|
@@ -10939,7 +10939,7 @@ Status Code **200**
 |» » » » domain|string \| null|true|none|Host header to send in the HTTP request. May not contain spaces, percent or backslash symbols. Can be null, in that case no host header is sent.|
 |» » » » path|string|true|none|HTTP path to use for health checks. May not contain literal spaces, use percent-encoding instead.|
 |» » » » response|string|false|none|String that must be contained in HTTP response in order to pass the health check.|
-|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.|
+|» » » » status_codes|[string]|false|none|List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.|
 |» » » » tls|boolean|false|none|Use HTTPS for health check.|
 |» » protocol|string|true|none|none|
 |» » http|object|true|none|Configuration option for protocol https.|

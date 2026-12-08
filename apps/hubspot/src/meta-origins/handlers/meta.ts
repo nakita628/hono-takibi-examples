@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdRoute,
   getMetaNetworkOrigins202609IpRangesRoute,
   getMetaNetworkOrigins202609IpRangesSimpleRoute,
   getMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdRoute,
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdRoute,
+  deleteMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdRoute,
   postMetaNetworkOrigins202609IpRangesWebhookSubscriptionsAppIdSubscriptionIdTestRoute,
 } from '../routes'
 

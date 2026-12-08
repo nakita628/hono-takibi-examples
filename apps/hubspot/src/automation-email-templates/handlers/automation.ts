@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getAutomationEmailTemplates202609FoldersRoute,
   getAutomationEmailTemplates202609Route,
+  postAutomationEmailTemplates202609Route,
+  getAutomationEmailTemplates202609FoldersRoute,
   getAutomationEmailTemplates202609TemplateIdRoute,
   patchAutomationEmailTemplates202609TemplateIdRoute,
-  postAutomationEmailTemplates202609Route,
 } from '../routes'
 
 export const getAutomationEmailTemplates202609RouteHandler: RouteHandler<

@@ -1,11 +1,5 @@
-import { injectMutation, mutationOptions } from '@tanstack/angular-query-experimental'
-import type {
-  CreateMutationOptions,
-  DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectMutation, mutationOptions } from '@tanstack/angular-query'
+import type { CreateMutationOptions, DefaultError } from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -85,7 +79,6 @@ export function injectPostIndexPhpAppsFederatedfilesharingCreateFederatedShare<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -99,7 +92,7 @@ export function injectPostIndexPhpAppsFederatedfilesharingCreateFederatedShare<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharesMutationKey() {
@@ -150,7 +143,6 @@ export function injectPostOcsV2PhpCloudShares<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -162,7 +154,7 @@ export function injectPostOcsV2PhpCloudShares<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharesIdReshareMutationKey() {
@@ -226,7 +218,6 @@ export function injectPostOcsV2PhpCloudSharesIdReshare<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -239,7 +230,7 @@ export function injectPostOcsV2PhpCloudSharesIdReshare<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharesIdPermissionsMutationKey() {
@@ -309,7 +300,6 @@ export function injectPostOcsV2PhpCloudSharesIdPermissions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -322,7 +312,7 @@ export function injectPostOcsV2PhpCloudSharesIdPermissions<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharesIdAcceptMutationKey() {
@@ -386,7 +376,6 @@ export function injectPostOcsV2PhpCloudSharesIdAccept<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -399,7 +388,7 @@ export function injectPostOcsV2PhpCloudSharesIdAccept<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharesIdDeclineMutationKey() {
@@ -463,7 +452,6 @@ export function injectPostOcsV2PhpCloudSharesIdDecline<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -476,7 +464,7 @@ export function injectPostOcsV2PhpCloudSharesIdDecline<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharesIdUnshareMutationKey() {
@@ -540,7 +528,6 @@ export function injectPostOcsV2PhpCloudSharesIdUnshare<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -553,7 +540,7 @@ export function injectPostOcsV2PhpCloudSharesIdUnshare<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharesIdRevokeMutationKey() {
@@ -617,7 +604,6 @@ export function injectPostOcsV2PhpCloudSharesIdRevoke<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -630,7 +616,7 @@ export function injectPostOcsV2PhpCloudSharesIdRevoke<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOcsV2PhpCloudSharesIdMoveMutationKey() {
@@ -690,7 +676,6 @@ export function injectPostOcsV2PhpCloudSharesIdMove<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -703,5 +688,5 @@ export function injectPostOcsV2PhpCloudSharesIdMove<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

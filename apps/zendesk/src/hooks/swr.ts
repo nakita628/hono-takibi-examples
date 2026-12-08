@@ -3699,6 +3699,764 @@ export function useImmutableGetApiV2BrandsBrandIdUserMigrationsMigrationId<TErro
   }
 }
 
+export function getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersKey(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+  >,
+) {
+  return ['api', '/api/v2/brands/:brand_id/user_migrations/:migration_id/users', args] as const
+}
+
+export function useGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsers<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsers<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users.$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdKey(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/:user_id',
+    args,
+  ] as const
+}
+
+export function useGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[':user_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[':user_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateKey(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/:user_id/migrate',
+    args,
+  ] as const
+}
+
+export function useGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrate<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[
+            ':user_id'
+          ].migrate.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrate<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[
+            ':user_id'
+          ].migrate.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateKey() {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/:user_id/migrate',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrate<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersUserIdMigrateKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users'][':user_id']['migrate']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].users[
+            ':user_id'
+          ].migrate.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentKey(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/inconsistent',
+    args,
+  ] as const
+}
+
+export function useGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistent<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[
+            ':migration_id'
+          ].users.inconsistent.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistent<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2BrandsBrandIdUserMigrationsMigrationIdUsersInconsistentKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['inconsistent']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[
+            ':migration_id'
+          ].users.inconsistent.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateManyKey() {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/migrate_many',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateMany<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersMigrateManyKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['migrate_many']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[
+            ':migration_id'
+          ].users.migrate_many.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewManyKey() {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/users/preview_many',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewMany<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getPostApiV2BrandsBrandIdUserMigrationsMigrationIdUsersPreviewManyKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['users']['preview_many']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[
+            ':migration_id'
+          ].users.preview_many.$post(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostApiV2BrandsBrandIdUserMigrationsMigrationIdValidationsKey() {
+  return [
+    'api',
+    '/api/v2/brands/:brand_id/user_migrations/:migration_id/validations',
+    'POST',
+  ] as const
+}
+
+export function usePostApiV2BrandsBrandIdUserMigrationsMigrationIdValidations<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV2BrandsBrandIdUserMigrationsMigrationIdValidationsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.brands)[':brand_id']['user_migrations'][':migration_id']['validations']['$post']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.brands[':brand_id'].user_migrations[':migration_id'].validations.$post(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetApiV2BrandsCheckHostMappingKey(
   args: InferRequestType<typeof client.api.v2.brands.check_host_mapping.$get>,
 ) {
@@ -11999,6 +12757,485 @@ export function useImmutableGetApiV2DynamicContentItemsShowMany<TError = unknown
       swrKey,
       async () =>
         parseResponse(client.api.v2.dynamic_content.items.show_many.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV2EmailNotificationTemplatesKey(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.$get>,
+) {
+  return ['api', '/api/v2/email_notification_templates', args] as const
+}
+
+export function useGetApiV2EmailNotificationTemplates<TError = unknown>(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2EmailNotificationTemplatesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2.email_notification_templates.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2EmailNotificationTemplates<TError = unknown>(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2EmailNotificationTemplatesKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2.email_notification_templates.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiV2EmailNotificationTemplatesKey() {
+  return ['api', '/api/v2/email_notification_templates', 'POST'] as const
+}
+
+export function usePostApiV2EmailNotificationTemplates<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.api.v2.email_notification_templates.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.api.v2.email_notification_templates.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV2EmailNotificationTemplatesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.api.v2.email_notification_templates.$post> },
+      ) => parseResponse(client.api.v2.email_notification_templates.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV2EmailNotificationTemplatesEmailNotificationTemplateIdKey(
+  args: InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+  >,
+) {
+  return [
+    'api',
+    '/api/v2/email_notification_templates/:email_notification_template_id',
+    args,
+  ] as const
+}
+
+export function useGetApiV2EmailNotificationTemplatesEmailNotificationTemplateId<TError = unknown>(
+  args: InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2EmailNotificationTemplatesEmailNotificationTemplateIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.email_notification_templates[':email_notification_template_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2EmailNotificationTemplatesEmailNotificationTemplateId<
+  TError = unknown,
+>(
+  args: InferRequestType<
+    (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+  >,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2EmailNotificationTemplatesEmailNotificationTemplateIdKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$get']
+              >
+            >
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.email_notification_templates[':email_notification_template_id'].$get(
+            args,
+            clientOptions,
+          ),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutApiV2EmailNotificationTemplatesEmailNotificationTemplateIdKey() {
+  return [
+    'api',
+    '/api/v2/email_notification_templates/:email_notification_template_id',
+    'PUT',
+  ] as const
+}
+
+export function usePutApiV2EmailNotificationTemplatesEmailNotificationTemplateId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutApiV2EmailNotificationTemplatesEmailNotificationTemplateIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.email_notification_templates[':email_notification_template_id'].$put(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteApiV2EmailNotificationTemplatesEmailNotificationTemplateIdKey() {
+  return [
+    'api',
+    '/api/v2/email_notification_templates/:email_notification_template_id',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteApiV2EmailNotificationTemplatesEmailNotificationTemplateId<
+  TError = unknown,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<
+              ReturnType<
+                (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+              >
+            >
+          >
+        >
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<
+      (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+    >
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey =
+    customKey ?? getDeleteApiV2EmailNotificationTemplatesEmailNotificationTemplateIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.email_notification_templates)[':email_notification_template_id']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.api.v2.email_notification_templates[':email_notification_template_id'].$delete(
+            arg,
+            clientOptions,
+          ),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiV2EmailNotificationTemplatesShowManyKey(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.show_many.$get>,
+) {
+  return ['api', '/api/v2/email_notification_templates/show_many', args] as const
+}
+
+export function useGetApiV2EmailNotificationTemplatesShowMany<TError = unknown>(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.show_many.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.email_notification_templates.show_many.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2EmailNotificationTemplatesShowManyKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.email_notification_templates.show_many.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.email_notification_templates.show_many.$get(args, clientOptions),
+        ),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2EmailNotificationTemplatesShowMany<TError = unknown>(
+  args: InferRequestType<typeof client.api.v2.email_notification_templates.show_many.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.email_notification_templates.show_many.$get>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2EmailNotificationTemplatesShowManyKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<typeof client.api.v2.email_notification_templates.show_many.$get>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(
+          client.api.v2.email_notification_templates.show_many.$get(args, clientOptions),
+        ),
       restSwrOptions,
     ),
   }
@@ -24066,7 +25303,7 @@ export function usePostApiV2OrganizationsCreateMany<TError = unknown>(options?: 
     >,
     TError,
     Key,
-    undefined
+    InferRequestType<typeof client.api.v2.organizations.create_many.$post>
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
@@ -24077,8 +25314,10 @@ export function usePostApiV2OrganizationsCreateMany<TError = unknown>(options?: 
     swrKey,
     ...useSWRMutation(
       swrKey,
-      async () =>
-        parseResponse(client.api.v2.organizations.create_many.$post(undefined, clientOptions)),
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.api.v2.organizations.create_many.$post> },
+      ) => parseResponse(client.api.v2.organizations.create_many.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
@@ -37796,6 +39035,192 @@ export function usePutApiV2TicketsUpdateMany<TError = unknown>(options?: {
   }
 }
 
+export function getGetApiV2TimeZonesJsonKey(
+  args: InferRequestType<(typeof client.api.v2)['time_zones.json']['$get']>,
+) {
+  return ['api', '/api/v2/time_zones.json', args] as const
+}
+
+export function useGetApiV2TimeZonesJson<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2)['time_zones.json']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2)['time_zones.json']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2TimeZonesJsonKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2)['time_zones.json']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.api.v2['time_zones.json'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2TimeZonesJson<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2)['time_zones.json']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2)['time_zones.json']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2TimeZonesJsonKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2)['time_zones.json']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.api.v2['time_zones.json'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiV2TimeZonesTimeZoneJsonKey(
+  args: InferRequestType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>,
+) {
+  return ['api', '/api/v2/time_zones/:time_zone.json', args] as const
+}
+
+export function useGetApiV2TimeZonesTimeZoneJson<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2TimeZonesTimeZoneJsonKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2.time_zones[':time_zone.json'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV2TimeZonesTimeZoneJson<TError = unknown>(
+  args: InferRequestType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV2TimeZonesTimeZoneJsonKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.v2.time_zones)[':time_zone.json']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.v2.time_zones[':time_zone.json'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetApiV2TriggerCategoriesKey(
   args: InferRequestType<typeof client.api.v2.trigger_categories.$get>,
 ) {
@@ -40349,6 +41774,43 @@ export function useImmutableGetApiV2UsersUserIdBrandAgentsBrandAgentId<TError = 
   }
 }
 
+export function getPostApiV2UsersUserIdCloneKey() {
+  return ['api', '/api/v2/users/:user_id/clone', 'POST'] as const
+}
+
+export function usePostApiV2UsersUserIdClone<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2.users)[':user_id']['clone']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.api.v2.users)[':user_id']['clone']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV2UsersUserIdCloneKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: { arg: InferRequestType<(typeof client.api.v2.users)[':user_id']['clone']['$post']> },
+      ) => parseResponse(client.api.v2.users[':user_id'].clone.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetApiV2UsersUserIdComplianceDeletionStatusesKey(
   args: InferRequestType<
     (typeof client.api.v2.users)[':user_id']['compliance_deletion_statuses']['$get']
@@ -41700,6 +43162,47 @@ export function usePutApiV2UsersUserIdMerge<TError = unknown>(options?: {
           arg,
         }: { arg: InferRequestType<(typeof client.api.v2.users)[':user_id']['merge']['$put']> },
       ) => parseResponse(client.api.v2.users[':user_id'].merge.$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostApiV2UsersUserIdMoveReferencesKey() {
+  return ['api', '/api/v2/users/:user_id/move_references', 'POST'] as const
+}
+
+export function usePostApiV2UsersUserIdMoveReferences<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.v2.users)[':user_id']['move_references']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.api.v2.users)[':user_id']['move_references']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiV2UsersUserIdMoveReferencesKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.api.v2.users)[':user_id']['move_references']['$post']
+          >
+        },
+      ) => parseResponse(client.api.v2.users[':user_id'].move_references.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
@@ -45503,7 +47006,7 @@ export function usePostApiV2Views<TError = unknown>(options?: {
     >,
     TError,
     Key,
-    undefined
+    InferRequestType<typeof client.api.v2.views.$post>
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
@@ -45514,7 +47017,8 @@ export function usePostApiV2Views<TError = unknown>(options?: {
     swrKey,
     ...useSWRMutation(
       swrKey,
-      async () => parseResponse(client.api.v2.views.$post(undefined, clientOptions)),
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.api.v2.views.$post> }) =>
+        parseResponse(client.api.v2.views.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }
@@ -46497,7 +48001,7 @@ export function usePostApiV2ViewsPreviewCount<TError = unknown>(options?: {
     >,
     TError,
     Key,
-    undefined
+    InferRequestType<typeof client.api.v2.views.preview.count.$post>
   > & { swrKey?: Key; throwOnError?: boolean }
   options?: ClientRequestOptions
 }) {
@@ -46508,7 +48012,10 @@ export function usePostApiV2ViewsPreviewCount<TError = unknown>(options?: {
     swrKey,
     ...useSWRMutation(
       swrKey,
-      async () => parseResponse(client.api.v2.views.preview.count.$post(undefined, clientOptions)),
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.api.v2.views.preview.count.$post> },
+      ) => parseResponse(client.api.v2.views.preview.count.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }

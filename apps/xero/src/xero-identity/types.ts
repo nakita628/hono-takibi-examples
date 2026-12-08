@@ -1,18 +1,18 @@
 type Connection = {
-  id?: string | undefined
-  tenantId?: string | undefined
-  authEventId?: string | undefined
-  tenantType?: string | undefined
-  tenantName?: string | undefined
-  createdDateUtc?: string | undefined
-  updatedDateUtc?: string | undefined
+  id?: string
+  tenantId?: string
+  authEventId?: string
+  tenantType?: string
+  tenantName?: string
+  createdDateUtc?: string
+  updatedDateUtc?: string
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
     '/Connections': {
       $get: {
-        input: { query: { authEventId?: string | undefined } }
+        input: { query: { authEventId?: string } }
         output: Connection[]
         outputFormat: 'json'
         status: 200
