@@ -5,6 +5,35 @@ const ErrorSchema = z
   .openapi({ required: ['error'] })
   .openapi('Error')
 
+const DLQBulkActionCreatedSchema = z
+  .object({
+    actionId: z
+      .string()
+      .openapi({ description: "ID used to check the background action's progress." }),
+    total: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description: 'Number of DLQ messages matching the filters when the action was created.',
+      }),
+  })
+  .openapi({ required: ['actionId', 'total'], example: { actionId: 'action_...', total: 42 } })
+  .openapi('DLQBulkActionCreated')
+
+const DLQMultipleIdsRequestSchema = z
+  .object({ dlqIds: z.array(z.string()).min(1).openapi({ description: 'DLQ IDs to process.' }) })
+  .openapi({ required: ['dlqIds'], example: { dlqIds: ['dlq_id_1', 'dlq_id_2'] } })
+  .openapi('DLQMultipleIdsRequest')
+
 const MessageSchema = z
   .object({
     messageId: z
@@ -369,6 +398,40 @@ const URLGroupSchema = z
       .exactOptional()
       .openapi({ description: 'Last update timestamp of URL Group in Unix milliseconds' }),
     endpoints: z.array(EndpointSchema).exactOptional(),
+    method: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'HTTP method used to deliver messages to the endpoints. Defaults to `POST`.',
+      }),
+    retries: z
+      .int()
+      .exactOptional()
+      .openapi({ description: 'How many times a failed delivery is retried. Defaults to `3`.' }),
+    delay: z
+      .int()
+      .exactOptional()
+      .openapi({ description: 'Delay before delivery, in seconds. Only present when set.' }),
+    timeout: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description: 'Timeout for each delivery, in milliseconds. Only present when set.',
+      }),
+    forwardAllHeaders: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether all headers of the publish request are forwarded to the endpoints, as set by `Upstash-Header-Forward`.',
+      }),
+    header: z
+      .record(z.string(), z.array(z.string()))
+      .exactOptional()
+      .openapi({
+        description:
+          'Custom headers forwarded to the endpoints, set with `Upstash-Forward-*` default headers. Only present when set.',
+      }),
   })
   .openapi({ required: [] })
   .openapi('URLGroup')
@@ -769,7 +832,7 @@ const BulkActionSchema = z
   .object({
     actionId: z.string().exactOptional().openapi({ description: 'The ID of the bulk action.' }),
     kind: z
-      .literal('cancel')
+      .enum(['cancel', 'dlq_delete', 'dlq_retry'])
       .exactOptional()
       .openapi({ description: 'The kind of the bulk action.' }),
     state: z
@@ -794,7 +857,7 @@ const BulkActionSchema = z
         type: 'integer',
         format: 'int64',
         description:
-          'The number of in-progress messages that matched the filter when the bulk action was created.',
+          'The number of messages that matched the filter when the bulk action was created.',
       }),
     processed: z
       .preprocess(
@@ -850,12 +913,363 @@ const BulkActionSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `queueName`, `label` or `fromDate`, and values are the given values.\n',
+          "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `queueName`, `label` or `fromDate`, and values are the given values.\n",
         example: { queueName: ['my-queue'], label: ['label_1', 'label_2'] },
       }),
   })
   .openapi({ required: [] })
   .openapi('BulkAction')
+
+const DLQMultipleIdsQueryParamsSchema = z
+  .preprocess(
+    (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+    z.array(z.string()).min(1),
+  )
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'dlqIds',
+      in: 'query',
+      schema: { type: 'array', minItems: 1, items: { type: 'string' } },
+      style: 'form',
+      explode: true,
+      description:
+        'DLQ IDs to process when no JSON body is sent. Repeat this parameter or separate IDs with commas.',
+      required: false,
+    },
+  })
+
+const DLQOverrideMethodParamsSchema = z
+  .enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE'])
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Method',
+      in: 'header',
+      schema: { type: 'string', enum: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] },
+      description: 'Override the HTTP method used to deliver each retried message.',
+      required: false,
+    },
+  })
+
+const DLQOverrideTimeoutParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Timeout',
+      in: 'header',
+      schema: { type: 'string' },
+      description: 'Override the delivery timeout for each retried message, such as `30s` or `2m`.',
+      required: false,
+    },
+  })
+
+const DLQOverrideRetriesParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.int(),
+  )
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Retries',
+      in: 'header',
+      schema: { type: 'integer' },
+      description:
+        'Override the number of delivery retries for each retried message. Use `0` to disable retries.',
+      required: false,
+    },
+  })
+
+const DLQOverrideRetryDelayParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Retry-Delay',
+      in: 'header',
+      schema: { type: 'string' },
+      description: 'Override the retry delay expression for each retried message.',
+      required: false,
+    },
+  })
+
+const DLQOverrideDelayParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Delay',
+      in: 'header',
+      schema: { type: 'string' },
+      description:
+        "Delay each retried message's delivery. Format is `<value><unit>`, such as `10s` or `5m`.",
+      required: false,
+    },
+  })
+
+const DLQOverrideNotBeforeParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.int(),
+  )
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Not-Before',
+      in: 'header',
+      schema: { type: 'integer' },
+      description:
+        'Delay delivery until this Unix timestamp in seconds. Takes precedence over `Upstash-Delay`.',
+      required: false,
+    },
+  })
+
+const DLQOverrideLabelParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Label',
+      in: 'header',
+      schema: { type: 'string' },
+      description:
+        'Override the labels on each retried message. Use a comma-separated list for multiple labels.',
+      required: false,
+    },
+  })
+
+const DLQOverrideFlowControlKeyParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Flow-Control-Key',
+      in: 'header',
+      schema: { type: 'string' },
+      description:
+        'Override the flow control key for each retried message. Set `Upstash-Flow-Control-Value` to define its limits.',
+      required: false,
+    },
+  })
+
+const DLQOverrideFlowControlValueParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Flow-Control-Value',
+      in: 'header',
+      schema: { type: 'string' },
+      description:
+        'Override the flow control limits in the format `parallelism=<value>, rate=<value>, period=<value>`.',
+      required: false,
+    },
+  })
+
+const DLQOverrideCallbackParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Callback',
+      in: 'header',
+      schema: { type: 'string' },
+      description: 'Override the success or failure callback URL for each retried message.',
+      required: false,
+    },
+  })
+
+const DLQOverrideFailureCallbackParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Failure-Callback',
+      in: 'header',
+      schema: { type: 'string' },
+      description: 'Override the failure callback URL for each retried message.',
+      required: false,
+    },
+  })
+
+const DLQMessageIdFilterParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'messageId',
+      in: 'query',
+      schema: { type: 'string' },
+      description: 'Filter by message ID.',
+      required: false,
+    },
+  })
+
+const DLQUrlFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'url',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by destination URL. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQTopicNameFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'topicName',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by URL Group name. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQScheduleIdFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'scheduleId',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by schedule ID. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQQueueNameFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'queueName',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by queue name. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQResponseStatusFilterParamsSchema = z
+  .preprocess(
+    (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+    z.array(
+      z.preprocess(
+        (val) =>
+          typeof val === 'string' &&
+          /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+          (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+            ? Number(val)
+            : val,
+        z.int(),
+      ),
+    ),
+  )
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'responseStatus',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'integer' } },
+      description:
+        "Filter by the last delivery attempt's HTTP response status. Supports multiple values.",
+      required: false,
+    },
+  })
+
+const DLQFromDateFilterParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'fromDate',
+      in: 'query',
+      schema: { type: 'integer', format: 'int64' },
+      description: 'Inclusive start of the DLQ date range, in Unix milliseconds.',
+      required: false,
+    },
+  })
+
+const DLQToDateFilterParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'toDate',
+      in: 'query',
+      schema: { type: 'integer', format: 'int64' },
+      description: 'Inclusive end of the DLQ date range, in Unix milliseconds.',
+      required: false,
+    },
+  })
+
+const DLQCallerIpFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'callerIp',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by publisher IP address. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQLabelFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'label',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by message label. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQFlowControlKeyFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'flowControlKey',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by flow control key. Supports multiple values.',
+      required: false,
+    },
+  })
 
 const BearerAuthSecurityScheme = {
   type: 'http',
@@ -1971,7 +2385,7 @@ export const getV2BulkActionsRoute = createRoute({
   path: '/v2/bulkActions',
   tags: ['Bulk Actions'],
   summary: 'List Bulk Actions',
-  description: 'List the bulk actions created by filter-based message cancels',
+  description: 'List all created bulk actions',
   request: {
     query: z.object({
       cursor: z
@@ -2066,7 +2480,7 @@ export const getV2BulkActionsActionIdRoute = createRoute({
             required: true,
             schema: { type: 'string' },
             description:
-              'The ID of the bulk action, as returned by a filter-based bulk cancel with `async=true`.',
+              'The ID returned by a filter-based bulk cancel or asynchronous DLQ action.',
           },
         }),
     }),
@@ -2767,25 +3181,51 @@ export const postV2TopicsUrlGroupNameEndpointsRoute = createRoute({
         'application/json': {
           schema: z
             .object({
-              endpoints: z.array(
-                z
-                  .object({
-                    url: z.string().openapi({ description: 'The URL of the endpoint' }),
-                    name: z
-                      .string()
-                      .exactOptional()
-                      .openapi({ description: 'Optional name for the endpoint' }),
-                  })
-                  .openapi({ required: ['url'] }),
-              ),
+              endpoints: z
+                .array(
+                  z
+                    .object({
+                      url: z.string().openapi({ description: 'The URL of the endpoint' }),
+                      name: z
+                        .string()
+                        .exactOptional()
+                        .openapi({ description: 'Optional name for the endpoint' }),
+                    })
+                    .openapi({ required: ['url'] }),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'The endpoints to add. Required when the URL Group does not exist yet.',
+                }),
+              headers: z
+                .record(z.string(), z.array(z.string()))
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Default headers for every message published to this URL Group. Each value is an array of strings.\n\nWhen `headers` is present, it replaces all default headers the URL Group had, so send the full set every time. Leave it out to keep the current defaults, for example when only adding endpoints.\n\nSupported headers: `Upstash-Method`, `Upstash-Retries`, `Upstash-Delay`, `Upstash-Timeout`, `Upstash-Header-Forward`, and `Upstash-Forward-*` for headers forwarded to the endpoints.\n',
+                  example: { 'Upstash-Header-Forward': ['true'], 'Upstash-Retries': ['3'] },
+                }),
             })
-            .openapi({ required: ['endpoints'] }),
+            .openapi({ required: [] }),
         },
       },
       required: true,
     },
   },
-  responses: { 200: { description: 'Endpoint(s) added successfully' } },
+  responses: {
+    201: { description: 'The endpoints or default headers were saved' },
+    400: {
+      description:
+        'Invalid request body, for example a header value that is a string instead of an array of strings',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+    404: {
+      description:
+        'The URL Group does not exist and the request has no endpoints to create it with',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
 })
 
 export const deleteV2TopicsUrlGroupNameEndpointsRoute = createRoute({
@@ -3068,25 +3508,10 @@ export const deleteV2DlqRoute = createRoute({
   method: 'delete',
   path: '/v2/dlq',
   tags: ['DLQ'],
-  summary: 'Bulk Delete DLQ messages',
-  description: 'Delete multiple messages from the DLQ',
+  summary: 'Delete Sync Bulk',
+  description: 'Delete one page of messages from the DLQ and use the returned cursor to continue',
   request: {
     query: z.object({
-      dlqIds: z
-        .preprocess(
-          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-          z.array(z.string()),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            name: 'dlqIds',
-            in: 'query',
-            schema: { type: 'array', items: { type: 'string' } },
-            description: 'List of DLQ IDs to delete. If provided, other filters are ignored.',
-            required: false,
-          },
-        }),
       cursor: z
         .string()
         .exactOptional()
@@ -3263,8 +3688,7 @@ export const deleteV2DlqRoute = createRoute({
             name: 'label',
             in: 'query',
             schema: { type: 'array', items: { type: 'string' } },
-            description:
-              'Filter DLQ messages by label. Supports multiple values. You can pass multiple values to match messages with any of the given labels (OR logic).\n\nExamples:\n- `label=my_label`\n- `label=label_1&label=label_2`\n- `label=label_1,label_2`\n',
+            description: 'Filter DLQ messages by label. Supports multiple values.\n',
             required: false,
           },
         }),
@@ -3332,6 +3756,134 @@ export const deleteV2DlqRoute = createRoute({
   },
 })
 
+export const deleteV2DlqBulkRoute = createRoute({
+  method: 'delete',
+  path: '/v2/dlq/bulk',
+  tags: ['DLQ'],
+  summary: 'Delete Async Bulk',
+  description:
+    'Create a bulk action that deletes every QStash DLQ message matching the query filters. Omit all filters to delete the entire DLQ.',
+  request: {
+    query: z.object({
+      messageId: DLQMessageIdFilterParamsSchema,
+      url: DLQUrlFilterParamsSchema,
+      topicName: DLQTopicNameFilterParamsSchema,
+      scheduleId: DLQScheduleIdFilterParamsSchema,
+      queueName: DLQQueueNameFilterParamsSchema,
+      responseStatus: DLQResponseStatusFilterParamsSchema,
+      fromDate: DLQFromDateFilterParamsSchema,
+      toDate: DLQToDateFilterParamsSchema,
+      callerIp: DLQCallerIpFilterParamsSchema,
+      label: DLQLabelFilterParamsSchema,
+      flowControlKey: DLQFlowControlKeyFilterParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description:
+        'The background action was created or an identical in-progress action was returned.',
+      content: { 'application/json': { schema: DLQBulkActionCreatedSchema } },
+    },
+    412: {
+      description: 'Too many bulk actions are already in progress.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
+export const postV2DlqRetryBulkRoute = createRoute({
+  method: 'post',
+  path: '/v2/dlq/retry/bulk',
+  tags: ['DLQ'],
+  summary: 'Retry Async Bulk',
+  description:
+    'Create a bulk action that retries every QStash DLQ message matching the query filters. Omit all filters to retry the entire DLQ.',
+  request: {
+    query: z.object({
+      messageId: DLQMessageIdFilterParamsSchema,
+      url: DLQUrlFilterParamsSchema,
+      topicName: DLQTopicNameFilterParamsSchema,
+      scheduleId: DLQScheduleIdFilterParamsSchema,
+      queueName: DLQQueueNameFilterParamsSchema,
+      responseStatus: DLQResponseStatusFilterParamsSchema,
+      fromDate: DLQFromDateFilterParamsSchema,
+      toDate: DLQToDateFilterParamsSchema,
+      callerIp: DLQCallerIpFilterParamsSchema,
+      label: DLQLabelFilterParamsSchema,
+      flowControlKey: DLQFlowControlKeyFilterParamsSchema,
+    }),
+    headers: z.object({
+      'Upstash-Method': DLQOverrideMethodParamsSchema,
+      'Upstash-Timeout': DLQOverrideTimeoutParamsSchema,
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Not-Before': DLQOverrideNotBeforeParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Callback': DLQOverrideCallbackParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description:
+        'The background action was created or an identical in-progress action was returned.',
+      content: { 'application/json': { schema: DLQBulkActionCreatedSchema } },
+    },
+    412: {
+      description: 'Too many bulk actions are already in progress.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
+export const deleteV2DlqMultiRoute = createRoute({
+  method: 'delete',
+  path: '/v2/dlq/multi',
+  tags: ['DLQ'],
+  summary: 'Delete Multiple IDs',
+  description:
+    'Delete only the supplied DLQ entries. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters.',
+  request: {
+    query: z.object({ dlqIds: DLQMultipleIdsQueryParamsSchema }),
+    body: { content: { 'application/json': { schema: DLQMultipleIdsRequestSchema } } },
+  },
+  responses: {
+    200: {
+      description: 'The specified DLQ entries were deleted.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              deleted: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description: 'Number of DLQ entries deleted.',
+                }),
+            })
+            .openapi({ required: ['deleted'] }),
+        },
+      },
+    },
+    400: {
+      description: 'The ID list is empty or contains an invalid DLQ ID.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
 export const getV2DlqDlqIdRoute = createRoute({
   method: 'get',
   path: '/v2/dlq/{dlqId}',
@@ -3370,7 +3922,7 @@ export const deleteV2DlqDlqIdRoute = createRoute({
   method: 'delete',
   path: '/v2/dlq/{dlqId}',
   tags: ['DLQ'],
-  summary: 'Delete a DLQ message',
+  summary: 'Delete Single ID',
   description: 'Manually remove a message from the DLQ',
   request: {
     params: z.object({
@@ -3397,11 +3949,63 @@ export const deleteV2DlqDlqIdRoute = createRoute({
   },
 })
 
+export const postV2DlqRetryMultiRoute = createRoute({
+  method: 'post',
+  path: '/v2/dlq/retry/multi',
+  tags: ['DLQ'],
+  summary: 'Retry Multiple IDs',
+  description:
+    'Retry only the supplied DLQ entries. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters. Each retry creates a new message with the original body and headers, then removes the DLQ entry.',
+  request: {
+    query: z.object({ dlqIds: DLQMultipleIdsQueryParamsSchema }),
+    headers: z.object({
+      'Upstash-Method': DLQOverrideMethodParamsSchema,
+      'Upstash-Timeout': DLQOverrideTimeoutParamsSchema,
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Not-Before': DLQOverrideNotBeforeParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Callback': DLQOverrideCallbackParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
+    }),
+    body: { content: { 'application/json': { schema: DLQMultipleIdsRequestSchema } } },
+  },
+  responses: {
+    200: {
+      description: 'The specified DLQ entries were retried.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              responses: z
+                .array(PublishResponseSchema)
+                .openapi({
+                  description: 'Publish responses in the same order as the supplied IDs.',
+                }),
+            })
+            .openapi({ required: ['responses'] }),
+        },
+      },
+    },
+    400: {
+      description: 'The ID list is empty or contains an invalid DLQ ID.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+    404: {
+      description: 'A DLQ entry was not found.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
 export const postV2DlqRetryDlqIdRoute = createRoute({
   method: 'post',
   path: '/v2/dlq/retry/{dlqId}',
   tags: ['DLQ'],
-  summary: 'Retry a DLQ message',
+  summary: 'Retry Single ID',
   description: 'Retry delivery of a message from the DLQ',
   request: {
     params: z.object({
@@ -3416,6 +4020,19 @@ export const postV2DlqRetryDlqIdRoute = createRoute({
             description: 'The DLQ ID of the message you want to retry.\n',
           },
         }),
+    }),
+    headers: z.object({
+      'Upstash-Method': DLQOverrideMethodParamsSchema,
+      'Upstash-Timeout': DLQOverrideTimeoutParamsSchema,
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Not-Before': DLQOverrideNotBeforeParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Callback': DLQOverrideCallbackParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
     }),
   },
   responses: {
@@ -3435,22 +4052,40 @@ export const postV2DlqRetryRoute = createRoute({
   method: 'post',
   path: '/v2/dlq/retry',
   tags: ['DLQ'],
-  summary: 'Bulk Retry DLQ messages',
-  description: 'Retry delivery of multiple messages from the DLQ',
+  summary: 'Retry Sync Bulk',
+  description: 'Retry one page of DLQ messages and use the returned cursor to continue',
   request: {
     query: z.object({
-      dlqIds: z
-        .preprocess(
-          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-          z.array(z.string()),
-        )
+      cursor: z
+        .string()
         .exactOptional()
         .openapi({
           param: {
-            name: 'dlqIds',
+            name: 'cursor',
             in: 'query',
-            schema: { type: 'array', items: { type: 'string' } },
-            description: 'List of DLQ IDs to retry. If provided, other filters are ignored.',
+            schema: { type: 'string' },
+            description: 'Cursor returned by the previous page. Omit for the first page.',
+            required: false,
+          },
+        }),
+      count: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().max(100),
+        )
+        .default(100)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'count',
+            in: 'query',
+            schema: { type: 'integer', default: 100, maximum: 100 },
+            description: 'Maximum number of messages to retry in this request.',
             required: false,
           },
         }),
@@ -3617,8 +4252,7 @@ export const postV2DlqRetryRoute = createRoute({
             name: 'label',
             in: 'query',
             schema: { type: 'array', items: { type: 'string' } },
-            description:
-              'Filter DLQ messages by label. Supports multiple values. You can pass multiple values to match messages with any of the given labels (OR logic).\n\nExamples:\n- `label=my_label`\n- `label=label_1&label=label_2`\n- `label=label_1,label_2`\n',
+            description: 'Filter DLQ messages by label. Supports multiple values.\n',
             required: false,
           },
         }),
@@ -3638,10 +4272,23 @@ export const postV2DlqRetryRoute = createRoute({
           },
         }),
     }),
+    headers: z.object({
+      'Upstash-Method': DLQOverrideMethodParamsSchema,
+      'Upstash-Timeout': DLQOverrideTimeoutParamsSchema,
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Not-Before': DLQOverrideNotBeforeParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Callback': DLQOverrideCallbackParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
+    }),
   },
   responses: {
-    201: {
-      description: 'Messages retry initiated successfully',
+    200: {
+      description: 'Messages retried successfully',
       content: {
         'application/json': {
           schema: z

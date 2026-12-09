@@ -24,7 +24,11 @@ const FeatureForceRuleSchema = (() => {
       scheduleRules: z
         .array(ScheduleRuleSchema)
         .exactOptional()
-        .openapi({ description: 'Simple time-based on/off schedule for this rule' }),
+        .openapi({
+          description:
+            'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+          deprecated: true,
+        }),
       scheduleType: z
         .enum(['none', 'schedule', 'ramp'])
         .exactOptional()
@@ -137,7 +141,11 @@ const FeatureRolloutRuleSchema = (() => {
       scheduleRules: z
         .array(ScheduleRuleSchema)
         .exactOptional()
-        .openapi({ description: 'Simple time-based on/off schedule for this rule' }),
+        .openapi({
+          description:
+            'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+          deprecated: true,
+        }),
       scheduleType: z
         .enum(['none', 'schedule', 'ramp'])
         .exactOptional()
@@ -283,7 +291,11 @@ const FeatureExperimentRuleSchema = (() => {
       scheduleRules: z
         .array(ScheduleRuleSchema)
         .exactOptional()
-        .openapi({ description: 'Simple time-based on/off schedule for this rule' }),
+        .openapi({
+          description:
+            'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+          deprecated: true,
+        }),
       scheduleType: z
         .enum(['none', 'schedule', 'ramp'])
         .exactOptional()
@@ -428,7 +440,11 @@ const FeatureExperimentRefRuleSchema = (() => {
       scheduleRules: z
         .array(ScheduleRuleSchema)
         .exactOptional()
-        .openapi({ description: 'Simple time-based on/off schedule for this rule' }),
+        .openapi({
+          description:
+            'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+          deprecated: true,
+        }),
       scheduleType: z
         .enum(['none', 'schedule', 'ramp'])
         .exactOptional()
@@ -546,7 +562,11 @@ const FeatureContextualBanditRefRuleSchema = (() => {
       scheduleRules: z
         .array(ScheduleRuleSchema)
         .exactOptional()
-        .openapi({ description: 'Simple time-based on/off schedule for this rule' }),
+        .openapi({
+          description:
+            'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+          deprecated: true,
+        }),
       scheduleType: z
         .enum(['none', 'schedule', 'ramp'])
         .exactOptional()
@@ -657,7 +677,11 @@ const FeatureSafeRolloutRuleSchema = (() => {
       scheduleRules: z
         .array(ScheduleRuleSchema)
         .exactOptional()
-        .openapi({ description: 'Simple time-based on/off schedule for this rule' }),
+        .openapi({
+          description:
+            'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+          deprecated: true,
+        }),
       scheduleType: z
         .enum(['none', 'schedule', 'ramp'])
         .exactOptional()
@@ -836,7 +860,7 @@ type FeatureV1Type = {
     createdBy: string
     publishedBy: string
   }
-  customFields?: { [key: string]: unknown }
+  customFields?: { [key: string]: any }
   holdout?: { id: string; value: string } | null
 }
 
@@ -961,11 +985,11 @@ type FeatureRevisionV1Type = {
     jsonSchema?: {
       schemaType?: 'schema' | 'simple'
       schema?: string
-      simple?: { [key: string]: unknown }
+      simple?: { [key: string]: any }
       date?: string
       enabled?: boolean
     }
-    customFields?: { [key: string]: unknown }
+    customFields?: { [key: string]: any }
     baseConfig?: string | null
   }
   rampActions?: (
@@ -985,7 +1009,7 @@ type FeatureRevisionV1Type = {
             prerequisites?: { id: string; condition: string }[] | null
             allEnvironments?: boolean | null
             environments?: string[] | null
-            force?: unknown
+            force?: any
             enabled?: boolean | null
             hashAttribute?: string | null
             seed?: string | null
@@ -1005,7 +1029,7 @@ type FeatureRevisionV1Type = {
               prerequisites?: { id: string; condition: string }[] | null
               allEnvironments?: boolean | null
               environments?: string[] | null
-              force?: unknown
+              force?: any
               enabled?: boolean | null
             }
           }[]
@@ -1024,7 +1048,7 @@ type FeatureRevisionV1Type = {
             prerequisites?: { id: string; condition: string }[] | null
             allEnvironments?: boolean | null
             environments?: string[] | null
-            force?: unknown
+            force?: any
             enabled?: boolean | null
           }
         }[]
@@ -1063,7 +1087,7 @@ type FeatureRevisionV1Type = {
             prerequisites?: { id: string; condition: string }[] | null
             allEnvironments?: boolean | null
             environments?: string[] | null
-            force?: unknown
+            force?: any
             enabled?: boolean | null
             hashAttribute?: string | null
             seed?: string | null
@@ -1083,7 +1107,7 @@ type FeatureRevisionV1Type = {
               prerequisites?: { id: string; condition: string }[] | null
               allEnvironments?: boolean | null
               environments?: string[] | null
-              force?: unknown
+              force?: any
               enabled?: boolean | null
             }
           }[]
@@ -1102,7 +1126,7 @@ type FeatureRevisionV1Type = {
             prerequisites?: { id: string; condition: string }[] | null
             allEnvironments?: boolean | null
             environments?: string[] | null
-            force?: unknown
+            force?: any
             enabled?: boolean | null
           }
         }[]
@@ -1864,7 +1888,11 @@ const FeatureBaseRuleSchema = z
     scheduleRules: z
       .array(ScheduleRuleSchema)
       .exactOptional()
-      .openapi({ description: 'Simple time-based on/off schedule for this rule' }),
+      .openapi({
+        description:
+          'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+        deprecated: true,
+      }),
     scheduleType: z
       .enum(['none', 'schedule', 'ramp'])
       .exactOptional()
@@ -2323,11 +2351,11 @@ type FeatureRevisionV2Type = {
     jsonSchema?: {
       schemaType?: 'schema' | 'simple'
       schema?: string
-      simple?: { [key: string]: unknown }
+      simple?: { [key: string]: any }
       date?: string
       enabled?: boolean
     }
-    customFields?: { [key: string]: unknown }
+    customFields?: { [key: string]: any }
     baseConfig?: string | null
   }
   rampActions?: (
@@ -2347,7 +2375,7 @@ type FeatureRevisionV2Type = {
             prerequisites?: { id: string; condition: string }[] | null
             allEnvironments?: boolean | null
             environments?: string[] | null
-            force?: unknown
+            force?: any
             enabled?: boolean | null
             hashAttribute?: string | null
             seed?: string | null
@@ -2367,7 +2395,7 @@ type FeatureRevisionV2Type = {
               prerequisites?: { id: string; condition: string }[] | null
               allEnvironments?: boolean | null
               environments?: string[] | null
-              force?: unknown
+              force?: any
               enabled?: boolean | null
             }
           }[]
@@ -2386,7 +2414,7 @@ type FeatureRevisionV2Type = {
             prerequisites?: { id: string; condition: string }[] | null
             allEnvironments?: boolean | null
             environments?: string[] | null
-            force?: unknown
+            force?: any
             enabled?: boolean | null
           }
         }[]
@@ -2425,7 +2453,7 @@ type FeatureRevisionV2Type = {
             prerequisites?: { id: string; condition: string }[] | null
             allEnvironments?: boolean | null
             environments?: string[] | null
-            force?: unknown
+            force?: any
             enabled?: boolean | null
             hashAttribute?: string | null
             seed?: string | null
@@ -2445,7 +2473,7 @@ type FeatureRevisionV2Type = {
               prerequisites?: { id: string; condition: string }[] | null
               allEnvironments?: boolean | null
               environments?: string[] | null
-              force?: unknown
+              force?: any
               enabled?: boolean | null
             }
           }[]
@@ -2464,7 +2492,7 @@ type FeatureRevisionV2Type = {
             prerequisites?: { id: string; condition: string }[] | null
             allEnvironments?: boolean | null
             environments?: string[] | null
-            force?: unknown
+            force?: any
             enabled?: boolean | null
           }
         }[]
@@ -3679,7 +3707,7 @@ type RampScheduleType = {
       prerequisites?: { id: string; condition: string }[] | null
       allEnvironments?: boolean | null
       environments?: string[] | null
-      force?: unknown
+      force?: any
       enabled?: boolean | null
       hashAttribute?: string | null
       seed?: string | null
@@ -3702,7 +3730,7 @@ type RampScheduleType = {
         prerequisites?: { id: string; condition: string }[] | null
         allEnvironments?: boolean | null
         environments?: string[] | null
-        force?: unknown
+        force?: any
         enabled?: boolean | null
       }
     }[]
@@ -3718,7 +3746,7 @@ type RampScheduleType = {
       prerequisites?: { id: string; condition: string }[] | null
       allEnvironments?: boolean | null
       environments?: string[] | null
-      force?: unknown
+      force?: any
       enabled?: boolean | null
     }
   }[]
@@ -4156,7 +4184,7 @@ type ReportType = {
   owner?: string
   ownerEmail?: string
   snapshotId?: string
-  snapshotStatus?: 'running' | 'success' | 'error'
+  snapshotStatus?: 'queued' | 'running' | 'success' | 'error'
   snapshotError?: string
   analysisSettings?: {
     statsEngine?: 'bayesian' | 'frequentist'
@@ -4189,7 +4217,7 @@ type ReportType = {
     sequentialTestingTuningParameter?: number
     attributionModel?: 'firstExposure' | 'experimentDuration' | 'lookbackOverride'
     lookbackOverride?:
-      | { type: 'date'; value: unknown }
+      | { type: 'date'; value: any }
       | { type: 'window'; value: number; valueUnit: 'minutes' | 'hours' | 'days' | 'weeks' }
     trackingKey?: string
     exposureQuery?: { id: string; identifierType: string | null }
@@ -4226,6 +4254,8 @@ type DashboardType = {
   experimentId?: string
   isDefault: boolean
   isDeleted: boolean
+  isDraft?: boolean
+  publishedVersion?: number
   userId: string
   editLevel: 'published' | 'private'
   shareLevel: 'published' | 'private'
@@ -4799,11 +4829,12 @@ type DashboardType = {
             startDate?: string | null
             endDate?: string | null
           }
-          showAs?: 'total' | 'per_unit' | 'percent_of_population'
+          showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
           chartSettings?: {
             categoryAxisLabel?: string
             valueAxisLabel?: string
             anchorYAxisToZero?: boolean
+            separateValueCharts?: boolean
           }
           type: 'metric'
           dataset: {
@@ -4841,7 +4872,7 @@ type DashboardType = {
               metricId: string
               unit: string | null
               denominatorUnit: string | null
-              showAs?: 'total' | 'per_unit' | 'percent_of_population'
+              showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
             }[]
             population?: z.infer<typeof ExplorationPopulationSchema>
           }
@@ -4955,11 +4986,12 @@ type DashboardType = {
             startDate?: string | null
             endDate?: string | null
           }
-          showAs?: 'total' | 'per_unit' | 'percent_of_population'
+          showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
           chartSettings?: {
             categoryAxisLabel?: string
             valueAxisLabel?: string
             anchorYAxisToZero?: boolean
+            separateValueCharts?: boolean
           }
           type: 'fact_table'
           dataset: {
@@ -5110,11 +5142,12 @@ type DashboardType = {
             startDate?: string | null
             endDate?: string | null
           }
-          showAs?: 'total' | 'per_unit' | 'percent_of_population'
+          showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
           chartSettings?: {
             categoryAxisLabel?: string
             valueAxisLabel?: string
             anchorYAxisToZero?: boolean
+            separateValueCharts?: boolean
           }
           type: 'data_source'
           dataset: {
@@ -5268,11 +5301,12 @@ type DashboardType = {
             startDate?: string | null
             endDate?: string | null
           }
-          showAs?: 'total' | 'per_unit' | 'percent_of_population'
+          showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
           chartSettings?: {
             categoryAxisLabel?: string
             valueAxisLabel?: string
             anchorYAxisToZero?: boolean
+            separateValueCharts?: boolean
           }
           type: 'sql'
           dataset: {
@@ -5426,11 +5460,12 @@ type DashboardType = {
             startDate?: string | null
             endDate?: string | null
           }
-          showAs?: 'total' | 'per_unit' | 'percent_of_population'
+          showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
           chartSettings?: {
             categoryAxisLabel?: string
             valueAxisLabel?: string
             anchorYAxisToZero?: boolean
+            separateValueCharts?: boolean
           }
           type: 'funnel'
           dataset: {
@@ -5483,6 +5518,4578 @@ type DashboardType = {
   ownerEmail?: string
 }
 
+type DashboardBlockType =
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'metric-explorer'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      factMetricId: string
+      visualizationType: 'histogram' | 'bigNumber' | 'timeseries'
+      valueType: 'avg' | 'sum'
+      metricAnalysisId: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonMetricAnalysisId?: string
+      analysisSettings: {
+        userIdType: string
+        lookbackDays: number
+        populationType: 'metric' | 'factTable' | 'exposureQuery' | 'population' | 'segment'
+        populationId: string | null
+        additionalNumeratorFilters?: string[]
+        additionalDenominatorFilters?: string[]
+        startDate: string
+        endDate: string
+      }
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'markdown'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      content: string
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'experiment-metadata'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      showDescription: boolean
+      showHypothesis: boolean
+      showVariationImages: boolean
+      variationIds?: string[]
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'experiment-metric'
+      title: string
+      description: string
+      snapshotId: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      metricIds: string[]
+      variationIds: string[]
+      baselineRow: number
+      differenceType: 'absolute' | 'relative' | 'scaled'
+      columnsFilter: (
+        | 'Metric & Variation Names'
+        | 'Baseline Average'
+        | 'Variation Averages'
+        | 'Chance to Win'
+        | 'CI Graph'
+        | 'Lift'
+      )[]
+      sliceTagsFilter: string[]
+      metricTagFilter: string[]
+      sortBy: 'metrics' | 'metricTags' | 'significance' | 'change' | null
+      sortDirection: 'asc' | 'desc' | null
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'metric-experiments'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      metricId: string
+      projects: string[]
+      experimentSearchString: string
+      differenceType: 'absolute' | 'relative' | 'scaled'
+      bandits: boolean
+      startDateRange?: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      endDateRange?: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      columns?: { id: string; visible: boolean }[]
+      globalControlSettings?: {
+        dateRange?: boolean
+        projects?: boolean
+        experimentSearchString?: boolean
+      }
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'experiments-scaled-impact'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      dateRange: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      projects: string[]
+      experimentSearchString?: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      globalControlSettings?: {
+        dateRange?: boolean
+        projects?: boolean
+        experimentSearchString?: boolean
+      }
+      metricId: string
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'experiments-win-rate'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      dateRange: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      projects: string[]
+      experimentSearchString?: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      globalControlSettings?: {
+        dateRange?: boolean
+        projects?: boolean
+        experimentSearchString?: boolean
+      }
+      showProjectBreakdown: boolean
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'experiments-status'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      dateRange: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      projects: string[]
+      experimentSearchString?: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      globalControlSettings?: {
+        dateRange?: boolean
+        projects?: boolean
+        experimentSearchString?: boolean
+      }
+      dateGranularity?: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'experiment-dimension'
+      title: string
+      description: string
+      snapshotId: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      dimensionId: string
+      dimensionValues: string[]
+      metricIds: string[]
+      variationIds: string[]
+      baselineRow: number
+      differenceType: 'absolute' | 'relative' | 'scaled'
+      columnsFilter: (
+        | 'Metric & Variation Names'
+        | 'Baseline Average'
+        | 'Variation Averages'
+        | 'Chance to Win'
+        | 'CI Graph'
+        | 'Lift'
+      )[]
+      metricTagFilter: string[]
+      sortBy: 'metrics' | 'metricTags' | 'significance' | 'change' | null
+      sortDirection: 'asc' | 'desc' | null
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'experiment-time-series'
+      title: string
+      description: string
+      snapshotId: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      metricId?: string
+      metricIds: string[]
+      variationIds: string[]
+      differenceType: 'absolute' | 'relative' | 'scaled'
+      sliceTagsFilter: string[]
+      metricTagFilter: string[]
+      sortBy: 'metrics' | 'metricTags' | 'significance' | 'change' | null
+      sortDirection: 'asc' | 'desc' | null
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'experiment-traffic'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      showTable: boolean
+      showTimeseries: boolean
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'sql-explorer'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      savedQueryId: string
+      dataVizConfigIndex?: number
+      blockConfig: string[]
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'metric-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      explorerAnalysisId: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'metric'
+        dataset: {
+          type: 'metric'
+          values: {
+            name: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            type: 'metric'
+            metricId: string
+            unit: string | null
+            denominatorUnit: string | null
+            showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+          }[]
+          population?: z.infer<typeof ExplorationPopulationSchema>
+        }
+      }
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'fact-table-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      explorerAnalysisId: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'fact_table'
+        dataset: {
+          type: 'fact_table'
+          factTableId: string | null
+          values: {
+            name: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            type: 'fact_table'
+            valueType: 'unit_count' | 'count' | 'sum'
+            valueColumn: string | null
+            unit: string | null
+          }[]
+        }
+      }
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'data-source-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      explorerAnalysisId: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'data_source'
+        dataset: {
+          type: 'data_source'
+          table: string
+          path: string
+          timestampColumn: string
+          columnTypes: { [key: string]: 'string' | 'number' | 'date' | 'boolean' | 'other' }
+          values: {
+            name: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            type: 'data_source'
+            valueType: 'unit_count' | 'count' | 'sum'
+            valueColumn: string | null
+            unit: string | null
+          }[]
+        }
+      }
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'sql-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      explorerAnalysisId: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'sql'
+        dataset: {
+          type: 'sql'
+          sql: string
+          timestampColumn: string | null
+          columnTypes: { [key: string]: 'string' | 'number' | 'date' | 'boolean' | 'other' }
+          values: {
+            name: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            type: 'sql'
+            valueType: 'unit_count' | 'count' | 'sum'
+            valueColumn: string | null
+            unit: string | null
+          }[]
+          hiddenColumns?: string[]
+        }
+      }
+    }
+  | {
+      organization: string
+      id: string
+      uid: string
+      type: 'funnel-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      explorerAnalysisId: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'funnel'
+        dataset: {
+          type: 'funnel'
+          unit: string | null
+          steps: {
+            name: string
+            factTableId: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            optional: boolean
+            conversionWindow?: {
+              unit: 'weeks' | 'days' | 'hours' | 'minutes'
+              value: number
+            } | null
+          }[]
+          concurrencyWindowSeconds?: number
+          yAxisScale?: 'count' | 'percent'
+        }
+      }
+      linkedFunnelMetricId?: string | null
+    }
+
+const DashboardBlockSchema: z.ZodType<DashboardBlockType> = z
+  .xor([
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('metric-explorer'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        factMetricId: z.string(),
+        visualizationType: z.enum(['histogram', 'bigNumber', 'timeseries']),
+        valueType: z.enum(['avg', 'sum']),
+        metricAnalysisId: z.string(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonMetricAnalysisId: z.string().exactOptional(),
+        analysisSettings: z
+          .strictObject({
+            userIdType: z.string(),
+            lookbackDays: z.number(),
+            populationType: z.enum([
+              'metric',
+              'factTable',
+              'exposureQuery',
+              'population',
+              'segment',
+            ]),
+            populationId: z.string().nullable(),
+            additionalNumeratorFilters: z.array(z.string()).exactOptional(),
+            additionalDenominatorFilters: z.array(z.string()).exactOptional(),
+            startDate: z.string(),
+            endDate: z.string(),
+          })
+          .openapi({
+            required: [
+              'userIdType',
+              'lookbackDays',
+              'populationType',
+              'populationId',
+              'startDate',
+              'endDate',
+            ],
+          }),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'factMetricId',
+          'visualizationType',
+          'valueType',
+          'metricAnalysisId',
+          'analysisSettings',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('markdown'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        content: z.string(),
+      })
+      .openapi({
+        required: ['organization', 'id', 'uid', 'type', 'title', 'description', 'content'],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('experiment-metadata'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        showDescription: z.boolean(),
+        showHypothesis: z.boolean(),
+        showVariationImages: z.boolean(),
+        variationIds: z.array(z.string()).exactOptional(),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'experimentId',
+          'showDescription',
+          'showHypothesis',
+          'showVariationImages',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('experiment-metric'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        metricIds: z.array(z.string()),
+        variationIds: z.array(z.string()),
+        baselineRow: z.number(),
+        differenceType: z.enum(['absolute', 'relative', 'scaled']),
+        columnsFilter: z.array(
+          z.enum([
+            'Metric & Variation Names',
+            'Baseline Average',
+            'Variation Averages',
+            'Chance to Win',
+            'CI Graph',
+            'Lift',
+          ]),
+        ),
+        sliceTagsFilter: z.array(z.string()),
+        metricTagFilter: z.array(z.string()),
+        sortBy: z.union([
+          z.enum(['metrics', 'metricTags', 'significance', 'change']),
+          z.null().nullable(),
+        ]),
+        sortDirection: z.union([z.enum(['asc', 'desc']), z.null().nullable()]),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'snapshotId',
+          'experimentId',
+          'metricIds',
+          'variationIds',
+          'baselineRow',
+          'differenceType',
+          'columnsFilter',
+          'sliceTagsFilter',
+          'metricTagFilter',
+          'sortBy',
+          'sortDirection',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('metric-experiments'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        metricId: z.string(),
+        projects: z.array(z.string()),
+        experimentSearchString: z.string(),
+        differenceType: z.enum(['absolute', 'relative', 'scaled']),
+        bandits: z.boolean(),
+        startDateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['predefined'] }),
+        endDateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['predefined'] }),
+        columns: z
+          .array(
+            z
+              .strictObject({ id: z.string(), visible: z.boolean() })
+              .openapi({ required: ['id', 'visible'] }),
+          )
+          .exactOptional(),
+        globalControlSettings: z
+          .strictObject({
+            dateRange: z.boolean().exactOptional(),
+            projects: z.boolean().exactOptional(),
+            experimentSearchString: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: [] }),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'metricId',
+          'projects',
+          'experimentSearchString',
+          'differenceType',
+          'bandits',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('experiments-scaled-impact'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        dateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .openapi({ required: ['predefined'] }),
+        projects: z.array(z.string()),
+        experimentSearchString: z.string().exactOptional(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        globalControlSettings: z
+          .strictObject({
+            dateRange: z.boolean().exactOptional(),
+            projects: z.boolean().exactOptional(),
+            experimentSearchString: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: [] }),
+        metricId: z.string(),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'dateRange',
+          'projects',
+          'metricId',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('experiments-win-rate'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        dateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .openapi({ required: ['predefined'] }),
+        projects: z.array(z.string()),
+        experimentSearchString: z.string().exactOptional(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        globalControlSettings: z
+          .strictObject({
+            dateRange: z.boolean().exactOptional(),
+            projects: z.boolean().exactOptional(),
+            experimentSearchString: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: [] }),
+        showProjectBreakdown: z.boolean(),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'dateRange',
+          'projects',
+          'showProjectBreakdown',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('experiments-status'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        dateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .openapi({ required: ['predefined'] }),
+        projects: z.array(z.string()),
+        experimentSearchString: z.string().exactOptional(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        globalControlSettings: z
+          .strictObject({
+            dateRange: z.boolean().exactOptional(),
+            projects: z.boolean().exactOptional(),
+            experimentSearchString: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: [] }),
+        dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']).exactOptional(),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'dateRange',
+          'projects',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('experiment-dimension'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        dimensionId: z.string(),
+        dimensionValues: z.array(z.string()),
+        metricIds: z.array(z.string()),
+        variationIds: z.array(z.string()),
+        baselineRow: z.number(),
+        differenceType: z.enum(['absolute', 'relative', 'scaled']),
+        columnsFilter: z.array(
+          z.enum([
+            'Metric & Variation Names',
+            'Baseline Average',
+            'Variation Averages',
+            'Chance to Win',
+            'CI Graph',
+            'Lift',
+          ]),
+        ),
+        metricTagFilter: z.array(z.string()),
+        sortBy: z.union([
+          z.enum(['metrics', 'metricTags', 'significance', 'change']),
+          z.null().nullable(),
+        ]),
+        sortDirection: z.union([z.enum(['asc', 'desc']), z.null().nullable()]),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'snapshotId',
+          'experimentId',
+          'dimensionId',
+          'dimensionValues',
+          'metricIds',
+          'variationIds',
+          'baselineRow',
+          'differenceType',
+          'columnsFilter',
+          'metricTagFilter',
+          'sortBy',
+          'sortDirection',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('experiment-time-series'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        metricId: z.string().exactOptional(),
+        metricIds: z.array(z.string()),
+        variationIds: z.array(z.string()),
+        differenceType: z.enum(['absolute', 'relative', 'scaled']),
+        sliceTagsFilter: z.array(z.string()),
+        metricTagFilter: z.array(z.string()),
+        sortBy: z.union([
+          z.enum(['metrics', 'metricTags', 'significance', 'change']),
+          z.null().nullable(),
+        ]),
+        sortDirection: z.union([z.enum(['asc', 'desc']), z.null().nullable()]),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'snapshotId',
+          'experimentId',
+          'metricIds',
+          'variationIds',
+          'differenceType',
+          'sliceTagsFilter',
+          'metricTagFilter',
+          'sortBy',
+          'sortDirection',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('experiment-traffic'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        showTable: z.boolean(),
+        showTimeseries: z.boolean(),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'experimentId',
+          'showTable',
+          'showTimeseries',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('sql-explorer'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        savedQueryId: z.string(),
+        dataVizConfigIndex: z.number().exactOptional(),
+        blockConfig: z.array(z.string()),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'savedQueryId',
+          'blockConfig',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('metric-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        explorerAnalysisId: z.string(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('metric'),
+            dataset: z
+              .strictObject({
+                type: z.literal('metric'),
+                values: z.array(
+                  z
+                    .strictObject({
+                      name: z.string(),
+                      rowFilters: z.array(
+                        z
+                          .strictObject({
+                            operator: z.enum([
+                              '=',
+                              '!=',
+                              '<',
+                              '<=',
+                              '>',
+                              '>=',
+                              'between',
+                              'not_between',
+                              'in',
+                              'not_in',
+                              'contains',
+                              'not_contains',
+                              'matches_pattern',
+                              'not_matches_pattern',
+                              'starts_with',
+                              'ends_with',
+                              'is_null',
+                              'not_null',
+                              'is_true',
+                              'is_false',
+                              'sql_expr',
+                              'saved_filter',
+                            ]),
+                            column: z.string().exactOptional(),
+                            values: z.array(z.string()).exactOptional(),
+                          })
+                          .openapi({ required: ['operator'] }),
+                      ),
+                      type: z.literal('metric'),
+                      metricId: z.string(),
+                      unit: z.string().nullable(),
+                      denominatorUnit: z.string().nullable(),
+                      showAs: z
+                        .enum([
+                          'total',
+                          'per_unit',
+                          'percent_of_population',
+                          'per_population_member',
+                        ])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                        }),
+                    })
+                    .openapi({
+                      required: [
+                        'name',
+                        'rowFilters',
+                        'type',
+                        'metricId',
+                        'unit',
+                        'denominatorUnit',
+                      ],
+                    }),
+                ),
+                population: ExplorationPopulationSchema.exactOptional().openapi({
+                  description:
+                    "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                }),
+              })
+              .openapi({ required: ['type', 'values'] }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'explorerAnalysisId',
+          'config',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('fact-table-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        explorerAnalysisId: z.string(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('fact_table'),
+            dataset: z
+              .strictObject({
+                type: z.literal('fact_table'),
+                factTableId: z.string().nullable(),
+                values: z.array(
+                  z
+                    .strictObject({
+                      name: z.string(),
+                      rowFilters: z.array(
+                        z
+                          .strictObject({
+                            operator: z.enum([
+                              '=',
+                              '!=',
+                              '<',
+                              '<=',
+                              '>',
+                              '>=',
+                              'between',
+                              'not_between',
+                              'in',
+                              'not_in',
+                              'contains',
+                              'not_contains',
+                              'matches_pattern',
+                              'not_matches_pattern',
+                              'starts_with',
+                              'ends_with',
+                              'is_null',
+                              'not_null',
+                              'is_true',
+                              'is_false',
+                              'sql_expr',
+                              'saved_filter',
+                            ]),
+                            column: z.string().exactOptional(),
+                            values: z.array(z.string()).exactOptional(),
+                          })
+                          .openapi({ required: ['operator'] }),
+                      ),
+                      type: z.literal('fact_table'),
+                      valueType: z.enum(['unit_count', 'count', 'sum']),
+                      valueColumn: z.string().nullable(),
+                      unit: z.string().nullable(),
+                    })
+                    .openapi({
+                      required: ['name', 'rowFilters', 'type', 'valueType', 'valueColumn', 'unit'],
+                    }),
+                ),
+              })
+              .openapi({ required: ['type', 'factTableId', 'values'] }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'explorerAnalysisId',
+          'config',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('data-source-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        explorerAnalysisId: z.string(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('data_source'),
+            dataset: z
+              .strictObject({
+                type: z.literal('data_source'),
+                table: z.string(),
+                path: z.string(),
+                timestampColumn: z.string(),
+                columnTypes: z.record(
+                  z.string(),
+                  z.enum(['string', 'number', 'date', 'boolean', 'other']),
+                ),
+                values: z.array(
+                  z
+                    .strictObject({
+                      name: z.string(),
+                      rowFilters: z.array(
+                        z
+                          .strictObject({
+                            operator: z.enum([
+                              '=',
+                              '!=',
+                              '<',
+                              '<=',
+                              '>',
+                              '>=',
+                              'between',
+                              'not_between',
+                              'in',
+                              'not_in',
+                              'contains',
+                              'not_contains',
+                              'matches_pattern',
+                              'not_matches_pattern',
+                              'starts_with',
+                              'ends_with',
+                              'is_null',
+                              'not_null',
+                              'is_true',
+                              'is_false',
+                              'sql_expr',
+                              'saved_filter',
+                            ]),
+                            column: z.string().exactOptional(),
+                            values: z.array(z.string()).exactOptional(),
+                          })
+                          .openapi({ required: ['operator'] }),
+                      ),
+                      type: z.literal('data_source'),
+                      valueType: z.enum(['unit_count', 'count', 'sum']),
+                      valueColumn: z.string().nullable(),
+                      unit: z.string().nullable(),
+                    })
+                    .openapi({
+                      required: ['name', 'rowFilters', 'type', 'valueType', 'valueColumn', 'unit'],
+                    }),
+                ),
+              })
+              .openapi({
+                required: ['type', 'table', 'path', 'timestampColumn', 'columnTypes', 'values'],
+              }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'explorerAnalysisId',
+          'config',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('sql-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        explorerAnalysisId: z.string(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('sql'),
+            dataset: z
+              .strictObject({
+                type: z.literal('sql'),
+                sql: z.string(),
+                timestampColumn: z.string().nullable(),
+                columnTypes: z.record(
+                  z.string(),
+                  z.enum(['string', 'number', 'date', 'boolean', 'other']),
+                ),
+                values: z.array(
+                  z
+                    .strictObject({
+                      name: z.string(),
+                      rowFilters: z.array(
+                        z
+                          .strictObject({
+                            operator: z.enum([
+                              '=',
+                              '!=',
+                              '<',
+                              '<=',
+                              '>',
+                              '>=',
+                              'between',
+                              'not_between',
+                              'in',
+                              'not_in',
+                              'contains',
+                              'not_contains',
+                              'matches_pattern',
+                              'not_matches_pattern',
+                              'starts_with',
+                              'ends_with',
+                              'is_null',
+                              'not_null',
+                              'is_true',
+                              'is_false',
+                              'sql_expr',
+                              'saved_filter',
+                            ]),
+                            column: z.string().exactOptional(),
+                            values: z.array(z.string()).exactOptional(),
+                          })
+                          .openapi({ required: ['operator'] }),
+                      ),
+                      type: z.literal('sql'),
+                      valueType: z.enum(['unit_count', 'count', 'sum']),
+                      valueColumn: z.string().nullable(),
+                      unit: z.string().nullable(),
+                    })
+                    .openapi({
+                      required: ['name', 'rowFilters', 'type', 'valueType', 'valueColumn', 'unit'],
+                    }),
+                ),
+                hiddenColumns: z.array(z.string()).exactOptional(),
+              })
+              .openapi({ required: ['type', 'sql', 'timestampColumn', 'columnTypes', 'values'] }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'explorerAnalysisId',
+          'config',
+        ],
+      }),
+    z
+      .strictObject({
+        organization: z.string(),
+        id: z.string(),
+        uid: z.string(),
+        type: z.literal('funnel-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        explorerAnalysisId: z.string(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('funnel'),
+            dataset: z
+              .strictObject({
+                type: z.literal('funnel'),
+                unit: z.string().nullable(),
+                steps: z
+                  .array(
+                    z
+                      .strictObject({
+                        name: z.string(),
+                        factTableId: z.string(),
+                        rowFilters: z.array(
+                          z
+                            .strictObject({
+                              operator: z.enum([
+                                '=',
+                                '!=',
+                                '<',
+                                '<=',
+                                '>',
+                                '>=',
+                                'between',
+                                'not_between',
+                                'in',
+                                'not_in',
+                                'contains',
+                                'not_contains',
+                                'matches_pattern',
+                                'not_matches_pattern',
+                                'starts_with',
+                                'ends_with',
+                                'is_null',
+                                'not_null',
+                                'is_true',
+                                'is_false',
+                                'sql_expr',
+                                'saved_filter',
+                              ]),
+                              column: z.string().exactOptional(),
+                              values: z.array(z.string()).exactOptional(),
+                            })
+                            .openapi({ required: ['operator'] }),
+                        ),
+                        optional: z.boolean(),
+                        conversionWindow: z
+                          .union([
+                            z
+                              .strictObject({
+                                unit: z.enum(['weeks', 'days', 'hours', 'minutes']),
+                                value: z.number().gt(0),
+                              })
+                              .openapi({ required: ['unit', 'value'] }),
+                            z.null().nullable(),
+                          ])
+                          .exactOptional(),
+                      })
+                      .openapi({ required: ['name', 'factTableId', 'rowFilters', 'optional'] }),
+                  )
+                  .max(20),
+                concurrencyWindowSeconds: z.int().min(0).exactOptional(),
+                yAxisScale: z.enum(['count', 'percent']).exactOptional(),
+              })
+              .openapi({ required: ['type', 'unit', 'steps'] }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+        linkedFunnelMetricId: z.string().nullable().exactOptional(),
+      })
+      .openapi({
+        required: [
+          'organization',
+          'id',
+          'uid',
+          'type',
+          'title',
+          'description',
+          'explorerAnalysisId',
+          'config',
+        ],
+      }),
+  ])
+  .openapi('DashboardBlock')
+
+type DashboardDraftType = {
+  dashboardId: string
+  version: number
+  title: string
+  globalControls?: {
+    dateRange?: {
+      predefined:
+        | 'today'
+        | 'yesterday'
+        | 'last7Days'
+        | 'last30Days'
+        | 'last90Days'
+        | 'last12Months'
+        | 'lastCalendarYear'
+        | 'customLookback'
+        | 'customDateRange'
+      lookbackValue?: number | null
+      lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+      startDate?: string | null
+      endDate?: string | null
+    }
+    dateGranularity?: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+    projects?: string[]
+    experimentSearchString?: string
+  }
+  blocks: z.infer<typeof DashboardBlockSchema>[]
+  dateUpdated: string
+}
+
+type DashboardBlockInputType =
+  | {
+      type: 'markdown'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      content: string
+    }
+  | {
+      type: 'experiment-metadata'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      showDescription: boolean
+      showHypothesis: boolean
+      showVariationImages: boolean
+      variationIds?: string[]
+    }
+  | {
+      type: 'experiment-metric'
+      title: string
+      description: string
+      snapshotId: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      metricIds: string[]
+      variationIds: string[]
+      baselineRow: number
+      differenceType: 'absolute' | 'relative' | 'scaled'
+      columnsFilter: (
+        | 'Metric & Variation Names'
+        | 'Baseline Average'
+        | 'Variation Averages'
+        | 'Chance to Win'
+        | 'CI Graph'
+        | 'Lift'
+      )[]
+      sliceTagsFilter: string[]
+      metricTagFilter: string[]
+      sortBy: 'metrics' | 'metricTags' | 'significance' | 'change' | null
+      sortDirection: 'asc' | 'desc' | null
+    }
+  | {
+      type: 'metric-experiments'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      metricId: string
+      projects: string[]
+      experimentSearchString: string
+      differenceType: 'absolute' | 'relative' | 'scaled'
+      bandits: boolean
+      startDateRange?: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      endDateRange?: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      columns?: { id: string; visible: boolean }[]
+      globalControlSettings?: {
+        dateRange?: boolean
+        projects?: boolean
+        experimentSearchString?: boolean
+      }
+    }
+  | {
+      type: 'experiments-scaled-impact'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      dateRange: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      projects: string[]
+      experimentSearchString?: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      globalControlSettings?: {
+        dateRange?: boolean
+        projects?: boolean
+        experimentSearchString?: boolean
+      }
+      metricId: string
+    }
+  | {
+      type: 'experiments-win-rate'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      dateRange: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      projects: string[]
+      experimentSearchString?: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      globalControlSettings?: {
+        dateRange?: boolean
+        projects?: boolean
+        experimentSearchString?: boolean
+      }
+      showProjectBreakdown: boolean
+    }
+  | {
+      type: 'experiments-status'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      dateRange: {
+        predefined:
+          | 'today'
+          | 'yesterday'
+          | 'last7Days'
+          | 'last30Days'
+          | 'last90Days'
+          | 'last12Months'
+          | 'lastCalendarYear'
+          | 'customLookback'
+          | 'customDateRange'
+        lookbackValue?: number | null
+        lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+        startDate?: string | null
+        endDate?: string | null
+      }
+      projects: string[]
+      experimentSearchString?: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      globalControlSettings?: {
+        dateRange?: boolean
+        projects?: boolean
+        experimentSearchString?: boolean
+      }
+      dateGranularity?: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+    }
+  | {
+      type: 'experiment-dimension'
+      title: string
+      description: string
+      snapshotId: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      dimensionId: string
+      dimensionValues: string[]
+      metricIds: string[]
+      variationIds: string[]
+      baselineRow: number
+      differenceType: 'absolute' | 'relative' | 'scaled'
+      columnsFilter: (
+        | 'Metric & Variation Names'
+        | 'Baseline Average'
+        | 'Variation Averages'
+        | 'Chance to Win'
+        | 'CI Graph'
+        | 'Lift'
+      )[]
+      metricTagFilter: string[]
+      sortBy: 'metrics' | 'metricTags' | 'significance' | 'change' | null
+      sortDirection: 'asc' | 'desc' | null
+    }
+  | {
+      type: 'experiment-time-series'
+      title: string
+      description: string
+      snapshotId: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      metricId?: string
+      metricIds: string[]
+      variationIds: string[]
+      differenceType: 'absolute' | 'relative' | 'scaled'
+      sliceTagsFilter: string[]
+      metricTagFilter: string[]
+      sortBy: 'metrics' | 'metricTags' | 'significance' | 'change' | null
+      sortDirection: 'asc' | 'desc' | null
+    }
+  | {
+      type: 'experiment-traffic'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      experimentId: string
+      showTable: boolean
+      showTimeseries: boolean
+    }
+  | {
+      type: 'sql-explorer'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      savedQueryId: string
+      dataVizConfigIndex?: number
+      blockConfig: string[]
+    }
+  | {
+      type: 'metric-explorer'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      factMetricId: string
+      visualizationType: 'histogram' | 'bigNumber' | 'timeseries'
+      valueType: 'avg' | 'sum'
+      metricAnalysisId: string
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonMetricAnalysisId?: string
+      analysisSettings: {
+        userIdType: string
+        lookbackDays: number
+        populationType: 'metric' | 'factTable' | 'exposureQuery' | 'population' | 'segment'
+        populationId: string | null
+        additionalNumeratorFilters?: string[]
+        additionalDenominatorFilters?: string[]
+        startDate: string
+        endDate: string
+      }
+    }
+  | {
+      type: 'metric-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'metric'
+        dataset: {
+          type: 'metric'
+          values: {
+            name: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            type: 'metric'
+            metricId: string
+            unit: string | null
+            denominatorUnit: string | null
+            showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+          }[]
+          population?: z.infer<typeof ExplorationPopulationSchema>
+        }
+      }
+      explorerAnalysisId?: string
+    }
+  | {
+      type: 'fact-table-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'fact_table'
+        dataset: {
+          type: 'fact_table'
+          factTableId: string | null
+          values: {
+            name: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            type: 'fact_table'
+            valueType: 'unit_count' | 'count' | 'sum'
+            valueColumn: string | null
+            unit: string | null
+          }[]
+        }
+      }
+      explorerAnalysisId?: string
+    }
+  | {
+      type: 'data-source-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'data_source'
+        dataset: {
+          type: 'data_source'
+          table: string
+          path: string
+          timestampColumn: string
+          columnTypes: { [key: string]: 'string' | 'number' | 'date' | 'boolean' | 'other' }
+          values: {
+            name: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            type: 'data_source'
+            valueType: 'unit_count' | 'count' | 'sum'
+            valueColumn: string | null
+            unit: string | null
+          }[]
+        }
+      }
+      explorerAnalysisId?: string
+    }
+  | {
+      type: 'funnel-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'funnel'
+        dataset: {
+          type: 'funnel'
+          unit: string | null
+          steps: {
+            name: string
+            factTableId: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            optional: boolean
+            conversionWindow?: {
+              unit: 'weeks' | 'days' | 'hours' | 'minutes'
+              value: number
+            } | null
+          }[]
+          concurrencyWindowSeconds?: number
+          yAxisScale?: 'count' | 'percent'
+        }
+      }
+      linkedFunnelMetricId?: string | null
+      explorerAnalysisId?: string
+    }
+  | {
+      type: 'sql-exploration'
+      title: string
+      description: string
+      snapshotId?: string
+      layout?: { x: number; y: number; w: number; h: number; static?: boolean }
+      comparison?: {
+        enabled: boolean
+        mode?:
+          | 'previousPeriod'
+          | 'previousPeriodMatchDayOfWeek'
+          | 'previousYear'
+          | 'previousYearMatchDayOfWeek'
+          | 'custom'
+        previousTimeFrame?: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+      }
+      comparisonExplorerAnalysisId?: string
+      globalControlSettings?: { dateRange?: boolean }
+      config: {
+        datasource: string
+        dimensions: (
+          | {
+              dimensionType: 'date'
+              column: string | null
+              dateGranularity: 'auto' | 'hour' | 'day' | 'week' | 'month' | 'year'
+            }
+          | { dimensionType: 'dynamic'; column: string | null; maxValues: number }
+          | { dimensionType: 'static'; column: string; values: string[] }
+          | {
+              dimensionType: 'slice'
+              slices: {
+                name: string
+                filters: {
+                  operator:
+                    | '='
+                    | '!='
+                    | '<'
+                    | '<='
+                    | '>'
+                    | '>='
+                    | 'between'
+                    | 'not_between'
+                    | 'in'
+                    | 'not_in'
+                    | 'contains'
+                    | 'not_contains'
+                    | 'matches_pattern'
+                    | 'not_matches_pattern'
+                    | 'starts_with'
+                    | 'ends_with'
+                    | 'is_null'
+                    | 'not_null'
+                    | 'is_true'
+                    | 'is_false'
+                    | 'sql_expr'
+                    | 'saved_filter'
+                  column?: string
+                  values?: string[]
+                }[]
+              }[]
+            }
+        )[]
+        chartType:
+          | 'line'
+          | 'area'
+          | 'timeseries-table'
+          | 'table'
+          | 'bar'
+          | 'stackedBar'
+          | 'horizontalBar'
+          | 'stackedHorizontalBar'
+          | 'bigNumber'
+          | 'rawTable'
+        dateRange: {
+          predefined:
+            | 'today'
+            | 'yesterday'
+            | 'last7Days'
+            | 'last30Days'
+            | 'last90Days'
+            | 'last12Months'
+            | 'lastCalendarYear'
+            | 'customLookback'
+            | 'customDateRange'
+          lookbackValue?: number | null
+          lookbackUnit?: 'hour' | 'day' | 'week' | 'month' | null
+          startDate?: string | null
+          endDate?: string | null
+        }
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
+        chartSettings?: {
+          categoryAxisLabel?: string
+          valueAxisLabel?: string
+          anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
+        }
+        type: 'sql'
+        dataset: {
+          type: 'sql'
+          sql: string
+          timestampColumn: string | null
+          columnTypes: { [key: string]: 'string' | 'number' | 'date' | 'boolean' | 'other' }
+          values: {
+            name: string
+            rowFilters: {
+              operator:
+                | '='
+                | '!='
+                | '<'
+                | '<='
+                | '>'
+                | '>='
+                | 'between'
+                | 'not_between'
+                | 'in'
+                | 'not_in'
+                | 'contains'
+                | 'not_contains'
+                | 'matches_pattern'
+                | 'not_matches_pattern'
+                | 'starts_with'
+                | 'ends_with'
+                | 'is_null'
+                | 'not_null'
+                | 'is_true'
+                | 'is_false'
+                | 'sql_expr'
+                | 'saved_filter'
+              column?: string
+              values?: string[]
+            }[]
+            type: 'sql'
+            valueType: 'unit_count' | 'count' | 'sum'
+            valueColumn: string | null
+            unit: string | null
+          }[]
+          hiddenColumns?: string[]
+        }
+      }
+      explorerAnalysisId?: string
+    }
+
 type AnalyticsExplorationType = {
   id: string
   dateCreated: string
@@ -5512,7 +10119,7 @@ type AnalyticsExplorationType = {
             count: number
           }
     }[]
-    rawRows?: { [key: string]: unknown }[]
+    rawRows?: { [key: string]: any }[]
     truncated?: boolean
   }
   config:
@@ -5587,11 +10194,12 @@ type AnalyticsExplorationType = {
           startDate?: string | null
           endDate?: string | null
         }
-        showAs?: 'total' | 'per_unit' | 'percent_of_population'
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
         chartSettings?: {
           categoryAxisLabel?: string
           valueAxisLabel?: string
           anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
         }
         type: 'metric'
         dataset: {
@@ -5629,7 +10237,7 @@ type AnalyticsExplorationType = {
             metricId: string
             unit: string | null
             denominatorUnit: string | null
-            showAs?: 'total' | 'per_unit' | 'percent_of_population'
+            showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
           }[]
           population?: z.infer<typeof ExplorationPopulationSchema>
         }
@@ -5705,11 +10313,12 @@ type AnalyticsExplorationType = {
           startDate?: string | null
           endDate?: string | null
         }
-        showAs?: 'total' | 'per_unit' | 'percent_of_population'
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
         chartSettings?: {
           categoryAxisLabel?: string
           valueAxisLabel?: string
           anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
         }
         type: 'fact_table'
         dataset: {
@@ -5822,11 +10431,12 @@ type AnalyticsExplorationType = {
           startDate?: string | null
           endDate?: string | null
         }
-        showAs?: 'total' | 'per_unit' | 'percent_of_population'
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
         chartSettings?: {
           categoryAxisLabel?: string
           valueAxisLabel?: string
           anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
         }
         type: 'data_source'
         dataset: {
@@ -5942,11 +10552,12 @@ type AnalyticsExplorationType = {
           startDate?: string | null
           endDate?: string | null
         }
-        showAs?: 'total' | 'per_unit' | 'percent_of_population'
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
         chartSettings?: {
           categoryAxisLabel?: string
           valueAxisLabel?: string
           anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
         }
         type: 'sql'
         dataset: {
@@ -6062,11 +10673,12 @@ type AnalyticsExplorationType = {
           startDate?: string | null
           endDate?: string | null
         }
-        showAs?: 'total' | 'per_unit' | 'percent_of_population'
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
         chartSettings?: {
           categoryAxisLabel?: string
           valueAxisLabel?: string
           anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
         }
         type: 'funnel'
         dataset: {
@@ -6183,11 +10795,12 @@ type AnalyticsExplorationType = {
           startDate?: string | null
           endDate?: string | null
         }
-        showAs?: 'total' | 'per_unit' | 'percent_of_population'
+        showAs?: 'total' | 'per_unit' | 'percent_of_population' | 'per_population_member'
         chartSettings?: {
           categoryAxisLabel?: string
           valueAxisLabel?: string
           anchorYAxisToZero?: boolean
+          separateValueCharts?: boolean
         }
         type: 'journey'
         dataset: {
@@ -6255,7 +10868,7 @@ type RampScheduleTemplateType = {
         allEnvironments?: boolean | null
         environments?: string[] | null
         enabled?: boolean | null
-        force?: unknown
+        force?: any
       }
     }[]
   }[]
@@ -7304,6 +11917,35 @@ const ExperimentWithEnhancedStatusSchema = z
   })
   .openapi('ExperimentWithEnhancedStatus')
 
+const AdvisorySchema = z
+  .strictObject({
+    type: z
+      .string()
+      .openapi({
+        description: 'Identifies the finding. The shape of `subject` and `evidence` depends on it.',
+      }),
+    kind: z
+      .enum(['caution', 'insight'])
+      .openapi({
+        description:
+          'How to read the finding: `caution` is something to keep in mind when reading a result, and `insight` is something worth knowing. More kinds may be added, so handle values that are not listed here.',
+      }),
+    message: z.string().openapi({ description: 'A readable summary of the finding.' }),
+    subject: z
+      .record(z.string(), z.any())
+      .exactOptional()
+      .openapi({ description: 'What the finding relates to. Its shape depends on `type`.' }),
+    evidence: z
+      .record(z.string(), z.any())
+      .exactOptional()
+      .openapi({ description: 'The data that supports the message. Its shape depends on `type`.' }),
+  })
+  .openapi({
+    required: ['type', 'kind', 'message'],
+    description: 'An interesting finding about the results, with supporting data.',
+  })
+  .openapi('Advisory')
+
 const VisualChangesetSchema = z
   .strictObject({
     id: z.string().exactOptional(),
@@ -7826,6 +12468,8 @@ const SdkConnectionSchema = z
       }),
     includeExperimentNames: z.boolean().exactOptional(),
     includeRedirectExperiments: z.boolean().exactOptional(),
+    allowCustomJs: z.boolean().exactOptional(),
+    allowCrossOriginRedirects: z.boolean().exactOptional(),
     includeRuleIds: z.boolean().exactOptional(),
     includeProjectIdInMetadata: z.boolean().exactOptional(),
     includeCustomFieldsInMetadata: z.boolean().exactOptional(),
@@ -8003,6 +12647,8 @@ const SdkConnectionRevisionSettingsSchema = z
     includeDraftExperimentRefs: z.boolean().exactOptional(),
     includeExperimentNames: z.boolean().exactOptional(),
     includeRedirectExperiments: z.boolean().exactOptional(),
+    allowCustomJs: z.boolean().exactOptional(),
+    allowCrossOriginRedirects: z.boolean().exactOptional(),
     includeRuleIds: z.boolean().exactOptional(),
     includeProjectIdInMetadata: z.boolean().exactOptional(),
     includeCustomFieldsInMetadata: z.boolean().exactOptional(),
@@ -8353,11 +12999,11 @@ const PostgresConnectionSchema = z
     database: z.string(),
     user: z.string(),
     password: z.string(),
-    defaultSchema: z.string().exactOptional(),
-    ssl: z.boolean().exactOptional(),
-    caCert: z.string().exactOptional(),
-    clientCert: z.string().exactOptional(),
-    clientKey: z.string().exactOptional(),
+    defaultSchema: z.string().nullable().exactOptional(),
+    ssl: z.boolean().nullable().exactOptional(),
+    caCert: z.string().nullable().exactOptional(),
+    clientCert: z.string().nullable().exactOptional(),
+    clientKey: z.string().nullable().exactOptional(),
   })
   .openapi({ required: ['type', 'host', 'port', 'database', 'user', 'password'] })
   .openapi('PostgresConnection')
@@ -8370,11 +13016,11 @@ const RedshiftConnectionSchema = z
     database: z.string(),
     user: z.string(),
     password: z.string(),
-    defaultSchema: z.string().exactOptional(),
-    ssl: z.boolean().exactOptional(),
-    caCert: z.string().exactOptional(),
-    clientCert: z.string().exactOptional(),
-    clientKey: z.string().exactOptional(),
+    defaultSchema: z.string().nullable().exactOptional(),
+    ssl: z.boolean().nullable().exactOptional(),
+    caCert: z.string().nullable().exactOptional(),
+    clientCert: z.string().nullable().exactOptional(),
+    clientKey: z.string().nullable().exactOptional(),
   })
   .openapi({ required: ['type', 'host', 'port', 'database', 'user', 'password'] })
   .openapi('RedshiftConnection')
@@ -8387,11 +13033,11 @@ const VerticaConnectionSchema = z
     database: z.string(),
     user: z.string(),
     password: z.string(),
-    defaultSchema: z.string().exactOptional(),
-    ssl: z.boolean().exactOptional(),
-    caCert: z.string().exactOptional(),
-    clientCert: z.string().exactOptional(),
-    clientKey: z.string().exactOptional(),
+    defaultSchema: z.string().nullable().exactOptional(),
+    ssl: z.boolean().nullable().exactOptional(),
+    caCert: z.string().nullable().exactOptional(),
+    clientCert: z.string().nullable().exactOptional(),
+    clientKey: z.string().nullable().exactOptional(),
   })
   .openapi({ required: ['type', 'host', 'port', 'database', 'user', 'password'] })
   .openapi('VerticaConnection')
@@ -8404,10 +13050,10 @@ const MysqlConnectionSchema = z
     database: z.string(),
     user: z.string(),
     password: z.string(),
-    ssl: z.boolean().exactOptional(),
-    caCert: z.string().exactOptional(),
-    clientCert: z.string().exactOptional(),
-    clientKey: z.string().exactOptional(),
+    ssl: z.boolean().nullable().exactOptional(),
+    caCert: z.string().nullable().exactOptional(),
+    clientCert: z.string().nullable().exactOptional(),
+    clientKey: z.string().nullable().exactOptional(),
   })
   .openapi({ required: ['type', 'host', 'port', 'database', 'user', 'password'] })
   .openapi('MysqlConnection')
@@ -8420,15 +13066,19 @@ const MssqlConnectionSchema = z
     database: z.string(),
     user: z.string(),
     password: z.string(),
-    defaultSchema: z.string().exactOptional(),
-    requestTimeout: z.int().exactOptional(),
+    defaultSchema: z.string().nullable().exactOptional(),
+    requestTimeout: z.int().nullable().exactOptional(),
     options: z
-      .strictObject({
-        encrypt: z.boolean().exactOptional(),
-        trustServerCertificate: z.boolean().exactOptional(),
-      })
-      .exactOptional()
-      .openapi({ required: [] }),
+      .union([
+        z
+          .strictObject({
+            encrypt: z.boolean().exactOptional(),
+            trustServerCertificate: z.boolean().exactOptional(),
+          })
+          .openapi({ required: [] }),
+        z.null().nullable(),
+      ])
+      .exactOptional(),
   })
   .openapi({ required: ['type', 'server', 'port', 'database', 'user', 'password'] })
   .openapi('MssqlConnection')
@@ -8437,17 +13087,21 @@ const SnowflakeConnectionSchema = z
   .strictObject({
     type: z.literal('snowflake'),
     account: z.string(),
-    accessUrl: z.string().exactOptional(),
+    accessUrl: z.string().nullable().exactOptional(),
     username: z.string(),
-    password: z.string().exactOptional().openapi({ description: 'For `password` auth' }),
+    password: z.string().nullable().exactOptional().openapi({ description: 'For `password` auth' }),
     database: z.string(),
     schema: z.string(),
-    role: z.string().exactOptional(),
-    warehouse: z.string().exactOptional(),
-    authMethod: z.enum(['password', 'key-pair', 'workload-identity']).exactOptional(),
-    privateKey: z.string().exactOptional(),
-    privateKeyPassword: z.string().exactOptional(),
-    workloadIdentityProvider: z.enum(['AWS', 'AZURE', 'GCP']).exactOptional(),
+    role: z.string().nullable().exactOptional(),
+    warehouse: z.string().nullable().exactOptional(),
+    authMethod: z
+      .union([z.enum(['password', 'key-pair', 'workload-identity']), z.null().nullable()])
+      .exactOptional(),
+    privateKey: z.string().nullable().exactOptional(),
+    privateKeyPassword: z.string().nullable().exactOptional(),
+    workloadIdentityProvider: z
+      .union([z.enum(['AWS', 'AZURE', 'GCP']), z.null().nullable()])
+      .exactOptional(),
   })
   .openapi({ required: ['type', 'account', 'username', 'database', 'schema'] })
   .openapi('SnowflakeConnection')
@@ -8456,14 +13110,14 @@ const BigQueryConnectionSchema = z
   .strictObject({
     type: z.literal('bigquery'),
     authType: z
-      .enum(['auto', 'json'])
+      .union([z.enum(['auto', 'json']), z.null().nullable()])
       .exactOptional()
       .openapi({ description: "`auto` uses the server's own credentials: self-hosted only" }),
-    projectId: z.string().exactOptional(),
-    clientEmail: z.string().exactOptional(),
-    privateKey: z.string().exactOptional(),
-    apiEndpoint: z.string().exactOptional(),
-    reservation: z.string().exactOptional(),
+    projectId: z.string().nullable().exactOptional(),
+    clientEmail: z.string().nullable().exactOptional(),
+    privateKey: z.string().nullable().exactOptional(),
+    apiEndpoint: z.string().nullable().exactOptional(),
+    reservation: z.string().nullable().exactOptional(),
     defaultProject: z.string(),
     defaultDataset: z.string(),
   })
@@ -8474,21 +13128,21 @@ const AthenaConnectionSchema = z
   .strictObject({
     type: z.literal('athena'),
     authType: z
-      .enum(['auto', 'accessKey', 'assumeRole'])
+      .union([z.enum(['auto', 'accessKey', 'assumeRole']), z.null().nullable()])
       .exactOptional()
       .openapi({ description: "`auto` uses the server's own credentials: self-hosted only" }),
-    accessKeyId: z.string().exactOptional(),
-    secretAccessKey: z.string().exactOptional(),
-    assumeRoleARN: z.string().exactOptional(),
-    roleSessionName: z.string().exactOptional(),
-    durationSeconds: z.int().exactOptional(),
-    externalId: z.string().exactOptional(),
+    accessKeyId: z.string().nullable().exactOptional(),
+    secretAccessKey: z.string().nullable().exactOptional(),
+    assumeRoleARN: z.string().nullable().exactOptional(),
+    roleSessionName: z.string().nullable().exactOptional(),
+    durationSeconds: z.int().nullable().exactOptional(),
+    externalId: z.string().nullable().exactOptional(),
     region: z.string(),
-    database: z.string().exactOptional(),
+    database: z.string().nullable().exactOptional(),
     bucketUri: z.string(),
-    workGroup: z.string().exactOptional(),
-    catalog: z.string().exactOptional(),
-    resultReuseMaxAgeInMinutes: z.string().exactOptional(),
+    workGroup: z.string().nullable().exactOptional(),
+    catalog: z.string().nullable().exactOptional(),
+    resultReuseMaxAgeInMinutes: z.string().nullable().exactOptional(),
   })
   .openapi({ required: ['type', 'region', 'bucketUri'] })
   .openapi('AthenaConnection')
@@ -8497,25 +13151,27 @@ const PrestoConnectionSchema = z
   .strictObject({
     type: z.literal('presto'),
     engine: z.enum(['presto', 'trino']),
-    authType: z.enum(['basicAuth', 'none', 'customAuth', 'kerberos']).exactOptional(),
+    authType: z
+      .union([z.enum(['basicAuth', 'none', 'customAuth', 'kerberos']), z.null().nullable()])
+      .exactOptional(),
     host: z.string(),
     port: z.int(),
-    user: z.string().exactOptional().openapi({ description: 'Presto only' }),
-    trinoUser: z.string().exactOptional().openapi({ description: 'Trino only' }),
-    username: z.string().exactOptional().openapi({ description: 'For basicAuth' }),
-    password: z.string().exactOptional().openapi({ description: 'For basicAuth' }),
-    customAuth: z.string().exactOptional(),
-    kerberosServicePrincipal: z.string().exactOptional(),
-    kerberosClientPrincipal: z.string().exactOptional(),
-    kerberosUser: z.string().exactOptional(),
-    source: z.string().exactOptional(),
+    user: z.string().nullable().exactOptional().openapi({ description: 'Presto only' }),
+    trinoUser: z.string().nullable().exactOptional().openapi({ description: 'Trino only' }),
+    username: z.string().nullable().exactOptional().openapi({ description: 'For basicAuth' }),
+    password: z.string().nullable().exactOptional().openapi({ description: 'For basicAuth' }),
+    customAuth: z.string().nullable().exactOptional(),
+    kerberosServicePrincipal: z.string().nullable().exactOptional(),
+    kerberosClientPrincipal: z.string().nullable().exactOptional(),
+    kerberosUser: z.string().nullable().exactOptional(),
+    source: z.string().nullable().exactOptional(),
     catalog: z.string(),
     schema: z.string(),
-    requestTimeout: z.int().exactOptional(),
-    ssl: z.boolean().exactOptional(),
-    caCert: z.string().exactOptional(),
-    clientCert: z.string().exactOptional(),
-    clientKey: z.string().exactOptional(),
+    requestTimeout: z.int().nullable().exactOptional(),
+    ssl: z.boolean().nullable().exactOptional(),
+    caCert: z.string().nullable().exactOptional(),
+    clientCert: z.string().nullable().exactOptional(),
+    clientKey: z.string().nullable().exactOptional(),
   })
   .openapi({ required: ['type', 'engine', 'host', 'port', 'catalog', 'schema'] })
   .openapi('PrestoConnection')
@@ -8524,9 +13180,13 @@ const DatabricksConnectionSchema = z
   .strictObject({
     type: z.literal('databricks'),
     authType: z.enum(['pat', 'oauth-m2m']),
-    token: z.string().exactOptional().openapi({ description: 'For pat' }),
-    oauthClientId: z.string().exactOptional().openapi({ description: 'For oauth-m2m' }),
-    oauthClientSecret: z.string().exactOptional().openapi({ description: 'For oauth-m2m' }),
+    token: z.string().nullable().exactOptional().openapi({ description: 'For pat' }),
+    oauthClientId: z.string().nullable().exactOptional().openapi({ description: 'For oauth-m2m' }),
+    oauthClientSecret: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'For oauth-m2m' }),
     host: z.string(),
     port: z.int(),
     path: z.string(),
@@ -8540,19 +13200,20 @@ const ClickHouseConnectionSchema = z
     type: z.literal('clickhouse'),
     url: z.string(),
     port: z.int(),
-    username: z.string().exactOptional(),
+    username: z.string().nullable().exactOptional(),
     password: z.string(),
     database: z.string(),
-    maxExecutionTime: z.int().exactOptional(),
-    ssl: z.boolean().exactOptional(),
-    caCert: z.string().exactOptional(),
-    clientCert: z.string().exactOptional(),
-    clientKey: z.string().exactOptional(),
-    caCertPath: z.string().exactOptional(),
-    clientCertPath: z.string().exactOptional(),
-    clientKeyPath: z.string().exactOptional(),
+    maxExecutionTime: z.int().nullable().exactOptional(),
+    ssl: z.boolean().nullable().exactOptional(),
+    caCert: z.string().nullable().exactOptional(),
+    clientCert: z.string().nullable().exactOptional(),
+    clientKey: z.string().nullable().exactOptional(),
+    caCertPath: z.string().nullable().exactOptional(),
+    clientCertPath: z.string().nullable().exactOptional(),
+    clientKeyPath: z.string().nullable().exactOptional(),
     clientCertChainPath: z
       .string()
+      .nullable()
       .exactOptional()
       .openapi({
         description:
@@ -8568,7 +13229,7 @@ const MixpanelConnectionSchema = z
     username: z.string(),
     secret: z.string(),
     projectId: z.string(),
-    server: z.enum(['standard', 'eu']).exactOptional(),
+    server: z.union([z.enum(['standard', 'eu']), z.null().nullable()]).exactOptional(),
   })
   .openapi({ required: ['type', 'username', 'secret', 'projectId'] })
   .openapi('MixpanelConnection')
@@ -12569,7 +17230,7 @@ const ReportSchema: z.ZodType<ReportType> = z
       .exactOptional()
       .openapi({
         description:
-          'Visibility of the report. `private` (default) restricts access to the API caller and admins. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication.',
+          "Visibility of the report. `private` (default) restricts access to the report's owner. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication.",
       }),
     shareUrl: z
       .string()
@@ -12598,7 +17259,7 @@ const ReportSchema: z.ZodType<ReportType> = z
       .exactOptional()
       .openapi({ description: 'Snapshot ID (experiment-snapshot type only)' }),
     snapshotStatus: z
-      .enum(['running', 'success', 'error'])
+      .enum(['queued', 'running', 'success', 'error'])
       .exactOptional()
       .openapi({ description: 'Status of the latest snapshot (poll this after refresh)' }),
     snapshotError: z
@@ -12873,11 +17534,14 @@ const EventWebhookSchema = z
     enabled: z.boolean(),
     events: z
       .array(z.string())
-      .openapi({ description: 'Event names or wildcards such as "feature.*"' }),
+      .openapi({
+        description:
+          'Event names or wildcards such as "feature.*", or "*" for every event. A `datadog` webhook sends only the events it supports.',
+      }),
     projects: z.array(z.string()),
     tags: z.array(z.string()),
     environments: z.array(z.string()),
-    payloadType: z.enum(['raw', 'json', 'slack', 'discord']),
+    payloadType: z.enum(['raw', 'json', 'slack', 'discord', 'datadog']),
     method: z.enum(['POST', 'PUT', 'PATCH']),
     headers: z
       .record(z.string(), z.string())
@@ -12889,6 +17553,18 @@ const EventWebhookSchema = z
         description:
           'Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.',
       }),
+    datadog: z
+      .strictObject({
+        service: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              "The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.",
+          }),
+      })
+      .exactOptional()
+      .openapi({ description: 'Settings for the `datadog` payload type.', required: [] }),
     signingKey: z
       .string()
       .exactOptional()
@@ -13006,6 +17682,8 @@ const DashboardSchema: z.ZodType<DashboardType> = z
     experimentId: z.string().exactOptional(),
     isDefault: z.boolean(),
     isDeleted: z.boolean(),
+    isDraft: z.boolean().exactOptional(),
+    publishedVersion: z.int().exactOptional(),
     userId: z.string(),
     editLevel: z.enum(['published', 'private']),
     shareLevel: z.enum(['published', 'private']),
@@ -14093,7 +18771,7 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                   })
                   .openapi({ required: ['predefined'] }),
                 showAs: z
-                  .enum(['total', 'per_unit', 'percent_of_population'])
+                  .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                   .exactOptional()
                   .openapi({
                     description: 'Deprecated: use `showAs` on each metric value.',
@@ -14109,6 +18787,13 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                       .openapi({
                         description:
                           'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                      }),
+                    separateValueCharts: z
+                      .boolean()
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                       }),
                   })
                   .exactOptional()
@@ -14158,11 +18843,16 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                           unit: z.string().nullable(),
                           denominatorUnit: z.string().nullable(),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description:
-                                "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                             }),
                         })
                         .openapi({
@@ -14367,7 +19057,7 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                   })
                   .openapi({ required: ['predefined'] }),
                 showAs: z
-                  .enum(['total', 'per_unit', 'percent_of_population'])
+                  .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                   .exactOptional()
                   .openapi({
                     description: 'Deprecated: use `showAs` on each metric value.',
@@ -14383,6 +19073,13 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                       .openapi({
                         description:
                           'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                      }),
+                    separateValueCharts: z
+                      .boolean()
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                       }),
                   })
                   .exactOptional()
@@ -14631,7 +19328,7 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                   })
                   .openapi({ required: ['predefined'] }),
                 showAs: z
-                  .enum(['total', 'per_unit', 'percent_of_population'])
+                  .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                   .exactOptional()
                   .openapi({
                     description: 'Deprecated: use `showAs` on each metric value.',
@@ -14647,6 +19344,13 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                       .openapi({
                         description:
                           'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                      }),
+                    separateValueCharts: z
+                      .boolean()
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                       }),
                   })
                   .exactOptional()
@@ -14903,7 +19607,7 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                   })
                   .openapi({ required: ['predefined'] }),
                 showAs: z
-                  .enum(['total', 'per_unit', 'percent_of_population'])
+                  .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                   .exactOptional()
                   .openapi({
                     description: 'Deprecated: use `showAs` on each metric value.',
@@ -14919,6 +19623,13 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                       .openapi({
                         description:
                           'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                      }),
+                    separateValueCharts: z
+                      .boolean()
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                       }),
                   })
                   .exactOptional()
@@ -15175,7 +19886,7 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                   })
                   .openapi({ required: ['predefined'] }),
                 showAs: z
-                  .enum(['total', 'per_unit', 'percent_of_population'])
+                  .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                   .exactOptional()
                   .openapi({
                     description: 'Deprecated: use `showAs` on each metric value.',
@@ -15191,6 +19902,13 @@ const DashboardSchema: z.ZodType<DashboardType> = z
                       .openapi({
                         description:
                           'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                      }),
+                    separateValueCharts: z
+                      .boolean()
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                       }),
                   })
                   .exactOptional()
@@ -15311,6 +20029,2093 @@ const DashboardSchema: z.ZodType<DashboardType> = z
     ],
   })
   .openapi('Dashboard')
+
+const DashboardDraftSchema: z.ZodType<DashboardDraftType> = z
+  .strictObject({
+    dashboardId: z.string(),
+    version: z
+      .int()
+      .openapi({ description: 'The version this draft becomes when it is published.' }),
+    title: z.string(),
+    globalControls: z
+      .strictObject({
+        dateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['predefined'] }),
+        dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']).exactOptional(),
+        projects: z.array(z.string()).exactOptional(),
+        experimentSearchString: z.string().exactOptional(),
+      })
+      .exactOptional()
+      .openapi({ required: [] }),
+    blocks: z.array(DashboardBlockSchema),
+    dateUpdated: z.iso.datetime({ offset: true }),
+  })
+  .openapi({ required: ['dashboardId', 'version', 'title', 'blocks', 'dateUpdated'] })
+  .openapi('DashboardDraft')
+
+const DashboardBlockInputSchema: z.ZodType<DashboardBlockInputType> = z
+  .xor([
+    z
+      .strictObject({
+        type: z.literal('markdown'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        content: z.string(),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'content'] }),
+    z
+      .strictObject({
+        type: z.literal('experiment-metadata'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        showDescription: z.boolean(),
+        showHypothesis: z.boolean(),
+        showVariationImages: z.boolean(),
+        variationIds: z.array(z.string()).exactOptional(),
+      })
+      .openapi({
+        required: [
+          'type',
+          'title',
+          'description',
+          'experimentId',
+          'showDescription',
+          'showHypothesis',
+          'showVariationImages',
+        ],
+      }),
+    z
+      .strictObject({
+        type: z.literal('experiment-metric'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        metricIds: z.array(z.string()),
+        variationIds: z.array(z.string()),
+        baselineRow: z.number(),
+        differenceType: z.enum(['absolute', 'relative', 'scaled']),
+        columnsFilter: z.array(
+          z.enum([
+            'Metric & Variation Names',
+            'Baseline Average',
+            'Variation Averages',
+            'Chance to Win',
+            'CI Graph',
+            'Lift',
+          ]),
+        ),
+        sliceTagsFilter: z.array(z.string()),
+        metricTagFilter: z.array(z.string()),
+        sortBy: z.union([
+          z.enum(['metrics', 'metricTags', 'significance', 'change']),
+          z.null().nullable(),
+        ]),
+        sortDirection: z.union([z.enum(['asc', 'desc']), z.null().nullable()]),
+      })
+      .openapi({
+        required: [
+          'type',
+          'title',
+          'description',
+          'snapshotId',
+          'experimentId',
+          'metricIds',
+          'variationIds',
+          'baselineRow',
+          'differenceType',
+          'columnsFilter',
+          'sliceTagsFilter',
+          'metricTagFilter',
+          'sortBy',
+          'sortDirection',
+        ],
+      }),
+    z
+      .strictObject({
+        type: z.literal('metric-experiments'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        metricId: z.string(),
+        projects: z.array(z.string()),
+        experimentSearchString: z.string(),
+        differenceType: z.enum(['absolute', 'relative', 'scaled']),
+        bandits: z.boolean(),
+        startDateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['predefined'] }),
+        endDateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['predefined'] }),
+        columns: z
+          .array(
+            z
+              .strictObject({ id: z.string(), visible: z.boolean() })
+              .openapi({ required: ['id', 'visible'] }),
+          )
+          .exactOptional(),
+        globalControlSettings: z
+          .strictObject({
+            dateRange: z.boolean().exactOptional(),
+            projects: z.boolean().exactOptional(),
+            experimentSearchString: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: [] }),
+      })
+      .openapi({
+        required: [
+          'type',
+          'title',
+          'description',
+          'metricId',
+          'projects',
+          'experimentSearchString',
+          'differenceType',
+          'bandits',
+        ],
+      }),
+    z
+      .strictObject({
+        type: z.literal('experiments-scaled-impact'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        dateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .openapi({ required: ['predefined'] }),
+        projects: z.array(z.string()),
+        experimentSearchString: z.string().exactOptional(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        globalControlSettings: z
+          .strictObject({
+            dateRange: z.boolean().exactOptional(),
+            projects: z.boolean().exactOptional(),
+            experimentSearchString: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: [] }),
+        metricId: z.string(),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'dateRange', 'projects', 'metricId'] }),
+    z
+      .strictObject({
+        type: z.literal('experiments-win-rate'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        dateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .openapi({ required: ['predefined'] }),
+        projects: z.array(z.string()),
+        experimentSearchString: z.string().exactOptional(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        globalControlSettings: z
+          .strictObject({
+            dateRange: z.boolean().exactOptional(),
+            projects: z.boolean().exactOptional(),
+            experimentSearchString: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: [] }),
+        showProjectBreakdown: z.boolean(),
+      })
+      .openapi({
+        required: ['type', 'title', 'description', 'dateRange', 'projects', 'showProjectBreakdown'],
+      }),
+    z
+      .strictObject({
+        type: z.literal('experiments-status'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        dateRange: z
+          .strictObject({
+            predefined: z.enum([
+              'today',
+              'yesterday',
+              'last7Days',
+              'last30Days',
+              'last90Days',
+              'last12Months',
+              'lastCalendarYear',
+              'customLookback',
+              'customDateRange',
+            ]),
+            lookbackValue: z.number().nullable().exactOptional(),
+            lookbackUnit: z
+              .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+              .exactOptional(),
+            startDate: z.string().nullable().exactOptional(),
+            endDate: z.string().nullable().exactOptional(),
+          })
+          .openapi({ required: ['predefined'] }),
+        projects: z.array(z.string()),
+        experimentSearchString: z.string().exactOptional(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        globalControlSettings: z
+          .strictObject({
+            dateRange: z.boolean().exactOptional(),
+            projects: z.boolean().exactOptional(),
+            experimentSearchString: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: [] }),
+        dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']).exactOptional(),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'dateRange', 'projects'] }),
+    z
+      .strictObject({
+        type: z.literal('experiment-dimension'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        dimensionId: z.string(),
+        dimensionValues: z.array(z.string()),
+        metricIds: z.array(z.string()),
+        variationIds: z.array(z.string()),
+        baselineRow: z.number(),
+        differenceType: z.enum(['absolute', 'relative', 'scaled']),
+        columnsFilter: z.array(
+          z.enum([
+            'Metric & Variation Names',
+            'Baseline Average',
+            'Variation Averages',
+            'Chance to Win',
+            'CI Graph',
+            'Lift',
+          ]),
+        ),
+        metricTagFilter: z.array(z.string()),
+        sortBy: z.union([
+          z.enum(['metrics', 'metricTags', 'significance', 'change']),
+          z.null().nullable(),
+        ]),
+        sortDirection: z.union([z.enum(['asc', 'desc']), z.null().nullable()]),
+      })
+      .openapi({
+        required: [
+          'type',
+          'title',
+          'description',
+          'snapshotId',
+          'experimentId',
+          'dimensionId',
+          'dimensionValues',
+          'metricIds',
+          'variationIds',
+          'baselineRow',
+          'differenceType',
+          'columnsFilter',
+          'metricTagFilter',
+          'sortBy',
+          'sortDirection',
+        ],
+      }),
+    z
+      .strictObject({
+        type: z.literal('experiment-time-series'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        metricId: z.string().exactOptional(),
+        metricIds: z.array(z.string()),
+        variationIds: z.array(z.string()),
+        differenceType: z.enum(['absolute', 'relative', 'scaled']),
+        sliceTagsFilter: z.array(z.string()),
+        metricTagFilter: z.array(z.string()),
+        sortBy: z.union([
+          z.enum(['metrics', 'metricTags', 'significance', 'change']),
+          z.null().nullable(),
+        ]),
+        sortDirection: z.union([z.enum(['asc', 'desc']), z.null().nullable()]),
+      })
+      .openapi({
+        required: [
+          'type',
+          'title',
+          'description',
+          'snapshotId',
+          'experimentId',
+          'metricIds',
+          'variationIds',
+          'differenceType',
+          'sliceTagsFilter',
+          'metricTagFilter',
+          'sortBy',
+          'sortDirection',
+        ],
+      }),
+    z
+      .strictObject({
+        type: z.literal('experiment-traffic'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        experimentId: z.string(),
+        showTable: z.boolean(),
+        showTimeseries: z.boolean(),
+      })
+      .openapi({
+        required: ['type', 'title', 'description', 'experimentId', 'showTable', 'showTimeseries'],
+      }),
+    z
+      .strictObject({
+        type: z.literal('sql-explorer'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        savedQueryId: z.string(),
+        dataVizConfigIndex: z.number().exactOptional(),
+        blockConfig: z.array(z.string()),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'savedQueryId', 'blockConfig'] }),
+    z
+      .strictObject({
+        type: z.literal('metric-explorer'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        factMetricId: z.string(),
+        visualizationType: z.enum(['histogram', 'bigNumber', 'timeseries']),
+        valueType: z.enum(['avg', 'sum']),
+        metricAnalysisId: z.string(),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonMetricAnalysisId: z.string().exactOptional(),
+        analysisSettings: z
+          .strictObject({
+            userIdType: z.string(),
+            lookbackDays: z.number(),
+            populationType: z.enum([
+              'metric',
+              'factTable',
+              'exposureQuery',
+              'population',
+              'segment',
+            ]),
+            populationId: z.string().nullable(),
+            additionalNumeratorFilters: z.array(z.string()).exactOptional(),
+            additionalDenominatorFilters: z.array(z.string()).exactOptional(),
+            startDate: z.string(),
+            endDate: z.string(),
+          })
+          .openapi({
+            required: [
+              'userIdType',
+              'lookbackDays',
+              'populationType',
+              'populationId',
+              'startDate',
+              'endDate',
+            ],
+          }),
+      })
+      .openapi({
+        required: [
+          'type',
+          'title',
+          'description',
+          'factMetricId',
+          'visualizationType',
+          'valueType',
+          'metricAnalysisId',
+          'analysisSettings',
+        ],
+      }),
+    z
+      .strictObject({
+        type: z.literal('metric-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('metric'),
+            dataset: z
+              .strictObject({
+                type: z.literal('metric'),
+                values: z.array(
+                  z
+                    .strictObject({
+                      name: z.string(),
+                      rowFilters: z.array(
+                        z
+                          .strictObject({
+                            operator: z.enum([
+                              '=',
+                              '!=',
+                              '<',
+                              '<=',
+                              '>',
+                              '>=',
+                              'between',
+                              'not_between',
+                              'in',
+                              'not_in',
+                              'contains',
+                              'not_contains',
+                              'matches_pattern',
+                              'not_matches_pattern',
+                              'starts_with',
+                              'ends_with',
+                              'is_null',
+                              'not_null',
+                              'is_true',
+                              'is_false',
+                              'sql_expr',
+                              'saved_filter',
+                            ]),
+                            column: z.string().exactOptional(),
+                            values: z.array(z.string()).exactOptional(),
+                          })
+                          .openapi({ required: ['operator'] }),
+                      ),
+                      type: z.literal('metric'),
+                      metricId: z.string(),
+                      unit: z.string().nullable(),
+                      denominatorUnit: z.string().nullable(),
+                      showAs: z
+                        .enum([
+                          'total',
+                          'per_unit',
+                          'percent_of_population',
+                          'per_population_member',
+                        ])
+                        .exactOptional()
+                        .openapi({
+                          description:
+                            "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
+                        }),
+                    })
+                    .openapi({
+                      required: [
+                        'name',
+                        'rowFilters',
+                        'type',
+                        'metricId',
+                        'unit',
+                        'denominatorUnit',
+                      ],
+                    }),
+                ),
+                population: ExplorationPopulationSchema.exactOptional().openapi({
+                  description:
+                    "**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.",
+                }),
+              })
+              .openapi({ required: ['type', 'values'] }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+        explorerAnalysisId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.',
+          }),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'config'] }),
+    z
+      .strictObject({
+        type: z.literal('fact-table-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('fact_table'),
+            dataset: z
+              .strictObject({
+                type: z.literal('fact_table'),
+                factTableId: z.string().nullable(),
+                values: z.array(
+                  z
+                    .strictObject({
+                      name: z.string(),
+                      rowFilters: z.array(
+                        z
+                          .strictObject({
+                            operator: z.enum([
+                              '=',
+                              '!=',
+                              '<',
+                              '<=',
+                              '>',
+                              '>=',
+                              'between',
+                              'not_between',
+                              'in',
+                              'not_in',
+                              'contains',
+                              'not_contains',
+                              'matches_pattern',
+                              'not_matches_pattern',
+                              'starts_with',
+                              'ends_with',
+                              'is_null',
+                              'not_null',
+                              'is_true',
+                              'is_false',
+                              'sql_expr',
+                              'saved_filter',
+                            ]),
+                            column: z.string().exactOptional(),
+                            values: z.array(z.string()).exactOptional(),
+                          })
+                          .openapi({ required: ['operator'] }),
+                      ),
+                      type: z.literal('fact_table'),
+                      valueType: z.enum(['unit_count', 'count', 'sum']),
+                      valueColumn: z.string().nullable(),
+                      unit: z.string().nullable(),
+                    })
+                    .openapi({
+                      required: ['name', 'rowFilters', 'type', 'valueType', 'valueColumn', 'unit'],
+                    }),
+                ),
+              })
+              .openapi({ required: ['type', 'factTableId', 'values'] }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+        explorerAnalysisId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.',
+          }),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'config'] }),
+    z
+      .strictObject({
+        type: z.literal('data-source-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('data_source'),
+            dataset: z
+              .strictObject({
+                type: z.literal('data_source'),
+                table: z.string(),
+                path: z.string(),
+                timestampColumn: z.string(),
+                columnTypes: z.record(
+                  z.string(),
+                  z.enum(['string', 'number', 'date', 'boolean', 'other']),
+                ),
+                values: z.array(
+                  z
+                    .strictObject({
+                      name: z.string(),
+                      rowFilters: z.array(
+                        z
+                          .strictObject({
+                            operator: z.enum([
+                              '=',
+                              '!=',
+                              '<',
+                              '<=',
+                              '>',
+                              '>=',
+                              'between',
+                              'not_between',
+                              'in',
+                              'not_in',
+                              'contains',
+                              'not_contains',
+                              'matches_pattern',
+                              'not_matches_pattern',
+                              'starts_with',
+                              'ends_with',
+                              'is_null',
+                              'not_null',
+                              'is_true',
+                              'is_false',
+                              'sql_expr',
+                              'saved_filter',
+                            ]),
+                            column: z.string().exactOptional(),
+                            values: z.array(z.string()).exactOptional(),
+                          })
+                          .openapi({ required: ['operator'] }),
+                      ),
+                      type: z.literal('data_source'),
+                      valueType: z.enum(['unit_count', 'count', 'sum']),
+                      valueColumn: z.string().nullable(),
+                      unit: z.string().nullable(),
+                    })
+                    .openapi({
+                      required: ['name', 'rowFilters', 'type', 'valueType', 'valueColumn', 'unit'],
+                    }),
+                ),
+              })
+              .openapi({
+                required: ['type', 'table', 'path', 'timestampColumn', 'columnTypes', 'values'],
+              }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+        explorerAnalysisId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.',
+          }),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'config'] }),
+    z
+      .strictObject({
+        type: z.literal('funnel-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('funnel'),
+            dataset: z
+              .strictObject({
+                type: z.literal('funnel'),
+                unit: z.string().nullable(),
+                steps: z
+                  .array(
+                    z
+                      .strictObject({
+                        name: z.string(),
+                        factTableId: z.string(),
+                        rowFilters: z.array(
+                          z
+                            .strictObject({
+                              operator: z.enum([
+                                '=',
+                                '!=',
+                                '<',
+                                '<=',
+                                '>',
+                                '>=',
+                                'between',
+                                'not_between',
+                                'in',
+                                'not_in',
+                                'contains',
+                                'not_contains',
+                                'matches_pattern',
+                                'not_matches_pattern',
+                                'starts_with',
+                                'ends_with',
+                                'is_null',
+                                'not_null',
+                                'is_true',
+                                'is_false',
+                                'sql_expr',
+                                'saved_filter',
+                              ]),
+                              column: z.string().exactOptional(),
+                              values: z.array(z.string()).exactOptional(),
+                            })
+                            .openapi({ required: ['operator'] }),
+                        ),
+                        optional: z.boolean(),
+                        conversionWindow: z
+                          .union([
+                            z
+                              .strictObject({
+                                unit: z.enum(['weeks', 'days', 'hours', 'minutes']),
+                                value: z.number().gt(0),
+                              })
+                              .openapi({ required: ['unit', 'value'] }),
+                            z.null().nullable(),
+                          ])
+                          .exactOptional(),
+                      })
+                      .openapi({ required: ['name', 'factTableId', 'rowFilters', 'optional'] }),
+                  )
+                  .max(20),
+                concurrencyWindowSeconds: z.int().min(0).exactOptional(),
+                yAxisScale: z.enum(['count', 'percent']).exactOptional(),
+              })
+              .openapi({ required: ['type', 'unit', 'steps'] }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+        linkedFunnelMetricId: z.string().nullable().exactOptional(),
+        explorerAnalysisId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.',
+          }),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'config'] }),
+    z
+      .strictObject({
+        type: z.literal('sql-exploration'),
+        title: z.string(),
+        description: z.string(),
+        snapshotId: z.string().exactOptional(),
+        layout: z
+          .strictObject({
+            x: z.int().min(0).max(23),
+            y: z.int().min(0),
+            w: z.int().min(1).max(24),
+            h: z.int().min(1),
+            static: z.boolean().exactOptional(),
+          })
+          .exactOptional()
+          .openapi({ required: ['x', 'y', 'w', 'h'] }),
+        comparison: z
+          .strictObject({
+            enabled: z.boolean(),
+            mode: z
+              .enum([
+                'previousPeriod',
+                'previousPeriodMatchDayOfWeek',
+                'previousYear',
+                'previousYearMatchDayOfWeek',
+                'custom',
+              ])
+              .exactOptional(),
+            previousTimeFrame: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .exactOptional()
+              .openapi({ required: ['predefined'] }),
+          })
+          .exactOptional()
+          .openapi({ required: ['enabled'] }),
+        comparisonExplorerAnalysisId: z.string().exactOptional(),
+        globalControlSettings: z
+          .strictObject({ dateRange: z.boolean().exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+        config: z
+          .strictObject({
+            datasource: z.string().openapi({ description: 'ID of the datasource to query' }),
+            dimensions: z.array(
+              z.xor([
+                z
+                  .strictObject({
+                    dimensionType: z.literal('date'),
+                    column: z.string().nullable(),
+                    dateGranularity: z.enum(['auto', 'hour', 'day', 'week', 'month', 'year']),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'dateGranularity'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('dynamic'),
+                    column: z.string().nullable(),
+                    maxValues: z.number(),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'maxValues'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('static'),
+                    column: z.string(),
+                    values: z.array(z.string()),
+                  })
+                  .openapi({ required: ['dimensionType', 'column', 'values'] }),
+                z
+                  .strictObject({
+                    dimensionType: z.literal('slice'),
+                    slices: z.array(
+                      z
+                        .strictObject({
+                          name: z.string(),
+                          filters: z.array(
+                            z
+                              .strictObject({
+                                operator: z.enum([
+                                  '=',
+                                  '!=',
+                                  '<',
+                                  '<=',
+                                  '>',
+                                  '>=',
+                                  'between',
+                                  'not_between',
+                                  'in',
+                                  'not_in',
+                                  'contains',
+                                  'not_contains',
+                                  'matches_pattern',
+                                  'not_matches_pattern',
+                                  'starts_with',
+                                  'ends_with',
+                                  'is_null',
+                                  'not_null',
+                                  'is_true',
+                                  'is_false',
+                                  'sql_expr',
+                                  'saved_filter',
+                                ]),
+                                column: z.string().exactOptional(),
+                                values: z.array(z.string()).exactOptional(),
+                              })
+                              .openapi({ required: ['operator'] }),
+                          ),
+                        })
+                        .openapi({ required: ['name', 'filters'] }),
+                    ),
+                  })
+                  .openapi({ required: ['dimensionType', 'slices'] }),
+              ]),
+            ),
+            chartType: z.enum([
+              'line',
+              'area',
+              'timeseries-table',
+              'table',
+              'bar',
+              'stackedBar',
+              'horizontalBar',
+              'stackedHorizontalBar',
+              'bigNumber',
+              'rawTable',
+            ]),
+            dateRange: z
+              .strictObject({
+                predefined: z.enum([
+                  'today',
+                  'yesterday',
+                  'last7Days',
+                  'last30Days',
+                  'last90Days',
+                  'last12Months',
+                  'lastCalendarYear',
+                  'customLookback',
+                  'customDateRange',
+                ]),
+                lookbackValue: z.number().nullable().exactOptional(),
+                lookbackUnit: z
+                  .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                  .exactOptional(),
+                startDate: z.string().nullable().exactOptional(),
+                endDate: z.string().nullable().exactOptional(),
+              })
+              .openapi({ required: ['predefined'] }),
+            showAs: z
+              .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
+              .exactOptional()
+              .openapi({
+                description: 'Deprecated: use `showAs` on each metric value.',
+                deprecated: true,
+              }),
+            chartSettings: z
+              .strictObject({
+                categoryAxisLabel: z.string().exactOptional(),
+                valueAxisLabel: z.string().exactOptional(),
+                anchorYAxisToZero: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                  }),
+                separateValueCharts: z
+                  .boolean()
+                  .exactOptional()
+                  .openapi({
+                    description:
+                      'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
+                  }),
+              })
+              .exactOptional()
+              .openapi({ required: [] }),
+            type: z.literal('sql'),
+            dataset: z
+              .strictObject({
+                type: z.literal('sql'),
+                sql: z.string(),
+                timestampColumn: z.string().nullable(),
+                columnTypes: z.record(
+                  z.string(),
+                  z.enum(['string', 'number', 'date', 'boolean', 'other']),
+                ),
+                values: z.array(
+                  z
+                    .strictObject({
+                      name: z.string(),
+                      rowFilters: z.array(
+                        z
+                          .strictObject({
+                            operator: z.enum([
+                              '=',
+                              '!=',
+                              '<',
+                              '<=',
+                              '>',
+                              '>=',
+                              'between',
+                              'not_between',
+                              'in',
+                              'not_in',
+                              'contains',
+                              'not_contains',
+                              'matches_pattern',
+                              'not_matches_pattern',
+                              'starts_with',
+                              'ends_with',
+                              'is_null',
+                              'not_null',
+                              'is_true',
+                              'is_false',
+                              'sql_expr',
+                              'saved_filter',
+                            ]),
+                            column: z.string().exactOptional(),
+                            values: z.array(z.string()).exactOptional(),
+                          })
+                          .openapi({ required: ['operator'] }),
+                      ),
+                      type: z.literal('sql'),
+                      valueType: z.enum(['unit_count', 'count', 'sum']),
+                      valueColumn: z.string().nullable(),
+                      unit: z.string().nullable(),
+                    })
+                    .openapi({
+                      required: ['name', 'rowFilters', 'type', 'valueType', 'valueColumn', 'unit'],
+                    }),
+                ),
+                hiddenColumns: z.array(z.string()).exactOptional(),
+              })
+              .openapi({ required: ['type', 'sql', 'timestampColumn', 'columnTypes', 'values'] }),
+          })
+          .openapi({
+            required: ['datasource', 'dimensions', 'chartType', 'dateRange', 'type', 'dataset'],
+          }),
+        explorerAnalysisId: z
+          .string()
+          .exactOptional()
+          .openapi({
+            description:
+              'The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.',
+          }),
+      })
+      .openapi({ required: ['type', 'title', 'description', 'config'] }),
+  ])
+  .openapi('DashboardBlockInput')
 
 const ContextualBanditSchema = z
   .strictObject({
@@ -16345,7 +23150,7 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
             })
             .openapi({ required: ['predefined'] }),
           showAs: z
-            .enum(['total', 'per_unit', 'percent_of_population'])
+            .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
             .exactOptional()
             .openapi({
               description: 'Deprecated: use `showAs` on each metric value.',
@@ -16361,6 +23166,13 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
                 .openapi({
                   description:
                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                }),
+              separateValueCharts: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                 }),
             })
             .exactOptional()
@@ -16410,11 +23222,11 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
                     unit: z.string().nullable(),
                     denominatorUnit: z.string().nullable(),
                     showAs: z
-                      .enum(['total', 'per_unit', 'percent_of_population'])
+                      .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                       .exactOptional()
                       .openapi({
                         description:
-                          "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                          "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                       }),
                   })
                   .openapi({
@@ -16537,7 +23349,7 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
             })
             .openapi({ required: ['predefined'] }),
           showAs: z
-            .enum(['total', 'per_unit', 'percent_of_population'])
+            .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
             .exactOptional()
             .openapi({
               description: 'Deprecated: use `showAs` on each metric value.',
@@ -16553,6 +23365,13 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
                 .openapi({
                   description:
                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                }),
+              separateValueCharts: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                 }),
             })
             .exactOptional()
@@ -16719,7 +23538,7 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
             })
             .openapi({ required: ['predefined'] }),
           showAs: z
-            .enum(['total', 'per_unit', 'percent_of_population'])
+            .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
             .exactOptional()
             .openapi({
               description: 'Deprecated: use `showAs` on each metric value.',
@@ -16735,6 +23554,13 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
                 .openapi({
                   description:
                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                }),
+              separateValueCharts: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                 }),
             })
             .exactOptional()
@@ -16909,7 +23735,7 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
             })
             .openapi({ required: ['predefined'] }),
           showAs: z
-            .enum(['total', 'per_unit', 'percent_of_population'])
+            .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
             .exactOptional()
             .openapi({
               description: 'Deprecated: use `showAs` on each metric value.',
@@ -16925,6 +23751,13 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
                 .openapi({
                   description:
                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                }),
+              separateValueCharts: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                 }),
             })
             .exactOptional()
@@ -17097,7 +23930,7 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
             })
             .openapi({ required: ['predefined'] }),
           showAs: z
-            .enum(['total', 'per_unit', 'percent_of_population'])
+            .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
             .exactOptional()
             .openapi({
               description: 'Deprecated: use `showAs` on each metric value.',
@@ -17113,6 +23946,13 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
                 .openapi({
                   description:
                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                }),
+              separateValueCharts: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                 }),
             })
             .exactOptional()
@@ -17290,7 +24130,7 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
             })
             .openapi({ required: ['predefined'] }),
           showAs: z
-            .enum(['total', 'per_unit', 'percent_of_population'])
+            .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
             .exactOptional()
             .openapi({
               description: 'Deprecated: use `showAs` on each metric value.',
@@ -17306,6 +24146,13 @@ const AnalyticsExplorationSchema: z.ZodType<AnalyticsExplorationType> = z
                 .openapi({
                   description:
                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                }),
+              separateValueCharts: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                 }),
             })
             .exactOptional()
@@ -18120,8 +24967,27 @@ const ConfirmationHeldSchema = z
   .openapi('ConfirmationHeld')
 
 const ExperimentSnapshotSchema = z
-  .strictObject({ id: z.string(), experiment: z.string(), status: z.string() })
-  .openapi({ required: ['id', 'experiment', 'status'] })
+  .strictObject({
+    id: z.string(),
+    experiment: z.string(),
+    status: z
+      .enum(['queued', 'running', 'success', 'error'])
+      .openapi({
+        description:
+          '"queued" until the update starts, "running" while it is in progress, then "success" or "error"',
+      }),
+    error: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Why the update failed. Present only when "status" is "error"' }),
+    updateScope: z
+      .enum(['all_metrics', 'new_metrics'])
+      .openapi({
+        description:
+          '"new_metrics" when the update computed only the metrics added since the latest results, otherwise "all_metrics".',
+      }),
+  })
+  .openapi({ required: ['id', 'experiment', 'status', 'updateScope'] })
   .openapi('ExperimentSnapshot')
 
 const VisualChangeSchema = z
@@ -18251,6 +25117,46 @@ const ApiErrorDimensionAlreadyUpToDateDetailsSchema = z
   .strictObject({ overallResultsAsOf: z.string() })
   .openapi({ required: ['overallResultsAsOf'] })
   .openapi('ApiErrorDimensionAlreadyUpToDateDetails')
+
+const ApiErrorMetricsAlreadyUpToDateDetailsSchema = z
+  .strictObject({
+    latestSnapshotId: z
+      .string()
+      .openapi({ description: 'The snapshot of the latest Overall Results' }),
+  })
+  .openapi({ required: ['latestSnapshotId'] })
+  .openapi('ApiErrorMetricsAlreadyUpToDateDetails')
+
+const ApiErrorSnapshotInProgressDetailsSchema = z
+  .strictObject({
+    snapshotId: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The snapshot of the update. Poll it to know its status. Absent when it isn't known",
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('ApiErrorSnapshotInProgressDetails')
+
+const ApiErrorNewMetricsUpdateUnavailableDetailsSchema = z
+  .strictObject({
+    reason: z.enum([
+      'no_base_snapshot',
+      'not_latest_phase',
+      'phase_ended',
+      'unsupported_experiment_type',
+      'unsupported_data_source',
+      'incremental_pipeline',
+      'metric_not_supported',
+      'settings_changed',
+      'analysis_dates_changed',
+      'base_incomplete',
+    ]),
+  })
+  .openapi({ required: ['reason'] })
+  .openapi('ApiErrorNewMetricsUpdateUnavailableDetails')
 
 const ApiErrorInvalidTrackingKeyDetailsSchema = z
   .strictObject({ pattern: z.string(), example: z.string() })
@@ -18970,8 +25876,27 @@ const PublishedFeatureDraftsSchema = z
   .openapi('PublishedFeatureDrafts')
 
 const SnapshotSchema = z
-  .strictObject({ id: z.string(), experiment: z.string(), status: z.string() })
-  .openapi({ required: ['id', 'experiment', 'status'] })
+  .strictObject({
+    id: z.string(),
+    experiment: z.string(),
+    status: z
+      .enum(['queued', 'running', 'success', 'error'])
+      .openapi({
+        description:
+          '"queued" until the update starts, "running" while it is in progress, then "success" or "error"',
+      }),
+    error: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Why the update failed. Present only when "status" is "error"' }),
+    updateScope: z
+      .enum(['all_metrics', 'new_metrics'])
+      .openapi({
+        description:
+          '"new_metrics" when the update computed only the metrics added since the latest results, otherwise "all_metrics".',
+      }),
+  })
+  .openapi({ required: ['id', 'experiment', 'status', 'updateScope'] })
   .openapi('Snapshot')
 
 const ScreenshotSchema = z
@@ -20620,6 +27545,47 @@ const GlobalRoleParamsSchema = z
     description: 'Name of the global role',
   })
 
+const PathParamsSchema = z
+  .string()
+  .min(1)
+  .max(300)
+  .openapi({
+    param: {
+      name: 'path',
+      in: 'query',
+      required: true,
+      description:
+        'A `path` from search results, e.g. `app/sticky-bucketing` or `api/features-v2/operation/postFeatureV2`',
+      schema: {
+        type: 'string',
+        minLength: 1,
+        maxLength: 300,
+        description:
+          'A `path` from search results, e.g. `app/sticky-bucketing` or `api/features-v2/operation/postFeatureV2`',
+      },
+    },
+    description:
+      'A `path` from search results, e.g. `app/sticky-bucketing` or `api/features-v2/operation/postFeatureV2`',
+  })
+
+const SectionParamsSchema = z
+  .enum(['all', 'request', 'responses'])
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'section',
+      in: 'query',
+      description: 'API operations only. Defaults to `all`',
+      schema: {
+        description: 'API operations only. Defaults to `all`',
+        type: 'string',
+        enum: ['all', 'request', 'responses'],
+      },
+      required: false,
+    },
+    description: 'API operations only. Defaults to `all`',
+  })
+
 const WaitParamsSchema = z
   .preprocess(
     (val) =>
@@ -20789,6 +27755,7 @@ const EntityTypeParamsSchema = z
     'feature',
     'featureRevisionLog',
     'urlRedirect',
+    'experimentQaOverride',
     'metric',
     'metricAnalysis',
     'metricGroup',
@@ -20855,6 +27822,7 @@ const EntityTypeParamsSchema = z
           'feature',
           'featureRevisionLog',
           'urlRedirect',
+          'experimentQaOverride',
           'metric',
           'metricAnalysis',
           'metricGroup',
@@ -20974,6 +27942,18 @@ const AfterParamsSchema = z.iso
       required: false,
     },
     description: 'Only events at or after this time',
+  })
+
+const BlockIdParamsSchema = z
+  .string()
+  .openapi({
+    param: {
+      name: 'blockId',
+      in: 'path',
+      required: true,
+      description: '',
+      schema: { type: 'string' },
+    },
   })
 
 const IndexParamsSchema = z
@@ -21336,7 +28316,14 @@ export const postV1FeaturesRoute = createRoute({
                                     .openapi({ required: ['id', 'condition'] }),
                                 )
                                 .exactOptional(),
-                              scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                              scheduleRules: z
+                                .array(ScheduleRuleSchema)
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                  deprecated: true,
+                                }),
                               id: z.string().exactOptional(),
                               enabled: z
                                 .boolean()
@@ -21430,7 +28417,14 @@ export const postV1FeaturesRoute = createRoute({
                                     .openapi({ required: ['id', 'condition'] }),
                                 )
                                 .exactOptional(),
-                              scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                              scheduleRules: z
+                                .array(ScheduleRuleSchema)
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                  deprecated: true,
+                                }),
                               id: z.string().exactOptional(),
                               enabled: z
                                 .boolean()
@@ -21549,7 +28543,14 @@ export const postV1FeaturesRoute = createRoute({
                                     .openapi({ required: ['id', 'condition'] }),
                                 )
                                 .exactOptional(),
-                              scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                              scheduleRules: z
+                                .array(ScheduleRuleSchema)
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                  deprecated: true,
+                                }),
                               variations: z.array(
                                 z
                                   .strictObject({ value: z.string(), variationId: z.string() })
@@ -21660,7 +28661,14 @@ export const postV1FeaturesRoute = createRoute({
                                     .openapi({ required: ['id', 'condition'] }),
                                 )
                                 .exactOptional(),
-                              scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                              scheduleRules: z
+                                .array(ScheduleRuleSchema)
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                  deprecated: true,
+                                }),
                               values: z
                                 .array(
                                   z
@@ -21956,7 +28964,14 @@ export const postV1FeaturesRoute = createRoute({
                                         .openapi({ required: ['id', 'condition'] }),
                                     )
                                     .exactOptional(),
-                                  scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                                  scheduleRules: z
+                                    .array(ScheduleRuleSchema)
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                      deprecated: true,
+                                    }),
                                   id: z.string().exactOptional(),
                                   enabled: z
                                     .boolean()
@@ -22050,7 +29065,14 @@ export const postV1FeaturesRoute = createRoute({
                                         .openapi({ required: ['id', 'condition'] }),
                                     )
                                     .exactOptional(),
-                                  scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                                  scheduleRules: z
+                                    .array(ScheduleRuleSchema)
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                      deprecated: true,
+                                    }),
                                   id: z.string().exactOptional(),
                                   enabled: z
                                     .boolean()
@@ -22171,7 +29193,14 @@ export const postV1FeaturesRoute = createRoute({
                                         .openapi({ required: ['id', 'condition'] }),
                                     )
                                     .exactOptional(),
-                                  scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                                  scheduleRules: z
+                                    .array(ScheduleRuleSchema)
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                      deprecated: true,
+                                    }),
                                   variations: z.array(
                                     z
                                       .strictObject({ value: z.string(), variationId: z.string() })
@@ -22282,7 +29311,14 @@ export const postV1FeaturesRoute = createRoute({
                                         .openapi({ required: ['id', 'condition'] }),
                                     )
                                     .exactOptional(),
-                                  scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                                  scheduleRules: z
+                                    .array(ScheduleRuleSchema)
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                      deprecated: true,
+                                    }),
                                   values: z
                                     .array(
                                       z
@@ -22747,7 +29783,14 @@ export const postV1FeaturesIdRoute = createRoute({
                                     .openapi({ required: ['id', 'condition'] }),
                                 )
                                 .exactOptional(),
-                              scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                              scheduleRules: z
+                                .array(ScheduleRuleSchema)
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                  deprecated: true,
+                                }),
                               id: z.string().exactOptional(),
                               enabled: z
                                 .boolean()
@@ -22841,7 +29884,14 @@ export const postV1FeaturesIdRoute = createRoute({
                                     .openapi({ required: ['id', 'condition'] }),
                                 )
                                 .exactOptional(),
-                              scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                              scheduleRules: z
+                                .array(ScheduleRuleSchema)
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                  deprecated: true,
+                                }),
                               id: z.string().exactOptional(),
                               enabled: z
                                 .boolean()
@@ -22960,7 +30010,14 @@ export const postV1FeaturesIdRoute = createRoute({
                                     .openapi({ required: ['id', 'condition'] }),
                                 )
                                 .exactOptional(),
-                              scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                              scheduleRules: z
+                                .array(ScheduleRuleSchema)
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                  deprecated: true,
+                                }),
                               variations: z.array(
                                 z
                                   .strictObject({ value: z.string(), variationId: z.string() })
@@ -23071,7 +30128,14 @@ export const postV1FeaturesIdRoute = createRoute({
                                     .openapi({ required: ['id', 'condition'] }),
                                 )
                                 .exactOptional(),
-                              scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                              scheduleRules: z
+                                .array(ScheduleRuleSchema)
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                  deprecated: true,
+                                }),
                               values: z
                                 .array(
                                   z
@@ -23367,7 +30431,14 @@ export const postV1FeaturesIdRoute = createRoute({
                                         .openapi({ required: ['id', 'condition'] }),
                                     )
                                     .exactOptional(),
-                                  scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                                  scheduleRules: z
+                                    .array(ScheduleRuleSchema)
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                      deprecated: true,
+                                    }),
                                   id: z.string().exactOptional(),
                                   enabled: z
                                     .boolean()
@@ -23461,7 +30532,14 @@ export const postV1FeaturesIdRoute = createRoute({
                                         .openapi({ required: ['id', 'condition'] }),
                                     )
                                     .exactOptional(),
-                                  scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                                  scheduleRules: z
+                                    .array(ScheduleRuleSchema)
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                      deprecated: true,
+                                    }),
                                   id: z.string().exactOptional(),
                                   enabled: z
                                     .boolean()
@@ -23582,7 +30660,14 @@ export const postV1FeaturesIdRoute = createRoute({
                                         .openapi({ required: ['id', 'condition'] }),
                                     )
                                     .exactOptional(),
-                                  scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                                  scheduleRules: z
+                                    .array(ScheduleRuleSchema)
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                      deprecated: true,
+                                    }),
                                   variations: z.array(
                                     z
                                       .strictObject({ value: z.string(), variationId: z.string() })
@@ -23693,7 +30778,14 @@ export const postV1FeaturesIdRoute = createRoute({
                                         .openapi({ required: ['id', 'condition'] }),
                                     )
                                     .exactOptional(),
-                                  scheduleRules: z.array(ScheduleRuleSchema).exactOptional(),
+                                  scheduleRules: z
+                                    .array(ScheduleRuleSchema)
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                                      deprecated: true,
+                                    }),
                                   values: z
                                     .array(
                                       z
@@ -25131,7 +32223,12 @@ export const postV1FeaturesIdRevisionsVersionRulesRoute = createRoute({
                           .strictObject({ timestamp: z.string().nullable(), enabled: z.boolean() })
                           .openapi({ required: ['timestamp', 'enabled'] }),
                       )
-                      .exactOptional(),
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                        deprecated: true,
+                      }),
                     scheduleType: z.enum(['none', 'schedule', 'ramp']).exactOptional(),
                     type: z.literal('experiment-ref'),
                     experimentId: z.string(),
@@ -25180,7 +32277,12 @@ export const postV1FeaturesIdRevisionsVersionRulesRoute = createRoute({
                           .strictObject({ timestamp: z.string().nullable(), enabled: z.boolean() })
                           .openapi({ required: ['timestamp', 'enabled'] }),
                       )
-                      .exactOptional(),
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                        deprecated: true,
+                      }),
                     scheduleType: z.enum(['none', 'schedule', 'ramp']).exactOptional(),
                     type: z.literal('safe-rollout'),
                     controlValue: z.string(),
@@ -25290,7 +32392,12 @@ export const postV1FeaturesIdRevisionsVersionRulesRoute = createRoute({
                           .strictObject({ timestamp: z.string().nullable(), enabled: z.boolean() })
                           .openapi({ required: ['timestamp', 'enabled'] }),
                       )
-                      .exactOptional(),
+                      .exactOptional()
+                      .openapi({
+                        description:
+                          'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                        deprecated: true,
+                      }),
                     scheduleType: z.enum(['none', 'schedule', 'ramp']).exactOptional(),
                     type: z.enum(['force', 'rollout']).exactOptional(),
                     value: z.string(),
@@ -25739,7 +32846,12 @@ export const putV1FeaturesIdRevisionsVersionRulesRuleIdRoute = createRoute({
                       ),
                       z.null().nullable(),
                     ])
-                    .exactOptional(),
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                      deprecated: true,
+                    }),
                   scheduleType: z
                     .union([z.enum(['none', 'schedule', 'ramp']), z.null().nullable()])
                     .exactOptional(),
@@ -27424,7 +34536,12 @@ export const postV2FeaturesRoute = createRoute({
                               })
                               .openapi({ required: ['timestamp', 'enabled'] }),
                           )
-                          .exactOptional(),
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                            deprecated: true,
+                          }),
                         id: z.string().exactOptional(),
                         enabled: z.boolean().exactOptional(),
                         type: z.literal('force'),
@@ -27554,7 +34671,12 @@ export const postV2FeaturesRoute = createRoute({
                               })
                               .openapi({ required: ['timestamp', 'enabled'] }),
                           )
-                          .exactOptional(),
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                            deprecated: true,
+                          }),
                         id: z.string().exactOptional(),
                         enabled: z.boolean().exactOptional(),
                         type: z.literal('rollout'),
@@ -27704,7 +34826,12 @@ export const postV2FeaturesRoute = createRoute({
                               })
                               .openapi({ required: ['timestamp', 'enabled'] }),
                           )
-                          .exactOptional(),
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                            deprecated: true,
+                          }),
                         variations: z.array(
                           z
                             .strictObject({
@@ -27842,7 +34969,12 @@ export const postV2FeaturesRoute = createRoute({
                               })
                               .openapi({ required: ['timestamp', 'enabled'] }),
                           )
-                          .exactOptional(),
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                            deprecated: true,
+                          }),
                         controlValue: z.string(),
                         variationValue: z.string(),
                         hashAttribute: z.string(),
@@ -28190,7 +35322,12 @@ export const postV2FeaturesIdRoute = createRoute({
                               })
                               .openapi({ required: ['timestamp', 'enabled'] }),
                           )
-                          .exactOptional(),
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                            deprecated: true,
+                          }),
                         id: z.string().exactOptional(),
                         enabled: z.boolean().exactOptional(),
                         type: z.literal('force'),
@@ -28320,7 +35457,12 @@ export const postV2FeaturesIdRoute = createRoute({
                               })
                               .openapi({ required: ['timestamp', 'enabled'] }),
                           )
-                          .exactOptional(),
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                            deprecated: true,
+                          }),
                         id: z.string().exactOptional(),
                         enabled: z.boolean().exactOptional(),
                         type: z.literal('rollout'),
@@ -28470,7 +35612,12 @@ export const postV2FeaturesIdRoute = createRoute({
                               })
                               .openapi({ required: ['timestamp', 'enabled'] }),
                           )
-                          .exactOptional(),
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                            deprecated: true,
+                          }),
                         variations: z.array(
                           z
                             .strictObject({
@@ -28608,7 +35755,12 @@ export const postV2FeaturesIdRoute = createRoute({
                               })
                               .openapi({ required: ['timestamp', 'enabled'] }),
                           )
-                          .exactOptional(),
+                          .exactOptional()
+                          .openapi({
+                            description:
+                              'Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.',
+                            deprecated: true,
+                          }),
                         controlValue: z.string(),
                         variationValue: z.string(),
                         hashAttribute: z.string(),
@@ -34554,6 +41706,13 @@ export const getV1ExperimentsIdResultsRoute = createRoute({
           schema: z
             .strictObject({
               experiment: ExperimentWithEnhancedStatusSchema,
+              advisories: z
+                .array(AdvisorySchema)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Interesting findings about these results that are worth a look, most important first. At most 10 are returned, so less important findings may be left out. An empty list means there is nothing to surface.',
+                }),
               result: ExperimentResultsSchema,
             })
             .openapi({ required: ['experiment', 'result'] }),
@@ -35141,6 +42300,13 @@ export const postV1ExperimentsIdSnapshotRoute = createRoute({
                   description:
                     'Zero-based phase index to snapshot, where 0 is the first experiment phase. Defaults to the latest phase.',
                 }),
+              updateScope: z
+                .enum(['auto', 'new_metrics', 'all_metrics'])
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Which metrics the update computes. "auto" (default) computes only the metrics added since the latest results when nothing else changed and those results are recent, otherwise all metrics. "new_metrics" computes only the added metrics and returns a 409 when it cannot. "all_metrics" computes every metric.',
+                }),
               ignoreWarnings: z
                 .boolean()
                 .exactOptional()
@@ -35189,6 +42355,38 @@ export const postV1ExperimentsIdSnapshotRoute = createRoute({
               .openapi({
                 description:
                   'The requested dimension was already computed from the latest Overall Results',
+                required: ['message', 'code', 'details'],
+              }),
+            z
+              .object({
+                message: z.string(),
+                code: z.literal('metrics_already_up_to_date'),
+                details: ApiErrorMetricsAlreadyUpToDateDetailsSchema,
+              })
+              .openapi({
+                description:
+                  'Every metric of the experiment that an update can compute already has results in the latest Overall Results',
+                required: ['message', 'code', 'details'],
+              }),
+            z
+              .object({
+                message: z.string(),
+                code: z.literal('snapshot_in_progress'),
+                details: ApiErrorSnapshotInProgressDetailsSchema,
+              })
+              .openapi({
+                description: "An update of the experiment's results is running",
+                required: ['message', 'code', 'details'],
+              }),
+            z
+              .object({
+                message: z.string(),
+                code: z.literal('new_metrics_update_unavailable'),
+                details: ApiErrorNewMetricsUpdateUnavailableDetailsSchema,
+              })
+              .openapi({
+                description:
+                  'Newly added metrics can\'t be updated on their own; send "updateScope": "all_metrics" instead',
                 required: ['message', 'code', 'details'],
               }),
           ]),
@@ -35960,7 +43158,7 @@ export const getV1ContextualBanditsIdResultsRoute = createRoute({
                 z
                   .strictObject({
                     id: z.string(),
-                    status: z.enum(['running', 'success', 'error']),
+                    status: z.enum(['queued', 'running', 'success', 'error']),
                     error: z.string(),
                     queries: z.array(
                       z
@@ -36043,7 +43241,7 @@ export const getV1ContextualBanditsIdStatusRoute = createRoute({
                 z
                   .strictObject({
                     id: z.string(),
-                    status: z.enum(['running', 'success', 'error']),
+                    status: z.enum(['queued', 'running', 'success', 'error']),
                     error: z.string(),
                     queries: z.array(
                       z
@@ -38411,6 +45609,22 @@ export const getV1AttributesRoute = createRoute({
           description:
             'Filter to attributes available in this project — includes org-wide attributes (no project restriction) and attributes explicitly scoped to this project.',
         }),
+      includeArchived: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'includeArchived',
+            in: 'query',
+            description: 'Whether to include archived attributes. Defaults to `false`.',
+            schema: {
+              description: 'Whether to include archived attributes. Defaults to `false`.',
+              type: 'boolean',
+            },
+            required: false,
+          },
+          description: 'Whether to include archived attributes. Defaults to `false`.',
+        }),
     }),
   },
   responses: {
@@ -38738,6 +45952,8 @@ export const postV1SdkConnectionsRoute = createRoute({
                 }),
               includeExperimentNames: z.boolean().exactOptional(),
               includeRedirectExperiments: z.boolean().exactOptional(),
+              allowCustomJs: z.boolean().exactOptional(),
+              allowCrossOriginRedirects: z.boolean().exactOptional(),
               includeRuleIds: z.boolean().exactOptional(),
               includeProjectIdInMetadata: z.boolean().exactOptional(),
               includeCustomFieldsInMetadata: z.boolean().exactOptional(),
@@ -38861,6 +46077,8 @@ export const putV1SdkConnectionsIdRoute = createRoute({
                 }),
               includeExperimentNames: z.boolean().exactOptional(),
               includeRedirectExperiments: z.boolean().exactOptional(),
+              allowCustomJs: z.boolean().exactOptional(),
+              allowCrossOriginRedirects: z.boolean().exactOptional(),
               includeRuleIds: z.boolean().exactOptional(),
               includeProjectIdInMetadata: z.boolean().exactOptional(),
               includeCustomFieldsInMetadata: z.boolean().exactOptional(),
@@ -39457,6 +46675,8 @@ export const putV1SdkConnectionsRevisionsIdVersionSettingsRoute = createRoute({
                 }),
               includeExperimentNames: z.boolean().exactOptional(),
               includeRedirectExperiments: z.boolean().exactOptional(),
+              allowCustomJs: z.boolean().exactOptional(),
+              allowCrossOriginRedirects: z.boolean().exactOptional(),
               includeRuleIds: z.boolean().exactOptional(),
               includeProjectIdInMetadata: z.boolean().exactOptional(),
               includeCustomFieldsInMetadata: z.boolean().exactOptional(),
@@ -40855,7 +48075,7 @@ export const postV1DataSourcesIdRoute = createRoute({
   tags: ['data-sources'],
   summary: 'Update a data source',
   description:
-    'Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `""` or `false`). Connection settings are changed in the app.',
+    'Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `""` or `false`).',
   operationId: 'updateDataSource',
   request: {
     params: z.object({ id: IdParamsSchema }),
@@ -40867,6 +48087,29 @@ export const postV1DataSourcesIdRoute = createRoute({
               name: z.string().min(1).exactOptional(),
               description: z.string().max(10000).exactOptional(),
               projectIds: z.array(z.string()).exactOptional(),
+              connection: z
+                .xor([
+                  PostgresConnectionSchema.openapi({ title: 'Postgres Connection' }),
+                  RedshiftConnectionSchema.openapi({ title: 'Redshift Connection' }),
+                  VerticaConnectionSchema.openapi({ title: 'Vertica Connection' }),
+                  MysqlConnectionSchema.openapi({ title: 'Mysql Connection' }),
+                  MssqlConnectionSchema.openapi({ title: 'Mssql Connection' }),
+                  SnowflakeConnectionSchema.openapi({ title: 'Snowflake Connection' }),
+                  BigQueryConnectionSchema.openapi({ title: 'Big Query Connection' }),
+                  AthenaConnectionSchema.openapi({ title: 'Athena Connection' }),
+                  PrestoConnectionSchema.openapi({ title: 'Presto Connection' }),
+                  DatabricksConnectionSchema.openapi({ title: 'Databricks Connection' }),
+                  ClickHouseConnectionSchema.openapi({ title: 'Click House Connection' }),
+                  MixpanelConnectionSchema.openapi({ title: 'Mixpanel Connection' }),
+                  AdobeExperiencePlatformQueryServiceConnectionSchema.openapi({
+                    title: 'Adobe Experience Platform Query Service Connection',
+                  }),
+                ])
+                .exactOptional()
+                .openapi({
+                  description:
+                    "Same shape as on create; `type` must match. Optional fields left out keep their stored values and an empty secret keeps the stored one, while `null` removes an optional field. However a new host, port or account drops the stored secrets. Tested before it's saved.",
+                }),
               eventTracker: z
                 .enum([
                   'segment',
@@ -47066,7 +54309,7 @@ export const putV1ConfigsRevisionsKeyVersionMetadataRoute = createRoute({
   tags: ['config-revisions'],
   summary: 'Update config metadata in a draft revision',
   description:
-    'Stages metadata changes (name, owner, description, project, lineage parent, extensibility) on the draft. Pass `version: "new"` to auto-create a draft. The change is only applied to the live config when the revision is merged.',
+    'Stages metadata changes (name, owner, description, project, lineage parent, extensibility) on the draft. Pass `version: "new"` to auto-create a draft. The change is only applied to the live config when the revision is merged.\n\nIf the draft\'s value no longer matches the Config\'s effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.',
   operationId: 'putConfigRevisionMetadata',
   request: {
     params: z.object({
@@ -47209,7 +54452,7 @@ export const putV1ConfigsRevisionsKeyVersionValueRoute = createRoute({
   tags: ['config-revisions'],
   summary: 'Update the value of a config draft revision',
   description:
-    'Stages a new `value` (this config\'s own JSON object) on the draft. Pass `version: "new"` to auto-create a draft. A `@config:` inheritance entry in the value is rejected — express lineage via the `parent`/`extends` metadata fields instead. Configs are environment-agnostic: there is no per-environment override (use a Constant for that).\n\nInheritance is a deep (targeted) patch: this value is merged onto the resolved parent recursively, key by key — restate only the leaves you want to change and the rest are inherited. Arrays and scalars replace wholesale, `null` is a value (it does not delete a key), and a value composed from a constant via `$extends` is applied whole.\n\nSet `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.',
+    "Stages a new `value` (this config's own JSON object) on the draft. Pass `version: \"new\"` to auto-create a draft. A `@config:` inheritance entry in the value is rejected — express lineage via the `parent`/`extends` metadata fields instead. Configs are environment-agnostic: there is no per-environment override (use a Constant for that).\n\nInheritance is a deep (targeted) patch: this value is merged onto the resolved parent recursively, key by key — restate only the leaves you want to change and the rest are inherited. Arrays and scalars replace wholesale, `null` is a value (it does not delete a key), and a value composed from a constant via `$extends` is applied whole.\n\nSet `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
   operationId: 'putConfigRevisionValue',
   request: {
     params: z.object({
@@ -47342,7 +54585,7 @@ export const putV1ConfigsRevisionsKeyVersionPropertyRoute = createRoute({
   tags: ['config-revisions'],
   summary: "Set one property of a config draft revision's value",
   description:
-    'Stages a single property of this config\'s own value on the draft, leaving every other property untouched. Prefer this over `PUT .../value` when changing one field: a whole-value write from a stale read silently drops properties someone else added in the meantime.\n\n`null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: "new"` to auto-create a draft.',
+    "Stages a single property of this config's own value on the draft, leaving every other property untouched. Prefer this over `PUT .../value` when changing one field: a whole-value write from a stale read silently drops properties someone else added in the meantime.\n\n`null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: \"new\"` to auto-create a draft.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
   operationId: 'putConfigRevisionProperty',
   request: {
     params: z.object({
@@ -47462,7 +54705,7 @@ export const deleteV1ConfigsRevisionsKeyVersionPropertyRoute = createRoute({
   tags: ['config-revisions'],
   summary: "Remove one property from a config draft revision's value",
   description:
-    'Stages removal of a single property from this config\'s own value on the draft; the config then inherits that property from its parent (if any). Every other property is untouched. Pass `version: "new"` to auto-create a draft.',
+    "Stages removal of a single property from this config's own value on the draft; the config then inherits that property from its parent (if any). Every other property is untouched. Pass `version: \"new\"` to auto-create a draft.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
   operationId: 'deleteConfigRevisionProperty',
   request: {
     params: z.object({
@@ -47537,7 +54780,7 @@ export const putV1ConfigsRevisionsKeyVersionSchemaRoute = createRoute({
   tags: ['config-revisions'],
   summary: 'Update or import the schema of a config draft revision',
   description:
-    'Stages this config\'s field schema on the draft. Provide exactly ONE source:\n- `schema`: a schema document — `{ type: "json-schema", value }` (a JSON Schema object) or `{ type: "typescript", value }` (TypeScript source). **JSON Schema is the recommended ("happy path") format** — it is the canonical pivot, preserves nested objects/arrays, and resolves local `$ref`/`$defs` (so generator output with referenced types works). `typescript` is a best-effort convenience parser. All conversions are lossy-by-design and degrade exotic constructs to permissive types WITH warnings (returned in `warnings`).\n- `infer: true`: derive the schema from the draft\'s value.\n\nFields whose key a published ancestor already owns follow "base wins": an identical re-declaration is stripped with a `redundant-declaration` warning; one with a differing definition is rejected. Pass `version: "new"` to auto-create a draft.',
+    'Stages this config\'s field schema on the draft. Provide exactly ONE source:\n- `schema`: a schema document — `{ type: "json-schema", value }` (a JSON Schema object) or `{ type: "typescript", value }` (TypeScript source). **JSON Schema is the recommended ("happy path") format** — it is the canonical pivot, preserves nested objects/arrays, and resolves local `$ref`/`$defs` (so generator output with referenced types works). `typescript` is a best-effort convenience parser. All conversions are lossy-by-design and degrade exotic constructs to permissive types WITH warnings (returned in `warnings`).\n- `infer: true`: derive the schema from the draft\'s value.\n\nFields whose key a published ancestor already owns follow "base wins": an identical re-declaration is stripped with a `redundant-declaration` warning; one with a differing definition is rejected. Pass `version: "new"` to auto-create a draft.\n\nIf the draft\'s value no longer matches the Config\'s effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.',
   operationId: 'putConfigRevisionSchema',
   request: {
     params: z.object({
@@ -47668,7 +54911,7 @@ export const putV1ConfigsRevisionsKeyVersionProjectionRoute = createRoute({
   tags: ['config-revisions'],
   summary: "Set (or update) a config's per-source render projection on a draft",
   description:
-    'Stages a per-source render projection on the draft, AND the schema it implies. Provide a named `schema` source (`{ type: "typescript" | "protobuf" | "python" | "go" | "rust" | "json-schema", value }`) for the consuming codebase identified by `source`: GrowthBook derives the config\'s canonical schema from it (so the change projects into the Config) and captures that source\'s named-type structure under `renderProjections[source]`. Both are staged on the draft and published through the normal flow. Pass `version: "new"` to auto-create a draft. Lossy conversions degrade with `warnings`.',
+    'Stages a per-source render projection on the draft, AND the schema it implies. Provide a named `schema` source (`{ type: "typescript" | "protobuf" | "python" | "go" | "rust" | "json-schema", value }`) for the consuming codebase identified by `source`: GrowthBook derives the config\'s canonical schema from it (so the change projects into the Config) and captures that source\'s named-type structure under `renderProjections[source]`. Both are staged on the draft and published through the normal flow. Pass `version: "new"` to auto-create a draft. Lossy conversions degrade with `warnings`.\n\nIf the draft\'s value no longer matches the Config\'s effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.',
   operationId: 'putConfigRevisionProjection',
   request: {
     params: z.object({
@@ -48559,7 +55802,7 @@ export const postV1ConfigsRevisionsKeyVersionRevertRoute = createRoute({
   tags: ['config-revisions'],
   summary: 'Revert the config to a prior revision',
   description:
-    "Creates a new draft (or immediately publishes) whose content matches the specified historical revision. Defaults to creating a draft; when the org enables 'reverts bypass approval' it defaults to publishing immediately. Pass `strategy` to override.",
+    "Creates a new draft (or immediately publishes) whose content matches the specified historical revision. Defaults to creating a draft; when the org enables 'reverts bypass approval' it defaults to publishing immediately. Pass `strategy` to override.\n\nIf the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.",
   operationId: 'postConfigRevisionRevert',
   request: {
     params: z.object({
@@ -49263,7 +56506,7 @@ export const getV1OrganizationsRoute = createRoute({
   method: 'get',
   path: '/v1/organizations',
   tags: ['organizations'],
-  summary: 'Get all organizations (only for super admins on multi-org Enterprise Plan only)',
+  summary: 'Get all organizations (requires a super admin token on a multi-org Enterprise Plan)',
   operationId: 'listOrganizations',
   request: {
     query: z.object({
@@ -49308,7 +56551,8 @@ export const postV1OrganizationsRoute = createRoute({
   method: 'post',
   path: '/v1/organizations',
   tags: ['organizations'],
-  summary: 'Create a single organization (only for super admins on multi-org Enterprise Plan only)',
+  summary:
+    'Create a single organization (requires a super admin token on a multi-org Enterprise Plan)',
   operationId: 'postOrganization',
   request: {
     body: {
@@ -49323,6 +56567,13 @@ export const postV1OrganizationsRoute = createRoute({
                 .openapi({
                   description:
                     'An optional identifier that you use within your company for the organization',
+                }),
+              ownerEmail: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "Email of an existing user to make the organization's first admin. Required with a super admin token",
                 }),
             })
             .openapi({ required: ['name'] }),
@@ -49350,7 +56601,8 @@ export const putV1OrganizationsIdRoute = createRoute({
   method: 'put',
   path: '/v1/organizations/{id}',
   tags: ['organizations'],
-  summary: 'Edit a single organization (only for super admins on multi-org Enterprise Plan only)',
+  summary:
+    'Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)',
   operationId: 'putOrganization',
   request: {
     params: z.object({ id: IdParamsSchema }),
@@ -53270,6 +60522,155 @@ export const getV1VersionRoute = createRoute({
   },
 })
 
+export const getV1DocsSearchRoute = createRoute({
+  method: 'get',
+  path: '/v1/docs/search',
+  tags: ['meta'],
+  summary: 'Search the GrowthBook docs and REST API reference',
+  description: 'Returns short snippets. Read a full page with `GET /docs/page?path=`.',
+  operationId: 'searchDocs',
+  request: {
+    query: z.object({
+      q: z
+        .string()
+        .min(1)
+        .max(500)
+        .openapi({
+          param: {
+            name: 'q',
+            in: 'query',
+            required: true,
+            description: '',
+            schema: { type: 'string', minLength: 1, maxLength: 500 },
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(20),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'limit',
+            in: 'query',
+            description: 'Defaults to 8',
+            schema: { description: 'Defaults to 8', type: 'integer', minimum: 1, maximum: 20 },
+            required: false,
+          },
+          description: 'Defaults to 8',
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful response',
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({
+              results: z.array(
+                z
+                  .strictObject({
+                    title: z.string(),
+                    path: z.string(),
+                    url: z.string(),
+                    type: z.enum(['guide', 'api']),
+                    operationId: z.string().exactOptional(),
+                    model: z.string().exactOptional(),
+                    method: z.string().exactOptional(),
+                    apiPath: z.string().exactOptional(),
+                    deprecated: z.boolean(),
+                    snippet: z.string(),
+                  })
+                  .openapi({ required: ['title', 'path', 'url', 'type', 'deprecated', 'snippet'] }),
+              ),
+            })
+            .openapi({ required: ['results'] }),
+        },
+      },
+    },
+  },
+})
+
+export const getV1DocsPageRoute = createRoute({
+  method: 'get',
+  path: '/v1/docs/page',
+  tags: ['meta'],
+  summary: 'Read a GrowthBook docs page or REST API operation',
+  description:
+    'Content is paginated. Keep calling with `offset=nextOffset` until `nextOffset` is null.',
+  operationId: 'getDocsPage',
+  request: {
+    query: z.object({
+      path: PathParamsSchema,
+      offset: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(0),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'offset',
+            in: 'query',
+            description: "Pass the previous response's `nextOffset` to keep reading",
+            schema: {
+              description: "Pass the previous response's `nextOffset` to keep reading",
+              type: 'integer',
+              minimum: 0,
+            },
+            required: false,
+          },
+          description: "Pass the previous response's `nextOffset` to keep reading",
+        }),
+      section: SectionParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful response',
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({
+              title: z.string(),
+              path: z.string(),
+              url: z.string(),
+              type: z.enum(['guide', 'api']),
+              content: z.string(),
+              offset: z.number(),
+              totalLength: z.number(),
+              nextOffset: z.number().nullable(),
+            })
+            .openapi({
+              required: [
+                'title',
+                'path',
+                'url',
+                'type',
+                'content',
+                'offset',
+                'totalLength',
+                'nextOffset',
+              ],
+            }),
+        },
+      },
+    },
+  },
+})
+
 export const getV1ConfirmationsRoute = createRoute({
   method: 'get',
   path: '/v1/confirmations',
@@ -56191,7 +63592,7 @@ export const postV1EventWebhooksRoute = createRoute({
   tags: ['event-webhooks'],
   summary: 'Create an event webhook',
   description:
-    'The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time.',
+    'The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time. A `datadog` webhook must use `POST` and send its API key in a `DD-API-KEY` header; see [Send changes to Datadog](https://docs.growthbook.io/integrations/datadog#send-changes-to-datadog).',
   operationId: 'postEventWebhook',
   request: {
     body: {
@@ -56199,14 +63600,26 @@ export const postV1EventWebhooksRoute = createRoute({
         'application/json': {
           schema: z
             .strictObject({
-              events: z.array(z.string()).min(1),
+              events: z
+                .array(z.string())
+                .min(1)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports.',
+                }),
               projects: z.array(z.string()).exactOptional(),
               tags: z.array(z.string()).exactOptional(),
               environments: z.array(z.string()).exactOptional(),
-              url: z.url(),
+              url: z
+                .url()
+                .openapi({
+                  description:
+                    "Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`.",
+                }),
               name: z.string().min(2),
               enabled: z.boolean(),
-              payloadType: z.enum(['raw', 'json', 'slack', 'discord']),
+              payloadType: z.enum(['raw', 'json', 'slack', 'discord', 'datadog']),
               method: z.enum(['POST', 'PUT', 'PATCH']).exactOptional(),
               headers: z.record(z.string(), z.string()).exactOptional(),
               timeoutSeconds: z
@@ -56216,8 +63629,20 @@ export const postV1EventWebhooksRoute = createRoute({
                   description:
                     'Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.',
                 }),
+              datadog: z
+                .strictObject({
+                  service: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        "The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.",
+                    }),
+                })
+                .exactOptional()
+                .openapi({ required: [] }),
             })
-            .openapi({ required: ['events', 'url', 'name', 'enabled', 'payloadType'] }),
+            .openapi({ required: ['url', 'name', 'enabled', 'payloadType'] }),
         },
       },
       required: true,
@@ -56298,14 +63723,27 @@ export const putV1EventWebhooksIdRoute = createRoute({
         'application/json': {
           schema: z
             .strictObject({
-              events: z.array(z.string()).min(1).exactOptional(),
+              events: z
+                .array(z.string())
+                .min(1)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports.',
+                }),
               projects: z.array(z.string()).exactOptional(),
               tags: z.array(z.string()).exactOptional(),
               environments: z.array(z.string()).exactOptional(),
-              url: z.url().exactOptional(),
+              url: z
+                .url()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`.",
+                }),
               name: z.string().min(2).exactOptional(),
               enabled: z.boolean().exactOptional(),
-              payloadType: z.enum(['raw', 'json', 'slack', 'discord']).exactOptional(),
+              payloadType: z.enum(['raw', 'json', 'slack', 'discord', 'datadog']).exactOptional(),
               method: z.enum(['POST', 'PUT', 'PATCH']).exactOptional(),
               headers: z.record(z.string(), z.string()).exactOptional(),
               timeoutSeconds: z
@@ -56315,6 +63753,18 @@ export const putV1EventWebhooksIdRoute = createRoute({
                   description:
                     'Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.',
                 }),
+              datadog: z
+                .strictObject({
+                  service: z
+                    .string()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        "The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.",
+                    }),
+                })
+                .exactOptional()
+                .openapi({ required: [] }),
             })
             .openapi({ required: [] }),
         },
@@ -57803,7 +65253,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -57819,6 +65274,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -57868,11 +65330,16 @@ export const putV1DashboardsIdRoute = createRoute({
                                         unit: z.string().nullable(),
                                         denominatorUnit: z.string().nullable(),
                                         showAs: z
-                                          .enum(['total', 'per_unit', 'percent_of_population'])
+                                          .enum([
+                                            'total',
+                                            'per_unit',
+                                            'percent_of_population',
+                                            'per_population_member',
+                                          ])
                                           .exactOptional()
                                           .openapi({
                                             description:
-                                              "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                              "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                           }),
                                       })
                                       .openapi({
@@ -58098,7 +65565,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -58114,6 +65586,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -58383,7 +65862,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -58399,6 +65883,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -58683,7 +66174,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -58699,6 +66195,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -58985,7 +66488,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -59001,6 +66509,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -60053,7 +67568,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -60069,6 +67589,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -60118,11 +67645,16 @@ export const putV1DashboardsIdRoute = createRoute({
                                         unit: z.string().nullable(),
                                         denominatorUnit: z.string().nullable(),
                                         showAs: z
-                                          .enum(['total', 'per_unit', 'percent_of_population'])
+                                          .enum([
+                                            'total',
+                                            'per_unit',
+                                            'percent_of_population',
+                                            'per_population_member',
+                                          ])
                                           .exactOptional()
                                           .openapi({
                                             description:
-                                              "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                              "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                           }),
                                       })
                                       .openapi({
@@ -60345,7 +67877,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -60361,6 +67898,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -60627,7 +68171,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -60643,6 +68192,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -60924,7 +68480,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -60940,6 +68501,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -61223,7 +68791,12 @@ export const putV1DashboardsIdRoute = createRoute({
                                 })
                                 .openapi({ required: ['predefined'] }),
                               showAs: z
-                                .enum(['total', 'per_unit', 'percent_of_population'])
+                                .enum([
+                                  'total',
+                                  'per_unit',
+                                  'percent_of_population',
+                                  'per_population_member',
+                                ])
                                 .exactOptional()
                                 .openapi({
                                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -61239,6 +68812,13 @@ export const putV1DashboardsIdRoute = createRoute({
                                     .openapi({
                                       description:
                                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                    }),
+                                  separateValueCharts: z
+                                    .boolean()
+                                    .exactOptional()
+                                    .openapi({
+                                      description:
+                                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                     }),
                                 })
                                 .exactOptional()
@@ -62493,7 +70073,12 @@ export const postV1DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -62509,6 +70094,13 @@ export const postV1DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -62558,11 +70150,16 @@ export const postV1DashboardsRoute = createRoute({
                                     unit: z.string().nullable(),
                                     denominatorUnit: z.string().nullable(),
                                     showAs: z
-                                      .enum(['total', 'per_unit', 'percent_of_population'])
+                                      .enum([
+                                        'total',
+                                        'per_unit',
+                                        'percent_of_population',
+                                        'per_population_member',
+                                      ])
                                       .exactOptional()
                                       .openapi({
                                         description:
-                                          "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                          "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                       }),
                                   })
                                   .openapi({
@@ -62783,7 +70380,12 @@ export const postV1DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -62799,6 +70401,13 @@ export const postV1DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -63063,7 +70672,12 @@ export const postV1DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -63079,6 +70693,13 @@ export const postV1DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -63358,7 +70979,12 @@ export const postV1DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -63374,6 +71000,13 @@ export const postV1DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -63645,7 +71278,12 @@ export const postV1DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -63661,6 +71299,13 @@ export const postV1DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -64846,7 +72491,12 @@ export const postV2DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -64862,6 +72512,13 @@ export const postV2DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -64911,11 +72568,16 @@ export const postV2DashboardsRoute = createRoute({
                                     unit: z.string().nullable(),
                                     denominatorUnit: z.string().nullable(),
                                     showAs: z
-                                      .enum(['total', 'per_unit', 'percent_of_population'])
+                                      .enum([
+                                        'total',
+                                        'per_unit',
+                                        'percent_of_population',
+                                        'per_population_member',
+                                      ])
                                       .exactOptional()
                                       .openapi({
                                         description:
-                                          "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                          "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                       }),
                                   })
                                   .openapi({
@@ -65136,7 +72798,12 @@ export const postV2DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -65152,6 +72819,13 @@ export const postV2DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -65416,7 +73090,12 @@ export const postV2DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -65432,6 +73111,13 @@ export const postV2DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -65711,7 +73397,12 @@ export const postV2DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -65727,6 +73418,13 @@ export const postV2DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -65998,7 +73696,12 @@ export const postV2DashboardsRoute = createRoute({
                             })
                             .openapi({ required: ['predefined'] }),
                           showAs: z
-                            .enum(['total', 'per_unit', 'percent_of_population'])
+                            .enum([
+                              'total',
+                              'per_unit',
+                              'percent_of_population',
+                              'per_population_member',
+                            ])
                             .exactOptional()
                             .openapi({
                               description: 'Deprecated: use `showAs` on each metric value.',
@@ -66014,6 +73717,13 @@ export const postV2DashboardsRoute = createRoute({
                                 .openapi({
                                   description:
                                     'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                                }),
+                              separateValueCharts: z
+                                .boolean()
+                                .exactOptional()
+                                .openapi({
+                                  description:
+                                    'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                                 }),
                             })
                             .exactOptional()
@@ -66107,6 +73817,13 @@ export const postV2DashboardsRoute = createRoute({
                     .openapi({ required: ['type', 'title', 'description', 'config'] }),
                 ]),
               ),
+              isDraft: z
+                .boolean()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Create the dashboard unpublished: only its owner can see it until its draft is published with POST /v2/dashboards/{id}/draft/publish. Send `blocks: []` and add blocks to the draft one at a time.',
+                }),
               owner: z
                 .string()
                 .min(1)
@@ -66119,6 +73836,285 @@ export const postV2DashboardsRoute = createRoute({
             .openapi({
               required: ['title', 'editLevel', 'shareLevel', 'enableAutoUpdates', 'blocks'],
             }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Resource created',
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({ dashboard: DashboardSchema })
+            .openapi({ required: ['dashboard'] }),
+        },
+      },
+    },
+    202: ConfirmationHeldResponse,
+  },
+})
+
+export const getV2DashboardsIdDraftRoute = createRoute({
+  method: 'get',
+  path: '/v2/dashboards/{id}/draft',
+  tags: ['Dashboards'],
+  summary: "Get a dashboard's draft, or the content a new draft would start from",
+  operationId: 'getDashboardDraft',
+  request: {
+    params: z.object({
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            required: true,
+            description: '',
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successful response',
+      content: {
+        'application/json': {
+          schema: z.strictObject({ draft: DashboardDraftSchema }).openapi({ required: ['draft'] }),
+        },
+      },
+    },
+    202: ConfirmationHeldResponse,
+  },
+})
+
+export const putV2DashboardsIdDraftRoute = createRoute({
+  method: 'put',
+  path: '/v2/dashboards/{id}/draft',
+  tags: ['Dashboards'],
+  summary: "Change a draft's title or dashboard-wide controls",
+  operationId: 'updateDashboardDraft',
+  request: {
+    params: z.object({
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            required: true,
+            description: '',
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({
+              title: z.string().exactOptional(),
+              globalControls: z
+                .strictObject({
+                  dateRange: z
+                    .strictObject({
+                      predefined: z.enum([
+                        'today',
+                        'yesterday',
+                        'last7Days',
+                        'last30Days',
+                        'last90Days',
+                        'last12Months',
+                        'lastCalendarYear',
+                        'customLookback',
+                        'customDateRange',
+                      ]),
+                      lookbackValue: z.number().nullable().exactOptional(),
+                      lookbackUnit: z
+                        .union([z.enum(['hour', 'day', 'week', 'month']), z.null().nullable()])
+                        .exactOptional(),
+                      startDate: z.string().nullable().exactOptional(),
+                      endDate: z.string().nullable().exactOptional(),
+                    })
+                    .exactOptional()
+                    .openapi({ required: ['predefined'] }),
+                  dateGranularity: z
+                    .enum(['auto', 'hour', 'day', 'week', 'month', 'year'])
+                    .exactOptional(),
+                  projects: z.array(z.string()).exactOptional(),
+                  experimentSearchString: z.string().exactOptional(),
+                })
+                .exactOptional()
+                .openapi({ required: [] }),
+            })
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Resource updated',
+      content: {
+        'application/json': {
+          schema: z.strictObject({ draft: DashboardDraftSchema }).openapi({ required: ['draft'] }),
+        },
+      },
+    },
+    202: ConfirmationHeldResponse,
+  },
+})
+
+export const postV2DashboardsIdDraftBlocksRoute = createRoute({
+  method: 'post',
+  path: '/v2/dashboards/{id}/draft/blocks',
+  tags: ['Dashboards'],
+  summary: "Add one block to a dashboard's draft",
+  operationId: 'addDashboardDraftBlock',
+  request: {
+    params: z.object({
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            required: true,
+            description: '',
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    body: {
+      content: { 'application/json': { schema: DashboardBlockInputSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Resource created',
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({ block: DashboardBlockSchema, draft: DashboardDraftSchema })
+            .openapi({ required: ['block', 'draft'] }),
+        },
+      },
+    },
+    202: ConfirmationHeldResponse,
+  },
+})
+
+export const putV2DashboardsIdDraftBlocksBlockIdRoute = createRoute({
+  method: 'put',
+  path: '/v2/dashboards/{id}/draft/blocks/{blockId}',
+  tags: ['Dashboards'],
+  summary: "Replace one block in a dashboard's draft",
+  operationId: 'replaceDashboardDraftBlock',
+  request: {
+    params: z.object({
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            required: true,
+            description: '',
+            schema: { type: 'string' },
+          },
+        }),
+      blockId: BlockIdParamsSchema,
+    }),
+    body: {
+      content: { 'application/json': { schema: DashboardBlockInputSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Resource updated',
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({ block: DashboardBlockSchema, draft: DashboardDraftSchema })
+            .openapi({ required: ['block', 'draft'] }),
+        },
+      },
+    },
+    202: ConfirmationHeldResponse,
+  },
+})
+
+export const deleteV2DashboardsIdDraftBlocksBlockIdRoute = createRoute({
+  method: 'delete',
+  path: '/v2/dashboards/{id}/draft/blocks/{blockId}',
+  tags: ['Dashboards'],
+  summary: "Remove one block from a dashboard's draft",
+  operationId: 'removeDashboardDraftBlock',
+  request: {
+    params: z.object({
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            required: true,
+            description: '',
+            schema: { type: 'string' },
+          },
+        }),
+      blockId: BlockIdParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Resource deleted',
+      content: {
+        'application/json': {
+          schema: z.strictObject({ draft: DashboardDraftSchema }).openapi({ required: ['draft'] }),
+        },
+      },
+    },
+    202: ConfirmationHeldResponse,
+  },
+})
+
+export const postV2DashboardsIdDraftPublishRoute = createRoute({
+  method: 'post',
+  path: '/v2/dashboards/{id}/draft/publish',
+  tags: ['Dashboards'],
+  summary: "Publish a dashboard's draft as its next version",
+  operationId: 'publishDashboardDraft',
+  request: {
+    params: z.object({
+      id: z
+        .string()
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            required: true,
+            description: '',
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z
+            .strictObject({
+              note: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Shown in the version history.' }),
+            })
+            .openapi({ required: [] }),
         },
       },
       required: true,
@@ -69795,7 +77791,7 @@ export const postV1ProductAnalyticsMetricExplorationRoute = createRoute({
                 })
                 .openapi({ required: ['predefined'] }),
               showAs: z
-                .enum(['total', 'per_unit', 'percent_of_population'])
+                .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                 .exactOptional()
                 .openapi({
                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -69811,6 +77807,13 @@ export const postV1ProductAnalyticsMetricExplorationRoute = createRoute({
                     .openapi({
                       description:
                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                    }),
+                  separateValueCharts: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                     }),
                 })
                 .exactOptional()
@@ -69860,11 +77863,16 @@ export const postV1ProductAnalyticsMetricExplorationRoute = createRoute({
                         unit: z.string().nullable(),
                         denominatorUnit: z.string().nullable(),
                         showAs: z
-                          .enum(['total', 'per_unit', 'percent_of_population'])
+                          .enum([
+                            'total',
+                            'per_unit',
+                            'percent_of_population',
+                            'per_population_member',
+                          ])
                           .exactOptional()
                           .openapi({
                             description:
-                              "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                              "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                           }),
                       })
                       .openapi({
@@ -70112,7 +78120,12 @@ export const postV1ProductAnalyticsMetricExplorationRoute = createRoute({
                           })
                           .openapi({ required: ['predefined'] }),
                         showAs: z
-                          .enum(['total', 'per_unit', 'percent_of_population'])
+                          .enum([
+                            'total',
+                            'per_unit',
+                            'percent_of_population',
+                            'per_population_member',
+                          ])
                           .exactOptional()
                           .openapi({
                             description: 'Deprecated: use `showAs` on each metric value.',
@@ -70128,6 +78141,13 @@ export const postV1ProductAnalyticsMetricExplorationRoute = createRoute({
                               .openapi({
                                 description:
                                   'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                              }),
+                            separateValueCharts: z
+                              .boolean()
+                              .exactOptional()
+                              .openapi({
+                                description:
+                                  'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                               }),
                           })
                           .exactOptional()
@@ -70177,11 +78197,16 @@ export const postV1ProductAnalyticsMetricExplorationRoute = createRoute({
                                   unit: z.string().nullable(),
                                   denominatorUnit: z.string().nullable(),
                                   showAs: z
-                                    .enum(['total', 'per_unit', 'percent_of_population'])
+                                    .enum([
+                                      'total',
+                                      'per_unit',
+                                      'percent_of_population',
+                                      'per_population_member',
+                                    ])
                                     .exactOptional()
                                     .openapi({
                                       description:
-                                        "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).",
+                                        "How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).",
                                     }),
                                 })
                                 .openapi({
@@ -70368,7 +78393,7 @@ export const postV1ProductAnalyticsFactTableExplorationRoute = createRoute({
                 })
                 .openapi({ required: ['predefined'] }),
               showAs: z
-                .enum(['total', 'per_unit', 'percent_of_population'])
+                .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                 .exactOptional()
                 .openapi({
                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -70384,6 +78409,13 @@ export const postV1ProductAnalyticsFactTableExplorationRoute = createRoute({
                     .openapi({
                       description:
                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                    }),
+                  separateValueCharts: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                     }),
                 })
                 .exactOptional()
@@ -70675,7 +78707,12 @@ export const postV1ProductAnalyticsFactTableExplorationRoute = createRoute({
                           })
                           .openapi({ required: ['predefined'] }),
                         showAs: z
-                          .enum(['total', 'per_unit', 'percent_of_population'])
+                          .enum([
+                            'total',
+                            'per_unit',
+                            'percent_of_population',
+                            'per_population_member',
+                          ])
                           .exactOptional()
                           .openapi({
                             description: 'Deprecated: use `showAs` on each metric value.',
@@ -70691,6 +78728,13 @@ export const postV1ProductAnalyticsFactTableExplorationRoute = createRoute({
                               .openapi({
                                 description:
                                   'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                              }),
+                            separateValueCharts: z
+                              .boolean()
+                              .exactOptional()
+                              .openapi({
+                                description:
+                                  'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                               }),
                           })
                           .exactOptional()
@@ -70921,7 +78965,7 @@ export const postV1ProductAnalyticsDataSourceExplorationRoute = createRoute({
                 })
                 .openapi({ required: ['predefined'] }),
               showAs: z
-                .enum(['total', 'per_unit', 'percent_of_population'])
+                .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                 .exactOptional()
                 .openapi({
                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -70937,6 +78981,13 @@ export const postV1ProductAnalyticsDataSourceExplorationRoute = createRoute({
                     .openapi({
                       description:
                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                    }),
+                  separateValueCharts: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                     }),
                 })
                 .exactOptional()
@@ -71236,7 +79287,12 @@ export const postV1ProductAnalyticsDataSourceExplorationRoute = createRoute({
                           })
                           .openapi({ required: ['predefined'] }),
                         showAs: z
-                          .enum(['total', 'per_unit', 'percent_of_population'])
+                          .enum([
+                            'total',
+                            'per_unit',
+                            'percent_of_population',
+                            'per_population_member',
+                          ])
                           .exactOptional()
                           .openapi({
                             description: 'Deprecated: use `showAs` on each metric value.',
@@ -71252,6 +79308,13 @@ export const postV1ProductAnalyticsDataSourceExplorationRoute = createRoute({
                               .openapi({
                                 description:
                                   'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                              }),
+                            separateValueCharts: z
+                              .boolean()
+                              .exactOptional()
+                              .openapi({
+                                description:
+                                  'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                               }),
                           })
                           .exactOptional()
@@ -71497,7 +79560,7 @@ export const postV1ProductAnalyticsSqlExplorationRoute = createRoute({
                 })
                 .openapi({ required: ['predefined'] }),
               showAs: z
-                .enum(['total', 'per_unit', 'percent_of_population'])
+                .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                 .exactOptional()
                 .openapi({
                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -71513,6 +79576,13 @@ export const postV1ProductAnalyticsSqlExplorationRoute = createRoute({
                     .openapi({
                       description:
                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                    }),
+                  separateValueCharts: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                     }),
                 })
                 .exactOptional()
@@ -71810,7 +79880,12 @@ export const postV1ProductAnalyticsSqlExplorationRoute = createRoute({
                           })
                           .openapi({ required: ['predefined'] }),
                         showAs: z
-                          .enum(['total', 'per_unit', 'percent_of_population'])
+                          .enum([
+                            'total',
+                            'per_unit',
+                            'percent_of_population',
+                            'per_population_member',
+                          ])
                           .exactOptional()
                           .openapi({
                             description: 'Deprecated: use `showAs` on each metric value.',
@@ -71826,6 +79901,13 @@ export const postV1ProductAnalyticsSqlExplorationRoute = createRoute({
                               .openapi({
                                 description:
                                   'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                              }),
+                            separateValueCharts: z
+                              .boolean()
+                              .exactOptional()
+                              .openapi({
+                                description:
+                                  'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                               }),
                           })
                           .exactOptional()
@@ -72064,7 +80146,7 @@ export const postV1ProductAnalyticsFunnelExplorationRoute = createRoute({
                 })
                 .openapi({ required: ['predefined'] }),
               showAs: z
-                .enum(['total', 'per_unit', 'percent_of_population'])
+                .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                 .exactOptional()
                 .openapi({
                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -72080,6 +80162,13 @@ export const postV1ProductAnalyticsFunnelExplorationRoute = createRoute({
                     .openapi({
                       description:
                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                    }),
+                  separateValueCharts: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                     }),
                 })
                 .exactOptional()
@@ -72375,7 +80464,12 @@ export const postV1ProductAnalyticsFunnelExplorationRoute = createRoute({
                           })
                           .openapi({ required: ['predefined'] }),
                         showAs: z
-                          .enum(['total', 'per_unit', 'percent_of_population'])
+                          .enum([
+                            'total',
+                            'per_unit',
+                            'percent_of_population',
+                            'per_population_member',
+                          ])
                           .exactOptional()
                           .openapi({
                             description: 'Deprecated: use `showAs` on each metric value.',
@@ -72391,6 +80485,13 @@ export const postV1ProductAnalyticsFunnelExplorationRoute = createRoute({
                               .openapi({
                                 description:
                                   'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                              }),
+                            separateValueCharts: z
+                              .boolean()
+                              .exactOptional()
+                              .openapi({
+                                description:
+                                  'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                               }),
                           })
                           .exactOptional()
@@ -72627,7 +80728,7 @@ export const postV1ProductAnalyticsJourneyExplorationRoute = createRoute({
                 })
                 .openapi({ required: ['predefined'] }),
               showAs: z
-                .enum(['total', 'per_unit', 'percent_of_population'])
+                .enum(['total', 'per_unit', 'percent_of_population', 'per_population_member'])
                 .exactOptional()
                 .openapi({
                   description: 'Deprecated: use `showAs` on each metric value.',
@@ -72643,6 +80744,13 @@ export const postV1ProductAnalyticsJourneyExplorationRoute = createRoute({
                     .openapi({
                       description:
                         'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                    }),
+                  separateValueCharts: z
+                    .boolean()
+                    .exactOptional()
+                    .openapi({
+                      description:
+                        'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                     }),
                 })
                 .exactOptional()
@@ -72945,7 +81053,12 @@ export const postV1ProductAnalyticsJourneyExplorationRoute = createRoute({
                           })
                           .openapi({ required: ['predefined'] }),
                         showAs: z
-                          .enum(['total', 'per_unit', 'percent_of_population'])
+                          .enum([
+                            'total',
+                            'per_unit',
+                            'percent_of_population',
+                            'per_population_member',
+                          ])
                           .exactOptional()
                           .openapi({
                             description: 'Deprecated: use `showAs` on each metric value.',
@@ -72961,6 +81074,13 @@ export const postV1ProductAnalyticsJourneyExplorationRoute = createRoute({
                               .openapi({
                                 description:
                                   'Line charts only: whether the y-axis starts at 0. Defaults to true.',
+                              }),
+                            separateValueCharts: z
+                              .boolean()
+                              .exactOptional()
+                              .openapi({
+                                description:
+                                  'Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.',
                               }),
                           })
                           .exactOptional()

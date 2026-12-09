@@ -1375,6 +1375,431 @@ To perform this operation, you must be authenticated by means of one of the foll
 apiKey, session
 </aside>
 
+## Create Arr Instance
+
+<a id="opIdcreateArrInstance"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:6868/api/v1/arr \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "X-Api-Key: ${API_KEY}" \
+  -d '{
+    "name": "string",
+    "type": "radarr",
+    "url": "http://127.0.0.1:7878",
+    "external_url": "string",
+    "api_key": "string",
+    "basic_auth_username": "string",
+    "basic_auth_password": "string",
+    "tags": [
+      "string"
+    ]
+  }'
+```
+
+`POST /arr`
+
+Connects a Radarr or Sonarr instance. After saving, Profilarr probes the
+instance for its version; a failed probe is logged and does not fail the
+request, so an instance that is still starting can be created.
+
+Does the same as the web UI's "Add instance" form, including applying the
+default delay profile to the Arr when that setting is enabled.
+
+**Behavior:**
+- `name` must be unique, and `(type, url)` must not already be connected (answered with `400`)
+- Credentials are never returned
+- A missing `Content-Type: application/json` is rejected with `403`
+
+
+> Body parameter
+
+```json
+{
+  "name": "string",
+  "type": "radarr",
+  "url": "http://127.0.0.1:7878",
+  "external_url": "string",
+  "api_key": "string",
+  "basic_auth_username": "string",
+  "basic_auth_password": "string",
+  "tags": [
+    "string"
+  ]
+}
+```
+
+<h3 id="create-arr-instance-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|none|
+|» name|body|string|true|Display name (must be unique)|
+|» type|body|string|true|Type of Arr instance|
+|» url|body|string|true|Instance URL used by Profilarr's backend for API calls|
+|» external_url|body|string \| null|false|Optional browser-facing URL, used for "Open in" links only|
+|» api_key|body|string|true|The instance's API key. Write-only; never returned.|
+|» basic_auth_username|body|string \| null|false|Basic Auth for a reverse proxy in front of the instance. Needs a password.|
+|» basic_auth_password|body|string \| null|false|Basic Auth password. Write-only; never returned.|
+|» tags|body|[string]|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|radarr|
+|» type|sonarr|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "id": 0,
+  "name": "string",
+  "type": "radarr",
+  "url": "string",
+  "external_url": "https://radarr.example.com",
+  "tags": "string",
+  "enabled": 0,
+  "library_refresh_interval": 0,
+  "library_last_refreshed_at": "string",
+  "detected_version": "5.0.0.2569",
+  "detected_api": "v5",
+  "detected_at": "string",
+  "created_at": "string",
+  "updated_at": "string"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "Name, type, URL, and API key are required"
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": "API key does not have write access to Arr"
+}
+```
+
+<h3 id="create-arr-instance-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|Instance created|Inline|
+|400|Bad Request|Validation error|Inline|
+|401|Unauthorized|Not authenticated|None|
+|403|Forbidden|API key does not have the required permission|Inline|
+
+<h3 id="create-arr-instance-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer|true|none|Instance ID|
+|name|string|true|none|Display name|
+|type|string|true|none|Type of Arr instance|
+|url|string|true|none|Instance URL used by Profilarr's backend for API calls|
+|external_url|string \| null|false|none|Optional external/browser-facing URL. When set, the UI uses this for<br>"Open in Radarr/Sonarr" browser links while Profilarr's backend continues<br>to call the instance using `url`. Useful for reverse-proxied deployments<br>where the internal and external hostnames differ.<br>|
+|tags|string \| null|false|none|JSON array of tags|
+|enabled|integer|true|none|Whether the instance is active (0 or 1)|
+|library_refresh_interval|integer|true|none|Library cache refresh interval in minutes (0 = manual)|
+|library_last_refreshed_at|string \| null|false|none|Last library refresh timestamp|
+|detected_version|string \| null|false|none|App version the instance reported on the last successful version probe,<br>e.g. `5.0.0.2569`. Null until Profilarr has probed it.<br>|
+|detected_api|string \| null|false|none|API generation the instance's unversioned `/api` route reported as<br>current on the last probe, e.g. `v3` or `v5`. Null when the instance<br>has no such route or has not been probed.<br>|
+|detected_at|string \| null|false|none|When the last successful version probe ran|
+|created_at|string|true|none|Creation timestamp|
+|updated_at|string|true|none|Last update timestamp|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|radarr|
+|type|sonarr|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|Error message|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|Error message|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKey, session
+</aside>
+
+## Delete Arr Instance
+
+<a id="opIddeleteArrInstance"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:6868/api/v1/arr/0 \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "X-Api-Key: ${API_KEY}"
+```
+
+`DELETE /arr/{id}`
+
+Removes the instance and its Profilarr-side state (sync selections,
+cleanup and drift settings) and cancels its scheduled jobs. Nothing is
+removed from the Arr itself.
+
+
+<h3 id="delete-arr-instance-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer|true|Arr instance ID|
+
+> Example responses
+
+> 403 Response
+
+```json
+{
+  "error": "API key does not have write access to Arr"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": "Instance not found"
+}
+```
+
+<h3 id="delete-arr-instance-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|204|No Content|Instance deleted|None|
+|401|Unauthorized|Not authenticated|None|
+|403|Forbidden|API key does not have the required permission|Inline|
+|404|Not Found|Instance not found|Inline|
+
+<h3 id="delete-arr-instance-responseschema">Response Schema</h3>
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|Error message|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|Error message|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKey, session
+</aside>
+
+## Update Arr Instance
+
+<a id="opIdupdateArrInstance"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:6868/api/v1/arr/0 \
+  -X PATCH \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "X-Api-Key: ${API_KEY}" \
+  -d '{
+    "name": "string",
+    "url": "string",
+    "external_url": "string",
+    "api_key": "string",
+    "basic_auth_username": "string",
+    "basic_auth_password": "string",
+    "tags": [
+      "string"
+    ],
+    "library_refresh_interval": 0
+  }'
+```
+
+`PATCH /arr/{id}`
+
+Partial update: fields that are left out are kept. `external_url`,
+`basic_auth_username` and `basic_auth_password` are cleared by sending
+`null` or an empty string. The instance type cannot be changed.
+
+**A stored secret follows its destination.** Changing `url` requires
+`api_key` in the same request, since the stored key would otherwise be sent
+to the new host. Saved Basic Auth is dropped when `url` changes unless both
+fields are sent again.
+
+Profilarr probes the instance for its version again when `url` or
+`api_key` is sent.
+
+
+> Body parameter
+
+```json
+{
+  "name": "string",
+  "url": "string",
+  "external_url": "string",
+  "api_key": "string",
+  "basic_auth_username": "string",
+  "basic_auth_password": "string",
+  "tags": [
+    "string"
+  ],
+  "library_refresh_interval": 0
+}
+```
+
+<h3 id="update-arr-instance-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer|true|Arr instance ID|
+|body|body|object|true|none|
+|» name|body|string|false|none|
+|» url|body|string|false|Requires `api_key` in the same request|
+|» external_url|body|string \| null|false|none|
+|» api_key|body|string|false|Write-only; never returned.|
+|» basic_auth_username|body|string \| null|false|none|
+|» basic_auth_password|body|string \| null|false|Write-only; never returned.|
+|» tags|body|[string]|false|none|
+|» library_refresh_interval|body|integer|false|Library cache refresh interval in minutes (0 = manual)|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "id": 0,
+  "name": "string",
+  "type": "radarr",
+  "url": "string",
+  "external_url": "https://radarr.example.com",
+  "tags": "string",
+  "enabled": 0,
+  "library_refresh_interval": 0,
+  "library_last_refreshed_at": "string",
+  "detected_version": "5.0.0.2569",
+  "detected_api": "v5",
+  "detected_at": "string",
+  "created_at": "string",
+  "updated_at": "string"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "Enter the API key to change the URL."
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": "API key does not have write access to Arr"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": "Instance not found"
+}
+```
+
+<h3 id="update-arr-instance-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Instance updated|Inline|
+|400|Bad Request|Validation error, or `url` changed without `api_key`|Inline|
+|401|Unauthorized|Not authenticated|None|
+|403|Forbidden|API key does not have the required permission|Inline|
+|404|Not Found|Instance not found|Inline|
+
+<h3 id="update-arr-instance-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer|true|none|Instance ID|
+|name|string|true|none|Display name|
+|type|string|true|none|Type of Arr instance|
+|url|string|true|none|Instance URL used by Profilarr's backend for API calls|
+|external_url|string \| null|false|none|Optional external/browser-facing URL. When set, the UI uses this for<br>"Open in Radarr/Sonarr" browser links while Profilarr's backend continues<br>to call the instance using `url`. Useful for reverse-proxied deployments<br>where the internal and external hostnames differ.<br>|
+|tags|string \| null|false|none|JSON array of tags|
+|enabled|integer|true|none|Whether the instance is active (0 or 1)|
+|library_refresh_interval|integer|true|none|Library cache refresh interval in minutes (0 = manual)|
+|library_last_refreshed_at|string \| null|false|none|Last library refresh timestamp|
+|detected_version|string \| null|false|none|App version the instance reported on the last successful version probe,<br>e.g. `5.0.0.2569`. Null until Profilarr has probed it.<br>|
+|detected_api|string \| null|false|none|API generation the instance's unversioned `/api` route reported as<br>current on the last probe, e.g. `v3` or `v5`. Null when the instance<br>has no such route or has not been probed.<br>|
+|detected_at|string \| null|false|none|When the last successful version probe ran|
+|created_at|string|true|none|Creation timestamp|
+|updated_at|string|true|none|Last update timestamp|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|radarr|
+|type|sonarr|
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|Error message|
+
+Status Code **403**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|Error message|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|string|true|none|Error message|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+apiKey, session
+</aside>
+
 <h1 id="profilarr-api-databases">Databases</h1>
 
 Linked database instance management

@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deletePresetsPresetIdRoute,
-  getPresetsPresetIdRoute,
   getPresetsRoute,
+  getPresetsPresetIdRoute,
   putPresetsPresetIdRoute,
+  deletePresetsPresetIdRoute,
 } from '../routes'
 
 export const getPresetsRouteHandler: RouteHandler<typeof getPresetsRoute> = async (c) => {

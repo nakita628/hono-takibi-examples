@@ -2116,6 +2116,167 @@ export function useDeleteV2Dlq<TError = DefaultError, TOnMutateResult = unknown>
   )
 }
 
+export function getDeleteV2DlqBulkMutationKey() {
+  return ['v2', '/v2/dlq/bulk', 'DELETE'] as const
+}
+
+export function getDeleteV2DlqBulkMutationOptions<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: ClientRequestOptions,
+) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.bulk.$delete>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v2.dlq.bulk.$delete>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2DlqBulkMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.dlq.bulk.$delete>) {
+      return parseResponse(client.v2.dlq.bulk.$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteV2DlqBulk<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.bulk.$delete>>>>
+        >,
+        TError,
+        InferRequestType<typeof client.v2.dlq.bulk.$delete>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV2DlqBulkMutationOptions<TError, TOnMutateResult>(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2DlqRetryBulkMutationKey() {
+  return ['v2', '/v2/dlq/retry/bulk', 'POST'] as const
+}
+
+export function getPostV2DlqRetryBulkMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.bulk.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v2.dlq.retry.bulk.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2DlqRetryBulkMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.dlq.retry.bulk.$post>) {
+      return parseResponse(client.v2.dlq.retry.bulk.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2DlqRetryBulk<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.bulk.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.v2.dlq.retry.bulk.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2DlqRetryBulkMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV2DlqMultiMutationKey() {
+  return ['v2', '/v2/dlq/multi', 'DELETE'] as const
+}
+
+export function getDeleteV2DlqMultiMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.multi.$delete>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v2.dlq.multi.$delete>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2DlqMultiMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.dlq.multi.$delete>) {
+      return parseResponse(client.v2.dlq.multi.$delete(args, options))
+    },
+  })
+}
+
+export function useDeleteV2DlqMulti<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.multi.$delete>>>>
+        >,
+        TError,
+        InferRequestType<typeof client.v2.dlq.multi.$delete>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV2DlqMultiMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getV2DlqDlqIdQueryKey(
   args: InferRequestType<(typeof client.v2.dlq)[':dlqId']['$get']>,
 ) {
@@ -2260,6 +2421,62 @@ export function useDeleteV2DlqDlqId<TError = DefaultError, TOnMutateResult = unk
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults = getDeleteV2DlqDlqIdMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2DlqRetryMultiMutationKey() {
+  return ['v2', '/v2/dlq/retry/multi', 'POST'] as const
+}
+
+export function getPostV2DlqRetryMultiMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.multi.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v2.dlq.retry.multi.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2DlqRetryMultiMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.dlq.retry.multi.$post>) {
+      return parseResponse(client.v2.dlq.retry.multi.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2DlqRetryMulti<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.multi.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.v2.dlq.retry.multi.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2DlqRetryMultiMutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
   return useMutation(

@@ -1,0 +1,18 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-09",
+    "generated": true,
+    "config": "3f528050c0f0067c4352474181c7e8066afb137b0a92d8db27f6604b7e41b951",
+    "sources": {
+      "https://raw.githubusercontent.com/RedHatInsights/catalog_inventory-api/main/public/doc/openapi-3-v1.0.json": {
+        "etag": "W/\"cd5ae5df9b4114dba1dc4b252be2c7661c286d5b3b57c418bd2af34c8ffa289c\"",
+        "sha256": "b422ec88e88ca1bbd739d26fb9a23dcdba79ddce98a7fdd2c2ff9bccf9e26a43",
+        "canonical": "54bbc790d002d56caa7b266cd306b4123d7edd2e4c1d7762104c1ae817203c32"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

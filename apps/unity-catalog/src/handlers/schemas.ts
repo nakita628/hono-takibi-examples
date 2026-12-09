@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteSchemasFullNameRoute,
-  getSchemasFullNameRoute,
-  getSchemasRoute,
-  patchSchemasFullNameRoute,
   postSchemasRoute,
+  getSchemasRoute,
+  getSchemasFullNameRoute,
+  patchSchemasFullNameRoute,
+  deleteSchemasFullNameRoute,
 } from '../routes'
 
 export const postSchemasRouteHandler: RouteHandler<typeof postSchemasRoute> = async (c) => {

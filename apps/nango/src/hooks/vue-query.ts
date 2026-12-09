@@ -16,6 +16,10 @@ export function getActionKey() {
   return ['action'] as const
 }
 
+export function getCatalogKey() {
+  return ['catalog'] as const
+}
+
 export function getConnectKey() {
   return ['connect'] as const
 }
@@ -66,6 +70,369 @@ export function getScriptsKey() {
 
 export function getSyncKey() {
   return ['sync'] as const
+}
+
+export function getCatalogQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.catalog.$get>>,
+) {
+  return ['catalog', '/catalog', toValue(args)] as const
+}
+
+export function getCatalogQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.catalog.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCatalogQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.catalog.$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useCatalog<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.catalog.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.catalog.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.catalog.$get>>>>
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.catalog.$get>>>>
+          >,
+          ReturnType<typeof getCatalogQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.catalog.$get>>>>>,
+    TError,
+    TData,
+    ReturnType<typeof getCatalogQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCatalogQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.catalog.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getCatalogProviderQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.catalog)[':provider']['$get']>>,
+) {
+  return ['catalog', '/catalog/:provider', toValue(args)] as const
+}
+
+export function getCatalogProviderQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.catalog)[':provider']['$get']>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCatalogProviderQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.catalog[':provider'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCatalogProvider<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<(typeof client.catalog)[':provider']['$get']>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.catalog)[':provider']['$get']>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.catalog)[':provider']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.catalog)[':provider']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getCatalogProviderQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.catalog)[':provider']['$get']>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCatalogProviderQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCatalogProviderQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.catalog[':provider'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getCatalogProviderFunctionsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.catalog)[':provider']['functions']['$get']>
+  >,
+) {
+  return ['catalog', '/catalog/:provider/functions', toValue(args)] as const
+}
+
+export function getCatalogProviderFunctionsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.catalog)[':provider']['functions']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCatalogProviderFunctionsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.catalog[':provider'].functions.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCatalogProviderFunctions<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.catalog)[':provider']['functions']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.catalog)[':provider']['functions']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.catalog)[':provider']['functions']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.catalog)[':provider']['functions']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getCatalogProviderFunctionsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.catalog)[':provider']['functions']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCatalogProviderFunctionsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCatalogProviderFunctionsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.catalog[':provider'].functions.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getCatalogProviderFunctionsNameQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>
+  >,
+) {
+  return ['catalog', '/catalog/:provider/functions/:name', toValue(args)] as const
+}
+
+export function getCatalogProviderFunctionsNameQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getCatalogProviderFunctionsNameQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.catalog[':provider'].functions[':name'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useCatalogProviderFunctionsName<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getCatalogProviderFunctionsNameQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getCatalogProviderFunctionsNameQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getCatalogProviderFunctionsNameQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.catalog[':provider'].functions[':name'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
 }
 
 export function getProvidersQueryKey() {

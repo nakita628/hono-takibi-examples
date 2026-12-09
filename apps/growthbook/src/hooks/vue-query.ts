@@ -27954,6 +27954,155 @@ export function useV1Version<
   )
 }
 
+export function getV1DocsSearchQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.docs.search.$get>>,
+) {
+  return ['v1', '/v1/docs/search', toValue(args)] as const
+}
+
+export function getV1DocsSearchQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.docs.search.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1DocsSearchQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.docs.search.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV1DocsSearch<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.search.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.docs.search.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.search.$get>>>>
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.search.$get>>>>
+          >,
+          ReturnType<typeof getV1DocsSearchQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.search.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV1DocsSearchQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1DocsSearchQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.docs.search.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getV1DocsPageQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.docs.page.$get>>,
+) {
+  return ['v1', '/v1/docs/page', toValue(args)] as const
+}
+
+export function getV1DocsPageQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.docs.page.$get>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV1DocsPageQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v1.docs.page.$get(toValue(args), { ...options, init: { ...options?.init, signal } }),
+      )
+    },
+  }
+}
+
+export function useV1DocsPage<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.page.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<typeof client.v1.docs.page.$get>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.page.$get>>>>
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.page.$get>>>>
+          >,
+          ReturnType<typeof getV1DocsPageQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.page.$get>>>>>,
+    TError,
+    TData,
+    ReturnType<typeof getV1DocsPageQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV1DocsPageQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v1.docs.page.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
 export function getV1ConfirmationsQueryKey(
   args: MaybeRefOrGetter<InferRequestType<typeof client.v1.confirmations.$get>>,
 ) {
@@ -32297,6 +32446,473 @@ export function usePostV2Dashboards<TError = DefaultError, TOnMutateResult = unk
   const mutationDefaults = getPostV2DashboardsMutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getV2DashboardsIdDraftQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>,
+) {
+  return ['v2', '/v2/dashboards/:id/draft', toValue(args)] as const
+}
+
+export function getV2DashboardsIdDraftQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getV2DashboardsIdDraftQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.v2.dashboards[':id'].draft.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useV2DashboardsIdDraft<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getV2DashboardsIdDraftQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getV2DashboardsIdDraftQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getV2DashboardsIdDraftQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.v2.dashboards[':id'].draft.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPutV2DashboardsIdDraftMutationKey() {
+  return ['v2', '/v2/dashboards/:id/draft', 'PUT'] as const
+}
+
+export function getPutV2DashboardsIdDraftMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$put']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutV2DashboardsIdDraftMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$put']>,
+    ) {
+      return parseResponse(client.v2.dashboards[':id'].draft.$put(args, options))
+    },
+  })
+}
+
+export function usePutV2DashboardsIdDraft<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$put']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$put']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutV2DashboardsIdDraftMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2DashboardsIdDraftBlocksMutationKey() {
+  return ['v2', '/v2/dashboards/:id/draft/blocks', 'POST'] as const
+}
+
+export function getPostV2DashboardsIdDraftBlocksMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2DashboardsIdDraftBlocksMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>,
+    ) {
+      return parseResponse(client.v2.dashboards[':id'].draft.blocks.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2DashboardsIdDraftBlocks<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2DashboardsIdDraftBlocksMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPutV2DashboardsIdDraftBlocksBlockIdMutationKey() {
+  return ['v2', '/v2/dashboards/:id/draft/blocks/:blockId', 'PUT'] as const
+}
+
+export function getPutV2DashboardsIdDraftBlocksBlockIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPutV2DashboardsIdDraftBlocksBlockIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']
+      >,
+    ) {
+      return parseResponse(client.v2.dashboards[':id'].draft.blocks[':blockId'].$put(args, options))
+    },
+  })
+}
+
+export function usePutV2DashboardsIdDraftBlocksBlockId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPutV2DashboardsIdDraftBlocksBlockIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteV2DashboardsIdDraftBlocksBlockIdMutationKey() {
+  return ['v2', '/v2/dashboards/:id/draft/blocks/:blockId', 'DELETE'] as const
+}
+
+export function getDeleteV2DashboardsIdDraftBlocksBlockIdMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    InferRequestType<
+      (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']
+    >,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2DashboardsIdDraftBlocksBlockIdMutationKey(),
+    async mutationFn(
+      args: InferRequestType<
+        (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']
+      >,
+    ) {
+      return parseResponse(
+        client.v2.dashboards[':id'].draft.blocks[':blockId'].$delete(args, options),
+      )
+    },
+  })
+}
+
+export function useDeleteV2DashboardsIdDraftBlocksBlockId<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<
+                    (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']
+                  >
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<
+            (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']
+          >,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getDeleteV2DashboardsIdDraftBlocksBlockIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostV2DashboardsIdDraftPublishMutationKey() {
+  return ['v2', '/v2/dashboards/:id/draft/publish', 'POST'] as const
+}
+
+export function getPostV2DashboardsIdDraftPublishMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>>
+        >
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2DashboardsIdDraftPublishMutationKey(),
+    async mutationFn(
+      args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>,
+    ) {
+      return parseResponse(client.v2.dashboards[':id'].draft.publish.$post(args, options))
+    },
+  })
+}
+
+export function usePostV2DashboardsIdDraftPublish<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>
+                >
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostV2DashboardsIdDraftPublishMutationOptions<
+    TError,
+    TOnMutateResult
+  >(clientOptions)
   return useMutation(
     {
       ...mutationOptions,

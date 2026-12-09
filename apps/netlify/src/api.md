@@ -1,4 +1,4 @@
-<h1 id="netlifys-api-documentation">Netlify's API documentation v2.63.1</h1>
+<h1 id="netlifys-api-documentation">Netlify's API documentation v2.66.0</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
@@ -6413,7 +6413,8 @@ curl https://api.netlify.com/api/v1/sites/string/deploys \
       "scale": {
         "min": 0,
         "max": 1
-      }
+      },
+      "sticky_sessions": true
     },
     "function_schedules": [
       {
@@ -6577,7 +6578,8 @@ curl https://api.netlify.com/api/v1/sites/string/deploys \
     "scale": {
       "min": 0,
       "max": 1
-    }
+    },
+    "sticky_sessions": true
   },
   "function_schedules": [
     {
@@ -6731,6 +6733,7 @@ curl https://api.netlify.com/api/v1/sites/string/deploys \
 |» » scale|body|object|false|How many instances of the server run.|
 |» » » min|body|integer(int64) \| null|false|The minimum number of instances the server keeps running. Defaults to 0<br>when absent.<br>|
 |» » » max|body|integer(int64) \| null|false|The maximum number of instances the server scales to. Defaults to the<br>highest the account's plan allows when absent.<br>|
+|» » sticky_sessions|body|boolean|false|Whether we send a client's requests back to the instance of the server<br>that served them last, if it's available. Defaults to false when absent.<br>|
 |» function_schedules|body|[[functionSchedule](#schemafunctionschedule)]|false|none|
 |» functions_config|body|object|false|none|
 |» » **additionalProperties**|body|[functionConfig](#schemafunctionconfig)|false|none|
@@ -6994,7 +6997,8 @@ curl https://api.netlify.com/api/v1/sites/string/deploys/string \
       "scale": {
         "min": 0,
         "max": 1
-      }
+      },
+      "sticky_sessions": true
     },
     "function_schedules": [
       {
@@ -7158,7 +7162,8 @@ curl https://api.netlify.com/api/v1/sites/string/deploys/string \
     "scale": {
       "min": 0,
       "max": 1
-    }
+    },
+    "sticky_sessions": true
   },
   "function_schedules": [
     {
@@ -7308,6 +7313,7 @@ curl https://api.netlify.com/api/v1/sites/string/deploys/string \
 |» » scale|body|object|false|How many instances of the server run.|
 |» » » min|body|integer(int64) \| null|false|The minimum number of instances the server keeps running. Defaults to 0<br>when absent.<br>|
 |» » » max|body|integer(int64) \| null|false|The maximum number of instances the server scales to. Defaults to the<br>highest the account's plan allows when absent.<br>|
+|» » sticky_sessions|body|boolean|false|Whether we send a client's requests back to the instance of the server<br>that served them last, if it's available. Defaults to false when absent.<br>|
 |» function_schedules|body|[[functionSchedule](#schemafunctionschedule)]|false|none|
 |» functions_config|body|object|false|none|
 |» » **additionalProperties**|body|[functionConfig](#schemafunctionconfig)|false|none|
@@ -8416,6 +8422,7 @@ curl https://api.netlify.com/api/v1/sites/string/builds \
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|sha|query|string|false|Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)|
 |page|query|integer(int32)|false|none|
 |per_page|query|integer(int32)|false|none|
 |site_id|path|string|true|none|
@@ -17090,7 +17097,8 @@ Environment variable value model definition
     "scale": {
       "min": 0,
       "max": 1
-    }
+    },
+    "sticky_sessions": true
   },
   "function_schedules": [
     {

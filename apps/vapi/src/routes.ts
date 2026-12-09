@@ -9,6 +9,9 @@ const FallbackAssemblyAITranscriberSchema = z
       .enum(['multi', 'en'])
       .exactOptional()
       .openapi({ description: 'This is the language that will be set for the transcription.' }),
+    realtimeUrl: z.string().exactOptional().openapi({ deprecated: true }),
+    wordBoost: z.array(z.string().max(2500)).exactOptional().openapi({ deprecated: true }),
+    endUtteranceSilenceThreshold: z.number().exactOptional().openapi({ deprecated: true }),
     confidenceThreshold: z
       .number()
       .min(0)
@@ -72,7 +75,7 @@ const FallbackAssemblyAITranscriberSchema = z
       .exactOptional()
       .openapi({
         description:
-          "This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default 'balanced'",
+          "This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.\n\n@default 'balanced'",
       }),
     prompt: z
       .string()
@@ -80,7 +83,7 @@ const FallbackAssemblyAITranscriberSchema = z
       .exactOptional()
       .openapi({
         description:
-          'This is a prompt that provides additional context to the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.',
+          'This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.',
       }),
     agentContext: z
       .string()
@@ -88,7 +91,7 @@ const FallbackAssemblyAITranscriberSchema = z
       .exactOptional()
       .openapi({
         description:
-          'This is context about the voice agent that guides the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.',
+          'This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.',
       }),
     agentContextAutoUpdateEnabled: z
       .boolean()
@@ -96,7 +99,7 @@ const FallbackAssemblyAITranscriberSchema = z
       .exactOptional()
       .openapi({
         description:
-          "When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default false",
+          "When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to the Universal Pro and AssemblyAI STT 3.7 models.\n\n@default false",
       }),
     languageCodes: z
       .array(
@@ -138,7 +141,7 @@ const FallbackAssemblyAITranscriberSchema = z
       .exactOptional()
       .openapi({
         description:
-          'These are language codes used to steer automatic language detection. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.',
+          'These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.',
       }),
     speechModel: z
       .enum([
@@ -146,32 +149,20 @@ const FallbackAssemblyAITranscriberSchema = z
         'universal-streaming-multilingual',
         'universal-3-5-pro',
         'universal-3-6-pro',
+        'assemblyai-stt-3-7-realtime-agent',
+        'assemblyai-stt-3-7-realtime',
       ])
       .exactOptional()
       .openapi({
         description:
-          "This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.\nuniversal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.\n@default 'universal-streaming-english'",
+          "This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.\nassemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.\n@default 'universal-streaming-english'",
       }),
-    realtimeUrl: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The WebSocket URL that the transcriber connects to.' }),
-    wordBoost: z
-      .array(z.string().max(2500))
-      .exactOptional()
-      .openapi({ description: 'Add up to 2500 characters of custom vocabulary.' }),
     keytermsPrompt: z
       .array(z.string().max(50))
       .exactOptional()
       .openapi({
         description:
-          'Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro models (universal-3-5-pro, universal-3-6-pro).',
-      }),
-    endUtteranceSilenceThreshold: z
-      .number()
-      .exactOptional()
-      .openapi({
-        description: 'The duration of the end utterance silence threshold in milliseconds.',
+          'Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.',
       }),
     disablePartialTranscripts: z
       .boolean()
@@ -756,9 +747,16 @@ const FallbackElevenLabsTranscriberSchema = z
       .literal('11labs')
       .openapi({ description: 'This is the transcription provider that will be used.' }),
     model: z
-      .xor([z.enum(['scribe_v1', 'scribe_v2', 'scribe_v2_realtime'])])
+      .xor([z.enum(['scribe_v1', 'scribe_v2', 'scribe_v2_realtime', 'scribe_v3_live'])])
       .exactOptional()
       .openapi({ description: 'This is the model that will be used for the transcription.' }),
+    commitStrategy: z
+      .enum(['vad', 'turn_prediction'])
+      .exactOptional()
+      .openapi({
+        description:
+          "How ElevenLabs commits transcripts. Defaults to turn_prediction for scribe_v3_live and vad for other models.\nturn_prediction lets ElevenLabs' turn model decide the end of a turn (scribe_v3_live only).\nVAD parameters still apply as a silence fallback with turn_prediction.\nAn explicit startSpeakingPlan.smartEndpointingPlan or enabled legacy smartEndpointingEnabled takes precedence over native turn endpointing.\nWhen native turn endpointing is active, startSpeakingPlan.customEndpointingRules and transcriptionEndpointingPlan delays are bypassed.\nMember/squad overrides inherit the model; if the effective model is not scribe_v3_live, an inherited native strategy is normalized to vad.",
+      }),
     language: z
       .enum([
         'aa',
@@ -946,15 +944,223 @@ const FallbackElevenLabsTranscriberSchema = z
         'za',
         'zh',
         'zu',
+        'multi',
       ])
       .exactOptional()
-      .openapi({ description: 'This is the language that will be used for the transcription.' }),
+      .openapi({
+        description:
+          'Language for transcription. `multi` enables automatic code-switching on scribe_v3_live.',
+      }),
+    languages: z
+      .array(
+        z.enum([
+          'aa',
+          'ab',
+          'ae',
+          'af',
+          'ak',
+          'am',
+          'an',
+          'ar',
+          'as',
+          'av',
+          'ay',
+          'az',
+          'ba',
+          'be',
+          'bg',
+          'bh',
+          'bi',
+          'bm',
+          'bn',
+          'bo',
+          'br',
+          'bs',
+          'ca',
+          'ce',
+          'ch',
+          'co',
+          'cr',
+          'cs',
+          'cu',
+          'cv',
+          'cy',
+          'da',
+          'de',
+          'dv',
+          'dz',
+          'ee',
+          'el',
+          'en',
+          'eo',
+          'es',
+          'et',
+          'eu',
+          'fa',
+          'ff',
+          'fi',
+          'fj',
+          'fo',
+          'fr',
+          'fy',
+          'ga',
+          'gd',
+          'gl',
+          'gn',
+          'gu',
+          'gv',
+          'ha',
+          'he',
+          'hi',
+          'ho',
+          'hr',
+          'ht',
+          'hu',
+          'hy',
+          'hz',
+          'ia',
+          'id',
+          'ie',
+          'ig',
+          'ii',
+          'ik',
+          'io',
+          'is',
+          'it',
+          'iu',
+          'ja',
+          'jv',
+          'ka',
+          'kg',
+          'ki',
+          'kj',
+          'kk',
+          'kl',
+          'km',
+          'kn',
+          'ko',
+          'kr',
+          'ks',
+          'ku',
+          'kv',
+          'kw',
+          'ky',
+          'la',
+          'lb',
+          'lg',
+          'li',
+          'ln',
+          'lo',
+          'lt',
+          'lu',
+          'lv',
+          'mg',
+          'mh',
+          'mi',
+          'mk',
+          'ml',
+          'mn',
+          'mr',
+          'ms',
+          'mt',
+          'my',
+          'na',
+          'nb',
+          'nd',
+          'ne',
+          'ng',
+          'nl',
+          'nn',
+          'no',
+          'nr',
+          'nv',
+          'ny',
+          'oc',
+          'oj',
+          'om',
+          'or',
+          'os',
+          'pa',
+          'pi',
+          'pl',
+          'ps',
+          'pt',
+          'qu',
+          'rm',
+          'rn',
+          'ro',
+          'ru',
+          'rw',
+          'sa',
+          'sc',
+          'sd',
+          'se',
+          'sg',
+          'si',
+          'sk',
+          'sl',
+          'sm',
+          'sn',
+          'so',
+          'sq',
+          'sr',
+          'ss',
+          'st',
+          'su',
+          'sv',
+          'sw',
+          'ta',
+          'te',
+          'tg',
+          'th',
+          'ti',
+          'tk',
+          'tl',
+          'tn',
+          'to',
+          'tr',
+          'ts',
+          'tt',
+          'tw',
+          'ty',
+          'ug',
+          'uk',
+          'ur',
+          'uz',
+          've',
+          'vi',
+          'vo',
+          'wa',
+          'wo',
+          'xh',
+          'yi',
+          'yue',
+          'yo',
+          'za',
+          'zh',
+          'zu',
+        ]),
+      )
+      .min(0)
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'Language detection hints for scribe_v3_live. Duplicates are removed; [] explicitly clears inherited hints.',
+      }),
     keyterms: z
       .array(z.string())
       .exactOptional()
       .openapi({
         description:
-          "Words or phrases to bias the transcription towards, such as product names. Supported on scribe_v2 (up to 100 terms of 50 characters each) and scribe_v2_realtime (up to 50 terms of 20 characters each). Each term has at most 5 words and none of `< > { } [ ] \\`. Adds ElevenLabs' keyterm prompting rate to the transcriber cost.",
+          "Words or phrases to bias the transcription towards, such as product names. Supported on scribe_v2 (up to 100 terms of 50 characters each) and scribe_v2_realtime or scribe_v3_live (up to 50 terms of 20 characters each). Each term has at most 5 words and none of `< > { } [ ] \\`. Adds ElevenLabs' keyterm prompting rate to the transcriber cost.",
       }),
     silenceThresholdSeconds: z
       .number()
@@ -2011,6 +2217,42 @@ const FallbackCartesiaTranscriberSchema = z
         'zu',
       ])
       .exactOptional(),
+    turnStartThreshold: z
+      .number()
+      .min(0.5)
+      .max(0.9)
+      .exactOptional()
+      .openapi({
+        description:
+          "Ink 2 speech likelihood above which a turn starts. Higher values require stronger speech evidence. Must exceed turnEagerEndThreshold, which is 0.4 when unset. When unset, the Cartesia server default (currently 0.8) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input.",
+      }),
+    turnEagerEndThreshold: z
+      .number()
+      .min(0.3)
+      .max(0.6)
+      .exactOptional()
+      .openapi({
+        description:
+          "Ink 2 speech likelihood below which an eager end fires. Higher values fire sooner. Must be below turnStartThreshold (0.8 when unset) and above turnEndThreshold (0.2 when unset). Eager ends are emitted as partial transcripts. With startSpeakingPlan.smartEndpointingPlan unset they do not start a model request, so tuning this changes when the event is observed rather than when the assistant replies. A smart endpointing plan receives them with Ink 2's other transcripts and decides reply timing itself. When unset, the Cartesia server default (currently 0.4) applies.",
+      }),
+    turnEndThreshold: z
+      .number()
+      .min(0.05)
+      .max(0.5)
+      .exactOptional()
+      .openapi({
+        description:
+          "Ink 2 speech likelihood below which a turn ends. Higher values end the turn sooner. Must be below turnEagerEndThreshold, which is 0.4 when unset; values at or above that therefore require raising turnEagerEndThreshold as well. When unset, the Cartesia server default (currently 0.2) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input.",
+      }),
+    turnEndTimeoutMs: z
+      .int()
+      .min(640)
+      .max(11200)
+      .exactOptional()
+      .openapi({
+        description:
+          "Maximum Ink 2 wait after speech stops, in milliseconds. Lower values force an earlier end. When unset, the Cartesia server default (currently 5600) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input.",
+      }),
   })
   .openapi({ required: ['provider'] })
   .openapi('FallbackCartesiaTranscriber')
@@ -2042,8 +2284,11 @@ const FallbackSonioxTranscriberSchema = z
     provider: z.literal('soniox'),
     model: z
       .enum(['stt-rt-v4', 'stt-rt-v5', 'stt-rt-v6'])
+      .default('stt-rt-v6')
       .exactOptional()
-      .openapi({ description: 'The Soniox model to use for transcription.' }),
+      .openapi({
+        description: 'The Soniox model to use for transcription. Defaults to stt-rt-v6.',
+      }),
     agentTextInputEnabled: z
       .boolean()
       .exactOptional()
@@ -2566,11 +2811,13 @@ const FallbackReson8TranscriberSchema = z
       }),
     language: z
       .string()
-      .regex(/^(de|en|es|fr|fy|it|nl|pl|pt|sv)(,(de|en|es|fr|fy|it|nl|pl|pt|sv))*$/)
+      .regex(
+        /^(af|ar|az|be|bg|bn|bs|ca|ceb|cs|da|de|el|en|es|et|eu|fa|fi|fil|fr|fy|gl|hi|hr|hu|id|is|it|ja|jv|ko|lt|lv|mk|mr|ms|mt|nb|nl|pl|pt|ro|ru|sk|sl|sq|sr|sv|ta|th|tr|uk|vi|yue|zh)(,(af|ar|az|be|bg|bn|bs|ca|ceb|cs|da|de|el|en|es|et|eu|fa|fi|fil|fr|fy|gl|hi|hr|hu|id|is|it|ja|jv|ko|lt|lv|mk|mr|ms|mt|nb|nl|pl|pt|ro|ru|sk|sl|sq|sr|sv|ta|th|tr|uk|vi|yue|zh))*$/,
+      )
       .exactOptional()
       .openapi({
         description:
-          'Language for transcription (e.g. `nl`), or a comma-separated candidate list such as `nl,en` which constrains auto-detection. When omitted, Reson8 auto-detects the language per utterance. Supported: de, en, es, fr, fy, it, nl, pl, pt, sv.',
+          'Language for transcription (e.g. `nl`), or a comma-separated candidate list such as `nl,en` which constrains auto-detection. When omitted, Reson8 auto-detects the language per utterance. Supported: af, ar, az, be, bg, bn, bs, ca, ceb, cs, da, de, el, en, es, et, eu, fa, fi, fil, fr, fy, gl, hi, hr, hu, id, is, it, ja, jv, ko, lt, lv, mk, mr, ms, mt, nb, nl, pl, pt, ro, ru, sk, sl, sq, sr, sv, ta, th, tr, uk, vi, yue, zh.',
       }),
     keyterms: z
       .array(z.string().max(255))
@@ -2593,7 +2840,7 @@ const FallbackReson8TranscriberSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Threshold (0-1) at which Reson8 emits an eager turn-end candidate. Provider default 0.5.',
+          'Threshold (0-1) at which Reson8 emits an eager turn-end candidate. Provider default 0.3.',
       }),
     finalTurnProbability: z
       .number()
@@ -2602,7 +2849,7 @@ const FallbackReson8TranscriberSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Threshold (0-1) at which Reson8 confirms the end of a turn. Provider default 0.92.',
+          'Threshold (0-1) at which Reson8 confirms the end of a turn. Provider default 0.5.',
       }),
     fillerMode: z
       .enum(['clean', 'natural', 'verbatim'])
@@ -2643,6 +2890,9 @@ const FallbackTranscriberPlanSchema = z
 type AssemblyAITranscriberType = {
   provider: 'assembly-ai'
   language?: 'multi' | 'en'
+  realtimeUrl?: string
+  wordBoost?: string[]
+  endUtteranceSilenceThreshold?: number
   confidenceThreshold?: number
   formatTurns?: boolean
   endOfTurnConfidenceThreshold?: number
@@ -2693,10 +2943,9 @@ type AssemblyAITranscriberType = {
     | 'universal-streaming-multilingual'
     | 'universal-3-5-pro'
     | 'universal-3-6-pro'
-  realtimeUrl?: string
-  wordBoost?: string[]
+    | 'assemblyai-stt-3-7-realtime-agent'
+    | 'assemblyai-stt-3-7-realtime'
   keytermsPrompt?: string[]
-  endUtteranceSilenceThreshold?: number
   disablePartialTranscripts?: boolean
   fallbackPlan?: z.infer<typeof FallbackTranscriberPlanSchema>
 }
@@ -3042,6 +3291,10 @@ type CartesiaTranscriberType = {
     | 'za'
     | 'zh'
     | 'zu'
+  turnStartThreshold?: number
+  turnEagerEndThreshold?: number
+  turnEndThreshold?: number
+  turnEndTimeoutMs?: number
   fallbackPlan?: z.infer<typeof FallbackTranscriberPlanSchema>
 }
 
@@ -3198,7 +3451,8 @@ type DeepgramTranscriberType = {
 
 type ElevenLabsTranscriberType = {
   provider: '11labs'
-  model?: 'scribe_v1' | 'scribe_v2' | 'scribe_v2_realtime'
+  model?: 'scribe_v1' | 'scribe_v2' | 'scribe_v2_realtime' | 'scribe_v3_live'
+  commitStrategy?: 'vad' | 'turn_prediction'
   language?:
     | 'aa'
     | 'ab'
@@ -3385,6 +3639,194 @@ type ElevenLabsTranscriberType = {
     | 'za'
     | 'zh'
     | 'zu'
+    | 'multi'
+  languages?: (
+    | 'aa'
+    | 'ab'
+    | 'ae'
+    | 'af'
+    | 'ak'
+    | 'am'
+    | 'an'
+    | 'ar'
+    | 'as'
+    | 'av'
+    | 'ay'
+    | 'az'
+    | 'ba'
+    | 'be'
+    | 'bg'
+    | 'bh'
+    | 'bi'
+    | 'bm'
+    | 'bn'
+    | 'bo'
+    | 'br'
+    | 'bs'
+    | 'ca'
+    | 'ce'
+    | 'ch'
+    | 'co'
+    | 'cr'
+    | 'cs'
+    | 'cu'
+    | 'cv'
+    | 'cy'
+    | 'da'
+    | 'de'
+    | 'dv'
+    | 'dz'
+    | 'ee'
+    | 'el'
+    | 'en'
+    | 'eo'
+    | 'es'
+    | 'et'
+    | 'eu'
+    | 'fa'
+    | 'ff'
+    | 'fi'
+    | 'fj'
+    | 'fo'
+    | 'fr'
+    | 'fy'
+    | 'ga'
+    | 'gd'
+    | 'gl'
+    | 'gn'
+    | 'gu'
+    | 'gv'
+    | 'ha'
+    | 'he'
+    | 'hi'
+    | 'ho'
+    | 'hr'
+    | 'ht'
+    | 'hu'
+    | 'hy'
+    | 'hz'
+    | 'ia'
+    | 'id'
+    | 'ie'
+    | 'ig'
+    | 'ii'
+    | 'ik'
+    | 'io'
+    | 'is'
+    | 'it'
+    | 'iu'
+    | 'ja'
+    | 'jv'
+    | 'ka'
+    | 'kg'
+    | 'ki'
+    | 'kj'
+    | 'kk'
+    | 'kl'
+    | 'km'
+    | 'kn'
+    | 'ko'
+    | 'kr'
+    | 'ks'
+    | 'ku'
+    | 'kv'
+    | 'kw'
+    | 'ky'
+    | 'la'
+    | 'lb'
+    | 'lg'
+    | 'li'
+    | 'ln'
+    | 'lo'
+    | 'lt'
+    | 'lu'
+    | 'lv'
+    | 'mg'
+    | 'mh'
+    | 'mi'
+    | 'mk'
+    | 'ml'
+    | 'mn'
+    | 'mr'
+    | 'ms'
+    | 'mt'
+    | 'my'
+    | 'na'
+    | 'nb'
+    | 'nd'
+    | 'ne'
+    | 'ng'
+    | 'nl'
+    | 'nn'
+    | 'no'
+    | 'nr'
+    | 'nv'
+    | 'ny'
+    | 'oc'
+    | 'oj'
+    | 'om'
+    | 'or'
+    | 'os'
+    | 'pa'
+    | 'pi'
+    | 'pl'
+    | 'ps'
+    | 'pt'
+    | 'qu'
+    | 'rm'
+    | 'rn'
+    | 'ro'
+    | 'ru'
+    | 'rw'
+    | 'sa'
+    | 'sc'
+    | 'sd'
+    | 'se'
+    | 'sg'
+    | 'si'
+    | 'sk'
+    | 'sl'
+    | 'sm'
+    | 'sn'
+    | 'so'
+    | 'sq'
+    | 'sr'
+    | 'ss'
+    | 'st'
+    | 'su'
+    | 'sv'
+    | 'sw'
+    | 'ta'
+    | 'te'
+    | 'tg'
+    | 'th'
+    | 'ti'
+    | 'tk'
+    | 'tl'
+    | 'tn'
+    | 'to'
+    | 'tr'
+    | 'ts'
+    | 'tt'
+    | 'tw'
+    | 'ty'
+    | 'ug'
+    | 'uk'
+    | 'ur'
+    | 'uz'
+    | 've'
+    | 'vi'
+    | 'vo'
+    | 'wa'
+    | 'wo'
+    | 'xh'
+    | 'yi'
+    | 'yue'
+    | 'yo'
+    | 'za'
+    | 'zh'
+    | 'zu'
+  )[]
   keyterms?: string[]
   silenceThresholdSeconds?: number
   confidenceThreshold?: number
@@ -5475,7 +5917,7 @@ const VariableExtractionAliasSchema = z
   .object({
     key: z
       .string()
-      .regex(/\/^[a-zA-Z][a-zA-Z0-9_]*$\//)
+      .regex(/^[a-zA-Z][a-zA-Z0-9_]*$/)
       .min(1)
       .max(40)
       .openapi({
@@ -5867,6 +6309,17 @@ const SmartDenoisingPlanSchema = z
       .default(true)
       .exactOptional()
       .openapi({ description: 'Whether smart denoising using Krisp is enabled.' }),
+    intensity: z
+      .number()
+      .min(0)
+      .max(100)
+      .default(100)
+      .exactOptional()
+      .openapi({
+        description:
+          "Intensity of the applied noise suppression, in the range [0, 100].\n- 0 indicates no noise suppression (audio passes through Krisp unchanged).\n- 100 indicates full noise suppression and is the historical default.\nLower values are gentler; useful for narrowband telephony audio where\naggressive suppression can over-attenuate brief or quiet user utterances.\n\nPer-call intensity is in beta, rolling out to select organizations and\nregions. Where it is not available, or the intensity-aware denoiser cannot\nbe reached for a call, the standard denoiser runs at full suppression\n(100) whatever this is set to, so 0 does not turn suppression off there;\nset `enabled` to false for that. If the standard denoiser cannot be\nreached either, the call's audio passes through without smart denoising.\n\n@default 100",
+        example: 100,
+      }),
   })
   .openapi({ required: [] })
   .openapi('SmartDenoisingPlan')
@@ -6336,11 +6789,67 @@ const FallbackCartesiaVoiceSchema = z
         'ur',
         'vi',
         'zh',
+        'bg-BG',
+        'bn-IN',
+        'cs-CZ',
+        'da-DK',
+        'de-DE',
+        'el-GR',
+        'en-AU',
+        'en-CA',
+        'en-GB',
+        'en-IE',
+        'en-IN',
+        'en-NZ',
+        'en-SG',
+        'en-US',
+        'en-ZA',
+        'es-ES',
+        'es-MX',
+        'es-US',
+        'fi-FI',
+        'fr-CA',
+        'fr-FR',
+        'gu-IN',
+        'he-IL',
+        'hi-IN',
+        'hr-HR',
+        'hu-HU',
+        'id-ID',
+        'it-IT',
+        'ja-JP',
+        'ka-GE',
+        'kn-IN',
+        'ko-KR',
+        'ml-IN',
+        'mr-IN',
+        'ms-MY',
+        'nl-BE',
+        'nl-NL',
+        'no-NO',
+        'or-IN',
+        'pa-IN',
+        'pl-PL',
+        'pt-BR',
+        'pt-PT',
+        'ro-RO',
+        'ru-RU',
+        'sk-SK',
+        'sv-SE',
+        'ta-IN',
+        'te-IN',
+        'th-TH',
+        'tl-PH',
+        'tr-TR',
+        'uk-UA',
+        'ur-IN',
+        'vi-VN',
+        'zh-CN',
       ])
       .exactOptional()
       .openapi({
         description:
-          'This is the language that will be used. This is optional and will default to the correct language for the voiceId.',
+          "This is the language the voice speaks. When omitted, Vapi uses the voice's native language if it has one on record for that voice; otherwise no language is sent to Cartesia. Regional codes such as `es-MX` require the `sonic-3.6` model.",
         example: 'en',
       }),
     experimentalControls: CartesiaExperimentalControlsSchema.exactOptional().openapi({
@@ -6824,8 +7333,19 @@ const FallbackVapiVoiceSchema = z
           'The voice to use: a built-in Vapi voice name, or a cloned voice id (used with version 2).',
         example: 'Clara',
       }),
-    version: z
-      .xor([z.enum(['1', '2', 'latest']), z.union([z.literal(1), z.literal(2)])])
+    version: (() => {
+      const Schema = z.xor([z.enum(['1', '2', 'latest']), z.union([z.literal(1), z.literal(2)])])
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (!['1', '2', 'latest'].some((e) => JSON.stringify(e) === JSON.stringify(val))) {
+            ctx.issues.push({ ...{ code: 'custom' }, input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ enum: ['1', '2', 'latest'] })
       .exactOptional()
       .openapi({
         description:
@@ -6987,8 +7507,8 @@ const FallbackLMNTVoiceSchema = z
       .max(2)
       .exactOptional()
       .openapi({ description: 'This is the speed multiplier that will be used.', example: null }),
-    language: z
-      .xor([
+    language: (() => {
+      const Schema = z.xor([
         z
           .enum([
             'aa',
@@ -7180,6 +7700,395 @@ const FallbackLMNTVoiceSchema = z
           .openapi({ title: 'ISO 639-1 Language Code' }),
         z.literal('auto').openapi({ title: 'Auto-detect' }),
       ])
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            ![
+              'aa',
+              'ab',
+              'ae',
+              'af',
+              'ak',
+              'am',
+              'an',
+              'ar',
+              'as',
+              'av',
+              'ay',
+              'az',
+              'ba',
+              'be',
+              'bg',
+              'bh',
+              'bi',
+              'bm',
+              'bn',
+              'bo',
+              'br',
+              'bs',
+              'ca',
+              'ce',
+              'ch',
+              'co',
+              'cr',
+              'cs',
+              'cu',
+              'cv',
+              'cy',
+              'da',
+              'de',
+              'dv',
+              'dz',
+              'ee',
+              'el',
+              'en',
+              'eo',
+              'es',
+              'et',
+              'eu',
+              'fa',
+              'ff',
+              'fi',
+              'fj',
+              'fo',
+              'fr',
+              'fy',
+              'ga',
+              'gd',
+              'gl',
+              'gn',
+              'gu',
+              'gv',
+              'ha',
+              'he',
+              'hi',
+              'ho',
+              'hr',
+              'ht',
+              'hu',
+              'hy',
+              'hz',
+              'ia',
+              'id',
+              'ie',
+              'ig',
+              'ii',
+              'ik',
+              'io',
+              'is',
+              'it',
+              'iu',
+              'ja',
+              'jv',
+              'ka',
+              'kg',
+              'ki',
+              'kj',
+              'kk',
+              'kl',
+              'km',
+              'kn',
+              'ko',
+              'kr',
+              'ks',
+              'ku',
+              'kv',
+              'kw',
+              'ky',
+              'la',
+              'lb',
+              'lg',
+              'li',
+              'ln',
+              'lo',
+              'lt',
+              'lu',
+              'lv',
+              'mg',
+              'mh',
+              'mi',
+              'mk',
+              'ml',
+              'mn',
+              'mr',
+              'ms',
+              'mt',
+              'my',
+              'na',
+              'nb',
+              'nd',
+              'ne',
+              'ng',
+              'nl',
+              'nn',
+              'no',
+              'nr',
+              'nv',
+              'ny',
+              'oc',
+              'oj',
+              'om',
+              'or',
+              'os',
+              'pa',
+              'pi',
+              'pl',
+              'ps',
+              'pt',
+              'qu',
+              'rm',
+              'rn',
+              'ro',
+              'ru',
+              'rw',
+              'sa',
+              'sc',
+              'sd',
+              'se',
+              'sg',
+              'si',
+              'sk',
+              'sl',
+              'sm',
+              'sn',
+              'so',
+              'sq',
+              'sr',
+              'ss',
+              'st',
+              'su',
+              'sv',
+              'sw',
+              'ta',
+              'te',
+              'tg',
+              'th',
+              'ti',
+              'tk',
+              'tl',
+              'tn',
+              'to',
+              'tr',
+              'ts',
+              'tt',
+              'tw',
+              'ty',
+              'ug',
+              'uk',
+              'ur',
+              'uz',
+              've',
+              'vi',
+              'vo',
+              'wa',
+              'wo',
+              'xh',
+              'yi',
+              'yue',
+              'yo',
+              'za',
+              'zh',
+              'zu',
+              'auto',
+            ].some((e) => JSON.stringify(e) === JSON.stringify(val))
+          ) {
+            ctx.issues.push({ ...{ code: 'custom' }, input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({
+        enum: [
+          'aa',
+          'ab',
+          'ae',
+          'af',
+          'ak',
+          'am',
+          'an',
+          'ar',
+          'as',
+          'av',
+          'ay',
+          'az',
+          'ba',
+          'be',
+          'bg',
+          'bh',
+          'bi',
+          'bm',
+          'bn',
+          'bo',
+          'br',
+          'bs',
+          'ca',
+          'ce',
+          'ch',
+          'co',
+          'cr',
+          'cs',
+          'cu',
+          'cv',
+          'cy',
+          'da',
+          'de',
+          'dv',
+          'dz',
+          'ee',
+          'el',
+          'en',
+          'eo',
+          'es',
+          'et',
+          'eu',
+          'fa',
+          'ff',
+          'fi',
+          'fj',
+          'fo',
+          'fr',
+          'fy',
+          'ga',
+          'gd',
+          'gl',
+          'gn',
+          'gu',
+          'gv',
+          'ha',
+          'he',
+          'hi',
+          'ho',
+          'hr',
+          'ht',
+          'hu',
+          'hy',
+          'hz',
+          'ia',
+          'id',
+          'ie',
+          'ig',
+          'ii',
+          'ik',
+          'io',
+          'is',
+          'it',
+          'iu',
+          'ja',
+          'jv',
+          'ka',
+          'kg',
+          'ki',
+          'kj',
+          'kk',
+          'kl',
+          'km',
+          'kn',
+          'ko',
+          'kr',
+          'ks',
+          'ku',
+          'kv',
+          'kw',
+          'ky',
+          'la',
+          'lb',
+          'lg',
+          'li',
+          'ln',
+          'lo',
+          'lt',
+          'lu',
+          'lv',
+          'mg',
+          'mh',
+          'mi',
+          'mk',
+          'ml',
+          'mn',
+          'mr',
+          'ms',
+          'mt',
+          'my',
+          'na',
+          'nb',
+          'nd',
+          'ne',
+          'ng',
+          'nl',
+          'nn',
+          'no',
+          'nr',
+          'nv',
+          'ny',
+          'oc',
+          'oj',
+          'om',
+          'or',
+          'os',
+          'pa',
+          'pi',
+          'pl',
+          'ps',
+          'pt',
+          'qu',
+          'rm',
+          'rn',
+          'ro',
+          'ru',
+          'rw',
+          'sa',
+          'sc',
+          'sd',
+          'se',
+          'sg',
+          'si',
+          'sk',
+          'sl',
+          'sm',
+          'sn',
+          'so',
+          'sq',
+          'sr',
+          'ss',
+          'st',
+          'su',
+          'sv',
+          'sw',
+          'ta',
+          'te',
+          'tg',
+          'th',
+          'ti',
+          'tk',
+          'tl',
+          'tn',
+          'to',
+          'tr',
+          'ts',
+          'tt',
+          'tw',
+          'ty',
+          'ug',
+          'uk',
+          'ur',
+          'uz',
+          've',
+          'vi',
+          'vo',
+          'wa',
+          'wo',
+          'xh',
+          'yi',
+          'yue',
+          'yo',
+          'za',
+          'zh',
+          'zu',
+          'auto',
+        ],
+      })
       .exactOptional()
       .openapi({
         description: 'Two letter ISO 639-1 language code. Use "auto" for auto-detection.',
@@ -8268,6 +9177,62 @@ type CartesiaVoiceType = {
     | 'ur'
     | 'vi'
     | 'zh'
+    | 'bg-BG'
+    | 'bn-IN'
+    | 'cs-CZ'
+    | 'da-DK'
+    | 'de-DE'
+    | 'el-GR'
+    | 'en-AU'
+    | 'en-CA'
+    | 'en-GB'
+    | 'en-IE'
+    | 'en-IN'
+    | 'en-NZ'
+    | 'en-SG'
+    | 'en-US'
+    | 'en-ZA'
+    | 'es-ES'
+    | 'es-MX'
+    | 'es-US'
+    | 'fi-FI'
+    | 'fr-CA'
+    | 'fr-FR'
+    | 'gu-IN'
+    | 'he-IL'
+    | 'hi-IN'
+    | 'hr-HR'
+    | 'hu-HU'
+    | 'id-ID'
+    | 'it-IT'
+    | 'ja-JP'
+    | 'ka-GE'
+    | 'kn-IN'
+    | 'ko-KR'
+    | 'ml-IN'
+    | 'mr-IN'
+    | 'ms-MY'
+    | 'nl-BE'
+    | 'nl-NL'
+    | 'no-NO'
+    | 'or-IN'
+    | 'pa-IN'
+    | 'pl-PL'
+    | 'pt-BR'
+    | 'pt-PT'
+    | 'ro-RO'
+    | 'ru-RU'
+    | 'sk-SK'
+    | 'sv-SE'
+    | 'ta-IN'
+    | 'te-IN'
+    | 'th-TH'
+    | 'tl-PH'
+    | 'tr-TR'
+    | 'uk-UA'
+    | 'ur-IN'
+    | 'vi-VN'
+    | 'zh-CN'
   experimentalControls?: z.infer<typeof CartesiaExperimentalControlsSchema>
   generationConfig?: z.infer<typeof CartesiaGenerationConfigSchema>
   pronunciationDictId?: string
@@ -8357,11 +9322,67 @@ const CartesiaVoiceSchema: z.ZodType<CartesiaVoiceType> = z
         'ur',
         'vi',
         'zh',
+        'bg-BG',
+        'bn-IN',
+        'cs-CZ',
+        'da-DK',
+        'de-DE',
+        'el-GR',
+        'en-AU',
+        'en-CA',
+        'en-GB',
+        'en-IE',
+        'en-IN',
+        'en-NZ',
+        'en-SG',
+        'en-US',
+        'en-ZA',
+        'es-ES',
+        'es-MX',
+        'es-US',
+        'fi-FI',
+        'fr-CA',
+        'fr-FR',
+        'gu-IN',
+        'he-IL',
+        'hi-IN',
+        'hr-HR',
+        'hu-HU',
+        'id-ID',
+        'it-IT',
+        'ja-JP',
+        'ka-GE',
+        'kn-IN',
+        'ko-KR',
+        'ml-IN',
+        'mr-IN',
+        'ms-MY',
+        'nl-BE',
+        'nl-NL',
+        'no-NO',
+        'or-IN',
+        'pa-IN',
+        'pl-PL',
+        'pt-BR',
+        'pt-PT',
+        'ro-RO',
+        'ru-RU',
+        'sk-SK',
+        'sv-SE',
+        'ta-IN',
+        'te-IN',
+        'th-TH',
+        'tl-PH',
+        'tr-TR',
+        'uk-UA',
+        'ur-IN',
+        'vi-VN',
+        'zh-CN',
       ])
       .exactOptional()
       .openapi({
         description:
-          'This is the language that will be used. This is optional and will default to the correct language for the voiceId.',
+          "This is the language the voice speaks. When omitted, Vapi uses the voice's native language if it has one on record for that voice; otherwise no language is sent to Cartesia. Regional codes such as `es-MX` require the `sonic-3.6` model.",
         example: 'en',
       }),
     experimentalControls: CartesiaExperimentalControlsSchema.exactOptional().openapi({
@@ -9293,8 +10314,8 @@ const LMNTVoiceSchema: z.ZodType<LMNTVoiceType> = z
       .max(2)
       .exactOptional()
       .openapi({ description: 'This is the speed multiplier that will be used.', example: null }),
-    language: z
-      .xor([
+    language: (() => {
+      const Schema = z.xor([
         z
           .enum([
             'aa',
@@ -9486,6 +10507,395 @@ const LMNTVoiceSchema: z.ZodType<LMNTVoiceType> = z
           .openapi({ title: 'ISO 639-1 Language Code' }),
         z.literal('auto').openapi({ title: 'Auto-detect' }),
       ])
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (
+            ![
+              'aa',
+              'ab',
+              'ae',
+              'af',
+              'ak',
+              'am',
+              'an',
+              'ar',
+              'as',
+              'av',
+              'ay',
+              'az',
+              'ba',
+              'be',
+              'bg',
+              'bh',
+              'bi',
+              'bm',
+              'bn',
+              'bo',
+              'br',
+              'bs',
+              'ca',
+              'ce',
+              'ch',
+              'co',
+              'cr',
+              'cs',
+              'cu',
+              'cv',
+              'cy',
+              'da',
+              'de',
+              'dv',
+              'dz',
+              'ee',
+              'el',
+              'en',
+              'eo',
+              'es',
+              'et',
+              'eu',
+              'fa',
+              'ff',
+              'fi',
+              'fj',
+              'fo',
+              'fr',
+              'fy',
+              'ga',
+              'gd',
+              'gl',
+              'gn',
+              'gu',
+              'gv',
+              'ha',
+              'he',
+              'hi',
+              'ho',
+              'hr',
+              'ht',
+              'hu',
+              'hy',
+              'hz',
+              'ia',
+              'id',
+              'ie',
+              'ig',
+              'ii',
+              'ik',
+              'io',
+              'is',
+              'it',
+              'iu',
+              'ja',
+              'jv',
+              'ka',
+              'kg',
+              'ki',
+              'kj',
+              'kk',
+              'kl',
+              'km',
+              'kn',
+              'ko',
+              'kr',
+              'ks',
+              'ku',
+              'kv',
+              'kw',
+              'ky',
+              'la',
+              'lb',
+              'lg',
+              'li',
+              'ln',
+              'lo',
+              'lt',
+              'lu',
+              'lv',
+              'mg',
+              'mh',
+              'mi',
+              'mk',
+              'ml',
+              'mn',
+              'mr',
+              'ms',
+              'mt',
+              'my',
+              'na',
+              'nb',
+              'nd',
+              'ne',
+              'ng',
+              'nl',
+              'nn',
+              'no',
+              'nr',
+              'nv',
+              'ny',
+              'oc',
+              'oj',
+              'om',
+              'or',
+              'os',
+              'pa',
+              'pi',
+              'pl',
+              'ps',
+              'pt',
+              'qu',
+              'rm',
+              'rn',
+              'ro',
+              'ru',
+              'rw',
+              'sa',
+              'sc',
+              'sd',
+              'se',
+              'sg',
+              'si',
+              'sk',
+              'sl',
+              'sm',
+              'sn',
+              'so',
+              'sq',
+              'sr',
+              'ss',
+              'st',
+              'su',
+              'sv',
+              'sw',
+              'ta',
+              'te',
+              'tg',
+              'th',
+              'ti',
+              'tk',
+              'tl',
+              'tn',
+              'to',
+              'tr',
+              'ts',
+              'tt',
+              'tw',
+              'ty',
+              'ug',
+              'uk',
+              'ur',
+              'uz',
+              've',
+              'vi',
+              'vo',
+              'wa',
+              'wo',
+              'xh',
+              'yi',
+              'yue',
+              'yo',
+              'za',
+              'zh',
+              'zu',
+              'auto',
+            ].some((e) => JSON.stringify(e) === JSON.stringify(val))
+          ) {
+            ctx.issues.push({ ...{ code: 'custom' }, input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({
+        enum: [
+          'aa',
+          'ab',
+          'ae',
+          'af',
+          'ak',
+          'am',
+          'an',
+          'ar',
+          'as',
+          'av',
+          'ay',
+          'az',
+          'ba',
+          'be',
+          'bg',
+          'bh',
+          'bi',
+          'bm',
+          'bn',
+          'bo',
+          'br',
+          'bs',
+          'ca',
+          'ce',
+          'ch',
+          'co',
+          'cr',
+          'cs',
+          'cu',
+          'cv',
+          'cy',
+          'da',
+          'de',
+          'dv',
+          'dz',
+          'ee',
+          'el',
+          'en',
+          'eo',
+          'es',
+          'et',
+          'eu',
+          'fa',
+          'ff',
+          'fi',
+          'fj',
+          'fo',
+          'fr',
+          'fy',
+          'ga',
+          'gd',
+          'gl',
+          'gn',
+          'gu',
+          'gv',
+          'ha',
+          'he',
+          'hi',
+          'ho',
+          'hr',
+          'ht',
+          'hu',
+          'hy',
+          'hz',
+          'ia',
+          'id',
+          'ie',
+          'ig',
+          'ii',
+          'ik',
+          'io',
+          'is',
+          'it',
+          'iu',
+          'ja',
+          'jv',
+          'ka',
+          'kg',
+          'ki',
+          'kj',
+          'kk',
+          'kl',
+          'km',
+          'kn',
+          'ko',
+          'kr',
+          'ks',
+          'ku',
+          'kv',
+          'kw',
+          'ky',
+          'la',
+          'lb',
+          'lg',
+          'li',
+          'ln',
+          'lo',
+          'lt',
+          'lu',
+          'lv',
+          'mg',
+          'mh',
+          'mi',
+          'mk',
+          'ml',
+          'mn',
+          'mr',
+          'ms',
+          'mt',
+          'my',
+          'na',
+          'nb',
+          'nd',
+          'ne',
+          'ng',
+          'nl',
+          'nn',
+          'no',
+          'nr',
+          'nv',
+          'ny',
+          'oc',
+          'oj',
+          'om',
+          'or',
+          'os',
+          'pa',
+          'pi',
+          'pl',
+          'ps',
+          'pt',
+          'qu',
+          'rm',
+          'rn',
+          'ro',
+          'ru',
+          'rw',
+          'sa',
+          'sc',
+          'sd',
+          'se',
+          'sg',
+          'si',
+          'sk',
+          'sl',
+          'sm',
+          'sn',
+          'so',
+          'sq',
+          'sr',
+          'ss',
+          'st',
+          'su',
+          'sv',
+          'sw',
+          'ta',
+          'te',
+          'tg',
+          'th',
+          'ti',
+          'tk',
+          'tl',
+          'tn',
+          'to',
+          'tr',
+          'ts',
+          'tt',
+          'tw',
+          'ty',
+          'ug',
+          'uk',
+          'ur',
+          'uz',
+          've',
+          'vi',
+          'vo',
+          'wa',
+          'wo',
+          'xh',
+          'yi',
+          'yue',
+          'yo',
+          'za',
+          'zh',
+          'zu',
+          'auto',
+        ],
+      })
       .exactOptional()
       .openapi({
         description: 'Two letter ISO 639-1 language code. Use "auto" for auto-detection.',
@@ -10398,8 +11808,19 @@ const VapiVoiceSchema: z.ZodType<VapiVoiceType> = z
           'The voice to use: a built-in Vapi voice name, or a cloned voice id (used with version 2).',
         example: 'Clara',
       }),
-    version: z
-      .xor([z.enum(['1', '2', 'latest']), z.union([z.literal(1), z.literal(2)])])
+    version: (() => {
+      const Schema = z.xor([z.enum(['1', '2', 'latest']), z.union([z.literal(1), z.literal(2)])])
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (!['1', '2', 'latest'].some((e) => JSON.stringify(e) === JSON.stringify(val))) {
+            ctx.issues.push({ ...{ code: 'custom' }, input: val })
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })()
+      .openapi({ enum: ['1', '2', 'latest'] })
       .exactOptional()
       .openapi({
         description:
@@ -11329,6 +12750,9 @@ const AssemblyAITranscriberSchema: z.ZodType<AssemblyAITranscriberType> = z
       .enum(['multi', 'en'])
       .exactOptional()
       .openapi({ description: 'This is the language that will be set for the transcription.' }),
+    realtimeUrl: z.string().exactOptional().openapi({ deprecated: true }),
+    wordBoost: z.array(z.string().max(2500)).exactOptional().openapi({ deprecated: true }),
+    endUtteranceSilenceThreshold: z.number().exactOptional().openapi({ deprecated: true }),
     confidenceThreshold: z
       .number()
       .min(0)
@@ -11392,7 +12816,7 @@ const AssemblyAITranscriberSchema: z.ZodType<AssemblyAITranscriberType> = z
       .exactOptional()
       .openapi({
         description:
-          "This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default 'balanced'",
+          "This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.\n\n@default 'balanced'",
       }),
     prompt: z
       .string()
@@ -11400,7 +12824,7 @@ const AssemblyAITranscriberSchema: z.ZodType<AssemblyAITranscriberType> = z
       .exactOptional()
       .openapi({
         description:
-          'This is a prompt that provides additional context to the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.',
+          'This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.',
       }),
     agentContext: z
       .string()
@@ -11408,7 +12832,7 @@ const AssemblyAITranscriberSchema: z.ZodType<AssemblyAITranscriberType> = z
       .exactOptional()
       .openapi({
         description:
-          'This is context about the voice agent that guides the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.',
+          'This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.',
       }),
     agentContextAutoUpdateEnabled: z
       .boolean()
@@ -11416,7 +12840,7 @@ const AssemblyAITranscriberSchema: z.ZodType<AssemblyAITranscriberType> = z
       .exactOptional()
       .openapi({
         description:
-          "When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default false",
+          "When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to the Universal Pro and AssemblyAI STT 3.7 models.\n\n@default false",
       }),
     languageCodes: z
       .array(
@@ -11458,7 +12882,7 @@ const AssemblyAITranscriberSchema: z.ZodType<AssemblyAITranscriberType> = z
       .exactOptional()
       .openapi({
         description:
-          'These are language codes used to steer automatic language detection. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.',
+          'These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.',
       }),
     speechModel: z
       .enum([
@@ -11466,32 +12890,20 @@ const AssemblyAITranscriberSchema: z.ZodType<AssemblyAITranscriberType> = z
         'universal-streaming-multilingual',
         'universal-3-5-pro',
         'universal-3-6-pro',
+        'assemblyai-stt-3-7-realtime-agent',
+        'assemblyai-stt-3-7-realtime',
       ])
       .exactOptional()
       .openapi({
         description:
-          "This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.\nuniversal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.\n@default 'universal-streaming-english'",
+          "This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.\nassemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.\n@default 'universal-streaming-english'",
       }),
-    realtimeUrl: z
-      .string()
-      .exactOptional()
-      .openapi({ description: 'The WebSocket URL that the transcriber connects to.' }),
-    wordBoost: z
-      .array(z.string().max(2500))
-      .exactOptional()
-      .openapi({ description: 'Add up to 2500 characters of custom vocabulary.' }),
     keytermsPrompt: z
       .array(z.string().max(50))
       .exactOptional()
       .openapi({
         description:
-          'Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro models (universal-3-5-pro, universal-3-6-pro).',
-      }),
-    endUtteranceSilenceThreshold: z
-      .number()
-      .exactOptional()
-      .openapi({
-        description: 'The duration of the end utterance silence threshold in milliseconds.',
+          'Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.',
       }),
     disablePartialTranscripts: z
       .boolean()
@@ -11990,9 +13402,16 @@ const ElevenLabsTranscriberSchema: z.ZodType<ElevenLabsTranscriberType> = z
       .literal('11labs')
       .openapi({ description: 'This is the transcription provider that will be used.' }),
     model: z
-      .xor([z.enum(['scribe_v1', 'scribe_v2', 'scribe_v2_realtime'])])
+      .xor([z.enum(['scribe_v1', 'scribe_v2', 'scribe_v2_realtime', 'scribe_v3_live'])])
       .exactOptional()
       .openapi({ description: 'This is the model that will be used for the transcription.' }),
+    commitStrategy: z
+      .enum(['vad', 'turn_prediction'])
+      .exactOptional()
+      .openapi({
+        description:
+          "How ElevenLabs commits transcripts. Defaults to turn_prediction for scribe_v3_live and vad for other models.\nturn_prediction lets ElevenLabs' turn model decide the end of a turn (scribe_v3_live only).\nVAD parameters still apply as a silence fallback with turn_prediction.\nAn explicit startSpeakingPlan.smartEndpointingPlan or enabled legacy smartEndpointingEnabled takes precedence over native turn endpointing.\nWhen native turn endpointing is active, startSpeakingPlan.customEndpointingRules and transcriptionEndpointingPlan delays are bypassed.\nMember/squad overrides inherit the model; if the effective model is not scribe_v3_live, an inherited native strategy is normalized to vad.",
+      }),
     language: z
       .enum([
         'aa',
@@ -12180,15 +13599,223 @@ const ElevenLabsTranscriberSchema: z.ZodType<ElevenLabsTranscriberType> = z
         'za',
         'zh',
         'zu',
+        'multi',
       ])
       .exactOptional()
-      .openapi({ description: 'This is the language that will be used for the transcription.' }),
+      .openapi({
+        description:
+          'Language for transcription. `multi` enables automatic code-switching on scribe_v3_live.',
+      }),
+    languages: z
+      .array(
+        z.enum([
+          'aa',
+          'ab',
+          'ae',
+          'af',
+          'ak',
+          'am',
+          'an',
+          'ar',
+          'as',
+          'av',
+          'ay',
+          'az',
+          'ba',
+          'be',
+          'bg',
+          'bh',
+          'bi',
+          'bm',
+          'bn',
+          'bo',
+          'br',
+          'bs',
+          'ca',
+          'ce',
+          'ch',
+          'co',
+          'cr',
+          'cs',
+          'cu',
+          'cv',
+          'cy',
+          'da',
+          'de',
+          'dv',
+          'dz',
+          'ee',
+          'el',
+          'en',
+          'eo',
+          'es',
+          'et',
+          'eu',
+          'fa',
+          'ff',
+          'fi',
+          'fj',
+          'fo',
+          'fr',
+          'fy',
+          'ga',
+          'gd',
+          'gl',
+          'gn',
+          'gu',
+          'gv',
+          'ha',
+          'he',
+          'hi',
+          'ho',
+          'hr',
+          'ht',
+          'hu',
+          'hy',
+          'hz',
+          'ia',
+          'id',
+          'ie',
+          'ig',
+          'ii',
+          'ik',
+          'io',
+          'is',
+          'it',
+          'iu',
+          'ja',
+          'jv',
+          'ka',
+          'kg',
+          'ki',
+          'kj',
+          'kk',
+          'kl',
+          'km',
+          'kn',
+          'ko',
+          'kr',
+          'ks',
+          'ku',
+          'kv',
+          'kw',
+          'ky',
+          'la',
+          'lb',
+          'lg',
+          'li',
+          'ln',
+          'lo',
+          'lt',
+          'lu',
+          'lv',
+          'mg',
+          'mh',
+          'mi',
+          'mk',
+          'ml',
+          'mn',
+          'mr',
+          'ms',
+          'mt',
+          'my',
+          'na',
+          'nb',
+          'nd',
+          'ne',
+          'ng',
+          'nl',
+          'nn',
+          'no',
+          'nr',
+          'nv',
+          'ny',
+          'oc',
+          'oj',
+          'om',
+          'or',
+          'os',
+          'pa',
+          'pi',
+          'pl',
+          'ps',
+          'pt',
+          'qu',
+          'rm',
+          'rn',
+          'ro',
+          'ru',
+          'rw',
+          'sa',
+          'sc',
+          'sd',
+          'se',
+          'sg',
+          'si',
+          'sk',
+          'sl',
+          'sm',
+          'sn',
+          'so',
+          'sq',
+          'sr',
+          'ss',
+          'st',
+          'su',
+          'sv',
+          'sw',
+          'ta',
+          'te',
+          'tg',
+          'th',
+          'ti',
+          'tk',
+          'tl',
+          'tn',
+          'to',
+          'tr',
+          'ts',
+          'tt',
+          'tw',
+          'ty',
+          'ug',
+          'uk',
+          'ur',
+          'uz',
+          've',
+          'vi',
+          'vo',
+          'wa',
+          'wo',
+          'xh',
+          'yi',
+          'yue',
+          'yo',
+          'za',
+          'zh',
+          'zu',
+        ]),
+      )
+      .min(0)
+      .superRefine((items, ctx) => {
+        const seen = new Map()
+        for (const [i, val] of items.entries()) {
+          const key = JSON.stringify(val)
+          if (seen.has(key)) ctx.addIssue({ code: 'custom', path: [i] })
+          else seen.set(key, i)
+        }
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'Language detection hints for scribe_v3_live. Duplicates are removed; [] explicitly clears inherited hints.',
+      }),
     keyterms: z
       .array(z.string())
       .exactOptional()
       .openapi({
         description:
-          "Words or phrases to bias the transcription towards, such as product names. Supported on scribe_v2 (up to 100 terms of 50 characters each) and scribe_v2_realtime (up to 50 terms of 20 characters each). Each term has at most 5 words and none of `< > { } [ ] \\`. Adds ElevenLabs' keyterm prompting rate to the transcriber cost.",
+          "Words or phrases to bias the transcription towards, such as product names. Supported on scribe_v2 (up to 100 terms of 50 characters each) and scribe_v2_realtime or scribe_v3_live (up to 50 terms of 20 characters each). Each term has at most 5 words and none of `< > { } [ ] \\`. Adds ElevenLabs' keyterm prompting rate to the transcriber cost.",
       }),
     silenceThresholdSeconds: z
       .number()
@@ -13208,6 +14835,42 @@ const CartesiaTranscriberSchema: z.ZodType<CartesiaTranscriberType> = z
         'zu',
       ])
       .exactOptional(),
+    turnStartThreshold: z
+      .number()
+      .min(0.5)
+      .max(0.9)
+      .exactOptional()
+      .openapi({
+        description:
+          "Ink 2 speech likelihood above which a turn starts. Higher values require stronger speech evidence. Must exceed turnEagerEndThreshold, which is 0.4 when unset. When unset, the Cartesia server default (currently 0.8) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input.",
+      }),
+    turnEagerEndThreshold: z
+      .number()
+      .min(0.3)
+      .max(0.6)
+      .exactOptional()
+      .openapi({
+        description:
+          "Ink 2 speech likelihood below which an eager end fires. Higher values fire sooner. Must be below turnStartThreshold (0.8 when unset) and above turnEndThreshold (0.2 when unset). Eager ends are emitted as partial transcripts. With startSpeakingPlan.smartEndpointingPlan unset they do not start a model request, so tuning this changes when the event is observed rather than when the assistant replies. A smart endpointing plan receives them with Ink 2's other transcripts and decides reply timing itself. When unset, the Cartesia server default (currently 0.4) applies.",
+      }),
+    turnEndThreshold: z
+      .number()
+      .min(0.05)
+      .max(0.5)
+      .exactOptional()
+      .openapi({
+        description:
+          "Ink 2 speech likelihood below which a turn ends. Higher values end the turn sooner. Must be below turnEagerEndThreshold, which is 0.4 when unset; values at or above that therefore require raising turnEagerEndThreshold as well. When unset, the Cartesia server default (currently 0.2) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input.",
+      }),
+    turnEndTimeoutMs: z
+      .int()
+      .min(640)
+      .max(11200)
+      .exactOptional()
+      .openapi({
+        description:
+          "Maximum Ink 2 wait after speech stops, in milliseconds. Lower values force an earlier end. When unset, the Cartesia server default (currently 5600) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input.",
+      }),
     fallbackPlan: FallbackTranscriberPlanSchema.exactOptional().openapi({
       description:
         'This is the plan for transcriber provider fallbacks in the event that the primary transcriber provider fails.',
@@ -13221,8 +14884,11 @@ const SonioxTranscriberSchema: z.ZodType<SonioxTranscriberType> = z
     provider: z.literal('soniox'),
     model: z
       .enum(['stt-rt-v4', 'stt-rt-v5', 'stt-rt-v6'])
+      .default('stt-rt-v6')
       .exactOptional()
-      .openapi({ description: 'The Soniox model to use for transcription.' }),
+      .openapi({
+        description: 'The Soniox model to use for transcription. Defaults to stt-rt-v6.',
+      }),
     agentTextInputEnabled: z
       .boolean()
       .exactOptional()
@@ -13753,11 +15419,13 @@ const Reson8TranscriberSchema: z.ZodType<Reson8TranscriberType> = z
       }),
     language: z
       .string()
-      .regex(/^(de|en|es|fr|fy|it|nl|pl|pt|sv)(,(de|en|es|fr|fy|it|nl|pl|pt|sv))*$/)
+      .regex(
+        /^(af|ar|az|be|bg|bn|bs|ca|ceb|cs|da|de|el|en|es|et|eu|fa|fi|fil|fr|fy|gl|hi|hr|hu|id|is|it|ja|jv|ko|lt|lv|mk|mr|ms|mt|nb|nl|pl|pt|ro|ru|sk|sl|sq|sr|sv|ta|th|tr|uk|vi|yue|zh)(,(af|ar|az|be|bg|bn|bs|ca|ceb|cs|da|de|el|en|es|et|eu|fa|fi|fil|fr|fy|gl|hi|hr|hu|id|is|it|ja|jv|ko|lt|lv|mk|mr|ms|mt|nb|nl|pl|pt|ro|ru|sk|sl|sq|sr|sv|ta|th|tr|uk|vi|yue|zh))*$/,
+      )
       .exactOptional()
       .openapi({
         description:
-          'Language for transcription (e.g. `nl`), or a comma-separated candidate list such as `nl,en` which constrains auto-detection. When omitted, Reson8 auto-detects the language per utterance. Supported: de, en, es, fr, fy, it, nl, pl, pt, sv.',
+          'Language for transcription (e.g. `nl`), or a comma-separated candidate list such as `nl,en` which constrains auto-detection. When omitted, Reson8 auto-detects the language per utterance. Supported: af, ar, az, be, bg, bn, bs, ca, ceb, cs, da, de, el, en, es, et, eu, fa, fi, fil, fr, fy, gl, hi, hr, hu, id, is, it, ja, jv, ko, lt, lv, mk, mr, ms, mt, nb, nl, pl, pt, ro, ru, sk, sl, sq, sr, sv, ta, th, tr, uk, vi, yue, zh.',
       }),
     keyterms: z
       .array(z.string().max(255))
@@ -13780,7 +15448,7 @@ const Reson8TranscriberSchema: z.ZodType<Reson8TranscriberType> = z
       .exactOptional()
       .openapi({
         description:
-          'Threshold (0-1) at which Reson8 emits an eager turn-end candidate. Provider default 0.5.',
+          'Threshold (0-1) at which Reson8 emits an eager turn-end candidate. Provider default 0.3.',
       }),
     finalTurnProbability: z
       .number()
@@ -13789,7 +15457,7 @@ const Reson8TranscriberSchema: z.ZodType<Reson8TranscriberType> = z
       .exactOptional()
       .openapi({
         description:
-          'Threshold (0-1) at which Reson8 confirms the end of a turn. Provider default 0.92.',
+          'Threshold (0-1) at which Reson8 confirms the end of a turn. Provider default 0.5.',
       }),
     fillerMode: z
       .enum(['clean', 'natural', 'verbatim'])
@@ -14259,7 +15927,7 @@ const StartSpeakingPlanSchema: z.ZodType<StartSpeakingPlanType> = z
       .exactOptional()
       .openapi({
         description:
-          'These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer\'s speech or the assistant\'s last message.\n\nUsage:\n- If you have yes/no questions like "are you interested in a loan?", you can set a shorter timeout.\n- If you have questions where the customer may pause to look up information like "what\'s my account number?", you can set a longer timeout.\n- If you want to wait longer while customer is enumerating a list of numbers, you can set a longer timeout.\n\nThese rules have the highest precedence and will override both `smartEndpointingPlan` and `transcriptionEndpointingPlan` when a rule is matched.\n\nThe rules are evaluated in order and the first one that matches will be used.\n\nOrder of precedence for endpointing:\n1. customEndpointingRules (if any match)\n2. smartEndpointingPlan (if set)\n3. transcriptionEndpointingPlan\n\n@default []',
+          'These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer\'s speech or the assistant\'s last message. Customer regexes match speech fragments across a silent keypad entry and exclude the entry itself.\n\nUsage:\n- If you have yes/no questions like "are you interested in a loan?", you can set a shorter timeout.\n- If you have questions where the customer may pause to look up information like "what\'s my account number?", you can set a longer timeout.\n- If you want to wait longer while customer is enumerating a list of numbers, you can set a longer timeout.\n\nThese rules have the highest precedence and will override both `smartEndpointingPlan` and `transcriptionEndpointingPlan` when a rule is matched.\n\nThe rules are evaluated in order and the first one that matches will be used.\n\nOrder of precedence for endpointing:\n1. customEndpointingRules (if any match)\n2. smartEndpointingPlan (if set)\n3. transcriptionEndpointingPlan\n\n@default []',
       }),
     transcriptionEndpointingPlan: TranscriptionEndpointingPlanSchema.exactOptional().openapi({
       description:
@@ -14431,6 +16099,13 @@ const TranscriptWordConfidenceSchema = z
 
 const UserMessageMetadataSchema = z
   .object({
+    detectedLanguages: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          "Distinct language codes reported by the transcriber for this message's\nfinal transcript fragments, in first-reported order. Absent when the\ntranscriber did not report a language. Does not include configured defaults.",
+      }),
     wordLevelConfidence: z
       .array(TranscriptWordConfidenceSchema)
       .exactOptional()
@@ -14451,6 +16126,13 @@ const UserMessageMetadataSchema = z
       .openapi({
         description:
           "The channel or address the out-of-band message arrived from (e.g. the\nsender's phone number for an SMS).",
+      }),
+    keypadEntry: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "Marks a completed keypad entry (`User's Keypad Entry: <digits>`) when\n`keypadInputPlan.triggerResponseEnabled` is `false`. Tagged entries stay\nseparate in transcripts and in OpenAI-format message history. Anthropic,\nGoogle, Mistral, and Perplexity use a newline between the entry and adjacent\nspeech when they share a turn. Workflow conversation nodes and smart\nendpointing use the latest speech without the tagged entry.",
       }),
   })
   .openapi({ required: [] })
@@ -15640,6 +17322,7 @@ type WorkflowOpenAIModelType = {
   messages?: z.infer<typeof OpenAIMessageSchema>[]
   provider: 'openai'
   model:
+    | 'gpt-6.1-terra'
     | 'gpt-6-luna'
     | 'gpt-5.6-sol'
     | 'gpt-5.6-terra'
@@ -15791,6 +17474,8 @@ type WorkflowOpenAIModelType = {
     | 'gpt-4.1:australiaeast'
     | 'gpt-4o:australiaeast'
     | 'gpt-5.4-mini:australiaeast'
+    | 'gpt-5.6-luna:australiaeast'
+    | 'gpt-6-luna:australiaeast'
   reasoningEffort?: 'minimal' | 'none' | 'low' | 'medium' | 'high' | 'xhigh'
   temperature?: number
   maxTokens?: number
@@ -15810,6 +17495,7 @@ const WorkflowOpenAIModelSchema: z.ZodType<WorkflowOpenAIModelType> = z
       .openapi({ description: 'This is the provider of the model (`openai`).' }),
     model: z
       .enum([
+        'gpt-6.1-terra',
         'gpt-6-luna',
         'gpt-5.6-sol',
         'gpt-5.6-terra',
@@ -15961,6 +17647,8 @@ const WorkflowOpenAIModelSchema: z.ZodType<WorkflowOpenAIModelType> = z
         'gpt-4.1:australiaeast',
         'gpt-4o:australiaeast',
         'gpt-5.4-mini:australiaeast',
+        'gpt-5.6-luna:australiaeast',
+        'gpt-6-luna:australiaeast',
       ])
       .openapi({
         description:
@@ -16643,9 +18331,11 @@ type MonitorPlanType = {
 }
 
 type KeypadInputPlanType = {
+  variableName?: string
   enabled?: boolean
   timeoutSeconds?: number
   delimiters?: '#' | '*' | ''
+  triggerResponseEnabled?: boolean
 }
 
 const AnthropicModelSchema: z.ZodType<AnthropicModelType> = z
@@ -18179,6 +19869,7 @@ const OpenAIModelSchema: z.ZodType<OpenAIModelType> = z
           .openapi({ description: 'This is the provider that will be used for the model.' }),
         model: z
           .enum([
+            'gpt-6.1-terra',
             'gpt-6-luna',
             'gpt-5.6-sol',
             'gpt-5.6-terra',
@@ -18336,7 +20027,10 @@ const OpenAIModelSchema: z.ZodType<OpenAIModelType> = z
             'gpt-4.1:australiaeast',
             'gpt-4o:australiaeast',
             'gpt-5.4-mini:australiaeast',
+            'gpt-5.6-luna:australiaeast',
+            'gpt-6-luna:australiaeast',
             'gpt-live-1',
+            'gpt-live-1.1',
           ])
           .openapi({
             description:
@@ -18345,6 +20039,7 @@ const OpenAIModelSchema: z.ZodType<OpenAIModelType> = z
         fallbackModels: z
           .array(
             z.enum([
+              'gpt-6.1-terra',
               'gpt-6-luna',
               'gpt-5.6-sol',
               'gpt-5.6-terra',
@@ -18502,6 +20197,8 @@ const OpenAIModelSchema: z.ZodType<OpenAIModelType> = z
               'gpt-4.1:australiaeast',
               'gpt-4o:australiaeast',
               'gpt-5.4-mini:australiaeast',
+              'gpt-5.6-luna:australiaeast',
+              'gpt-6-luna:australiaeast',
             ]),
           )
           .exactOptional()
@@ -18817,6 +20514,130 @@ const PerplexityAIModelSchema: z.ZodType<PerplexityAIModelType> = z
   )
   .openapi('PerplexityAIModel')
 
+const PhonicModelSchema: z.ZodType<PhonicModelType> = z
+  .lazy(() =>
+    z
+      .object({
+        messages: z
+          .array(OpenAIMessageSchema)
+          .exactOptional()
+          .openapi({ description: 'This is the starting state for the conversation.' }),
+        tools: z
+          .array(
+            z.xor([
+              CreateApiRequestToolDTOSchema.openapi({ title: 'ApiRequestTool' }),
+              CreateBashToolDTOSchema.openapi({ title: 'BashTool' }),
+              CreateCodeToolDTOSchema.openapi({ title: 'CodeTool' }),
+              CreateComputerToolDTOSchema.openapi({ title: 'ComputerTool' }),
+              CreateDtmfToolDTOSchema.openapi({ title: 'DtmfTool' }),
+              CreateEndCallToolDTOSchema.openapi({ title: 'EndCallTool' }),
+              CreateFunctionToolDTOSchema.openapi({ title: 'FunctionTool' }),
+              CreateGoHighLevelCalendarAvailabilityToolDTOSchema.openapi({
+                title: 'GoHighLevelCalendarAvailabilityTool',
+              }),
+              CreateGoHighLevelCalendarEventCreateToolDTOSchema.openapi({
+                title: 'GoHighLevelCalendarEventCreateTool',
+              }),
+              CreateGoHighLevelContactCreateToolDTOSchema.openapi({
+                title: 'GoHighLevelContactCreateTool',
+              }),
+              CreateGoHighLevelContactGetToolDTOSchema.openapi({
+                title: 'GoHighLevelContactGetTool',
+              }),
+              CreateGoogleCalendarCheckAvailabilityToolDTOSchema.openapi({
+                title: 'GoogleCalendarCheckAvailabilityTool',
+              }),
+              CreateGoogleCalendarCreateEventToolDTOSchema.openapi({
+                title: 'GoogleCalendarCreateEventTool',
+              }),
+              CreateGoogleSheetsRowAppendToolDTOSchema.openapi({
+                title: 'GoogleSheetsRowAppendTool',
+              }),
+              CreateHandoffToolDTOSchema.openapi({ title: 'HandoffTool' }),
+              CreateMcpToolDTOSchema.openapi({ title: 'McpTool' }),
+              CreateQueryToolDTOSchema.openapi({ title: 'QueryTool' }),
+              CreateSlackSendMessageToolDTOSchema.openapi({ title: 'SlackSendMessageTool' }),
+              CreateSmsToolDTOSchema.openapi({ title: 'SmsTool' }),
+              CreateTextEditorToolDTOSchema.openapi({ title: 'TextEditorTool' }),
+              CreateTransferCallToolDTOSchema.openapi({ title: 'TransferCallTool' }),
+              CreateSipRequestToolDTOSchema.openapi({ title: 'SipRequestTool' }),
+              CreateVoicemailToolDTOSchema.openapi({ title: 'VoicemailTool' }),
+            ]),
+          )
+          .exactOptional()
+          .openapi({
+            description:
+              'These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`.\n\nBoth `tools` and `toolIds` can be used together.',
+          }),
+        toolIds: z
+          .array(z.string())
+          .exactOptional()
+          .openapi({
+            description:
+              'These are the tools that the assistant can use during the call. To use transient tools, use `tools`.\n\nBoth `tools` and `toolIds` can be used together.',
+          }),
+        toolRefs: z
+          .array(ToolRefSchema)
+          .exactOptional()
+          .openapi({
+            description:
+              'These are version-pinned references to tools. Each entry pins a specific\nversion of a tool by `(toolId, version)`. When the same `toolId` appears\nin both `toolIds` and `toolRefs[]`, the `toolRefs` pin wins (the\n`toolIds` entry is dropped at write time).',
+          }),
+        knowledgeBase: z
+          .xor([CreateCustomKnowledgeBaseDTOSchema.openapi({ title: 'Custom' })])
+          .exactOptional()
+          .openapi({ description: 'These are the options for the knowledge base.' }),
+        provider: z.literal('phonic'),
+        model: z
+          .enum(['phonic-1.1', 'phonic-1'])
+          .default('phonic-1.1')
+          .exactOptional()
+          .openapi({
+            description:
+              'This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b',
+          }),
+        voiceId: z
+          .string()
+          .max(128)
+          .exactOptional()
+          .openapi({ description: 'Phonic voice ID. Defaults to the Phonic account default.' }),
+        temperature: z
+          .number()
+          .min(0)
+          .max(2)
+          .exactOptional()
+          .openapi({
+            description: 'This is the temperature that will be used for calls. Default is 0.5.',
+          }),
+        maxTokens: z
+          .number()
+          .min(50)
+          .max(10000)
+          .exactOptional()
+          .openapi({
+            description:
+              'This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.',
+          }),
+        emotionRecognitionEnabled: z
+          .boolean()
+          .exactOptional()
+          .openapi({
+            description:
+              "This determines whether we detect user's emotion while they speak and send it as an additional info to model.\n\nDefault `false` because the model is usually are good at understanding the user's emotion from text.\n\n@default false",
+          }),
+        numFastTurns: z
+          .number()
+          .min(0)
+          .exactOptional()
+          .openapi({
+            description:
+              'This sets how many turns at the start of the conversation to use a smaller, faster model from the same provider before switching to the primary model. Example, gpt-3.5-turbo if provider is openai.\n\nDefault is 0.\n\n@default 0',
+          }),
+      })
+      .openapi({ required: ['provider'] }),
+  )
+  .openapi('PhonicModel')
+
 const TogetherAIModelSchema: z.ZodType<TogetherAIModelType> = z
   .lazy(() =>
     z
@@ -19017,6 +20838,7 @@ const XaiModelSchema: z.ZodType<XaiModelType> = z
             'grok-4.20-0309-reasoning',
             'grok-4.20-0309-non-reasoning',
             'grok-4.3',
+            'grok-voice-3.0',
           ])
           .openapi({
             description:
@@ -19136,7 +20958,7 @@ const VapiModelSchema: z.ZodType<VapiModelType> = z
         model: z
           .string()
           .exactOptional()
-          .openapi({ description: 'This is the Vapi model: `sapien` or `sapien-lite`.' }),
+          .openapi({ description: 'This is the Vapi model: `sapien`.' }),
         provider: z.literal('vapi'),
         workflowId: z
           .string()
@@ -19727,6 +21549,61 @@ const CreateAzureCredentialDTOSchema: z.ZodType<CreateAzureCredentialDTOType> = 
   .openapi({ required: ['provider', 'service'] })
   .openapi('CreateAzureCredentialDTO')
 
+const AzureOpenAIDeploymentSchema = z
+  .object({
+    model: z
+      .enum([
+        'gpt-6-sol',
+        'gpt-6-luna',
+        'gpt-6-luna-2026-09-22',
+        'gpt-5.6-luna-2026-07-09',
+        'gpt-5.6-terra-2026-07-09',
+        'gpt-5.6-sol-2026-07-09',
+        'gpt-5.5',
+        'gpt-5.4',
+        'gpt-5.4-mini',
+        'gpt-5.4-nano',
+        'gpt-5.2',
+        'gpt-5.2-chat',
+        'gpt-5.1',
+        'gpt-5.1-chat',
+        'gpt-5',
+        'gpt-5-mini',
+        'gpt-5-nano',
+        'gpt-4.1-2025-04-14',
+        'gpt-4.1-mini-2025-04-14',
+        'gpt-4.1-nano-2025-04-14',
+        'gpt-4o-2024-11-20',
+        'gpt-4o-2024-08-06',
+        'gpt-4o-2024-05-13',
+        'gpt-4o-mini-2024-07-18',
+        'gpt-4-turbo-2024-04-09',
+        'gpt-4-0125-preview',
+        'gpt-4-1106-preview',
+        'gpt-4-0613',
+        'gpt-35-turbo-0125',
+        'gpt-35-turbo-1106',
+        'gpt-4o',
+        'gpt-4.1',
+        'gpt-5.4-mini-2026-03-17',
+      ])
+      .openapi({
+        description:
+          "This is the model the deployment serves. It must be one of the credential's `models`.",
+      }),
+    name: z
+      .string()
+      .regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/)
+      .max(64)
+      .openapi({
+        description:
+          'This is the name of the deployment in your Azure resource, exactly as Azure shows it.',
+        example: 'gpt-5.4-clinic-a',
+      }),
+  })
+  .openapi({ required: ['model', 'name'] })
+  .openapi('AzureOpenAIDeployment')
+
 type CreateAzureOpenAICredentialDTOType = {
   provider: 'azure-openai'
   region:
@@ -19756,9 +21633,13 @@ type CreateAzureOpenAICredentialDTOType = {
     | 'westus'
     | 'westus3'
   models:
+    | 'gpt-6-sol'
+    | 'gpt-6-luna'
+    | 'gpt-6-luna-2026-09-22'
     | 'gpt-5.6-luna-2026-07-09'
     | 'gpt-5.6-terra-2026-07-09'
     | 'gpt-5.6-sol-2026-07-09'
+    | 'gpt-5.5'
     | 'gpt-5.4'
     | 'gpt-5.4-mini'
     | 'gpt-5.4-nano'
@@ -19787,6 +21668,7 @@ type CreateAzureOpenAICredentialDTOType = {
     | 'gpt-5.4-mini-2026-03-17'
   openAIKey: string
   ocpApimSubscriptionKey?: string
+  deployments?: z.infer<typeof AzureOpenAIDeploymentSchema>[]
   openAIEndpoint: string
   name?: string
 }
@@ -19823,9 +21705,13 @@ const CreateAzureOpenAICredentialDTOSchema: z.ZodType<CreateAzureOpenAICredentia
     ]),
     models: z
       .union([
+        z.literal('gpt-6-sol'),
+        z.literal('gpt-6-luna'),
+        z.literal('gpt-6-luna-2026-09-22'),
         z.literal('gpt-5.6-luna-2026-07-09'),
         z.literal('gpt-5.6-terra-2026-07-09'),
         z.literal('gpt-5.6-sol-2026-07-09'),
+        z.literal('gpt-5.5'),
         z.literal('gpt-5.4'),
         z.literal('gpt-5.4-mini'),
         z.literal('gpt-5.4-nano'),
@@ -19859,6 +21745,13 @@ const CreateAzureOpenAICredentialDTOSchema: z.ZodType<CreateAzureOpenAICredentia
       .string()
       .exactOptional()
       .openapi({ description: 'This is not returned in the API.' }),
+    deployments: z
+      .array(AzureOpenAIDeploymentSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'These are the names of your Azure deployments, one entry for every model in `models`. Omit the field when every deployment is named after its model; once it has any entry, a model with no entry is rejected, so a deployment named after its model takes `{ "model": "<model>", "name": "<model>" }`. Requests use the first of the org\'s keys that matches the region (on a live call, also the model), so an org holding two keys for the same region and model should pin `credentialIds` on its assistants.',
+      }),
     openAIEndpoint: z.string().max(10000),
     name: z
       .string()
@@ -20416,6 +22309,35 @@ const CreateGoHighLevelCredentialDTOSchema: z.ZodType<CreateGoHighLevelCredentia
   })
   .openapi({ required: ['provider', 'apiKey'] })
   .openapi('CreateGoHighLevelCredentialDTO')
+
+type CreateGoogleVertexCredentialDTOType = {
+  provider: 'google-vertex'
+  apiKey: string
+  projectId: string
+  name?: string
+}
+
+const CreateGoogleVertexCredentialDTOSchema: z.ZodType<CreateGoogleVertexCredentialDTOType> = z
+  .object({
+    provider: z.literal('google-vertex'),
+    apiKey: z
+      .string()
+      .openapi({
+        description:
+          'Principal-bound Vertex authorization API key. This is not returned in the API.',
+      }),
+    projectId: z
+      .string()
+      .openapi({ description: 'Target Google Cloud project ID for regional Vertex inference.' }),
+    name: z
+      .string()
+      .min(1)
+      .max(40)
+      .exactOptional()
+      .openapi({ description: 'This is the name of credential. This is just for your reference.' }),
+  })
+  .openapi({ required: ['provider', 'apiKey', 'projectId'] })
+  .openapi('CreateGoogleVertexCredentialDTO')
 
 type CreateGoogleCredentialDTOType = { provider: 'google'; apiKey: string; name?: string }
 
@@ -21240,27 +23162,31 @@ const PublicKeyEncryptionPlanSchema = z
       .openapi({ description: 'The encryption algorithm to use.' }),
     publicKey: (() => {
       const Schema = SpkiPemPublicKeyConfigSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if ((SpkiPemPublicKeyConfigSchema.safeParse(val).success ? 1 : 0) !== 1) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (((await SpkiPemPublicKeyConfigSchema.safeParseAsync(val)).success ? 1 : 0) !== 1) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if ((SpkiPemPublicKeyConfigSchema.safeParse(val).success ? 1 : 0) !== 1) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((await SpkiPemPublicKeyConfigSchema.safeParseAsync(val)).success ? 1 : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })().openapi({
       description: 'The public key configuration.',
       discriminator: {
@@ -21305,27 +23231,31 @@ const CreateCustomCredentialDTOSchema: z.ZodType<CreateCustomCredentialDTOType> 
       }),
     encryptionPlan: (() => {
       const Schema = PublicKeyEncryptionPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if ((PublicKeyEncryptionPlanSchema.safeParse(val).success ? 1 : 0) !== 1) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (((await PublicKeyEncryptionPlanSchema.safeParseAsync(val)).success ? 1 : 0) !== 1) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if ((PublicKeyEncryptionPlanSchema.safeParse(val).success ? 1 : 0) !== 1) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((await PublicKeyEncryptionPlanSchema.safeParseAsync(val)).success ? 1 : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -22092,6 +24022,16 @@ const MonitorPlanSchema: z.ZodType<MonitorPlanType> = z
 
 const KeypadInputPlanSchema: z.ZodType<KeypadInputPlanType> = z
   .object({
+    variableName: z
+      .string()
+      .regex(/^[a-zA-Z][a-zA-Z0-9_]*$/)
+      .min(1)
+      .max(40)
+      .exactOptional()
+      .openapi({
+        description:
+          "This is the call variable each completed keypad entry is stored in, as a string with leading zeros kept. A later entry replaces the earlier one.\n\nReference it as `{{variableName}}` in a transfer destination, for example in `sipHeaders`, so the model never has to repeat the digits. A keypad value the caller entered wins over a same-named handoff or transfer tool argument. Other writes to a variable with this name, such as variable extraction, still replace it. The value also appears in the call's `artifact.variableValues`.\n\nIn a squad, the active assistant's `variableName` is used when the entry completes. A variable already stored under a previous assistant's name keeps its value.\n\nNot supported on full-duplex (GPT-Live) assistants: the call starts with a warning in the call logs and no variable is stored.\n\nRules:\n- Must start with a letter (a-z, A-Z).\n- Subsequent characters can be letters, numbers, or underscores.\n- Minimum length of 1 and maximum length of 40.",
+      }),
     enabled: z
       .boolean()
       .exactOptional()
@@ -22114,6 +24054,13 @@ const KeypadInputPlanSchema: z.ZodType<KeypadInputPlanType> = z
       .openapi({
         description:
           "This is the delimiter(s) that will be used to process the input.\nCan be '#', '*', or an empty array.",
+      }),
+    triggerResponseEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "This determines whether a completed keypad entry triggers an assistant response.\n\nUsage:\n- Use `true` to have the assistant respond to the entry.\n- Use `false` to add the entry to the conversation history silently. The model reads it on its next turn, for example to pass an ID to a tool. OpenAI Realtime and Gemini speech-to-speech models never receive keypad entries.\n\nWith `false`, the entry is tagged with `metadata.keypadEntry` and stays separate from speech in the transcript and in OpenAI-format message history. Anthropic, Google, Mistral, and Perplexity use a newline between the entry and adjacent speech when they share a turn.\n\nIn a squad, this follows the active assistant when the entry completes. A half-typed entry carries over and completes under the new assistant's setting. `enabled`, `timeoutSeconds` and `delimiters` come from the first assistant for the whole call.\n\n@default true",
       }),
   })
   .openapi({ required: [] })
@@ -22151,6 +24098,7 @@ type TransientAssistantDTOType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -22206,6 +24154,7 @@ type TransientAssistantDTOType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -22259,6 +24208,7 @@ type TransientAssistantDTOType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -23530,22 +25480,6 @@ const CreateVoicemailToolDTOSchema: z.ZodType<CreateVoicemailToolDTOType> = z
   .openapi('CreateVoicemailToolDTO')
 
 type AssistantOverridesType = {
-  transcriber?:
-    | z.infer<typeof AssemblyAITranscriberSchema>
-    | z.infer<typeof AzureSpeechTranscriberSchema>
-    | z.infer<typeof CustomTranscriberSchema>
-    | z.infer<typeof DeepgramTranscriberSchema>
-    | z.infer<typeof ElevenLabsTranscriberSchema>
-    | z.infer<typeof GladiaTranscriberSchema>
-    | z.infer<typeof GoogleTranscriberSchema>
-    | z.infer<typeof SpeechmaticsTranscriberSchema>
-    | z.infer<typeof TalkscriberTranscriberSchema>
-    | z.infer<typeof OpenAITranscriberSchema>
-    | z.infer<typeof CartesiaTranscriberSchema>
-    | z.infer<typeof SonioxTranscriberSchema>
-    | z.infer<typeof XaiTranscriberSchema>
-    | z.infer<typeof Reson8TranscriberSchema>
-    | z.infer<typeof VapiTranscriberSchema>
   model?:
     | z.infer<typeof AnthropicModelSchema>
     | z.infer<typeof AnthropicBedrockModelSchema>
@@ -23561,6 +25495,7 @@ type AssistantOverridesType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -23616,6 +25551,7 @@ type AssistantOverridesType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -23669,6 +25605,7 @@ type AssistantOverridesType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -23717,6 +25654,22 @@ type AssistantOverridesType = {
     | z.infer<typeof CallHookCustomerSpeechTimeoutSchema>
     | z.infer<typeof SessionCreatedHookSchema>
   )[]
+  transcriber?:
+    | z.infer<typeof AssemblyAITranscriberSchema>
+    | z.infer<typeof AzureSpeechTranscriberSchema>
+    | z.infer<typeof CustomTranscriberSchema>
+    | z.infer<typeof DeepgramTranscriberSchema>
+    | z.infer<typeof ElevenLabsTranscriberSchema>
+    | z.infer<typeof GladiaTranscriberSchema>
+    | z.infer<typeof GoogleTranscriberSchema>
+    | z.infer<typeof SpeechmaticsTranscriberSchema>
+    | z.infer<typeof TalkscriberTranscriberSchema>
+    | z.infer<typeof OpenAITranscriberSchema>
+    | z.infer<typeof CartesiaTranscriberSchema>
+    | z.infer<typeof SonioxTranscriberSchema>
+    | z.infer<typeof XaiTranscriberSchema>
+    | z.infer<typeof Reson8TranscriberSchema>
+    | z.infer<typeof VapiTranscriberSchema>
   'tools:append'?: (
     | z.infer<typeof CreateApiRequestToolDTOSchema>
     | z.infer<typeof CreateBashToolDTOSchema>
@@ -23812,6 +25765,7 @@ const TransientAssistantDTOSchema: z.ZodType<TransientAssistantDTOType> = z
             OpenAIModelSchema.openapi({ title: 'OpenAI' }),
             OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
             PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+            PhonicModelSchema.openapi({ title: 'Phonic' }),
             TogetherAIModelSchema.openapi({ title: 'Together' }),
             XaiModelSchema.openapi({ title: 'XAI' }),
             VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -23897,6 +25851,7 @@ const TransientAssistantDTOSchema: z.ZodType<TransientAssistantDTOType> = z
             z.literal('voice-input'),
             z.literal('workflow.node.started'),
             z.literal('assistant.started'),
+            z.literal('guardrail-event'),
           ])
           .exactOptional()
           .openapi({
@@ -24006,40 +25961,42 @@ const TransientAssistantDTOSchema: z.ZodType<TransientAssistantDTOType> = z
           }),
         observabilityPlan: (() => {
           const Schema = LangfuseObservabilityPlanSchema
-          return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-            const reported = ctx.issues.length
-            try {
-              ;((ctx) => {
-                const val = ctx.value
-                if (
-                  (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
-                    .success
-                    ? 1
-                    : 0) !== 1
-                ) {
-                  ctx.issues.push({ code: 'custom', input: val })
-                }
-              })(ctx)
-            } catch (error) {
-              if (!(error instanceof z.core.$ZodAsyncError)) throw error
-              ctx.issues.length = reported
-              return (async (ctx) => {
-                const val = ctx.value
-                if (
-                  ((
-                    await LangfuseObservabilityPlanSchema.openapi({
-                      title: 'Langfuse',
-                    }).safeParseAsync(val)
-                  ).success
-                    ? 1
-                    : 0) !== 1
-                ) {
-                  ctx.issues.push({ code: 'custom', input: val })
-                }
-              })(ctx).then(() => val)
-            }
-            return val
-          }, Schema)
+          return z
+            .transform((val: z.input<typeof Schema>) => val)
+            .check((ctx: z.core.ParsePayload) => {
+              const reported = ctx.issues.length
+              try {
+                return ((ctx) => {
+                  const val = ctx.value
+                  if (
+                    (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                      .success
+                      ? 1
+                      : 0) !== 1
+                  ) {
+                    ctx.issues.push({ code: 'custom', input: val })
+                  }
+                })(ctx)
+              } catch (error) {
+                if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                ctx.issues.length = reported
+                return (async (ctx) => {
+                  const val = ctx.value
+                  if (
+                    ((
+                      await LangfuseObservabilityPlanSchema.openapi({
+                        title: 'Langfuse',
+                      }).safeParseAsync(val)
+                    ).success
+                      ? 1
+                      : 0) !== 1
+                  ) {
+                    ctx.issues.push({ code: 'custom', input: val })
+                  }
+                })(ctx)
+              }
+            })
+            .pipe(Schema)
         })()
           .exactOptional()
           .openapi({
@@ -24070,6 +26027,7 @@ const TransientAssistantDTOSchema: z.ZodType<TransientAssistantDTOType> = z
                 CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
                 CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
                 CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+                CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
                 CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
                 CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
                 CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -24145,6 +26103,7 @@ const TransientAssistantDTOSchema: z.ZodType<TransientAssistantDTOType> = z
                     gcp: '#/components/schemas/CreateGcpCredentialDTO',
                     gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                     gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                    'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                     google: '#/components/schemas/CreateGoogleCredentialDTO',
                     groq: '#/components/schemas/CreateGroqCredentialDTO',
                     'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -24301,26 +26260,6 @@ const AssistantOverridesSchema: z.ZodType<AssistantOverridesType> = z
   .lazy(() =>
     z
       .object({
-        transcriber: z
-          .xor([
-            AssemblyAITranscriberSchema.openapi({ title: 'AssemblyAITranscriber' }),
-            AzureSpeechTranscriberSchema.openapi({ title: 'AzureSpeechTranscriber' }),
-            CustomTranscriberSchema.openapi({ title: 'CustomTranscriber' }),
-            DeepgramTranscriberSchema.openapi({ title: 'DeepgramTranscriber' }),
-            ElevenLabsTranscriberSchema.openapi({ title: 'ElevenLabsTranscriber' }),
-            GladiaTranscriberSchema.openapi({ title: 'GladiaTranscriber' }),
-            GoogleTranscriberSchema.openapi({ title: 'GoogleTranscriber' }),
-            SpeechmaticsTranscriberSchema.openapi({ title: 'SpeechmaticsTranscriber' }),
-            TalkscriberTranscriberSchema.openapi({ title: 'TalkscriberTranscriber' }),
-            OpenAITranscriberSchema.openapi({ title: 'OpenAITranscriber' }),
-            CartesiaTranscriberSchema.openapi({ title: 'CartesiaTranscriber' }),
-            SonioxTranscriberSchema.openapi({ title: 'SonioxTranscriber' }),
-            XaiTranscriberSchema.openapi({ title: 'XaiTranscriber' }),
-            Reson8TranscriberSchema.openapi({ title: 'Reson8Transcriber' }),
-            VapiTranscriberSchema.openapi({ title: 'VapiTranscriber' }),
-          ])
-          .exactOptional()
-          .openapi({ description: "These are the options for the assistant's transcriber." }),
         model: z
           .xor([
             AnthropicModelSchema.openapi({ title: 'Anthropic' }),
@@ -24337,6 +26276,7 @@ const AssistantOverridesSchema: z.ZodType<AssistantOverridesType> = z
             OpenAIModelSchema.openapi({ title: 'OpenAI' }),
             OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
             PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+            PhonicModelSchema.openapi({ title: 'Phonic' }),
             TogetherAIModelSchema.openapi({ title: 'Together' }),
             XaiModelSchema.openapi({ title: 'XAI' }),
             VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -24422,6 +26362,7 @@ const AssistantOverridesSchema: z.ZodType<AssistantOverridesType> = z
             z.literal('voice-input'),
             z.literal('workflow.node.started'),
             z.literal('assistant.started'),
+            z.literal('guardrail-event'),
           ])
           .exactOptional()
           .openapi({
@@ -24531,40 +26472,42 @@ const AssistantOverridesSchema: z.ZodType<AssistantOverridesType> = z
           }),
         observabilityPlan: (() => {
           const Schema = LangfuseObservabilityPlanSchema
-          return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-            const reported = ctx.issues.length
-            try {
-              ;((ctx) => {
-                const val = ctx.value
-                if (
-                  (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
-                    .success
-                    ? 1
-                    : 0) !== 1
-                ) {
-                  ctx.issues.push({ code: 'custom', input: val })
-                }
-              })(ctx)
-            } catch (error) {
-              if (!(error instanceof z.core.$ZodAsyncError)) throw error
-              ctx.issues.length = reported
-              return (async (ctx) => {
-                const val = ctx.value
-                if (
-                  ((
-                    await LangfuseObservabilityPlanSchema.openapi({
-                      title: 'Langfuse',
-                    }).safeParseAsync(val)
-                  ).success
-                    ? 1
-                    : 0) !== 1
-                ) {
-                  ctx.issues.push({ code: 'custom', input: val })
-                }
-              })(ctx).then(() => val)
-            }
-            return val
-          }, Schema)
+          return z
+            .transform((val: z.input<typeof Schema>) => val)
+            .check((ctx: z.core.ParsePayload) => {
+              const reported = ctx.issues.length
+              try {
+                return ((ctx) => {
+                  const val = ctx.value
+                  if (
+                    (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                      .success
+                      ? 1
+                      : 0) !== 1
+                  ) {
+                    ctx.issues.push({ code: 'custom', input: val })
+                  }
+                })(ctx)
+              } catch (error) {
+                if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                ctx.issues.length = reported
+                return (async (ctx) => {
+                  const val = ctx.value
+                  if (
+                    ((
+                      await LangfuseObservabilityPlanSchema.openapi({
+                        title: 'Langfuse',
+                      }).safeParseAsync(val)
+                    ).success
+                      ? 1
+                      : 0) !== 1
+                  ) {
+                    ctx.issues.push({ code: 'custom', input: val })
+                  }
+                })(ctx)
+              }
+            })
+            .pipe(Schema)
         })()
           .exactOptional()
           .openapi({
@@ -24595,6 +26538,7 @@ const AssistantOverridesSchema: z.ZodType<AssistantOverridesType> = z
                 CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
                 CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
                 CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+                CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
                 CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
                 CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
                 CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -24670,6 +26614,7 @@ const AssistantOverridesSchema: z.ZodType<AssistantOverridesType> = z
                     gcp: '#/components/schemas/CreateGcpCredentialDTO',
                     gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                     gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                    'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                     google: '#/components/schemas/CreateGoogleCredentialDTO',
                     groq: '#/components/schemas/CreateGroqCredentialDTO',
                     'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -24744,6 +26689,26 @@ const AssistantOverridesSchema: z.ZodType<AssistantOverridesType> = z
           .openapi({
             description: 'This is a set of actions that will be performed on certain events.',
           }),
+        transcriber: z
+          .xor([
+            AssemblyAITranscriberSchema.openapi({ title: 'AssemblyAITranscriber' }),
+            AzureSpeechTranscriberSchema.openapi({ title: 'AzureSpeechTranscriber' }),
+            CustomTranscriberSchema.openapi({ title: 'CustomTranscriber' }),
+            DeepgramTranscriberSchema.openapi({ title: 'DeepgramTranscriber' }),
+            ElevenLabsTranscriberSchema.openapi({ title: 'ElevenLabsTranscriber' }),
+            GladiaTranscriberSchema.openapi({ title: 'GladiaTranscriber' }),
+            GoogleTranscriberSchema.openapi({ title: 'GoogleTranscriber' }),
+            SpeechmaticsTranscriberSchema.openapi({ title: 'SpeechmaticsTranscriber' }),
+            TalkscriberTranscriberSchema.openapi({ title: 'TalkscriberTranscriber' }),
+            OpenAITranscriberSchema.openapi({ title: 'OpenAITranscriber' }),
+            CartesiaTranscriberSchema.openapi({ title: 'CartesiaTranscriber' }),
+            SonioxTranscriberSchema.openapi({ title: 'SonioxTranscriber' }),
+            XaiTranscriberSchema.openapi({ title: 'XaiTranscriber' }),
+            Reson8TranscriberSchema.openapi({ title: 'Reson8Transcriber' }),
+            VapiTranscriberSchema.openapi({ title: 'VapiTranscriber' }),
+          ])
+          .exactOptional()
+          .openapi({ description: "These are the options for the assistant's transcriber." }),
         'tools:append': z
           .array(
             z.xor([
@@ -25908,6 +27873,7 @@ type OpenAIModelType = {
   reasoner?: z.infer<typeof OpenAIReasonerSchema>
   provider: 'openai'
   model:
+    | 'gpt-6.1-terra'
     | 'gpt-6-luna'
     | 'gpt-5.6-sol'
     | 'gpt-5.6-terra'
@@ -26065,8 +28031,12 @@ type OpenAIModelType = {
     | 'gpt-4.1:australiaeast'
     | 'gpt-4o:australiaeast'
     | 'gpt-5.4-mini:australiaeast'
+    | 'gpt-5.6-luna:australiaeast'
+    | 'gpt-6-luna:australiaeast'
     | 'gpt-live-1'
+    | 'gpt-live-1.1'
   fallbackModels?: (
+    | 'gpt-6.1-terra'
     | 'gpt-6-luna'
     | 'gpt-5.6-sol'
     | 'gpt-5.6-terra'
@@ -26224,6 +28194,8 @@ type OpenAIModelType = {
     | 'gpt-4.1:australiaeast'
     | 'gpt-4o:australiaeast'
     | 'gpt-5.4-mini:australiaeast'
+    | 'gpt-5.6-luna:australiaeast'
+    | 'gpt-6-luna:australiaeast'
   )[]
   toolStrictCompatibilityMode?:
     | 'strip-parameters-with-unsupported-validation'
@@ -26308,6 +28280,45 @@ type PerplexityAIModelType = {
   knowledgeBase?: z.infer<typeof CreateCustomKnowledgeBaseDTOSchema>
   provider: 'perplexity-ai'
   model: string
+  temperature?: number
+  maxTokens?: number
+  emotionRecognitionEnabled?: boolean
+  numFastTurns?: number
+}
+
+type PhonicModelType = {
+  messages?: z.infer<typeof OpenAIMessageSchema>[]
+  tools?: (
+    | z.infer<typeof CreateApiRequestToolDTOSchema>
+    | z.infer<typeof CreateBashToolDTOSchema>
+    | z.infer<typeof CreateCodeToolDTOSchema>
+    | z.infer<typeof CreateComputerToolDTOSchema>
+    | z.infer<typeof CreateDtmfToolDTOSchema>
+    | z.infer<typeof CreateEndCallToolDTOSchema>
+    | z.infer<typeof CreateFunctionToolDTOSchema>
+    | z.infer<typeof CreateGoHighLevelCalendarAvailabilityToolDTOSchema>
+    | z.infer<typeof CreateGoHighLevelCalendarEventCreateToolDTOSchema>
+    | z.infer<typeof CreateGoHighLevelContactCreateToolDTOSchema>
+    | z.infer<typeof CreateGoHighLevelContactGetToolDTOSchema>
+    | z.infer<typeof CreateGoogleCalendarCheckAvailabilityToolDTOSchema>
+    | z.infer<typeof CreateGoogleCalendarCreateEventToolDTOSchema>
+    | z.infer<typeof CreateGoogleSheetsRowAppendToolDTOSchema>
+    | z.infer<typeof CreateHandoffToolDTOSchema>
+    | z.infer<typeof CreateMcpToolDTOSchema>
+    | z.infer<typeof CreateQueryToolDTOSchema>
+    | z.infer<typeof CreateSlackSendMessageToolDTOSchema>
+    | z.infer<typeof CreateSmsToolDTOSchema>
+    | z.infer<typeof CreateTextEditorToolDTOSchema>
+    | z.infer<typeof CreateTransferCallToolDTOSchema>
+    | z.infer<typeof CreateSipRequestToolDTOSchema>
+    | z.infer<typeof CreateVoicemailToolDTOSchema>
+  )[]
+  toolIds?: string[]
+  toolRefs?: z.infer<typeof ToolRefSchema>[]
+  knowledgeBase?: z.infer<typeof CreateCustomKnowledgeBaseDTOSchema>
+  provider: 'phonic'
+  model?: 'phonic-1.1' | 'phonic-1'
+  voiceId?: string
   temperature?: number
   maxTokens?: number
   emotionRecognitionEnabled?: boolean
@@ -26946,6 +28957,7 @@ type WorkflowUserEditableType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -27085,40 +29097,42 @@ const WorkflowUserEditableSchema: z.ZodType<WorkflowUserEditableType> = z
           }),
         observabilityPlan: (() => {
           const Schema = LangfuseObservabilityPlanSchema
-          return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-            const reported = ctx.issues.length
-            try {
-              ;((ctx) => {
-                const val = ctx.value
-                if (
-                  (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
-                    .success
-                    ? 1
-                    : 0) !== 1
-                ) {
-                  ctx.issues.push({ code: 'custom', input: val })
-                }
-              })(ctx)
-            } catch (error) {
-              if (!(error instanceof z.core.$ZodAsyncError)) throw error
-              ctx.issues.length = reported
-              return (async (ctx) => {
-                const val = ctx.value
-                if (
-                  ((
-                    await LangfuseObservabilityPlanSchema.openapi({
-                      title: 'Langfuse',
-                    }).safeParseAsync(val)
-                  ).success
-                    ? 1
-                    : 0) !== 1
-                ) {
-                  ctx.issues.push({ code: 'custom', input: val })
-                }
-              })(ctx).then(() => val)
-            }
-            return val
-          }, Schema)
+          return z
+            .transform((val: z.input<typeof Schema>) => val)
+            .check((ctx: z.core.ParsePayload) => {
+              const reported = ctx.issues.length
+              try {
+                return ((ctx) => {
+                  const val = ctx.value
+                  if (
+                    (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                      .success
+                      ? 1
+                      : 0) !== 1
+                  ) {
+                    ctx.issues.push({ code: 'custom', input: val })
+                  }
+                })(ctx)
+              } catch (error) {
+                if (!(error instanceof z.core.$ZodAsyncError)) throw error
+                ctx.issues.length = reported
+                return (async (ctx) => {
+                  const val = ctx.value
+                  if (
+                    ((
+                      await LangfuseObservabilityPlanSchema.openapi({
+                        title: 'Langfuse',
+                      }).safeParseAsync(val)
+                    ).success
+                      ? 1
+                      : 0) !== 1
+                  ) {
+                    ctx.issues.push({ code: 'custom', input: val })
+                  }
+                })(ctx)
+              }
+            })
+            .pipe(Schema)
         })()
           .exactOptional()
           .openapi({
@@ -27181,6 +29195,7 @@ const WorkflowUserEditableSchema: z.ZodType<WorkflowUserEditableType> = z
                 CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
                 CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
                 CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+                CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
                 CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
                 CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
                 CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -27256,6 +29271,7 @@ const WorkflowUserEditableSchema: z.ZodType<WorkflowUserEditableType> = z
                     gcp: '#/components/schemas/CreateGcpCredentialDTO',
                     gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                     gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                    'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                     google: '#/components/schemas/CreateGoogleCredentialDTO',
                     groq: '#/components/schemas/CreateGroqCredentialDTO',
                     'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -27466,6 +29482,7 @@ type XaiModelType = {
     | 'grok-4.20-0309-reasoning'
     | 'grok-4.20-0309-non-reasoning'
     | 'grok-4.3'
+    | 'grok-voice-3.0'
   provider: 'xai'
   temperature?: number
   maxTokens?: number
@@ -27511,6 +29528,7 @@ type CreateAssistantDTOType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -27566,6 +29584,7 @@ type CreateAssistantDTOType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -27619,6 +29638,7 @@ type CreateAssistantDTOType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -27739,7 +29759,41 @@ const ModelDeprecationNoticeSchema = z
   })
   .openapi('ModelDeprecationNotice')
 
-type AssistantType = {
+const AssistantFallbackWarningSchema = z
+  .object({
+    code: z
+      .enum([
+        'fallback-voices-empty',
+        'fallback-voice-same-provider',
+        'fallback-voice-language-unsupported',
+        'fallback-voice-invalid',
+        'fallback-transcribers-empty',
+        'fallback-transcriber-same-provider',
+        'fallback-transcriber-language-unsupported',
+      ])
+      .openapi({
+        description: 'Machine-readable reason for the warning.',
+        example: 'fallback-voice-same-provider',
+      }),
+    slot: z
+      .string()
+      .openapi({
+        description:
+          'Path of the setting the warning is about, relative to the assistant:\n`voice.fallbackPlan.voices[1]` for one fallback, or\n`voice.fallbackPlan.voices` for the whole list.',
+        example: 'voice.fallbackPlan.voices[0]',
+      }),
+    message: z
+      .string()
+      .openapi({
+        description: 'Human-readable explanation, in sentence case.',
+        example:
+          'Fallback voice 1 uses the same provider as the primary (11labs), so an outage there takes down both.',
+      }),
+  })
+  .openapi({ required: ['code', 'slot', 'message'] })
+  .openapi('AssistantFallbackWarning')
+
+type AssistantSaveResponseType = {
   transcriber?:
     | z.infer<typeof AssemblyAITranscriberSchema>
     | z.infer<typeof AzureSpeechTranscriberSchema>
@@ -27771,6 +29825,7 @@ type AssistantType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -27826,6 +29881,7 @@ type AssistantType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -27879,6 +29935,222 @@ type AssistantType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleCredentialDTOSchema>
+    | z.infer<typeof CreateGroqCredentialDTOSchema>
+    | z.infer<typeof CreateHumeCredentialDTOSchema>
+    | z.infer<typeof CreateInflectionAICredentialDTOSchema>
+    | z.infer<typeof CreateLangfuseCredentialDTOSchema>
+    | z.infer<typeof CreateLmntCredentialDTOSchema>
+    | z.infer<typeof CreateMakeCredentialDTOSchema>
+    | z.infer<typeof CreateMistralCredentialDTOSchema>
+    | z.infer<typeof CreateNeuphonicCredentialDTOSchema>
+    | z.infer<typeof CreateOpenAICredentialDTOSchema>
+    | z.infer<typeof CreateOpenRouterCredentialDTOSchema>
+    | z.infer<typeof CreatePerplexityAICredentialDTOSchema>
+    | z.infer<typeof CreatePlayHTCredentialDTOSchema>
+    | z.infer<typeof CreateRimeAICredentialDTOSchema>
+    | z.infer<typeof CreateRunpodCredentialDTOSchema>
+    | z.infer<typeof CreateS3CredentialDTOSchema>
+    | z.infer<typeof CreateS3CompatibleCredentialDTOSchema>
+    | z.infer<typeof CreateSmallestAICredentialDTOSchema>
+    | z.infer<typeof CreateSpeechmaticsCredentialDTOSchema>
+    | z.infer<typeof CreateSonioxCredentialDTOSchema>
+    | z.infer<typeof CreateReson8CredentialDTOSchema>
+    | z.infer<typeof CreateSupabaseCredentialDTOSchema>
+    | z.infer<typeof CreateTavusCredentialDTOSchema>
+    | z.infer<typeof CreateTogetherAICredentialDTOSchema>
+    | z.infer<typeof CreateTwilioCredentialDTOSchema>
+    | z.infer<typeof CreateVonageCredentialDTOSchema>
+    | z.infer<typeof CreateWebhookCredentialDTOSchema>
+    | z.infer<typeof CreateCustomCredentialDTOSchema>
+    | z.infer<typeof CreateXAiCredentialDTOSchema>
+    | z.infer<typeof CreateMicrosoftCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleCalendarOAuth2ClientCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleCalendarOAuth2AuthorizationCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleSheetsOAuth2AuthorizationCredentialDTOSchema>
+    | z.infer<typeof CreateSlackOAuth2AuthorizationCredentialDTOSchema>
+    | z.infer<typeof CreateGoHighLevelMCPCredentialDTOSchema>
+    | z.infer<typeof CreateInworldCredentialDTOSchema>
+    | z.infer<typeof CreateMinimaxCredentialDTOSchema>
+    | z.infer<typeof CreateWellSaidCredentialDTOSchema>
+    | z.infer<typeof CreateEmailCredentialDTOSchema>
+    | z.infer<typeof CreateSlackWebhookCredentialDTOSchema>
+  )[]
+  hooks?: (
+    | z.infer<typeof CallHookCallEndingSchema>
+    | z.infer<typeof CallHookAssistantSpeechInterruptedSchema>
+    | z.infer<typeof CallHookCustomerSpeechInterruptedSchema>
+    | z.infer<typeof CallHookCustomerSpeechTimeoutSchema>
+    | z.infer<typeof SessionCreatedHookSchema>
+  )[]
+  latestVersion?: string | null
+  modelDeprecations?: z.infer<typeof ModelDeprecationNoticeSchema>[]
+  fallbackWarnings?: z.infer<typeof AssistantFallbackWarningSchema>[]
+  name?: string
+  voicemailMessage?: string
+  endCallMessage?: string
+  endCallPhrases?: string[]
+  compliancePlan?: z.infer<typeof CompliancePlanSchema>
+  metadata?: { [key: string]: unknown }
+  backgroundSpeechDenoisingPlan?: z.infer<typeof BackgroundSpeechDenoisingPlanSchema>
+  analysisPlan?: z.infer<typeof AnalysisPlanSchema>
+  artifactPlan?: z.infer<typeof ArtifactPlanSchema>
+  startSpeakingPlan?: z.infer<typeof StartSpeakingPlanSchema>
+  stopSpeakingPlan?: z.infer<typeof StopSpeakingPlanSchema>
+  monitorPlan?: z.infer<typeof MonitorPlanSchema>
+  credentialIds?: string[]
+  server?: z.infer<typeof ServerSchema>
+  keypadInputPlan?: z.infer<typeof KeypadInputPlanSchema>
+  id: string
+  orgId: string
+  createdAt: string
+  updatedAt: string
+}
+
+type AssistantType = {
+  transcriber?:
+    | z.infer<typeof AssemblyAITranscriberSchema>
+    | z.infer<typeof AzureSpeechTranscriberSchema>
+    | z.infer<typeof CustomTranscriberSchema>
+    | z.infer<typeof DeepgramTranscriberSchema>
+    | z.infer<typeof ElevenLabsTranscriberSchema>
+    | z.infer<typeof GladiaTranscriberSchema>
+    | z.infer<typeof GoogleTranscriberSchema>
+    | z.infer<typeof SpeechmaticsTranscriberSchema>
+    | z.infer<typeof TalkscriberTranscriberSchema>
+    | z.infer<typeof OpenAITranscriberSchema>
+    | z.infer<typeof CartesiaTranscriberSchema>
+    | z.infer<typeof SonioxTranscriberSchema>
+    | z.infer<typeof XaiTranscriberSchema>
+    | z.infer<typeof Reson8TranscriberSchema>
+    | z.infer<typeof VapiTranscriberSchema>
+  model?:
+    | z.infer<typeof AnthropicModelSchema>
+    | z.infer<typeof AnthropicBedrockModelSchema>
+    | z.infer<typeof AnyscaleModelSchema>
+    | z.infer<typeof CerebrasModelSchema>
+    | z.infer<typeof CustomLLMModelSchema>
+    | z.infer<typeof DeepInfraModelSchema>
+    | z.infer<typeof DeepSeekModelSchema>
+    | z.infer<typeof GoogleModelSchema>
+    | z.infer<typeof GroqModelSchema>
+    | z.infer<typeof InflectionAIModelSchema>
+    | z.infer<typeof MinimaxLLMModelSchema>
+    | z.infer<typeof OpenAIModelSchema>
+    | z.infer<typeof OpenRouterModelSchema>
+    | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
+    | z.infer<typeof TogetherAIModelSchema>
+    | z.infer<typeof XaiModelSchema>
+    | z.infer<typeof VapiModelSchema>
+  voice?:
+    | z.infer<typeof AzureVoiceSchema>
+    | z.infer<typeof CartesiaVoiceSchema>
+    | z.infer<typeof CustomVoiceSchema>
+    | z.infer<typeof DeepgramVoiceSchema>
+    | z.infer<typeof ElevenLabsVoiceSchema>
+    | z.infer<typeof HumeVoiceSchema>
+    | z.infer<typeof LMNTVoiceSchema>
+    | z.infer<typeof NeuphonicVoiceSchema>
+    | z.infer<typeof OpenAIVoiceSchema>
+    | z.infer<typeof PlayHTVoiceSchema>
+    | z.infer<typeof WellSaidVoiceSchema>
+    | z.infer<typeof RimeAIVoiceSchema>
+    | z.infer<typeof SmallestAIVoiceSchema>
+    | z.infer<typeof VapiVoiceSchema>
+    | z.infer<typeof SesameVoiceSchema>
+    | z.infer<typeof InworldVoiceSchema>
+    | z.infer<typeof MinimaxVoiceSchema>
+    | z.infer<typeof XaiVoiceSchema>
+    | z.infer<typeof MicrosoftVoiceSchema>
+  firstMessage?: string
+  firstMessageInterruptionsEnabled?: boolean
+  firstMessageMode?:
+    | 'assistant-speaks-first'
+    | 'assistant-speaks-first-with-model-generated-message'
+    | 'assistant-waits-for-user'
+  voicemailDetection?:
+    | 'off'
+    | z.infer<typeof GoogleVoicemailDetectionPlanSchema>
+    | z.infer<typeof OpenAIVoicemailDetectionPlanSchema>
+    | z.infer<typeof TwilioVoicemailDetectionPlanSchema>
+    | z.infer<typeof VapiVoicemailDetectionPlanSchema>
+  clientMessages?:
+    | 'conversation-update'
+    | 'assistant.speechStarted'
+    | 'function-call'
+    | 'function-call-result'
+    | 'hang'
+    | 'language-changed'
+    | 'metadata'
+    | 'model-output'
+    | 'speech-update'
+    | 'status-update'
+    | 'transcript'
+    | 'tool-calls'
+    | 'tool-calls-result'
+    | 'tool.completed'
+    | 'transfer-update'
+    | 'user-interrupted'
+    | 'voice-input'
+    | 'workflow.node.started'
+    | 'assistant.started'
+    | 'guardrail-event'
+  serverMessages?:
+    | 'assistant.started'
+    | 'assistant.speechStarted'
+    | 'conversation-update'
+    | 'end-of-call-report'
+    | 'function-call'
+    | 'hang'
+    | 'language-changed'
+    | 'language-change-detected'
+    | 'model-output'
+    | 'phone-call-control'
+    | 'speech-update'
+    | 'status-update'
+    | 'transcript'
+    | 'transcript[transcriptType="final"]'
+    | 'tool-calls'
+    | 'transfer-destination-request'
+    | 'handoff-destination-request'
+    | 'transfer-update'
+    | 'user-interrupted'
+    | 'voice-input'
+    | 'chat.created'
+    | 'chat.deleted'
+    | 'session.created'
+    | 'session.updated'
+    | 'session.deleted'
+    | 'call.deleted'
+    | 'call.delete.failed'
+    | 'call.artifact.upload'
+  maxDurationSeconds?: number
+  backgroundSound?: 'off' | 'office' | 'white-noise' | 'city' | 'crowd' | 'farm' | string
+  modelOutputInMessagesEnabled?: boolean
+  transportConfigurations?: z.infer<typeof TransportConfigurationTwilioSchema>[]
+  observabilityPlan?: z.infer<typeof LangfuseObservabilityPlanSchema>
+  credentials?: (
+    | z.infer<typeof CreateAnthropicCredentialDTOSchema>
+    | z.infer<typeof CreateAnthropicBedrockCredentialDTOSchema>
+    | z.infer<typeof CreateAnyscaleCredentialDTOSchema>
+    | z.infer<typeof CreateAssemblyAICredentialDTOSchema>
+    | z.infer<typeof CreateAzureCredentialDTOSchema>
+    | z.infer<typeof CreateAzureOpenAICredentialDTOSchema>
+    | z.infer<typeof CreateByoSipTrunkCredentialDTOSchema>
+    | z.infer<typeof CreateCartesiaCredentialDTOSchema>
+    | z.infer<typeof CreateCerebrasCredentialDTOSchema>
+    | z.infer<typeof CreateCloudflareCredentialDTOSchema>
+    | z.infer<typeof CreateCustomLLMCredentialDTOSchema>
+    | z.infer<typeof CreateDeepgramCredentialDTOSchema>
+    | z.infer<typeof CreateDeepInfraCredentialDTOSchema>
+    | z.infer<typeof CreateDeepSeekCredentialDTOSchema>
+    | z.infer<typeof CreateElevenLabsCredentialDTOSchema>
+    | z.infer<typeof CreateGcpCredentialDTOSchema>
+    | z.infer<typeof CreateGladiaCredentialDTOSchema>
+    | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -27988,6 +30260,7 @@ const AssistantSchema: z.ZodType<AssistantType> = z
         OpenAIModelSchema.openapi({ title: 'OpenAI' }),
         OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
         PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+        PhonicModelSchema.openapi({ title: 'Phonic' }),
         TogetherAIModelSchema.openapi({ title: 'Together' }),
         XaiModelSchema.openapi({ title: 'XAI' }),
         VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -28073,6 +30346,7 @@ const AssistantSchema: z.ZodType<AssistantType> = z
         z.literal('voice-input'),
         z.literal('workflow.node.started'),
         z.literal('assistant.started'),
+        z.literal('guardrail-event'),
       ])
       .exactOptional()
       .openapi({
@@ -28182,39 +30456,42 @@ const AssistantSchema: z.ZodType<AssistantType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -28245,6 +30522,7 @@ const AssistantSchema: z.ZodType<AssistantType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -28318,6 +30596,7 @@ const AssistantSchema: z.ZodType<AssistantType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -28557,6 +30836,7 @@ type AssistantDraftType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -28612,6 +30892,7 @@ type AssistantDraftType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -28665,6 +30946,7 @@ type AssistantDraftType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -28776,6 +31058,7 @@ const AssistantDraftSchema: z.ZodType<AssistantDraftType> = z
         OpenAIModelSchema.openapi({ title: 'OpenAI' }),
         OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
         PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+        PhonicModelSchema.openapi({ title: 'Phonic' }),
         TogetherAIModelSchema.openapi({ title: 'Together' }),
         XaiModelSchema.openapi({ title: 'XAI' }),
         VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -28861,6 +31144,7 @@ const AssistantDraftSchema: z.ZodType<AssistantDraftType> = z
         z.literal('voice-input'),
         z.literal('workflow.node.started'),
         z.literal('assistant.started'),
+        z.literal('guardrail-event'),
       ])
       .exactOptional()
       .openapi({
@@ -28970,39 +31254,42 @@ const AssistantDraftSchema: z.ZodType<AssistantDraftType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -29033,6 +31320,7 @@ const AssistantDraftSchema: z.ZodType<AssistantDraftType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -29106,6 +31394,7 @@ const AssistantDraftSchema: z.ZodType<AssistantDraftType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -29324,6 +31613,7 @@ type AssistantVersionType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -29379,6 +31669,7 @@ type AssistantVersionType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -29432,6 +31723,7 @@ type AssistantVersionType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -29548,6 +31840,7 @@ const AssistantVersionSchema: z.ZodType<AssistantVersionType> = z
         OpenAIModelSchema.openapi({ title: 'OpenAI' }),
         OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
         PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+        PhonicModelSchema.openapi({ title: 'Phonic' }),
         TogetherAIModelSchema.openapi({ title: 'Together' }),
         XaiModelSchema.openapi({ title: 'XAI' }),
         VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -29633,6 +31926,7 @@ const AssistantVersionSchema: z.ZodType<AssistantVersionType> = z
         z.literal('voice-input'),
         z.literal('workflow.node.started'),
         z.literal('assistant.started'),
+        z.literal('guardrail-event'),
       ])
       .exactOptional()
       .openapi({
@@ -29742,39 +32036,42 @@ const AssistantVersionSchema: z.ZodType<AssistantVersionType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -29805,6 +32102,7 @@ const AssistantVersionSchema: z.ZodType<AssistantVersionType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -29878,6 +32176,7 @@ const AssistantVersionSchema: z.ZodType<AssistantVersionType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -30149,6 +32448,7 @@ type CreateAssistantDraftDTOType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -30204,6 +32504,7 @@ type CreateAssistantDraftDTOType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -30257,6 +32558,7 @@ type CreateAssistantDraftDTOType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -30355,6 +32657,7 @@ type UpdateAssistantDraftDTOType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -30410,6 +32713,7 @@ type UpdateAssistantDraftDTOType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -30463,6 +32767,7 @@ type UpdateAssistantDraftDTOType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -30560,6 +32865,7 @@ type UpdateAssistantDTOType = {
     | z.infer<typeof OpenAIModelSchema>
     | z.infer<typeof OpenRouterModelSchema>
     | z.infer<typeof PerplexityAIModelSchema>
+    | z.infer<typeof PhonicModelSchema>
     | z.infer<typeof TogetherAIModelSchema>
     | z.infer<typeof XaiModelSchema>
     | z.infer<typeof VapiModelSchema>
@@ -30615,6 +32921,7 @@ type UpdateAssistantDTOType = {
     | 'voice-input'
     | 'workflow.node.started'
     | 'assistant.started'
+    | 'guardrail-event'
   serverMessages?:
     | 'assistant.started'
     | 'assistant.speechStarted'
@@ -30668,6 +32975,7 @@ type UpdateAssistantDTOType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -30947,6 +33255,7 @@ type WorkflowType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -31087,6 +33396,7 @@ type CreateWorkflowDTOType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -31223,6 +33533,7 @@ type UpdateWorkflowDTOType = {
     | z.infer<typeof CreateGcpCredentialDTOSchema>
     | z.infer<typeof CreateGladiaCredentialDTOSchema>
     | z.infer<typeof CreateGoHighLevelCredentialDTOSchema>
+    | z.infer<typeof CreateGoogleVertexCredentialDTOSchema>
     | z.infer<typeof CreateGoogleCredentialDTOSchema>
     | z.infer<typeof CreateGroqCredentialDTOSchema>
     | z.infer<typeof CreateHumeCredentialDTOSchema>
@@ -31449,6 +33760,120 @@ type TransientTwilioPhoneNumberType = {
   server?: z.infer<typeof ServerSchema>
   twilioPhoneNumber: string
   twilioAccountSid: string
+}
+
+const GptLiveReasonerStepLatencySchema = z
+  .object({
+    outcome: z.enum(['completed', 'error', 'cancelled', 'unknown', 'incomplete']),
+    round: z.number(),
+    attempt: z.number(),
+    durationMs: z.number().exactOptional(),
+  })
+  .openapi({ required: ['outcome', 'round', 'attempt'] })
+  .openapi('GptLiveReasonerStepLatency')
+
+const GptLiveToolLatencySchema = z
+  .object({
+    outcome: z.enum(['completed', 'error', 'cancelled', 'unknown', 'incomplete']),
+    id: z.string(),
+    durationMs: z.number().exactOptional(),
+  })
+  .openapi({ required: ['outcome', 'id'] })
+  .openapi('GptLiveToolLatency')
+
+const GptLiveHandoffLatencySchema = z
+  .object({
+    outcome: z.enum(['completed', 'error', 'cancelled', 'unknown', 'incomplete']),
+    reasonerSteps: z.array(GptLiveReasonerStepLatencySchema),
+    toolCalls: z.array(GptLiveToolLatencySchema),
+    id: z.string(),
+    durationMs: z.number().exactOptional(),
+  })
+  .openapi({ required: ['outcome', 'reasonerSteps', 'toolCalls', 'id'] })
+  .openapi('GptLiveHandoffLatency')
+
+const GptLiveLatencyMetricsSchema = z
+  .object({
+    unmatchedHandoffs: z.array(GptLiveHandoffLatencySchema),
+    handoffLatencyAverage: z.number().exactOptional(),
+    reasonerStepLatencyAverage: z.number().exactOptional(),
+    toolLatencyAverage: z.number().exactOptional(),
+  })
+  .openapi({ required: ['unmatchedHandoffs'] })
+  .openapi('GptLiveLatencyMetrics')
+
+const GptLiveTurnLatencySchema = z
+  .object({ handoffs: z.array(GptLiveHandoffLatencySchema) })
+  .openapi({ required: ['handoffs'] })
+  .openapi('GptLiveTurnLatency')
+
+const TurnLatencySchema = z
+  .object({
+    gptLive: GptLiveTurnLatencySchema.exactOptional(),
+    unmeasured: z
+      .union([
+        z.literal('transcriber'),
+        z.literal('endpointing'),
+        z.literal('model'),
+        z.literal('voice'),
+      ])
+      .exactOptional()
+      .openapi({
+        description:
+          "These are the latency components that were not measured on this turn. A listed component's latency field is not a real measurement: it usually reads 0, which here means \"not measured\", not 0ms, but a `transcriber` value measured from a speech start keeps its nonzero value. Drop listed components when aggregating. Omitted when every component was measured.\n\n- `transcriber`: no VAD speech marker for the turn, the sample was dropped as stale, the VAD missed this utterance (its newest marker was already used by an earlier turn), the transcript's time predates this utterance, or the VAD had still not flagged the end of speech when the reply started, including when the user kept talking after a tentative stop (the value is then measured from a speech start, or from the stop the user talked through).\n- `endpointing`: no user transcript was committed this turn (for example the first message, or a tool-result turn), or the transcript's time predates this utterance (carried over from an earlier one).\n- `model`: the model sent no output token this turn (for example a static message).\n- `voice`: no voice timing from model output this turn.",
+      }),
+    modelLatency: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          "This is the time in milliseconds from the start of the turn's model stage to the model's first output token.\nIt includes knowledge-base retrieval and request routing before the provider request. 0 when it was not measured on this turn.",
+      }),
+    voiceLatency: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          "This is the time in milliseconds from the model's first output token to the first reply audio reaching Vapi's turn-taking buffer.\nIt includes the wait to collect enough text for the first voice request (set by `voice.chunkPlan`), the voice provider's time to first audio, and any sample-rate conversion. 0 when it was not measured on this turn.",
+      }),
+    transcriberLatency: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          "This is the time in milliseconds from the user's last voice activity signal, normally the end of speech, to the transcriber returning the words of that speech.\n0 both when it was not measured (listed in `unmeasured`) and when the words arrived before that signal.",
+      }),
+    endpointingLatency: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the time in milliseconds from the transcriber returning the words to Vapi deciding the turn is over and sending it to the model.\n0 when the reply was not triggered by sending a user transcript to the model.',
+      }),
+    turnLatency: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          "This is the time in milliseconds from the user's last voice activity signal to Vapi starting to send the assistant's reply audio.\nIt is computed as `transcriberLatency` + `endpointingLatency` + the time from that decision to the reply starting, so it is not a real measurement either when `unmeasured` lists `transcriber`: the total then leaves that interval out (0) or counts it from a speech start. `modelLatency` and `voiceLatency` fall inside the last part, so the fields do not add up to this value.",
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('TurnLatency')
+
+type PerformanceMetricsType = {
+  gptLive?: z.infer<typeof GptLiveLatencyMetricsSchema>
+  turnLatencies?: z.infer<typeof TurnLatencySchema>[]
+  modelLatencyAverage?: number
+  voiceLatencyAverage?: number
+  transcriberLatencyAverage?: number
+  endpointingLatencyAverage?: number
+  turnLatencyAverage?: number
+  fromTransportLatencyAverage?: number
+  toTransportLatencyAverage?: number
+  numUserInterrupted?: number
+  numAssistantInterrupted?: number
+  turnLatencyUnmeasuredTracked?: boolean
 }
 
 const BotMessageSchema = z
@@ -31726,61 +34151,9 @@ const AssistantActivationSchema = z
   .openapi({ required: ['assistantName'] })
   .openapi('AssistantActivation')
 
-const TurnLatencySchema = z
+const PerformanceMetricsSchema: z.ZodType<PerformanceMetricsType> = z
   .object({
-    unmeasured: z
-      .union([
-        z.literal('transcriber'),
-        z.literal('endpointing'),
-        z.literal('model'),
-        z.literal('voice'),
-      ])
-      .exactOptional()
-      .openapi({
-        description:
-          "These are the latency components that were not measured on this turn. A listed component's latency field is not a real measurement: it usually reads 0, which here means \"not measured\", not 0ms, but a `transcriber` value measured from a speech start keeps its nonzero value. Drop listed components when aggregating. Omitted when every component was measured.\n\n- `transcriber`: no VAD speech marker for the turn, the sample was dropped as stale, the VAD missed this utterance (its newest marker was already used by an earlier turn), the transcript's time predates this utterance, or the VAD had still not flagged the end of speech when the reply started, including when the user kept talking after a tentative stop (the value is then measured from a speech start, or from the stop the user talked through).\n- `endpointing`: no user transcript was committed this turn (for example the first message, or a tool-result turn), or the transcript's time predates this utterance (carried over from an earlier one).\n- `model`: the model sent no output token this turn (for example a static message).\n- `voice`: no voice timing from model output this turn.",
-      }),
-    modelLatency: z
-      .number()
-      .exactOptional()
-      .openapi({
-        description:
-          "This is the time in milliseconds from the start of the turn's model stage to the model's first output token.\nIt includes knowledge-base retrieval and request routing before the provider request. 0 when it was not measured on this turn.",
-      }),
-    voiceLatency: z
-      .number()
-      .exactOptional()
-      .openapi({
-        description:
-          "This is the time in milliseconds from the model's first output token to the first reply audio reaching Vapi's turn-taking buffer.\nIt includes the wait to collect enough text for the first voice request (set by `voice.chunkPlan`), the voice provider's time to first audio, and any sample-rate conversion. 0 when it was not measured on this turn.",
-      }),
-    transcriberLatency: z
-      .number()
-      .exactOptional()
-      .openapi({
-        description:
-          "This is the time in milliseconds from the user's last voice activity signal, normally the end of speech, to the transcriber returning the words of that speech.\n0 both when it was not measured (listed in `unmeasured`) and when the words arrived before that signal.",
-      }),
-    endpointingLatency: z
-      .number()
-      .exactOptional()
-      .openapi({
-        description:
-          'This is the time in milliseconds from the transcriber returning the words to Vapi deciding the turn is over and sending it to the model.\n0 when the reply was not triggered by sending a user transcript to the model.',
-      }),
-    turnLatency: z
-      .number()
-      .exactOptional()
-      .openapi({
-        description:
-          "This is the time in milliseconds from the user's last voice activity signal to Vapi starting to send the assistant's reply audio.\nIt is computed as `transcriberLatency` + `endpointingLatency` + the time from that decision to the reply starting, so it is not a real measurement either when `unmeasured` lists `transcriber`: the total then leaves that interval out (0) or counts it from a speech start. `modelLatency` and `voiceLatency` fall inside the last part, so the fields do not add up to this value.",
-      }),
-  })
-  .openapi({ required: [] })
-  .openapi('TurnLatency')
-
-const PerformanceMetricsSchema = z
-  .object({
+    gptLive: GptLiveLatencyMetricsSchema.exactOptional(),
     turnLatencies: z
       .array(TurnLatencySchema)
       .exactOptional()
@@ -31991,7 +34364,7 @@ const ModelCostSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Provider-reported billable duration in seconds. Currently supplied for GPT-Live; omitted for token-billed models.',
+          'Billable duration in seconds for minute-billed realtime models (GPT-Live and Phonic); omitted for token-billed models.',
       }),
     usageComplete: z
       .boolean()
@@ -32004,7 +34377,7 @@ const ModelCostSchema = z
       .looseObject({})
       .openapi({
         description:
-          'This is the model that was used during the call.\n\nThis matches one of the following:\n- `call.assistant.model`,\n- `call.assistantId->model`,\n- `call.squad[n].assistant.model`,\n- `call.squad[n].assistantId->model`,\n- `call.squadId->[n].assistant.model`,\n- `call.squadId->[n].assistantId->model`.',
+          'This is the model that was used during the call.\n\nWhen the cost is attributed to the configured assistant model, it matches\none of the following:\n- `call.assistant.model`,\n- `call.assistantId->model`,\n- `call.squad[n].assistant.model`,\n- `call.squad[n].assistantId->model`,\n- `call.squadId->[n].assistant.model`,\n- `call.squadId->[n].assistantId->model`.\n\nGPT-Live reports the provider-selected model when available, otherwise the\ncheckpoint requested at session startup. This can differ from the assistant model.',
       }),
     promptTokens: z
       .number()
@@ -33018,39 +35391,42 @@ const CreateWorkflowDTOSchema: z.ZodType<CreateWorkflowDTOType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -33111,6 +35487,7 @@ const CreateWorkflowDTOSchema: z.ZodType<CreateWorkflowDTOType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -33184,6 +35561,7 @@ const CreateWorkflowDTOSchema: z.ZodType<CreateWorkflowDTOType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -33457,6 +35835,7 @@ type CallType = {
     | 'call.start.error-vapi-number-international'
     | 'call.start.error-vapi-number-outbound-daily-limit'
     | 'call.start.error-get-transport'
+    | 'call.start.error-twilio-credential-rejected'
     | 'call.start.error-subscription-wallet-does-not-exist'
     | 'call.start.error-fraud-check-failed'
     | 'call.start.error-subscription-frozen'
@@ -33473,6 +35852,7 @@ type CallType = {
     | 'call.in-progress.error-vapifault-assistant-handoff-start-failed'
     | 'call.start.error-vapifault-database-error'
     | 'assistant-not-found'
+    | 'call.in-progress.error-vapifault-vapi-transcriber-retired-model'
     | 'pipeline-error-openai-voice-failed'
     | 'pipeline-error-cartesia-voice-failed'
     | 'pipeline-error-deepgram-voice-failed'
@@ -33670,6 +36050,8 @@ type CallType = {
     | 'call.in-progress.error-vapifault-google-429-exceeded-quota'
     | 'call.in-progress.error-providerfault-google-500-server-error'
     | 'call.in-progress.error-providerfault-google-503-server-overloaded-error'
+    | 'call.in-progress.error-vapifault-phonic-not-available'
+    | 'call.in-progress.error-providerfault-phonic-realtime-failed'
     | 'pipeline-error-xai-400-bad-request-validation-failed'
     | 'pipeline-error-xai-401-unauthorized'
     | 'pipeline-error-xai-403-model-access-denied'
@@ -34256,6 +36638,7 @@ const CallSchema: z.ZodType<CallType> = z
         'call.start.error-vapi-number-international',
         'call.start.error-vapi-number-outbound-daily-limit',
         'call.start.error-get-transport',
+        'call.start.error-twilio-credential-rejected',
         'call.start.error-subscription-wallet-does-not-exist',
         'call.start.error-fraud-check-failed',
         'call.start.error-subscription-frozen',
@@ -34272,6 +36655,7 @@ const CallSchema: z.ZodType<CallType> = z
         'call.in-progress.error-vapifault-assistant-handoff-start-failed',
         'call.start.error-vapifault-database-error',
         'assistant-not-found',
+        'call.in-progress.error-vapifault-vapi-transcriber-retired-model',
         'pipeline-error-openai-voice-failed',
         'pipeline-error-cartesia-voice-failed',
         'pipeline-error-deepgram-voice-failed',
@@ -34469,6 +36853,8 @@ const CallSchema: z.ZodType<CallType> = z
         'call.in-progress.error-vapifault-google-429-exceeded-quota',
         'call.in-progress.error-providerfault-google-500-server-error',
         'call.in-progress.error-providerfault-google-503-server-overloaded-error',
+        'call.in-progress.error-vapifault-phonic-not-available',
+        'call.in-progress.error-providerfault-phonic-realtime-failed',
         'pipeline-error-xai-400-bad-request-validation-failed',
         'pipeline-error-xai-401-unauthorized',
         'pipeline-error-xai-403-model-access-denied',
@@ -38020,6 +40406,14 @@ const EvaluationPlanItemSchema = z
       description:
         'This is an inline structured output definition for evaluation.\nMutually exclusive with structuredOutputId.\nOnly primitive schema types (string, number, integer, boolean) are allowed.',
     }),
+    metric: z
+      .literal('wer')
+      .exactOptional()
+      .openapi({
+        description:
+          'This is a built-in metric to evaluate instead of a structured output. Mutually exclusive with structuredOutputId\nand structuredOutput, and only available on a scenario with `transcriptReplay`, which takes no other evaluations.\n- wer: the word error rate of the replayed recording\'s transcript against the answer key, as a fraction where 0\n  is perfect and 0.1 is 10%; insertions can push it above 1. `value` must be from 0 to 1. For example,\n  `{ "metric": "wer", "comparator": "<=", "value": 0.1 }`.',
+        example: 'wer',
+      }),
     path: z
       .string()
       .exactOptional()
@@ -38168,6 +40562,84 @@ const LatencyExpectationSchema = z
   .openapi({ required: ['metric', 'aggregation', 'thresholdMs'] })
   .openapi('LatencyExpectation')
 
+const TranscriptKeyValueSchema = z
+  .object({
+    value: z
+      .string()
+      .min(1)
+      .max(100)
+      .openapi({
+        description:
+          'This is the value as the answer key writes it. It matches the same words in\nthe same order, ignoring case and punctuation, or the value spelled out letter\nby letter ("Maria" matches "M A R I A"). Split into different words, it\nscores near ("HubSpot" heard as "hub spot"), so list such forms in\nacceptedVariants when the value is required.',
+        example: 'lisinopril',
+      }),
+    acceptedVariants: z
+      .array(z.string().max(100))
+      .max(10)
+      .exactOptional()
+      .openapi({
+        description:
+          'These are other spellings that count as the same value, such as "Rayner"\nfor "Raynor".',
+      }),
+    required: z
+      .boolean()
+      .default(false)
+      .exactOptional()
+      .openapi({
+        description:
+          'This is whether the simulation fails unless this value comes through\nexactly. Defaults to false: the verdict is reported but does not decide\npass or fail.',
+      }),
+  })
+  .openapi({ required: ['value'] })
+  .openapi('TranscriptKeyValue')
+
+const TranscriptAnswerKeySchema = z
+  .object({
+    transcript: z
+      .string()
+      .max(200000)
+      .openapi({
+        description:
+          "This is the verbatim transcript of everything the recording contains. A\nmixed recording of both parties needs both parties' words, in order. At\nmost 30,000 words.",
+      }),
+    keyValues: z
+      .array(TranscriptKeyValueSchema)
+      .max(20)
+      .exactOptional()
+      .openapi({
+        description:
+          'These are values the transcript must carry, each scored exact, near or\nmissed.',
+      }),
+  })
+  .openapi({ required: ['transcript'] })
+  .openapi('TranscriptAnswerKey')
+
+const TranscriptReplaySchema = z
+  .object({
+    recordingUrl: z
+      .string()
+      .max(4096)
+      .openapi({
+        description:
+          'This is the HTTPS URL of the recording, fetched when each run starts and\nnever stored. Use a presigned URL that stays valid until the run executes.\nWAV, MP3, FLAC and OGG are supported; MP4 and M4A only when the file was\nwritten for streaming.',
+        example: 'https://example.com/recordings/call-123.wav',
+      }),
+    answerKey: TranscriptAnswerKeySchema.exactOptional().openapi({
+      description:
+        'This is the answer key, inline. Supply this or `answerKeyUrl`, not both.\nOrganizations with HIPAA, PCI or zero data retention enabled must use\n`answerKeyUrl`, so no answer key is stored.',
+    }),
+    answerKeyUrl: z
+      .string()
+      .max(4096)
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the HTTPS URL of a JSON answer key with the same shape as\n`answerKey`, fetched when each run starts and never stored.',
+      }),
+  })
+  .openapi({ required: ['recordingUrl'] })
+  .openapi('TranscriptReplay')
+
 type CreateScenarioDTOType = {
   name: string
   instructions: string
@@ -38179,6 +40651,7 @@ type CreateScenarioDTOType = {
   targetOverrides?: z.infer<typeof AssistantOverridesSchema>
   toolMocks?: z.infer<typeof ScenarioToolMockSchema>[]
   latencyExpectations?: z.infer<typeof LatencyExpectationSchema>[]
+  transcriptReplay?: z.infer<typeof TranscriptReplaySchema> | null
   path?: string | null
 }
 
@@ -38197,6 +40670,7 @@ type ScenarioType = {
   targetOverrides?: z.infer<typeof AssistantOverridesSchema>
   toolMocks?: z.infer<typeof ScenarioToolMockSchema>[]
   latencyExpectations?: z.infer<typeof LatencyExpectationSchema>[]
+  transcriptReplay?: z.infer<typeof TranscriptReplaySchema> | null
   path?: string | null
 }
 
@@ -38211,6 +40685,7 @@ type UpdateScenarioDTOType = {
   targetOverrides?: z.infer<typeof AssistantOverridesSchema>
   toolMocks?: z.infer<typeof ScenarioToolMockSchema>[]
   latencyExpectations?: z.infer<typeof LatencyExpectationSchema>[]
+  transcriptReplay?: z.infer<typeof TranscriptReplaySchema> | null
   path?: string | null
 }
 
@@ -38228,7 +40703,7 @@ const CreateScenarioDTOSchema: z.ZodType<CreateScenarioDTOType> = z
       .max(10000)
       .openapi({
         description:
-          'This is the script/instructions for the tester to follow during the simulation.',
+          'This is the script/instructions for the tester to follow during the simulation. Optional when `transcriptReplay` is set, which has no tester.',
         example:
           'You are calling to enroll in the Twin Health program. Confirm your identity when asked.',
       }),
@@ -38236,7 +40711,7 @@ const CreateScenarioDTOSchema: z.ZodType<CreateScenarioDTOType> = z
       .array(EvaluationPlanItemSchema)
       .openapi({
         description:
-          'This is the structured output-based evaluation plan for the simulation.\nEach item defines a structured output to extract and evaluate against an expected value.',
+          'This is the evaluation plan for the simulation. At least one is required. With `transcriptReplay`, only `metric` evaluations are allowed, and none are required.',
       }),
     hooks: z
       .array(
@@ -38262,6 +40737,12 @@ const CreateScenarioDTOSchema: z.ZodType<CreateScenarioDTOType> = z
       .openapi({
         description:
           "Latency ceilings for voice simulations. Each expectation aggregates the\ntarget call's per-turn latencies and fails the simulation (when required)\nif the aggregated value exceeds its threshold. Skipped for chat simulations\nand GPT Live targets; on any other voice simulation, a metric that no turn\nmeasured fails.",
+      }),
+    transcriptReplay: TranscriptReplaySchema.nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "This turns the scenario into a transcription test: a recording is streamed\ninto the target's call in place of a simulated caller, and the target's\ntranscript is scored against an answer key.",
       }),
     path: z
       .string()
@@ -38867,6 +41348,139 @@ const LatencyEvaluationResultSchema = z
   })
   .openapi('LatencyEvaluationResult')
 
+const TranscriptKeyValueResultSchema = z
+  .object({
+    index: z
+      .number()
+      .openapi({ description: "This is the key value's position in the answer key." }),
+    value: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the key value as the answer key wrote it. Absent for organizations\nwith HIPAA, PCI or zero data retention enabled.',
+      }),
+    verdict: z
+      .enum(['exact', 'near', 'missed'])
+      .openapi({
+        description:
+          'This is how the value came through.\n- exact: letter for letter, or as an accepted variant\n- near: a close spelling, at most about one wrong letter in five\n- missed: not found',
+      }),
+    required: z
+      .boolean()
+      .openapi({
+        description:
+          'This is whether this key value had to come through exactly for the\nsimulation to pass. Kept for every organization, since it carries no answer-key text.',
+      }),
+  })
+  .openapi({ required: ['index', 'verdict', 'required'] })
+  .openapi('TranscriptKeyValueResult')
+
+const TranscriptMetricEvaluationResultSchema = z
+  .object({
+    index: z
+      .number()
+      .openapi({ description: "This is the evaluation's position in the scenario's evaluations." }),
+    metric: z.literal('wer').openapi({ description: 'This is the metric evaluated.' }),
+    comparator: z
+      .enum(['=', '!=', '>', '<', '>=', '<='])
+      .openapi({
+        description:
+          "This is the comparison made: the metric's value on the left, `expectedValue` on the right.",
+      }),
+    expectedValue: z
+      .number()
+      .openapi({ description: 'This is the value the evaluation compares against.' }),
+    actualValue: z
+      .number()
+      .nullable()
+      .openapi({
+        description:
+          "This is the metric's value for this run. Null when it could not be measured, such as a word error rate for an\nanswer key with no words; the evaluation then fails.",
+      }),
+    passed: z.boolean().openapi({ description: 'This is whether the comparison held.' }),
+    required: z
+      .boolean()
+      .openapi({
+        description:
+          'This is whether the evaluation decides pass or fail. When false it is informational only.',
+      }),
+  })
+  .openapi({
+    required: [
+      'index',
+      'metric',
+      'comparator',
+      'expectedValue',
+      'actualValue',
+      'passed',
+      'required',
+    ],
+  })
+  .openapi('TranscriptMetricEvaluationResult')
+
+const TranscriptEvaluationResultSchema = z
+  .object({
+    wer: z
+      .number()
+      .nullable()
+      .openapi({
+        description:
+          "This is the word error rate: (substitutions + deletions + insertions)\ndivided by the answer key's word count. Null when the answer key has no\nwords.",
+      }),
+    hits: z
+      .number()
+      .openapi({ description: 'This is the number of answer-key words transcribed correctly.' }),
+    substitutions: z
+      .number()
+      .openapi({
+        description: 'This is the number of answer-key words transcribed as a different word.',
+      }),
+    deletions: z
+      .number()
+      .openapi({
+        description: 'This is the number of answer-key words missing from the transcript.',
+      }),
+    insertions: z
+      .number()
+      .openapi({ description: 'This is the number of transcript words with no answer-key word.' }),
+    referenceWordCount: z
+      .number()
+      .openapi({ description: 'This is the number of words in the normalized answer key.' }),
+    hypothesisWordCount: z
+      .number()
+      .openapi({ description: 'This is the number of words in the normalized transcript.' }),
+    keyValues: z
+      .array(TranscriptKeyValueResultSchema)
+      .openapi({ description: "This is each key value's verdict, in answer-key order." }),
+    evaluations: z
+      .array(TranscriptMetricEvaluationResultSchema)
+      .openapi({
+        description: "This is each of the scenario's metric evaluations, in the scenario's order.",
+      }),
+    passed: z
+      .boolean()
+      .openapi({
+        description:
+          'This is false when a required evaluation failed or a required key value\ndid not come through exactly.',
+      }),
+  })
+  .openapi({
+    required: [
+      'wer',
+      'hits',
+      'substitutions',
+      'deletions',
+      'insertions',
+      'referenceWordCount',
+      'hypothesisWordCount',
+      'keyValues',
+      'evaluations',
+      'passed',
+    ],
+  })
+  .openapi('TranscriptEvaluationResult')
+
 const SimulationRunItemResultsSchema = z
   .object({
     structuredOutputs: z
@@ -38918,6 +41532,10 @@ const SimulationRunItemResultsSchema = z
         description:
           "This is the list of results from the scenario's latency expectations.\nAbsent when the scenario has no latency expectations.",
       }),
+    transcriptEvaluation: TranscriptEvaluationResultSchema.exactOptional().openapi({
+      description:
+        "This is the replayed recording's transcript scored against the scenario's\nanswer key. Present only for scenarios with a transcript replay.",
+    }),
   })
   .openapi({ required: ['evaluations', 'passed'] })
   .openapi('SimulationRunItemResults')
@@ -39214,6 +41832,7 @@ const EvalOpenAIModelSchema = z
       .openapi({ description: 'This is the provider of the model (`openai`).' }),
     model: z
       .enum([
+        'gpt-6.1-terra',
         'gpt-6-luna',
         'gpt-5.6-sol',
         'gpt-5.6-terra',
@@ -39365,6 +41984,8 @@ const EvalOpenAIModelSchema = z
         'gpt-4.1:australiaeast',
         'gpt-4o:australiaeast',
         'gpt-5.4-mini:australiaeast',
+        'gpt-5.6-luna:australiaeast',
+        'gpt-6-luna:australiaeast',
       ])
       .openapi({
         description:
@@ -39621,41 +42242,43 @@ const ChatEvalToolResponseMessageEvaluationSchema = z
       }),
     judgePlan: (() => {
       const Schema = AssistantMessageJudgePlanAISchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (AssistantMessageJudgePlanAISchema.openapi({
-                title: 'AssistantMessageJudgePlanAI',
-              }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await AssistantMessageJudgePlanAISchema.openapi({
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (AssistantMessageJudgePlanAISchema.openapi({
                   title: 'AssistantMessageJudgePlanAI',
-                }).safeParseAsync(val)
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+                }).safeParse(val).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await AssistantMessageJudgePlanAISchema.openapi({
+                    title: 'AssistantMessageJudgePlanAI',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })().openapi({
       description:
         'This is the judge plan that instructs how to evaluate the tool response message.\nThe tool response message can be evaluated with an LLM-as-judge by defining the evaluation criteria in a prompt.',
@@ -39928,41 +42551,43 @@ const EvalRunTargetAssistantSchema: z.ZodType<EvalRunTargetAssistantType> = z
   .object({
     assistant: (() => {
       const Schema = TransientAssistantDTOSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (TransientAssistantDTOSchema.openapi({ title: 'TransientAssistantDTO' }).safeParse(
-                val,
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await TransientAssistantDTOSchema.openapi({
-                  title: 'TransientAssistantDTO',
-                }).safeParseAsync(val)
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (TransientAssistantDTOSchema.openapi({ title: 'TransientAssistantDTO' }).safeParse(
+                  val,
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await TransientAssistantDTOSchema.openapi({
+                    title: 'TransientAssistantDTO',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -39970,40 +42595,42 @@ const EvalRunTargetAssistantSchema: z.ZodType<EvalRunTargetAssistantType> = z
       }),
     assistantOverrides: (() => {
       const Schema = AssistantOverridesSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (AssistantOverridesSchema.openapi({ title: 'AssistantOverrides' }).safeParse(val)
-                .success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await AssistantOverridesSchema.openapi({
-                  title: 'AssistantOverrides',
-                }).safeParseAsync(val)
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (AssistantOverridesSchema.openapi({ title: 'AssistantOverrides' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await AssistantOverridesSchema.openapi({
+                    title: 'AssistantOverrides',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -40038,75 +42665,82 @@ const EvalRunTargetSquadSchema: z.ZodType<EvalRunTargetSquadType> = z
   .object({
     squad: (() => {
       const Schema = CreateSquadDTOSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (CreateSquadDTOSchema.openapi({ title: 'CreateSquadDTO' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((await CreateSquadDTOSchema.openapi({ title: 'CreateSquadDTO' }).safeParseAsync(val))
-                .success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (CreateSquadDTOSchema.openapi({ title: 'CreateSquadDTO' }).safeParse(val).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await CreateSquadDTOSchema.openapi({ title: 'CreateSquadDTO' }).safeParseAsync(
+                    val,
+                  )
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({ description: 'This is the transient squad that will be run against the eval' }),
     assistantOverrides: (() => {
       const Schema = AssistantOverridesSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (AssistantOverridesSchema.openapi({ title: 'AssistantOverrides' }).safeParse(val)
-                .success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await AssistantOverridesSchema.openapi({
-                  title: 'AssistantOverrides',
-                }).safeParseAsync(val)
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (AssistantOverridesSchema.openapi({ title: 'AssistantOverrides' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await AssistantOverridesSchema.openapi({
+                    title: 'AssistantOverrides',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -40213,36 +42847,38 @@ const EvalRunSchema: z.ZodType<EvalRunType> = z
       }),
     eval: (() => {
       const Schema = CreateEvalDTOSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (CreateEvalDTOSchema.openapi({ title: 'CreateEvalDTO' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((await CreateEvalDTOSchema.openapi({ title: 'CreateEvalDTO' }).safeParseAsync(val))
-                .success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (CreateEvalDTOSchema.openapi({ title: 'CreateEvalDTO' }).safeParse(val).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((await CreateEvalDTOSchema.openapi({ title: 'CreateEvalDTO' }).safeParseAsync(val))
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({ description: 'This is the transient eval that will be run' }),
@@ -41414,6 +44050,7 @@ const CreateAssistantDTOSchema: z.ZodType<CreateAssistantDTOType> = z
         OpenAIModelSchema.openapi({ title: 'OpenAI' }),
         OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
         PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+        PhonicModelSchema.openapi({ title: 'Phonic' }),
         TogetherAIModelSchema.openapi({ title: 'Together' }),
         XaiModelSchema.openapi({ title: 'XAI' }),
         VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -41499,6 +44136,7 @@ const CreateAssistantDTOSchema: z.ZodType<CreateAssistantDTOType> = z
         z.literal('voice-input'),
         z.literal('workflow.node.started'),
         z.literal('assistant.started'),
+        z.literal('guardrail-event'),
       ])
       .exactOptional()
       .openapi({
@@ -41608,39 +44246,42 @@ const CreateAssistantDTOSchema: z.ZodType<CreateAssistantDTOType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -41671,6 +44312,7 @@ const CreateAssistantDTOSchema: z.ZodType<CreateAssistantDTOType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -41744,6 +44386,7 @@ const CreateAssistantDTOSchema: z.ZodType<CreateAssistantDTOType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -42022,6 +44665,7 @@ type ClientMessageTranscriptType = {
     | z.infer<typeof CreateTelnyxPhoneNumberDTOSchema>
   assistantVersion?: string | null
   type: 'transcript' | 'transcript[transcriptType="final"]'
+  detectedLanguages?: string[]
   timestamp?: number
   call?: z.infer<typeof CallSchema>
   customer?: z.infer<typeof CreateCustomerDTOSchema>
@@ -42617,6 +45261,21 @@ type ClientMessageCallDeleteFailedType = {
   assistant?: z.infer<typeof CreateAssistantDTOSchema>
 }
 
+type ClientMessageGuardrailEventType = {
+  phoneNumber?:
+    | z.infer<typeof CreateByoPhoneNumberDTOSchema>
+    | z.infer<typeof CreateTwilioPhoneNumberDTOSchema>
+    | z.infer<typeof CreateVonagePhoneNumberDTOSchema>
+    | z.infer<typeof CreateVapiPhoneNumberDTOSchema>
+    | z.infer<typeof CreateTelnyxPhoneNumberDTOSchema>
+  assistantVersion?: string | null
+  type: 'guardrail-event'
+  timestamp?: number
+  call?: z.infer<typeof CallSchema>
+  customer?: z.infer<typeof CreateCustomerDTOSchema>
+  assistant?: z.infer<typeof CreateAssistantDTOSchema>
+}
+
 const ClientMessageWorkflowNodeStartedSchema: z.ZodType<ClientMessageWorkflowNodeStartedType> = z
   .object({
     phoneNumber: z
@@ -42989,6 +45648,13 @@ const ClientMessageTranscriptSchema: z.ZodType<ClientMessageTranscriptType> = z
       .openapi({
         description:
           'This is the type of the message. "transcript" is sent as transcriber outputs partial or final transcript.',
+      }),
+    detectedLanguages: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'Distinct language codes reported by the transcriber for a final caller\ntranscript, in first-reported order. Absent if the transcriber did not\nreport a language. Does not include configured defaults.',
       }),
     timestamp: z
       .number()
@@ -43755,6 +46421,49 @@ const ClientMessageCallDeleteFailedSchema: z.ZodType<ClientMessageCallDeleteFail
   .openapi({ required: ['type'] })
   .openapi('ClientMessageCallDeleteFailed')
 
+const ClientMessageGuardrailEventSchema: z.ZodType<ClientMessageGuardrailEventType> = z
+  .object({
+    phoneNumber: z
+      .xor([
+        CreateByoPhoneNumberDTOSchema.openapi({ title: 'ByoPhoneNumber' }),
+        CreateTwilioPhoneNumberDTOSchema.openapi({ title: 'TwilioPhoneNumber' }),
+        CreateVonagePhoneNumberDTOSchema.openapi({ title: 'VonagePhoneNumber' }),
+        CreateVapiPhoneNumberDTOSchema.openapi({ title: 'VapiPhoneNumber' }),
+        CreateTelnyxPhoneNumberDTOSchema.openapi({ title: 'TelnyxPhoneNumber' }),
+      ])
+      .exactOptional()
+      .openapi({ description: 'This is the phone number that the message is associated with.' }),
+    assistantVersion: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the version label (e.g. `v3`) of the assistant the call was\nconfigured with. `null` for inline assistants, squad/workflow calls,\npre-resolution assistant-request messages, and orgs not on\nassistant versioning.',
+      }),
+    type: z
+      .literal('guardrail-event')
+      .openapi({
+        description:
+          'This is the type of the message. "guardrail-event" is sent when an assistant\'s guardrails activate and each time a checked reply reaches its outcome or its recovery action\'s outcome changes. Client-only and opt-in.',
+      }),
+    timestamp: z
+      .number()
+      .exactOptional()
+      .openapi({ description: 'This is the timestamp of the message.' }),
+    call: CallSchema.exactOptional().openapi({
+      description: 'This is the call that the message is associated with.',
+    }),
+    customer: CreateCustomerDTOSchema.exactOptional().openapi({
+      description: 'This is the customer that the message is associated with.',
+    }),
+    assistant: CreateAssistantDTOSchema.exactOptional().openapi({
+      description: 'This is the assistant that the message is associated with.',
+    }),
+  })
+  .openapi({ required: ['type'] })
+  .openapi('ClientMessageGuardrailEvent')
+
 type ClientMessageType = {
   message:
     | z.infer<typeof ClientMessageWorkflowNodeStartedSchema>
@@ -43779,6 +46488,7 @@ type ClientMessageType = {
     | z.infer<typeof ClientMessageSessionDeletedSchema>
     | z.infer<typeof ClientMessageCallDeletedSchema>
     | z.infer<typeof ClientMessageCallDeleteFailedSchema>
+    | z.infer<typeof ClientMessageGuardrailEventSchema>
 }
 
 type ServerMessageAssistantRequestType = {
@@ -43855,6 +46565,7 @@ type ServerMessageEndOfCallReportType = {
     | 'call.start.error-vapi-number-international'
     | 'call.start.error-vapi-number-outbound-daily-limit'
     | 'call.start.error-get-transport'
+    | 'call.start.error-twilio-credential-rejected'
     | 'call.start.error-subscription-wallet-does-not-exist'
     | 'call.start.error-fraud-check-failed'
     | 'call.start.error-subscription-frozen'
@@ -43871,6 +46582,7 @@ type ServerMessageEndOfCallReportType = {
     | 'call.in-progress.error-vapifault-assistant-handoff-start-failed'
     | 'call.start.error-vapifault-database-error'
     | 'assistant-not-found'
+    | 'call.in-progress.error-vapifault-vapi-transcriber-retired-model'
     | 'pipeline-error-openai-voice-failed'
     | 'pipeline-error-cartesia-voice-failed'
     | 'pipeline-error-deepgram-voice-failed'
@@ -44068,6 +46780,8 @@ type ServerMessageEndOfCallReportType = {
     | 'call.in-progress.error-vapifault-google-429-exceeded-quota'
     | 'call.in-progress.error-providerfault-google-500-server-error'
     | 'call.in-progress.error-providerfault-google-503-server-overloaded-error'
+    | 'call.in-progress.error-vapifault-phonic-not-available'
+    | 'call.in-progress.error-providerfault-phonic-realtime-failed'
     | 'pipeline-error-xai-400-bad-request-validation-failed'
     | 'pipeline-error-xai-401-unauthorized'
     | 'pipeline-error-xai-403-model-access-denied'
@@ -44688,6 +47402,7 @@ type ServerMessageStatusUpdateType = {
     | 'call.start.error-vapi-number-international'
     | 'call.start.error-vapi-number-outbound-daily-limit'
     | 'call.start.error-get-transport'
+    | 'call.start.error-twilio-credential-rejected'
     | 'call.start.error-subscription-wallet-does-not-exist'
     | 'call.start.error-fraud-check-failed'
     | 'call.start.error-subscription-frozen'
@@ -44704,6 +47419,7 @@ type ServerMessageStatusUpdateType = {
     | 'call.in-progress.error-vapifault-assistant-handoff-start-failed'
     | 'call.start.error-vapifault-database-error'
     | 'assistant-not-found'
+    | 'call.in-progress.error-vapifault-vapi-transcriber-retired-model'
     | 'pipeline-error-openai-voice-failed'
     | 'pipeline-error-cartesia-voice-failed'
     | 'pipeline-error-deepgram-voice-failed'
@@ -44901,6 +47617,8 @@ type ServerMessageStatusUpdateType = {
     | 'call.in-progress.error-vapifault-google-429-exceeded-quota'
     | 'call.in-progress.error-providerfault-google-500-server-error'
     | 'call.in-progress.error-providerfault-google-503-server-overloaded-error'
+    | 'call.in-progress.error-vapifault-phonic-not-available'
+    | 'call.in-progress.error-providerfault-phonic-realtime-failed'
     | 'pipeline-error-xai-400-bad-request-validation-failed'
     | 'pipeline-error-xai-401-unauthorized'
     | 'pipeline-error-xai-403-model-access-denied'
@@ -45434,6 +48152,7 @@ type ServerMessageTranscriptType = {
     | z.infer<typeof CreateTelnyxPhoneNumberDTOSchema>
   assistantVersion?: string | null
   type: 'transcript' | 'transcript[transcriptType="final"]'
+  detectedLanguages?: string[]
   timestamp?: number
   artifact?: z.infer<typeof ArtifactSchema>
   assistant?: z.infer<typeof CreateAssistantDTOSchema>
@@ -45952,6 +48671,7 @@ const ServerMessageEndOfCallReportSchema: z.ZodType<ServerMessageEndOfCallReport
         'call.start.error-vapi-number-international',
         'call.start.error-vapi-number-outbound-daily-limit',
         'call.start.error-get-transport',
+        'call.start.error-twilio-credential-rejected',
         'call.start.error-subscription-wallet-does-not-exist',
         'call.start.error-fraud-check-failed',
         'call.start.error-subscription-frozen',
@@ -45968,6 +48688,7 @@ const ServerMessageEndOfCallReportSchema: z.ZodType<ServerMessageEndOfCallReport
         'call.in-progress.error-vapifault-assistant-handoff-start-failed',
         'call.start.error-vapifault-database-error',
         'assistant-not-found',
+        'call.in-progress.error-vapifault-vapi-transcriber-retired-model',
         'pipeline-error-openai-voice-failed',
         'pipeline-error-cartesia-voice-failed',
         'pipeline-error-deepgram-voice-failed',
@@ -46165,6 +48886,8 @@ const ServerMessageEndOfCallReportSchema: z.ZodType<ServerMessageEndOfCallReport
         'call.in-progress.error-vapifault-google-429-exceeded-quota',
         'call.in-progress.error-providerfault-google-500-server-error',
         'call.in-progress.error-providerfault-google-503-server-overloaded-error',
+        'call.in-progress.error-vapifault-phonic-not-available',
+        'call.in-progress.error-providerfault-phonic-realtime-failed',
         'pipeline-error-xai-400-bad-request-validation-failed',
         'pipeline-error-xai-401-unauthorized',
         'pipeline-error-xai-403-model-access-denied',
@@ -47086,6 +49809,7 @@ const ServerMessageStatusUpdateSchema: z.ZodType<ServerMessageStatusUpdateType> 
         'call.start.error-vapi-number-international',
         'call.start.error-vapi-number-outbound-daily-limit',
         'call.start.error-get-transport',
+        'call.start.error-twilio-credential-rejected',
         'call.start.error-subscription-wallet-does-not-exist',
         'call.start.error-fraud-check-failed',
         'call.start.error-subscription-frozen',
@@ -47102,6 +49826,7 @@ const ServerMessageStatusUpdateSchema: z.ZodType<ServerMessageStatusUpdateType> 
         'call.in-progress.error-vapifault-assistant-handoff-start-failed',
         'call.start.error-vapifault-database-error',
         'assistant-not-found',
+        'call.in-progress.error-vapifault-vapi-transcriber-retired-model',
         'pipeline-error-openai-voice-failed',
         'pipeline-error-cartesia-voice-failed',
         'pipeline-error-deepgram-voice-failed',
@@ -47299,6 +50024,8 @@ const ServerMessageStatusUpdateSchema: z.ZodType<ServerMessageStatusUpdateType> 
         'call.in-progress.error-vapifault-google-429-exceeded-quota',
         'call.in-progress.error-providerfault-google-500-server-error',
         'call.in-progress.error-providerfault-google-503-server-overloaded-error',
+        'call.in-progress.error-vapifault-phonic-not-available',
+        'call.in-progress.error-providerfault-phonic-realtime-failed',
         'pipeline-error-xai-400-bad-request-validation-failed',
         'pipeline-error-xai-401-unauthorized',
         'pipeline-error-xai-403-model-access-denied',
@@ -48028,6 +50755,13 @@ const ServerMessageTranscriptSchema: z.ZodType<ServerMessageTranscriptType> = z
       .openapi({
         description:
           'This is the type of the message. "transcript" is sent as transcriber outputs partial or final transcript.',
+      }),
+    detectedLanguages: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'Distinct language codes reported by the transcriber for a final caller\ntranscript, in first-reported order. Absent if the transcriber did not\nreport a language. Does not include configured defaults.',
       }),
     timestamp: z
       .number()
@@ -50008,6 +52742,568 @@ const RegexSecurityFilterSchema = z
   .openapi({ required: ['type', 'regex'] })
   .openapi('RegexSecurityFilter')
 
+const AssistantSaveResponseSchema: z.ZodType<AssistantSaveResponseType> = z
+  .object({
+    transcriber: z
+      .xor([
+        AssemblyAITranscriberSchema.openapi({ title: 'AssemblyAITranscriber' }),
+        AzureSpeechTranscriberSchema.openapi({ title: 'AzureSpeechTranscriber' }),
+        CustomTranscriberSchema.openapi({ title: 'CustomTranscriber' }),
+        DeepgramTranscriberSchema.openapi({ title: 'DeepgramTranscriber' }),
+        ElevenLabsTranscriberSchema.openapi({ title: 'ElevenLabsTranscriber' }),
+        GladiaTranscriberSchema.openapi({ title: 'GladiaTranscriber' }),
+        GoogleTranscriberSchema.openapi({ title: 'GoogleTranscriber' }),
+        SpeechmaticsTranscriberSchema.openapi({ title: 'SpeechmaticsTranscriber' }),
+        TalkscriberTranscriberSchema.openapi({ title: 'TalkscriberTranscriber' }),
+        OpenAITranscriberSchema.openapi({ title: 'OpenAITranscriber' }),
+        CartesiaTranscriberSchema.openapi({ title: 'CartesiaTranscriber' }),
+        SonioxTranscriberSchema.openapi({ title: 'SonioxTranscriber' }),
+        XaiTranscriberSchema.openapi({ title: 'XaiTranscriber' }),
+        Reson8TranscriberSchema.openapi({ title: 'Reson8Transcriber' }),
+        VapiTranscriberSchema.openapi({ title: 'VapiTranscriber' }),
+      ])
+      .exactOptional()
+      .openapi({ description: "These are the options for the assistant's transcriber." }),
+    model: z
+      .xor([
+        AnthropicModelSchema.openapi({ title: 'Anthropic' }),
+        AnthropicBedrockModelSchema.openapi({ title: 'AnthropicBedrock' }),
+        AnyscaleModelSchema.openapi({ title: 'Anyscale' }),
+        CerebrasModelSchema.openapi({ title: 'Cerebras' }),
+        CustomLLMModelSchema.openapi({ title: 'CustomLLM' }),
+        DeepInfraModelSchema.openapi({ title: 'DeepInfra' }),
+        DeepSeekModelSchema.openapi({ title: 'DeepSeek' }),
+        GoogleModelSchema.openapi({ title: 'Google' }),
+        GroqModelSchema.openapi({ title: 'Groq' }),
+        InflectionAIModelSchema.openapi({ title: 'InflectionAI' }),
+        MinimaxLLMModelSchema.openapi({ title: 'MiniMaxLLM' }),
+        OpenAIModelSchema.openapi({ title: 'OpenAI' }),
+        OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
+        PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+        PhonicModelSchema.openapi({ title: 'Phonic' }),
+        TogetherAIModelSchema.openapi({ title: 'Together' }),
+        XaiModelSchema.openapi({ title: 'XAI' }),
+        VapiModelSchema.openapi({ title: 'Vapi' }),
+      ])
+      .exactOptional()
+      .openapi({ description: "These are the options for the assistant's LLM." }),
+    voice: z
+      .xor([
+        AzureVoiceSchema.openapi({ title: 'AzureVoice' }),
+        CartesiaVoiceSchema.openapi({ title: 'CartesiaVoice' }),
+        CustomVoiceSchema.openapi({ title: 'CustomVoice' }),
+        DeepgramVoiceSchema.openapi({ title: 'DeepgramVoice' }),
+        ElevenLabsVoiceSchema.openapi({ title: 'ElevenLabsVoice' }),
+        HumeVoiceSchema.openapi({ title: 'HumeVoice' }),
+        LMNTVoiceSchema.openapi({ title: 'LMNTVoice' }),
+        NeuphonicVoiceSchema.openapi({ title: 'NeuphonicVoice' }),
+        OpenAIVoiceSchema.openapi({ title: 'OpenAIVoice' }),
+        PlayHTVoiceSchema.openapi({ title: 'PlayHTVoice' }),
+        WellSaidVoiceSchema.openapi({ title: 'WellSaidVoice' }),
+        RimeAIVoiceSchema.openapi({ title: 'RimeAIVoice' }),
+        SmallestAIVoiceSchema.openapi({ title: 'SmallestAIVoice' }),
+        VapiVoiceSchema.openapi({ title: 'VapiVoice' }),
+        SesameVoiceSchema.openapi({ title: 'SesameVoice' }),
+        InworldVoiceSchema.openapi({ title: 'InworldVoice' }),
+        MinimaxVoiceSchema.openapi({ title: 'MinimaxVoice' }),
+        XaiVoiceSchema.openapi({ title: 'XaiVoice' }),
+        MicrosoftVoiceSchema.openapi({ title: 'MicrosoftVoice' }),
+      ])
+      .exactOptional()
+      .openapi({ description: "These are the options for the assistant's voice." }),
+    firstMessage: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the first message that the assistant will say. This can also be a URL to a containerized audio file (mp3, wav, etc.).\n\nIf unspecified, assistant will wait for user to speak and use the model to respond once they speak.',
+        example: 'Hello! How can I help you today?',
+      }),
+    firstMessageInterruptionsEnabled: z.boolean().default(false).exactOptional(),
+    firstMessageMode: z
+      .enum([
+        'assistant-speaks-first',
+        'assistant-speaks-first-with-model-generated-message',
+        'assistant-waits-for-user',
+      ])
+      .exactOptional()
+      .openapi({
+        description:
+          "This is the mode for the first message. Default is 'assistant-speaks-first'.\n\nUse:\n- 'assistant-speaks-first' to have the assistant speak first.\n- 'assistant-waits-for-user' to have the assistant wait for the user to speak first.\n- 'assistant-speaks-first-with-model-generated-message' to have the assistant speak first with a message generated by the model based on the conversation state. (`assistant.model.messages` at call start, `call.messages` at squad transfer points).\n\n@default 'assistant-speaks-first'",
+        example: 'assistant-speaks-first',
+      }),
+    voicemailDetection: z
+      .xor([
+        z.literal('off'),
+        GoogleVoicemailDetectionPlanSchema.openapi({ title: 'Google' }),
+        OpenAIVoicemailDetectionPlanSchema.openapi({ title: 'OpenAI' }),
+        TwilioVoicemailDetectionPlanSchema.openapi({ title: 'Twilio' }),
+        VapiVoicemailDetectionPlanSchema.openapi({ title: 'Vapi' }),
+      ])
+      .exactOptional()
+      .openapi({
+        description:
+          'These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool].\nBy default, voicemail detection is disabled.',
+      }),
+    clientMessages: z
+      .union([
+        z.literal('conversation-update'),
+        z.literal('assistant.speechStarted'),
+        z.literal('function-call'),
+        z.literal('function-call-result'),
+        z.literal('hang'),
+        z.literal('language-changed'),
+        z.literal('metadata'),
+        z.literal('model-output'),
+        z.literal('speech-update'),
+        z.literal('status-update'),
+        z.literal('transcript'),
+        z.literal('tool-calls'),
+        z.literal('tool-calls-result'),
+        z.literal('tool.completed'),
+        z.literal('transfer-update'),
+        z.literal('user-interrupted'),
+        z.literal('voice-input'),
+        z.literal('workflow.node.started'),
+        z.literal('assistant.started'),
+        z.literal('guardrail-event'),
+      ])
+      .exactOptional()
+      .openapi({
+        example: [
+          'conversation-update',
+          'function-call',
+          'hang',
+          'model-output',
+          'speech-update',
+          'status-update',
+          'transfer-update',
+          'transcript',
+          'tool-calls',
+          'user-interrupted',
+          'voice-input',
+          'workflow.node.started',
+          'assistant.started',
+        ],
+        description:
+          'These are the messages that will be sent to your Client SDKs. Default is conversation-update,function-call,hang,model-output,speech-update,status-update,transfer-update,transcript,tool-calls,user-interrupted,voice-input,workflow.node.started,assistant.started. You can check the shape of the messages in ClientMessage schema.',
+      }),
+    serverMessages: z
+      .union([
+        z.literal('assistant.started'),
+        z.literal('assistant.speechStarted'),
+        z.literal('conversation-update'),
+        z.literal('end-of-call-report'),
+        z.literal('function-call'),
+        z.literal('hang'),
+        z.literal('language-changed'),
+        z.literal('language-change-detected'),
+        z.literal('model-output'),
+        z.literal('phone-call-control'),
+        z.literal('speech-update'),
+        z.literal('status-update'),
+        z.literal('transcript'),
+        z.literal('transcript[transcriptType="final"]'),
+        z.literal('tool-calls'),
+        z.literal('transfer-destination-request'),
+        z.literal('handoff-destination-request'),
+        z.literal('transfer-update'),
+        z.literal('user-interrupted'),
+        z.literal('voice-input'),
+        z.literal('chat.created'),
+        z.literal('chat.deleted'),
+        z.literal('session.created'),
+        z.literal('session.updated'),
+        z.literal('session.deleted'),
+        z.literal('call.deleted'),
+        z.literal('call.delete.failed'),
+        z.literal('call.artifact.upload'),
+      ])
+      .exactOptional()
+      .openapi({
+        example: [
+          'conversation-update',
+          'end-of-call-report',
+          'function-call',
+          'hang',
+          'speech-update',
+          'status-update',
+          'tool-calls',
+          'transfer-destination-request',
+          'handoff-destination-request',
+          'user-interrupted',
+          'assistant.started',
+        ],
+        description:
+          'These are the messages that will be sent to your Server URL. Default is conversation-update,end-of-call-report,function-call,hang,speech-update,status-update,tool-calls,transfer-destination-request,handoff-destination-request,user-interrupted,assistant.started. You can check the shape of the messages in ServerMessage schema.',
+      }),
+    maxDurationSeconds: z
+      .number()
+      .min(10)
+      .max(43200)
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the maximum number of seconds that the call will last. When the call reaches this duration, it will be ended.\n\n@default 600 (10 minutes)',
+        example: 600,
+      }),
+    backgroundSound: z
+      .xor([
+        z
+          .enum(['off', 'office', 'white-noise', 'city', 'crowd', 'farm'])
+          .openapi({ example: 'office' }),
+        z.url().openapi({ example: 'https://example.com/my-sound.mp3' }),
+      ])
+      .exactOptional()
+      .openapi({
+        description:
+          "This is the background sound in the call. Default for phone calls is 'office' and default for web calls is 'off'.\nBundled sounds: 'office', 'white-noise', 'city', 'crowd' and 'farm'. GPT Live assistants don't play 'office'.\nYou can also provide a custom sound by providing a URL to an audio file.",
+      }),
+    modelOutputInMessagesEnabled: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "This determines whether the model's output is used in conversation history rather than the transcription of assistant's speech.\n\n@default false",
+        example: false,
+      }),
+    transportConfigurations: z
+      .array(z.xor([TransportConfigurationTwilioSchema.openapi({ title: 'Twilio' })]))
+      .exactOptional()
+      .openapi({
+        description:
+          "These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used.",
+      }),
+    observabilityPlan: (() => {
+      const Schema = LangfuseObservabilityPlanSchema
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
+    })()
+      .exactOptional()
+      .openapi({
+        description:
+          "This is the plan for observability of assistant's calls.\n\nCurrently, only Langfuse is supported.",
+      }),
+    credentials: z
+      .array(
+        z
+          .xor([
+            CreateAnthropicCredentialDTOSchema.openapi({ title: 'AnthropicCredential' }),
+            CreateAnthropicBedrockCredentialDTOSchema.openapi({
+              title: 'AnthropicBedrockCredential',
+            }),
+            CreateAnyscaleCredentialDTOSchema.openapi({ title: 'AnyscaleCredential' }),
+            CreateAssemblyAICredentialDTOSchema.openapi({ title: 'AssemblyAICredential' }),
+            CreateAzureCredentialDTOSchema.openapi({ title: 'AzureCredential' }),
+            CreateAzureOpenAICredentialDTOSchema.openapi({ title: 'AzureOpenAICredential' }),
+            CreateByoSipTrunkCredentialDTOSchema.openapi({ title: 'ByoSipTrunkCredential' }),
+            CreateCartesiaCredentialDTOSchema.openapi({ title: 'CartesiaCredential' }),
+            CreateCerebrasCredentialDTOSchema.openapi({ title: 'CerebrasCredential' }),
+            CreateCloudflareCredentialDTOSchema.openapi({ title: 'CloudflareCredential' }),
+            CreateCustomLLMCredentialDTOSchema.openapi({ title: 'CustomLLMCredential' }),
+            CreateDeepgramCredentialDTOSchema.openapi({ title: 'DeepgramCredential' }),
+            CreateDeepInfraCredentialDTOSchema.openapi({ title: 'DeepInfraCredential' }),
+            CreateDeepSeekCredentialDTOSchema.openapi({ title: 'DeepSeekCredential' }),
+            CreateElevenLabsCredentialDTOSchema.openapi({ title: 'ElevenLabsCredential' }),
+            CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
+            CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
+            CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
+            CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
+            CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
+            CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
+            CreateInflectionAICredentialDTOSchema.openapi({ title: 'InflectionAICredential' }),
+            CreateLangfuseCredentialDTOSchema.openapi({ title: 'LangfuseCredential' }),
+            CreateLmntCredentialDTOSchema.openapi({ title: 'LmntCredential' }),
+            CreateMakeCredentialDTOSchema.openapi({ title: 'MakeCredential' }),
+            CreateMistralCredentialDTOSchema.openapi({ title: 'MistralCredential' }),
+            CreateNeuphonicCredentialDTOSchema.openapi({ title: 'NeuphonicCredential' }),
+            CreateOpenAICredentialDTOSchema.openapi({ title: 'OpenAICredential' }),
+            CreateOpenRouterCredentialDTOSchema.openapi({ title: 'OpenRouterCredential' }),
+            CreatePerplexityAICredentialDTOSchema.openapi({ title: 'PerplexityAICredential' }),
+            CreatePlayHTCredentialDTOSchema.openapi({ title: 'PlayHTCredential' }),
+            CreateRimeAICredentialDTOSchema.openapi({ title: 'RimeAICredential' }),
+            CreateRunpodCredentialDTOSchema.openapi({ title: 'RunpodCredential' }),
+            CreateS3CredentialDTOSchema.openapi({ title: 'S3Credential' }),
+            CreateS3CompatibleCredentialDTOSchema.openapi({
+              title: 'S3CompatibleStorageCredential',
+            }),
+            CreateSmallestAICredentialDTOSchema.openapi({ title: 'SmallestAICredential' }),
+            CreateSpeechmaticsCredentialDTOSchema.openapi({ title: 'SpeechmaticsCredential' }),
+            CreateSonioxCredentialDTOSchema.openapi({ title: 'SonioxCredential' }),
+            CreateReson8CredentialDTOSchema.openapi({ title: 'Reson8Credential' }),
+            CreateSupabaseCredentialDTOSchema.openapi({ title: 'SupabaseCredential' }),
+            CreateTavusCredentialDTOSchema.openapi({ title: 'TavusCredential' }),
+            CreateTogetherAICredentialDTOSchema.openapi({ title: 'TogetherAICredential' }),
+            CreateTwilioCredentialDTOSchema.openapi({ title: 'TwilioCredential' }),
+            CreateVonageCredentialDTOSchema.openapi({ title: 'VonageCredential' }),
+            CreateWebhookCredentialDTOSchema.openapi({ title: 'WebhookCredential' }),
+            CreateCustomCredentialDTOSchema.openapi({ title: 'CustomCredential' }),
+            CreateXAiCredentialDTOSchema.openapi({ title: 'XAiCredential' }),
+            CreateMicrosoftCredentialDTOSchema.openapi({ title: 'MicrosoftCredential' }),
+            CreateGoogleCalendarOAuth2ClientCredentialDTOSchema.openapi({
+              title: 'GoogleCalendarOAuth2ClientCredential',
+            }),
+            CreateGoogleCalendarOAuth2AuthorizationCredentialDTOSchema.openapi({
+              title: 'GoogleCalendarOAuth2AuthorizationCredential',
+            }),
+            CreateGoogleSheetsOAuth2AuthorizationCredentialDTOSchema.openapi({
+              title: 'GoogleSheetsOAuth2AuthorizationCredential',
+            }),
+            CreateSlackOAuth2AuthorizationCredentialDTOSchema.openapi({
+              title: 'SlackOAuth2AuthorizationCredential',
+            }),
+            CreateGoHighLevelMCPCredentialDTOSchema.openapi({ title: 'GoHighLevelMCPCredential' }),
+            CreateInworldCredentialDTOSchema.openapi({ title: 'InworldCredential' }),
+            CreateMinimaxCredentialDTOSchema.openapi({ title: 'MinimaxCredential' }),
+            CreateWellSaidCredentialDTOSchema.openapi({ title: 'WellSaidCredential' }),
+            CreateEmailCredentialDTOSchema.openapi({ title: 'EmailCredential' }),
+            CreateSlackWebhookCredentialDTOSchema.openapi({ title: 'SlackWebhookCredential' }),
+          ])
+          .openapi({
+            discriminator: {
+              propertyName: 'provider',
+              mapping: {
+                '11labs': '#/components/schemas/CreateElevenLabsCredentialDTO',
+                anthropic: '#/components/schemas/CreateAnthropicCredentialDTO',
+                'anthropic-bedrock': '#/components/schemas/CreateAnthropicBedrockCredentialDTO',
+                anyscale: '#/components/schemas/CreateAnyscaleCredentialDTO',
+                'assembly-ai': '#/components/schemas/CreateAssemblyAICredentialDTO',
+                'azure-openai': '#/components/schemas/CreateAzureOpenAICredentialDTO',
+                azure: '#/components/schemas/CreateAzureCredentialDTO',
+                'byo-sip-trunk': '#/components/schemas/CreateByoSipTrunkCredentialDTO',
+                cartesia: '#/components/schemas/CreateCartesiaCredentialDTO',
+                cerebras: '#/components/schemas/CreateCerebrasCredentialDTO',
+                cloudflare: '#/components/schemas/CreateCloudflareCredentialDTO',
+                'custom-llm': '#/components/schemas/CreateCustomLLMCredentialDTO',
+                deepgram: '#/components/schemas/CreateDeepgramCredentialDTO',
+                deepinfra: '#/components/schemas/CreateDeepInfraCredentialDTO',
+                'deep-seek': '#/components/schemas/CreateDeepSeekCredentialDTO',
+                gcp: '#/components/schemas/CreateGcpCredentialDTO',
+                gladia: '#/components/schemas/CreateGladiaCredentialDTO',
+                gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
+                google: '#/components/schemas/CreateGoogleCredentialDTO',
+                groq: '#/components/schemas/CreateGroqCredentialDTO',
+                'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
+                langfuse: '#/components/schemas/CreateLangfuseCredentialDTO',
+                lmnt: '#/components/schemas/CreateLmntCredentialDTO',
+                make: '#/components/schemas/CreateMakeCredentialDTO',
+                openai: '#/components/schemas/CreateOpenAICredentialDTO',
+                openrouter: '#/components/schemas/CreateOpenRouterCredentialDTO',
+                'perplexity-ai': '#/components/schemas/CreatePerplexityAICredentialDTO',
+                playht: '#/components/schemas/CreatePlayHTCredentialDTO',
+                'rime-ai': '#/components/schemas/CreateRimeAICredentialDTO',
+                runpod: '#/components/schemas/CreateRunpodCredentialDTO',
+                s3: '#/components/schemas/CreateS3CredentialDTO',
+                's3-compatible': '#/components/schemas/CreateS3CompatibleCredentialDTO',
+                supabase: '#/components/schemas/CreateSupabaseCredentialDTO',
+                'smallest-ai': '#/components/schemas/CreateSmallestAICredentialDTO',
+                tavus: '#/components/schemas/CreateTavusCredentialDTO',
+                'together-ai': '#/components/schemas/CreateTogetherAICredentialDTO',
+                twilio: '#/components/schemas/CreateTwilioCredentialDTO',
+                vonage: '#/components/schemas/CreateVonageCredentialDTO',
+                webhook: '#/components/schemas/CreateWebhookCredentialDTO',
+                'custom-credential': '#/components/schemas/CreateCustomCredentialDTO',
+                xai: '#/components/schemas/CreateXAiCredentialDTO',
+                microsoft: '#/components/schemas/CreateMicrosoftCredentialDTO',
+                neuphonic: '#/components/schemas/CreateNeuphonicCredentialDTO',
+                hume: '#/components/schemas/CreateHumeCredentialDTO',
+                mistral: '#/components/schemas/CreateMistralCredentialDTO',
+                speechmatics: '#/components/schemas/CreateSpeechmaticsCredentialDTO',
+                soniox: '#/components/schemas/CreateSonioxCredentialDTO',
+                reson8: '#/components/schemas/CreateReson8CredentialDTO',
+                'google.calendar.oauth2-client':
+                  '#/components/schemas/CreateGoogleCalendarOAuth2ClientCredentialDTO',
+                'google.calendar.oauth2-authorization':
+                  '#/components/schemas/CreateGoogleCalendarOAuth2AuthorizationCredentialDTO',
+                'google.sheets.oauth2-authorization':
+                  '#/components/schemas/CreateGoogleSheetsOAuth2AuthorizationCredentialDTO',
+                'slack.oauth2-authorization':
+                  '#/components/schemas/CreateSlackOAuth2AuthorizationCredentialDTO',
+                'ghl.oauth2-authorization':
+                  '#/components/schemas/CreateGoHighLevelMCPCredentialDTO',
+                inworld: '#/components/schemas/CreateInworldCredentialDTO',
+                minimax: '#/components/schemas/CreateMinimaxCredentialDTO',
+                wellsaid: '#/components/schemas/CreateWellSaidCredentialDTO',
+                email: '#/components/schemas/CreateEmailCredentialDTO',
+                'slack-webhook': '#/components/schemas/CreateSlackWebhookCredentialDTO',
+              },
+            },
+          }),
+      )
+      .exactOptional()
+      .openapi({
+        description:
+          'These are dynamic credentials that will be used for the assistant calls. By default, all the credentials are available for use in the call but you can supplement an additional credentials using this. Dynamic credentials override existing credentials.',
+      }),
+    hooks: z
+      .array(
+        z.xor([
+          CallHookCallEndingSchema.openapi({ title: 'CallHookCallEnding' }),
+          CallHookAssistantSpeechInterruptedSchema.openapi({
+            title: 'CallHookAssistantSpeechInterrupted',
+          }),
+          CallHookCustomerSpeechInterruptedSchema.openapi({
+            title: 'CallHookCustomerSpeechInterrupted',
+          }),
+          CallHookCustomerSpeechTimeoutSchema.openapi({ title: 'CallHookCustomerSpeechTimeout' }),
+          SessionCreatedHookSchema.openapi({ title: 'SessionCreatedHook' }),
+        ]),
+      )
+      .exactOptional()
+      .openapi({
+        description: 'This is a set of actions that will be performed on certain events.',
+      }),
+    latestVersion: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the latest version label (e.g. `v3`) of the assistant in the\nversion history. `null` while the org is not yet\nonboarded to versioning, or for assistants that have not yet been\npublished under it.',
+      }),
+    modelDeprecations: z
+      .array(ModelDeprecationNoticeSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi\'s model deprecation registry, judged on the day of the response. Each entry names the slot (for example `model` or `model.fallbackModels[1]`), provider, stored model, and deprecation and retirement dates as `YYYY-MM-DD` in UTC. `replacementStatus` is `available` with a `replacementModel` when a replacement can be recommended, or `manual-action-required` with no replacement model when eligibility is unknown or no eligible replacement exists. `manual-action-required` can be transient when compliance context is unavailable; re-fetch before acting. HIPAA-required configurations, sparse drafts, and squads with unresolved assistant references currently require manual action. HIPAA requirements include the organization and assistant settings, including HIPAA with data retention. Recommendations reflect the response-time decision; they do not confirm a swap or authorize future execution. Examples: an available recommendation includes `{"replacementStatus":"available","replacementModel":"gpt-5"}`; a blocked recommendation includes `{"replacementStatus":"manual-action-required"}`. Ignored if sent back in a create or update request.',
+      }),
+    fallbackWarnings: z
+      .array(AssistantFallbackWarningSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          "Read-only. Fallback voices and transcribers that saved but may not work when the primary fails: an empty fallback list, a fallback on the same provider as the primary, a fallback that does not support the primary's language, or a fallback voice that failed its provider check. Present only on create, update and replace responses, and only when there is a warning. Ignored if sent back in a create or update request.",
+      }),
+    name: z
+      .string()
+      .max(40)
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the name of the assistant.\n\nThis is required when you want to transfer between assistants in a call.',
+      }),
+    voicemailMessage: z
+      .string()
+      .max(1000)
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the message that the assistant will say if the call is forwarded to voicemail.\n\nIf unspecified, it will hang up.',
+      }),
+    endCallMessage: z
+      .string()
+      .max(1000)
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the message that the assistant will say if it ends the call.\n\nIf unspecified, it will hang up without saying anything.',
+      }),
+    endCallPhrases: z
+      .array(z.string().min(2).max(140))
+      .exactOptional()
+      .openapi({
+        description:
+          'This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.',
+      }),
+    compliancePlan: CompliancePlanSchema.exactOptional(),
+    metadata: z
+      .looseObject({})
+      .exactOptional()
+      .openapi({ description: 'This is for metadata you want to store on the assistant.' }),
+    backgroundSpeechDenoisingPlan: BackgroundSpeechDenoisingPlanSchema.exactOptional().openapi({
+      description:
+        'This enables filtering of noise and background speech while the user is talking.\n\nFeatures:\n- Smart denoising using Krisp\n- Fourier denoising\n\nSmart denoising can be combined with or used independently of Fourier denoising.\n\nOrder of precedence:\n- Smart denoising\n- Fourier denoising',
+    }),
+    analysisPlan: AnalysisPlanSchema.exactOptional().openapi({
+      description: "This is the plan for analysis of assistant's calls. Stored in `call.analysis`.",
+      deprecated: true,
+    }),
+    artifactPlan: ArtifactPlanSchema.exactOptional().openapi({
+      description:
+        "This is the plan for artifacts generated during assistant's calls. Stored in `call.artifact`.",
+    }),
+    startSpeakingPlan: StartSpeakingPlanSchema.exactOptional().openapi({
+      description:
+        "This is the plan for when the assistant should start talking.\n\nYou should configure this if you're running into these issues:\n- The assistant is too slow to start talking after the customer is done speaking.\n- The assistant is too fast to start talking after the customer is done speaking.\n- The assistant is so fast that it's actually interrupting the customer.",
+    }),
+    stopSpeakingPlan: StopSpeakingPlanSchema.exactOptional().openapi({
+      description:
+        "This is the plan for when assistant should stop talking on customer interruption.\n\nYou should configure this if you're running into these issues:\n- The assistant is too slow to recognize customer's interruption.\n- The assistant is too fast to recognize customer's interruption.\n- The assistant is getting interrupted by phrases that are just acknowledgments.\n- The assistant is getting interrupted by background noises.\n- The assistant is not properly stopping -- it starts talking right after getting interrupted.",
+    }),
+    monitorPlan: MonitorPlanSchema.exactOptional().openapi({
+      description:
+        "This is the plan for real-time monitoring of the assistant's calls.\n\nUsage:\n- To enable live listening of the assistant's calls, set `monitorPlan.listenEnabled` to `true`.\n- To enable live control of the assistant's calls, set `monitorPlan.controlEnabled` to `true`.\n- To attach monitors to the assistant, set `monitorPlan.monitorIds` to the set of monitor ids.",
+    }),
+    credentialIds: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'These are the credentials that will be used for the assistant calls. By default, all the credentials are available for use in the call but you can provide a subset using this.',
+      }),
+    server: ServerSchema.exactOptional().openapi({
+      description:
+        'This is where Vapi will send webhooks. You can find all webhooks available along with their shape in ServerMessage schema.\n\nThe order of precedence is:\n\n1. assistant.server.url\n2. phoneNumber.serverUrl\n3. org.serverUrl',
+    }),
+    keypadInputPlan: KeypadInputPlanSchema.exactOptional(),
+    id: z.string().openapi({ description: 'This is the unique identifier for the assistant.' }),
+    orgId: z
+      .string()
+      .openapi({
+        description: 'This is the unique identifier for the org that this assistant belongs to.',
+      }),
+    createdAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'This is the ISO 8601 date-time string of when the assistant was created.',
+      }),
+    updatedAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'This is the ISO 8601 date-time string of when the assistant was last updated.',
+      }),
+  })
+  .openapi({ required: ['id', 'orgId', 'createdAt', 'updatedAt'] })
+  .openapi('AssistantSaveResponse')
+
 const ValidateBackgroundSoundUrlDTOSchema = z
   .object({
     url: z
@@ -50153,6 +53449,7 @@ const CreateAssistantDraftDTOSchema: z.ZodType<CreateAssistantDraftDTOType> = z
         OpenAIModelSchema.openapi({ title: 'OpenAI' }),
         OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
         PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+        PhonicModelSchema.openapi({ title: 'Phonic' }),
         TogetherAIModelSchema.openapi({ title: 'Together' }),
         XaiModelSchema.openapi({ title: 'XAI' }),
         VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -50238,6 +53535,7 @@ const CreateAssistantDraftDTOSchema: z.ZodType<CreateAssistantDraftDTOType> = z
         z.literal('voice-input'),
         z.literal('workflow.node.started'),
         z.literal('assistant.started'),
+        z.literal('guardrail-event'),
       ])
       .exactOptional()
       .openapi({
@@ -50347,39 +53645,42 @@ const CreateAssistantDraftDTOSchema: z.ZodType<CreateAssistantDraftDTOType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -50410,6 +53711,7 @@ const CreateAssistantDraftDTOSchema: z.ZodType<CreateAssistantDraftDTOType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -50483,6 +53785,7 @@ const CreateAssistantDraftDTOSchema: z.ZodType<CreateAssistantDraftDTOType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -50681,6 +53984,7 @@ const UpdateAssistantDraftDTOSchema: z.ZodType<UpdateAssistantDraftDTOType> = z
         OpenAIModelSchema.openapi({ title: 'OpenAI' }),
         OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
         PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+        PhonicModelSchema.openapi({ title: 'Phonic' }),
         TogetherAIModelSchema.openapi({ title: 'Together' }),
         XaiModelSchema.openapi({ title: 'XAI' }),
         VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -50766,6 +54070,7 @@ const UpdateAssistantDraftDTOSchema: z.ZodType<UpdateAssistantDraftDTOType> = z
         z.literal('voice-input'),
         z.literal('workflow.node.started'),
         z.literal('assistant.started'),
+        z.literal('guardrail-event'),
       ])
       .exactOptional()
       .openapi({
@@ -50875,39 +54180,42 @@ const UpdateAssistantDraftDTOSchema: z.ZodType<UpdateAssistantDraftDTOType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -50938,6 +54246,7 @@ const UpdateAssistantDraftDTOSchema: z.ZodType<UpdateAssistantDraftDTOType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -51011,6 +54320,7 @@ const UpdateAssistantDraftDTOSchema: z.ZodType<UpdateAssistantDraftDTOType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -51197,6 +54507,7 @@ const UpdateAssistantDTOSchema: z.ZodType<UpdateAssistantDTOType> = z
         OpenAIModelSchema.openapi({ title: 'OpenAI' }),
         OpenRouterModelSchema.openapi({ title: 'OpenRouter' }),
         PerplexityAIModelSchema.openapi({ title: 'PerplexityAI' }),
+        PhonicModelSchema.openapi({ title: 'Phonic' }),
         TogetherAIModelSchema.openapi({ title: 'Together' }),
         XaiModelSchema.openapi({ title: 'XAI' }),
         VapiModelSchema.openapi({ title: 'Vapi' }),
@@ -51282,6 +54593,7 @@ const UpdateAssistantDTOSchema: z.ZodType<UpdateAssistantDTOType> = z
         z.literal('voice-input'),
         z.literal('workflow.node.started'),
         z.literal('assistant.started'),
+        z.literal('guardrail-event'),
       ])
       .exactOptional()
       .openapi({
@@ -51391,39 +54703,42 @@ const UpdateAssistantDTOSchema: z.ZodType<UpdateAssistantDTOType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -51454,6 +54769,7 @@ const UpdateAssistantDTOSchema: z.ZodType<UpdateAssistantDTOType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -51527,6 +54843,7 @@ const UpdateAssistantDTOSchema: z.ZodType<UpdateAssistantDTOType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -51896,39 +55213,42 @@ const WorkflowSchema: z.ZodType<WorkflowType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -51989,6 +55309,7 @@ const WorkflowSchema: z.ZodType<WorkflowType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -52062,6 +55383,7 @@ const WorkflowSchema: z.ZodType<WorkflowType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -52271,39 +55593,42 @@ const UpdateWorkflowDTOSchema: z.ZodType<UpdateWorkflowDTOType> = z
       }),
     observabilityPlan: (() => {
       const Schema = LangfuseObservabilityPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((
-                await LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParseAsync(
-                  val,
-                )
-              ).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (LangfuseObservabilityPlanSchema.openapi({ title: 'Langfuse' }).safeParse(val)
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((
+                  await LangfuseObservabilityPlanSchema.openapi({
+                    title: 'Langfuse',
+                  }).safeParseAsync(val)
+                ).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -52364,6 +55689,7 @@ const UpdateWorkflowDTOSchema: z.ZodType<UpdateWorkflowDTOType> = z
             CreateGcpCredentialDTOSchema.openapi({ title: 'GcpCredential' }),
             CreateGladiaCredentialDTOSchema.openapi({ title: 'GladiaCredential' }),
             CreateGoHighLevelCredentialDTOSchema.openapi({ title: 'GhlCredential' }),
+            CreateGoogleVertexCredentialDTOSchema.openapi({ title: 'GoogleVertexCredential' }),
             CreateGoogleCredentialDTOSchema.openapi({ title: 'GoogleCredential' }),
             CreateGroqCredentialDTOSchema.openapi({ title: 'GroqCredential' }),
             CreateHumeCredentialDTOSchema.openapi({ title: 'HumeCredential' }),
@@ -52437,6 +55763,7 @@ const UpdateWorkflowDTOSchema: z.ZodType<UpdateWorkflowDTOType> = z
                 gcp: '#/components/schemas/CreateGcpCredentialDTO',
                 gladia: '#/components/schemas/CreateGladiaCredentialDTO',
                 gohighlevel: '#/components/schemas/CreateGoHighLevelCredentialDTO',
+                'google-vertex': '#/components/schemas/CreateGoogleVertexCredentialDTO',
                 google: '#/components/schemas/CreateGoogleCredentialDTO',
                 groq: '#/components/schemas/CreateGroqCredentialDTO',
                 'inflection-ai': '#/components/schemas/CreateInflectionAICredentialDTO',
@@ -59409,6 +62736,380 @@ const UpdateToolVersionMetadataDTOSchema = z
   .openapi({ required: [] })
   .openapi('UpdateToolVersionMetadataDTO')
 
+const CreateSkillDTOSchema = z
+  .object({
+    name: z
+      .string()
+      .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+      .min(1)
+      .max(64)
+      .openapi({
+        description:
+          'This is the name of the skill. The assistant sees it in the `load_skill`\ntool, so it must be lowercase letters, digits and single hyphens\n(kebab-case), at most 64 characters.',
+        example: 'refund-policy',
+      }),
+    description: z
+      .string()
+      .min(1)
+      .max(1024)
+      .openapi({
+        description:
+          'This is the description of the skill. The assistant reads it to decide\nwhen to load the skill, so say what it covers and when to use it.',
+      }),
+    content: z
+      .string()
+      .min(1)
+      .max(20000)
+      .openapi({
+        description:
+          'Markdown instructions loaded into the conversation when the assistant\ncalls the `load_skill` tool. Supports call variables such as\n`{{customer.number}}`, filled in when the skill loads.',
+      }),
+    toolNames: z
+      .array(z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/))
+      .max(32)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "These are the function names of the assistant tools this skill owns.\nUntil the assistant loads this skill in a conversation, a call to one of\nthem is refused with a note to load the skill first, so the procedure's\nsteps are in front of the model before it acts. A tool that several\nskills list is allowed once any of them is loaded. Leave it empty for a\nskill that only gives instructions.",
+        example: ['make_payment'],
+      }),
+    metadata: z
+      .looseObject({})
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is optional metadata stored with the skill, such as the remaining\nfrontmatter fields of an imported SKILL.md. Vapi stores it as given and\ndoes not read it.',
+      }),
+  })
+  .openapi({ required: ['name', 'description', 'content'] })
+  .openapi('CreateSkillDTO')
+
+const SkillSchema = z
+  .object({
+    latestVersion: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the label of the newest published version, e.g. "v3". Null until\nthe first version is published.',
+      }),
+    name: z
+      .string()
+      .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+      .min(1)
+      .max(64)
+      .openapi({
+        description:
+          'This is the name of the skill. The assistant sees it in the `load_skill`\ntool, so it must be lowercase letters, digits and single hyphens\n(kebab-case), at most 64 characters.',
+        example: 'refund-policy',
+      }),
+    description: z
+      .string()
+      .min(1)
+      .max(1024)
+      .openapi({
+        description:
+          'This is the description of the skill. The assistant reads it to decide\nwhen to load the skill, so say what it covers and when to use it.',
+      }),
+    content: z
+      .string()
+      .min(1)
+      .max(20000)
+      .openapi({
+        description:
+          'Markdown instructions loaded into the conversation when the assistant\ncalls the `load_skill` tool. Supports call variables such as\n`{{customer.number}}`, filled in when the skill loads.',
+      }),
+    toolNames: z
+      .array(z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/))
+      .max(32)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "These are the function names of the assistant tools this skill owns.\nUntil the assistant loads this skill in a conversation, a call to one of\nthem is refused with a note to load the skill first, so the procedure's\nsteps are in front of the model before it acts. A tool that several\nskills list is allowed once any of them is loaded. Leave it empty for a\nskill that only gives instructions.",
+        example: ['make_payment'],
+      }),
+    metadata: z
+      .looseObject({})
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is optional metadata stored with the skill, such as the remaining\nfrontmatter fields of an imported SKILL.md. Vapi stores it as given and\ndoes not read it.',
+      }),
+    id: z.string().openapi({ description: 'This is the unique identifier for the skill.' }),
+    orgId: z
+      .string()
+      .openapi({
+        description: 'This is the unique identifier for the org that this skill belongs to.',
+      }),
+    createdAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'This is the ISO 8601 date-time string of when the skill was created.',
+      }),
+    updatedAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'This is the ISO 8601 date-time string of when the skill was last updated.',
+      }),
+  })
+  .openapi({
+    required: ['name', 'description', 'content', 'id', 'orgId', 'createdAt', 'updatedAt'],
+  })
+  .openapi('Skill')
+
+const SkillPaginatedResponseSchema = z
+  .object({ results: z.array(SkillSchema), metadata: PaginationMetaSchema })
+  .openapi({ required: ['results', 'metadata'] })
+  .openapi('SkillPaginatedResponse')
+
+const SkillUsageAssistantDTOSchema = z
+  .object({
+    assistantId: z
+      .uuid()
+      .openapi({
+        description: 'This is the unique identifier of the assistant that uses the skill.',
+      }),
+    assistantName: z
+      .string()
+      .nullable()
+      .openapi({ description: 'This is the name of the assistant, or null when it has none.' }),
+    assistantVersion: z
+      .string()
+      .nullable()
+      .openapi({
+        description:
+          'This is the saved assistant version that uses the skill, e.g. "v4". Null\nfor the assistant\'s live configuration when it follows the skill through\n`model.skillIds`.',
+        example: 'v4',
+      }),
+    isCurrentVersion: z
+      .boolean()
+      .openapi({
+        description:
+          "This is true for the assistant's live configuration or current version,\nand false for an older saved version that a squad or the traffic\nallocation in effect still routes calls to.",
+        example: true,
+      }),
+    skillVersion: z
+      .string()
+      .openapi({
+        description:
+          'This is the skill version the assistant version uses: the pinned label,\ne.g. "v2", or "latest" when it follows the skill through `model.skillIds`.',
+        example: 'v2',
+      }),
+  })
+  .openapi({
+    required: [
+      'assistantId',
+      'assistantName',
+      'assistantVersion',
+      'isCurrentVersion',
+      'skillVersion',
+    ],
+  })
+  .openapi('SkillUsageAssistantDTO')
+
+const SkillUsageResponseDTOSchema = z
+  .object({
+    results: z
+      .array(SkillUsageAssistantDTOSchema)
+      .openapi({
+        description:
+          'These are the assistants that use the skill: followers of the latest\nversion first, then each saved assistant version that uses it and still\nserves calls (its current version, or an older one a squad or the\ntraffic allocation in effect routes to).',
+      }),
+  })
+  .openapi({ required: ['results'] })
+  .openapi('SkillUsageResponseDTO')
+
+const UpdateSkillDTOSchema = z
+  .object({
+    name: z
+      .string()
+      .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+      .min(1)
+      .max(64)
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the name of the skill. The assistant sees it in the `load_skill`\ntool, so it must be lowercase letters, digits and single hyphens\n(kebab-case), at most 64 characters.',
+        example: 'refund-policy',
+      }),
+    description: z
+      .string()
+      .min(1)
+      .max(1024)
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the description of the skill. The assistant reads it to decide\nwhen to load the skill, so say what it covers and when to use it.',
+      }),
+    content: z
+      .string()
+      .min(1)
+      .max(20000)
+      .exactOptional()
+      .openapi({
+        description:
+          'Markdown instructions loaded into the conversation when the assistant\ncalls the `load_skill` tool. Supports call variables such as\n`{{customer.number}}`, filled in when the skill loads.',
+      }),
+    toolNames: z
+      .array(z.string().regex(/^[a-zA-Z0-9_-]{1,64}$/))
+      .max(32)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "These are the function names of the assistant tools this skill owns.\nUntil the assistant loads this skill in a conversation, a call to one of\nthem is refused with a note to load the skill first, so the procedure's\nsteps are in front of the model before it acts. A tool that several\nskills list is allowed once any of them is loaded. Leave it empty for a\nskill that only gives instructions.",
+        example: ['make_payment'],
+      }),
+    metadata: z
+      .looseObject({})
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is optional metadata stored with the skill, such as the remaining\nfrontmatter fields of an imported SKILL.md. Vapi stores it as given and\ndoes not read it.',
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('UpdateSkillDTO')
+
+const SkillVersionSchema = z
+  .object({
+    versionName: z
+      .string()
+      .max(80)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Optional human-readable label for this version. Pass `null` to clear.',
+      }),
+    versionDescription: z
+      .string()
+      .max(500)
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Optional description for this version. Pass `null` to clear.' }),
+    name: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'This is the skill name at the time of this version.' }),
+    description: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'This is the skill description at the time of this version.' }),
+    content: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Markdown instructions loaded into the conversation when the assistant\ncalls the `load_skill` tool. Supports call variables such as\n`{{customer.number}}`, filled in when the skill loads.',
+      }),
+    metadata: z
+      .looseObject({})
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'This is the skill metadata at the time of this version.' }),
+    toolNames: z
+      .array(z.string())
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'These are the function names of the tools the skill owned at the time of\nthis version.',
+      }),
+    id: z.string().openapi({ description: 'This is the unique identifier for the version row.' }),
+    orgId: z
+      .string()
+      .openapi({
+        description: 'This is the unique identifier for the org that owns this version.',
+      }),
+    skillId: z
+      .string()
+      .openapi({
+        description:
+          'This is the unique identifier for the skill this version was snapshotted from.',
+      }),
+    version: z
+      .string()
+      .openapi({
+        description:
+          'This is the public monotonic version label, e.g. "v1".\nSystem-owned and incremented per skill; never user-supplied.',
+      }),
+    configHash: z
+      .string()
+      .openapi({
+        description: 'This is the SHA-256 hex of the snapshotted content used for no-op detection.',
+      }),
+    parentVersion: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'This is the prior version label (vN-1). Null on v1 or for branch roots.',
+      }),
+    createdBy: z
+      .string()
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'This is the actor that wrote this version. Email when created via JWT, null when created via API.',
+      }),
+    deletedAt: z.iso
+      .datetime({ offset: true })
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'This is the soft-delete timestamp. Null when active.' }),
+    createdAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'This is the ISO 8601 date-time string of when the version was created.',
+      }),
+  })
+  .openapi({ required: ['id', 'orgId', 'skillId', 'version', 'configHash', 'createdAt'] })
+  .openapi('SkillVersion')
+
+const SkillVersionPaginatedMetadataSchema = z
+  .object({
+    nextCursor: z.string().nullable().exactOptional(),
+    hasNextPage: z.boolean(),
+    limit: z.number(),
+  })
+  .openapi({ required: ['hasNextPage', 'limit'] })
+  .openapi('SkillVersionPaginatedMetadata')
+
+const SkillVersionPaginatedResponseSchema = z
+  .object({ results: z.array(SkillVersionSchema), metadata: SkillVersionPaginatedMetadataSchema })
+  .openapi({ required: ['results', 'metadata'] })
+  .openapi('SkillVersionPaginatedResponse')
+
+const UpdateSkillVersionMetadataDTOSchema = z
+  .object({
+    versionName: z
+      .string()
+      .max(80)
+      .nullable()
+      .exactOptional()
+      .openapi({
+        description: 'Optional human-readable label for this version. Pass `null` to clear.',
+      }),
+    versionDescription: z
+      .string()
+      .max(500)
+      .nullable()
+      .exactOptional()
+      .openapi({ description: 'Optional description for this version. Pass `null` to clear.' }),
+  })
+  .openapi({ required: [] })
+  .openapi('UpdateSkillVersionMetadataDTO')
+
 const CreateFileDTOSchema = z
   .object({
     file: z
@@ -60438,7 +64139,7 @@ const ScenarioSchema: z.ZodType<ScenarioType> = z
       .max(10000)
       .openapi({
         description:
-          'This is the script/instructions for the tester to follow during the simulation.',
+          'This is the script/instructions for the tester to follow during the simulation. Optional when `transcriptReplay` is set, which has no tester.',
         example:
           'You are calling to enroll in the Twin Health program. Confirm your identity when asked.',
       }),
@@ -60446,7 +64147,7 @@ const ScenarioSchema: z.ZodType<ScenarioType> = z
       .array(EvaluationPlanItemSchema)
       .openapi({
         description:
-          'This is the structured output-based evaluation plan for the simulation.\nEach item defines a structured output to extract and evaluate against an expected value.',
+          'This is the evaluation plan for the simulation. At least one is required. With `transcriptReplay`, only `metric` evaluations are allowed, and none are required.',
       }),
     hooks: z
       .array(
@@ -60472,6 +64173,12 @@ const ScenarioSchema: z.ZodType<ScenarioType> = z
       .openapi({
         description:
           "Latency ceilings for voice simulations. Each expectation aggregates the\ntarget call's per-turn latencies and fails the simulation (when required)\nif the aggregated value exceeds its threshold. Skipped for chat simulations\nand GPT Live targets; on any other voice simulation, a metric that no turn\nmeasured fails.",
+      }),
+    transcriptReplay: TranscriptReplaySchema.nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          "This turns the scenario into a transcription test: a recording is streamed\ninto the target's call in place of a simulated caller, and the target's\ntranscript is scored against an answer key.",
       }),
     path: z
       .string()
@@ -60509,7 +64216,7 @@ const UpdateScenarioDTOSchema: z.ZodType<UpdateScenarioDTOType> = z
       .exactOptional()
       .openapi({
         description:
-          'This is the structured output-based evaluation plan for the simulation.\nEach item defines a structured output to extract and evaluate against an expected value.',
+          'This is the evaluation plan for the simulation.\nEach item defines a structured output to extract, or with `transcriptReplay` a built-in metric, and evaluates it\nagainst an expected value.',
       }),
     hooks: z
       .array(
@@ -60533,6 +64240,12 @@ const UpdateScenarioDTOSchema: z.ZodType<UpdateScenarioDTOType> = z
       .openapi({
         description:
           'Latency ceilings for voice simulations. Omit to leave unchanged; send an\nempty array to remove all latency expectations.',
+      }),
+    transcriptReplay: TranscriptReplaySchema.nullable()
+      .exactOptional()
+      .openapi({
+        description:
+          'Transcript replay settings. Omit to leave unchanged; send null to turn the\nscenario back into a normal simulation, which then needs instructions and\nat least one evaluation. Turning a scenario into a replay needs\n`evaluations: []` in the same request.',
       }),
     path: z
       .string()
@@ -61427,6 +65140,12 @@ const SimulationConcurrencyResponseSchema = z
       .openapi({
         description: 'Number of voice simulations that can start now (available call slots / 2)',
       }),
+    chatConcurrencyLimit: z
+      .number()
+      .openapi({
+        description:
+          'Max chat simulations that can run at once. A count of simulations, not call slots: chat simulations use none.',
+      }),
     createdAt: z.iso.datetime({ offset: true }).nullable(),
     updatedAt: z.iso.datetime({ offset: true }).nullable(),
     isDefault: z
@@ -61439,6 +65158,7 @@ const SimulationConcurrencyResponseSchema = z
       'concurrencyLimit',
       'activeSimulations',
       'availableToStart',
+      'chatConcurrencyLimit',
       'createdAt',
       'updatedAt',
       'isDefault',
@@ -61811,6 +65531,9 @@ const JSONQueryOnCallTableWithNumberTypeColumnSchema = z
       }),
     column: z
       .enum([
+        'averageGptLiveHandoffLatency',
+        'averageGptLiveReasonerStepLatency',
+        'averageGptLiveToolLatency',
         'cost',
         'duration',
         'averageModelLatency',
@@ -62023,6 +65746,7 @@ const JSONQueryOnEventsTableSchema = z
         'assistant.tool.delayedMessageSent',
         'assistant.tool.timeout',
         'assistant.tool.asyncCallbackReceived',
+        'assistant.skill.loaded',
         'assistant.transcriber.requestStarted',
         'assistant.transcriber.requestSucceeded',
         'assistant.transcriber.requestFailed',
@@ -63644,36 +67368,38 @@ const CreateEvalRunDTOSchema: z.ZodType<CreateEvalRunDTOType> = z
   .object({
     eval: (() => {
       const Schema = CreateEvalDTOSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if (
-              (CreateEvalDTOSchema.openapi({ title: 'CreateEvalDTO' }).safeParse(val).success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (
-              ((await CreateEvalDTOSchema.openapi({ title: 'CreateEvalDTO' }).safeParseAsync(val))
-                .success
-                ? 1
-                : 0) !== 1
-            ) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if (
+                (CreateEvalDTOSchema.openapi({ title: 'CreateEvalDTO' }).safeParse(val).success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((await CreateEvalDTOSchema.openapi({ title: 'CreateEvalDTO' }).safeParseAsync(val))
+                  .success
+                  ? 1
+                  : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({ description: 'This is the transient eval that will be run' }),
@@ -64504,10 +68230,23 @@ const UserWithRoleSchema = z
 const InviteUserDTOSchema = z
   .object({
     emails: z.array(z.string()).max(100),
-    role: z.xor([
-      z.enum(['admin', 'editor', 'viewer', 'hipaa-special']),
-      z.string().regex(/^org-[a-z0-9-]+$/),
-    ]),
+    role: (() => {
+      const Schema = z.xor([
+        z.enum(['admin', 'editor', 'viewer', 'hipaa-special']),
+        z.string().regex(/^org-[a-z0-9-]+$/),
+      ])
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('ORG_ROLE_OR_CUSTOM_ROLE_PATTERN').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({ pattern: 'ORG_ROLE_OR_CUSTOM_ROLE_PATTERN' }),
     redirectTo: z.string().exactOptional(),
   })
   .openapi({ required: ['emails', 'role'] })
@@ -64531,10 +68270,23 @@ const RevokeInvitationResponseDTOSchema = z
 const UpdateUserRoleDTOSchema = z
   .object({
     userId: z.string(),
-    role: z.xor([
-      z.enum(['admin', 'editor', 'viewer', 'hipaa-special']),
-      z.string().regex(/^org-[a-z0-9-]+$/),
-    ]),
+    role: (() => {
+      const Schema = z.xor([
+        z.enum(['admin', 'editor', 'viewer', 'hipaa-special']),
+        z.string().regex(/^org-[a-z0-9-]+$/),
+      ])
+      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
+        ;((ctx) => {
+          const val = ctx.value
+          if (typeof val === 'string') {
+            if (!new RegExp('ORG_ROLE_OR_CUSTOM_ROLE_PATTERN').test(val)) {
+              ctx.issues.push({ ...{ code: 'custom' }, input: val })
+            }
+          }
+        })(ctx)
+        return val
+      }, Schema)
+    })().openapi({ pattern: 'ORG_ROLE_OR_CUSTOM_ROLE_PATTERN' }),
   })
   .openapi({ required: ['userId', 'role'] })
   .openapi('UpdateUserRoleDTO')
@@ -64980,9 +68732,13 @@ const AzureOpenAICredentialSchema = z
     ]),
     models: z
       .union([
+        z.literal('gpt-6-sol'),
+        z.literal('gpt-6-luna'),
+        z.literal('gpt-6-luna-2026-09-22'),
         z.literal('gpt-5.6-luna-2026-07-09'),
         z.literal('gpt-5.6-terra-2026-07-09'),
         z.literal('gpt-5.6-sol-2026-07-09'),
+        z.literal('gpt-5.5'),
         z.literal('gpt-5.4'),
         z.literal('gpt-5.4-mini'),
         z.literal('gpt-5.4-nano'),
@@ -65039,6 +68795,13 @@ const AzureOpenAICredentialSchema = z
       .max(40)
       .exactOptional()
       .openapi({ description: 'This is the name of credential. This is just for your reference.' }),
+    deployments: z
+      .array(AzureOpenAIDeploymentSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'These are the names of your Azure deployments, one entry for every model in `models`. Omit the field when every deployment is named after its model; once it has any entry, a model with no entry is rejected, so a deployment named after its model takes `{ "model": "<model>", "name": "<model>" }`. Requests use the first of the org\'s keys that matches the region (on a live call, also the model), so an org holding two keys for the same region and model should pin `credentialIds` on its assistants.',
+      }),
     openAIEndpoint: z.string().max(10000),
   })
   .openapi({
@@ -65559,6 +69322,47 @@ const GoogleCredentialSchema = z
   })
   .openapi({ required: ['provider', 'apiKey', 'id', 'orgId', 'createdAt', 'updatedAt'] })
   .openapi('GoogleCredential')
+
+const GoogleVertexCredentialSchema = z
+  .object({
+    provider: z.literal('google-vertex'),
+    apiKey: z
+      .string()
+      .openapi({
+        description:
+          'Principal-bound Vertex authorization API key. This is not returned in the API.',
+      }),
+    projectId: z
+      .string()
+      .openapi({ description: 'Target Google Cloud project ID for regional Vertex inference.' }),
+    id: z.string().openapi({ description: 'This is the unique identifier for the credential.' }),
+    orgId: z
+      .string()
+      .openapi({
+        description: 'This is the unique identifier for the org that this credential belongs to.',
+      }),
+    createdAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description: 'This is the ISO 8601 date-time string of when the credential was created.',
+      }),
+    updatedAt: z.iso
+      .datetime({ offset: true })
+      .openapi({
+        description:
+          'This is the ISO 8601 date-time string of when the assistant was last updated.',
+      }),
+    name: z
+      .string()
+      .min(1)
+      .max(40)
+      .exactOptional()
+      .openapi({ description: 'This is the name of credential. This is just for your reference.' }),
+  })
+  .openapi({
+    required: ['provider', 'apiKey', 'projectId', 'id', 'orgId', 'createdAt', 'updatedAt'],
+  })
+  .openapi('GoogleVertexCredential')
 
 const GroqCredentialSchema = z
   .object({
@@ -66627,27 +70431,31 @@ const CustomCredentialSchema = z
       }),
     encryptionPlan: (() => {
       const Schema = PublicKeyEncryptionPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if ((PublicKeyEncryptionPlanSchema.safeParse(val).success ? 1 : 0) !== 1) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (((await PublicKeyEncryptionPlanSchema.safeParseAsync(val)).success ? 1 : 0) !== 1) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if ((PublicKeyEncryptionPlanSchema.safeParse(val).success ? 1 : 0) !== 1) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((await PublicKeyEncryptionPlanSchema.safeParseAsync(val)).success ? 1 : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -67184,9 +70992,13 @@ const UpdateAzureOpenAICredentialDTOSchema = z
       .exactOptional(),
     models: z
       .union([
+        z.literal('gpt-6-sol'),
+        z.literal('gpt-6-luna'),
+        z.literal('gpt-6-luna-2026-09-22'),
         z.literal('gpt-5.6-luna-2026-07-09'),
         z.literal('gpt-5.6-terra-2026-07-09'),
         z.literal('gpt-5.6-sol-2026-07-09'),
+        z.literal('gpt-5.5'),
         z.literal('gpt-5.4'),
         z.literal('gpt-5.4-mini'),
         z.literal('gpt-5.4-nano'),
@@ -67231,6 +71043,13 @@ const UpdateAzureOpenAICredentialDTOSchema = z
       .max(40)
       .exactOptional()
       .openapi({ description: 'This is the name of credential. This is just for your reference.' }),
+    deployments: z
+      .array(AzureOpenAIDeploymentSchema)
+      .exactOptional()
+      .openapi({
+        description:
+          'These are the names of your Azure deployments, one entry for every model in `models`. Omit the field when every deployment is named after its model; once it has any entry, a model with no entry is rejected, so a deployment named after its model takes `{ "model": "<model>", "name": "<model>" }`. Requests use the first of the org\'s keys that matches the region (on a live call, also the model), so an org holding two keys for the same region and model should pin `credentialIds` on its assistants.',
+      }),
     openAIEndpoint: z.string().max(10000).exactOptional(),
   })
   .openapi({ required: [] })
@@ -67533,6 +71352,30 @@ const UpdateGoogleCredentialDTOSchema = z
   })
   .openapi({ required: [] })
   .openapi('UpdateGoogleCredentialDTO')
+
+const UpdateGoogleVertexCredentialDTOSchema = z
+  .object({
+    provider: z.literal('google-vertex').exactOptional(),
+    apiKey: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Principal-bound Vertex authorization API key. This is not returned in the API.',
+      }),
+    projectId: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Target Google Cloud project ID for regional Vertex inference.' }),
+    name: z
+      .string()
+      .min(1)
+      .max(40)
+      .exactOptional()
+      .openapi({ description: 'This is the name of credential. This is just for your reference.' }),
+  })
+  .openapi({ required: [] })
+  .openapi('UpdateGoogleVertexCredentialDTO')
 
 const UpdateGroqCredentialDTOSchema = z
   .object({
@@ -68035,27 +71878,31 @@ const UpdateCustomCredentialDTOSchema = z
       }),
     encryptionPlan: (() => {
       const Schema = PublicKeyEncryptionPlanSchema
-      return z.preprocess((val: z.input<typeof Schema>, ctx) => {
-        const reported = ctx.issues.length
-        try {
-          ;((ctx) => {
-            const val = ctx.value
-            if ((PublicKeyEncryptionPlanSchema.safeParse(val).success ? 1 : 0) !== 1) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx)
-        } catch (error) {
-          if (!(error instanceof z.core.$ZodAsyncError)) throw error
-          ctx.issues.length = reported
-          return (async (ctx) => {
-            const val = ctx.value
-            if (((await PublicKeyEncryptionPlanSchema.safeParseAsync(val)).success ? 1 : 0) !== 1) {
-              ctx.issues.push({ code: 'custom', input: val })
-            }
-          })(ctx).then(() => val)
-        }
-        return val
-      }, Schema)
+      return z
+        .transform((val: z.input<typeof Schema>) => val)
+        .check((ctx: z.core.ParsePayload) => {
+          const reported = ctx.issues.length
+          try {
+            return ((ctx) => {
+              const val = ctx.value
+              if ((PublicKeyEncryptionPlanSchema.safeParse(val).success ? 1 : 0) !== 1) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          } catch (error) {
+            if (!(error instanceof z.core.$ZodAsyncError)) throw error
+            ctx.issues.length = reported
+            return (async (ctx) => {
+              const val = ctx.value
+              if (
+                ((await PublicKeyEncryptionPlanSchema.safeParseAsync(val)).success ? 1 : 0) !== 1
+              ) {
+                ctx.issues.push({ code: 'custom', input: val })
+              }
+            })(ctx)
+          }
+        })
+        .pipe(Schema)
     })()
       .exactOptional()
       .openapi({
@@ -69552,6 +73399,7 @@ const ClientMessageSchema: z.ZodType<ClientMessageType> = z
         ClientMessageSessionDeletedSchema.openapi({ title: 'SessionDeleted' }),
         ClientMessageCallDeletedSchema.openapi({ title: 'CallDeleted' }),
         ClientMessageCallDeleteFailedSchema.openapi({ title: 'CallDeleteFailed' }),
+        ClientMessageGuardrailEventSchema.openapi({ title: 'GuardrailEvent' }),
       ])
       .openapi({
         description:
@@ -69966,7 +73814,10 @@ export const postAssistantRoute = createRoute({
     body: { content: { 'application/json': { schema: CreateAssistantDTOSchema } }, required: true },
   },
   responses: {
-    201: { description: '', content: { 'application/json': { schema: AssistantSchema } } },
+    201: {
+      description: '',
+      content: { 'application/json': { schema: AssistantSaveResponseSchema } },
+    },
   },
   security: [{ bearer: [] }],
 })
@@ -70071,7 +73922,10 @@ export const patchAssistantIdRoute = createRoute({
     body: { content: { 'application/json': { schema: UpdateAssistantDTOSchema } }, required: true },
   },
   responses: {
-    200: { description: '', content: { 'application/json': { schema: AssistantSchema } } },
+    200: {
+      description: '',
+      content: { 'application/json': { schema: AssistantSaveResponseSchema } },
+    },
     409: {
       description:
         'Vapi for CX manages the assistant (see AssistantManagedConflictResponseDTO). Other 409s on this route carry a plain message instead.',

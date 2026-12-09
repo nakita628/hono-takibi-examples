@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -120,7 +112,6 @@ export function injectTailnetTailnetDevices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -128,7 +119,7 @@ export function injectTailnetTailnetDevices<
       ...getTailnetTailnetDevicesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteTailnetTailnetMutationKey() {
@@ -175,7 +166,6 @@ export function injectDeleteTailnetTailnet<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -187,7 +177,7 @@ export function injectDeleteTailnetTailnet<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchTailnetTailnetDeviceAttributesMutationKey() {
@@ -243,7 +233,6 @@ export function injectPatchTailnetTailnetDeviceAttributes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -256,7 +245,7 @@ export function injectPatchTailnetTailnetDeviceAttributes<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeviceDeviceIdQueryKey(
@@ -320,12 +309,11 @@ export function injectDeviceDeviceId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getDeviceDeviceIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteDeviceDeviceIdMutationKey() {
@@ -372,7 +360,6 @@ export function injectDeleteDeviceDeviceId<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -384,7 +371,7 @@ export function injectDeleteDeviceDeviceId<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdExpireMutationKey() {
@@ -435,7 +422,6 @@ export function injectPostDeviceDeviceIdExpire<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -447,7 +433,7 @@ export function injectPostDeviceDeviceIdExpire<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeviceDeviceIdRoutesQueryKey(
@@ -522,7 +508,6 @@ export function injectDeviceDeviceIdRoutes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -530,7 +515,7 @@ export function injectDeviceDeviceIdRoutes<
       ...getDeviceDeviceIdRoutesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdRoutesMutationKey() {
@@ -581,7 +566,6 @@ export function injectPostDeviceDeviceIdRoutes<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -593,7 +577,7 @@ export function injectPostDeviceDeviceIdRoutes<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdAuthorizedMutationKey() {
@@ -647,7 +631,6 @@ export function injectPostDeviceDeviceIdAuthorized<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -660,7 +643,7 @@ export function injectPostDeviceDeviceIdAuthorized<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdNameMutationKey() {
@@ -709,7 +692,6 @@ export function injectPostDeviceDeviceIdName<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -721,7 +703,7 @@ export function injectPostDeviceDeviceIdName<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdTagsMutationKey() {
@@ -770,7 +752,6 @@ export function injectPostDeviceDeviceIdTags<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -782,7 +763,7 @@ export function injectPostDeviceDeviceIdTags<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdKeyMutationKey() {
@@ -831,7 +812,6 @@ export function injectPostDeviceDeviceIdKey<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -843,7 +823,7 @@ export function injectPostDeviceDeviceIdKey<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdIpMutationKey() {
@@ -892,7 +872,6 @@ export function injectPostDeviceDeviceIdIp<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -904,7 +883,7 @@ export function injectPostDeviceDeviceIdIp<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeviceDeviceIdAttributesQueryKey(
@@ -979,7 +958,6 @@ export function injectDeviceDeviceIdAttributes<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -987,7 +965,7 @@ export function injectDeviceDeviceIdAttributes<
       ...getDeviceDeviceIdAttributesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdAttributesAttributeKeyMutationKey() {
@@ -1053,7 +1031,6 @@ export function injectPostDeviceDeviceIdAttributesAttributeKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1066,7 +1043,7 @@ export function injectPostDeviceDeviceIdAttributesAttributeKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteDeviceDeviceIdAttributesAttributeKeyMutationKey() {
@@ -1134,7 +1111,6 @@ export function injectDeleteDeviceDeviceIdAttributesAttributeKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1147,7 +1123,7 @@ export function injectDeleteDeviceDeviceIdAttributesAttributeKey<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeviceDeviceIdDeviceInvitesQueryKey(
@@ -1222,7 +1198,6 @@ export function injectDeviceDeviceIdDeviceInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1230,7 +1205,7 @@ export function injectDeviceDeviceIdDeviceInvites<
       ...getDeviceDeviceIdDeviceInvitesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceDeviceIdDeviceInvitesMutationKey() {
@@ -1284,7 +1259,6 @@ export function injectPostDeviceDeviceIdDeviceInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1297,7 +1271,7 @@ export function injectPostDeviceDeviceIdDeviceInvites<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetUserInvitesQueryKey(
@@ -1372,7 +1346,6 @@ export function injectTailnetTailnetUserInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1380,7 +1353,7 @@ export function injectTailnetTailnetUserInvites<
       ...getTailnetTailnetUserInvitesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetUserInvitesMutationKey() {
@@ -1434,7 +1407,6 @@ export function injectPostTailnetTailnetUserInvites<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1447,7 +1419,7 @@ export function injectPostTailnetTailnetUserInvites<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getUserInvitesUserInviteIdQueryKey(
@@ -1522,7 +1494,6 @@ export function injectUserInvitesUserInviteId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1530,7 +1501,7 @@ export function injectUserInvitesUserInviteId<
       ...getUserInvitesUserInviteIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteUserInvitesUserInviteIdMutationKey() {
@@ -1584,7 +1555,6 @@ export function injectDeleteUserInvitesUserInviteId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1597,7 +1567,7 @@ export function injectDeleteUserInvitesUserInviteId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostUserInvitesUserInviteIdResendMutationKey() {
@@ -1653,7 +1623,6 @@ export function injectPostUserInvitesUserInviteIdResend<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1666,7 +1635,7 @@ export function injectPostUserInvitesUserInviteIdResend<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeviceInvitesDeviceInviteIdQueryKey(
@@ -1741,7 +1710,6 @@ export function injectDeviceInvitesDeviceInviteId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1749,7 +1717,7 @@ export function injectDeviceInvitesDeviceInviteId<
       ...getDeviceInvitesDeviceInviteIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteDeviceInvitesDeviceInviteIdMutationKey() {
@@ -1803,7 +1771,6 @@ export function injectDeleteDeviceInvitesDeviceInviteId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1816,7 +1783,7 @@ export function injectDeleteDeviceInvitesDeviceInviteId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceInvitesDeviceInviteIdResendMutationKey() {
@@ -1876,7 +1843,6 @@ export function injectPostDeviceInvitesDeviceInviteIdResend<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1889,7 +1855,7 @@ export function injectPostDeviceInvitesDeviceInviteIdResend<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostDeviceInvitesDashAcceptMutationKey() {
@@ -1940,7 +1906,6 @@ export function injectPostDeviceInvitesDashAccept<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1952,7 +1917,7 @@ export function injectPostDeviceInvitesDashAccept<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetLoggingConfigurationQueryKey(
@@ -2033,7 +1998,6 @@ export function injectTailnetTailnetLoggingConfiguration<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2041,7 +2005,7 @@ export function injectTailnetTailnetLoggingConfiguration<
       ...getTailnetTailnetLoggingConfigurationQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetLoggingNetworkQueryKey(
@@ -2116,7 +2080,6 @@ export function injectTailnetTailnetLoggingNetwork<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2124,7 +2087,7 @@ export function injectTailnetTailnetLoggingNetwork<
       ...getTailnetTailnetLoggingNetworkQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetLoggingLogTypeStreamStatusQueryKey(
@@ -2221,7 +2184,6 @@ export function injectTailnetTailnetLoggingLogTypeStreamStatus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2232,7 +2194,7 @@ export function injectTailnetTailnetLoggingLogTypeStreamStatus<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetLoggingLogTypeStreamQueryKey(
@@ -2323,7 +2285,6 @@ export function injectTailnetTailnetLoggingLogTypeStream<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2331,7 +2292,7 @@ export function injectTailnetTailnetLoggingLogTypeStream<
       ...getTailnetTailnetLoggingLogTypeStreamQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutTailnetTailnetLoggingLogTypeStreamMutationKey() {
@@ -2397,7 +2358,6 @@ export function injectPutTailnetTailnetLoggingLogTypeStream<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2410,7 +2370,7 @@ export function injectPutTailnetTailnetLoggingLogTypeStream<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteTailnetTailnetLoggingLogTypeStreamMutationKey() {
@@ -2480,7 +2440,6 @@ export function injectDeleteTailnetTailnetLoggingLogTypeStream<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2493,7 +2452,7 @@ export function injectDeleteTailnetTailnetLoggingLogTypeStream<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetAwsExternalIdMutationKey() {
@@ -2547,7 +2506,6 @@ export function injectPostTailnetTailnetAwsExternalId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2560,7 +2518,7 @@ export function injectPostTailnetTailnetAwsExternalId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetAwsExternalIdIdValidateAwsTrustPolicyMutationKey() {
@@ -2637,7 +2595,6 @@ export function injectPostTailnetTailnetAwsExternalIdIdValidateAwsTrustPolicy<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2651,7 +2608,7 @@ export function injectPostTailnetTailnetAwsExternalIdIdValidateAwsTrustPolicy<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetDnsNameserversQueryKey(
@@ -2726,7 +2683,6 @@ export function injectTailnetTailnetDnsNameservers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2734,7 +2690,7 @@ export function injectTailnetTailnetDnsNameservers<
       ...getTailnetTailnetDnsNameserversQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetDnsNameserversMutationKey() {
@@ -2790,7 +2746,6 @@ export function injectPostTailnetTailnetDnsNameservers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2803,7 +2758,7 @@ export function injectPostTailnetTailnetDnsNameservers<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetDnsPreferencesQueryKey(
@@ -2878,7 +2833,6 @@ export function injectTailnetTailnetDnsPreferences<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2886,7 +2840,7 @@ export function injectTailnetTailnetDnsPreferences<
       ...getTailnetTailnetDnsPreferencesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetDnsPreferencesMutationKey() {
@@ -2942,7 +2896,6 @@ export function injectPostTailnetTailnetDnsPreferences<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2955,7 +2908,7 @@ export function injectPostTailnetTailnetDnsPreferences<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetDnsSearchpathsQueryKey(
@@ -3030,7 +2983,6 @@ export function injectTailnetTailnetDnsSearchpaths<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3038,7 +2990,7 @@ export function injectTailnetTailnetDnsSearchpaths<
       ...getTailnetTailnetDnsSearchpathsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetDnsSearchpathsMutationKey() {
@@ -3094,7 +3046,6 @@ export function injectPostTailnetTailnetDnsSearchpaths<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3107,7 +3058,7 @@ export function injectPostTailnetTailnetDnsSearchpaths<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetDnsSplitDnsQueryKey(
@@ -3182,7 +3133,6 @@ export function injectTailnetTailnetDnsSplitDns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3190,7 +3140,7 @@ export function injectTailnetTailnetDnsSplitDns<
       ...getTailnetTailnetDnsSplitDnsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutTailnetTailnetDnsSplitDnsMutationKey() {
@@ -3244,7 +3194,6 @@ export function injectPutTailnetTailnetDnsSplitDns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3257,7 +3206,7 @@ export function injectPutTailnetTailnetDnsSplitDns<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchTailnetTailnetDnsSplitDnsMutationKey() {
@@ -3311,7 +3260,6 @@ export function injectPatchTailnetTailnetDnsSplitDns<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3324,7 +3272,7 @@ export function injectPatchTailnetTailnetDnsSplitDns<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetDnsConfigurationQueryKey(
@@ -3401,7 +3349,6 @@ export function injectTailnetTailnetDnsConfiguration<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3409,7 +3356,7 @@ export function injectTailnetTailnetDnsConfiguration<
       ...getTailnetTailnetDnsConfigurationQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetDnsConfigurationMutationKey() {
@@ -3465,7 +3412,6 @@ export function injectPostTailnetTailnetDnsConfiguration<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3478,7 +3424,7 @@ export function injectPostTailnetTailnetDnsConfiguration<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetKeysQueryKey(
@@ -3549,12 +3495,11 @@ export function injectTailnetTailnetKeys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getTailnetTailnetKeysQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetKeysMutationKey() {
@@ -3603,7 +3548,6 @@ export function injectPostTailnetTailnetKeys<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3615,7 +3559,7 @@ export function injectPostTailnetTailnetKeys<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetKeysKeyIdQueryKey(
@@ -3690,7 +3634,6 @@ export function injectTailnetTailnetKeysKeyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3698,7 +3641,7 @@ export function injectTailnetTailnetKeysKeyId<
       ...getTailnetTailnetKeysKeyIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutTailnetTailnetKeysKeyIdMutationKey() {
@@ -3749,7 +3692,6 @@ export function injectPutTailnetTailnetKeysKeyId<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3761,7 +3703,7 @@ export function injectPutTailnetTailnetKeysKeyId<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteTailnetTailnetKeysKeyIdMutationKey() {
@@ -3815,7 +3757,6 @@ export function injectDeleteTailnetTailnetKeysKeyId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3828,7 +3769,7 @@ export function injectDeleteTailnetTailnetKeysKeyId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetAclQueryKey(
@@ -3900,12 +3841,11 @@ export function injectTailnetTailnetAcl<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getTailnetTailnetAclQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetAclMutationKey() {
@@ -3954,7 +3894,6 @@ export function injectPostTailnetTailnetAcl<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -3966,7 +3905,7 @@ export function injectPostTailnetTailnetAcl<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetAclPreviewMutationKey() {
@@ -4020,7 +3959,6 @@ export function injectPostTailnetTailnetAclPreview<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4033,7 +3971,7 @@ export function injectPostTailnetTailnetAclPreview<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetAclValidateMutationKey() {
@@ -4087,7 +4025,6 @@ export function injectPostTailnetTailnetAclValidate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4100,7 +4037,7 @@ export function injectPostTailnetTailnetAclValidate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetPostureIntegrationsQueryKey(
@@ -4181,7 +4118,6 @@ export function injectTailnetTailnetPostureIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4189,7 +4125,7 @@ export function injectTailnetTailnetPostureIntegrations<
       ...getTailnetTailnetPostureIntegrationsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetPostureIntegrationsMutationKey() {
@@ -4249,7 +4185,6 @@ export function injectPostTailnetTailnetPostureIntegrations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4262,7 +4197,7 @@ export function injectPostTailnetTailnetPostureIntegrations<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostureIntegrationsIdQueryKey(
@@ -4333,7 +4268,6 @@ export function injectPostureIntegrationsId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4341,7 +4275,7 @@ export function injectPostureIntegrationsId<
       ...getPostureIntegrationsIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeletePostureIntegrationsIdMutationKey() {
@@ -4392,7 +4326,6 @@ export function injectDeletePostureIntegrationsId<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4404,7 +4337,7 @@ export function injectDeletePostureIntegrationsId<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchPostureIntegrationsIdMutationKey() {
@@ -4455,7 +4388,6 @@ export function injectPatchPostureIntegrationsId<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4467,7 +4399,7 @@ export function injectPatchPostureIntegrationsId<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetUsersQueryKey(
@@ -4542,12 +4474,11 @@ export function injectTailnetTailnetUsers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getTailnetTailnetUsersQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getUsersUserIdQueryKey(
@@ -4607,12 +4538,11 @@ export function injectUsersUserId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getUsersUserIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostUsersUserIdRoleMutationKey() {
@@ -4659,7 +4589,6 @@ export function injectPostUsersUserIdRole<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4671,7 +4600,7 @@ export function injectPostUsersUserIdRole<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostUsersUserIdApproveMutationKey() {
@@ -4720,7 +4649,6 @@ export function injectPostUsersUserIdApprove<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4732,7 +4660,7 @@ export function injectPostUsersUserIdApprove<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostUsersUserIdSuspendMutationKey() {
@@ -4781,7 +4709,6 @@ export function injectPostUsersUserIdSuspend<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4793,7 +4720,7 @@ export function injectPostUsersUserIdSuspend<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostUsersUserIdRestoreMutationKey() {
@@ -4842,7 +4769,6 @@ export function injectPostUsersUserIdRestore<TError = DefaultError, TOnMutateRes
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4854,7 +4780,7 @@ export function injectPostUsersUserIdRestore<TError = DefaultError, TOnMutateRes
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostUsersUserIdDeleteMutationKey() {
@@ -4903,7 +4829,6 @@ export function injectPostUsersUserIdDelete<TError = DefaultError, TOnMutateResu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -4915,7 +4840,7 @@ export function injectPostUsersUserIdDelete<TError = DefaultError, TOnMutateResu
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetContactsQueryKey(
@@ -4990,7 +4915,6 @@ export function injectTailnetTailnetContacts<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4998,7 +4922,7 @@ export function injectTailnetTailnetContacts<
       ...getTailnetTailnetContactsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchTailnetTailnetContactsContactTypeMutationKey() {
@@ -5062,7 +4986,6 @@ export function injectPatchTailnetTailnetContactsContactType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5075,7 +4998,7 @@ export function injectPatchTailnetTailnetContactsContactType<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetContactsContactTypeResendVerificationEmailMutationKey() {
@@ -5152,7 +5075,6 @@ export function injectPostTailnetTailnetContactsContactTypeResendVerificationEma
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5166,7 +5088,7 @@ export function injectPostTailnetTailnetContactsContactTypeResendVerificationEma
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetWebhooksQueryKey(
@@ -5241,7 +5163,6 @@ export function injectTailnetTailnetWebhooks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5249,7 +5170,7 @@ export function injectTailnetTailnetWebhooks<
       ...getTailnetTailnetWebhooksQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetWebhooksMutationKey() {
@@ -5300,7 +5221,6 @@ export function injectPostTailnetTailnetWebhooks<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5312,7 +5232,7 @@ export function injectPostTailnetTailnetWebhooks<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWebhooksEndpointIdQueryKey(
@@ -5381,12 +5301,11 @@ export function injectWebhooksEndpointId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWebhooksEndpointIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteWebhooksEndpointIdMutationKey() {
@@ -5435,7 +5354,6 @@ export function injectDeleteWebhooksEndpointId<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5447,7 +5365,7 @@ export function injectDeleteWebhooksEndpointId<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchWebhooksEndpointIdMutationKey() {
@@ -5494,7 +5412,6 @@ export function injectPatchWebhooksEndpointId<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5506,7 +5423,7 @@ export function injectPatchWebhooksEndpointId<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWebhooksEndpointIdTestMutationKey() {
@@ -5557,7 +5474,6 @@ export function injectPostWebhooksEndpointIdTest<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5569,7 +5485,7 @@ export function injectPostWebhooksEndpointIdTest<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostWebhooksEndpointIdRotateMutationKey() {
@@ -5623,7 +5539,6 @@ export function injectPostWebhooksEndpointIdRotate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5636,7 +5551,7 @@ export function injectPostWebhooksEndpointIdRotate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetSettingsQueryKey(
@@ -5711,7 +5626,6 @@ export function injectTailnetTailnetSettings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5719,7 +5633,7 @@ export function injectTailnetTailnetSettings<
       ...getTailnetTailnetSettingsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPatchTailnetTailnetSettingsMutationKey() {
@@ -5770,7 +5684,6 @@ export function injectPatchTailnetTailnetSettings<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -5782,7 +5695,7 @@ export function injectPatchTailnetTailnetSettings<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetServicesQueryKey(
@@ -5857,7 +5770,6 @@ export function injectTailnetTailnetServices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5865,7 +5777,7 @@ export function injectTailnetTailnetServices<
       ...getTailnetTailnetServicesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetServicesServiceNameQueryKey(
@@ -5946,7 +5858,6 @@ export function injectTailnetTailnetServicesServiceName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5954,7 +5865,7 @@ export function injectTailnetTailnetServicesServiceName<
       ...getTailnetTailnetServicesServiceNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutTailnetTailnetServicesServiceNameMutationKey() {
@@ -6014,7 +5925,6 @@ export function injectPutTailnetTailnetServicesServiceName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6027,7 +5937,7 @@ export function injectPutTailnetTailnetServicesServiceName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteTailnetTailnetServicesServiceNameMutationKey() {
@@ -6093,7 +6003,6 @@ export function injectDeleteTailnetTailnetServicesServiceName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6106,7 +6015,7 @@ export function injectDeleteTailnetTailnetServicesServiceName<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetServicesServiceNameDevicesQueryKey(
@@ -6203,7 +6112,6 @@ export function injectTailnetTailnetServicesServiceNameDevices<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6214,7 +6122,7 @@ export function injectTailnetTailnetServicesServiceNameDevices<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetServicesServiceNameDeviceDeviceIdApprovedQueryKey(
@@ -6315,7 +6223,6 @@ export function injectTailnetTailnetServicesServiceNameDeviceDeviceIdApproved<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6326,7 +6233,7 @@ export function injectTailnetTailnetServicesServiceNameDeviceDeviceIdApproved<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetServicesServiceNameDeviceDeviceIdApprovedMutationKey() {
@@ -6403,7 +6310,6 @@ export function injectPostTailnetTailnetServicesServiceNameDeviceDeviceIdApprove
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6417,7 +6323,7 @@ export function injectPostTailnetTailnetServicesServiceNameDeviceDeviceIdApprove
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetOauthAppsQueryKey(
@@ -6492,7 +6398,6 @@ export function injectTailnetTailnetOauthApps<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6500,7 +6405,7 @@ export function injectTailnetTailnetOauthApps<
       ...getTailnetTailnetOauthAppsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostTailnetTailnetOauthAppsMutationKey() {
@@ -6551,7 +6456,6 @@ export function injectPostTailnetTailnetOauthApps<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6563,7 +6467,7 @@ export function injectPostTailnetTailnetOauthApps<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTailnetTailnetOauthAppsAppIdQueryKey(
@@ -6640,7 +6544,6 @@ export function injectTailnetTailnetOauthAppsAppId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6648,7 +6551,7 @@ export function injectTailnetTailnetOauthAppsAppId<
       ...getTailnetTailnetOauthAppsAppIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPutTailnetTailnetOauthAppsAppIdMutationKey() {
@@ -6704,7 +6607,6 @@ export function injectPutTailnetTailnetOauthAppsAppId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6717,7 +6619,7 @@ export function injectPutTailnetTailnetOauthAppsAppId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteTailnetTailnetOauthAppsAppIdMutationKey() {
@@ -6779,7 +6681,6 @@ export function injectDeleteTailnetTailnetOauthAppsAppId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6792,7 +6693,7 @@ export function injectDeleteTailnetTailnetOauthAppsAppId<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getOrganizationsOrganizationTailnetsQueryKey(
@@ -6869,7 +6770,6 @@ export function injectOrganizationsOrganizationTailnets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6877,7 +6777,7 @@ export function injectOrganizationsOrganizationTailnets<
       ...getOrganizationsOrganizationTailnetsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostOrganizationsOrganizationTailnetsMutationKey() {
@@ -6933,7 +6833,6 @@ export function injectPostOrganizationsOrganizationTailnets<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -6946,5 +6845,5 @@ export function injectPostOrganizationsOrganizationTailnets<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }

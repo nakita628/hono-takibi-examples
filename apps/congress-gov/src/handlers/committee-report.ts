@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getCommitteeReportRoute,
+  getCommitteeReportCongressRoute,
+  getCommitteeReportCongressReportTypeRoute,
   getCommitteeReportCongressReportTypeReportNumberRoute,
   getCommitteeReportCongressReportTypeReportNumberTextRoute,
-  getCommitteeReportCongressReportTypeRoute,
-  getCommitteeReportCongressRoute,
-  getCommitteeReportRoute,
 } from '../routes'
 
 export const getCommitteeReportRouteHandler: RouteHandler<typeof getCommitteeReportRoute> = async (

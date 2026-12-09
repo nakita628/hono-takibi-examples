@@ -115,6 +115,7 @@ type DeployFilesType = {
     excluded_routes?: z.infer<typeof ExcludedFunctionRouteSchema>[]
     runtime_version?: string
     scale?: { min?: bigint | null; max?: bigint | null }
+    sticky_sessions?: boolean
   }
   function_schedules?: z.infer<typeof FunctionScheduleSchema>[]
   functions_config?: { [key: string]: z.infer<typeof FunctionConfigSchema> }
@@ -1118,6 +1119,13 @@ const DeployFilesSchema: z.ZodType<DeployFilesType> = z
           })
           .exactOptional()
           .openapi({ description: 'How many instances of the server run.', required: [] }),
+        sticky_sessions: z
+          .boolean()
+          .exactOptional()
+          .openapi({
+            description:
+              "Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n",
+          }),
       })
       .exactOptional()
       .openapi({
@@ -3972,7 +3980,23 @@ export const getSitesSiteIdBuildsRoute = createRoute({
           param: { name: 'site_id', in: 'path', required: true, schema: { type: 'string' } },
         }),
     }),
-    query: z.object({ page: PageParamsSchema, per_page: PerPageParamsSchema }),
+    query: z.object({
+      sha: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'sha',
+            in: 'query',
+            required: false,
+            description:
+              'Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)',
+            schema: { type: 'string' },
+          },
+        }),
+      page: PageParamsSchema,
+      per_page: PerPageParamsSchema,
+    }),
   },
   responses: {
     200: { description: 'OK', content: { 'application/json': { schema: z.array(BuildSchema) } } },

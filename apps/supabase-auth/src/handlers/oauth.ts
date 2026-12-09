@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getOauthAuthorizationsAuthorizationIdRoute,
-  getOauthAuthorizeRoute,
-  postOauthAuthorizationsAuthorizationIdConsentRoute,
   postOauthClientsRegisterRoute,
   postOauthTokenRoute,
+  getOauthAuthorizeRoute,
+  getOauthAuthorizationsAuthorizationIdRoute,
+  postOauthAuthorizationsAuthorizationIdConsentRoute,
 } from '../routes'
 
 export const postOauthClientsRegisterRouteHandler: RouteHandler<

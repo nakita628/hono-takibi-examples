@@ -1323,7 +1323,20 @@ List all your URL Groups
         "name": "string",
         "url": "string"
       }
-    ]
+    ],
+    "method": "string",
+    "retries": 0,
+    "delay": 0,
+    "timeout": 0,
+    "forwardAllHeaders": true,
+    "header": {
+      "property1": [
+        "string"
+      ],
+      "property2": [
+        "string"
+      ]
+    }
   }
 ]
 ```
@@ -1381,7 +1394,20 @@ Retrieve details of a specific URL Group
       "name": "string",
       "url": "string"
     }
-  ]
+  ],
+  "method": "string",
+  "retries": 0,
+  "delay": 0,
+  "timeout": 0,
+  "forwardAllHeaders": true,
+  "header": {
+    "property1": [
+      "string"
+    ],
+    "property2": [
+      "string"
+    ]
+  }
 }
 ```
 
@@ -1444,6 +1470,7 @@ bearerAuth, bearerAuthQuery
 curl https://qstash.upstash.io/v2/topics/string/endpoints \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "endpoints": [
@@ -1451,7 +1478,15 @@ curl https://qstash.upstash.io/v2/topics/string/endpoints \
         "url": "string",
         "name": "string"
       }
-    ]
+    ],
+    "headers": {
+      "Upstash-Header-Forward": [
+        "true"
+      ],
+      "Upstash-Retries": [
+        "3"
+      ]
+    }
   }'
 ```
 
@@ -1468,7 +1503,15 @@ Add an endpoint to a URL Group
       "url": "string",
       "name": "string"
     }
-  ]
+  ],
+  "headers": {
+    "Upstash-Header-Forward": [
+      "true"
+    ],
+    "Upstash-Retries": [
+      "3"
+    ]
+  }
 }
 ```
 
@@ -1478,15 +1521,37 @@ Add an endpoint to a URL Group
 |---|---|---|---|---|
 |urlGroupName|path|string|true|The name of your URL Group. If it doesn't exist yet, it will be created.|
 |body|body|object|true|none|
-|» endpoints|body|[object]|true|none|
+|» endpoints|body|[object]|false|The endpoints to add. Required when the URL Group does not exist yet.|
 |» » url|body|string|true|The URL of the endpoint|
 |» » name|body|string|false|Optional name for the endpoint|
+|» headers|body|object|false|Default headers for every message published to this URL Group. Each value is an array of strings.<br><br>When `headers` is present, it replaces all default headers the URL Group had, so send the full set every time. Leave it out to keep the current defaults, for example when only adding endpoints.<br><br>Supported headers: `Upstash-Method`, `Upstash-Retries`, `Upstash-Delay`, `Upstash-Timeout`, `Upstash-Header-Forward`, and `Upstash-Forward-*` for headers forwarded to the endpoints.<br>|
+|» » **additionalProperties**|body|[string]|false|none|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": "string"
+}
+```
 
 <h3 id="upsert-url-group-and-endpoint-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Endpoint(s) added successfully|None|
+|201|Created|The endpoints or default headers were saved|None|
+|400|Bad Request|Invalid request body, for example a header value that is a string instead of an array of strings|[Error](#schemaerror)|
+|404|Not Found|The URL Group does not exist and the request has no endpoints to create it with|[Error](#schemaerror)|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1659,7 +1724,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, bearerAuthQuery
 </aside>
 
-## Bulk Delete DLQ messages
+## Delete Sync Bulk
 
 > Code samples
 
@@ -1672,13 +1737,12 @@ curl https://qstash.upstash.io/v2/dlq \
 
 `DELETE /v2/dlq`
 
-Delete multiple messages from the DLQ
+Delete one page of messages from the DLQ and use the returned cursor to continue
 
-<h3 id="bulk-delete-dlq-messages-parameters">Parameters</h3>
+<h3 id="delete-sync-bulk-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|dlqIds|query|[string]|false|List of DLQ IDs to delete. If provided, other filters are ignored.|
 |cursor|query|string|false|By providing a cursor you can paginate through all of the messages in the DLQ|
 |messageId|query|string|false|Filter DLQ messages by message ID|
 |url|query|[string]|false|Filter DLQ messages by destination URL. Supports multiple values.|
@@ -1689,7 +1753,7 @@ Delete multiple messages from the DLQ
 |toDate|query|integer(int64)|false|Filter DLQ messages by ending date, in milliseconds (Unix timestamp). This is inclusive.|
 |responseStatus|query|[integer]|false|Filter DLQ messages by HTTP response status code of the last delivery attempt. Supports multiple values.|
 |callerIp|query|[string]|false|Filter DLQ messages by IP address of the publisher. Supports multiple values.|
-|label|query|[string]|false|Filter DLQ messages by label. Supports multiple values. You can pass multiple values to match messages with any of the given labels (OR logic).<br><br>Examples:<br>- `label=my_label`<br>- `label=label_1&label=label_2`<br>- `label=label_1,label_2`<br>|
+|label|query|[string]|false|Filter DLQ messages by label. Supports multiple values.<br>|
 |flowControlKey|query|[string]|false|Filter DLQ messages by Flow Control Key. Supports multiple values.|
 |count|query|integer|false|The number of messages to delete.|
 
@@ -1704,13 +1768,13 @@ Delete multiple messages from the DLQ
 }
 ```
 
-<h3 id="bulk-delete-dlq-messages-responses">Responses</h3>
+<h3 id="delete-sync-bulk-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|DLQ messages deleted successfully|Inline|
 
-<h3 id="bulk-delete-dlq-messages-responseschema">Response Schema</h3>
+<h3 id="delete-sync-bulk-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -1718,6 +1782,230 @@ Status Code **200**
 |---|---|---|---|---|
 |cursor|string|false|none|A cursor which you can use in subsequent requests to paginate through all messages. <br>If no cursor is returned, you have reached the end of the messages.<br>|
 |deleted|integer|false|none|The number of messages that were deleted.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Delete Async Bulk
+
+> Code samples
+
+```bash
+curl https://qstash.upstash.io/v2/dlq/bulk \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /v2/dlq/bulk`
+
+Create a bulk action that deletes every QStash DLQ message matching the query filters. Omit all filters to delete the entire DLQ.
+
+<h3 id="delete-async-bulk-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|messageId|query|string|false|Filter by message ID.|
+|url|query|[string]|false|Filter by destination URL. Supports multiple values.|
+|topicName|query|[string]|false|Filter by URL Group name. Supports multiple values.|
+|scheduleId|query|[string]|false|Filter by schedule ID. Supports multiple values.|
+|queueName|query|[string]|false|Filter by queue name. Supports multiple values.|
+|responseStatus|query|[integer]|false|Filter by the last delivery attempt's HTTP response status. Supports multiple values.|
+|fromDate|query|integer(int64)|false|Inclusive start of the DLQ date range, in Unix milliseconds.|
+|toDate|query|integer(int64)|false|Inclusive end of the DLQ date range, in Unix milliseconds.|
+|callerIp|query|[string]|false|Filter by publisher IP address. Supports multiple values.|
+|label|query|[string]|false|Filter by message label. Supports multiple values.|
+|flowControlKey|query|[string]|false|Filter by flow control key. Supports multiple values.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "actionId": "action_...",
+  "total": 42
+}
+```
+
+> 412 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="delete-async-bulk-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The background action was created or an identical in-progress action was returned.|[DLQBulkActionCreated](#schemadlqbulkactioncreated)|
+|412|Precondition Failed|Too many bulk actions are already in progress.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Retry Async Bulk
+
+> Code samples
+
+```bash
+curl https://qstash.upstash.io/v2/dlq/retry/bulk \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /v2/dlq/retry/bulk`
+
+Create a bulk action that retries every QStash DLQ message matching the query filters. Omit all filters to retry the entire DLQ.
+
+<h3 id="retry-async-bulk-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|messageId|query|string|false|Filter by message ID.|
+|url|query|[string]|false|Filter by destination URL. Supports multiple values.|
+|topicName|query|[string]|false|Filter by URL Group name. Supports multiple values.|
+|scheduleId|query|[string]|false|Filter by schedule ID. Supports multiple values.|
+|queueName|query|[string]|false|Filter by queue name. Supports multiple values.|
+|responseStatus|query|[integer]|false|Filter by the last delivery attempt's HTTP response status. Supports multiple values.|
+|fromDate|query|integer(int64)|false|Inclusive start of the DLQ date range, in Unix milliseconds.|
+|toDate|query|integer(int64)|false|Inclusive end of the DLQ date range, in Unix milliseconds.|
+|callerIp|query|[string]|false|Filter by publisher IP address. Supports multiple values.|
+|label|query|[string]|false|Filter by message label. Supports multiple values.|
+|flowControlKey|query|[string]|false|Filter by flow control key. Supports multiple values.|
+|Upstash-Method|header|string|false|Override the HTTP method used to deliver each retried message.|
+|Upstash-Timeout|header|string|false|Override the delivery timeout for each retried message, such as `30s` or `2m`.|
+|Upstash-Retries|header|integer|false|Override the number of delivery retries for each retried message. Use `0` to disable retries.|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for each retried message.|
+|Upstash-Delay|header|string|false|Delay each retried message's delivery. Format is `<value><unit>`, such as `10s` or `5m`.|
+|Upstash-Not-Before|header|integer|false|Delay delivery until this Unix timestamp in seconds. Takes precedence over `Upstash-Delay`.|
+|Upstash-Label|header|string|false|Override the labels on each retried message. Use a comma-separated list for multiple labels.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for each retried message. Set `Upstash-Flow-Control-Value` to define its limits.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control limits in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Callback|header|string|false|Override the success or failure callback URL for each retried message.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for each retried message.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|Upstash-Method|GET|
+|Upstash-Method|POST|
+|Upstash-Method|PUT|
+|Upstash-Method|PATCH|
+|Upstash-Method|DELETE|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "actionId": "action_...",
+  "total": 42
+}
+```
+
+> 412 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="retry-async-bulk-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The background action was created or an identical in-progress action was returned.|[DLQBulkActionCreated](#schemadlqbulkactioncreated)|
+|412|Precondition Failed|Too many bulk actions are already in progress.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Delete Multiple IDs
+
+> Code samples
+
+```bash
+curl https://qstash.upstash.io/v2/dlq/multi \
+  -X DELETE \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "dlqIds": [
+      "dlq_id_1",
+      "dlq_id_2"
+    ]
+  }'
+```
+
+`DELETE /v2/dlq/multi`
+
+Delete only the supplied DLQ entries. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters.
+
+> Body parameter
+
+```json
+{
+  "dlqIds": [
+    "dlq_id_1",
+    "dlq_id_2"
+  ]
+}
+```
+
+<h3 id="delete-multiple-ids-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|dlqIds|query|[string]|false|DLQ IDs to process when no JSON body is sent. Repeat this parameter or separate IDs with commas.|
+|body|body|[DLQMultipleIdsRequest](#schemadlqmultipleidsrequest)|false|none|
+|» dlqIds|body|[string]|true|DLQ IDs to process.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "deleted": 0
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="delete-multiple-ids-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The specified DLQ entries were deleted.|Inline|
+|400|Bad Request|The ID list is empty or contains an invalid DLQ ID.|[Error](#schemaerror)|
+
+<h3 id="delete-multiple-ids-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|deleted|integer(int64)|true|none|Number of DLQ entries deleted.|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1815,7 +2103,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, bearerAuthQuery
 </aside>
 
-## Delete a DLQ message
+## Delete Single ID
 
 > Code samples
 
@@ -1830,7 +2118,7 @@ curl https://qstash.upstash.io/v2/dlq/string \
 
 Manually remove a message from the DLQ
 
-<h3 id="delete-a-dlq-message-parameters">Parameters</h3>
+<h3 id="delete-single-id-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -1846,7 +2134,7 @@ Manually remove a message from the DLQ
 }
 ```
 
-<h3 id="delete-a-dlq-message-responses">Responses</h3>
+<h3 id="delete-single-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -1858,7 +2146,121 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, bearerAuthQuery
 </aside>
 
-## Retry a DLQ message
+## Retry Multiple IDs
+
+> Code samples
+
+```bash
+curl https://qstash.upstash.io/v2/dlq/retry/multi \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "dlqIds": [
+      "dlq_id_1",
+      "dlq_id_2"
+    ]
+  }'
+```
+
+`POST /v2/dlq/retry/multi`
+
+Retry only the supplied DLQ entries. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters. Each retry creates a new message with the original body and headers, then removes the DLQ entry.
+
+> Body parameter
+
+```json
+{
+  "dlqIds": [
+    "dlq_id_1",
+    "dlq_id_2"
+  ]
+}
+```
+
+<h3 id="retry-multiple-ids-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|dlqIds|query|[string]|false|DLQ IDs to process when no JSON body is sent. Repeat this parameter or separate IDs with commas.|
+|Upstash-Method|header|string|false|Override the HTTP method used to deliver each retried message.|
+|Upstash-Timeout|header|string|false|Override the delivery timeout for each retried message, such as `30s` or `2m`.|
+|Upstash-Retries|header|integer|false|Override the number of delivery retries for each retried message. Use `0` to disable retries.|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for each retried message.|
+|Upstash-Delay|header|string|false|Delay each retried message's delivery. Format is `<value><unit>`, such as `10s` or `5m`.|
+|Upstash-Not-Before|header|integer|false|Delay delivery until this Unix timestamp in seconds. Takes precedence over `Upstash-Delay`.|
+|Upstash-Label|header|string|false|Override the labels on each retried message. Use a comma-separated list for multiple labels.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for each retried message. Set `Upstash-Flow-Control-Value` to define its limits.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control limits in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Callback|header|string|false|Override the success or failure callback URL for each retried message.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for each retried message.|
+|body|body|[DLQMultipleIdsRequest](#schemadlqmultipleidsrequest)|false|none|
+|» dlqIds|body|[string]|true|DLQ IDs to process.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|Upstash-Method|GET|
+|Upstash-Method|POST|
+|Upstash-Method|PUT|
+|Upstash-Method|PATCH|
+|Upstash-Method|DELETE|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "responses": [
+    {
+      "messageId": "string",
+      "deduplicated": true
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="retry-multiple-ids-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The specified DLQ entries were retried.|Inline|
+|400|Bad Request|The ID list is empty or contains an invalid DLQ ID.|[Error](#schemaerror)|
+|404|Not Found|A DLQ entry was not found.|[Error](#schemaerror)|
+
+<h3 id="retry-multiple-ids-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|responses|[[PublishResponse](#schemapublishresponse)]|true|none|Publish responses in the same order as the supplied IDs.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Retry Single ID
 
 > Code samples
 
@@ -1873,11 +2275,32 @@ curl https://qstash.upstash.io/v2/dlq/retry/string \
 
 Retry delivery of a message from the DLQ
 
-<h3 id="retry-a-dlq-message-parameters">Parameters</h3>
+<h3 id="retry-single-id-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |dlqId|path|string|true|The DLQ ID of the message you want to retry.<br>|
+|Upstash-Method|header|string|false|Override the HTTP method used to deliver each retried message.|
+|Upstash-Timeout|header|string|false|Override the delivery timeout for each retried message, such as `30s` or `2m`.|
+|Upstash-Retries|header|integer|false|Override the number of delivery retries for each retried message. Use `0` to disable retries.|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for each retried message.|
+|Upstash-Delay|header|string|false|Delay each retried message's delivery. Format is `<value><unit>`, such as `10s` or `5m`.|
+|Upstash-Not-Before|header|integer|false|Delay delivery until this Unix timestamp in seconds. Takes precedence over `Upstash-Delay`.|
+|Upstash-Label|header|string|false|Override the labels on each retried message. Use a comma-separated list for multiple labels.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for each retried message. Set `Upstash-Flow-Control-Value` to define its limits.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control limits in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Callback|header|string|false|Override the success or failure callback URL for each retried message.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for each retried message.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|Upstash-Method|GET|
+|Upstash-Method|POST|
+|Upstash-Method|PUT|
+|Upstash-Method|PATCH|
+|Upstash-Method|DELETE|
 
 > Example responses
 
@@ -1898,7 +2321,7 @@ Retry delivery of a message from the DLQ
 }
 ```
 
-<h3 id="retry-a-dlq-message-responses">Responses</h3>
+<h3 id="retry-single-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -1910,7 +2333,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, bearerAuthQuery
 </aside>
 
-## Bulk Retry DLQ messages
+## Retry Sync Bulk
 
 > Code samples
 
@@ -1923,13 +2346,14 @@ curl https://qstash.upstash.io/v2/dlq/retry \
 
 `POST /v2/dlq/retry`
 
-Retry delivery of multiple messages from the DLQ
+Retry one page of DLQ messages and use the returned cursor to continue
 
-<h3 id="bulk-retry-dlq-messages-parameters">Parameters</h3>
+<h3 id="retry-sync-bulk-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|dlqIds|query|[string]|false|List of DLQ IDs to retry. If provided, other filters are ignored.|
+|cursor|query|string|false|Cursor returned by the previous page. Omit for the first page.|
+|count|query|integer|false|Maximum number of messages to retry in this request.|
 |messageId|query|string|false|Filter DLQ messages by message ID|
 |url|query|[string]|false|Filter DLQ messages by destination URL. Supports multiple values.|
 |topicName|query|[string]|false|Filter DLQ messages by URL Group name. Supports multiple values.|
@@ -1939,12 +2363,33 @@ Retry delivery of multiple messages from the DLQ
 |toDate|query|integer(int64)|false|Filter DLQ messages by ending date, in milliseconds (Unix timestamp). This is inclusive.|
 |responseStatus|query|[integer]|false|Filter DLQ messages by HTTP response status code of the last delivery attempt. Supports multiple values.|
 |callerIp|query|[string]|false|Filter DLQ messages by IP address of the publisher. Supports multiple values.|
-|label|query|[string]|false|Filter DLQ messages by label. Supports multiple values. You can pass multiple values to match messages with any of the given labels (OR logic).<br><br>Examples:<br>- `label=my_label`<br>- `label=label_1&label=label_2`<br>- `label=label_1,label_2`<br>|
+|label|query|[string]|false|Filter DLQ messages by label. Supports multiple values.<br>|
 |flowControlKey|query|[string]|false|Filter DLQ messages by Flow Control Key. Supports multiple values.|
+|Upstash-Method|header|string|false|Override the HTTP method used to deliver each retried message.|
+|Upstash-Timeout|header|string|false|Override the delivery timeout for each retried message, such as `30s` or `2m`.|
+|Upstash-Retries|header|integer|false|Override the number of delivery retries for each retried message. Use `0` to disable retries.|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for each retried message.|
+|Upstash-Delay|header|string|false|Delay each retried message's delivery. Format is `<value><unit>`, such as `10s` or `5m`.|
+|Upstash-Not-Before|header|integer|false|Delay delivery until this Unix timestamp in seconds. Takes precedence over `Upstash-Delay`.|
+|Upstash-Label|header|string|false|Override the labels on each retried message. Use a comma-separated list for multiple labels.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for each retried message. Set `Upstash-Flow-Control-Value` to define its limits.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control limits in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Callback|header|string|false|Override the success or failure callback URL for each retried message.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for each retried message.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|Upstash-Method|GET|
+|Upstash-Method|POST|
+|Upstash-Method|PUT|
+|Upstash-Method|PATCH|
+|Upstash-Method|DELETE|
 
 > Example responses
 
-> 201 Response
+> 200 Response
 
 ```json
 {
@@ -1966,16 +2411,16 @@ Retry delivery of multiple messages from the DLQ
 }
 ```
 
-<h3 id="bulk-retry-dlq-messages-responses">Responses</h3>
+<h3 id="retry-sync-bulk-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|Created|Messages retry initiated successfully|Inline|
+|200|OK|Messages retried successfully|Inline|
 |404|Not Found|Some messages were not found in the DLQ|[Error](#schemaerror)|
 
-<h3 id="bulk-retry-dlq-messages-responseschema">Response Schema</h3>
+<h3 id="retry-sync-bulk-responseschema">Response Schema</h3>
 
-Status Code **201**
+Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
@@ -2609,7 +3054,7 @@ curl https://qstash.upstash.io/v2/bulkActions \
 
 `GET /v2/bulkActions`
 
-List the bulk actions created by filter-based message cancels
+List all created bulk actions
 
 <h3 id="list-bulk-actions-parameters">Parameters</h3>
 
@@ -2703,7 +3148,7 @@ Retrieve the details and progress of a bulk action
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|actionId|path|string|true|The ID of the bulk action, as returned by a filter-based bulk cancel with `async=true`.|
+|actionId|path|string|true|The ID returned by a filter-based bulk cancel or asynchronous DLQ action.|
 
 > Example responses
 
@@ -2770,6 +3215,49 @@ bearerAuth, bearerAuthQuery
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |error|string|true|none|Error message|
+
+<h2 id="tocS_DLQBulkActionCreated">DLQBulkActionCreated</h2>
+<!-- backwards compatibility -->
+<a id="schemadlqbulkactioncreated"></a>
+<a id="schema_DLQBulkActionCreated"></a>
+<a id="tocSdlqbulkactioncreated"></a>
+<a id="tocsdlqbulkactioncreated"></a>
+
+```json
+{
+  "actionId": "action_...",
+  "total": 42
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|actionId|string|true|none|ID used to check the background action's progress.|
+|total|integer(int64)|true|none|Number of DLQ messages matching the filters when the action was created.|
+
+<h2 id="tocS_DLQMultipleIdsRequest">DLQMultipleIdsRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemadlqmultipleidsrequest"></a>
+<a id="schema_DLQMultipleIdsRequest"></a>
+<a id="tocSdlqmultipleidsrequest"></a>
+<a id="tocsdlqmultipleidsrequest"></a>
+
+```json
+{
+  "dlqIds": [
+    "dlq_id_1",
+    "dlq_id_2"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|dlqIds|[string]|true|none|DLQ IDs to process.|
 
 <h2 id="tocS_Message">Message</h2>
 <!-- backwards compatibility -->
@@ -3006,7 +3494,20 @@ bearerAuth, bearerAuthQuery
       "name": "string",
       "url": "string"
     }
-  ]
+  ],
+  "method": "string",
+  "retries": 0,
+  "delay": 0,
+  "timeout": 0,
+  "forwardAllHeaders": true,
+  "header": {
+    "property1": [
+      "string"
+    ],
+    "property2": [
+      "string"
+    ]
+  }
 }
 ```
 
@@ -3018,6 +3519,12 @@ bearerAuth, bearerAuthQuery
 |createdAt|integer|false|none|Creation timestamp of URL Group in Unix milliseconds|
 |updatedAt|integer|false|none|Last update timestamp of URL Group in Unix milliseconds|
 |endpoints|[[Endpoint](#schemaendpoint)]|false|none|none|
+|method|string|false|none|HTTP method used to deliver messages to the endpoints. Defaults to `POST`.|
+|retries|integer|false|none|How many times a failed delivery is retried. Defaults to `3`.|
+|delay|integer|false|none|Delay before delivery, in seconds. Only present when set.|
+|timeout|integer|false|none|Timeout for each delivery, in milliseconds. Only present when set.|
+|forwardAllHeaders|boolean|false|none|Whether all headers of the publish request are forwarded to the endpoints, as set by `Upstash-Header-Forward`.|
+|header|object|false|none|Custom headers forwarded to the endpoints, set with `Upstash-Forward-*` default headers. Only present when set.|
 
 <h2 id="tocS_Endpoint">Endpoint</h2>
 <!-- backwards compatibility -->
@@ -3330,16 +3837,18 @@ bearerAuth, bearerAuthQuery
 |actionId|string|false|none|The ID of the bulk action.|
 |kind|string|false|none|The kind of the bulk action.|
 |state|string|false|none|The state of the bulk action.<br><br>\|Value	\|Description\|<br>\|-------\|------------\|<br>\| IN_PROGRESS	\|The bulk action is running in the background.\|<br>\| FINISHED	\|The bulk action has finished.\|<br>|
-|total|integer(int64)|false|none|The number of in-progress messages that matched the filter when the bulk action was created.|
+|total|integer(int64)|false|none|The number of messages that matched the filter when the bulk action was created.|
 |processed|integer(int64)|false|none|The number of messages processed by the bulk action so far.|
 |createdAt|integer(int64)|false|none|The creation time of the bulk action, in milliseconds (Unix timestamp).|
 |completedAt|integer(int64)|false|none|The completion time of the bulk action, in milliseconds (Unix timestamp). Only present once the bulk action has finished.|
-|filter|object|false|none|The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `queueName`, `label` or `fromDate`, and values are the given values.<br>|
+|filter|object|false|none|The filter the bulk action was created with. Keys are the request's filter parameter names, such as `queueName`, `label` or `fromDate`, and values are the given values.<br>|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
 |kind|cancel|
+|kind|dlq_delete|
+|kind|dlq_retry|
 |state|IN_PROGRESS|
 |state|FINISHED|

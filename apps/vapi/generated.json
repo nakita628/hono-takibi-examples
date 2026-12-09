@@ -1,13 +1,14 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-09",
     "generated": true,
     "config": "8bcb1533b984ecd3fb0b289c781afc070fc84799c367ef268ec0cf47122db6c6",
     "sources": {
       "https://api.vapi.ai/api-json": {
-        "etag": "W/\"2352e6-p3CiWOvKkC2dv2+UHvQuegN6A5g\"",
-        "sha256": "a3bb33784daa72c9eea428cbfe1a92e55d001972e02aa6f9120b975c490087f6"
+        "etag": "W/\"248a6e-kNkwj4Uv99+fejle/WoDD0mdw9w\"",
+        "sha256": "a6f39846c63a0491e7d3d837a4f825bd025daa4336963d4607b5e84d28a3a28b",
+        "canonical": "9f2a72862192813c671140874c1e8569807073c228857d30f7bdcb84ee7e4d1b"
       }
     },
     "typecheck": {

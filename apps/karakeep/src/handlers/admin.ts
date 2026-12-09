@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  postAdminJobsTriggerInferenceRoute,
+  putAdminUsersUserIdRoute,
   postAdminJobsTriggerRecrawlRoute,
   postAdminJobsTriggerReindexRoute,
-  putAdminUsersUserIdRoute,
+  postAdminJobsTriggerInferenceRoute,
 } from '../routes'
 
 export const putAdminUsersUserIdRouteHandler: RouteHandler<

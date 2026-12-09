@@ -18,6 +18,553 @@ Base URLs:
 
 <h1 id="nango-api-default">Default</h1>
 
+## Search the catalog providers
+
+> Code samples
+
+```bash
+curl https://api.nango.dev/catalog \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /catalog`
+
+Returns the APIs Nango supports, with what an agent needs to pick one and set it up. Requires an environment API key.
+
+<h3 id="search-the-catalog-providers-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|search|query|string|false|Matches the provider slug and display name, ignoring case, accents, spaces, and punctuation. A search with no letters (A-Z) or digits returns 400. Results are ranked exact slug, exact display name, slug prefix, display name prefix, then substring. Without a search, providers are sorted by slug.|
+|page|query|integer|false|none|
+|limit|query|integer|false|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": [
+    {
+      "name": "string",
+      "display_name": "string",
+      "categories": [
+        "string"
+      ],
+      "auth_mode": "string",
+      "logo_url": "string",
+      "docs": "string",
+      "docs_connect": "string",
+      "setup_guide_url": "string",
+      "default_scopes": [
+        "string"
+      ],
+      "setup": {
+        "type": "nango-managed-app",
+        "scopes": [
+          "string"
+        ]
+      },
+      "function_counts": {
+        "tool": 0,
+        "sync": 0
+      }
+    }
+  ],
+  "pagination": {
+    "total": 0,
+    "page": 0,
+    "limit": 0
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+<h3 id="search-the-catalog-providers-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully returned the matching providers|Inline|
+|400|Bad Request|Bad request|[StdError](#schemastderror)|
+|401|Unauthorized|Unauthorized|[StdError](#schemastderror)|
+|403|Forbidden|Forbidden|[StdError](#schemastderror)|
+
+<h3 id="search-the-catalog-providers-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[[CatalogProvider](#schemacatalogprovider)]|true|none|none|
+|pagination|object|true|none|none|
+|» total|integer|true|none|none|
+|» page|integer|true|none|none|
+|» limit|integer|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## Get a catalog provider
+
+> Code samples
+
+```bash
+curl https://api.nango.dev/catalog/string \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /catalog/{provider}`
+
+Returns one provider from the catalog by its slug. Requires an environment API key.
+
+<h3 id="get-a-catalog-provider-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|provider|path|string|true|The provider slug, for example `google-calendar`|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "name": "string",
+    "display_name": "string",
+    "categories": [
+      "string"
+    ],
+    "auth_mode": "string",
+    "logo_url": "string",
+    "docs": "string",
+    "docs_connect": "string",
+    "setup_guide_url": "string",
+    "default_scopes": [
+      "string"
+    ],
+    "setup": {
+      "type": "nango-managed-app",
+      "scopes": [
+        "string"
+      ]
+    },
+    "function_counts": {
+      "tool": 0,
+      "sync": 0
+    }
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+<h3 id="get-a-catalog-provider-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully returned the provider|Inline|
+|400|Bad Request|Bad request|[StdError](#schemastderror)|
+|401|Unauthorized|Unauthorized|[StdError](#schemastderror)|
+|403|Forbidden|Forbidden|[StdError](#schemastderror)|
+|404|Not Found|Not Found|[StdError](#schemastderror)|
+
+<h3 id="get-a-catalog-provider-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CatalogProvider](#schemacatalogprovider)|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## List a catalog provider's functions
+
+> Code samples
+
+```bash
+curl https://api.nango.dev/catalog/string/functions \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /catalog/{provider}/functions`
+
+Returns the prebuilt functions Nango offers for a provider. Requires an environment API key.
+
+<h3 id="list-a-catalog-providers-functions-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|provider|path|string|true|The provider slug, for example `google-calendar`|
+|type|query|string|false|Filter by function type.|
+|search|query|string|false|Matches the function name and description, ignoring case, accents, spaces, and punctuation. A search with no letters (A-Z) or digits returns 400.|
+|page|query|integer|false|none|
+|limit|query|integer|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|type|sync|
+|type|tool|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": [
+    {
+      "name": "string",
+      "type": "sync",
+      "description": "string",
+      "meta": {
+        "instructions": "string",
+        "required_scopes": {
+          "all": [
+            "string"
+          ]
+        },
+        "tags": {
+          "property1": "string",
+          "property2": "string"
+        }
+      }
+    }
+  ],
+  "pagination": {
+    "total": 0,
+    "page": 0,
+    "limit": 0
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+<h3 id="list-a-catalog-providers-functions-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully returned the provider's functions, sorted by name|Inline|
+|400|Bad Request|Bad request|[StdError](#schemastderror)|
+|401|Unauthorized|Unauthorized|[StdError](#schemastderror)|
+|403|Forbidden|Forbidden|[StdError](#schemastderror)|
+|404|Not Found|Not Found|[StdError](#schemastderror)|
+
+<h3 id="list-a-catalog-providers-functions-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[[CatalogFunction](#schemacatalogfunction)]|true|none|none|
+|pagination|object|true|none|none|
+|» total|integer|true|none|none|
+|» page|integer|true|none|none|
+|» limit|integer|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
+## Get a catalog function
+
+> Code samples
+
+```bash
+curl https://api.nango.dev/catalog/string/functions/string \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /catalog/{provider}/functions/{name}`
+
+Returns one prebuilt function with its input and output schemas. Requires an environment API key.
+
+<h3 id="get-a-catalog-function-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|provider|path|string|true|The provider slug, for example `google-calendar`|
+|name|path|string|true|The function name|
+|type|query|string|false|Filter by function type. When omitted and a tool and a sync share the name, the tool is returned.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|type|sync|
+|type|tool|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "data": {
+    "name": "string",
+    "type": "tool",
+    "description": "string",
+    "meta": {
+      "instructions": "string",
+      "required_scopes": {
+        "all": [
+          "string"
+        ]
+      },
+      "tags": {
+        "property1": "string",
+        "property2": "string"
+      }
+    },
+    "input_json_schema": {},
+    "output_json_schema": {}
+  }
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 403 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+<h3 id="get-a-catalog-function-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successfully returned the function|Inline|
+|400|Bad Request|Bad request|[StdError](#schemastderror)|
+|401|Unauthorized|Unauthorized|[StdError](#schemastderror)|
+|403|Forbidden|Forbidden|[StdError](#schemastderror)|
+|404|Not Found|Not Found|[StdError](#schemastderror)|
+
+<h3 id="get-a-catalog-function-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|data|[CatalogFunctionDetail](#schemacatalogfunctiondetail)|true|none|A catalog function with its schemas. The extra fields depend on `type`.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 ## List all providers
 
 > Code samples
@@ -651,6 +1198,7 @@ Returns a list of integrations
       "display_name": "string",
       "provider": "string",
       "logo": "string",
+      "auth_mode": "string",
       "created_at": "1970-01-01T00:00:00Z",
       "updated_at": "1970-01-01T00:00:00Z",
       "forward_webhooks": true,
@@ -817,6 +1365,7 @@ Create an integration
     "display_name": "string",
     "provider": "string",
     "logo": "string",
+    "auth_mode": "string",
     "created_at": "1970-01-01T00:00:00Z",
     "updated_at": "1970-01-01T00:00:00Z",
     "forward_webhooks": true,
@@ -935,6 +1484,7 @@ Deprecated: use `POST /integrations` with `credentials: { "type": "NANGO_MANAGED
     "display_name": "string",
     "provider": "string",
     "logo": "string",
+    "auth_mode": "string",
     "created_at": "1970-01-01T00:00:00Z",
     "updated_at": "1970-01-01T00:00:00Z",
     "forward_webhooks": true,
@@ -1033,6 +1583,7 @@ Returns a specific integration
     "display_name": "string",
     "provider": "string",
     "logo": "string",
+    "auth_mode": "string",
     "created_at": "1970-01-01T00:00:00Z",
     "updated_at": "1970-01-01T00:00:00Z",
     "forward_webhooks": true,
@@ -1297,6 +1848,7 @@ Edit an integration
     "display_name": "string",
     "provider": "string",
     "logo": "string",
+    "auth_mode": "string",
     "created_at": "1970-01-01T00:00:00Z",
     "updated_at": "1970-01-01T00:00:00Z",
     "forward_webhooks": true,
@@ -5444,12 +5996,59 @@ Retrieves the result of an asynchronous action. See [Asynchronous action documen
 }
 ```
 
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
 > 404 Response
 
 ```json
 {
   "error": {
-    "message": "Action not completed yet"
+    "code": "not_found",
+    "message": "No action '35f461d4-e681-4957-ab14-c0ae1609431d' found"
+  }
+}
+```
+
+> 410 Response
+
+```json
+{
+  "error": {
+    "code": "action_script_runtime_error",
+    "message": "string",
+    "payload": null,
+    "additional_properties": null
+  }
+}
+```
+
+> 424 Response
+
+```json
+{
+  "error": {
+    "code": "script_http_error",
+    "payload": null,
+    "upstream": {
+      "status": 0,
+      "headers": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "body": null
+    }
   }
 }
 ```
@@ -5459,9 +6058,11 @@ Retrieves the result of an asynchronous action. See [Asynchronous action documen
 ```json
 {
   "error": {
-    "message": "string",
     "code": "string",
-    "payload": {}
+    "message": "string",
+    "errors": [
+      {}
+    ]
   }
 }
 ```
@@ -5471,8 +6072,11 @@ Retrieves the result of an asynchronous action. See [Asynchronous action documen
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The action has completed successfully (output cannot exceed 2MB)|Inline|
-|404|Not Found|No results. The action has not completed yet|Inline|
-|500|Internal Server Error|The action has completed with an error|Inline|
+|400|Bad Request|Invalid request, or the action function failed, for example with `invalid_action_input`|Inline|
+|404|Not Found|The action was not found, or has not completed yet|[StdError](#schemastderror)|
+|410|Gone|The action was cancelled before it finished|[ActionError](#schemaactionerror)|
+|424|Failed Dependency|The action function made an HTTP call that failed, or exceeded the Nango API rate limit|Inline|
+|500|Internal Server Error|The action function failed, or a server error occurred|Inline|
 
 <h3 id="get-action-result-deprecated-responseschema">Response Schema</h3>
 
@@ -5482,21 +6086,26 @@ Status Code **200**
 |---|---|---|---|---|
 |your-properties|string|false|none|The data returned by the action|
 
-Status Code **404**
+Status Code **400**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|error|object|false|none|none|
-|» message|string|false|none|none|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|[ActionError](#schemaactionerror)|false|none|The action function failed.|
+
+Status Code **424**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[ActionHttpError](#schemaactionhttperror)|false|none|An HTTP call made by the action function failed.|
+|*anyOf*|[ActionApiRateLimitError](#schemaactionapiratelimiterror)|false|none|The action function made too many calls to the Nango API.|
 
 Status Code **500**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|error|object|false|none|none|
-|» message|string|false|none|none|
-|» code|string|false|none|none|
-|» payload|object|false|none|none|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|[ActionError](#schemaactionerror)|false|none|The action function failed.|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -5743,7 +6352,40 @@ Legacy action execution. Use POST /connections/{connectionId}/tools/{name}/calls
 
 ```json
 {
-  "message": "string"
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 410 Response
+
+```json
+{
+  "error": {
+    "code": "action_script_runtime_error",
+    "message": "string",
+    "payload": null,
+    "additional_properties": null
+  }
 }
 ```
 
@@ -5752,15 +6394,15 @@ Legacy action execution. Use POST /connections/{connectionId}/tools/{name}/calls
 ```json
 {
   "error": {
-    "message": "string",
-    "code": "string",
-    "payload": {},
+    "code": "script_http_error",
+    "payload": null,
     "upstream": {
       "status": 0,
       "headers": {
-        "content-type": "string"
+        "property1": "string",
+        "property2": "string"
       },
-      "body": {}
+      "body": null
     }
   }
 }
@@ -5771,9 +6413,11 @@ Legacy action execution. Use POST /connections/{connectionId}/tools/{name}/calls
 ```json
 {
   "error": {
-    "message": "string",
     "code": "string",
-    "payload": {}
+    "message": "string",
+    "errors": [
+      {}
+    ]
   }
 }
 ```
@@ -5783,9 +6427,11 @@ Legacy action execution. Use POST /connections/{connectionId}/tools/{name}/calls
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The result of the action.|Inline|
-|400|Bad Request|Invalid request|Inline|
-|424|Failed Dependency|Action http error|Inline|
-|500|Internal Server Error|Action error|Inline|
+|400|Bad Request|Invalid request, or the action function failed, for example with `invalid_action_input`|Inline|
+|404|Not Found|Not Found|[StdError](#schemastderror)|
+|410|Gone|The action was cancelled before it finished|[ActionError](#schemaactionerror)|
+|424|Failed Dependency|The action function made an HTTP call that failed, or exceeded the Nango API rate limit|Inline|
+|500|Internal Server Error|The action function failed, or a server error occurred|Inline|
 
 <h3 id="trigger-an-action-deprecated-responseschema">Response Schema</h3>
 
@@ -5803,30 +6449,22 @@ Status Code **400**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|message|string|false|none|none|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|[ActionError](#schemaactionerror)|false|none|The action function failed.|
 
 Status Code **424**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|error|object|true|none|none|
-|» message|string|true|none|none|
-|» code|string|true|none|none|
-|» payload|object|true|none|none|
-|» upstream|object|false|none|none|
-|» » status|integer|false|none|none|
-|» » headers|object|false|none|none|
-|» » » content-type|string|false|none|none|
-|» » body|object|false|none|none|
+|*anyOf*|[ActionHttpError](#schemaactionhttperror)|false|none|An HTTP call made by the action function failed.|
+|*anyOf*|[ActionApiRateLimitError](#schemaactionapiratelimiterror)|false|none|The action function made too many calls to the Nango API.|
 
 Status Code **500**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|error|object|true|none|none|
-|» message|string|true|none|none|
-|» code|string|true|none|none|
-|» payload|object|true|none|none|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|[ActionError](#schemaactionerror)|false|none|The action function failed.|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7637,6 +8275,7 @@ bearerAuth
 
 ```bash
 curl 'https://api.nango.dev/proxy/string?%24ANY_QUERY_PARAMS=string' \
+  -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H 'Connection-Id: string' \
   -H 'Provider-Config-Key: string'
@@ -7660,11 +8299,125 @@ Make a GET request with the Proxy.
 |Decompress|header|string|false|Override the decompress option when making requests. Optional, defaults to false|
 |nango-proxy-$ANY_HEADER|header|string|false|Any other headers you send are passed on to the external API|
 
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 402 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 424 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
 <h3 id="proxy-get-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The response exactly as returned by the external API|None|
+|400|Bad Request|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|402|Payment Required|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|404|Not Found|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|424|Failed Dependency|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|500|Internal Server Error|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+
+<h3 id="proxy-get-request-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **402**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **424**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7679,6 +8432,7 @@ bearerAuth
 curl https://api.nango.dev/proxy/string \
   -X PUT \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H 'Connection-Id: string' \
   -H 'Provider-Config-Key: string' \
@@ -7713,11 +8467,125 @@ Make a PUT request with the Proxy.
 |body|body|object|false|none|
 |» $ANY_BODY_PARAMS|body|string|false|none|
 
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 402 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 424 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
 <h3 id="proxy-put-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The response exactly as returned by the external API|None|
+|400|Bad Request|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|402|Payment Required|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|404|Not Found|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|424|Failed Dependency|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|500|Internal Server Error|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+
+<h3 id="proxy-put-request-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **402**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **424**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7732,6 +8600,7 @@ bearerAuth
 curl https://api.nango.dev/proxy/string \
   -X POST \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H 'Connection-Id: string' \
   -H 'Provider-Config-Key: string' \
@@ -7766,11 +8635,125 @@ Make a POST request with the Proxy.
 |body|body|object|false|none|
 |» $ANY_BODY_PARAMS|body|string|false|none|
 
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 402 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 424 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
 <h3 id="proxy-post-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The response exactly as returned by the external API|None|
+|400|Bad Request|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|402|Payment Required|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|404|Not Found|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|424|Failed Dependency|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|500|Internal Server Error|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+
+<h3 id="proxy-post-request-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **402**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **424**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7784,6 +8767,7 @@ bearerAuth
 ```bash
 curl 'https://api.nango.dev/proxy/string?%24ANY_QUERY_PARAMS=string' \
   -X DELETE \
+  -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H 'Connection-Id: string' \
   -H 'Provider-Config-Key: string'
@@ -7806,11 +8790,125 @@ Make a DELETE request with the Proxy.
 |Decompress|header|string|false|Override the decompress option when making requests. Optional, defaults to false|
 |nango-proxy-$ANY_HEADER|header|string|false|Any other headers you send are passed on to the external API|
 
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 402 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 424 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
 <h3 id="proxy-delete-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The response exactly as returned by the external API|None|
+|400|Bad Request|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|402|Payment Required|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|404|Not Found|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|424|Failed Dependency|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|500|Internal Server Error|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+
+<h3 id="proxy-delete-request-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **402**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **424**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7825,6 +8923,7 @@ bearerAuth
 curl https://api.nango.dev/proxy/string \
   -X PATCH \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H 'Connection-Id: string' \
   -H 'Provider-Config-Key: string' \
@@ -7859,11 +8958,125 @@ Make a PATCH request with the Proxy.
 |body|body|object|false|none|
 |» $ANY_BODY_PARAMS|body|string|false|none|
 
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 402 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 424 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "errors": [
+      {}
+    ]
+  }
+}
+```
+
 <h3 id="proxy-patch-request-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|The response exactly as returned by the external API|None|
+|400|Bad Request|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|402|Payment Required|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|404|Not Found|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|424|Failed Dependency|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+|500|Internal Server Error|An error from Nango or from the external API.<br>Nango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.<br>Errors from the external API keep the external API's status and body.<br>|Inline|
+
+<h3 id="proxy-patch-request-responseschema">Response Schema</h3>
+
+Status Code **400**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **402**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **404**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **424**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
+
+Status Code **500**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anyOf*|[StdError](#schemastderror)|false|none|none|
+|*anyOf*|object|false|none|The external API's response body|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -7999,12 +9212,28 @@ Create a new connect session
 |---|---|---|---|---|
 |body|body|[ConnectSessionInput](#schemaconnectsessioninput)|true|none|
 |» tags|body|[Tags](#schematags)|false|Connection tags (key/value strings). Keys are normalized to lowercase.|
-|» end_user|body|[ConnectSessionInputEndUser](#schemaconnectsessioninputenduser)|false|**Deprecated.** Deprecated, use tags instead|
-|» organization|body|[ConnectSessionInputOrganization](#schemaconnectsessioninputorganization)|false|**Deprecated.** Deprecated, use tags instead|
+|» end_user|body|object|false|**Deprecated.** Deprecated, use tags instead|
+|» » id|body|string|true|**Deprecated.** Uniquely identifies the end user.|
+|» » email|body|string|false|**Deprecated.**|
+|» » display_name|body|string|false|**Deprecated.**|
+|» » tags|body|object|false|**Deprecated.** Tags associated with the end user. Only accepts strings values, up to 64 keys.|
+|» » » **additionalProperties**|body|string|false|none|
+|» organization|body|object|false|**Deprecated.** Deprecated, use tags instead|
+|» » id|body|string|true|Uniquely identifies the organization the end user belongs to|
+|» » display_name|body|string|false|none|
 |» allowed_integrations|body|[string]|false|Filters which integrations the end user can interact with|
-|» integrations_config_defaults|body|[ConnectSessionInputIntegrationsConfigDefaults](#schemaconnectsessioninputintegrationsconfigdefaults)|false|none|
-|» overrides|body|[ConnectSessionInputOverrides](#schemaconnectsessioninputoverrides)|false|none|
-|» webhook_url_override|body|[ConnectSessionInputWebhookUrlOverride](#schemaconnectsessioninputwebhookurloverride)|false|Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).|
+|» integrations_config_defaults|body|object|false|none|
+|» » **additionalProperties**|body|object|false|the unique name of an integration|
+|» » » user_scopes|body|string|false|User scopes (for Slack only)|
+|» » » authorization_params|body|object|false|Query params passed to the OAuth flow (for OAuth2 only)|
+|» » » connection_config|body|object|false|none|
+|» » » » oauth_scopes_override|body|string|false|Override oauth scopes|
+|» » » » oauth_client_id_override|body|string|false|Set to empty string to allow end-users to provide their own OAuth client ID in Connect UI|
+|» » » » oauth_client_secret_override|body|string|false|Set to empty string to allow end-users to provide their own OAuth client secret in Connect UI|
+|» overrides|body|object|false|none|
+|» » **additionalProperties**|body|object|false|The unique name of an integration|
+|» » » docs_connect|body|string|false|Override the url of the docs we point to in the connect flow|
+|» webhook_url_override|body|string|false|Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).|
 
 > Example responses
 
@@ -8015,7 +9244,8 @@ Create a new connect session
   "data": {
     "token": "string",
     "connect_link": "string",
-    "expires_at": "1970-01-01T00:00:00Z"
+    "expires_at": "1970-01-01T00:00:00Z",
+    "browser_binding_token": "string"
   }
 }
 ```
@@ -8202,11 +9432,27 @@ The connection keeps its connection ID. When the user authorizes, the connection
 |» connection_id|body|string|true|none|
 |» integration_id|body|string|true|none|
 |» tags|body|[Tags](#schematags)|false|Connection tags (key/value strings). Keys are normalized to lowercase.|
-|» end_user|body|[ConnectSessionInputEndUser](#schemaconnectsessioninputenduser)|false|**Deprecated.** Deprecated, use tags instead|
-|» organization|body|[ConnectSessionInputOrganization](#schemaconnectsessioninputorganization)|false|**Deprecated.** Deprecated, use tags instead|
-|» integrations_config_defaults|body|[ConnectSessionInputIntegrationsConfigDefaults](#schemaconnectsessioninputintegrationsconfigdefaults)|false|none|
-|» overrides|body|[ConnectSessionInputOverrides](#schemaconnectsessioninputoverrides)|false|none|
-|» webhook_url_override|body|[ConnectSessionInputWebhookUrlOverride](#schemaconnectsessioninputwebhookurloverride)|false|Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).|
+|» end_user|body|object|false|**Deprecated.** Deprecated, use tags instead|
+|» » id|body|string|true|**Deprecated.** Uniquely identifies the end user.|
+|» » email|body|string|false|**Deprecated.**|
+|» » display_name|body|string|false|**Deprecated.**|
+|» » tags|body|object|false|**Deprecated.** Tags associated with the end user. Only accepts strings values, up to 64 keys.|
+|» » » **additionalProperties**|body|string|false|none|
+|» organization|body|object|false|**Deprecated.** Deprecated, use tags instead|
+|» » id|body|string|true|Uniquely identifies the organization the end user belongs to|
+|» » display_name|body|string|false|none|
+|» integrations_config_defaults|body|object|false|none|
+|» » **additionalProperties**|body|object|false|the unique name of an integration|
+|» » » user_scopes|body|string|false|User scopes (for Slack only)|
+|» » » authorization_params|body|object|false|Query params passed to the OAuth flow (for OAuth2 only)|
+|» » » connection_config|body|object|false|none|
+|» » » » oauth_scopes_override|body|string|false|Override oauth scopes|
+|» » » » oauth_client_id_override|body|string|false|Set to empty string to allow end-users to provide their own OAuth client ID in Connect UI|
+|» » » » oauth_client_secret_override|body|string|false|Set to empty string to allow end-users to provide their own OAuth client secret in Connect UI|
+|» overrides|body|object|false|none|
+|» » **additionalProperties**|body|object|false|The unique name of an integration|
+|» » » docs_connect|body|string|false|Override the url of the docs we point to in the connect flow|
+|» webhook_url_override|body|string|false|Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).|
 
 > Example responses
 
@@ -8217,7 +9463,8 @@ The connection keeps its connection ID. When the user authorizes, the connection
   "data": {
     "token": "string",
     "connect_link": "string",
-    "expires_at": "1970-01-01T00:00:00Z"
+    "expires_at": "1970-01-01T00:00:00Z",
+    "browser_binding_token": "string"
   }
 }
 ```
@@ -8294,7 +9541,8 @@ Retrieve a connect session
   "data": {
     "token": "string",
     "connect_link": "string",
-    "expires_at": "1970-01-01T00:00:00Z"
+    "expires_at": "1970-01-01T00:00:00Z",
+    "browser_binding_token": "string"
   }
 }
 ```
@@ -8462,6 +9710,127 @@ bearerAuth
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |error|object|false|none|none|
+
+<h2 id="tocS_ActionError">ActionError</h2>
+<!-- backwards compatibility -->
+<a id="schemaactionerror"></a>
+<a id="schema_ActionError"></a>
+<a id="tocSactionerror"></a>
+<a id="tocsactionerror"></a>
+
+```json
+{
+  "error": {
+    "code": "action_script_runtime_error",
+    "message": "string",
+    "payload": null,
+    "additional_properties": null
+  }
+}
+```
+
+The action function failed.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|object|true|none|none|
+
+<h2 id="tocS_ActionUpstreamResponse">ActionUpstreamResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemaactionupstreamresponse"></a>
+<a id="schema_ActionUpstreamResponse"></a>
+<a id="tocSactionupstreamresponse"></a>
+<a id="tocsactionupstreamresponse"></a>
+
+```json
+{
+  "status": 0,
+  "headers": {
+    "property1": "string",
+    "property2": "string"
+  },
+  "body": null
+}
+```
+
+The external API's response.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|status|integer|false|none|none|
+|headers|object|false|none|Only `content-type` and `x-rate*` headers are included.|
+|body|object|false|none|none|
+
+<h2 id="tocS_ActionHttpError">ActionHttpError</h2>
+<!-- backwards compatibility -->
+<a id="schemaactionhttperror"></a>
+<a id="schema_ActionHttpError"></a>
+<a id="tocSactionhttperror"></a>
+<a id="tocsactionhttperror"></a>
+
+```json
+{
+  "error": {
+    "code": "script_http_error",
+    "payload": null,
+    "upstream": {
+      "status": 0,
+      "headers": {
+        "property1": "string",
+        "property2": "string"
+      },
+      "body": null
+    }
+  }
+}
+```
+
+An HTTP call made by the action function failed.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|object|true|none|none|
+
+<h2 id="tocS_ActionApiRateLimitError">ActionApiRateLimitError</h2>
+<!-- backwards compatibility -->
+<a id="schemaactionapiratelimiterror"></a>
+<a id="schema_ActionApiRateLimitError"></a>
+<a id="tocSactionapiratelimiterror"></a>
+<a id="tocsactionapiratelimiterror"></a>
+
+```json
+{
+  "error": {
+    "code": "script_api_rate_limit_error",
+    "message": "string",
+    "payload": null,
+    "additional_properties": {
+      "upstream_response": {
+        "status": 0,
+        "headers": {
+          "property1": "string",
+          "property2": "string"
+        },
+        "body": null
+      }
+    }
+  }
+}
+```
+
+The action function made too many calls to the Nango API.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|error|object|true|none|none|
 
 <h2 id="tocS_RunnableFunctionType">RunnableFunctionType</h2>
 <!-- backwards compatibility -->
@@ -8686,7 +10055,7 @@ An HTTP-triggered function with resolved input and output schemas.
 |description|string|true|none|none|
 |input_json_schema|object \| null|true|none|Input JSON Schema with its referenced definitions, or null when absent or unresolved.|
 |output_json_schema|object \| null|true|none|Output JSON Schema with its referenced definitions, or null when absent or unresolved.|
-|meta|object|true|none|none|
+|meta|[FunctionMeta](#schemafunctionmeta)|true|none|none|
 
 #### Enumerated Values
 
@@ -8732,6 +10101,228 @@ A catalog tool definition.
 |Property|Value|
 |---|---|
 |type|tool|
+
+<h2 id="tocS_CatalogProvider">CatalogProvider</h2>
+<!-- backwards compatibility -->
+<a id="schemacatalogprovider"></a>
+<a id="schema_CatalogProvider"></a>
+<a id="tocScatalogprovider"></a>
+<a id="tocscatalogprovider"></a>
+
+```json
+{
+  "name": "string",
+  "display_name": "string",
+  "categories": [
+    "string"
+  ],
+  "auth_mode": "string",
+  "logo_url": "string",
+  "docs": "string",
+  "docs_connect": "string",
+  "setup_guide_url": "string",
+  "default_scopes": [
+    "string"
+  ],
+  "setup": {
+    "type": "nango-managed-app",
+    "scopes": [
+      "string"
+    ]
+  },
+  "function_counts": {
+    "tool": 0,
+    "sync": 0
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|The provider slug. Pass it as `provider` when you create an integration.|
+|display_name|string|true|none|none|
+|categories|[string]|true|none|none|
+|auth_mode|string|true|none|How end users authenticate with this API, for example `OAUTH2` or `API_KEY`|
+|logo_url|string|true|none|none|
+|docs|string|true|none|The provider's page in the Nango docs|
+|docs_connect|string \| null|true|none|The guide for end users connecting their account|
+|setup_guide_url|string \| null|true|none|The guide for registering your own OAuth app with this API|
+|default_scopes|[string]|true|none|none|
+|setup|object|true|none|What you need to do before you create the integration. `type` says which case applies.|
+|function_counts|object|true|none|none|
+
+<h2 id="tocS_FunctionMeta">FunctionMeta</h2>
+<!-- backwards compatibility -->
+<a id="schemafunctionmeta"></a>
+<a id="schema_FunctionMeta"></a>
+<a id="tocSfunctionmeta"></a>
+<a id="tocsfunctionmeta"></a>
+
+```json
+{
+  "instructions": "string",
+  "required_scopes": {
+    "all": [
+      "string"
+    ]
+  },
+  "tags": {
+    "property1": "string",
+    "property2": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|instructions|string|false|none|Guidance on when and how to call the tool. Tools only.|
+|required_scopes|[RequiredScopes](#schemarequiredscopes)|false|none|The provider scopes the function needs. Indicative; Nango doesn't enforce them. Absent when unknown.|
+|tags|object|true|none|Other tool tags, such as `read_only_hint`, `destructive_hint` and `idempotent_hint`. Empty for actions and syncs.|
+
+<h2 id="tocS_RequiredScopes">RequiredScopes</h2>
+<!-- backwards compatibility -->
+<a id="schemarequiredscopes"></a>
+<a id="schema_RequiredScopes"></a>
+<a id="tocSrequiredscopes"></a>
+<a id="tocsrequiredscopes"></a>
+
+```json
+{
+  "all": [
+    "string"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|object|false|none|Every listed scope is required.|
+|all|[string]|true|none|none|
+|*oneOf*|object|false|none|At least one listed scope is required.|
+|any|[string]|true|none|none|
+|*oneOf*|object|false|none|No scopes are required.|
+|none|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|none|true|
+
+<h2 id="tocS_CatalogFunction">CatalogFunction</h2>
+<!-- backwards compatibility -->
+<a id="schemacatalogfunction"></a>
+<a id="schema_CatalogFunction"></a>
+<a id="tocScatalogfunction"></a>
+<a id="tocscatalogfunction"></a>
+
+```json
+{
+  "name": "string",
+  "type": "sync",
+  "description": "string",
+  "meta": {
+    "instructions": "string",
+    "required_scopes": {
+      "all": [
+        "string"
+      ]
+    },
+    "tags": {
+      "property1": "string",
+      "property2": "string"
+    }
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|name|string|true|none|none|
+|type|string|true|none|The function type. Tools are available on an integration as soon as you create it. Syncs run only after you deploy them with `POST /functions/deployments` (`type: template`).<br>|
+|description|string \| null|true|none|none|
+|meta|[FunctionMeta](#schemafunctionmeta)|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|sync|
+|type|tool|
+
+<h2 id="tocS_CatalogFunctionDetail">CatalogFunctionDetail</h2>
+<!-- backwards compatibility -->
+<a id="schemacatalogfunctiondetail"></a>
+<a id="schema_CatalogFunctionDetail"></a>
+<a id="tocScatalogfunctiondetail"></a>
+<a id="tocscatalogfunctiondetail"></a>
+
+```json
+{
+  "name": "string",
+  "type": "tool",
+  "description": "string",
+  "meta": {
+    "instructions": "string",
+    "required_scopes": {
+      "all": [
+        "string"
+      ]
+    },
+    "tags": {
+      "property1": "string",
+      "property2": "string"
+    }
+  },
+  "input_json_schema": {},
+  "output_json_schema": {}
+}
+```
+
+A catalog function with its schemas. The extra fields depend on `type`.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|object|false|none|none|
+|name|string|true|none|none|
+|type|string|true|none|The function type. Tools are available on an integration as soon as you create it. Syncs run only after you deploy them with `POST /functions/deployments` (`type: template`).<br>|
+|description|string \| null|true|none|none|
+|meta|[FunctionMeta](#schemafunctionmeta)|true|none|none|
+|type|string|true|none|none|
+|input_json_schema|object \| null|true|none|Input JSON Schema with its referenced definitions, or null when absent.|
+|output_json_schema|object \| null|true|none|Output JSON Schema with its referenced definitions, or null when absent.|
+|*oneOf*|object|false|none|none|
+|name|string|true|none|none|
+|type|string|true|none|The function type. Tools are available on an integration as soon as you create it. Syncs run only after you deploy them with `POST /functions/deployments` (`type: template`).<br>|
+|description|string \| null|true|none|none|
+|meta|[FunctionMeta](#schemafunctionmeta)|true|none|none|
+|type|string|true|none|none|
+|input|string \| null|true|none|The metadata model name|
+|returns|[string]|true|none|The record model names|
+|json_schema|object \| null|true|none|JSON Schema for the models|
+|runs|string \| null|true|none|Schedule expression, e.g. `every day`.|
+|auto_start|boolean|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|sync|
+|type|tool|
+|type|tool|
+|type|sync|
+|type|tool|
+|type|sync|
 
 <h2 id="tocS_ProviderTemplateFunction">ProviderTemplateFunction</h2>
 <!-- backwards compatibility -->
@@ -8851,7 +10442,7 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
 |description|string|true|none|none|
 |input_json_schema|object \| null|true|none|Input JSON Schema with its referenced definitions, or null when absent or unresolved.|
 |output_json_schema|object \| null|true|none|Output JSON Schema with its referenced definitions, or null when absent or unresolved.|
-|meta|object|true|none|none|
+|meta|[FunctionMeta](#schemafunctionmeta)|true|none|none|
 |id|number \| null|true|none|Deployed function id. `null` for a Nango catalog tool and for a tool, which is identified by its `uuid`.|
 |enabled|boolean|true|none|Whether the function is enabled. Always `true` for deprecated action definitions, including a deployed action whose stored configuration is disabled. Syncs, on-event functions, and tools report the stored value.|
 |last_deployed|string \| null(date-time)|true|none|ISO-8601 timestamp. `null` for a Nango catalog tool.|
@@ -9916,6 +11507,7 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
   "display_name": "string",
   "provider": "string",
   "logo": "string",
+  "auth_mode": "string",
   "created_at": "1970-01-01T00:00:00Z",
   "updated_at": "1970-01-01T00:00:00Z",
   "forward_webhooks": true,
@@ -9933,6 +11525,7 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
 |display_name|string|true|none|The provider display name.|
 |provider|string|true|none|The Nango API Configuration.|
 |logo|string|false|none|Absolute path to the logo of this integration (svg)|
+|auth_mode|string|true|none|How end users authenticate with the provider, e.g. `OAUTH2` or `API_KEY`.|
 |created_at|string(date-time)|true|none|When it was created|
 |updated_at|string(date-time)|true|none|Last time it was updated|
 |forward_webhooks|boolean|false|none|Whether webhooks received from this integration's provider are forwarded to your backend.|
@@ -9951,6 +11544,7 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
   "display_name": "string",
   "provider": "string",
   "logo": "string",
+  "auth_mode": "string",
   "created_at": "1970-01-01T00:00:00Z",
   "updated_at": "1970-01-01T00:00:00Z",
   "forward_webhooks": true,
@@ -9976,6 +11570,7 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
 |display_name|string|true|none|The provider display name.|
 |provider|string|true|none|The Nango API Configuration.|
 |logo|string|false|none|Absolute path to the logo of this integration (svg)|
+|auth_mode|string|true|none|How end users authenticate with the provider, e.g. `OAUTH2` or `API_KEY`.|
 |created_at|string(date-time)|true|none|When it was created|
 |updated_at|string(date-time)|true|none|Last time it was updated|
 |forward_webhooks|boolean|false|none|Whether webhooks received from this integration's provider are forwarded to your backend.|
@@ -10049,12 +11644,12 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |tags|[Tags](#schematags)|false|none|Connection tags (key/value strings). Keys are normalized to lowercase.|
-|end_user|[ConnectSessionInputEndUser](#schemaconnectsessioninputenduser)|false|none|**Deprecated.** Deprecated, use tags instead|
-|organization|[ConnectSessionInputOrganization](#schemaconnectsessioninputorganization)|false|none|**Deprecated.** Deprecated, use tags instead|
+|end_user|object|false|none|**Deprecated.** Deprecated, use tags instead|
+|organization|object|false|none|**Deprecated.** Deprecated, use tags instead|
 |allowed_integrations|[string]|false|none|Filters which integrations the end user can interact with|
-|integrations_config_defaults|[ConnectSessionInputIntegrationsConfigDefaults](#schemaconnectsessioninputintegrationsconfigdefaults)|false|none|none|
-|overrides|[ConnectSessionInputOverrides](#schemaconnectsessioninputoverrides)|false|none|none|
-|webhook_url_override|[ConnectSessionInputWebhookUrlOverride](#schemaconnectsessioninputwebhookurloverride)|false|none|Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).|
+|integrations_config_defaults|object|false|none|none|
+|overrides|object|false|none|none|
+|webhook_url_override|string|false|none|Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).|
 
 <h2 id="tocS_ConnectSessionReconnectInput">ConnectSessionReconnectInput</h2>
 <!-- backwards compatibility -->
@@ -10123,11 +11718,11 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
 |connection_id|string|true|none|none|
 |integration_id|string|true|none|none|
 |tags|[Tags](#schematags)|false|none|Connection tags (key/value strings). Keys are normalized to lowercase.|
-|end_user|[ConnectSessionInputEndUser](#schemaconnectsessioninputenduser)|false|none|**Deprecated.** Deprecated, use tags instead|
-|organization|[ConnectSessionInputOrganization](#schemaconnectsessioninputorganization)|false|none|**Deprecated.** Deprecated, use tags instead|
-|integrations_config_defaults|[ConnectSessionInputIntegrationsConfigDefaults](#schemaconnectsessioninputintegrationsconfigdefaults)|false|none|none|
-|overrides|[ConnectSessionInputOverrides](#schemaconnectsessioninputoverrides)|false|none|none|
-|webhook_url_override|[ConnectSessionInputWebhookUrlOverride](#schemaconnectsessioninputwebhookurloverride)|false|none|Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).|
+|end_user|object|false|none|**Deprecated.** Deprecated, use tags instead|
+|organization|object|false|none|**Deprecated.** Deprecated, use tags instead|
+|integrations_config_defaults|object|false|none|none|
+|overrides|object|false|none|none|
+|webhook_url_override|string|false|none|Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).|
 
 <h2 id="tocS_ConnectSession">ConnectSession</h2>
 <!-- backwards compatibility -->
@@ -10140,7 +11735,8 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
 {
   "token": "string",
   "connect_link": "string",
-  "expires_at": "1970-01-01T00:00:00Z"
+  "expires_at": "1970-01-01T00:00:00Z",
+  "browser_binding_token": "string"
 }
 ```
 
@@ -10151,6 +11747,7 @@ A listed function (sync, deprecated action, on-event, or tool) merged with its a
 |token|string|true|none|The connect session token|
 |connect_link|string|false|none|The URL to directly connect the user to the integration. This can be used as a magic link.|
 |expires_at|string(date-time)|true|none|When the token expires|
+|browser_binding_token|string|false|none|Value for the `nango_connect_session_binding` cookie. Returned only by `POST /connect/sessions` and `POST /connect/sessions/reconnect`, and absent when the instance has no signing key. Set it as an HttpOnly cookie on the Nango host so the session is bound to that browser. Only enforced on self-hosted instances that enable connect session browser binding.|
 
 <h2 id="tocS_AllAuthCredentials">AllAuthCredentials</h2>
 <!-- backwards compatibility -->
@@ -11248,129 +12845,3 @@ Integration credentials schema accepted in create/update request bodies. Only `t
 |type|CUSTOM|
 |type|MCP_OAUTH2_GENERIC|
 |type|MCP_OAUTH2|
-
-<h2 id="tocS_ConnectSessionInputEndUser">ConnectSessionInputEndUser</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectsessioninputenduser"></a>
-<a id="schema_ConnectSessionInputEndUser"></a>
-<a id="tocSconnectsessioninputenduser"></a>
-<a id="tocsconnectsessioninputenduser"></a>
-
-```json
-{
-  "id": "string",
-  "email": "string",
-  "display_name": "string",
-  "tags": {
-    "property1": "string",
-    "property2": "string"
-  }
-}
-```
-
-Deprecated, use tags instead
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|string|true|none|**Deprecated.** Uniquely identifies the end user.|
-|email|string|false|none|**Deprecated.**|
-|display_name|string|false|none|**Deprecated.**|
-|tags|object|false|none|**Deprecated.** Tags associated with the end user. Only accepts strings values, up to 64 keys.|
-
-<h2 id="tocS_ConnectSessionInputOrganization">ConnectSessionInputOrganization</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectsessioninputorganization"></a>
-<a id="schema_ConnectSessionInputOrganization"></a>
-<a id="tocSconnectsessioninputorganization"></a>
-<a id="tocsconnectsessioninputorganization"></a>
-
-```json
-{
-  "id": "string",
-  "display_name": "string"
-}
-```
-
-Deprecated, use tags instead
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|string|true|none|Uniquely identifies the organization the end user belongs to|
-|display_name|string|false|none|none|
-
-<h2 id="tocS_ConnectSessionInputIntegrationsConfigDefaults">ConnectSessionInputIntegrationsConfigDefaults</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectsessioninputintegrationsconfigdefaults"></a>
-<a id="schema_ConnectSessionInputIntegrationsConfigDefaults"></a>
-<a id="tocSconnectsessioninputintegrationsconfigdefaults"></a>
-<a id="tocsconnectsessioninputintegrationsconfigdefaults"></a>
-
-```json
-{
-  "property1": {
-    "user_scopes": "string",
-    "authorization_params": {},
-    "connection_config": {
-      "oauth_scopes_override": "string",
-      "oauth_client_id_override": "string",
-      "oauth_client_secret_override": "string"
-    }
-  },
-  "property2": {
-    "user_scopes": "string",
-    "authorization_params": {},
-    "connection_config": {
-      "oauth_scopes_override": "string",
-      "oauth_client_id_override": "string",
-      "oauth_client_secret_override": "string"
-    }
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|**additionalProperties**|object|false|none|the unique name of an integration|
-
-<h2 id="tocS_ConnectSessionInputOverrides">ConnectSessionInputOverrides</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectsessioninputoverrides"></a>
-<a id="schema_ConnectSessionInputOverrides"></a>
-<a id="tocSconnectsessioninputoverrides"></a>
-<a id="tocsconnectsessioninputoverrides"></a>
-
-```json
-{
-  "property1": {
-    "docs_connect": "string"
-  },
-  "property2": {
-    "docs_connect": "string"
-  }
-}
-```
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|**additionalProperties**|object|false|none|The unique name of an integration|
-
-<h2 id="tocS_ConnectSessionInputWebhookUrlOverride">ConnectSessionInputWebhookUrlOverride</h2>
-<!-- backwards compatibility -->
-<a id="schemaconnectsessioninputwebhookurloverride"></a>
-<a id="schema_ConnectSessionInputWebhookUrlOverride"></a>
-<a id="tocSconnectsessioninputwebhookurloverride"></a>
-<a id="tocsconnectsessioninputwebhookurloverride"></a>
-
-```json
-"string"
-```
-
-Override the environment's webhook URLs for the connection created by this session. When set, that connection's webhooks are sent only to this URL (the environment's primary and secondary URLs are bypassed).

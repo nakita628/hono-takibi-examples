@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteStructuredOutputIdRoute,
-  getStructuredOutputIdRoute,
   getStructuredOutputRoute,
-  patchStructuredOutputIdRoute,
   postStructuredOutputRoute,
+  getStructuredOutputIdRoute,
+  patchStructuredOutputIdRoute,
+  deleteStructuredOutputIdRoute,
   postStructuredOutputRunRoute,
 } from '../routes'
 

@@ -1558,7 +1558,7 @@ Example:
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|Feature ID|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string(date-time) \| null|true|ISO 8601 date-time, e.g. "2025-06-01T00:00:00Z".|
 |» » » » *anyOf*|body|string(date-time)|false|none|
 |» » » » *anyOf*|body|null|false|none|
@@ -1588,7 +1588,7 @@ Example:
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|Feature ID|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string(date-time) \| null|true|ISO 8601 date-time, e.g. "2025-06-01T00:00:00Z".|
 |» » » » *anyOf*|body|string(date-time)|false|none|
 |» » » » *anyOf*|body|null|false|none|
@@ -1628,7 +1628,7 @@ Example:
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|Feature ID|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string(date-time) \| null|true|ISO 8601 date-time, e.g. "2025-06-01T00:00:00Z".|
 |» » » » *anyOf*|body|string(date-time)|false|none|
 |» » » » *anyOf*|body|null|false|none|
@@ -1661,7 +1661,7 @@ Example:
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|Feature ID|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string(date-time) \| null|true|ISO 8601 date-time, e.g. "2025-06-01T00:00:00Z".|
 |» » » » *anyOf*|body|string(date-time)|false|none|
 |» » » » *anyOf*|body|null|false|none|
@@ -2674,7 +2674,7 @@ Other top-level fields are patch-merged: omit a field to leave it unchanged. The
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|Feature ID|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string(date-time) \| null|true|ISO 8601 date-time, e.g. "2025-06-01T00:00:00Z".|
 |» » » » *anyOf*|body|string(date-time)|false|none|
 |» » » » *anyOf*|body|null|false|none|
@@ -2704,7 +2704,7 @@ Other top-level fields are patch-merged: omit a field to leave it unchanged. The
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|Feature ID|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string(date-time) \| null|true|ISO 8601 date-time, e.g. "2025-06-01T00:00:00Z".|
 |» » » » *anyOf*|body|string(date-time)|false|none|
 |» » » » *anyOf*|body|null|false|none|
@@ -2744,7 +2744,7 @@ Other top-level fields are patch-merged: omit a field to leave it unchanged. The
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|Feature ID|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string(date-time) \| null|true|ISO 8601 date-time, e.g. "2025-06-01T00:00:00Z".|
 |» » » » *anyOf*|body|string(date-time)|false|none|
 |» » » » *anyOf*|body|null|false|none|
@@ -2777,7 +2777,7 @@ Other top-level fields are patch-merged: omit a field to leave it unchanged. The
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|Feature ID|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string(date-time) \| null|true|ISO 8601 date-time, e.g. "2025-06-01T00:00:00Z".|
 |» » » » *anyOf*|body|string(date-time)|false|none|
 |» » » » *anyOf*|body|null|false|none|
@@ -18441,7 +18441,7 @@ This operation is deprecated
 |» » » » prerequisites|body|[object]|false|none|
 |» » » » » id|body|string|true|Feature ID|
 |» » » » » condition|body|string|true|none|
-|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » id|body|string|false|none|
 |» » » » enabled|body|boolean|false|Enabled by default|
 |» » » » type|body|string|true|none|
@@ -18463,7 +18463,7 @@ This operation is deprecated
 |» » » » prerequisites|body|[object]|false|none|
 |» » » » » id|body|string|true|Feature ID|
 |» » » » » condition|body|string|true|none|
-|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » id|body|string|false|none|
 |» » » » enabled|body|boolean|false|Enabled by default|
 |» » » » type|body|string|true|none|
@@ -18495,7 +18495,7 @@ This operation is deprecated
 |» » » » prerequisites|body|[object]|false|none|
 |» » » » » id|body|string|true|Feature ID|
 |» » » » » condition|body|string|true|none|
-|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » variations|body|[object]|true|none|
 |» » » » » value|body|string|true|none|
 |» » » » » variationId|body|string|true|none|
@@ -18531,7 +18531,7 @@ This operation is deprecated
 |» » » » prerequisites|body|[object]|false|none|
 |» » » » » id|body|string|true|Feature ID|
 |» » » » » condition|body|string|true|none|
-|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » values|body|[object]|false|none|
 |» » » » » value|body|string|true|none|
 |» » » » » weight|body|number|true|none|
@@ -18585,7 +18585,7 @@ This operation is deprecated
 |» » » » » prerequisites|body|[object]|false|none|
 |» » » » » » id|body|string|true|Feature ID|
 |» » » » » » condition|body|string|true|none|
-|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » » id|body|string|false|none|
 |» » » » » enabled|body|boolean|false|Enabled by default|
 |» » » » » type|body|string|true|none|
@@ -18607,7 +18607,7 @@ This operation is deprecated
 |» » » » » prerequisites|body|[object]|false|none|
 |» » » » » » id|body|string|true|Feature ID|
 |» » » » » » condition|body|string|true|none|
-|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » » id|body|string|false|none|
 |» » » » » enabled|body|boolean|false|Enabled by default|
 |» » » » » type|body|string|true|none|
@@ -18639,7 +18639,7 @@ This operation is deprecated
 |» » » » » prerequisites|body|[object]|false|none|
 |» » » » » » id|body|string|true|Feature ID|
 |» » » » » » condition|body|string|true|none|
-|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » » variations|body|[object]|true|none|
 |» » » » » » value|body|string|true|none|
 |» » » » » » variationId|body|string|true|none|
@@ -18675,7 +18675,7 @@ This operation is deprecated
 |» » » » » prerequisites|body|[object]|false|none|
 |» » » » » » id|body|string|true|Feature ID|
 |» » » » » » condition|body|string|true|none|
-|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » » values|body|[object]|false|none|
 |» » » » » » value|body|string|true|none|
 |» » » » » » weight|body|number|true|none|
@@ -20132,7 +20132,7 @@ Updates the Feature Flag and immediately publishes a new revision. The caller ne
 |» » » » prerequisites|body|[object]|false|none|
 |» » » » » id|body|string|true|Feature ID|
 |» » » » » condition|body|string|true|none|
-|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » id|body|string|false|none|
 |» » » » enabled|body|boolean|false|Enabled by default|
 |» » » » type|body|string|true|none|
@@ -20154,7 +20154,7 @@ Updates the Feature Flag and immediately publishes a new revision. The caller ne
 |» » » » prerequisites|body|[object]|false|none|
 |» » » » » id|body|string|true|Feature ID|
 |» » » » » condition|body|string|true|none|
-|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » id|body|string|false|none|
 |» » » » enabled|body|boolean|false|Enabled by default|
 |» » » » type|body|string|true|none|
@@ -20186,7 +20186,7 @@ Updates the Feature Flag and immediately publishes a new revision. The caller ne
 |» » » » prerequisites|body|[object]|false|none|
 |» » » » » id|body|string|true|Feature ID|
 |» » » » » condition|body|string|true|none|
-|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » variations|body|[object]|true|none|
 |» » » » » value|body|string|true|none|
 |» » » » » variationId|body|string|true|none|
@@ -20222,7 +20222,7 @@ Updates the Feature Flag and immediately publishes a new revision. The caller ne
 |» » » » prerequisites|body|[object]|false|none|
 |» » » » » id|body|string|true|Feature ID|
 |» » » » » condition|body|string|true|none|
-|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » values|body|[object]|false|none|
 |» » » » » value|body|string|true|none|
 |» » » » » weight|body|number|true|none|
@@ -20276,7 +20276,7 @@ Updates the Feature Flag and immediately publishes a new revision. The caller ne
 |» » » » » prerequisites|body|[object]|false|none|
 |» » » » » » id|body|string|true|Feature ID|
 |» » » » » » condition|body|string|true|none|
-|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » » id|body|string|false|none|
 |» » » » » enabled|body|boolean|false|Enabled by default|
 |» » » » » type|body|string|true|none|
@@ -20298,7 +20298,7 @@ Updates the Feature Flag and immediately publishes a new revision. The caller ne
 |» » » » » prerequisites|body|[object]|false|none|
 |» » » » » » id|body|string|true|Feature ID|
 |» » » » » » condition|body|string|true|none|
-|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » » id|body|string|false|none|
 |» » » » » enabled|body|boolean|false|Enabled by default|
 |» » » » » type|body|string|true|none|
@@ -20330,7 +20330,7 @@ Updates the Feature Flag and immediately publishes a new revision. The caller ne
 |» » » » » prerequisites|body|[object]|false|none|
 |» » » » » » id|body|string|true|Feature ID|
 |» » » » » » condition|body|string|true|none|
-|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » » variations|body|[object]|true|none|
 |» » » » » » value|body|string|true|none|
 |» » » » » » variationId|body|string|true|none|
@@ -20366,7 +20366,7 @@ Updates the Feature Flag and immediately publishes a new revision. The caller ne
 |» » » » » prerequisites|body|[object]|false|none|
 |» » » » » » id|body|string|true|Feature ID|
 |» » » » » » condition|body|string|true|none|
-|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|none|
+|» » » » » scheduleRules|body|[[ScheduleRule](#schemaschedulerule)]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » » » values|body|[object]|false|none|
 |» » » » » » value|body|string|true|none|
 |» » » » » » weight|body|number|true|none|
@@ -26478,7 +26478,7 @@ Appends a new rule to the end of the rule list for the given environment. A `rul
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|none|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string \| null|true|none|
 |» » » enabled|body|boolean|true|none|
 |» » scheduleType|body|string|false|none|
@@ -26498,7 +26498,7 @@ Appends a new rule to the end of the rule list for the given environment. A `rul
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|none|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string \| null|true|none|
 |» » » enabled|body|boolean|true|none|
 |» » scheduleType|body|string|false|none|
@@ -26533,7 +26533,7 @@ Appends a new rule to the end of the rule list for the given environment. A `rul
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|none|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object]|false|none|
+|» » scheduleRules|body|[object]|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » timestamp|body|string \| null|true|none|
 |» » » enabled|body|boolean|true|none|
 |» » scheduleType|body|string|false|none|
@@ -27511,7 +27511,7 @@ Patches fields on an existing rule. The rule `type` cannot be changed — to con
 |» » prerequisites|body|[object]|false|none|
 |» » » id|body|string|true|none|
 |» » » condition|body|string|true|none|
-|» » scheduleRules|body|[object] \| null|false|none|
+|» » scheduleRules|body|[object] \| null|false|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |» » » *anyOf*|body|[object]|false|none|
 |» timestamp|body|string \| null|true|none|
 |» enabled|body|boolean|true|none|
@@ -41350,6 +41350,19 @@ curl https://api.growthbook.io/api/v1/data-sources/string \
     "projectIds": [
       "string"
     ],
+    "connection": {
+      "type": "postgres",
+      "host": "string",
+      "port": 0,
+      "database": "string",
+      "user": "string",
+      "password": "string",
+      "defaultSchema": "string",
+      "ssl": true,
+      "caCert": "string",
+      "clientCert": "string",
+      "clientKey": "string"
+    },
     "eventTracker": "segment",
     "identifierTypes": [
       {
@@ -41425,7 +41438,7 @@ curl https://api.growthbook.io/api/v1/data-sources/string \
 
 `POST /v1/data-sources/{id}`
 
-Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `""` or `false`). Connection settings are changed in the app.
+Fields left out keep their current values. To clear one, send an explicit empty value (`[]`, `""` or `false`).
 
 > Body parameter
 
@@ -41436,6 +41449,19 @@ Fields left out keep their current values. To clear one, send an explicit empty 
   "projectIds": [
     "string"
   ],
+  "connection": {
+    "type": "postgres",
+    "host": "string",
+    "port": 0,
+    "database": "string",
+    "user": "string",
+    "password": "string",
+    "defaultSchema": "string",
+    "ssl": true,
+    "caCert": "string",
+    "clientCert": "string",
+    "clientKey": "string"
+  },
   "eventTracker": "segment",
   "identifierTypes": [
     {
@@ -41518,6 +41544,20 @@ Fields left out keep their current values. To clear one, send an explicit empty 
 |» name|body|string|false|none|
 |» description|body|string|false|none|
 |» projectIds|body|[string]|false|none|
+|» connection|body|[PostgresConnection](#schemapostgresconnection) \| [RedshiftConnection](#schemaredshiftconnection) \| [VerticaConnection](#schemaverticaconnection) \| [MysqlConnection](#schemamysqlconnection) \| [MssqlConnection](#schemamssqlconnection) \| [SnowflakeConnection](#schemasnowflakeconnection) \| [BigQueryConnection](#schemabigqueryconnection) \| [AthenaConnection](#schemaathenaconnection) \| [PrestoConnection](#schemaprestoconnection) \| [DatabricksConnection](#schemadatabricksconnection) \| [ClickHouseConnection](#schemaclickhouseconnection) \| [MixpanelConnection](#schemamixpanelconnection) \| [AdobeExperiencePlatformQueryServiceConnection](#schemaadobeexperienceplatformqueryserviceconnection)|false|Same shape as on create; `type` must match. Optional fields left out keep their stored values and an empty secret keeps the stored one, while `null` removes an optional field. However a new host, port or account drops the stored secrets. Tested before it's saved.|
+|» » *oneOf*|body|[PostgresConnection](#schemapostgresconnection)|false|none|
+|» » *oneOf*|body|[RedshiftConnection](#schemaredshiftconnection)|false|none|
+|» » *oneOf*|body|[VerticaConnection](#schemaverticaconnection)|false|none|
+|» » *oneOf*|body|[MysqlConnection](#schemamysqlconnection)|false|none|
+|» » *oneOf*|body|[MssqlConnection](#schemamssqlconnection)|false|none|
+|» » *oneOf*|body|[SnowflakeConnection](#schemasnowflakeconnection)|false|none|
+|» » *oneOf*|body|[BigQueryConnection](#schemabigqueryconnection)|false|none|
+|» » *oneOf*|body|[AthenaConnection](#schemaathenaconnection)|false|none|
+|» » *oneOf*|body|[PrestoConnection](#schemaprestoconnection)|false|none|
+|» » *oneOf*|body|[DatabricksConnection](#schemadatabricksconnection)|false|none|
+|» » *oneOf*|body|[ClickHouseConnection](#schemaclickhouseconnection)|false|none|
+|» » *oneOf*|body|[MixpanelConnection](#schemamixpanelconnection)|false|none|
+|» » *oneOf*|body|[AdobeExperiencePlatformQueryServiceConnection](#schemaadobeexperienceplatformqueryserviceconnection)|false|none|
 |» eventTracker|body|string|false|`eventForwarder` is only accepted unchanged|
 |» identifierTypes|body|[object]|false|Replaces the list. An entry matching an existing id keeps its description if left out; send `""` to clear it.|
 |» » id|body|string|true|none|
@@ -49476,7 +49516,7 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|experimentResults|[[experimentResults2](#schemaexperimentresults2)]|true|none|none|
+|experimentResults|[[experimentResults](#schemaexperimentresults-1)]|true|none|none|
 |limit|integer|true|none|none|
 |offset|integer|true|none|none|
 |count|integer|true|none|none|
@@ -53034,6 +53074,21 @@ curl https://api.growthbook.io/api/v1/experiments/string/results \
       }
     }
   },
+  "advisories": [
+    {
+      "type": "string",
+      "kind": "caution",
+      "message": "string",
+      "subject": {
+        "property1": null,
+        "property2": null
+      },
+      "evidence": {
+        "property1": null,
+        "property2": null
+      }
+    }
+  ],
   "result": {
     "id": "string",
     "dateUpdated": "string",
@@ -53293,6 +53348,7 @@ Status Code **200**
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |experiment|[ExperimentWithEnhancedStatus](#schemaexperimentwithenhancedstatus)|true|none|none|
+|advisories|[[Advisory](#schemaadvisory)]|false|none|Interesting findings about these results that are worth a look, most important first. At most 10 are returned, so less important findings may be left out. An empty list means there is nothing to surface.|
 |result|[ExperimentResults](#schemaexperimentresults)|true|none|none|
 
 <aside class="warning">
@@ -56024,6 +56080,7 @@ curl https://api.growthbook.io/api/v1/experiments/string/snapshot \
     "triggeredBy": "manual",
     "dimension": "string",
     "phase": 0,
+    "updateScope": "auto",
     "ignoreWarnings": true
   }'
 ```
@@ -56037,6 +56094,7 @@ curl https://api.growthbook.io/api/v1/experiments/string/snapshot \
   "triggeredBy": "manual",
   "dimension": "string",
   "phase": 0,
+  "updateScope": "auto",
   "ignoreWarnings": true
 }
 ```
@@ -56050,6 +56108,7 @@ curl https://api.growthbook.io/api/v1/experiments/string/snapshot \
 |» triggeredBy|body|string|false|Set to "schedule" if you want this request to trigger notifications and other events as if it were a scheduled update. Defaults to manual.|
 |» dimension|body|string|false|Dimension to break results down by. For Unit Dimensions, use the dimension id (e.g. "dim_abc123"). For Experiment Dimensions, use "exp:<dimensionName>" (e.g. "exp:country"). Built-in pre-exposure dimensions include "pre:date" and, when configured, "pre:activation". Use "cutoff:<ISO datetime>" (e.g. "cutoff:2026-01-15T00:12:00.000Z") to split units by whether they were first exposed before or after the cutoff; it must fall within the phase dates. Use "combo:<dimA>::<dimB>" (e.g. "combo:exp:country::dim_abc123") to break down by the intersection of two dimensions, each an Experiment Dimension or Unit Dimension id; values beyond the top 20 combined slices are merged into "(other)". Omit this field to create a standard snapshot.|
 |» phase|body|integer|false|Zero-based phase index to snapshot, where 0 is the first experiment phase. Defaults to the latest phase.|
+|» updateScope|body|string|false|Which metrics the update computes. "auto" (default) computes only the metrics added since the latest results when nothing else changed and those results are recent, otherwise all metrics. "new_metrics" computes only the added metrics and returns a 409 when it cannot. "all_metrics" computes every metric.|
 |» ignoreWarnings|body|boolean|false|Set to true to acknowledge the warnings listed in a blocked response and continue. This covers experiment guards, locked dependents, and references affected by an archive. When the organization treats schema failures as warnings, it also covers schema and invariant warnings. It never bypasses a rejected Custom Hook. On revision publish endpoints, it can also force-publish an out-of-date draft when the caller has Bypass draft approvals access. Only set this when a person has explicitly asked you to. If a check blocks you, stop and ask a person instead of working around it.|
 
 #### Enumerated Values
@@ -56058,6 +56117,9 @@ curl https://api.growthbook.io/api/v1/experiments/string/snapshot \
 |---|---|
 |» triggeredBy|manual|
 |» triggeredBy|schedule|
+|» updateScope|auto|
+|» updateScope|new_metrics|
+|» updateScope|all_metrics|
 
 > Example responses
 
@@ -56068,7 +56130,9 @@ curl https://api.growthbook.io/api/v1/experiments/string/snapshot \
   "snapshot": {
     "id": "string",
     "experiment": "string",
-    "status": "string"
+    "status": "queued",
+    "error": "string",
+    "updateScope": "all_metrics"
   }
 }
 ```
@@ -56141,6 +56205,18 @@ Status Code **409**
 |message|string|true|none|none|
 |code|string|true|none|none|
 |details|[ApiErrorDimensionAlreadyUpToDateDetails](#schemaapierrordimensionalreadyuptodatedetails)|true|none|none|
+|*oneOf*|object|false|none|Every metric of the experiment that an update can compute already has results in the latest Overall Results|
+|message|string|true|none|none|
+|code|string|true|none|none|
+|details|[ApiErrorMetricsAlreadyUpToDateDetails](#schemaapierrormetricsalreadyuptodatedetails)|true|none|none|
+|*oneOf*|object|false|none|An update of the experiment's results is running|
+|message|string|true|none|none|
+|code|string|true|none|none|
+|details|[ApiErrorSnapshotInProgressDetails](#schemaapierrorsnapshotinprogressdetails)|true|none|none|
+|*oneOf*|object|false|none|Newly added metrics can't be updated on their own; send "updateScope": "all_metrics" instead|
+|message|string|true|none|none|
+|code|string|true|none|none|
+|details|[ApiErrorNewMetricsUpdateUnavailableDetails](#schemaapierrornewmetricsupdateunavailabledetails)|true|none|none|
 
 #### Enumerated Values
 
@@ -56148,6 +56224,9 @@ Status Code **409**
 |---|---|
 |code|requires_full_refresh|
 |code|dimension_already_up_to_date|
+|code|metrics_already_up_to_date|
+|code|snapshot_in_progress|
+|code|new_metrics_update_unavailable|
 
 ### Response Headers
 
@@ -57218,7 +57297,9 @@ curl https://api.growthbook.io/api/v1/snapshots/string \
   "snapshot": {
     "id": "string",
     "experiment": "string",
-    "status": "string"
+    "status": "queued",
+    "error": "string",
+    "updateScope": "all_metrics"
   }
 }
 ```
@@ -58393,7 +58474,7 @@ curl https://api.growthbook.io/api/v1/reports \
       "owner": "string",
       "ownerEmail": "string",
       "snapshotId": "string",
-      "snapshotStatus": "running",
+      "snapshotStatus": "queued",
       "snapshotError": "string",
       "analysisSettings": {
         "statsEngine": "bayesian",
@@ -58997,7 +59078,7 @@ curl https://api.growthbook.io/api/v1/reports \
     "owner": "string",
     "ownerEmail": "string",
     "snapshotId": "string",
-    "snapshotStatus": "running",
+    "snapshotStatus": "queued",
     "snapshotError": "string",
     "analysisSettings": {
       "statsEngine": "bayesian",
@@ -59423,7 +59504,7 @@ curl https://api.growthbook.io/api/v1/reports/string \
     "owner": "string",
     "ownerEmail": "string",
     "snapshotId": "string",
-    "snapshotStatus": "running",
+    "snapshotStatus": "queued",
     "snapshotError": "string",
     "analysisSettings": {
       "statsEngine": "bayesian",
@@ -59814,7 +59895,7 @@ curl https://api.growthbook.io/api/v1/reports/string/refresh \
     "owner": "string",
     "ownerEmail": "string",
     "snapshotId": "string",
-    "snapshotStatus": "running",
+    "snapshotStatus": "queued",
     "snapshotError": "string",
     "analysisSettings": {
       "statsEngine": "bayesian",
@@ -60243,7 +60324,7 @@ curl https://api.growthbook.io/api/v1/reports/string/metadata \
     "owner": "string",
     "ownerEmail": "string",
     "snapshotId": "string",
-    "snapshotStatus": "running",
+    "snapshotStatus": "queued",
     "snapshotError": "string",
     "analysisSettings": {
       "statsEngine": "bayesian",
@@ -60881,7 +60962,7 @@ Updates the analysis settings for an existing report. Changes are staged and do 
     "owner": "string",
     "ownerEmail": "string",
     "snapshotId": "string",
-    "snapshotStatus": "running",
+    "snapshotStatus": "queued",
     "snapshotError": "string",
     "analysisSettings": {
       "statsEngine": "bayesian",
@@ -61325,6 +61406,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections \
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -61407,6 +61490,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections \
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -61447,6 +61532,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections \
   "includeDraftExperimentRefs": true,
   "includeExperimentNames": true,
   "includeRedirectExperiments": true,
+  "allowCustomJs": true,
+  "allowCrossOriginRedirects": true,
   "includeRuleIds": true,
   "includeProjectIdInMetadata": true,
   "includeCustomFieldsInMetadata": true,
@@ -61484,6 +61571,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections \
 |» includeDraftExperimentRefs|body|boolean|false|When true, experiment-ref rules linked to draft experiments are included in feature definitions. Off by default.|
 |» includeExperimentNames|body|boolean|false|none|
 |» includeRedirectExperiments|body|boolean|false|none|
+|» allowCustomJs|body|boolean|false|none|
+|» allowCrossOriginRedirects|body|boolean|false|none|
 |» includeRuleIds|body|boolean|false|none|
 |» includeProjectIdInMetadata|body|boolean|false|none|
 |» includeCustomFieldsInMetadata|body|boolean|false|none|
@@ -61537,6 +61626,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections \
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -61664,6 +61755,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections/string \
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -61733,6 +61826,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections/string \
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -61777,6 +61872,8 @@ Applies the change immediately and records it as a published revision, so it app
   "includeDraftExperimentRefs": true,
   "includeExperimentNames": true,
   "includeRedirectExperiments": true,
+  "allowCustomJs": true,
+  "allowCrossOriginRedirects": true,
   "includeRuleIds": true,
   "includeProjectIdInMetadata": true,
   "includeCustomFieldsInMetadata": true,
@@ -61817,6 +61914,8 @@ Applies the change immediately and records it as a published revision, so it app
 |» includeDraftExperimentRefs|body|boolean|false|When true, experiment-ref rules linked to draft experiments are included in feature definitions. Off by default.|
 |» includeExperimentNames|body|boolean|false|none|
 |» includeRedirectExperiments|body|boolean|false|none|
+|» allowCustomJs|body|boolean|false|none|
+|» allowCrossOriginRedirects|body|boolean|false|none|
 |» includeRuleIds|body|boolean|false|none|
 |» includeProjectIdInMetadata|body|boolean|false|none|
 |» includeCustomFieldsInMetadata|body|boolean|false|none|
@@ -61872,6 +61971,8 @@ Applies the change immediately and records it as a published revision, so it app
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -62095,6 +62196,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections/lookup/string \
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -62316,6 +62419,8 @@ Returns revisions across every SDK Connection the caller can read, newest first.
         "includeDraftExperimentRefs": true,
         "includeExperimentNames": true,
         "includeRedirectExperiments": true,
+        "allowCustomJs": true,
+        "allowCrossOriginRedirects": true,
         "includeRuleIds": true,
         "includeProjectIdInMetadata": true,
         "includeCustomFieldsInMetadata": true,
@@ -62352,6 +62457,8 @@ Returns revisions across every SDK Connection the caller can read, newest first.
         "includeDraftExperimentRefs": true,
         "includeExperimentNames": true,
         "includeRedirectExperiments": true,
+        "allowCustomJs": true,
+        "allowCrossOriginRedirects": true,
         "includeRuleIds": true,
         "includeProjectIdInMetadata": true,
         "includeCustomFieldsInMetadata": true,
@@ -62608,6 +62715,8 @@ Returns this SDK Connection's revisions, newest first: its drafts and its publis
         "includeDraftExperimentRefs": true,
         "includeExperimentNames": true,
         "includeRedirectExperiments": true,
+        "allowCustomJs": true,
+        "allowCrossOriginRedirects": true,
         "includeRuleIds": true,
         "includeProjectIdInMetadata": true,
         "includeCustomFieldsInMetadata": true,
@@ -62644,6 +62753,8 @@ Returns this SDK Connection's revisions, newest first: its drafts and its publis
         "includeDraftExperimentRefs": true,
         "includeExperimentNames": true,
         "includeRedirectExperiments": true,
+        "allowCustomJs": true,
+        "allowCrossOriginRedirects": true,
         "includeRuleIds": true,
         "includeProjectIdInMetadata": true,
         "includeCustomFieldsInMetadata": true,
@@ -62917,6 +63028,8 @@ Creates an empty draft from the live SDK Connection. The edit endpoints also cre
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -62953,6 +63066,8 @@ Creates an empty draft from the live SDK Connection. The edit endpoints also cre
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -63226,6 +63341,8 @@ Returns the most recently updated open (non-merged, non-discarded) revision. Ret
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -63262,6 +63379,8 @@ Returns the most recently updated open (non-merged, non-discarded) revision. Ret
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -63499,6 +63618,8 @@ Returns one revision: the settings and webhooks it started from, the ones it pro
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -63535,6 +63656,8 @@ Returns one revision: the settings and webhooks it started from, the ones it pro
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -63701,6 +63824,8 @@ curl https://api.growthbook.io/api/v1/sdk-connections-revisions/string/0/setting
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -63745,6 +63870,8 @@ Stages settings changes on the draft. Takes the same fields as `PUT /sdk-connect
   "includeDraftExperimentRefs": true,
   "includeExperimentNames": true,
   "includeRedirectExperiments": true,
+  "allowCustomJs": true,
+  "allowCrossOriginRedirects": true,
   "includeRuleIds": true,
   "includeProjectIdInMetadata": true,
   "includeCustomFieldsInMetadata": true,
@@ -63786,6 +63913,8 @@ Stages settings changes on the draft. Takes the same fields as `PUT /sdk-connect
 |» includeDraftExperimentRefs|body|boolean|false|When true, experiment-ref rules linked to draft experiments are included in feature definitions. Off by default.|
 |» includeExperimentNames|body|boolean|false|none|
 |» includeRedirectExperiments|body|boolean|false|none|
+|» allowCustomJs|body|boolean|false|none|
+|» allowCrossOriginRedirects|body|boolean|false|none|
 |» includeRuleIds|body|boolean|false|none|
 |» includeProjectIdInMetadata|body|boolean|false|none|
 |» includeCustomFieldsInMetadata|body|boolean|false|none|
@@ -63956,6 +64085,8 @@ Stages settings changes on the draft. Takes the same fields as `PUT /sdk-connect
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -63992,6 +64123,8 @@ Stages settings changes on the draft. Takes the same fields as `PUT /sdk-connect
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -64292,6 +64425,8 @@ Stages archiving (`true`) or restoring (`false`) the SDK Connection. Pass `versi
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -64328,6 +64463,8 @@ Stages archiving (`true`) or restoring (`false`) the SDK Connection. Pass `versi
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -64665,6 +64802,8 @@ Stages a new webhook on the draft. Its id is in the returned revision's `propose
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -64701,6 +64840,8 @@ Stages a new webhook on the draft. Its id is in the returned revision's `propose
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -65039,6 +65180,8 @@ Stages changes to one of the draft's webhooks. Only the fields sent are changed.
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -65075,6 +65218,8 @@ Stages changes to one of the draft's webhooks. Only the fields sent are changed.
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -65373,6 +65518,8 @@ Stages removing one of the SDK Connection's webhooks. Pass `version: "new"` to c
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -65409,6 +65556,8 @@ Stages removing one of the SDK Connection's webhooks. Pass `version: "new"` to c
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -65697,6 +65846,8 @@ Moves the draft into `pending-review`. Set `autoPublishOnApproval` to publish it
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -65733,6 +65884,8 @@ Moves the draft into `pending-review`. Set `autoPublishOnApproval` to publish it
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -66035,6 +66188,8 @@ Submits an `approve`, `request-changes`, or `comment` review. The verdict belong
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -66071,6 +66226,8 @@ Submits an `approve`, `request-changes`, or `comment` review. The verdict belong
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -66356,6 +66513,8 @@ Returns a revision in review to `draft`, clearing its reviews and any publish-on
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -66392,6 +66551,8 @@ Returns a revision in review to `draft`, clearing its reviews and any publish-on
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -66675,6 +66836,8 @@ Retracts the calling user's own `approve` or `request-changes` verdict. The verd
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -66711,6 +66874,8 @@ Retracts the calling user's own `approve` or `request-changes` verdict. The verd
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -66994,6 +67159,8 @@ Returns a discarded revision to `draft`.
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -67030,6 +67197,8 @@ Returns a discarded revision to `draft`.
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -67332,6 +67501,8 @@ Sets a revision to publish at a future time, or cancels that with `null`. Requir
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -67368,6 +67539,8 @@ Sets a revision to publish at a future time, or cancels that with `null`. Requir
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -67676,6 +67849,8 @@ Moves the draft's base to the live state, keeping its changes on top. For each c
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -67712,6 +67887,8 @@ Moves the draft's base to the live state, keeping its changes on top. For each c
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -68003,6 +68180,8 @@ Applies the draft's changes to the live SDK Connection and its webhooks. When ap
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -68039,6 +68218,8 @@ Applies the draft's changes to the live SDK Connection and its webhooks. When ap
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -68335,6 +68516,8 @@ Abandons an open draft. A published or already discarded revision is refused.
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -68371,6 +68554,8 @@ Abandons an open draft. A published or already discarded revision is refused.
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -68678,6 +68863,8 @@ Restores the settings and webhooks a published revision left the SDK Connection 
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -68714,6 +68901,8 @@ Restores the settings and webhooks a published revision left the SDK Connection 
       "includeDraftExperimentRefs": true,
       "includeExperimentNames": true,
       "includeRedirectExperiments": true,
+      "allowCustomJs": true,
+      "allowCrossOriginRedirects": true,
       "includeRuleIds": true,
       "includeProjectIdInMetadata": true,
       "includeCustomFieldsInMetadata": true,
@@ -87066,6 +87255,8 @@ curl https://api.growthbook.io/api/v1/configs-revisions/string/0/metadata \
 
 Stages metadata changes (name, owner, description, project, lineage parent, extensibility) on the draft. Pass `version: "new"` to auto-create a draft. The change is only applied to the live config when the revision is merged.
 
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
+
 > Body parameter
 
 ```json
@@ -87475,6 +87666,8 @@ Inheritance is a deep (targeted) patch: this value is merged onto the resolved p
 
 Set `inferSchemaIfMissing: true` to derive and stage a field schema from the value when the config has none yet.
 
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
+
 > Body parameter
 
 ```json
@@ -87872,6 +88065,8 @@ Stages a single property of this config's own value on the draft, leaving every 
 
 `null` is a value (it does not remove the property) — use `DELETE .../property` to remove one. Pass `version: "new"` to auto-create a draft.
 
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
+
 > Body parameter
 
 ```json
@@ -88251,6 +88446,8 @@ curl 'https://api.growthbook.io/api/v1/configs-revisions/string/0/property?prope
 
 Stages removal of a single property from this config's own value on the draft; the config then inherits that property from its parent (if any). Every other property is untouched. Pass `version: "new"` to auto-create a draft.
 
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
+
 <h3 id="remove-one-property-from-a-config-draft-revisions-value-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
@@ -88625,6 +88822,8 @@ Stages this config's field schema on the draft. Provide exactly ONE source:
 - `infer: true`: derive the schema from the draft's value.
 
 Fields whose key a published ancestor already owns follow "base wins": an identical re-declaration is stripped with a `redundant-declaration` warning; one with a differing definition is rejected. Pass `version: "new"` to auto-create a draft.
+
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 
 > Body parameter
 
@@ -89035,6 +89234,8 @@ curl https://api.growthbook.io/api/v1/configs-revisions/string/0/projection \
 `PUT /v1/configs-revisions/{key}/{version}/projection`
 
 Stages a per-source render projection on the draft, AND the schema it implies. Provide a named `schema` source (`{ type: "typescript" | "protobuf" | "python" | "go" | "rust" | "json-schema", value }`) for the consuming codebase identified by `source`: GrowthBook derives the config's canonical schema from it (so the change projects into the Config) and captures that source's named-type structure under `renderProjections[source]`. Both are staged on the draft and published through the normal flow. Pass `version: "new"` to auto-create a draft. Lossy conversions degrade with `warnings`.
+
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
 
 > Body parameter
 
@@ -93533,6 +93734,8 @@ curl https://api.growthbook.io/api/v1/configs-revisions/string/0/revert \
 
 Creates a new draft (or immediately publishes) whose content matches the specified historical revision. Defaults to creating a draft; when the org enables 'reverts bypass approval' it defaults to publishing immediately. Pass `strategy` to override.
 
+If the draft's value no longer matches the Config's effective schema, the request returns a 422 listing each mismatch. Send `ignoreWarnings` to keep it in the draft; publishing checks the schema again. A draft set to publish refuses the write.
+
 > Body parameter
 
 ```json
@@ -95001,7 +95204,7 @@ bearerAuth, basicAuth
 
 Organizations are used for multi-org deployments where different teams can run their own isolated feature flags and experiments. These endpoints are only via a super-admin's Personal Access Token.
 
-## Get all organizations (only for super admins on multi-org Enterprise Plan only)
+## Get all organizations (requires a super admin token on a multi-org Enterprise Plan)
 
 <a id="opIdlistOrganizations"></a>
 
@@ -95015,7 +95218,7 @@ curl https://api.growthbook.io/api/v1/organizations \
 
 `GET /v1/organizations`
 
-<h3 id="get-all-organizations-only-for-super-admins-on-multi-org-enterprise-plan-only-parameters">Parameters</h3>
+<h3 id="get-all-organizations-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -95047,13 +95250,13 @@ curl https://api.growthbook.io/api/v1/organizations \
 }
 ```
 
-<h3 id="get-all-organizations-only-for-super-admins-on-multi-org-enterprise-plan-only-responses">Responses</h3>
+<h3 id="get-all-organizations-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Successful response|Inline|
 
-<h3 id="get-all-organizations-only-for-super-admins-on-multi-org-enterprise-plan-only-responseschema">Response Schema</h3>
+<h3 id="get-all-organizations-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -95072,7 +95275,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, basicAuth
 </aside>
 
-## Create a single organization (only for super admins on multi-org Enterprise Plan only)
+## Create a single organization (requires a super admin token on a multi-org Enterprise Plan)
 
 <a id="opIdpostOrganization"></a>
 
@@ -95086,7 +95289,8 @@ curl https://api.growthbook.io/api/v1/organizations \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -d '{
     "name": "string",
-    "externalId": "string"
+    "externalId": "string",
+    "ownerEmail": "string"
   }'
 ```
 
@@ -95097,17 +95301,19 @@ curl https://api.growthbook.io/api/v1/organizations \
 ```json
 {
   "name": "string",
-  "externalId": "string"
+  "externalId": "string",
+  "ownerEmail": "string"
 }
 ```
 
-<h3 id="create-a-single-organization-only-for-super-admins-on-multi-org-enterprise-plan-only-parameters">Parameters</h3>
+<h3 id="create-a-single-organization-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|object|true|none|
 |» name|body|string|true|The name of the organization|
 |» externalId|body|string|false|An optional identifier that you use within your company for the organization|
+|» ownerEmail|body|string|false|Email of an existing user to make the organization's first admin. Required with a super admin token|
 
 > Example responses
 
@@ -95153,14 +95359,14 @@ curl https://api.growthbook.io/api/v1/organizations \
 }
 ```
 
-<h3 id="create-a-single-organization-only-for-super-admins-on-multi-org-enterprise-plan-only-responses">Responses</h3>
+<h3 id="create-a-single-organization-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Resource created|Inline|
 |202|Accepted|Held until a person confirms it in GrowthBook. Poll the Location until the confirmation completes.|[ConfirmationHeld](#schemaconfirmationheld)|
 
-<h3 id="create-a-single-organization-only-for-super-admins-on-multi-org-enterprise-plan-only-responseschema">Response Schema</h3>
+<h3 id="create-a-single-organization-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -95180,7 +95386,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, basicAuth
 </aside>
 
-## Edit a single organization (only for super admins on multi-org Enterprise Plan only)
+## Edit a single organization (requires a super admin token on a multi-org Enterprise Plan)
 
 <a id="opIdputOrganization"></a>
 
@@ -95209,7 +95415,7 @@ curl https://api.growthbook.io/api/v1/organizations/string \
 }
 ```
 
-<h3 id="edit-a-single-organization-only-for-super-admins-on-multi-org-enterprise-plan-only-parameters">Parameters</h3>
+<h3 id="edit-a-single-organization-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -95262,14 +95468,14 @@ curl https://api.growthbook.io/api/v1/organizations/string \
 }
 ```
 
-<h3 id="edit-a-single-organization-only-for-super-admins-on-multi-org-enterprise-plan-only-responses">Responses</h3>
+<h3 id="edit-a-single-organization-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|OK|Resource updated|Inline|
 |202|Accepted|Held until a person confirms it in GrowthBook. Poll the Location until the confirmation completes.|[ConfirmationHeld](#schemaconfirmationheld)|
 
-<h3 id="edit-a-single-organization-only-for-super-admins-on-multi-org-enterprise-plan-only-responseschema">Response Schema</h3>
+<h3 id="edit-a-single-organization-requires-a-super-admin-token-on-a-multi-org-enterprise-plan-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -95758,6 +95964,9 @@ curl https://api.growthbook.io/api/v1/event-webhooks \
         "property2": "string"
       },
       "timeoutSeconds": 1,
+      "datadog": {
+        "service": "string"
+      },
       "signingKey": "string",
       "lastRunAt": "1970-01-01T00:00:00Z",
       "lastState": "none",
@@ -95822,13 +96031,16 @@ curl https://api.growthbook.io/api/v1/event-webhooks \
       "property1": "string",
       "property2": "string"
     },
-    "timeoutSeconds": 1
+    "timeoutSeconds": 1,
+    "datadog": {
+      "service": "string"
+    }
   }'
 ```
 
 `POST /v1/event-webhooks`
 
-The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time.
+The URL and header values can reference webhook secrets as `{{ KEY }}`, which are filled in at send time. A `datadog` webhook must use `POST` and send its API key in a `DD-API-KEY` header; see [Send changes to Datadog](https://docs.growthbook.io/integrations/datadog#send-changes-to-datadog).
 
 > Body parameter
 
@@ -95855,7 +96067,10 @@ The URL and header values can reference webhook secrets as `{{ KEY }}`, which ar
     "property1": "string",
     "property2": "string"
   },
-  "timeoutSeconds": 1
+  "timeoutSeconds": 1,
+  "datadog": {
+    "service": "string"
+  }
 }
 ```
 
@@ -95864,11 +96079,11 @@ The URL and header values can reference webhook secrets as `{{ KEY }}`, which ar
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |body|body|object|true|none|
-|» events|body|[string]|true|none|
+|» events|body|[string]|false|Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports.|
 |» projects|body|[string]|false|none|
 |» tags|body|[string]|false|none|
 |» environments|body|[string]|false|none|
-|» url|body|string(uri)|true|none|
+|» url|body|string(uri)|true|Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`.|
 |» name|body|string|true|none|
 |» enabled|body|boolean|true|none|
 |» payloadType|body|string|true|none|
@@ -95878,6 +96093,8 @@ The URL and header values can reference webhook secrets as `{{ KEY }}`, which ar
 |» timeoutSeconds|body|integer \| null|false|Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.|
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
+|» datadog|body|object|false|none|
+|» » service|body|string|false|The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.|
 
 #### Enumerated Values
 
@@ -95887,6 +96104,7 @@ The URL and header values can reference webhook secrets as `{{ KEY }}`, which ar
 |» payloadType|json|
 |» payloadType|slack|
 |» payloadType|discord|
+|» payloadType|datadog|
 |» method|POST|
 |» method|PUT|
 |» method|PATCH|
@@ -95921,6 +96139,9 @@ The URL and header values can reference webhook secrets as `{{ KEY }}`, which ar
       "property2": "string"
     },
     "timeoutSeconds": 1,
+    "datadog": {
+      "service": "string"
+    },
     "signingKey": "string",
     "lastRunAt": "1970-01-01T00:00:00Z",
     "lastState": "none",
@@ -96036,6 +96257,9 @@ curl https://api.growthbook.io/api/v1/event-webhooks/string \
       "property2": "string"
     },
     "timeoutSeconds": 1,
+    "datadog": {
+      "service": "string"
+    },
     "signingKey": "string",
     "lastRunAt": "1970-01-01T00:00:00Z",
     "lastState": "none",
@@ -96099,7 +96323,10 @@ curl https://api.growthbook.io/api/v1/event-webhooks/string \
       "property1": "string",
       "property2": "string"
     },
-    "timeoutSeconds": 1
+    "timeoutSeconds": 1,
+    "datadog": {
+      "service": "string"
+    }
   }'
 ```
 
@@ -96130,7 +96357,10 @@ curl https://api.growthbook.io/api/v1/event-webhooks/string \
     "property1": "string",
     "property2": "string"
   },
-  "timeoutSeconds": 1
+  "timeoutSeconds": 1,
+  "datadog": {
+    "service": "string"
+  }
 }
 ```
 
@@ -96140,11 +96370,11 @@ curl https://api.growthbook.io/api/v1/event-webhooks/string \
 |---|---|---|---|---|
 |id|path|string|true|none|
 |body|body|object|true|none|
-|» events|body|[string]|false|none|
+|» events|body|[string]|false|Event names or wildcards such as "feature.*", or "*" for every event. Required, except a `datadog` webhook defaults to "*" and sends only the events it supports.|
 |» projects|body|[string]|false|none|
 |» tags|body|[string]|false|none|
 |» environments|body|[string]|false|none|
-|» url|body|string(uri)|false|none|
+|» url|body|string(uri)|false|Where events are sent. For a `datadog` webhook, Datadog's event intake for your site: `https://event-management-intake.datadoghq.com/api/v2/events`, `https://event-management-intake.us3.datadoghq.com/api/v2/events`, `https://event-management-intake.us5.datadoghq.com/api/v2/events`, `https://event-management-intake.datadoghq.eu/api/v2/events`, `https://event-management-intake.ap1.datadoghq.com/api/v2/events`, `https://event-management-intake.ap2.datadoghq.com/api/v2/events`, `https://event-management-intake.ddog-gov.com/api/v2/events`.|
 |» name|body|string|false|none|
 |» enabled|body|boolean|false|none|
 |» payloadType|body|string|false|none|
@@ -96154,6 +96384,8 @@ curl https://api.growthbook.io/api/v1/event-webhooks/string \
 |» timeoutSeconds|body|integer \| null|false|Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.|
 |» » *anyOf*|body|integer|false|none|
 |» » *anyOf*|body|null|false|none|
+|» datadog|body|object|false|none|
+|» » service|body|string|false|The Datadog service the changes are sent to. The webhook's Projects, tags and environments choose which changes those are.|
 
 #### Enumerated Values
 
@@ -96163,6 +96395,7 @@ curl https://api.growthbook.io/api/v1/event-webhooks/string \
 |» payloadType|json|
 |» payloadType|slack|
 |» payloadType|discord|
+|» payloadType|datadog|
 |» method|POST|
 |» method|PUT|
 |» method|PATCH|
@@ -96197,6 +96430,9 @@ curl https://api.growthbook.io/api/v1/event-webhooks/string \
       "property2": "string"
     },
     "timeoutSeconds": 1,
+    "datadog": {
+      "service": "string"
+    },
     "signingKey": "string",
     "lastRunAt": "1970-01-01T00:00:00Z",
     "lastState": "none",
@@ -96545,6 +96781,7 @@ Includes changes to child entities (e.g. a feature's revisions). Newest first. R
 |entityType|feature|
 |entityType|featureRevisionLog|
 |entityType|urlRedirect|
+|entityType|experimentQaOverride|
 |entityType|metric|
 |entityType|metricAnalysis|
 |entityType|metricGroup|
@@ -98309,6 +98546,7 @@ curl https://api.growthbook.io/api/v1/attributes \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |projectId|query|string|false|Filter to attributes available in this project — includes org-wide attributes (no project restriction) and attributes explicitly scoped to this project.|
+|includeArchived|query|boolean|false|Whether to include archived attributes. Defaults to `false`.|
 
 > Example responses
 
@@ -98870,7 +99108,7 @@ bearerAuth, basicAuth
 
 <h1 id="growthbook-rest-api-meta">meta</h1>
 
-Server metadata, including the running build's version and commit for version-skew checks.
+Server metadata, including the running build's version and commit for version-skew checks, plus search over the docs and this API reference.
 
 ## Get the GrowthBook server version and build info
 
@@ -98913,6 +99151,170 @@ Status Code **200**
 |version|string|true|none|none|
 |commit|string|true|none|none|
 |date|string|true|none|none|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, basicAuth
+</aside>
+
+## Search the GrowthBook docs and REST API reference
+
+<a id="opIdsearchDocs"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.growthbook.io/api/v1/docs/search?q=string' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v1/docs/search`
+
+Returns short snippets. Read a full page with `GET /docs/page?path=`.
+
+<h3 id="search-the-growthbook-docs-and-rest-api-reference-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|q|query|string|true|none|
+|limit|query|integer|false|Defaults to 8|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "results": [
+    {
+      "title": "string",
+      "path": "string",
+      "url": "string",
+      "type": "guide",
+      "operationId": "string",
+      "model": "string",
+      "method": "string",
+      "apiPath": "string",
+      "deprecated": true,
+      "snippet": "string"
+    }
+  ]
+}
+```
+
+<h3 id="search-the-growthbook-docs-and-rest-api-reference-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+
+<h3 id="search-the-growthbook-docs-and-rest-api-reference-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|results|[object]|true|none|none|
+|» title|string|true|none|none|
+|» path|string|true|none|none|
+|» url|string|true|none|none|
+|» type|string|true|none|none|
+|» operationId|string|false|none|none|
+|» model|string|false|none|none|
+|» method|string|false|none|none|
+|» apiPath|string|false|none|none|
+|» deprecated|boolean|true|none|none|
+|» snippet|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|» type|guide|
+|» type|api|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, basicAuth
+</aside>
+
+## Read a GrowthBook docs page or REST API operation
+
+<a id="opIdgetDocsPage"></a>
+
+> Code samples
+
+```bash
+curl 'https://api.growthbook.io/api/v1/docs/page?path=string' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v1/docs/page`
+
+Content is paginated. Keep calling with `offset=nextOffset` until `nextOffset` is null.
+
+<h3 id="read-a-growthbook-docs-page-or-rest-api-operation-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|path|query|string|true|A `path` from search results, e.g. `app/sticky-bucketing` or `api/features-v2/operation/postFeatureV2`|
+|offset|query|integer|false|Pass the previous response's `nextOffset` to keep reading|
+|section|query|string|false|API operations only. Defaults to `all`|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|section|all|
+|section|request|
+|section|responses|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "title": "string",
+  "path": "string",
+  "url": "string",
+  "type": "guide",
+  "content": "string",
+  "offset": 0,
+  "totalLength": 0,
+  "nextOffset": 0
+}
+```
+
+<h3 id="read-a-growthbook-docs-page-or-rest-api-operation-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+
+<h3 id="read-a-growthbook-docs-page-or-rest-api-operation-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|title|string|true|none|none|
+|path|string|true|none|none|
+|url|string|true|none|none|
+|type|string|true|none|none|
+|content|string|true|none|none|
+|offset|number|true|none|none|
+|totalLength|number|true|none|none|
+|nextOffset|number \| null|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|guide|
+|type|api|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -99603,7 +100005,7 @@ Returns the latest contextual-bandit stats engine output (per-context responses 
   },
   "latest": {
     "id": "string",
-    "status": "running",
+    "status": "queued",
     "error": "string",
     "queries": [
       {
@@ -99754,6 +100156,7 @@ Status Code **200**
 |» » » » operator|not in|
 |» » » operator|in|
 |» » » operator|not in|
+|» status|queued|
 |» status|running|
 |» status|success|
 |» status|error|
@@ -99798,7 +100201,7 @@ Returns just the status of the most recent snapshot run for the contextual bandi
 {
   "latest": {
     "id": "string",
-    "status": "running",
+    "status": "queued",
     "error": "string",
     "queries": [
       {
@@ -99848,6 +100251,7 @@ Status Code **200**
 
 |Property|Value|
 |---|---|
+|» status|queued|
 |» status|running|
 |» status|success|
 |» status|error|
@@ -102589,6 +102993,8 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
     "experimentId": "string",
     "isDefault": true,
     "isDeleted": true,
+    "isDraft": true,
+    "publishedVersion": 0,
     "userId": "string",
     "editLevel": "published",
     "shareLevel": "published",
@@ -103276,6 +103682,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -103289,7 +103696,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » » metricId|body|string|true|none|
 |» » » » » unit|body|string \| null|true|none|
 |» » » » » denominatorUnit|body|string \| null|true|none|
-|» » » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).|
+|» » » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).|
 |» » » » population|body|[ExplorationPopulation](#schemaexplorationpopulation)|false|**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.|
 |» » explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
 |» » id|body|string|true|none|
@@ -103357,6 +103764,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -103437,6 +103845,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -103521,6 +103930,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -103607,6 +104017,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -104009,6 +104420,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -104022,7 +104434,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » » metricId|body|string|true|none|
 |» » » » » unit|body|string \| null|true|none|
 |» » » » » denominatorUnit|body|string \| null|true|none|
-|» » » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).|
+|» » » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).|
 |» » » » population|body|[ExplorationPopulation](#schemaexplorationpopulation)|false|**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.|
 |» » explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
 |» » *oneOf*|body|object|false|none|
@@ -104087,6 +104499,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -104164,6 +104577,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -104245,6 +104659,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -104328,6 +104743,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -104661,6 +105077,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -104686,6 +105103,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » » showAs|total|
 |» » » » » showAs|per_unit|
 |» » » » » showAs|percent_of_population|
+|» » » » » showAs|per_population_member|
 |» » » mode|previousPeriod|
 |» » » mode|previousPeriodMatchDayOfWeek|
 |» » » mode|previousYear|
@@ -104758,6 +105176,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -104855,6 +105274,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » **additionalProperties**|string|
 |» » » » » **additionalProperties**|number|
 |» » » » » **additionalProperties**|date|
@@ -104957,6 +105377,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -105057,6 +105478,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » **additionalProperties**|string|
 |» » » » » **additionalProperties**|number|
 |» » » » » **additionalProperties**|date|
@@ -105354,6 +105776,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -105379,6 +105802,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » » » showAs|total|
 |» » » » » showAs|per_unit|
 |» » » » » showAs|percent_of_population|
+|» » » » » showAs|per_population_member|
 |» » » mode|previousPeriod|
 |» » » mode|previousPeriodMatchDayOfWeek|
 |» » » mode|previousYear|
@@ -105451,6 +105875,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -105548,6 +105973,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » **additionalProperties**|string|
 |» » » » » **additionalProperties**|number|
 |» » » » » **additionalProperties**|date|
@@ -105650,6 +106076,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -105750,6 +106177,7 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » **additionalProperties**|string|
 |» » » » » **additionalProperties**|number|
 |» » » » » **additionalProperties**|date|
@@ -105794,6 +106222,8 @@ curl https://api.growthbook.io/api/v1/dashboards/string \
     "experimentId": "string",
     "isDefault": true,
     "isDeleted": true,
+    "isDraft": true,
+    "publishedVersion": 0,
     "userId": "string",
     "editLevel": "published",
     "shareLevel": "published",
@@ -106062,6 +106492,8 @@ curl https://api.growthbook.io/api/v1/dashboards \
       "experimentId": "string",
       "isDefault": true,
       "isDeleted": true,
+      "isDraft": true,
+      "publishedVersion": 0,
       "userId": "string",
       "editLevel": "published",
       "shareLevel": "published",
@@ -106741,6 +107173,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -106754,7 +107187,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » » » metricId|body|string|true|none|
 |» » » » » unit|body|string \| null|true|none|
 |» » » » » denominatorUnit|body|string \| null|true|none|
-|» » » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).|
+|» » » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).|
 |» » » » population|body|[ExplorationPopulation](#schemaexplorationpopulation)|false|**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.|
 |» » explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
 |» » *oneOf*|body|object|false|none|
@@ -106819,6 +107252,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -106896,6 +107330,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -106977,6 +107412,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -107060,6 +107496,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -107392,6 +107829,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -107417,6 +107855,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » » » showAs|total|
 |» » » » » showAs|per_unit|
 |» » » » » showAs|percent_of_population|
+|» » » » » showAs|per_population_member|
 |» » » mode|previousPeriod|
 |» » » mode|previousPeriodMatchDayOfWeek|
 |» » » mode|previousYear|
@@ -107489,6 +107928,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -107586,6 +108026,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » **additionalProperties**|string|
 |» » » » » **additionalProperties**|number|
 |» » » » » **additionalProperties**|date|
@@ -107688,6 +108129,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -107788,6 +108230,7 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » **additionalProperties**|string|
 |» » » » » **additionalProperties**|number|
 |» » » » » **additionalProperties**|date|
@@ -107832,6 +108275,8 @@ This endpoint does not accept an `owner` and always assigns the dashboard to the
     "experimentId": "string",
     "isDefault": true,
     "isDeleted": true,
+    "isDraft": true,
+    "publishedVersion": 0,
     "userId": "string",
     "editLevel": "published",
     "shareLevel": "published",
@@ -108052,6 +108497,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
         "content": "string"
       }
     ],
+    "isDraft": true,
     "owner": "string"
   }'
 ```
@@ -108115,6 +108561,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
       "content": "string"
     }
   ],
+  "isDraft": true,
   "owner": "string"
 }
 ```
@@ -108540,6 +108987,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -108553,7 +109001,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » » » metricId|body|string|true|none|
 |» » » » » unit|body|string \| null|true|none|
 |» » » » » denominatorUnit|body|string \| null|true|none|
-|» » » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).|
+|» » » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).|
 |» » » » population|body|[ExplorationPopulation](#schemaexplorationpopulation)|false|**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.|
 |» » explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
 |» » *oneOf*|body|object|false|none|
@@ -108618,6 +109066,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -108695,6 +109144,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -108776,6 +109226,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -108859,6 +109310,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » » categoryAxisLabel|body|string|false|none|
 |» » » » valueAxisLabel|body|string|false|none|
 |» » » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » » type|body|string|true|none|
 |» » » dataset|body|object|true|none|
 |» » » » type|body|string|true|none|
@@ -108878,6 +109330,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » » » unit|body|string \| null|true|none|
 |» » » » hiddenColumns|body|[string]|false|none|
 |» » explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» isDraft|body|boolean|false|Create the dashboard unpublished: only its owner can see it until its draft is published with POST /v2/dashboards/{id}/draft/publish. Send `blocks: []` and add blocks to the draft one at a time.|
 |» owner|body|string|false|The userId or email address of the owner. If an email address is provided, it will be used to look up the userId of the matching organization member. If an ID is provided, it will be validated as existing in the organization. Optional when authenticating with a Personal Access Token (PAT): when omitted, the owner defaults to the PAT's user. Required when authenticating with an organization secret API key (which has no associated user): omitting it fails with a 400. A private dashboard created with an organization secret API key can only be retrieved or updated using its owner's Personal Access Token (PAT).|
 
 #### Enumerated Values
@@ -109192,6 +109645,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -109217,6 +109671,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » » » showAs|total|
 |» » » » » showAs|per_unit|
 |» » » » » showAs|percent_of_population|
+|» » » » » showAs|per_population_member|
 |» » » mode|previousPeriod|
 |» » » mode|previousPeriodMatchDayOfWeek|
 |» » » mode|previousYear|
@@ -109289,6 +109744,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -109386,6 +109842,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » **additionalProperties**|string|
 |» » » » » **additionalProperties**|number|
 |» » » » » **additionalProperties**|date|
@@ -109488,6 +109945,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » » operator|=|
 |» » » » » » operator|!=|
 |» » » » » » operator|<|
@@ -109588,6 +110046,7 @@ curl https://api.growthbook.io/api/v2/dashboards \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 |» » » » » **additionalProperties**|string|
 |» » » » » **additionalProperties**|number|
 |» » » » » **additionalProperties**|date|
@@ -109632,6 +110091,8 @@ curl https://api.growthbook.io/api/v2/dashboards \
     "experimentId": "string",
     "isDefault": true,
     "isDeleted": true,
+    "isDraft": true,
+    "publishedVersion": 0,
     "userId": "string",
     "editLevel": "published",
     "shareLevel": "published",
@@ -109786,6 +110247,4070 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, basicAuth
 </aside>
 
+## Get a dashboard's draft, or the content a new draft would start from
+
+<a id="opIdgetDashboardDraft"></a>
+
+> Code samples
+
+```bash
+curl https://api.growthbook.io/api/v2/dashboards/string/draft \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`GET /v2/dashboards/{id}/draft`
+
+<h3 id="get-a-dashboards-draft-or-the-content-a-new-draft-would-start-from-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "draft": {
+    "dashboardId": "string",
+    "version": 0,
+    "title": "string",
+    "globalControls": {
+      "dateRange": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      },
+      "dateGranularity": "auto",
+      "projects": [
+        "string"
+      ],
+      "experimentSearchString": "string"
+    },
+    "blocks": [
+      {
+        "organization": "string",
+        "id": "string",
+        "uid": "string",
+        "type": "metric-explorer",
+        "title": "string",
+        "description": "string",
+        "snapshotId": "string",
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "static": true
+        },
+        "factMetricId": "string",
+        "visualizationType": "histogram",
+        "valueType": "avg",
+        "metricAnalysisId": "string",
+        "comparison": {
+          "enabled": true,
+          "mode": "previousPeriod",
+          "previousTimeFrame": {
+            "predefined": "today",
+            "lookbackValue": 0,
+            "lookbackUnit": "hour",
+            "startDate": "string",
+            "endDate": "string"
+          }
+        },
+        "comparisonMetricAnalysisId": "string",
+        "analysisSettings": {
+          "userIdType": "string",
+          "lookbackDays": 0,
+          "populationType": "metric",
+          "populationId": "string",
+          "additionalNumeratorFilters": [
+            "string"
+          ],
+          "additionalDenominatorFilters": [
+            "string"
+          ],
+          "startDate": "string",
+          "endDate": "string"
+        }
+      }
+    ],
+    "dateUpdated": "1970-01-01T00:00:00Z"
+  }
+}
+```
+
+> 202 Response
+
+```json
+{
+  "confirmation": {
+    "id": "string",
+    "status": "pending",
+    "actions": [
+      {
+        "action": "feature.create",
+        "environments": [
+          "string"
+        ]
+      }
+    ],
+    "summary": "string",
+    "url": "string",
+    "expiresAt": "string",
+    "response": {
+      "status": 0,
+      "body": null
+    },
+    "note": "string"
+  },
+  "message": "string"
+}
+```
+
+<h3 id="get-a-dashboards-draft-or-the-content-a-new-draft-would-start-from-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Successful response|Inline|
+|202|Accepted|Held until a person confirms it in GrowthBook. Poll the Location until the confirmation completes.|[ConfirmationHeld](#schemaconfirmationheld)|
+
+<h3 id="get-a-dashboards-draft-or-the-content-a-new-draft-would-start-from-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|draft|[DashboardDraft](#schemadashboarddraft)|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Location|string||The confirmation to poll|
+|202|Retry-After|integer||Seconds to wait before polling|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, basicAuth
+</aside>
+
+## Change a draft's title or dashboard-wide controls
+
+<a id="opIdupdateDashboardDraft"></a>
+
+> Code samples
+
+```bash
+curl https://api.growthbook.io/api/v2/dashboards/string/draft \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "title": "string",
+    "globalControls": {
+      "dateRange": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      },
+      "dateGranularity": "auto",
+      "projects": [
+        "string"
+      ],
+      "experimentSearchString": "string"
+    }
+  }'
+```
+
+`PUT /v2/dashboards/{id}/draft`
+
+> Body parameter
+
+```json
+{
+  "title": "string",
+  "globalControls": {
+    "dateRange": {
+      "predefined": "today",
+      "lookbackValue": 0,
+      "lookbackUnit": "hour",
+      "startDate": "string",
+      "endDate": "string"
+    },
+    "dateGranularity": "auto",
+    "projects": [
+      "string"
+    ],
+    "experimentSearchString": "string"
+  }
+}
+```
+
+<h3 id="change-a-drafts-title-or-dashboard-wide-controls-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string|true|none|
+|body|body|object|true|none|
+|» title|body|string|false|none|
+|» globalControls|body|object|false|none|
+|» » dateRange|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » dateGranularity|body|string|false|none|
+|» » projects|body|[string]|false|none|
+|» » experimentSearchString|body|string|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » dateGranularity|auto|
+|» » dateGranularity|hour|
+|» » dateGranularity|day|
+|» » dateGranularity|week|
+|» » dateGranularity|month|
+|» » dateGranularity|year|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "draft": {
+    "dashboardId": "string",
+    "version": 0,
+    "title": "string",
+    "globalControls": {
+      "dateRange": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      },
+      "dateGranularity": "auto",
+      "projects": [
+        "string"
+      ],
+      "experimentSearchString": "string"
+    },
+    "blocks": [
+      {
+        "organization": "string",
+        "id": "string",
+        "uid": "string",
+        "type": "metric-explorer",
+        "title": "string",
+        "description": "string",
+        "snapshotId": "string",
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "static": true
+        },
+        "factMetricId": "string",
+        "visualizationType": "histogram",
+        "valueType": "avg",
+        "metricAnalysisId": "string",
+        "comparison": {
+          "enabled": true,
+          "mode": "previousPeriod",
+          "previousTimeFrame": {
+            "predefined": "today",
+            "lookbackValue": 0,
+            "lookbackUnit": "hour",
+            "startDate": "string",
+            "endDate": "string"
+          }
+        },
+        "comparisonMetricAnalysisId": "string",
+        "analysisSettings": {
+          "userIdType": "string",
+          "lookbackDays": 0,
+          "populationType": "metric",
+          "populationId": "string",
+          "additionalNumeratorFilters": [
+            "string"
+          ],
+          "additionalDenominatorFilters": [
+            "string"
+          ],
+          "startDate": "string",
+          "endDate": "string"
+        }
+      }
+    ],
+    "dateUpdated": "1970-01-01T00:00:00Z"
+  }
+}
+```
+
+> 202 Response
+
+```json
+{
+  "confirmation": {
+    "id": "string",
+    "status": "pending",
+    "actions": [
+      {
+        "action": "feature.create",
+        "environments": [
+          "string"
+        ]
+      }
+    ],
+    "summary": "string",
+    "url": "string",
+    "expiresAt": "string",
+    "response": {
+      "status": 0,
+      "body": null
+    },
+    "note": "string"
+  },
+  "message": "string"
+}
+```
+
+<h3 id="change-a-drafts-title-or-dashboard-wide-controls-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Resource updated|Inline|
+|202|Accepted|Held until a person confirms it in GrowthBook. Poll the Location until the confirmation completes.|[ConfirmationHeld](#schemaconfirmationheld)|
+
+<h3 id="change-a-drafts-title-or-dashboard-wide-controls-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|draft|[DashboardDraft](#schemadashboarddraft)|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Location|string||The confirmation to poll|
+|202|Retry-After|integer||Seconds to wait before polling|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, basicAuth
+</aside>
+
+## Add one block to a dashboard's draft
+
+<a id="opIdaddDashboardDraftBlock"></a>
+
+> Code samples
+
+```bash
+curl https://api.growthbook.io/api/v2/dashboards/string/draft/blocks \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "type": "markdown",
+    "title": "string",
+    "description": "string",
+    "snapshotId": "string",
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "static": true
+    },
+    "content": "string"
+  }'
+```
+
+`POST /v2/dashboards/{id}/draft/blocks`
+
+> Body parameter
+
+```json
+{
+  "type": "markdown",
+  "title": "string",
+  "description": "string",
+  "snapshotId": "string",
+  "layout": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "static": true
+  },
+  "content": "string"
+}
+```
+
+<h3 id="add-one-block-to-a-dashboards-draft-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string|true|none|
+|body|body|[DashboardBlockInput](#schemadashboardblockinput)|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» content|body|string|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» showDescription|body|boolean|true|none|
+|» showHypothesis|body|boolean|true|none|
+|» showVariationImages|body|boolean|true|none|
+|» variationIds|body|[string]|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|true|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» metricIds|body|[string]|true|none|
+|» variationIds|body|[string]|true|none|
+|» baselineRow|body|number|true|none|
+|» differenceType|body|string|true|none|
+|» columnsFilter|body|[string]|true|none|
+|» sliceTagsFilter|body|[string]|true|none|
+|» metricTagFilter|body|[string]|true|none|
+|» sortBy|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» sortDirection|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» metricId|body|string|true|none|
+|» projects|body|[string]|true|none|
+|» experimentSearchString|body|string|true|none|
+|» differenceType|body|string|true|none|
+|» bandits|body|boolean|true|none|
+|» startDateRange|body|object|false|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» endDateRange|body|object|false|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» columns|body|[object]|false|none|
+|» » id|body|string|true|none|
+|» » visible|body|boolean|true|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» » projects|body|boolean|false|none|
+|» » experimentSearchString|body|boolean|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» dateRange|body|object|true|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» projects|body|[string]|true|none|
+|» experimentSearchString|body|string|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» » projects|body|boolean|false|none|
+|» » experimentSearchString|body|boolean|false|none|
+|» metricId|body|string|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» dateRange|body|object|true|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» projects|body|[string]|true|none|
+|» experimentSearchString|body|string|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» » projects|body|boolean|false|none|
+|» » experimentSearchString|body|boolean|false|none|
+|» showProjectBreakdown|body|boolean|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» dateRange|body|object|true|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» projects|body|[string]|true|none|
+|» experimentSearchString|body|string|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» » projects|body|boolean|false|none|
+|» » experimentSearchString|body|boolean|false|none|
+|» dateGranularity|body|string|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|true|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» dimensionId|body|string|true|none|
+|» dimensionValues|body|[string]|true|none|
+|» metricIds|body|[string]|true|none|
+|» variationIds|body|[string]|true|none|
+|» baselineRow|body|number|true|none|
+|» differenceType|body|string|true|none|
+|» columnsFilter|body|[string]|true|none|
+|» metricTagFilter|body|[string]|true|none|
+|» sortBy|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» sortDirection|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|true|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» metricId|body|string|false|none|
+|» metricIds|body|[string]|true|none|
+|» variationIds|body|[string]|true|none|
+|» differenceType|body|string|true|none|
+|» sliceTagsFilter|body|[string]|true|none|
+|» metricTagFilter|body|[string]|true|none|
+|» sortBy|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» sortDirection|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» showTable|body|boolean|true|none|
+|» showTimeseries|body|boolean|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» savedQueryId|body|string|true|none|
+|» dataVizConfigIndex|body|number|false|none|
+|» blockConfig|body|[string]|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» factMetricId|body|string|true|none|
+|» visualizationType|body|string|true|none|
+|» valueType|body|string|true|none|
+|» metricAnalysisId|body|string|true|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonMetricAnalysisId|body|string|false|none|
+|» analysisSettings|body|object|true|none|
+|» » userIdType|body|string|true|none|
+|» » lookbackDays|body|number|true|none|
+|» » populationType|body|string|true|none|
+|» » populationId|body|string \| null|true|none|
+|» » additionalNumeratorFilters|body|[string]|false|none|
+|» » additionalDenominatorFilters|body|[string]|false|none|
+|» » startDate|body|string|true|none|
+|» » endDate|body|string|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » values|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » type|body|string|true|none|
+|» » » » metricId|body|string|true|none|
+|» » » » unit|body|string \| null|true|none|
+|» » » » denominatorUnit|body|string \| null|true|none|
+|» » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).|
+|» » » population|body|[ExplorationPopulation](#schemaexplorationpopulation)|false|**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » factTableId|body|string \| null|true|none|
+|» » » values|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » type|body|string|true|none|
+|» » » » valueType|body|string|true|none|
+|» » » » valueColumn|body|string \| null|true|none|
+|» » » » unit|body|string \| null|true|none|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » table|body|string|true|none|
+|» » » path|body|string|true|none|
+|» » » timestampColumn|body|string|true|none|
+|» » » columnTypes|body|object|true|none|
+|» » » » **additionalProperties**|body|string|false|none|
+|» » » values|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » type|body|string|true|none|
+|» » » » valueType|body|string|true|none|
+|» » » » valueColumn|body|string \| null|true|none|
+|» » » » unit|body|string \| null|true|none|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » unit|body|string \| null|true|none|
+|» » » steps|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » factTableId|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » optional|body|boolean|true|none|
+|» » » » conversionWindow|body|object \| null|false|none|
+|» » » » » *anyOf*|body|object|false|none|
+|» » » » » unit|body|string|true|none|
+|» » » » » value|body|number|true|none|
+|» » » » » *anyOf*|body|null|false|none|
+|» » » concurrencyWindowSeconds|body|integer|false|none|
+|» » » yAxisScale|body|string|false|none|
+|» linkedFunnelMetricId|body|string \| null|false|none|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » sql|body|string|true|none|
+|» » » timestampColumn|body|string \| null|true|none|
+|» » » columnTypes|body|object|true|none|
+|» » » » **additionalProperties**|body|string|false|none|
+|» » » values|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » type|body|string|true|none|
+|» » » » valueType|body|string|true|none|
+|» » » » valueColumn|body|string \| null|true|none|
+|» » » » unit|body|string \| null|true|none|
+|» » » hiddenColumns|body|[string]|false|none|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» differenceType|absolute|
+|» differenceType|relative|
+|» differenceType|scaled|
+|» columnsFilter|Metric & Variation Names|
+|» columnsFilter|Baseline Average|
+|» columnsFilter|Variation Averages|
+|» columnsFilter|Chance to Win|
+|» columnsFilter|CI Graph|
+|» columnsFilter|Lift|
+|» » *anyOf*|metrics|
+|» » *anyOf*|metricTags|
+|» » *anyOf*|significance|
+|» » *anyOf*|change|
+|» » *anyOf*|asc|
+|» » *anyOf*|desc|
+|» differenceType|absolute|
+|» differenceType|relative|
+|» differenceType|scaled|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» dateGranularity|auto|
+|» dateGranularity|hour|
+|» dateGranularity|day|
+|» dateGranularity|week|
+|» dateGranularity|month|
+|» dateGranularity|year|
+|» differenceType|absolute|
+|» differenceType|relative|
+|» differenceType|scaled|
+|» columnsFilter|Metric & Variation Names|
+|» columnsFilter|Baseline Average|
+|» columnsFilter|Variation Averages|
+|» columnsFilter|Chance to Win|
+|» columnsFilter|CI Graph|
+|» columnsFilter|Lift|
+|» » *anyOf*|metrics|
+|» » *anyOf*|metricTags|
+|» » *anyOf*|significance|
+|» » *anyOf*|change|
+|» » *anyOf*|asc|
+|» » *anyOf*|desc|
+|» differenceType|absolute|
+|» differenceType|relative|
+|» differenceType|scaled|
+|» » *anyOf*|metrics|
+|» » *anyOf*|metricTags|
+|» » *anyOf*|significance|
+|» » *anyOf*|change|
+|» » *anyOf*|asc|
+|» » *anyOf*|desc|
+|» visualizationType|histogram|
+|» visualizationType|bigNumber|
+|» visualizationType|timeseries|
+|» valueType|avg|
+|» valueType|sum|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » populationType|metric|
+|» » populationType|factTable|
+|» » populationType|exposureQuery|
+|» » populationType|population|
+|» » populationType|segment|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » showAs|total|
+|» » » » showAs|per_unit|
+|» » » » showAs|percent_of_population|
+|» » » » showAs|per_population_member|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » valueType|unit_count|
+|» » » » valueType|count|
+|» » » » valueType|sum|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » **additionalProperties**|string|
+|» » » » **additionalProperties**|number|
+|» » » » **additionalProperties**|date|
+|» » » » **additionalProperties**|boolean|
+|» » » » **additionalProperties**|other|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » valueType|unit_count|
+|» » » » valueType|count|
+|» » » » valueType|sum|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » » unit|weeks|
+|» » » » » unit|days|
+|» » » » » unit|hours|
+|» » » » » unit|minutes|
+|» » » yAxisScale|count|
+|» » » yAxisScale|percent|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » **additionalProperties**|string|
+|» » » » **additionalProperties**|number|
+|» » » » **additionalProperties**|date|
+|» » » » **additionalProperties**|boolean|
+|» » » » **additionalProperties**|other|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » valueType|unit_count|
+|» » » » valueType|count|
+|» » » » valueType|sum|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "block": {
+    "organization": "string",
+    "id": "string",
+    "uid": "string",
+    "type": "metric-explorer",
+    "title": "string",
+    "description": "string",
+    "snapshotId": "string",
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "static": true
+    },
+    "factMetricId": "string",
+    "visualizationType": "histogram",
+    "valueType": "avg",
+    "metricAnalysisId": "string",
+    "comparison": {
+      "enabled": true,
+      "mode": "previousPeriod",
+      "previousTimeFrame": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      }
+    },
+    "comparisonMetricAnalysisId": "string",
+    "analysisSettings": {
+      "userIdType": "string",
+      "lookbackDays": 0,
+      "populationType": "metric",
+      "populationId": "string",
+      "additionalNumeratorFilters": [
+        "string"
+      ],
+      "additionalDenominatorFilters": [
+        "string"
+      ],
+      "startDate": "string",
+      "endDate": "string"
+    }
+  },
+  "draft": {
+    "dashboardId": "string",
+    "version": 0,
+    "title": "string",
+    "globalControls": {
+      "dateRange": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      },
+      "dateGranularity": "auto",
+      "projects": [
+        "string"
+      ],
+      "experimentSearchString": "string"
+    },
+    "blocks": [
+      {
+        "organization": "string",
+        "id": "string",
+        "uid": "string",
+        "type": "metric-explorer",
+        "title": "string",
+        "description": "string",
+        "snapshotId": "string",
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "static": true
+        },
+        "factMetricId": "string",
+        "visualizationType": "histogram",
+        "valueType": "avg",
+        "metricAnalysisId": "string",
+        "comparison": {
+          "enabled": true,
+          "mode": "previousPeriod",
+          "previousTimeFrame": {
+            "predefined": "today",
+            "lookbackValue": 0,
+            "lookbackUnit": "hour",
+            "startDate": "string",
+            "endDate": "string"
+          }
+        },
+        "comparisonMetricAnalysisId": "string",
+        "analysisSettings": {
+          "userIdType": "string",
+          "lookbackDays": 0,
+          "populationType": "metric",
+          "populationId": "string",
+          "additionalNumeratorFilters": [
+            "string"
+          ],
+          "additionalDenominatorFilters": [
+            "string"
+          ],
+          "startDate": "string",
+          "endDate": "string"
+        }
+      }
+    ],
+    "dateUpdated": "1970-01-01T00:00:00Z"
+  }
+}
+```
+
+> 202 Response
+
+```json
+{
+  "confirmation": {
+    "id": "string",
+    "status": "pending",
+    "actions": [
+      {
+        "action": "feature.create",
+        "environments": [
+          "string"
+        ]
+      }
+    ],
+    "summary": "string",
+    "url": "string",
+    "expiresAt": "string",
+    "response": {
+      "status": 0,
+      "body": null
+    },
+    "note": "string"
+  },
+  "message": "string"
+}
+```
+
+<h3 id="add-one-block-to-a-dashboards-draft-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Resource created|Inline|
+|202|Accepted|Held until a person confirms it in GrowthBook. Poll the Location until the confirmation completes.|[ConfirmationHeld](#schemaconfirmationheld)|
+
+<h3 id="add-one-block-to-a-dashboards-draft-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|block|[DashboardBlock](#schemadashboardblock)|true|none|none|
+|draft|[DashboardDraft](#schemadashboarddraft)|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Location|string||The confirmation to poll|
+|202|Retry-After|integer||Seconds to wait before polling|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, basicAuth
+</aside>
+
+## Replace one block in a dashboard's draft
+
+<a id="opIdreplaceDashboardDraftBlock"></a>
+
+> Code samples
+
+```bash
+curl https://api.growthbook.io/api/v2/dashboards/string/draft/blocks/string \
+  -X PUT \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "type": "markdown",
+    "title": "string",
+    "description": "string",
+    "snapshotId": "string",
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "static": true
+    },
+    "content": "string"
+  }'
+```
+
+`PUT /v2/dashboards/{id}/draft/blocks/{blockId}`
+
+> Body parameter
+
+```json
+{
+  "type": "markdown",
+  "title": "string",
+  "description": "string",
+  "snapshotId": "string",
+  "layout": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "static": true
+  },
+  "content": "string"
+}
+```
+
+<h3 id="replace-one-block-in-a-dashboards-draft-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string|true|none|
+|blockId|path|string|true|none|
+|body|body|[DashboardBlockInput](#schemadashboardblockinput)|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» content|body|string|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» showDescription|body|boolean|true|none|
+|» showHypothesis|body|boolean|true|none|
+|» showVariationImages|body|boolean|true|none|
+|» variationIds|body|[string]|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|true|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» metricIds|body|[string]|true|none|
+|» variationIds|body|[string]|true|none|
+|» baselineRow|body|number|true|none|
+|» differenceType|body|string|true|none|
+|» columnsFilter|body|[string]|true|none|
+|» sliceTagsFilter|body|[string]|true|none|
+|» metricTagFilter|body|[string]|true|none|
+|» sortBy|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» sortDirection|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» metricId|body|string|true|none|
+|» projects|body|[string]|true|none|
+|» experimentSearchString|body|string|true|none|
+|» differenceType|body|string|true|none|
+|» bandits|body|boolean|true|none|
+|» startDateRange|body|object|false|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» endDateRange|body|object|false|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» columns|body|[object]|false|none|
+|» » id|body|string|true|none|
+|» » visible|body|boolean|true|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» » projects|body|boolean|false|none|
+|» » experimentSearchString|body|boolean|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» dateRange|body|object|true|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» projects|body|[string]|true|none|
+|» experimentSearchString|body|string|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» » projects|body|boolean|false|none|
+|» » experimentSearchString|body|boolean|false|none|
+|» metricId|body|string|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» dateRange|body|object|true|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» projects|body|[string]|true|none|
+|» experimentSearchString|body|string|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» » projects|body|boolean|false|none|
+|» » experimentSearchString|body|boolean|false|none|
+|» showProjectBreakdown|body|boolean|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» dateRange|body|object|true|none|
+|» » predefined|body|string|true|none|
+|» » lookbackValue|body|number \| null|false|none|
+|» » lookbackUnit|body|string \| null|false|none|
+|» » » *anyOf*|body|string|false|none|
+|» » » *anyOf*|body|null|false|none|
+|» » startDate|body|string \| null|false|none|
+|» » endDate|body|string \| null|false|none|
+|» projects|body|[string]|true|none|
+|» experimentSearchString|body|string|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» » projects|body|boolean|false|none|
+|» » experimentSearchString|body|boolean|false|none|
+|» dateGranularity|body|string|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|true|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» dimensionId|body|string|true|none|
+|» dimensionValues|body|[string]|true|none|
+|» metricIds|body|[string]|true|none|
+|» variationIds|body|[string]|true|none|
+|» baselineRow|body|number|true|none|
+|» differenceType|body|string|true|none|
+|» columnsFilter|body|[string]|true|none|
+|» metricTagFilter|body|[string]|true|none|
+|» sortBy|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» sortDirection|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|true|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» metricId|body|string|false|none|
+|» metricIds|body|[string]|true|none|
+|» variationIds|body|[string]|true|none|
+|» differenceType|body|string|true|none|
+|» sliceTagsFilter|body|[string]|true|none|
+|» metricTagFilter|body|[string]|true|none|
+|» sortBy|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» sortDirection|body|string \| null|true|none|
+|» » *anyOf*|body|string|false|none|
+|» » *anyOf*|body|null|false|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» experimentId|body|string|true|none|
+|» showTable|body|boolean|true|none|
+|» showTimeseries|body|boolean|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» savedQueryId|body|string|true|none|
+|» dataVizConfigIndex|body|number|false|none|
+|» blockConfig|body|[string]|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» factMetricId|body|string|true|none|
+|» visualizationType|body|string|true|none|
+|» valueType|body|string|true|none|
+|» metricAnalysisId|body|string|true|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonMetricAnalysisId|body|string|false|none|
+|» analysisSettings|body|object|true|none|
+|» » userIdType|body|string|true|none|
+|» » lookbackDays|body|number|true|none|
+|» » populationType|body|string|true|none|
+|» » populationId|body|string \| null|true|none|
+|» » additionalNumeratorFilters|body|[string]|false|none|
+|» » additionalDenominatorFilters|body|[string]|false|none|
+|» » startDate|body|string|true|none|
+|» » endDate|body|string|true|none|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » values|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » type|body|string|true|none|
+|» » » » metricId|body|string|true|none|
+|» » » » unit|body|string \| null|true|none|
+|» » » » denominatorUnit|body|string \| null|true|none|
+|» » » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).|
+|» » » population|body|[ExplorationPopulation](#schemaexplorationpopulation)|false|**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » factTableId|body|string \| null|true|none|
+|» » » values|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » type|body|string|true|none|
+|» » » » valueType|body|string|true|none|
+|» » » » valueColumn|body|string \| null|true|none|
+|» » » » unit|body|string \| null|true|none|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » table|body|string|true|none|
+|» » » path|body|string|true|none|
+|» » » timestampColumn|body|string|true|none|
+|» » » columnTypes|body|object|true|none|
+|» » » » **additionalProperties**|body|string|false|none|
+|» » » values|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » type|body|string|true|none|
+|» » » » valueType|body|string|true|none|
+|» » » » valueColumn|body|string \| null|true|none|
+|» » » » unit|body|string \| null|true|none|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » unit|body|string \| null|true|none|
+|» » » steps|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » factTableId|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » optional|body|boolean|true|none|
+|» » » » conversionWindow|body|object \| null|false|none|
+|» » » » » *anyOf*|body|object|false|none|
+|» » » » » unit|body|string|true|none|
+|» » » » » value|body|number|true|none|
+|» » » » » *anyOf*|body|null|false|none|
+|» » » concurrencyWindowSeconds|body|integer|false|none|
+|» » » yAxisScale|body|string|false|none|
+|» linkedFunnelMetricId|body|string \| null|false|none|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|» *oneOf*|body|object|false|none|
+|» type|body|string|true|none|
+|» title|body|string|true|none|
+|» description|body|string|true|none|
+|» snapshotId|body|string|false|none|
+|» layout|body|object|false|none|
+|» » x|body|integer|true|none|
+|» » y|body|integer|true|none|
+|» » w|body|integer|true|none|
+|» » h|body|integer|true|none|
+|» » static|body|boolean|false|none|
+|» comparison|body|object|false|none|
+|» » enabled|body|boolean|true|none|
+|» » mode|body|string|false|none|
+|» » previousTimeFrame|body|object|false|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» comparisonExplorerAnalysisId|body|string|false|none|
+|» globalControlSettings|body|object|false|none|
+|» » dateRange|body|boolean|false|none|
+|» config|body|object|true|none|
+|» » datasource|body|string|true|ID of the datasource to query|
+|» » dimensions|body|[object]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » dateGranularity|body|string|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string \| null|true|none|
+|» » » maxValues|body|number|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » column|body|string|true|none|
+|» » » values|body|[string]|true|none|
+|» » » *oneOf*|body|object|false|none|
+|» » » dimensionType|body|string|true|none|
+|» » » slices|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » filters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » chartType|body|string|true|none|
+|» » dateRange|body|object|true|none|
+|» » » predefined|body|string|true|none|
+|» » » lookbackValue|body|number \| null|false|none|
+|» » » lookbackUnit|body|string \| null|false|none|
+|» » » » *anyOf*|body|string|false|none|
+|» » » » *anyOf*|body|null|false|none|
+|» » » startDate|body|string \| null|false|none|
+|» » » endDate|body|string \| null|false|none|
+|» » showAs|body|string|false|**Deprecated.** Deprecated: use `showAs` on each metric value.|
+|» » chartSettings|body|object|false|none|
+|» » » categoryAxisLabel|body|string|false|none|
+|» » » valueAxisLabel|body|string|false|none|
+|» » » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
+|» » type|body|string|true|none|
+|» » dataset|body|object|true|none|
+|» » » type|body|string|true|none|
+|» » » sql|body|string|true|none|
+|» » » timestampColumn|body|string \| null|true|none|
+|» » » columnTypes|body|object|true|none|
+|» » » » **additionalProperties**|body|string|false|none|
+|» » » values|body|[object]|true|none|
+|» » » » name|body|string|true|none|
+|» » » » rowFilters|body|[object]|true|none|
+|» » » » » operator|body|string|true|none|
+|» » » » » column|body|string|false|none|
+|» » » » » values|body|[string]|false|none|
+|» » » » type|body|string|true|none|
+|» » » » valueType|body|string|true|none|
+|» » » » valueColumn|body|string \| null|true|none|
+|» » » » unit|body|string \| null|true|none|
+|» » » hiddenColumns|body|[string]|false|none|
+|» explorerAnalysisId|body|string|false|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» differenceType|absolute|
+|» differenceType|relative|
+|» differenceType|scaled|
+|» columnsFilter|Metric & Variation Names|
+|» columnsFilter|Baseline Average|
+|» columnsFilter|Variation Averages|
+|» columnsFilter|Chance to Win|
+|» columnsFilter|CI Graph|
+|» columnsFilter|Lift|
+|» » *anyOf*|metrics|
+|» » *anyOf*|metricTags|
+|» » *anyOf*|significance|
+|» » *anyOf*|change|
+|» » *anyOf*|asc|
+|» » *anyOf*|desc|
+|» differenceType|absolute|
+|» differenceType|relative|
+|» differenceType|scaled|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » predefined|today|
+|» » predefined|yesterday|
+|» » predefined|last7Days|
+|» » predefined|last30Days|
+|» » predefined|last90Days|
+|» » predefined|last12Months|
+|» » predefined|lastCalendarYear|
+|» » predefined|customLookback|
+|» » predefined|customDateRange|
+|» » » *anyOf*|hour|
+|» » » *anyOf*|day|
+|» » » *anyOf*|week|
+|» » » *anyOf*|month|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» dateGranularity|auto|
+|» dateGranularity|hour|
+|» dateGranularity|day|
+|» dateGranularity|week|
+|» dateGranularity|month|
+|» dateGranularity|year|
+|» differenceType|absolute|
+|» differenceType|relative|
+|» differenceType|scaled|
+|» columnsFilter|Metric & Variation Names|
+|» columnsFilter|Baseline Average|
+|» columnsFilter|Variation Averages|
+|» columnsFilter|Chance to Win|
+|» columnsFilter|CI Graph|
+|» columnsFilter|Lift|
+|» » *anyOf*|metrics|
+|» » *anyOf*|metricTags|
+|» » *anyOf*|significance|
+|» » *anyOf*|change|
+|» » *anyOf*|asc|
+|» » *anyOf*|desc|
+|» differenceType|absolute|
+|» differenceType|relative|
+|» differenceType|scaled|
+|» » *anyOf*|metrics|
+|» » *anyOf*|metricTags|
+|» » *anyOf*|significance|
+|» » *anyOf*|change|
+|» » *anyOf*|asc|
+|» » *anyOf*|desc|
+|» visualizationType|histogram|
+|» visualizationType|bigNumber|
+|» visualizationType|timeseries|
+|» valueType|avg|
+|» valueType|sum|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » populationType|metric|
+|» » populationType|factTable|
+|» » populationType|exposureQuery|
+|» » populationType|population|
+|» » populationType|segment|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » showAs|total|
+|» » » » showAs|per_unit|
+|» » » » showAs|percent_of_population|
+|» » » » showAs|per_population_member|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » valueType|unit_count|
+|» » » » valueType|count|
+|» » » » valueType|sum|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » **additionalProperties**|string|
+|» » » » **additionalProperties**|number|
+|» » » » **additionalProperties**|date|
+|» » » » **additionalProperties**|boolean|
+|» » » » **additionalProperties**|other|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » valueType|unit_count|
+|» » » » valueType|count|
+|» » » » valueType|sum|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » » unit|weeks|
+|» » » » » unit|days|
+|» » » » » unit|hours|
+|» » » » » unit|minutes|
+|» » » yAxisScale|count|
+|» » » yAxisScale|percent|
+|» » mode|previousPeriod|
+|» » mode|previousPeriodMatchDayOfWeek|
+|» » mode|previousYear|
+|» » mode|previousYearMatchDayOfWeek|
+|» » mode|custom|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » » dateGranularity|auto|
+|» » » dateGranularity|hour|
+|» » » dateGranularity|day|
+|» » » dateGranularity|week|
+|» » » dateGranularity|month|
+|» » » dateGranularity|year|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » chartType|line|
+|» » chartType|area|
+|» » chartType|timeseries-table|
+|» » chartType|table|
+|» » chartType|bar|
+|» » chartType|stackedBar|
+|» » chartType|horizontalBar|
+|» » chartType|stackedHorizontalBar|
+|» » chartType|bigNumber|
+|» » chartType|rawTable|
+|» » » predefined|today|
+|» » » predefined|yesterday|
+|» » » predefined|last7Days|
+|» » » predefined|last30Days|
+|» » » predefined|last90Days|
+|» » » predefined|last12Months|
+|» » » predefined|lastCalendarYear|
+|» » » predefined|customLookback|
+|» » » predefined|customDateRange|
+|» » » » *anyOf*|hour|
+|» » » » *anyOf*|day|
+|» » » » *anyOf*|week|
+|» » » » *anyOf*|month|
+|» » showAs|total|
+|» » showAs|per_unit|
+|» » showAs|percent_of_population|
+|» » showAs|per_population_member|
+|» » » » **additionalProperties**|string|
+|» » » » **additionalProperties**|number|
+|» » » » **additionalProperties**|date|
+|» » » » **additionalProperties**|boolean|
+|» » » » **additionalProperties**|other|
+|» » » » » operator|=|
+|» » » » » operator|!=|
+|» » » » » operator|<|
+|» » » » » operator|<=|
+|» » » » » operator|>|
+|» » » » » operator|>=|
+|» » » » » operator|between|
+|» » » » » operator|not_between|
+|» » » » » operator|in|
+|» » » » » operator|not_in|
+|» » » » » operator|contains|
+|» » » » » operator|not_contains|
+|» » » » » operator|matches_pattern|
+|» » » » » operator|not_matches_pattern|
+|» » » » » operator|starts_with|
+|» » » » » operator|ends_with|
+|» » » » » operator|is_null|
+|» » » » » operator|not_null|
+|» » » » » operator|is_true|
+|» » » » » operator|is_false|
+|» » » » » operator|sql_expr|
+|» » » » » operator|saved_filter|
+|» » » » valueType|unit_count|
+|» » » » valueType|count|
+|» » » » valueType|sum|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "block": {
+    "organization": "string",
+    "id": "string",
+    "uid": "string",
+    "type": "metric-explorer",
+    "title": "string",
+    "description": "string",
+    "snapshotId": "string",
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 1,
+      "static": true
+    },
+    "factMetricId": "string",
+    "visualizationType": "histogram",
+    "valueType": "avg",
+    "metricAnalysisId": "string",
+    "comparison": {
+      "enabled": true,
+      "mode": "previousPeriod",
+      "previousTimeFrame": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      }
+    },
+    "comparisonMetricAnalysisId": "string",
+    "analysisSettings": {
+      "userIdType": "string",
+      "lookbackDays": 0,
+      "populationType": "metric",
+      "populationId": "string",
+      "additionalNumeratorFilters": [
+        "string"
+      ],
+      "additionalDenominatorFilters": [
+        "string"
+      ],
+      "startDate": "string",
+      "endDate": "string"
+    }
+  },
+  "draft": {
+    "dashboardId": "string",
+    "version": 0,
+    "title": "string",
+    "globalControls": {
+      "dateRange": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      },
+      "dateGranularity": "auto",
+      "projects": [
+        "string"
+      ],
+      "experimentSearchString": "string"
+    },
+    "blocks": [
+      {
+        "organization": "string",
+        "id": "string",
+        "uid": "string",
+        "type": "metric-explorer",
+        "title": "string",
+        "description": "string",
+        "snapshotId": "string",
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "static": true
+        },
+        "factMetricId": "string",
+        "visualizationType": "histogram",
+        "valueType": "avg",
+        "metricAnalysisId": "string",
+        "comparison": {
+          "enabled": true,
+          "mode": "previousPeriod",
+          "previousTimeFrame": {
+            "predefined": "today",
+            "lookbackValue": 0,
+            "lookbackUnit": "hour",
+            "startDate": "string",
+            "endDate": "string"
+          }
+        },
+        "comparisonMetricAnalysisId": "string",
+        "analysisSettings": {
+          "userIdType": "string",
+          "lookbackDays": 0,
+          "populationType": "metric",
+          "populationId": "string",
+          "additionalNumeratorFilters": [
+            "string"
+          ],
+          "additionalDenominatorFilters": [
+            "string"
+          ],
+          "startDate": "string",
+          "endDate": "string"
+        }
+      }
+    ],
+    "dateUpdated": "1970-01-01T00:00:00Z"
+  }
+}
+```
+
+> 202 Response
+
+```json
+{
+  "confirmation": {
+    "id": "string",
+    "status": "pending",
+    "actions": [
+      {
+        "action": "feature.create",
+        "environments": [
+          "string"
+        ]
+      }
+    ],
+    "summary": "string",
+    "url": "string",
+    "expiresAt": "string",
+    "response": {
+      "status": 0,
+      "body": null
+    },
+    "note": "string"
+  },
+  "message": "string"
+}
+```
+
+<h3 id="replace-one-block-in-a-dashboards-draft-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Resource updated|Inline|
+|202|Accepted|Held until a person confirms it in GrowthBook. Poll the Location until the confirmation completes.|[ConfirmationHeld](#schemaconfirmationheld)|
+
+<h3 id="replace-one-block-in-a-dashboards-draft-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|block|[DashboardBlock](#schemadashboardblock)|true|none|none|
+|draft|[DashboardDraft](#schemadashboarddraft)|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Location|string||The confirmation to poll|
+|202|Retry-After|integer||Seconds to wait before polling|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, basicAuth
+</aside>
+
+## Remove one block from a dashboard's draft
+
+<a id="opIdremoveDashboardDraftBlock"></a>
+
+> Code samples
+
+```bash
+curl https://api.growthbook.io/api/v2/dashboards/string/draft/blocks/string \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /v2/dashboards/{id}/draft/blocks/{blockId}`
+
+<h3 id="remove-one-block-from-a-dashboards-draft-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string|true|none|
+|blockId|path|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "draft": {
+    "dashboardId": "string",
+    "version": 0,
+    "title": "string",
+    "globalControls": {
+      "dateRange": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      },
+      "dateGranularity": "auto",
+      "projects": [
+        "string"
+      ],
+      "experimentSearchString": "string"
+    },
+    "blocks": [
+      {
+        "organization": "string",
+        "id": "string",
+        "uid": "string",
+        "type": "metric-explorer",
+        "title": "string",
+        "description": "string",
+        "snapshotId": "string",
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "static": true
+        },
+        "factMetricId": "string",
+        "visualizationType": "histogram",
+        "valueType": "avg",
+        "metricAnalysisId": "string",
+        "comparison": {
+          "enabled": true,
+          "mode": "previousPeriod",
+          "previousTimeFrame": {
+            "predefined": "today",
+            "lookbackValue": 0,
+            "lookbackUnit": "hour",
+            "startDate": "string",
+            "endDate": "string"
+          }
+        },
+        "comparisonMetricAnalysisId": "string",
+        "analysisSettings": {
+          "userIdType": "string",
+          "lookbackDays": 0,
+          "populationType": "metric",
+          "populationId": "string",
+          "additionalNumeratorFilters": [
+            "string"
+          ],
+          "additionalDenominatorFilters": [
+            "string"
+          ],
+          "startDate": "string",
+          "endDate": "string"
+        }
+      }
+    ],
+    "dateUpdated": "1970-01-01T00:00:00Z"
+  }
+}
+```
+
+> 202 Response
+
+```json
+{
+  "confirmation": {
+    "id": "string",
+    "status": "pending",
+    "actions": [
+      {
+        "action": "feature.create",
+        "environments": [
+          "string"
+        ]
+      }
+    ],
+    "summary": "string",
+    "url": "string",
+    "expiresAt": "string",
+    "response": {
+      "status": 0,
+      "body": null
+    },
+    "note": "string"
+  },
+  "message": "string"
+}
+```
+
+<h3 id="remove-one-block-from-a-dashboards-draft-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Resource deleted|Inline|
+|202|Accepted|Held until a person confirms it in GrowthBook. Poll the Location until the confirmation completes.|[ConfirmationHeld](#schemaconfirmationheld)|
+
+<h3 id="remove-one-block-from-a-dashboards-draft-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|draft|[DashboardDraft](#schemadashboarddraft)|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Location|string||The confirmation to poll|
+|202|Retry-After|integer||Seconds to wait before polling|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, basicAuth
+</aside>
+
+## Publish a dashboard's draft as its next version
+
+<a id="opIdpublishDashboardDraft"></a>
+
+> Code samples
+
+```bash
+curl https://api.growthbook.io/api/v2/dashboards/string/draft/publish \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "note": "string"
+  }'
+```
+
+`POST /v2/dashboards/{id}/draft/publish`
+
+> Body parameter
+
+```json
+{
+  "note": "string"
+}
+```
+
+<h3 id="publish-a-dashboards-draft-as-its-next-version-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|string|true|none|
+|body|body|object|true|none|
+|» note|body|string|false|Shown in the version history.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "dashboard": {
+    "id": "string",
+    "uid": "string",
+    "organization": "string",
+    "experimentId": "string",
+    "isDefault": true,
+    "isDeleted": true,
+    "isDraft": true,
+    "publishedVersion": 0,
+    "userId": "string",
+    "editLevel": "published",
+    "shareLevel": "published",
+    "enableAutoUpdates": true,
+    "updateSchedule": {
+      "type": "stale",
+      "hours": 0
+    },
+    "title": "string",
+    "globalControls": {
+      "dateRange": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      },
+      "dateGranularity": "auto",
+      "projects": [
+        "string"
+      ],
+      "experimentSearchString": "string"
+    },
+    "comparison": {
+      "enabled": true,
+      "mode": "previousPeriod",
+      "previousTimeFrame": {
+        "predefined": "today",
+        "lookbackValue": 0,
+        "lookbackUnit": "hour",
+        "startDate": "string",
+        "endDate": "string"
+      }
+    },
+    "grid": {
+      "cols": 24,
+      "rowHeight": 40
+    },
+    "projects": [
+      "string"
+    ],
+    "nextUpdate": "1970-01-01T00:00:00Z",
+    "lastUpdated": "1970-01-01T00:00:00Z",
+    "dateCreated": "1970-01-01T00:00:00Z",
+    "dateUpdated": "1970-01-01T00:00:00Z",
+    "blocks": [
+      {
+        "organization": "string",
+        "id": "string",
+        "uid": "string",
+        "type": "metric-explorer",
+        "title": "string",
+        "description": "string",
+        "snapshotId": "string",
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "static": true
+        },
+        "factMetricId": "string",
+        "visualizationType": "histogram",
+        "valueType": "avg",
+        "metricAnalysisId": "string",
+        "comparison": {
+          "enabled": true,
+          "mode": "previousPeriod",
+          "previousTimeFrame": {
+            "predefined": "today",
+            "lookbackValue": 0,
+            "lookbackUnit": "hour",
+            "startDate": "string",
+            "endDate": "string"
+          }
+        },
+        "comparisonMetricAnalysisId": "string",
+        "analysisSettings": {
+          "userIdType": "string",
+          "lookbackDays": 0,
+          "populationType": "metric",
+          "populationId": "string",
+          "additionalNumeratorFilters": [
+            "string"
+          ],
+          "additionalDenominatorFilters": [
+            "string"
+          ],
+          "startDate": "string",
+          "endDate": "string"
+        }
+      }
+    ],
+    "owner": "string",
+    "ownerEmail": "string"
+  }
+}
+```
+
+> 202 Response
+
+```json
+{
+  "confirmation": {
+    "id": "string",
+    "status": "pending",
+    "actions": [
+      {
+        "action": "feature.create",
+        "environments": [
+          "string"
+        ]
+      }
+    ],
+    "summary": "string",
+    "url": "string",
+    "expiresAt": "string",
+    "response": {
+      "status": 0,
+      "body": null
+    },
+    "note": "string"
+  },
+  "message": "string"
+}
+```
+
+<h3 id="publish-a-dashboards-draft-as-its-next-version-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Resource created|Inline|
+|202|Accepted|Held until a person confirms it in GrowthBook. Poll the Location until the confirmation completes.|[ConfirmationHeld](#schemaconfirmationheld)|
+
+<h3 id="publish-a-dashboards-draft-as-its-next-version-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|dashboard|[Dashboard](#schemadashboard)|true|none|none|
+
+### Response Headers
+
+|Status|Header|Type|Format|Description|
+|---|---|---|---|---|
+|202|Location|string||The confirmation to poll|
+|202|Retry-After|integer||Seconds to wait before polling|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, basicAuth
+</aside>
+
 ## Get all dashboards for an experiment
 
 <a id="opIdgetDashboardsForExperiment"></a>
@@ -109820,6 +114345,8 @@ curl https://api.growthbook.io/api/v1/dashboards/by-experiment/string \
       "experimentId": "string",
       "isDefault": true,
       "isDeleted": true,
+      "isDraft": true,
+      "publishedVersion": 0,
       "userId": "string",
       "editLevel": "published",
       "shareLevel": "published",
@@ -116658,7 +121185,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/metric-exploration \
     "chartSettings": {
       "categoryAxisLabel": "string",
       "valueAxisLabel": "string",
-      "anchorYAxisToZero": true
+      "anchorYAxisToZero": true,
+      "separateValueCharts": true
     },
     "type": "metric",
     "dataset": {
@@ -116716,7 +121244,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/metric-exploration \
   "chartSettings": {
     "categoryAxisLabel": "string",
     "valueAxisLabel": "string",
-    "anchorYAxisToZero": true
+    "anchorYAxisToZero": true,
+    "separateValueCharts": true
   },
   "type": "metric",
   "dataset": {
@@ -116790,6 +121319,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/metric-exploration \
 |» » categoryAxisLabel|body|string|false|none|
 |» » valueAxisLabel|body|string|false|none|
 |» » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» type|body|string|true|none|
 |» dataset|body|object|true|none|
 |» » type|body|string|true|none|
@@ -116803,7 +121333,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/metric-exploration \
 |» » » metricId|body|string|true|none|
 |» » » unit|body|string \| null|true|none|
 |» » » denominatorUnit|body|string \| null|true|none|
-|» » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).|
+|» » » showAs|body|string|false|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).|
 |» » population|body|[ExplorationPopulation](#schemaexplorationpopulation)|false|**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.|
 
 #### Enumerated Values
@@ -116867,6 +121397,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/metric-exploration \
 |» showAs|total|
 |» showAs|per_unit|
 |» showAs|percent_of_population|
+|» showAs|per_population_member|
 |» » » » operator|=|
 |» » » » operator|!=|
 |» » » » operator|<|
@@ -116892,6 +121423,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/metric-exploration \
 |» » » showAs|total|
 |» » » showAs|per_unit|
 |» » » showAs|percent_of_population|
+|» » » showAs|per_population_member|
 
 > Example responses
 
@@ -116968,7 +121500,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/metric-exploration \
       "chartSettings": {
         "categoryAxisLabel": "string",
         "valueAxisLabel": "string",
-        "anchorYAxisToZero": true
+        "anchorYAxisToZero": true,
+        "separateValueCharts": true
       },
       "type": "metric",
       "dataset": {
@@ -117108,6 +121641,7 @@ Status Code **200**
 |» » » categoryAxisLabel|string|false|none|none|
 |» » » valueAxisLabel|string|false|none|none|
 |» » » anchorYAxisToZero|boolean|false|none|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|boolean|false|none|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » type|string|true|none|none|
 |» » dataset|object|true|none|none|
 |» » » type|string|true|none|none|
@@ -117121,7 +121655,7 @@ Status Code **200**
 |» » » » metricId|string|true|none|none|
 |» » » » unit|string \| null|true|none|none|
 |» » » » denominatorUnit|string \| null|true|none|none|
-|» » » » showAs|string|false|none|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), and `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only). Ignored for other metric types. Omit to use the default (`per_unit` for mean metrics with `max` and `count distinct` aggregations, `percent_of_population` for proportion metrics with a population, otherwise `total`).|
+|» » » » showAs|string|false|none|How a metric renders: `total` sums the numerator, `per_unit` divides it by the unit count (mean metrics only), `percent_of_population` divides it by the population's member count as a percentage (proportion metrics with a population only), and `per_population_member` divides it by the population's member count (mean metrics with a population only). Ignored for other metric types. Omit to use the default (`percent_of_population` for proportion metrics and `per_population_member` for mean metrics with a population, otherwise `per_unit` for mean metrics with `max` and `count distinct` aggregations, otherwise `total`).|
 |» » » population|[ExplorationPopulation](#schemaexplorationpopulation)|false|none|**Beta** — this field is new and may change in backwards-incompatible ways. A saved Population applied to every metric in the request. Only proportion and mean metrics on the Population's Fact Table are supported, and mean metrics can't use percentile capping; the request is rejected if any metric is incompatible.|
 |» *anyOf*|null|false|none|none|
 |query|[Query](#schemaquery) \| null|true|none|none|
@@ -117195,6 +121729,7 @@ Status Code **200**
 |» » showAs|total|
 |» » showAs|per_unit|
 |» » showAs|percent_of_population|
+|» » showAs|per_population_member|
 |» » » » » operator|=|
 |» » » » » operator|!=|
 |» » » » » operator|<|
@@ -117220,6 +121755,7 @@ Status Code **200**
 |» » » » showAs|total|
 |» » » » showAs|per_unit|
 |» » » » showAs|percent_of_population|
+|» » » » showAs|per_population_member|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -117259,7 +121795,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/fact-table-exploration \
     "chartSettings": {
       "categoryAxisLabel": "string",
       "valueAxisLabel": "string",
-      "anchorYAxisToZero": true
+      "anchorYAxisToZero": true,
+      "separateValueCharts": true
     },
     "type": "fact_table",
     "dataset": {
@@ -117313,7 +121850,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/fact-table-exploration \
   "chartSettings": {
     "categoryAxisLabel": "string",
     "valueAxisLabel": "string",
-    "anchorYAxisToZero": true
+    "anchorYAxisToZero": true,
+    "separateValueCharts": true
   },
   "type": "fact_table",
   "dataset": {
@@ -117383,6 +121921,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/fact-table-exploration \
 |» » categoryAxisLabel|body|string|false|none|
 |» » valueAxisLabel|body|string|false|none|
 |» » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» type|body|string|true|none|
 |» dataset|body|object|true|none|
 |» » type|body|string|true|none|
@@ -117459,6 +121998,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/fact-table-exploration \
 |» showAs|total|
 |» showAs|per_unit|
 |» showAs|percent_of_population|
+|» showAs|per_population_member|
 |» » » » operator|=|
 |» » » » operator|!=|
 |» » » » operator|<|
@@ -117560,7 +122100,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/fact-table-exploration \
       "chartSettings": {
         "categoryAxisLabel": "string",
         "valueAxisLabel": "string",
-        "anchorYAxisToZero": true
+        "anchorYAxisToZero": true,
+        "separateValueCharts": true
       },
       "type": "fact_table",
       "dataset": {
@@ -117696,6 +122237,7 @@ Status Code **200**
 |» » » categoryAxisLabel|string|false|none|none|
 |» » » valueAxisLabel|string|false|none|none|
 |» » » anchorYAxisToZero|boolean|false|none|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|boolean|false|none|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » type|string|true|none|none|
 |» » dataset|object|true|none|none|
 |» » » type|string|true|none|none|
@@ -117782,6 +122324,7 @@ Status Code **200**
 |» » showAs|total|
 |» » showAs|per_unit|
 |» » showAs|percent_of_population|
+|» » showAs|per_population_member|
 |» » » » » operator|=|
 |» » » » » operator|!=|
 |» » » » » operator|<|
@@ -117846,7 +122389,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/data-source-exploration 
     "chartSettings": {
       "categoryAxisLabel": "string",
       "valueAxisLabel": "string",
-      "anchorYAxisToZero": true
+      "anchorYAxisToZero": true,
+      "separateValueCharts": true
     },
     "type": "data_source",
     "dataset": {
@@ -117906,7 +122450,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/data-source-exploration 
   "chartSettings": {
     "categoryAxisLabel": "string",
     "valueAxisLabel": "string",
-    "anchorYAxisToZero": true
+    "anchorYAxisToZero": true,
+    "separateValueCharts": true
   },
   "type": "data_source",
   "dataset": {
@@ -117982,6 +122527,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/data-source-exploration 
 |» » categoryAxisLabel|body|string|false|none|
 |» » valueAxisLabel|body|string|false|none|
 |» » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» type|body|string|true|none|
 |» dataset|body|object|true|none|
 |» » type|body|string|true|none|
@@ -118062,6 +122608,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/data-source-exploration 
 |» showAs|total|
 |» showAs|per_unit|
 |» showAs|percent_of_population|
+|» showAs|per_population_member|
 |» » » **additionalProperties**|string|
 |» » » **additionalProperties**|number|
 |» » » **additionalProperties**|date|
@@ -118168,7 +122715,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/data-source-exploration 
       "chartSettings": {
         "categoryAxisLabel": "string",
         "valueAxisLabel": "string",
-        "anchorYAxisToZero": true
+        "anchorYAxisToZero": true,
+        "separateValueCharts": true
       },
       "type": "data_source",
       "dataset": {
@@ -118310,6 +122858,7 @@ Status Code **200**
 |» » » categoryAxisLabel|string|false|none|none|
 |» » » valueAxisLabel|string|false|none|none|
 |» » » anchorYAxisToZero|boolean|false|none|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|boolean|false|none|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » type|string|true|none|none|
 |» » dataset|object|true|none|none|
 |» » » type|string|true|none|none|
@@ -118400,6 +122949,7 @@ Status Code **200**
 |» » showAs|total|
 |» » showAs|per_unit|
 |» » showAs|percent_of_population|
+|» » showAs|per_population_member|
 |» » » » **additionalProperties**|string|
 |» » » » **additionalProperties**|number|
 |» » » » **additionalProperties**|date|
@@ -118469,7 +123019,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/sql-exploration \
     "chartSettings": {
       "categoryAxisLabel": "string",
       "valueAxisLabel": "string",
-      "anchorYAxisToZero": true
+      "anchorYAxisToZero": true,
+      "separateValueCharts": true
     },
     "type": "sql",
     "dataset": {
@@ -118531,7 +123082,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/sql-exploration \
   "chartSettings": {
     "categoryAxisLabel": "string",
     "valueAxisLabel": "string",
-    "anchorYAxisToZero": true
+    "anchorYAxisToZero": true,
+    "separateValueCharts": true
   },
   "type": "sql",
   "dataset": {
@@ -118609,6 +123161,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/sql-exploration \
 |» » categoryAxisLabel|body|string|false|none|
 |» » valueAxisLabel|body|string|false|none|
 |» » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» type|body|string|true|none|
 |» dataset|body|object|true|none|
 |» » type|body|string|true|none|
@@ -118689,6 +123242,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/sql-exploration \
 |» showAs|total|
 |» showAs|per_unit|
 |» showAs|percent_of_population|
+|» showAs|per_population_member|
 |» » » **additionalProperties**|string|
 |» » » **additionalProperties**|number|
 |» » » **additionalProperties**|date|
@@ -118795,7 +123349,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/sql-exploration \
       "chartSettings": {
         "categoryAxisLabel": "string",
         "valueAxisLabel": "string",
-        "anchorYAxisToZero": true
+        "anchorYAxisToZero": true,
+        "separateValueCharts": true
       },
       "type": "sql",
       "dataset": {
@@ -118939,6 +123494,7 @@ Status Code **200**
 |» » » categoryAxisLabel|string|false|none|none|
 |» » » valueAxisLabel|string|false|none|none|
 |» » » anchorYAxisToZero|boolean|false|none|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|boolean|false|none|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » type|string|true|none|none|
 |» » dataset|object|true|none|none|
 |» » » type|string|true|none|none|
@@ -119029,6 +123585,7 @@ Status Code **200**
 |» » showAs|total|
 |» » showAs|per_unit|
 |» » showAs|percent_of_population|
+|» » showAs|per_population_member|
 |» » » » **additionalProperties**|string|
 |» » » » **additionalProperties**|number|
 |» » » » **additionalProperties**|date|
@@ -119098,7 +123655,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/funnel-exploration \
     "chartSettings": {
       "categoryAxisLabel": "string",
       "valueAxisLabel": "string",
-      "anchorYAxisToZero": true
+      "anchorYAxisToZero": true,
+      "separateValueCharts": true
     },
     "type": "funnel",
     "dataset": {
@@ -119156,7 +123714,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/funnel-exploration \
   "chartSettings": {
     "categoryAxisLabel": "string",
     "valueAxisLabel": "string",
-    "anchorYAxisToZero": true
+    "anchorYAxisToZero": true,
+    "separateValueCharts": true
   },
   "type": "funnel",
   "dataset": {
@@ -119230,6 +123789,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/funnel-exploration \
 |» » categoryAxisLabel|body|string|false|none|
 |» » valueAxisLabel|body|string|false|none|
 |» » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» type|body|string|true|none|
 |» dataset|body|object|true|none|
 |» » type|body|string|true|none|
@@ -119311,6 +123871,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/funnel-exploration \
 |» showAs|total|
 |» showAs|per_unit|
 |» showAs|percent_of_population|
+|» showAs|per_population_member|
 |» » » » operator|=|
 |» » » » operator|!=|
 |» » » » operator|<|
@@ -119415,7 +123976,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/funnel-exploration \
       "chartSettings": {
         "categoryAxisLabel": "string",
         "valueAxisLabel": "string",
-        "anchorYAxisToZero": true
+        "anchorYAxisToZero": true,
+        "separateValueCharts": true
       },
       "type": "funnel",
       "dataset": {
@@ -119555,6 +124117,7 @@ Status Code **200**
 |» » » categoryAxisLabel|string|false|none|none|
 |» » » valueAxisLabel|string|false|none|none|
 |» » » anchorYAxisToZero|boolean|false|none|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|boolean|false|none|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » type|string|true|none|none|
 |» » dataset|object|true|none|none|
 |» » » type|string|true|none|none|
@@ -119646,6 +124209,7 @@ Status Code **200**
 |» » showAs|total|
 |» » showAs|per_unit|
 |» » showAs|percent_of_population|
+|» » showAs|per_population_member|
 |» » » » » operator|=|
 |» » » » » operator|!=|
 |» » » » » operator|<|
@@ -119713,7 +124277,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/journey-exploration \
     "chartSettings": {
       "categoryAxisLabel": "string",
       "valueAxisLabel": "string",
-      "anchorYAxisToZero": true
+      "anchorYAxisToZero": true,
+      "separateValueCharts": true
     },
     "type": "journey",
     "dataset": {
@@ -119782,7 +124347,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/journey-exploration \
   "chartSettings": {
     "categoryAxisLabel": "string",
     "valueAxisLabel": "string",
-    "anchorYAxisToZero": true
+    "anchorYAxisToZero": true,
+    "separateValueCharts": true
   },
   "type": "journey",
   "dataset": {
@@ -119867,6 +124433,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/journey-exploration \
 |» » categoryAxisLabel|body|string|false|none|
 |» » valueAxisLabel|body|string|false|none|
 |» » anchorYAxisToZero|body|boolean|false|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » separateValueCharts|body|boolean|false|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» type|body|string|true|none|
 |» dataset|body|object|true|none|
 |» » type|body|string|true|none|
@@ -119951,6 +124518,7 @@ curl https://api.growthbook.io/api/v1/product-analytics/journey-exploration \
 |» showAs|total|
 |» showAs|per_unit|
 |» showAs|percent_of_population|
+|» showAs|per_population_member|
 |» » direction|forward|
 |» » direction|backward|
 |» » » operator|=|
@@ -120053,7 +124621,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/journey-exploration \
       "chartSettings": {
         "categoryAxisLabel": "string",
         "valueAxisLabel": "string",
-        "anchorYAxisToZero": true
+        "anchorYAxisToZero": true,
+        "separateValueCharts": true
       },
       "type": "journey",
       "dataset": {
@@ -120204,6 +124773,7 @@ Status Code **200**
 |» » » categoryAxisLabel|string|false|none|none|
 |» » » valueAxisLabel|string|false|none|none|
 |» » » anchorYAxisToZero|boolean|false|none|Line charts only: whether the y-axis starts at 0. Defaults to true.|
+|» » » separateValueCharts|boolean|false|none|Charts with axes and more than one value only: draw one chart per value, each with its own y-axis.|
 |» » type|string|true|none|none|
 |» » dataset|object|true|none|none|
 |» » » type|string|true|none|none|
@@ -120299,6 +124869,7 @@ Status Code **200**
 |» » showAs|total|
 |» » showAs|per_unit|
 |» » showAs|percent_of_population|
+|» » showAs|per_population_member|
 |» » » direction|forward|
 |» » » direction|backward|
 |» » » » operator|=|
@@ -120704,7 +125275,8 @@ curl https://api.growthbook.io/api/v1/product-analytics/explorations/string \
       "chartSettings": {
         "categoryAxisLabel": "string",
         "valueAxisLabel": "string",
-        "anchorYAxisToZero": true
+        "anchorYAxisToZero": true,
+        "separateValueCharts": true
       },
       "type": "metric",
       "dataset": {
@@ -127099,7 +131671,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -127197,7 +131769,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -127294,7 +131866,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -127379,7 +131951,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -127457,7 +132029,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -127534,7 +132106,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -128670,7 +133242,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -128686,7 +133258,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -128708,7 +133280,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -128724,7 +133296,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -128808,7 +133380,7 @@ bearerAuth, basicAuth
 |condition|string|false|none|none|
 |id|string|true|none|none|
 |enabled|boolean|true|none|none|
-|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|Simple time-based on/off schedule for this rule|
+|scheduleRules|[[ScheduleRule](#schemaschedulerule)]|false|none|**Deprecated.** Deprecated: use [PUT /features/{id}/revisions/{version}/rules/{ruleId}/ramp-schedule](#operation/putFeatureRevisionRuleRampScheduleV2) with no steps and a start or end date. Still accepted.|
 |scheduleType|string|false|none|UI hint for which scheduling mode is active:<br>- `none` – no schedule<br>- `schedule` – simple time-based enable/disable via `scheduleRules`<br>- `ramp` – multi-step ramp-up controlled by an associated RampSchedule document<br>|
 |rampScheduleId|string|false|none|ID of the active RampSchedule document controlling this rule. Present when `scheduleType` is `ramp` and a live schedule exists.|
 |savedGroupTargeting|[object]|false|none|none|
@@ -131375,6 +135947,48 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |banditConversionWindowUnit|days|
 |banditConversionWindowUnit|hours|
 
+<h2 id="tocS_Advisory">Advisory</h2>
+<!-- backwards compatibility -->
+<a id="schemaadvisory"></a>
+<a id="schema_Advisory"></a>
+<a id="tocSadvisory"></a>
+<a id="tocsadvisory"></a>
+
+```json
+{
+  "type": "string",
+  "kind": "caution",
+  "message": "string",
+  "subject": {
+    "property1": null,
+    "property2": null
+  },
+  "evidence": {
+    "property1": null,
+    "property2": null
+  }
+}
+```
+
+An interesting finding about the results, with supporting data.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string|true|none|Identifies the finding. The shape of `subject` and `evidence` depends on it.|
+|kind|string|true|none|How to read the finding: `caution` is something to keep in mind when reading a result, and `insight` is something worth knowing. More kinds may be added, so handle values that are not listed here.|
+|message|string|true|none|A readable summary of the finding.|
+|subject|object|false|none|What the finding relates to. Its shape depends on `type`.|
+|evidence|object|false|none|The data that supports the message. Its shape depends on `type`.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|kind|caution|
+|kind|insight|
+
 <h2 id="tocS_VisualChangeset">VisualChangeset</h2>
 <!-- backwards compatibility -->
 <a id="schemavisualchangeset"></a>
@@ -131875,6 +136489,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
   "includeDraftExperimentRefs": true,
   "includeExperimentNames": true,
   "includeRedirectExperiments": true,
+  "allowCustomJs": true,
+  "allowCrossOriginRedirects": true,
   "includeRuleIds": true,
   "includeProjectIdInMetadata": true,
   "includeCustomFieldsInMetadata": true,
@@ -131919,6 +136535,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |includeDraftExperimentRefs|boolean|false|none|When true, experiment-ref rules linked to draft experiments are included in feature definitions. Off by default.|
 |includeExperimentNames|boolean|false|none|none|
 |includeRedirectExperiments|boolean|false|none|none|
+|allowCustomJs|boolean|false|none|none|
+|allowCrossOriginRedirects|boolean|false|none|none|
 |includeRuleIds|boolean|false|none|none|
 |includeProjectIdInMetadata|boolean|false|none|none|
 |includeCustomFieldsInMetadata|boolean|false|none|none|
@@ -132091,6 +136709,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -132127,6 +136747,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
     "includeDraftExperimentRefs": true,
     "includeExperimentNames": true,
     "includeRedirectExperiments": true,
+    "allowCustomJs": true,
+    "allowCrossOriginRedirects": true,
     "includeRuleIds": true,
     "includeProjectIdInMetadata": true,
     "includeCustomFieldsInMetadata": true,
@@ -132372,6 +136994,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
   "includeDraftExperimentRefs": true,
   "includeExperimentNames": true,
   "includeRedirectExperiments": true,
+  "allowCustomJs": true,
+  "allowCrossOriginRedirects": true,
   "includeRuleIds": true,
   "includeProjectIdInMetadata": true,
   "includeCustomFieldsInMetadata": true,
@@ -132409,6 +137033,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |includeDraftExperimentRefs|boolean|false|none|none|
 |includeExperimentNames|boolean|false|none|none|
 |includeRedirectExperiments|boolean|false|none|none|
+|allowCustomJs|boolean|false|none|none|
+|allowCrossOriginRedirects|boolean|false|none|none|
 |includeRuleIds|boolean|false|none|none|
 |includeProjectIdInMetadata|boolean|false|none|none|
 |includeCustomFieldsInMetadata|boolean|false|none|none|
@@ -132628,11 +137254,11 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |database|string|true|none|none|
 |user|string|true|none|none|
 |password|string|true|none|none|
-|defaultSchema|string|false|none|none|
-|ssl|boolean|false|none|none|
-|caCert|string|false|none|none|
-|clientCert|string|false|none|none|
-|clientKey|string|false|none|none|
+|defaultSchema|string \| null|false|none|none|
+|ssl|boolean \| null|false|none|none|
+|caCert|string \| null|false|none|none|
+|clientCert|string \| null|false|none|none|
+|clientKey|string \| null|false|none|none|
 
 <h2 id="tocS_RedshiftConnection">RedshiftConnection</h2>
 <!-- backwards compatibility -->
@@ -132667,11 +137293,11 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |database|string|true|none|none|
 |user|string|true|none|none|
 |password|string|true|none|none|
-|defaultSchema|string|false|none|none|
-|ssl|boolean|false|none|none|
-|caCert|string|false|none|none|
-|clientCert|string|false|none|none|
-|clientKey|string|false|none|none|
+|defaultSchema|string \| null|false|none|none|
+|ssl|boolean \| null|false|none|none|
+|caCert|string \| null|false|none|none|
+|clientCert|string \| null|false|none|none|
+|clientKey|string \| null|false|none|none|
 
 <h2 id="tocS_VerticaConnection">VerticaConnection</h2>
 <!-- backwards compatibility -->
@@ -132706,11 +137332,11 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |database|string|true|none|none|
 |user|string|true|none|none|
 |password|string|true|none|none|
-|defaultSchema|string|false|none|none|
-|ssl|boolean|false|none|none|
-|caCert|string|false|none|none|
-|clientCert|string|false|none|none|
-|clientKey|string|false|none|none|
+|defaultSchema|string \| null|false|none|none|
+|ssl|boolean \| null|false|none|none|
+|caCert|string \| null|false|none|none|
+|clientCert|string \| null|false|none|none|
+|clientKey|string \| null|false|none|none|
 
 <h2 id="tocS_MysqlConnection">MysqlConnection</h2>
 <!-- backwards compatibility -->
@@ -132744,10 +137370,10 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |database|string|true|none|none|
 |user|string|true|none|none|
 |password|string|true|none|none|
-|ssl|boolean|false|none|none|
-|caCert|string|false|none|none|
-|clientCert|string|false|none|none|
-|clientKey|string|false|none|none|
+|ssl|boolean \| null|false|none|none|
+|caCert|string \| null|false|none|none|
+|clientCert|string \| null|false|none|none|
+|clientKey|string \| null|false|none|none|
 
 <h2 id="tocS_MssqlConnection">MssqlConnection</h2>
 <!-- backwards compatibility -->
@@ -132783,9 +137409,9 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |database|string|true|none|none|
 |user|string|true|none|none|
 |password|string|true|none|none|
-|defaultSchema|string|false|none|none|
-|requestTimeout|integer|false|none|none|
-|options|object|false|none|none|
+|defaultSchema|string \| null|false|none|none|
+|requestTimeout|integer \| null|false|none|none|
+|options|object \| null|false|none|none|
 
 <h2 id="tocS_SnowflakeConnection">SnowflakeConnection</h2>
 <!-- backwards compatibility -->
@@ -132818,28 +137444,17 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |---|---|---|---|---|
 |type|string|true|none|none|
 |account|string|true|none|none|
-|accessUrl|string|false|none|none|
+|accessUrl|string \| null|false|none|none|
 |username|string|true|none|none|
-|password|string|false|none|For `password` auth|
+|password|string \| null|false|none|For `password` auth|
 |database|string|true|none|none|
 |schema|string|true|none|none|
-|role|string|false|none|none|
-|warehouse|string|false|none|none|
-|authMethod|string|false|none|none|
-|privateKey|string|false|none|none|
-|privateKeyPassword|string|false|none|none|
-|workloadIdentityProvider|string|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|authMethod|password|
-|authMethod|key-pair|
-|authMethod|workload-identity|
-|workloadIdentityProvider|AWS|
-|workloadIdentityProvider|AZURE|
-|workloadIdentityProvider|GCP|
+|role|string \| null|false|none|none|
+|warehouse|string \| null|false|none|none|
+|authMethod|string \| null|false|none|none|
+|privateKey|string \| null|false|none|none|
+|privateKeyPassword|string \| null|false|none|none|
+|workloadIdentityProvider|string \| null|false|none|none|
 
 <h2 id="tocS_BigQueryConnection">BigQueryConnection</h2>
 <!-- backwards compatibility -->
@@ -132867,21 +137482,14 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|true|none|none|
-|authType|string|false|none|`auto` uses the server's own credentials: self-hosted only|
-|projectId|string|false|none|none|
-|clientEmail|string|false|none|none|
-|privateKey|string|false|none|none|
-|apiEndpoint|string|false|none|none|
-|reservation|string|false|none|none|
+|authType|string \| null|false|none|`auto` uses the server's own credentials: self-hosted only|
+|projectId|string \| null|false|none|none|
+|clientEmail|string \| null|false|none|none|
+|privateKey|string \| null|false|none|none|
+|apiEndpoint|string \| null|false|none|none|
+|reservation|string \| null|false|none|none|
 |defaultProject|string|true|none|none|
 |defaultDataset|string|true|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|authType|auto|
-|authType|json|
 
 <h2 id="tocS_AthenaConnection">AthenaConnection</h2>
 <!-- backwards compatibility -->
@@ -132914,27 +137522,19 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |type|string|true|none|none|
-|authType|string|false|none|`auto` uses the server's own credentials: self-hosted only|
-|accessKeyId|string|false|none|none|
-|secretAccessKey|string|false|none|none|
-|assumeRoleARN|string|false|none|none|
-|roleSessionName|string|false|none|none|
-|durationSeconds|integer|false|none|none|
-|externalId|string|false|none|none|
+|authType|string \| null|false|none|`auto` uses the server's own credentials: self-hosted only|
+|accessKeyId|string \| null|false|none|none|
+|secretAccessKey|string \| null|false|none|none|
+|assumeRoleARN|string \| null|false|none|none|
+|roleSessionName|string \| null|false|none|none|
+|durationSeconds|integer \| null|false|none|none|
+|externalId|string \| null|false|none|none|
 |region|string|true|none|none|
-|database|string|false|none|none|
+|database|string \| null|false|none|none|
 |bucketUri|string|true|none|none|
-|workGroup|string|false|none|none|
-|catalog|string|false|none|none|
-|resultReuseMaxAgeInMinutes|string|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|authType|auto|
-|authType|accessKey|
-|authType|assumeRole|
+|workGroup|string \| null|false|none|none|
+|catalog|string \| null|false|none|none|
+|resultReuseMaxAgeInMinutes|string \| null|false|none|none|
 
 <h2 id="tocS_PrestoConnection">PrestoConnection</h2>
 <!-- backwards compatibility -->
@@ -132975,25 +137575,25 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |---|---|---|---|---|
 |type|string|true|none|none|
 |engine|string|true|none|none|
-|authType|string|false|none|none|
+|authType|string \| null|false|none|none|
 |host|string|true|none|none|
 |port|integer|true|none|none|
-|user|string|false|none|Presto only|
-|trinoUser|string|false|none|Trino only|
-|username|string|false|none|For basicAuth|
-|password|string|false|none|For basicAuth|
-|customAuth|string|false|none|none|
-|kerberosServicePrincipal|string|false|none|none|
-|kerberosClientPrincipal|string|false|none|none|
-|kerberosUser|string|false|none|none|
-|source|string|false|none|none|
+|user|string \| null|false|none|Presto only|
+|trinoUser|string \| null|false|none|Trino only|
+|username|string \| null|false|none|For basicAuth|
+|password|string \| null|false|none|For basicAuth|
+|customAuth|string \| null|false|none|none|
+|kerberosServicePrincipal|string \| null|false|none|none|
+|kerberosClientPrincipal|string \| null|false|none|none|
+|kerberosUser|string \| null|false|none|none|
+|source|string \| null|false|none|none|
 |catalog|string|true|none|none|
 |schema|string|true|none|none|
-|requestTimeout|integer|false|none|none|
-|ssl|boolean|false|none|none|
-|caCert|string|false|none|none|
-|clientCert|string|false|none|none|
-|clientKey|string|false|none|none|
+|requestTimeout|integer \| null|false|none|none|
+|ssl|boolean \| null|false|none|none|
+|caCert|string \| null|false|none|none|
+|clientCert|string \| null|false|none|none|
+|clientKey|string \| null|false|none|none|
 
 #### Enumerated Values
 
@@ -133001,10 +137601,6 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |---|---|
 |engine|presto|
 |engine|trino|
-|authType|basicAuth|
-|authType|none|
-|authType|customAuth|
-|authType|kerberos|
 
 <h2 id="tocS_DatabricksConnection">DatabricksConnection</h2>
 <!-- backwards compatibility -->
@@ -133033,9 +137629,9 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |---|---|---|---|---|
 |type|string|true|none|none|
 |authType|string|true|none|none|
-|token|string|false|none|For pat|
-|oauthClientId|string|false|none|For oauth-m2m|
-|oauthClientSecret|string|false|none|For oauth-m2m|
+|token|string \| null|false|none|For pat|
+|oauthClientId|string \| null|false|none|For oauth-m2m|
+|oauthClientSecret|string \| null|false|none|For oauth-m2m|
 |host|string|true|none|none|
 |port|integer|true|none|none|
 |path|string|true|none|none|
@@ -133082,18 +137678,18 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |type|string|true|none|none|
 |url|string|true|none|none|
 |port|integer|true|none|none|
-|username|string|false|none|none|
+|username|string \| null|false|none|none|
 |password|string|true|none|none|
 |database|string|true|none|none|
-|maxExecutionTime|integer|false|none|none|
-|ssl|boolean|false|none|none|
-|caCert|string|false|none|none|
-|clientCert|string|false|none|none|
-|clientKey|string|false|none|none|
-|caCertPath|string|false|none|none|
-|clientCertPath|string|false|none|none|
-|clientKeyPath|string|false|none|none|
-|clientCertChainPath|string|false|none|The `*Path` fields read PEM files on the GrowthBook server: self-hosted with a single organization only|
+|maxExecutionTime|integer \| null|false|none|none|
+|ssl|boolean \| null|false|none|none|
+|caCert|string \| null|false|none|none|
+|clientCert|string \| null|false|none|none|
+|clientKey|string \| null|false|none|none|
+|caCertPath|string \| null|false|none|none|
+|clientCertPath|string \| null|false|none|none|
+|clientKeyPath|string \| null|false|none|none|
+|clientCertChainPath|string \| null|false|none|The `*Path` fields read PEM files on the GrowthBook server: self-hosted with a single organization only|
 
 <h2 id="tocS_MixpanelConnection">MixpanelConnection</h2>
 <!-- backwards compatibility -->
@@ -133120,14 +137716,7 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |username|string|true|none|none|
 |secret|string|true|none|none|
 |projectId|string|true|none|none|
-|server|string|false|none|none|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|server|standard|
-|server|eu|
+|server|string \| null|false|none|none|
 
 <h2 id="tocS_AdobeExperiencePlatformQueryServiceConnection">AdobeExperiencePlatformQueryServiceConnection</h2>
 <!-- backwards compatibility -->
@@ -137126,7 +141715,7 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
   "owner": "string",
   "ownerEmail": "string",
   "snapshotId": "string",
-  "snapshotStatus": "running",
+  "snapshotStatus": "queued",
   "snapshotError": "string",
   "analysisSettings": {
     "statsEngine": "bayesian",
@@ -137467,7 +142056,7 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |description|string|true|none|none|
 |type|string|true|none|Report type. `experiment-snapshot` is the current shape and is what `POST /reports` always creates. `experiment` is a deprecated legacy shape that is read-only through this API; it cannot be created or refreshed and is preserved only for backward compatibility when reading reports created before the new shape existed.|
 |status|string|false|none|UI lifecycle marker. Note: this does NOT control public shareability — see `shareLevel` for visibility controls.|
-|shareLevel|string|false|none|Visibility of the report. `private` (default) restricts access to the API caller and admins. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication.|
+|shareLevel|string|false|none|Visibility of the report. `private` (default) restricts access to the report's owner. `organization` makes it visible to all members of the organization in the GrowthBook UI. `public` additionally exposes it via a shareable URL (returned as `shareUrl`); anyone with the URL can view it without authentication.|
 |shareUrl|string|false|none|Public URL for viewing the report. Only present when `shareLevel` is `public`.|
 |experimentId|string|false|none|none|
 |owner|string|false|none|The userId of the report owner. Absent for reports created before owner attribution existed.|
@@ -137490,6 +142079,7 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |shareLevel|public|
 |shareLevel|organization|
 |shareLevel|private|
+|snapshotStatus|queued|
 |snapshotStatus|running|
 |snapshotStatus|success|
 |snapshotStatus|error|
@@ -137606,6 +142196,9 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
     "property2": "string"
   },
   "timeoutSeconds": 1,
+  "datadog": {
+    "service": "string"
+  },
   "signingKey": "string",
   "lastRunAt": "1970-01-01T00:00:00Z",
   "lastState": "none",
@@ -137623,7 +142216,7 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |name|string|true|none|none|
 |url|string|true|none|none|
 |enabled|boolean|true|none|none|
-|events|[string]|true|none|Event names or wildcards such as "feature.*"|
+|events|[string]|true|none|Event names or wildcards such as "feature.*", or "*" for every event. A `datadog` webhook sends only the events it supports.|
 |projects|[string]|true|none|none|
 |tags|[string]|true|none|none|
 |environments|[string]|true|none|none|
@@ -137631,6 +142224,7 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |method|string|true|none|none|
 |headers|object|false|none|Only returned by GET|
 |timeoutSeconds|integer \| null|true|none|Request timeout in seconds, up to the server maximum (120 unless configured). Null uses the default.|
+|datadog|object|false|none|Settings for the `datadog` payload type.|
 |signingKey|string|false|none|Used to verify the signature header on each request. Only returned by GET.|
 |lastRunAt|string(date-time) \| null|true|none|none|
 |lastState|string|true|none|none|
@@ -137646,6 +142240,7 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |payloadType|json|
 |payloadType|slack|
 |payloadType|discord|
+|payloadType|datadog|
 |method|POST|
 |method|PUT|
 |method|PATCH|
@@ -137798,6 +142393,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
   "experimentId": "string",
   "isDefault": true,
   "isDeleted": true,
+  "isDraft": true,
+  "publishedVersion": 0,
   "userId": "string",
   "editLevel": "published",
   "shareLevel": "published",
@@ -137906,6 +142503,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |experimentId|string|false|none|none|
 |isDefault|boolean|true|none|none|
 |isDeleted|boolean|true|none|none|
+|isDraft|boolean|false|none|none|
+|publishedVersion|integer|false|none|none|
 |userId|string|true|none|none|
 |editLevel|string|true|none|none|
 |shareLevel|string|true|none|none|
@@ -137953,6 +142552,724 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |---|---|---|---|---|
 |populationId|string|true|none|ID of the saved Population|
 |unit|string|true|none|Identifier type that defines population membership. Every metric's unit must match it, and the Population must support it.|
+
+<h2 id="tocS_DashboardDraft">DashboardDraft</h2>
+<!-- backwards compatibility -->
+<a id="schemadashboarddraft"></a>
+<a id="schema_DashboardDraft"></a>
+<a id="tocSdashboarddraft"></a>
+<a id="tocsdashboarddraft"></a>
+
+```json
+{
+  "dashboardId": "string",
+  "version": 0,
+  "title": "string",
+  "globalControls": {
+    "dateRange": {
+      "predefined": "today",
+      "lookbackValue": 0,
+      "lookbackUnit": "hour",
+      "startDate": "string",
+      "endDate": "string"
+    },
+    "dateGranularity": "auto",
+    "projects": [
+      "string"
+    ],
+    "experimentSearchString": "string"
+  },
+  "blocks": [
+    {
+      "organization": "string",
+      "id": "string",
+      "uid": "string",
+      "type": "metric-explorer",
+      "title": "string",
+      "description": "string",
+      "snapshotId": "string",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "static": true
+      },
+      "factMetricId": "string",
+      "visualizationType": "histogram",
+      "valueType": "avg",
+      "metricAnalysisId": "string",
+      "comparison": {
+        "enabled": true,
+        "mode": "previousPeriod",
+        "previousTimeFrame": {
+          "predefined": "today",
+          "lookbackValue": 0,
+          "lookbackUnit": "hour",
+          "startDate": "string",
+          "endDate": "string"
+        }
+      },
+      "comparisonMetricAnalysisId": "string",
+      "analysisSettings": {
+        "userIdType": "string",
+        "lookbackDays": 0,
+        "populationType": "metric",
+        "populationId": "string",
+        "additionalNumeratorFilters": [
+          "string"
+        ],
+        "additionalDenominatorFilters": [
+          "string"
+        ],
+        "startDate": "string",
+        "endDate": "string"
+      }
+    }
+  ],
+  "dateUpdated": "1970-01-01T00:00:00Z"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|dashboardId|string|true|none|none|
+|version|integer|true|none|The version this draft becomes when it is published.|
+|title|string|true|none|none|
+|globalControls|object|false|none|none|
+|blocks|[[DashboardBlock](#schemadashboardblock)]|true|none|none|
+|dateUpdated|string(date-time)|true|none|none|
+
+<h2 id="tocS_DashboardBlock">DashboardBlock</h2>
+<!-- backwards compatibility -->
+<a id="schemadashboardblock"></a>
+<a id="schema_DashboardBlock"></a>
+<a id="tocSdashboardblock"></a>
+<a id="tocsdashboardblock"></a>
+
+```json
+{
+  "organization": "string",
+  "id": "string",
+  "uid": "string",
+  "type": "metric-explorer",
+  "title": "string",
+  "description": "string",
+  "snapshotId": "string",
+  "layout": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "static": true
+  },
+  "factMetricId": "string",
+  "visualizationType": "histogram",
+  "valueType": "avg",
+  "metricAnalysisId": "string",
+  "comparison": {
+    "enabled": true,
+    "mode": "previousPeriod",
+    "previousTimeFrame": {
+      "predefined": "today",
+      "lookbackValue": 0,
+      "lookbackUnit": "hour",
+      "startDate": "string",
+      "endDate": "string"
+    }
+  },
+  "comparisonMetricAnalysisId": "string",
+  "analysisSettings": {
+    "userIdType": "string",
+    "lookbackDays": 0,
+    "populationType": "metric",
+    "populationId": "string",
+    "additionalNumeratorFilters": [
+      "string"
+    ],
+    "additionalDenominatorFilters": [
+      "string"
+    ],
+    "startDate": "string",
+    "endDate": "string"
+  }
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|factMetricId|string|true|none|none|
+|visualizationType|string|true|none|none|
+|valueType|string|true|none|none|
+|metricAnalysisId|string|true|none|none|
+|comparison|object|false|none|none|
+|comparisonMetricAnalysisId|string|false|none|none|
+|analysisSettings|object|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|content|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|showDescription|boolean|true|none|none|
+|showHypothesis|boolean|true|none|none|
+|showVariationImages|boolean|true|none|none|
+|variationIds|[string]|false|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|true|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|metricIds|[string]|true|none|none|
+|variationIds|[string]|true|none|none|
+|baselineRow|number|true|none|none|
+|differenceType|string|true|none|none|
+|columnsFilter|[string]|true|none|none|
+|sliceTagsFilter|[string]|true|none|none|
+|metricTagFilter|[string]|true|none|none|
+|sortBy|string \| null|true|none|none|
+|sortDirection|string \| null|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|metricId|string|true|none|none|
+|projects|[string]|true|none|none|
+|experimentSearchString|string|true|none|none|
+|differenceType|string|true|none|none|
+|bandits|boolean|true|none|none|
+|startDateRange|object|false|none|none|
+|endDateRange|object|false|none|none|
+|columns|[object]|false|none|none|
+|globalControlSettings|object|false|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|dateRange|object|true|none|none|
+|projects|[string]|true|none|none|
+|experimentSearchString|string|false|none|none|
+|comparison|object|false|none|none|
+|globalControlSettings|object|false|none|none|
+|metricId|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|dateRange|object|true|none|none|
+|projects|[string]|true|none|none|
+|experimentSearchString|string|false|none|none|
+|comparison|object|false|none|none|
+|globalControlSettings|object|false|none|none|
+|showProjectBreakdown|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|dateRange|object|true|none|none|
+|projects|[string]|true|none|none|
+|experimentSearchString|string|false|none|none|
+|comparison|object|false|none|none|
+|globalControlSettings|object|false|none|none|
+|dateGranularity|string|false|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|true|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|dimensionId|string|true|none|none|
+|dimensionValues|[string]|true|none|none|
+|metricIds|[string]|true|none|none|
+|variationIds|[string]|true|none|none|
+|baselineRow|number|true|none|none|
+|differenceType|string|true|none|none|
+|columnsFilter|[string]|true|none|none|
+|metricTagFilter|[string]|true|none|none|
+|sortBy|string \| null|true|none|none|
+|sortDirection|string \| null|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|true|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|metricId|string|false|none|none|
+|metricIds|[string]|true|none|none|
+|variationIds|[string]|true|none|none|
+|differenceType|string|true|none|none|
+|sliceTagsFilter|[string]|true|none|none|
+|metricTagFilter|[string]|true|none|none|
+|sortBy|string \| null|true|none|none|
+|sortDirection|string \| null|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|showTable|boolean|true|none|none|
+|showTimeseries|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|savedQueryId|string|true|none|none|
+|dataVizConfigIndex|number|false|none|none|
+|blockConfig|[string]|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|explorerAnalysisId|string|true|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|explorerAnalysisId|string|true|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|explorerAnalysisId|string|true|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|explorerAnalysisId|string|true|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|*oneOf*|object|false|none|none|
+|organization|string|true|none|none|
+|id|string|true|none|none|
+|uid|string|true|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|explorerAnalysisId|string|true|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|linkedFunnelMetricId|string \| null|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|visualizationType|histogram|
+|visualizationType|bigNumber|
+|visualizationType|timeseries|
+|valueType|avg|
+|valueType|sum|
+|differenceType|absolute|
+|differenceType|relative|
+|differenceType|scaled|
+|columnsFilter|Metric & Variation Names|
+|columnsFilter|Baseline Average|
+|columnsFilter|Variation Averages|
+|columnsFilter|Chance to Win|
+|columnsFilter|CI Graph|
+|columnsFilter|Lift|
+|differenceType|absolute|
+|differenceType|relative|
+|differenceType|scaled|
+|dateGranularity|auto|
+|dateGranularity|hour|
+|dateGranularity|day|
+|dateGranularity|week|
+|dateGranularity|month|
+|dateGranularity|year|
+|differenceType|absolute|
+|differenceType|relative|
+|differenceType|scaled|
+|columnsFilter|Metric & Variation Names|
+|columnsFilter|Baseline Average|
+|columnsFilter|Variation Averages|
+|columnsFilter|Chance to Win|
+|columnsFilter|CI Graph|
+|columnsFilter|Lift|
+|differenceType|absolute|
+|differenceType|relative|
+|differenceType|scaled|
+
+<h2 id="tocS_DashboardBlockInput">DashboardBlockInput</h2>
+<!-- backwards compatibility -->
+<a id="schemadashboardblockinput"></a>
+<a id="schema_DashboardBlockInput"></a>
+<a id="tocSdashboardblockinput"></a>
+<a id="tocsdashboardblockinput"></a>
+
+```json
+{
+  "type": "markdown",
+  "title": "string",
+  "description": "string",
+  "snapshotId": "string",
+  "layout": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1,
+    "static": true
+  },
+  "content": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|content|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|showDescription|boolean|true|none|none|
+|showHypothesis|boolean|true|none|none|
+|showVariationImages|boolean|true|none|none|
+|variationIds|[string]|false|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|true|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|metricIds|[string]|true|none|none|
+|variationIds|[string]|true|none|none|
+|baselineRow|number|true|none|none|
+|differenceType|string|true|none|none|
+|columnsFilter|[string]|true|none|none|
+|sliceTagsFilter|[string]|true|none|none|
+|metricTagFilter|[string]|true|none|none|
+|sortBy|string \| null|true|none|none|
+|sortDirection|string \| null|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|metricId|string|true|none|none|
+|projects|[string]|true|none|none|
+|experimentSearchString|string|true|none|none|
+|differenceType|string|true|none|none|
+|bandits|boolean|true|none|none|
+|startDateRange|object|false|none|none|
+|endDateRange|object|false|none|none|
+|columns|[object]|false|none|none|
+|globalControlSettings|object|false|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|dateRange|object|true|none|none|
+|projects|[string]|true|none|none|
+|experimentSearchString|string|false|none|none|
+|comparison|object|false|none|none|
+|globalControlSettings|object|false|none|none|
+|metricId|string|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|dateRange|object|true|none|none|
+|projects|[string]|true|none|none|
+|experimentSearchString|string|false|none|none|
+|comparison|object|false|none|none|
+|globalControlSettings|object|false|none|none|
+|showProjectBreakdown|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|dateRange|object|true|none|none|
+|projects|[string]|true|none|none|
+|experimentSearchString|string|false|none|none|
+|comparison|object|false|none|none|
+|globalControlSettings|object|false|none|none|
+|dateGranularity|string|false|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|true|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|dimensionId|string|true|none|none|
+|dimensionValues|[string]|true|none|none|
+|metricIds|[string]|true|none|none|
+|variationIds|[string]|true|none|none|
+|baselineRow|number|true|none|none|
+|differenceType|string|true|none|none|
+|columnsFilter|[string]|true|none|none|
+|metricTagFilter|[string]|true|none|none|
+|sortBy|string \| null|true|none|none|
+|sortDirection|string \| null|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|true|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|metricId|string|false|none|none|
+|metricIds|[string]|true|none|none|
+|variationIds|[string]|true|none|none|
+|differenceType|string|true|none|none|
+|sliceTagsFilter|[string]|true|none|none|
+|metricTagFilter|[string]|true|none|none|
+|sortBy|string \| null|true|none|none|
+|sortDirection|string \| null|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|experimentId|string|true|none|none|
+|showTable|boolean|true|none|none|
+|showTimeseries|boolean|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|savedQueryId|string|true|none|none|
+|dataVizConfigIndex|number|false|none|none|
+|blockConfig|[string]|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|factMetricId|string|true|none|none|
+|visualizationType|string|true|none|none|
+|valueType|string|true|none|none|
+|metricAnalysisId|string|true|none|none|
+|comparison|object|false|none|none|
+|comparisonMetricAnalysisId|string|false|none|none|
+|analysisSettings|object|true|none|none|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|explorerAnalysisId|string|false|none|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|explorerAnalysisId|string|false|none|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|explorerAnalysisId|string|false|none|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|linkedFunnelMetricId|string \| null|false|none|none|
+|explorerAnalysisId|string|false|none|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+|*oneOf*|object|false|none|none|
+|type|string|true|none|none|
+|title|string|true|none|none|
+|description|string|true|none|none|
+|snapshotId|string|false|none|none|
+|layout|object|false|none|none|
+|comparison|object|false|none|none|
+|comparisonExplorerAnalysisId|string|false|none|none|
+|globalControlSettings|object|false|none|none|
+|config|object|true|none|none|
+|explorerAnalysisId|string|false|none|The exploration run this block renders. Omit it to send `config` alone and have the query run when the dashboard is written.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|differenceType|absolute|
+|differenceType|relative|
+|differenceType|scaled|
+|columnsFilter|Metric & Variation Names|
+|columnsFilter|Baseline Average|
+|columnsFilter|Variation Averages|
+|columnsFilter|Chance to Win|
+|columnsFilter|CI Graph|
+|columnsFilter|Lift|
+|differenceType|absolute|
+|differenceType|relative|
+|differenceType|scaled|
+|dateGranularity|auto|
+|dateGranularity|hour|
+|dateGranularity|day|
+|dateGranularity|week|
+|dateGranularity|month|
+|dateGranularity|year|
+|differenceType|absolute|
+|differenceType|relative|
+|differenceType|scaled|
+|columnsFilter|Metric & Variation Names|
+|columnsFilter|Baseline Average|
+|columnsFilter|Variation Averages|
+|columnsFilter|Chance to Win|
+|columnsFilter|CI Graph|
+|columnsFilter|Lift|
+|differenceType|absolute|
+|differenceType|relative|
+|differenceType|scaled|
+|visualizationType|histogram|
+|visualizationType|bigNumber|
+|visualizationType|timeseries|
+|valueType|avg|
+|valueType|sum|
 
 <h2 id="tocS_ContextualBandit">ContextualBandit</h2>
 <!-- backwards compatibility -->
@@ -138909,7 +144226,8 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
     "chartSettings": {
       "categoryAxisLabel": "string",
       "valueAxisLabel": "string",
-      "anchorYAxisToZero": true
+      "anchorYAxisToZero": true,
+      "separateValueCharts": true
     },
     "type": "metric",
     "dataset": {
@@ -139575,7 +144893,9 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 {
   "id": "string",
   "experiment": "string",
-  "status": "string"
+  "status": "queued",
+  "error": "string",
+  "updateScope": "all_metrics"
 }
 ```
 
@@ -139585,7 +144905,20 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |---|---|---|---|---|
 |id|string|true|none|none|
 |experiment|string|true|none|none|
-|status|string|true|none|none|
+|status|string|true|none|"queued" until the update starts, "running" while it is in progress, then "success" or "error"|
+|error|string|false|none|Why the update failed. Present only when "status" is "error"|
+|updateScope|string|true|none|"new_metrics" when the update computed only the metrics added since the latest results, otherwise "all_metrics".|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|queued|
+|status|running|
+|status|success|
+|status|error|
+|updateScope|all_metrics|
+|updateScope|new_metrics|
 
 <h2 id="tocS_VisualChange">VisualChange</h2>
 <!-- backwards compatibility -->
@@ -139802,6 +145135,78 @@ What happens at the scheduled end date. `notify` keeps the experiment running an
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |overallResultsAsOf|string|true|none|none|
+
+<h2 id="tocS_ApiErrorMetricsAlreadyUpToDateDetails">ApiErrorMetricsAlreadyUpToDateDetails</h2>
+<!-- backwards compatibility -->
+<a id="schemaapierrormetricsalreadyuptodatedetails"></a>
+<a id="schema_ApiErrorMetricsAlreadyUpToDateDetails"></a>
+<a id="tocSapierrormetricsalreadyuptodatedetails"></a>
+<a id="tocsapierrormetricsalreadyuptodatedetails"></a>
+
+```json
+{
+  "latestSnapshotId": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|latestSnapshotId|string|true|none|The snapshot of the latest Overall Results|
+
+<h2 id="tocS_ApiErrorSnapshotInProgressDetails">ApiErrorSnapshotInProgressDetails</h2>
+<!-- backwards compatibility -->
+<a id="schemaapierrorsnapshotinprogressdetails"></a>
+<a id="schema_ApiErrorSnapshotInProgressDetails"></a>
+<a id="tocSapierrorsnapshotinprogressdetails"></a>
+<a id="tocsapierrorsnapshotinprogressdetails"></a>
+
+```json
+{
+  "snapshotId": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|snapshotId|string|false|none|The snapshot of the update. Poll it to know its status. Absent when it isn't known|
+
+<h2 id="tocS_ApiErrorNewMetricsUpdateUnavailableDetails">ApiErrorNewMetricsUpdateUnavailableDetails</h2>
+<!-- backwards compatibility -->
+<a id="schemaapierrornewmetricsupdateunavailabledetails"></a>
+<a id="schema_ApiErrorNewMetricsUpdateUnavailableDetails"></a>
+<a id="tocSapierrornewmetricsupdateunavailabledetails"></a>
+<a id="tocsapierrornewmetricsupdateunavailabledetails"></a>
+
+```json
+{
+  "reason": "no_base_snapshot"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|reason|string|true|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|reason|no_base_snapshot|
+|reason|not_latest_phase|
+|reason|phase_ended|
+|reason|unsupported_experiment_type|
+|reason|unsupported_data_source|
+|reason|incremental_pipeline|
+|reason|metric_not_supported|
+|reason|settings_changed|
+|reason|analysis_dates_changed|
+|reason|base_incomplete|
 
 <h2 id="tocS_ApiErrorInvalidTrackingKeyDetails">ApiErrorInvalidTrackingKeyDetails</h2>
 <!-- backwards compatibility -->
@@ -140272,7 +145677,9 @@ Map of feature ID to stale status. Only requested features that were found and r
 {
   "id": "string",
   "experiment": "string",
-  "status": "string"
+  "status": "queued",
+  "error": "string",
+  "updateScope": "all_metrics"
 }
 ```
 
@@ -140282,7 +145689,20 @@ Map of feature ID to stale status. Only requested features that were found and r
 |---|---|---|---|---|
 |id|string|true|none|none|
 |experiment|string|true|none|none|
-|status|string|true|none|none|
+|status|string|true|none|"queued" until the update starts, "running" while it is in progress, then "success" or "error"|
+|error|string|false|none|Why the update failed. Present only when "status" is "error"|
+|updateScope|string|true|none|"new_metrics" when the update computed only the metrics added since the latest results, otherwise "all_metrics".|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|status|queued|
+|status|running|
+|status|success|
+|status|error|
+|updateScope|all_metrics|
+|updateScope|new_metrics|
 
 <h2 id="tocS_screenshot">screenshot</h2>
 <!-- backwards compatibility -->
@@ -140427,12 +145847,12 @@ Map of feature ID to stale status. Only requested features that were found and r
 |degreesOfFreedom|integer|false|none|none|
 |dateCreated|string|true|none|none|
 
-<h2 id="tocS_experimentResults2">experimentResults2</h2>
+<h2 id="tocS_experimentResults">experimentResults</h2>
 <!-- backwards compatibility -->
-<a id="schemaexperimentresults2"></a>
-<a id="schema_experimentResults2"></a>
-<a id="tocSexperimentresults2"></a>
-<a id="tocsexperimentresults2"></a>
+<a id="schemaexperimentresults-1"></a>
+<a id="schema_experimentResults"></a>
+<a id="tocSexperimentresults-1"></a>
+<a id="tocsexperimentresults-1"></a>
 
 ```json
 {

@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getCongressCongressRoute, getCongressCurrentRoute, getCongressRoute } from '../routes'
+import type { getCongressRoute, getCongressCongressRoute, getCongressCurrentRoute } from '../routes'
 
 export const getCongressRouteHandler: RouteHandler<typeof getCongressRoute> = async (c) => {
   throw new Error('Not implemented')

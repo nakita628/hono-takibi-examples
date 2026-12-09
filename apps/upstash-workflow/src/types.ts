@@ -1,115 +1,117 @@
 type Error = { error: string }
 type BulkAction = {
-  actionId?: string | undefined
-  kind?: 'cancel' | undefined
-  state?: 'IN_PROGRESS' | 'FINISHED' | undefined
-  total?: bigint | undefined
-  processed?: bigint | undefined
-  createdAt?: bigint | undefined
-  completedAt?: bigint | undefined
-  filter?: { [x: string]: string[] } | undefined
+  actionId?: string
+  kind?: 'cancel' | 'dlq_delete' | 'dlq_resume' | 'dlq_restart'
+  state?: 'IN_PROGRESS' | 'FINISHED'
+  total?: bigint
+  processed?: bigint
+  createdAt?: bigint
+  completedAt?: bigint
+  filter?: { [key: string]: string[] }
 }
 type StepInfo = {
-  stepId?: bigint | undefined
-  stepName?: string | undefined
-  stepType?: string | undefined
-  callType?: string | undefined
-  messageId?: string | undefined
-  state?: string | undefined
-  createdAt?: bigint | undefined
-  out?: string | undefined
-  callUrl?: string | undefined
-  callMethod?: string | undefined
-  callBody?: string | undefined
-  callHeaders?: { [x: string]: string[] } | undefined
-  callResponseStatus?: bigint | undefined
-  callResponseBody?: string | undefined
-  callResponseHeaders?: { [x: string]: string[] } | undefined
-  waitEventId?: string | undefined
-  waitTimeout?: boolean | undefined
-  invokedWorkflowRunId?: string | undefined
-  invokedWorkflowUrl?: string | undefined
-  retries?: number | undefined
-  nextDeliveryTime?: bigint | undefined
+  stepId?: bigint
+  stepName?: string
+  stepType?: string
+  callType?: string
+  messageId?: string
+  state?: string
+  createdAt?: bigint
+  out?: string
+  callUrl?: string
+  callMethod?: string
+  callBody?: string
+  callHeaders?: { [key: string]: string[] }
+  callResponseStatus?: bigint
+  callResponseBody?: string
+  callResponseHeaders?: { [key: string]: string[] }
+  waitEventId?: string
+  waitTimeout?: boolean
+  invokedWorkflowRunId?: string
+  invokedWorkflowUrl?: string
+  retries?: number
+  nextDeliveryTime?: bigint
 }
-type GroupedSteps = {
-  steps?: StepInfo[] | undefined
-  type?: 'parallel' | 'sequential' | 'next' | undefined
-}
+type GroupedSteps = { steps?: StepInfo[]; type?: 'parallel' | 'sequential' | 'next' }
 type InvokerContext = {
-  workflowRunId?: string | undefined
-  workflowUrl?: string | undefined
-  workflowRunCreatedAt?: bigint | undefined
+  workflowRunId?: string
+  workflowUrl?: string
+  workflowRunCreatedAt?: bigint
 }
 type FailureFunction = {
-  messageId?: string | undefined
-  url?: string | undefined
-  state?: string | undefined
-  dlqId?: string | undefined
-  failHeaders?: { [x: string]: string[] } | undefined
-  failStatus?: number | undefined
-  failResponse?: string | undefined
-  responseBody?: string | undefined
-  responseHeaders?: { [x: string]: string[] } | undefined
-  responseStatus?: number | undefined
-  maxRetries?: number | undefined
+  messageId?: string
+  url?: string
+  state?: string
+  dlqId?: string
+  failHeaders?: { [key: string]: string[] }
+  failStatus?: number
+  failResponse?: string
+  responseBody?: string
+  responseHeaders?: { [key: string]: string[] }
+  responseStatus?: number
+  maxRetries?: number
 }
 type WorkflowRun = {
-  workflowRunId?: string | undefined
-  workflowUrl?: string | undefined
-  workflowState?: string | undefined
-  workflowRunCreatedAt?: bigint | undefined
-  workflowRunCompletedAt?: bigint | undefined
-  workflowRunCallerIp?: string | undefined
-  steps?: GroupedSteps[] | undefined
-  workflowRunResponse?: string | undefined
-  invoker?: InvokerContext | undefined
-  failureFunction?: FailureFunction | undefined
-  dlqId?: string | undefined
-  label?: string | undefined
-  labels?: string[] | undefined
-  flowControlKey?: string | undefined
+  workflowRunId?: string
+  workflowUrl?: string
+  workflowState?: string
+  workflowRunCreatedAt?: bigint
+  workflowRunCompletedAt?: bigint
+  workflowRunCallerIp?: string
+  steps?: GroupedSteps[]
+  workflowRunResponse?: string
+  invoker?: InvokerContext
+  failureFunction?: FailureFunction
+  dlqId?: string
+  label?: string
+  labels?: string[]
+  flowControlKey?: string
 }
 type WorkflowDLQMessage = {
-  dlqId?: string | undefined
-  workflowUrl?: string | undefined
-  workflowRunId?: string | undefined
-  workflowCreatedAt?: bigint | undefined
-  url?: string | undefined
-  method?: string | undefined
-  header?: { [x: string]: string[] } | undefined
-  body?: string | undefined
-  bodyBase64?: string | undefined
-  maxRetries?: number | undefined
-  createdAt?: bigint | undefined
-  failureCallback?: string | undefined
-  callerIP?: string | undefined
-  label?: string | undefined
-  labels?: string[] | undefined
-  flowControlKey?: string | undefined
-  failureFunctionState?: string | undefined
-  responseStatus?: number | undefined
-  responseHeader?: { [x: string]: string[] } | undefined
-  responseBody?: string | undefined
-  responseBodyBase64?: string | undefined
+  dlqId?: string
+  workflowUrl?: string
+  workflowRunId?: string
+  workflowCreatedAt?: bigint
+  url?: string
+  method?: string
+  header?: { [key: string]: string[] }
+  body?: string
+  bodyBase64?: string
+  maxRetries?: number
+  createdAt?: bigint
+  failureCallback?: string
+  callerIP?: string
+  label?: string
+  labels?: string[]
+  flowControlKey?: string
+  failureFunctionState?: string
+  responseStatus?: number
+  responseHeader?: { [key: string]: string[] }
+  responseBody?: string
+  responseBodyBase64?: string
 }
-type FlowControlKey = { flowControlKey?: string | undefined; waitlistSize?: number | undefined }
-type SigningKeys = { current?: string | undefined; next?: string | undefined }
+type DLQBulkActionCreated = { actionId: string; total: bigint }
+type DLQMultipleIdsRequest = { dlqIds: string[] }
+type DLQMultipleWorkflowResponse = {
+  workflowRuns: { workflowRunId: string; workflowCreatedAt: bigint; deduplicated?: boolean }[]
+}
+type FlowControlKey = { flowControlKey?: string; waitlistSize?: number }
+type SigningKeys = { current?: string; next?: string }
 type Waiter = {
-  url?: string | undefined
-  headers?: { [x: string]: string[] } | undefined
-  deadline?: bigint | undefined
-  timeoutBody?: string | undefined
-  timeoutUrl?: string | undefined
-  timeoutHeaders?: { [x: string]: string[] } | undefined
+  url?: string
+  headers?: { [key: string]: string[] }
+  deadline?: bigint
+  timeoutBody?: string
+  timeoutUrl?: string
+  timeoutHeaders?: { [key: string]: string[] }
 }
 type NotifyResponse = {
-  waiter?: Waiter | undefined
-  messageId?: string | undefined
-  deduplicated?: boolean | undefined
-  error?: string | undefined
-  workflowRunId?: string | undefined
-  workflowCreatedAt?: bigint | undefined
+  waiter?: Waiter
+  messageId?: string
+  deduplicated?: boolean
+  error?: string
+  workflowRunId?: string
+  workflowCreatedAt?: bigint
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -119,39 +121,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workflowUrl: string } } & {
               header: {
-                'Upstash-Workflow-RunId'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Not-Before'?: number | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
+                'Upstash-Workflow-RunId'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Retry-Delay'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
-            output: { workflowRunId?: string | undefined; workflowCreatedAt?: number | undefined }
+            } & { json: { [key: string]: unknown } }
+            output: { workflowRunId?: string; workflowCreatedAt?: number }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { workflowUrl: string } } & {
               header: {
-                'Upstash-Workflow-RunId'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Not-Before'?: number | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
+                'Upstash-Workflow-RunId'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Retry-Delay'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
@@ -159,19 +161,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workflowUrl: string } } & {
               header: {
-                'Upstash-Workflow-RunId'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Not-Before'?: number | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
+                'Upstash-Workflow-RunId'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Retry-Delay'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 401
@@ -179,19 +181,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { workflowUrl: string } } & {
               header: {
-                'Upstash-Workflow-RunId'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Not-Before'?: number | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
+                'Upstash-Workflow-RunId'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Retry-Delay'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -202,27 +204,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: {
-              json: {
-                destination: string
-                body?: string | undefined
-                headers?: { [x: string]: string } | undefined
-              }[]
+              json: { destination: string; body?: string; headers?: { [key: string]: string } }[]
             }
-            output: {
-              workflowRunId?: string | undefined
-              workflowCreatedAt?: bigint | undefined
-              deduplicated?: boolean | undefined
-            }[]
+            output: { workflowRunId?: string; workflowCreatedAt?: bigint; deduplicated?: boolean }[]
             outputFormat: 'json'
             status: 201
           }
         | {
             input: {
-              json: {
-                destination: string
-                body?: string | undefined
-                headers?: { [x: string]: string } | undefined
-              }[]
+              json: { destination: string; body?: string; headers?: { [key: string]: string } }[]
             }
             output: Error
             outputFormat: 'json'
@@ -230,11 +220,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                destination: string
-                body?: string | undefined
-                headers?: { [x: string]: string } | undefined
-              }[]
+              json: { destination: string; body?: string; headers?: { [key: string]: string } }[]
             }
             output: Error
             outputFormat: 'json'
@@ -242,11 +228,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              json: {
-                destination: string
-                body?: string | undefined
-                headers?: { [x: string]: string } | undefined
-              }[]
+              json: { destination: string; body?: string; headers?: { [key: string]: string } }[]
             }
             output: Error
             outputFormat: 'json'
@@ -281,39 +263,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                workflowRunIds?: string[] | undefined
-                workflowUrl?: string[] | undefined
-                workflowUrlExactMatch?: boolean | undefined
-                fromDate?: number | undefined
-                toDate?: number | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
-                label?: string[] | undefined
-                host?: string[] | undefined
-                path?: string[] | undefined
-                async?: boolean | undefined
-                count?: number | undefined
+                workflowRunIds?: unknown
+                workflowUrl?: unknown
+                workflowUrlExactMatch?: string
+                fromDate?: unknown
+                toDate?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+                label?: unknown
+                host?: unknown
+                path?: unknown
+                async?: string
+                count?: unknown
               }
             }
-            output: { cancelled?: number | undefined; actionId?: string | undefined }
+            output: { cancelled?: number; actionId?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                workflowRunIds?: string[] | undefined
-                workflowUrl?: string[] | undefined
-                workflowUrlExactMatch?: boolean | undefined
-                fromDate?: number | undefined
-                toDate?: number | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
-                label?: string[] | undefined
-                host?: string[] | undefined
-                path?: string[] | undefined
-                async?: boolean | undefined
-                count?: number | undefined
+                workflowRunIds?: unknown
+                workflowUrl?: unknown
+                workflowUrlExactMatch?: string
+                fromDate?: unknown
+                toDate?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+                label?: unknown
+                host?: unknown
+                path?: unknown
+                async?: string
+                count?: unknown
               }
             }
             output: Error
@@ -323,18 +305,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                workflowRunIds?: string[] | undefined
-                workflowUrl?: string[] | undefined
-                workflowUrlExactMatch?: boolean | undefined
-                fromDate?: number | undefined
-                toDate?: number | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
-                label?: string[] | undefined
-                host?: string[] | undefined
-                path?: string[] | undefined
-                async?: boolean | undefined
-                count?: number | undefined
+                workflowRunIds?: unknown
+                workflowUrl?: unknown
+                workflowUrlExactMatch?: string
+                fromDate?: unknown
+                toDate?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+                label?: unknown
+                host?: unknown
+                path?: unknown
+                async?: string
+                count?: unknown
               }
             }
             output: Error
@@ -344,18 +326,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                workflowRunIds?: string[] | undefined
-                workflowUrl?: string[] | undefined
-                workflowUrlExactMatch?: boolean | undefined
-                fromDate?: number | undefined
-                toDate?: number | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
-                label?: string[] | undefined
-                host?: string[] | undefined
-                path?: string[] | undefined
-                async?: boolean | undefined
-                count?: number | undefined
+                workflowRunIds?: unknown
+                workflowUrl?: unknown
+                workflowUrlExactMatch?: string
+                fromDate?: unknown
+                toDate?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+                label?: unknown
+                host?: unknown
+                path?: unknown
+                async?: string
+                count?: unknown
               }
             }
             output: Error
@@ -391,23 +373,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                cursor?: string | undefined
-                count?: number | undefined
-                state?: 'IN_PROGRESS' | 'FINISHED' | undefined
-              }
+              query: { cursor?: string; count?: unknown; state?: 'IN_PROGRESS' | 'FINISHED' }
             }
-            output: { bulkActions?: BulkAction[] | undefined; cursor?: string | undefined }
+            output: { bulkActions?: BulkAction[]; cursor?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              query: {
-                cursor?: string | undefined
-                count?: number | undefined
-                state?: 'IN_PROGRESS' | 'FINISHED' | undefined
-              }
+              query: { cursor?: string; count?: unknown; state?: 'IN_PROGRESS' | 'FINISHED' }
             }
             output: Error
             outputFormat: 'json'
@@ -436,41 +410,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                workflowUrl?: string | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                workflowRuns?: string | undefined
-                state?: string | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                count?: number | undefined
-                trimBody?: number | undefined
-                label?: string[] | undefined
-                flowControlKey?: string | undefined
-                callerIp?: string | undefined
+                cursor?: string
+                workflowUrl?: string
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                workflowRuns?: string
+                state?: string
+                fromDate?: unknown
+                toDate?: unknown
+                count?: unknown
+                trimBody?: unknown
+                label?: unknown
+                flowControlKey?: string
+                callerIp?: string
               }
             }
-            output: { cursor?: string | undefined; runs?: WorkflowRun[] | undefined }
+            output: { cursor?: string; runs?: WorkflowRun[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                workflowUrl?: string | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                workflowRuns?: string | undefined
-                state?: string | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                count?: number | undefined
-                trimBody?: number | undefined
-                label?: string[] | undefined
-                flowControlKey?: string | undefined
-                callerIp?: string | undefined
+                cursor?: string
+                workflowUrl?: string
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                workflowRuns?: string
+                state?: string
+                fromDate?: unknown
+                toDate?: unknown
+                count?: unknown
+                trimBody?: unknown
+                label?: unknown
+                flowControlKey?: string
+                callerIp?: string
               }
             }
             output: Error
@@ -480,19 +454,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                workflowUrl?: string | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                workflowRuns?: string | undefined
-                state?: string | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                count?: number | undefined
-                trimBody?: number | undefined
-                label?: string[] | undefined
-                flowControlKey?: string | undefined
-                callerIp?: string | undefined
+                cursor?: string
+                workflowUrl?: string
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                workflowRuns?: string
+                state?: string
+                fromDate?: unknown
+                toDate?: unknown
+                count?: unknown
+                trimBody?: unknown
+                label?: unknown
+                flowControlKey?: string
+                callerIp?: string
               }
             }
             output: Error
@@ -502,19 +476,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                workflowUrl?: string | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                workflowRuns?: string | undefined
-                state?: string | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                count?: number | undefined
-                trimBody?: number | undefined
-                label?: string[] | undefined
-                flowControlKey?: string | undefined
-                callerIp?: string | undefined
+                cursor?: string
+                workflowUrl?: string
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                workflowRuns?: string
+                state?: string
+                fromDate?: unknown
+                toDate?: unknown
+                count?: unknown
+                trimBody?: unknown
+                label?: unknown
+                flowControlKey?: string
+                callerIp?: string
               }
             }
             output: Error
@@ -524,19 +498,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                workflowUrl?: string | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                workflowRuns?: string | undefined
-                state?: string | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                count?: number | undefined
-                trimBody?: number | undefined
-                label?: string[] | undefined
-                flowControlKey?: string | undefined
-                callerIp?: string | undefined
+                cursor?: string
+                workflowUrl?: string
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                workflowRuns?: string
+                state?: string
+                fromDate?: unknown
+                toDate?: unknown
+                count?: unknown
+                trimBody?: unknown
+                label?: unknown
+                flowControlKey?: string
+                callerIp?: string
               }
             }
             output: Error
@@ -550,37 +524,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             }
-            output: { cursor?: string | undefined; messages?: WorkflowDLQMessage[] | undefined }
+            output: { cursor?: string; messages?: WorkflowDLQMessage[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             }
             output: Error
@@ -590,17 +564,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             }
             output: Error
@@ -610,17 +584,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             }
             output: Error
@@ -631,39 +605,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             }
-            output: { deleted?: bigint | undefined; cursor?: string | undefined }
+            output: { deleted?: bigint; cursor?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             }
             output: Error
@@ -673,18 +645,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             }
             output: Error
@@ -694,23 +665,198 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             }
             output: Error
             outputFormat: 'json'
             status: 500
+          }
+    }
+  } & {
+    '/v2/workflows/dlq/bulk': {
+      $delete:
+        | {
+            input: {
+              query: {
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+              }
+            }
+            output: DLQBulkActionCreated
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 412
+          }
+    }
+  } & {
+    '/v2/workflows/dlq/resume/bulk': {
+      $post:
+        | {
+            input: {
+              query: {
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+              }
+            } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            }
+            output: DLQBulkActionCreated
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+              }
+            } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 412
+          }
+    }
+  } & {
+    '/v2/workflows/dlq/restart/bulk': {
+      $post:
+        | {
+            input: {
+              query: {
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+              }
+            } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            }
+            output: DLQBulkActionCreated
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
+              }
+            } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 412
+          }
+    }
+  } & {
+    '/v2/workflows/dlq/multi': {
+      $delete:
+        | {
+            input: { query: { dlqIds?: unknown } } & { json: DLQMultipleIdsRequest }
+            output: { deleted: bigint }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { dlqIds?: unknown } } & { json: DLQMultipleIdsRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
           }
     }
   } & {
@@ -734,34 +880,86 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { dlqId: string } }; output: Error; outputFormat: 'json'; status: 500 }
     }
   } & {
+    '/v2/workflows/dlq/resume/multi': {
+      $post:
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: DLQMultipleWorkflowResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+    }
+  } & {
     '/v2/workflows/dlq/resume/:dlqId': {
       $post:
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
-            output: { workflowRunId?: string | undefined; workflowCreatedAt?: bigint | undefined }
+            output: { workflowRunId?: string; workflowCreatedAt?: bigint }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -771,13 +969,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -787,13 +985,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -803,13 +1001,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -823,35 +1021,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: {
-              workflowRuns?:
-                | { workflowRunId?: string | undefined; workflowCreatedAt?: bigint | undefined }[]
-                | undefined
-              cursor?: string | undefined
+              workflowRuns?: { workflowRunId?: string; workflowCreatedAt?: bigint }[]
+              cursor?: string
             }
             outputFormat: 'json'
             status: 200
@@ -859,28 +1054,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -890,28 +1084,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -921,28 +1114,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -952,28 +1144,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -982,34 +1173,86 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/v2/workflows/dlq/restart/multi': {
+      $post:
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: DLQMultipleWorkflowResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+    }
+  } & {
     '/v2/workflows/dlq/restart/:dlqId': {
       $post:
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
-            output: { workflowRunId?: string | undefined; workflowCreatedAt?: bigint | undefined }
+            output: { workflowRunId?: string; workflowCreatedAt?: bigint }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -1019,13 +1262,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -1035,13 +1278,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -1051,13 +1294,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { dlqId: string } } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -1071,35 +1314,32 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: {
-              workflowRuns?:
-                | { workflowRunId?: string | undefined; workflowCreatedAt?: bigint | undefined }[]
-                | undefined
-              cursor?: string | undefined
+              workflowRuns?: { workflowRunId?: string; workflowCreatedAt?: bigint }[]
+              cursor?: string
             }
             outputFormat: 'json'
             status: 200
@@ -1107,28 +1347,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -1138,28 +1377,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -1169,28 +1407,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -1200,28 +1437,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                cursor?: string | undefined
-                count?: number | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                workflowUrl?: string[] | undefined
-                workflowRunId?: string | undefined
-                workflowCreatedAt?: bigint | undefined
-                label?: string[] | undefined
-                failureFunctionState?: string[] | undefined
-                callerIp?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                workflowUrl?: unknown
+                workflowRunId?: string
+                workflowCreatedAt?: unknown
+                label?: unknown
+                failureFunctionState?: unknown
+                callerIp?: unknown
+                flowControlKey?: unknown
               }
             } & {
               header: {
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
+                'Upstash-Retries'?: unknown
+                'Upstash-Delay'?: string
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Label'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -1234,7 +1470,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { dlqId: string } }
-            output: { workflowRunId?: string | undefined; workflowCreatedAt?: bigint | undefined }
+            output: { workflowRunId?: string; workflowCreatedAt?: bigint }
             outputFormat: 'json'
             status: 200
           }
@@ -1306,11 +1542,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { flowControlKey: string } } & {
-              query: {
-                parallelism?: number | undefined
-                rate?: number | undefined
-                period?: number | undefined
-              }
+              query: { parallelism?: unknown; rate?: unknown; period?: unknown }
             }
             output: {}
             outputFormat: string
@@ -1318,11 +1550,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { flowControlKey: string } } & {
-              query: {
-                parallelism?: number | undefined
-                rate?: number | undefined
-                period?: number | undefined
-              }
+              query: { parallelism?: unknown; rate?: unknown; period?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -1334,7 +1562,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { flowControlKey: string } } & {
-              query: { parallelism?: boolean | undefined; rate?: boolean | undefined }
+              query: { parallelism?: string; rate?: string }
             }
             output: {}
             outputFormat: string
@@ -1342,7 +1570,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { flowControlKey: string } } & {
-              query: { parallelism?: boolean | undefined; rate?: boolean | undefined }
+              query: { parallelism?: string; rate?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1375,7 +1603,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/globalParallelism': {
       $get: {
         input: {}
-        output: { parallelismMax?: number | undefined; parallelismCount?: number | undefined }
+        output: { parallelismMax?: number; parallelismCount?: number }
         outputFormat: 'json'
         status: 200
       }
@@ -1396,41 +1624,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/notify/:eventId': {
       $post:
         | {
-            input: { param: { eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
-            }
+            input: { param: { eventId: string } } & { json: { [key: string]: unknown } }
             output: NotifyResponse[]
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
-            }
+            input: { param: { eventId: string } } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
-            }
+            input: { param: { eventId: string } } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
-            }
+            input: { param: { eventId: string } } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 429
           }
         | {
-            input: { param: { eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
-            }
+            input: { param: { eventId: string } } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -1441,7 +1659,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { workflowRunId: string; eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
+              json: { [key: string]: unknown }
             }
             output: NotifyResponse
             outputFormat: 'json'
@@ -1449,7 +1667,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workflowRunId: string; eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
+              json: { [key: string]: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -1457,7 +1675,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workflowRunId: string; eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
+              json: { [key: string]: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -1465,7 +1683,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workflowRunId: string; eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
+              json: { [key: string]: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -1473,7 +1691,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { workflowRunId: string; eventId: string } } & {
-              json: { [x: string]: unknown } | string | File
+              json: { [key: string]: unknown }
             }
             output: Error
             outputFormat: 'json'

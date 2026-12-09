@@ -81,6 +81,92 @@ export function useImmutableGetArr<TError = unknown>(options?: {
   }
 }
 
+export function getPostArrKey() {
+  return ['arr', '/arr', 'POST'] as const
+}
+
+export function usePostArr<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.arr.$post>>>>>,
+    TError,
+    Key,
+    InferRequestType<typeof client.arr.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostArrKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.arr.$post> }) =>
+        parseResponse(client.arr.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteArrIdKey() {
+  return ['arr', '/arr/:id', 'DELETE'] as const
+}
+
+export function useDeleteArrId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    | Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<(typeof client.arr)[':id']['$delete']>>>>
+      >
+    | undefined,
+    TError,
+    Key,
+    InferRequestType<(typeof client.arr)[':id']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteArrIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<(typeof client.arr)[':id']['$delete']> }) =>
+        parseResponse(client.arr[':id'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPatchArrIdKey() {
+  return ['arr', '/arr/:id', 'PATCH'] as const
+}
+
+export function usePatchArrId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<(typeof client.arr)[':id']['$patch']>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.arr)[':id']['$patch']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPatchArrIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<(typeof client.arr)[':id']['$patch']> }) =>
+        parseResponse(client.arr[':id'].$patch(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetDatabasesKey() {
   return ['databases', '/databases'] as const
 }

@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -69,12 +61,11 @@ export function injectApiStatus<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiStatusQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiIndexQueryKey() {
@@ -122,12 +113,11 @@ export function injectApiIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiIndexQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2BlockIndexHeightQueryKey(
@@ -202,7 +192,6 @@ export function injectApiV2BlockIndexHeight<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -210,7 +199,7 @@ export function injectApiV2BlockIndexHeight<
       ...getApiV2BlockIndexHeightQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2BlockBlockIdQueryKey(
@@ -279,12 +268,11 @@ export function injectApiV2BlockBlockId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2BlockBlockIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2RawblockBlockIdQueryKey(
@@ -355,7 +343,6 @@ export function injectApiV2RawblockBlockId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -363,7 +350,7 @@ export function injectApiV2RawblockBlockId<
       ...getApiV2RawblockBlockIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2BlockFiltersIndexQueryKey(
@@ -438,7 +425,6 @@ export function injectApiV2BlockFiltersIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -446,7 +432,7 @@ export function injectApiV2BlockFiltersIndex<
       ...getApiV2BlockFiltersIndexQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2TxTxidQueryKey(
@@ -510,12 +496,11 @@ export function injectApiV2TxTxid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2TxTxidQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2TxSpecificTxidQueryKey(
@@ -590,12 +575,11 @@ export function injectApiV2TxSpecificTxid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2TxSpecificTxidQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiRawtxTxidQueryKey(
@@ -659,12 +643,11 @@ export function injectApiRawtxTxid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiRawtxTxidQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2SendtxHexQueryKey(
@@ -728,12 +711,11 @@ export function injectApiV2SendtxHex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2SendtxHexQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV2SendtxIndexMutationKey() {
@@ -776,7 +758,6 @@ export function injectPostApiV2SendtxIndex<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -788,7 +769,7 @@ export function injectPostApiV2SendtxIndex<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2AddressAddressQueryKey(
@@ -859,12 +840,11 @@ export function injectApiV2AddressAddress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2AddressAddressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2XpubXpubQueryKey(
@@ -928,12 +908,11 @@ export function injectApiV2XpubXpub<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2XpubXpubQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2UtxoDescriptorQueryKey(
@@ -1004,12 +983,11 @@ export function injectApiV2UtxoDescriptor<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2UtxoDescriptorQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2BalancehistoryDescriptorQueryKey(
@@ -1084,7 +1062,6 @@ export function injectApiV2BalancehistoryDescriptor<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1092,7 +1069,7 @@ export function injectApiV2BalancehistoryDescriptor<
       ...getApiV2BalancehistoryDescriptorQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2ContractContractQueryKey(
@@ -1167,7 +1144,6 @@ export function injectApiV2ContractContract<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1175,7 +1151,7 @@ export function injectApiV2ContractContract<
       ...getApiV2ContractContractQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2EstimatefeeBlocksQueryKey(
@@ -1250,7 +1226,6 @@ export function injectApiV2EstimatefeeBlocks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1258,7 +1233,7 @@ export function injectApiV2EstimatefeeBlocks<
       ...getApiV2EstimatefeeBlocksQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2FeestatsBlockIdQueryKey(
@@ -1329,7 +1304,6 @@ export function injectApiV2FeestatsBlockId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1337,7 +1311,7 @@ export function injectApiV2FeestatsBlockId<
       ...getApiV2FeestatsBlockIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2TickersIndexQueryKey(
@@ -1392,12 +1366,11 @@ export function injectApiV2TickersIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV2TickersIndexQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2MultiTickersIndexQueryKey(
@@ -1472,7 +1445,6 @@ export function injectApiV2MultiTickersIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1480,7 +1452,7 @@ export function injectApiV2MultiTickersIndex<
       ...getApiV2MultiTickersIndexQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV2TickersListIndexQueryKey(
@@ -1555,7 +1527,6 @@ export function injectApiV2TickersListIndex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1563,7 +1534,7 @@ export function injectApiV2TickersListIndex<
       ...getApiV2TickersListIndexQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV1BlockIndexHeightQueryKey(
@@ -1638,7 +1609,6 @@ export function injectApiV1BlockIndexHeight<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1646,7 +1616,7 @@ export function injectApiV1BlockIndexHeight<
       ...getApiV1BlockIndexHeightQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV1TxTxidQueryKey(
@@ -1710,12 +1680,11 @@ export function injectApiV1TxTxid<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV1TxTxidQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV1AddressAddressQueryKey(
@@ -1786,12 +1755,11 @@ export function injectApiV1AddressAddress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV1AddressAddressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV1UtxoAddressQueryKey(
@@ -1860,12 +1828,11 @@ export function injectApiV1UtxoAddress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV1UtxoAddressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV1BlockBlockIdQueryKey(
@@ -1934,12 +1901,11 @@ export function injectApiV1BlockBlockId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV1BlockBlockIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getApiV1EstimatefeeBlocksQueryKey(
@@ -2014,7 +1980,6 @@ export function injectApiV1EstimatefeeBlocks<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2022,7 +1987,7 @@ export function injectApiV1EstimatefeeBlocks<
       ...getApiV1EstimatefeeBlocksQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getApiV1SendtxHexQueryKey(
@@ -2086,12 +2051,11 @@ export function injectApiV1SendtxHex<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getApiV1SendtxHexQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostApiV1SendtxIndexMutationKey() {
@@ -2134,7 +2098,6 @@ export function injectPostApiV1SendtxIndex<TError = DefaultError, TOnMutateResul
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2146,7 +2109,7 @@ export function injectPostApiV1SendtxIndex<TError = DefaultError, TOnMutateResul
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getWebsocketQueryKey() {
@@ -2194,10 +2157,9 @@ export function injectWebsocket<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getWebsocketQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }

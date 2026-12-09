@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-09",
     "generated": true,
     "config": "085c910ba2380422f9574ccce54a1c2b199a64ac62c041a10e1575ad95b7d6b1",
     "sources": {
       "https://raw.githubusercontent.com/supabase/auth/master/openapi.yaml": {
-        "etag": "W/\"8cfcc414ad19834798275a860b2537caea5ca9f1d479a5215783e1a156403369\"",
-        "sha256": "b5da4fd2a652152051200c002326fc9dac78c88512776325da1446fe3391452d"
+        "etag": "W/\"a6e94f4047e89d43c327787ef2ccaa65439ba1fdf883d747b7ffd929d90e813b\"",
+        "sha256": "63e0ca169e6ff16d69aee562e9b688253d2fa48abadc17164dd847fb576cb1e4"
       }
     },
     "typecheck": {

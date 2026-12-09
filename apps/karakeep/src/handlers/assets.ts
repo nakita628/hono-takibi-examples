@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  postAssetsRoute,
   getAssetsAssetIdRoute,
   getAssetsAssetIdSignedUrlRoute,
-  postAssetsRoute,
 } from '../routes'
 
 export const postAssetsRouteHandler: RouteHandler<typeof postAssetsRoute> = async (c) => {

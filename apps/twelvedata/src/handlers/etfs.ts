@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getEtfsRoute,
   getEtfsFamilyRoute,
   getEtfsListRoute,
-  getEtfsRoute,
   getEtfsTypeRoute,
+  getEtfsWorldRoute,
   getEtfsWorldCompositionRoute,
   getEtfsWorldPerformanceRoute,
   getEtfsWorldRiskRoute,
-  getEtfsWorldRoute,
   getEtfsWorldSummaryRoute,
 } from '../routes'
 

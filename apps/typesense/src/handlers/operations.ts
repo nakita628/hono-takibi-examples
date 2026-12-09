@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getOperationsSchemaChangesRoute,
-  postOperationsCacheClearRoute,
-  postOperationsDbCompactRoute,
   postOperationsSnapshotRoute,
   postOperationsVoteRoute,
+  postOperationsCacheClearRoute,
+  postOperationsDbCompactRoute,
 } from '../routes'
 
 export const getOperationsSchemaChangesRouteHandler: RouteHandler<

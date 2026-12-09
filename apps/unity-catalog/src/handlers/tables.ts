@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTablesFullNameRoute,
-  getTablesFullNameRoute,
-  getTablesRoute,
-  patchTablesFullNameRoute,
   postTablesRoute,
+  getTablesRoute,
+  getTablesFullNameRoute,
+  patchTablesFullNameRoute,
+  deleteTablesFullNameRoute,
 } from '../routes'
 
 export const postTablesRouteHandler: RouteHandler<typeof postTablesRoute> = async (c) => {

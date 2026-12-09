@@ -174,6 +174,7 @@ curl http://localhost:7878/login/sso \
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |returnUrl|query|string|false|none|
+|rememberMe|query|boolean|false|none|
 
 <h3 id="getloginsso-responses">Responses</h3>
 
@@ -197,7 +198,7 @@ curl http://localhost:7878/login \
   -H "X-Api-Key: ${API_KEY}" \
   -F 'username=string' \
   -F 'password=string' \
-  -F 'rememberMe=string'
+  -F 'rememberMe=true'
 ```
 
 `POST /login`
@@ -207,7 +208,7 @@ curl http://localhost:7878/login \
 ```yaml
 username: string
 password: string
-rememberMe: string
+rememberMe: true
 ```
 
 <h3 id="postlogin-parameters">Parameters</h3>
@@ -218,7 +219,7 @@ rememberMe: string
 |body|body|object|false|none|
 |» username|body|string|false|none|
 |» password|body|string|false|none|
-|» rememberMe|body|string|false|none|
+|» rememberMe|body|boolean|false|none|
 
 > Example responses
 
@@ -1557,7 +1558,27 @@ curl http://localhost:7878/api/v3/blocklist \
             "resolution": "string",
             "runTime": "string",
             "scanType": "string",
-            "subtitles": "string"
+            "subtitles": "string",
+            "audioStreams": [
+              {
+                "language": "string",
+                "codec": "string",
+                "profile": "string",
+                "bitrate": 0,
+                "channels": 0,
+                "channelPositions": "string",
+                "title": "string"
+              }
+            ],
+            "subtitleStreams": [
+              {
+                "language": "string",
+                "format": "string",
+                "title": "string",
+                "forced": true,
+                "hearingImpaired": true
+              }
+            ]
           },
           "originalFilePath": "string",
           "qualityCutoffNotMet": true
@@ -1901,7 +1922,27 @@ curl http://localhost:7878/api/v3/blocklist/movie \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -2263,7 +2304,27 @@ curl http://localhost:7878/api/v3/calendar \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -4915,7 +4976,27 @@ curl http://localhost:7878/api/v3/wanted/cutoff \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -7594,7 +7675,27 @@ curl http://localhost:7878/api/v3/history \
             "resolution": "string",
             "runTime": "string",
             "scanType": "string",
-            "subtitles": "string"
+            "subtitles": "string",
+            "audioStreams": [
+              {
+                "language": "string",
+                "codec": "string",
+                "profile": "string",
+                "bitrate": 0,
+                "channels": 0,
+                "channelPositions": "string",
+                "title": "string"
+              }
+            ],
+            "subtitleStreams": [
+              {
+                "language": "string",
+                "format": "string",
+                "title": "string",
+                "forced": true,
+                "hearingImpaired": true
+              }
+            ]
           },
           "originalFilePath": "string",
           "qualityCutoffNotMet": true
@@ -7958,7 +8059,27 @@ curl http://localhost:7878/api/v3/history/since \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -8329,7 +8450,27 @@ curl http://localhost:7878/api/v3/history/movie \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -11996,7 +12137,27 @@ curl http://localhost:7878/api/v3/importlist/movie \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -12231,7 +12392,27 @@ curl http://localhost:7878/api/v3/importlist/movie \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -12472,7 +12653,27 @@ curl http://localhost:7878/api/v3/importlist/movie \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -14745,7 +14946,27 @@ curl http://localhost:7878/api/v3/manualimport \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -15091,7 +15312,27 @@ curl http://localhost:7878/api/v3/manualimport \
             "resolution": "string",
             "runTime": "string",
             "scanType": "string",
-            "subtitles": "string"
+            "subtitles": "string",
+            "audioStreams": [
+              {
+                "language": "string",
+                "codec": "string",
+                "profile": "string",
+                "bitrate": 0,
+                "channels": 0,
+                "channelPositions": "string",
+                "title": "string"
+              }
+            ],
+            "subtitleStreams": [
+              {
+                "language": "string",
+                "format": "string",
+                "title": "string",
+                "forced": true,
+                "hearingImpaired": true
+              }
+            ]
           },
           "originalFilePath": "string",
           "qualityCutoffNotMet": true
@@ -15411,7 +15652,27 @@ curl http://localhost:7878/api/v3/manualimport \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -15737,7 +15998,27 @@ curl http://localhost:7878/api/v3/manualimport \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -17651,7 +17932,27 @@ curl http://localhost:7878/api/v3/wanted/missing \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -17920,7 +18221,27 @@ curl http://localhost:7878/api/v3/movie \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -18178,7 +18499,27 @@ curl http://localhost:7878/api/v3/movie \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -18411,7 +18752,27 @@ curl http://localhost:7878/api/v3/movie \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -18714,7 +19075,27 @@ curl http://localhost:7878/api/v3/movie \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -18977,7 +19358,27 @@ curl http://localhost:7878/api/v3/movie/0 \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -19227,7 +19628,27 @@ curl http://localhost:7878/api/v3/movie/string \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -19460,7 +19881,27 @@ curl http://localhost:7878/api/v3/movie/string \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -19765,7 +20206,27 @@ curl http://localhost:7878/api/v3/movie/string \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -20124,7 +20585,27 @@ curl http://localhost:7878/api/v3/movie/editor \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -20399,7 +20880,27 @@ curl http://localhost:7878/api/v3/moviefile \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -20548,7 +21049,27 @@ curl http://localhost:7878/api/v3/moviefile/0 \
     "resolution": "string",
     "runTime": "string",
     "scanType": "string",
-    "subtitles": "string"
+    "subtitles": "string",
+    "audioStreams": [
+      {
+        "language": "string",
+        "codec": "string",
+        "profile": "string",
+        "bitrate": 0,
+        "channels": 0,
+        "channelPositions": "string",
+        "title": "string"
+      }
+    ],
+    "subtitleStreams": [
+      {
+        "language": "string",
+        "format": "string",
+        "title": "string",
+        "forced": true,
+        "hearingImpaired": true
+      }
+    ]
   },
   "originalFilePath": "string",
   "qualityCutoffNotMet": true
@@ -20675,7 +21196,27 @@ curl http://localhost:7878/api/v3/moviefile/string \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -20785,7 +21326,27 @@ curl http://localhost:7878/api/v3/moviefile/string \
     "resolution": "string",
     "runTime": "string",
     "scanType": "string",
-    "subtitles": "string"
+    "subtitles": "string",
+    "audioStreams": [
+      {
+        "language": "string",
+        "codec": "string",
+        "profile": "string",
+        "bitrate": 0,
+        "channels": 0,
+        "channelPositions": "string",
+        "title": "string"
+      }
+    ],
+    "subtitleStreams": [
+      {
+        "language": "string",
+        "format": "string",
+        "title": "string",
+        "forced": true,
+        "hearingImpaired": true
+      }
+    ]
   },
   "originalFilePath": "string",
   "qualityCutoffNotMet": true
@@ -20919,7 +21480,27 @@ curl http://localhost:7878/api/v3/moviefile/string \
     "resolution": "string",
     "runTime": "string",
     "scanType": "string",
-    "subtitles": "string"
+    "subtitles": "string",
+    "audioStreams": [
+      {
+        "language": "string",
+        "codec": "string",
+        "profile": "string",
+        "bitrate": 0,
+        "channels": 0,
+        "channelPositions": "string",
+        "title": "string"
+      }
+    ],
+    "subtitleStreams": [
+      {
+        "language": "string",
+        "format": "string",
+        "title": "string",
+        "forced": true,
+        "hearingImpaired": true
+      }
+    ]
   },
   "originalFilePath": "string",
   "qualityCutoffNotMet": true
@@ -21166,7 +21747,27 @@ This operation is deprecated
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -21302,7 +21903,27 @@ curl http://localhost:7878/api/v3/moviefile/bulk \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -21414,7 +22035,27 @@ curl http://localhost:7878/api/v3/moviefile/bulk \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -21532,7 +22173,27 @@ curl http://localhost:7878/api/v3/moviefile/bulk \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -21921,7 +22582,27 @@ curl http://localhost:7878/api/v3/movie/import \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -22156,7 +22837,27 @@ curl http://localhost:7878/api/v3/movie/import \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -22397,7 +23098,27 @@ curl http://localhost:7878/api/v3/movie/import \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -22670,7 +23391,27 @@ curl http://localhost:7878/api/v3/movie/lookup/tmdb \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -22932,7 +23673,27 @@ curl http://localhost:7878/api/v3/movie/lookup/imdb \
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -23195,7 +23956,27 @@ curl http://localhost:7878/api/v3/movie/lookup \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -25261,7 +26042,27 @@ curl http://localhost:7878/api/v3/parse \
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -26737,7 +27538,27 @@ curl http://localhost:7878/api/v3/queue \
             "resolution": "string",
             "runTime": "string",
             "scanType": "string",
-            "subtitles": "string"
+            "subtitles": "string",
+            "audioStreams": [
+              {
+                "language": "string",
+                "codec": "string",
+                "profile": "string",
+                "bitrate": 0,
+                "channels": 0,
+                "channelPositions": "string",
+                "title": "string"
+              }
+            ],
+            "subtitleStreams": [
+              {
+                "language": "string",
+                "format": "string",
+                "title": "string",
+                "forced": true,
+                "hearingImpaired": true
+              }
+            ]
           },
           "originalFilePath": "string",
           "qualityCutoffNotMet": true
@@ -27201,7 +28022,27 @@ curl http://localhost:7878/api/v3/queue/details \
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -31030,7 +31871,27 @@ X-Api-Key, apikey
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -31376,7 +32237,27 @@ X-Api-Key, apikey
             "resolution": "string",
             "runTime": "string",
             "scanType": "string",
-            "subtitles": "string"
+            "subtitles": "string",
+            "audioStreams": [
+              {
+                "language": "string",
+                "codec": "string",
+                "profile": "string",
+                "bitrate": 0,
+                "channels": 0,
+                "channelPositions": "string",
+                "title": "string"
+              }
+            ],
+            "subtitleStreams": [
+              {
+                "language": "string",
+                "format": "string",
+                "title": "string",
+                "forced": true,
+                "hearingImpaired": true
+              }
+            ]
           },
           "originalFilePath": "string",
           "qualityCutoffNotMet": true
@@ -33104,7 +33985,27 @@ X-Api-Key, apikey
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -33462,7 +34363,27 @@ X-Api-Key, apikey
             "resolution": "string",
             "runTime": "string",
             "scanType": "string",
-            "subtitles": "string"
+            "subtitles": "string",
+            "audioStreams": [
+              {
+                "language": "string",
+                "codec": "string",
+                "profile": "string",
+                "bitrate": 0,
+                "channels": 0,
+                "channelPositions": "string",
+                "title": "string"
+              }
+            ],
+            "subtitleStreams": [
+              {
+                "language": "string",
+                "format": "string",
+                "title": "string",
+                "forced": true,
+                "hearingImpaired": true
+              }
+            ]
           },
           "originalFilePath": "string",
           "qualityCutoffNotMet": true
@@ -35041,7 +35962,27 @@ X-Api-Key, apikey
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -35382,7 +36323,27 @@ X-Api-Key, apikey
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -35563,6 +36524,37 @@ X-Api-Key, apikey
 "unknown"
 ```
 
+<h2 id="tocS_MediaInfoAudioStreamResource">MediaInfoAudioStreamResource</h2>
+<!-- backwards compatibility -->
+<a id="schemamediainfoaudiostreamresource"></a>
+<a id="schema_MediaInfoAudioStreamResource"></a>
+<a id="tocSmediainfoaudiostreamresource"></a>
+<a id="tocsmediainfoaudiostreamresource"></a>
+
+```json
+{
+  "language": "string",
+  "codec": "string",
+  "profile": "string",
+  "bitrate": 0,
+  "channels": 0,
+  "channelPositions": "string",
+  "title": "string"
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|language|string \| null|false|none|none|
+|codec|string \| null|false|none|none|
+|profile|string \| null|false|none|none|
+|bitrate|integer(int64)|false|none|none|
+|channels|number(double)|false|none|none|
+|channelPositions|string \| null|false|none|none|
+|title|string \| null|false|none|none|
+
 <h2 id="tocS_MediaInfoResource">MediaInfoResource</h2>
 <!-- backwards compatibility -->
 <a id="schemamediainforesource"></a>
@@ -35587,7 +36579,27 @@ X-Api-Key, apikey
   "resolution": "string",
   "runTime": "string",
   "scanType": "string",
-  "subtitles": "string"
+  "subtitles": "string",
+  "audioStreams": [
+    {
+      "language": "string",
+      "codec": "string",
+      "profile": "string",
+      "bitrate": 0,
+      "channels": 0,
+      "channelPositions": "string",
+      "title": "string"
+    }
+  ],
+  "subtitleStreams": [
+    {
+      "language": "string",
+      "format": "string",
+      "title": "string",
+      "forced": true,
+      "hearingImpaired": true
+    }
+  ]
 }
 ```
 
@@ -35596,11 +36608,11 @@ X-Api-Key, apikey
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |id|integer(int32)|false|none|none|
-|audioBitrate|integer(int64)|false|none|none|
-|audioChannels|number(double)|false|none|none|
-|audioCodec|string \| null|false|none|none|
-|audioLanguages|string \| null|false|none|none|
-|audioStreamCount|integer(int32)|false|none|none|
+|audioBitrate|integer(int64)|false|none|**Deprecated.**|
+|audioChannels|number(double)|false|none|**Deprecated.**|
+|audioCodec|string \| null|false|none|**Deprecated.**|
+|audioLanguages|string \| null|false|none|**Deprecated.**|
+|audioStreamCount|integer(int32)|false|none|**Deprecated.**|
 |videoBitDepth|integer(int32)|false|none|none|
 |videoBitrate|integer(int64)|false|none|none|
 |videoCodec|string \| null|false|none|none|
@@ -35610,7 +36622,36 @@ X-Api-Key, apikey
 |resolution|string \| null|false|none|none|
 |runTime|string \| null|false|none|none|
 |scanType|string \| null|false|none|none|
-|subtitles|string \| null|false|none|none|
+|subtitles|string \| null|false|none|**Deprecated.**|
+|audioStreams|[[MediaInfoAudioStreamResource](#schemamediainfoaudiostreamresource)]|false|none|none|
+|subtitleStreams|[[MediaInfoSubtitleStreamResource](#schemamediainfosubtitlestreamresource)]|false|none|none|
+
+<h2 id="tocS_MediaInfoSubtitleStreamResource">MediaInfoSubtitleStreamResource</h2>
+<!-- backwards compatibility -->
+<a id="schemamediainfosubtitlestreamresource"></a>
+<a id="schema_MediaInfoSubtitleStreamResource"></a>
+<a id="tocSmediainfosubtitlestreamresource"></a>
+<a id="tocsmediainfosubtitlestreamresource"></a>
+
+```json
+{
+  "language": "string",
+  "format": "string",
+  "title": "string",
+  "forced": true,
+  "hearingImpaired": true
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|language|string \| null|false|none|none|
+|format|string \| null|false|none|none|
+|title|string \| null|false|none|none|
+|forced|boolean \| null|false|none|none|
+|hearingImpaired|boolean \| null|false|none|none|
 
 <h2 id="tocS_MediaManagementConfigResource">MediaManagementConfigResource</h2>
 <!-- backwards compatibility -->
@@ -36265,7 +37306,27 @@ X-Api-Key, apikey
     "resolution": "string",
     "runTime": "string",
     "scanType": "string",
-    "subtitles": "string"
+    "subtitles": "string",
+    "audioStreams": [
+      {
+        "language": "string",
+        "codec": "string",
+        "profile": "string",
+        "bitrate": 0,
+        "channels": 0,
+        "channelPositions": "string",
+        "title": "string"
+      }
+    ],
+    "subtitleStreams": [
+      {
+        "language": "string",
+        "format": "string",
+        "title": "string",
+        "forced": true,
+        "hearingImpaired": true
+      }
+    ]
   },
   "originalFilePath": "string",
   "qualityCutoffNotMet": true
@@ -36684,7 +37745,27 @@ X-Api-Key, apikey
       "resolution": "string",
       "runTime": "string",
       "scanType": "string",
-      "subtitles": "string"
+      "subtitles": "string",
+      "audioStreams": [
+        {
+          "language": "string",
+          "codec": "string",
+          "profile": "string",
+          "bitrate": 0,
+          "channels": 0,
+          "channelPositions": "string",
+          "title": "string"
+        }
+      ],
+      "subtitleStreams": [
+        {
+          "language": "string",
+          "format": "string",
+          "title": "string",
+          "forced": true,
+          "hearingImpaired": true
+        }
+      ]
     },
     "originalFilePath": "string",
     "qualityCutoffNotMet": true
@@ -36996,7 +38077,27 @@ X-Api-Key, apikey
           "resolution": "string",
           "runTime": "string",
           "scanType": "string",
-          "subtitles": "string"
+          "subtitles": "string",
+          "audioStreams": [
+            {
+              "language": "string",
+              "codec": "string",
+              "profile": "string",
+              "bitrate": 0,
+              "channels": 0,
+              "channelPositions": "string",
+              "title": "string"
+            }
+          ],
+          "subtitleStreams": [
+            {
+              "language": "string",
+              "format": "string",
+              "title": "string",
+              "forced": true,
+              "hearingImpaired": true
+            }
+          ]
         },
         "originalFilePath": "string",
         "qualityCutoffNotMet": true
@@ -37641,7 +38742,27 @@ X-Api-Key, apikey
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -38484,7 +39605,27 @@ X-Api-Key, apikey
         "resolution": "string",
         "runTime": "string",
         "scanType": "string",
-        "subtitles": "string"
+        "subtitles": "string",
+        "audioStreams": [
+          {
+            "language": "string",
+            "codec": "string",
+            "profile": "string",
+            "bitrate": 0,
+            "channels": 0,
+            "channelPositions": "string",
+            "title": "string"
+          }
+        ],
+        "subtitleStreams": [
+          {
+            "language": "string",
+            "format": "string",
+            "title": "string",
+            "forced": true,
+            "hearingImpaired": true
+          }
+        ]
       },
       "originalFilePath": "string",
       "qualityCutoffNotMet": true
@@ -38884,7 +40025,27 @@ X-Api-Key, apikey
             "resolution": "string",
             "runTime": "string",
             "scanType": "string",
-            "subtitles": "string"
+            "subtitles": "string",
+            "audioStreams": [
+              {
+                "language": "string",
+                "codec": "string",
+                "profile": "string",
+                "bitrate": 0,
+                "channels": 0,
+                "channelPositions": "string",
+                "title": "string"
+              }
+            ],
+            "subtitleStreams": [
+              {
+                "language": "string",
+                "format": "string",
+                "title": "string",
+                "forced": true,
+                "hearingImpaired": true
+              }
+            ]
           },
           "originalFilePath": "string",
           "qualityCutoffNotMet": true

@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getAnnouncementsIdRoute, getAnnouncementsRoute } from '../routes'
+import type { getAnnouncementsRoute, getAnnouncementsIdRoute } from '../routes'
 
 export const getAnnouncementsRouteHandler: RouteHandler<typeof getAnnouncementsRoute> = async (
   c,

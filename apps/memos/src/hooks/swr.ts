@@ -11,6 +11,273 @@ export function getApiKey() {
   return ['api'] as const
 }
 
+export function getGetApiAiEmbeddingIndexStatusKey() {
+  return ['api', '/api/ai/embeddingIndexStatus'] as const
+}
+
+export function useGetApiAiEmbeddingIndexStatus<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.embeddingIndexStatus.$get>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiAiEmbeddingIndexStatusKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.embeddingIndexStatus.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.api.ai.embeddingIndexStatus.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiAiEmbeddingIndexStatus<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.embeddingIndexStatus.$get>>>
+      >
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiAiEmbeddingIndexStatusKey()
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.embeddingIndexStatus.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.api.ai.embeddingIndexStatus.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiAiProviderTypesKey() {
+  return ['api', '/api/ai/providerTypes'] as const
+}
+
+export function useGetApiAiProviderTypes<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.providerTypes.$get>>>>
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetApiAiProviderTypesKey() : customKey) : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.providerTypes.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.api.ai.providerTypes.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiAiProviderTypes<TError = unknown>(options?: {
+  swr?: SWRConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.providerTypes.$get>>>>
+    >,
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetApiAiProviderTypesKey() : customKey) : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.providerTypes.$get>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.api.ai.providerTypes.$get(undefined, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetApiAiProvidersProviderIdModelsKey(
+  args: InferRequestType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>,
+) {
+  return ['api', '/api/ai/providers/:providerId/models', args] as const
+}
+
+export function useGetApiAiProvidersProviderIdModels<TError = unknown>(
+  args: InferRequestType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiAiProvidersProviderIdModelsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.ai.providers[':providerId'].models.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiAiProvidersProviderIdModels<TError = unknown>(
+  args: InferRequestType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiAiProvidersProviderIdModelsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.api.ai.providers[':providerId'].models.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostApiAiSuggestTagsKey() {
+  return ['api', '/api/ai:suggestTags', 'POST'] as const
+}
+
+export function usePostApiAiSuggestTags<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.api)['ai:suggestTags']['$post']>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.api)['ai:suggestTags']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostApiAiSuggestTagsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.api)['ai:suggestTags']['$post']> },
+      ) => parseResponse(client.api['ai:suggestTags'].$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostApiAiTranscribeKey() {
   return ['api', '/api/ai:transcribe', 'POST'] as const
 }
@@ -2195,6 +2462,98 @@ export function useDeleteApiMemosMemoSharesShare<TError = unknown>(options?: {
         },
       ) => parseResponse(client.api.memos[':memo'].shares[':share'].$delete(arg, clientOptions)),
       restMutationOptions,
+    ),
+  }
+}
+
+export function getGetApiMemosSemanticSearchKey(
+  args: InferRequestType<(typeof client.api)['memos:semanticSearch']['$get']>,
+) {
+  return ['api', '/api/memos:semanticSearch', args] as const
+}
+
+export function useGetApiMemosSemanticSearch<TError = unknown>(
+  args: InferRequestType<(typeof client.api)['memos:semanticSearch']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api)['memos:semanticSearch']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiMemosSemanticSearchKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api)['memos:semanticSearch']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.api['memos:semanticSearch'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiMemosSemanticSearch<TError = unknown>(
+  args: InferRequestType<(typeof client.api)['memos:semanticSearch']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api)['memos:semanticSearch']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiMemosSemanticSearchKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.api)['memos:semanticSearch']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.api['memos:semanticSearch'].$get(args, clientOptions)),
+      restSwrOptions,
     ),
   }
 }

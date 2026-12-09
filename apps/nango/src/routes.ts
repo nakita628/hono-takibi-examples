@@ -25,6 +25,74 @@ const StdErrorSchema = z
   .openapi({ required: [] })
   .openapi('StdError')
 
+const ActionErrorSchema = z
+  .object({
+    error: z
+      .object({
+        code: z.string().openapi({ example: 'action_script_runtime_error' }),
+        message: z.string().exactOptional(),
+        payload: z
+          .any()
+          .exactOptional()
+          .openapi({ description: 'Details about the error, such as the data the action threw.' }),
+        additional_properties: z
+          .any()
+          .exactOptional()
+          .openapi({ description: 'Extra details about the error, when available.' }),
+      })
+      .openapi({ required: ['code'] }),
+  })
+  .openapi({ description: 'The action function failed.', required: ['error'] })
+  .openapi('ActionError')
+
+const ActionUpstreamResponseSchema = z
+  .object({
+    status: z.int().exactOptional(),
+    headers: z
+      .record(z.string(), z.string())
+      .exactOptional()
+      .openapi({ description: 'Only `content-type` and `x-rate*` headers are included.' }),
+    body: z.any().exactOptional(),
+  })
+  .openapi({ description: "The external API's response.", required: [] })
+  .openapi('ActionUpstreamResponse')
+
+const ActionHttpErrorSchema = z
+  .object({
+    error: z
+      .object({
+        code: z.literal('script_http_error'),
+        payload: z
+          .any()
+          .exactOptional()
+          .openapi({ description: "The external API's response body." }),
+        upstream: ActionUpstreamResponseSchema.exactOptional(),
+      })
+      .openapi({ required: ['code'] }),
+  })
+  .openapi({ description: 'An HTTP call made by the action function failed.', required: ['error'] })
+  .openapi('ActionHttpError')
+
+const ActionApiRateLimitErrorSchema = z
+  .object({
+    error: z
+      .object({
+        code: z.literal('script_api_rate_limit_error'),
+        message: z.string().exactOptional(),
+        payload: z.any().exactOptional(),
+        additional_properties: z
+          .object({ upstream_response: ActionUpstreamResponseSchema.exactOptional() })
+          .exactOptional()
+          .openapi({ required: [] }),
+      })
+      .openapi({ required: ['code'] }),
+  })
+  .openapi({
+    description: 'The action function made too many calls to the Nango API.',
+    required: ['error'],
+  })
+  .openapi('ActionApiRateLimitError')
+
 const RunnableFunctionTypeSchema = z
   .enum(['action', 'sync', 'tool', 'function'])
   .openapi({
@@ -113,6 +181,40 @@ const NangoOnEventFunctionSchema = z
   .openapi({ required: ['name', 'type', 'event'] })
   .openapi('NangoOnEventFunction')
 
+const RequiredScopesSchema = z
+  .xor([
+    z
+      .strictObject({ all: z.array(z.string()).min(1) })
+      .openapi({ description: 'Every listed scope is required.', required: ['all'] }),
+    z
+      .strictObject({ any: z.array(z.string()).min(1) })
+      .openapi({ description: 'At least one listed scope is required.', required: ['any'] }),
+    z
+      .strictObject({ none: z.literal(true) })
+      .openapi({ description: 'No scopes are required.', required: ['none'] }),
+  ])
+  .openapi('RequiredScopes')
+
+const FunctionMetaSchema = z
+  .object({
+    instructions: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Guidance on when and how to call the tool. Tools only.' }),
+    required_scopes: RequiredScopesSchema.exactOptional().openapi({
+      description:
+        "The provider scopes the function needs. Indicative; Nango doesn't enforce them. Absent when unknown.",
+    }),
+    tags: z
+      .record(z.string(), z.xor([z.string(), z.array(z.string())]))
+      .openapi({
+        description:
+          'Other tool tags, such as `read_only_hint`, `destructive_hint` and `idempotent_hint`. Empty for actions and syncs.',
+      }),
+  })
+  .openapi({ required: ['tags'] })
+  .openapi('FunctionMeta')
+
 const NangoToolFunctionSchema = z
   .object({
     name: z.string(),
@@ -135,29 +237,7 @@ const NangoToolFunctionSchema = z
         description:
           'Output JSON Schema with its referenced definitions, or null when absent or unresolved.',
       }),
-    meta: z
-      .object({
-        instructions: z.string().exactOptional(),
-        required_scopes: z
-          .xor([
-            z
-              .strictObject({ all: z.array(z.string()).min(1) })
-              .openapi({ description: 'Every listed scope is required.', required: ['all'] }),
-            z
-              .strictObject({ any: z.array(z.string()).min(1) })
-              .openapi({
-                description: 'At least one listed scope is required.',
-                required: ['any'],
-              }),
-            z
-              .strictObject({ none: z.literal(true) })
-              .openapi({ description: 'No scopes are required.', required: ['none'] }),
-          ])
-          .exactOptional()
-          .openapi({ description: 'Provider scopes the tool needs. Absent when unknown.' }),
-        tags: z.record(z.string(), z.xor([z.string(), z.array(z.string())])),
-      })
-      .openapi({ required: ['tags'] }),
+    meta: FunctionMetaSchema,
   })
   .openapi({
     description: 'An HTTP-triggered function with resolved input and output schemas.',
@@ -201,6 +281,153 @@ const ProviderTemplateToolFunctionSchema = z
     required: ['name', 'type', 'description', 'input_json_schema', 'output_json_schema'],
   })
   .openapi('ProviderTemplateToolFunction')
+
+const CatalogProviderSchema = z
+  .object({
+    name: z
+      .string()
+      .openapi({
+        description: 'The provider slug. Pass it as `provider` when you create an integration.',
+      }),
+    display_name: z.string(),
+    categories: z.array(z.string()),
+    auth_mode: z
+      .string()
+      .openapi({
+        description: 'How end users authenticate with this API, for example `OAUTH2` or `API_KEY`',
+      }),
+    logo_url: z.string(),
+    docs: z.string().openapi({ description: "The provider's page in the Nango docs" }),
+    docs_connect: z
+      .string()
+      .nullable()
+      .openapi({ description: 'The guide for end users connecting their account' }),
+    setup_guide_url: z
+      .string()
+      .nullable()
+      .openapi({ description: 'The guide for registering your own OAuth app with this API' }),
+    default_scopes: z.array(z.string()),
+    setup: z
+      .xor([
+        z
+          .object({
+            type: z.literal('nango-managed-app'),
+            scopes: z
+              .array(z.string())
+              .openapi({
+                description:
+                  "The scopes Nango's managed app requests. Compare them with a function's `meta.required_scopes`.",
+              }),
+          })
+          .openapi({
+            description:
+              'You can create the integration right away with Nango\'s managed OAuth app, by passing `credentials: { "type": "NANGO_MANAGED" }` to `POST /integrations`. Registering your own OAuth app is optional.\n',
+            required: ['type', 'scopes'],
+          }),
+        z
+          .object({ type: z.literal('none') })
+          .openapi({
+            description:
+              'Nothing to set up. End users authorize or enter their own credentials in Connect.',
+            required: ['type'],
+          }),
+        z
+          .object({ type: z.literal('required') })
+          .openapi({
+            description:
+              'Register your own OAuth app or fill in required integration settings first. See `setup_guide_url` and `docs`.',
+            required: ['type'],
+          }),
+      ])
+      .openapi({
+        description:
+          'What you need to do before you create the integration. `type` says which case applies.',
+      }),
+    function_counts: z
+      .object({
+        tool: z.int().openapi({ description: 'Prebuilt tools' }),
+        sync: z.int().openapi({ description: 'Prebuilt sync functions' }),
+      })
+      .openapi({ required: ['tool', 'sync'] }),
+  })
+  .openapi({
+    required: [
+      'name',
+      'display_name',
+      'categories',
+      'auth_mode',
+      'logo_url',
+      'docs',
+      'docs_connect',
+      'setup_guide_url',
+      'default_scopes',
+      'setup',
+      'function_counts',
+    ],
+  })
+  .openapi('CatalogProvider')
+
+const CatalogFunctionSchema = z
+  .object({
+    name: z.string(),
+    type: z
+      .enum(['sync', 'tool'])
+      .openapi({
+        description:
+          'The function type. Tools are available on an integration as soon as you create it. Syncs run only after you deploy them with `POST /functions/deployments` (`type: template`).\n',
+      }),
+    description: z.string().nullable(),
+    meta: FunctionMetaSchema,
+  })
+  .openapi({ required: ['name', 'type', 'description', 'meta'] })
+  .openapi('CatalogFunction')
+
+const CatalogFunctionDetailSchema = z
+  .xor([
+    CatalogFunctionSchema.and(
+      z
+        .object({
+          type: z.literal('tool'),
+          input_json_schema: z
+            .looseObject({})
+            .nullable()
+            .openapi({
+              description:
+                'Input JSON Schema with its referenced definitions, or null when absent.',
+            }),
+          output_json_schema: z
+            .looseObject({})
+            .nullable()
+            .openapi({
+              description:
+                'Output JSON Schema with its referenced definitions, or null when absent.',
+            }),
+        })
+        .openapi({ required: ['type', 'input_json_schema', 'output_json_schema'] }),
+    ),
+    CatalogFunctionSchema.and(
+      z
+        .object({
+          type: z.literal('sync'),
+          input: z.string().nullable().openapi({ description: 'The metadata model name' }),
+          returns: z.array(z.string()).openapi({ description: 'The record model names' }),
+          json_schema: z
+            .looseObject({})
+            .nullable()
+            .openapi({ description: 'JSON Schema for the models' }),
+          runs: z
+            .string()
+            .nullable()
+            .openapi({ description: 'Schedule expression, e.g. `every day`.' }),
+          auto_start: z.boolean(),
+        })
+        .openapi({ required: ['type', 'input', 'returns', 'json_schema', 'runs', 'auto_start'] }),
+    ),
+  ])
+  .openapi({
+    description: 'A catalog function with its schemas. The extra fields depend on `type`.',
+  })
+  .openapi('CatalogFunctionDetail')
 
 const ProviderTemplateFunctionSchema = z
   .xor([NangoSyncFunctionSchema, NangoActionFunctionSchema, ProviderTemplateToolFunctionSchema])
@@ -658,6 +885,11 @@ const IntegrationSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'Absolute path to the logo of this integration (svg)' }),
+    auth_mode: z
+      .string()
+      .openapi({
+        description: 'How end users authenticate with the provider, e.g. `OAUTH2` or `API_KEY`.',
+      }),
     created_at: z.iso.datetime({ offset: true }).openapi({ description: 'When it was created' }),
     updated_at: z.iso
       .datetime({ offset: true })
@@ -677,7 +909,9 @@ const IntegrationSchema = z
           'Credential fields the integration is missing, e.g. `oauth_client_id`. Empty when the integration is fully configured, when it uses Nango-provided credentials, or when the auth mode collects everything at connection time. Field names only, never values.\n',
       }),
   })
-  .openapi({ required: ['unique_key', 'display_name', 'provider', 'created_at', 'updated_at'] })
+  .openapi({
+    required: ['unique_key', 'display_name', 'provider', 'auth_mode', 'created_at', 'updated_at'],
+  })
   .openapi('Integration')
 
 const IntegrationCredentialsSchema = z
@@ -799,6 +1033,7 @@ const IntegrationFullSchema = (() => {
             'display_name',
             'provider',
             'logo',
+            'auth_mode',
             'created_at',
             'updated_at',
             'forward_webhooks',
@@ -964,6 +1199,13 @@ const ConnectSessionSchema = z
           'The URL to directly connect the user to the integration. This can be used as a magic link.',
       }),
     expires_at: z.iso.datetime({ offset: true }).openapi({ description: 'When the token expires' }),
+    browser_binding_token: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Value for the `nango_connect_session_binding` cookie. Returned only by `POST /connect/sessions` and `POST /connect/sessions/reconnect`, and absent when the instance has no signing key. Set it as an HttpOnly cookie on the Nango host so the session is bound to that browser. Only enforced on self-hosted instances that enable connect session browser binding.',
+      }),
   })
   .openapi({ required: ['token', 'expires_at'] })
   .openapi('ConnectSession')
@@ -1512,12 +1754,349 @@ const GatewayTimeoutResponse = {
   content: { 'application/json': { schema: StdErrorSchema } },
 }
 
+const ProxyErrorResponse = {
+  description:
+    "An error from Nango or from the external API.\nNango's errors use the `{ error: { code } }` format, for example `unknown_provider_config` (404), `connection_refresh_backoff` (424), `invalid_proxy_url` (400) or `plan_limit` (402). A 500 from Nango can have an empty body.\nErrors from the external API keep the external API's status and body.\n",
+  content: {
+    'application/json': {
+      schema: z.union([
+        StdErrorSchema,
+        z.any().openapi({ description: "The external API's response body" }),
+      ]),
+    },
+  },
+}
+
+const ActionBadRequestResponse = {
+  description:
+    'Invalid request, or the action function failed, for example with `invalid_action_input`',
+  content: { 'application/json': { schema: z.union([StdErrorSchema, ActionErrorSchema]) } },
+}
+
+const ActionAbortedResponse = {
+  description: 'The action was cancelled before it finished',
+  content: { 'application/json': { schema: ActionErrorSchema } },
+}
+
+const ActionUpstreamErrorResponse = {
+  description:
+    'The action function made an HTTP call that failed, or exceeded the Nango API rate limit',
+  content: {
+    'application/json': { schema: z.union([ActionHttpErrorSchema, ActionApiRateLimitErrorSchema]) },
+  },
+}
+
+const ActionServerErrorResponse = {
+  description: 'The action function failed, or a server error occurred',
+  content: { 'application/json': { schema: z.union([StdErrorSchema, ActionErrorSchema]) } },
+}
+
 const BearerAuthSecurityScheme = {
   type: 'http',
   scheme: 'bearer',
   description:
     'An Environment API key from your Nango environment, or an Account API key for account-level endpoints.',
 }
+
+export const getCatalogRoute = createRoute({
+  method: 'get',
+  path: '/catalog',
+  summary: 'Search the catalog providers',
+  description:
+    'Returns the APIs Nango supports, with what an agent needs to pick one and set it up. Requires an environment API key.',
+  request: {
+    query: z.object({
+      search: z
+        .string()
+        .min(1)
+        .max(255)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'search',
+            in: 'query',
+            required: false,
+            schema: { type: 'string', minLength: 1, maxLength: 255 },
+            description:
+              'Matches the provider slug and display name, ignoring case, accents, spaces, and punctuation. A search with no letters (A-Z) or digits returns 400. Results are ranked exact slug, exact display name, slug prefix, display name prefix, then substring. Without a search, providers are sorted by slug.',
+          },
+        }),
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(0),
+        )
+        .default(0)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', minimum: 0, default: 0 },
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(20)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'limit',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully returned the matching providers',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              data: z.array(CatalogProviderSchema),
+              pagination: z
+                .object({ total: z.int(), page: z.int(), limit: z.int() })
+                .openapi({ required: ['total', 'page', 'limit'] }),
+            })
+            .openapi({ required: ['data', 'pagination'] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+  },
+})
+
+export const getCatalogProviderRoute = createRoute({
+  method: 'get',
+  path: '/catalog/{provider}',
+  summary: 'Get a catalog provider',
+  description:
+    'Returns one provider from the catalog by its slug. Requires an environment API key.',
+  request: {
+    params: z.object({
+      provider: z
+        .string()
+        .openapi({
+          param: {
+            name: 'provider',
+            in: 'path',
+            required: true,
+            schema: { type: 'string' },
+            description: 'The provider slug, for example `google-calendar`',
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully returned the provider',
+      content: {
+        'application/json': {
+          schema: z.object({ data: CatalogProviderSchema }).openapi({ required: ['data'] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+  },
+})
+
+export const getCatalogProviderFunctionsRoute = createRoute({
+  method: 'get',
+  path: '/catalog/{provider}/functions',
+  summary: "List a catalog provider's functions",
+  description:
+    'Returns the prebuilt functions Nango offers for a provider. Requires an environment API key.',
+  request: {
+    params: z.object({
+      provider: z
+        .string()
+        .openapi({
+          param: {
+            name: 'provider',
+            in: 'path',
+            required: true,
+            schema: { type: 'string' },
+            description: 'The provider slug, for example `google-calendar`',
+          },
+        }),
+    }),
+    query: z.object({
+      type: z
+        .enum(['sync', 'tool'])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'type',
+            in: 'query',
+            required: false,
+            schema: { type: 'string', enum: ['sync', 'tool'] },
+            description: 'Filter by function type.',
+          },
+        }),
+      search: z
+        .string()
+        .min(1)
+        .max(255)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'search',
+            in: 'query',
+            required: false,
+            schema: { type: 'string', minLength: 1, maxLength: 255 },
+            description:
+              'Matches the function name and description, ignoring case, accents, spaces, and punctuation. A search with no letters (A-Z) or digits returns 400.',
+          },
+        }),
+      page: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(0),
+        )
+        .default(0)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'page',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', minimum: 0, default: 0 },
+          },
+        }),
+      limit: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int().min(1).max(100),
+        )
+        .default(20)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'limit',
+            in: 'query',
+            required: false,
+            schema: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: "Successfully returned the provider's functions, sorted by name",
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              data: z.array(CatalogFunctionSchema),
+              pagination: z
+                .object({ total: z.int(), page: z.int(), limit: z.int() })
+                .openapi({ required: ['total', 'page', 'limit'] }),
+            })
+            .openapi({ required: ['data', 'pagination'] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+  },
+})
+
+export const getCatalogProviderFunctionsNameRoute = createRoute({
+  method: 'get',
+  path: '/catalog/{provider}/functions/{name}',
+  summary: 'Get a catalog function',
+  description:
+    'Returns one prebuilt function with its input and output schemas. Requires an environment API key.',
+  request: {
+    params: z.object({
+      provider: z
+        .string()
+        .openapi({
+          param: {
+            name: 'provider',
+            in: 'path',
+            required: true,
+            schema: { type: 'string' },
+            description: 'The provider slug, for example `google-calendar`',
+          },
+        }),
+      name: z
+        .string()
+        .openapi({
+          param: {
+            name: 'name',
+            in: 'path',
+            required: true,
+            schema: { type: 'string' },
+            description: 'The function name',
+          },
+        }),
+    }),
+    query: z.object({
+      type: z
+        .enum(['sync', 'tool'])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'type',
+            in: 'query',
+            required: false,
+            schema: { type: 'string', enum: ['sync', 'tool'] },
+            description:
+              'Filter by function type. When omitted and a tool and a sync share the name, the tool is returned.',
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'Successfully returned the function',
+      content: {
+        'application/json': {
+          schema: z.object({ data: CatalogFunctionDetailSchema }).openapi({ required: ['data'] }),
+        },
+      },
+    },
+    400: BadRequestResponse,
+    401: UnauthorizedResponse,
+    403: ForbiddenResponse,
+    404: NotFoundResponse,
+  },
+})
 
 export const getProvidersRoute = createRoute({
   method: 'get',
@@ -5116,45 +5695,24 @@ export const getActionActionIdRoute = createRoute({
         },
       },
     },
+    400: ActionBadRequestResponse,
     404: {
-      description: 'No results. The action has not completed yet',
+      description: 'The action was not found, or has not completed yet',
       content: {
         'application/json': {
-          schema: z
-            .object({
-              error: z
-                .object({
-                  message: z
-                    .string()
-                    .exactOptional()
-                    .openapi({ example: 'Action not completed yet' }),
-                })
-                .exactOptional()
-                .openapi({ required: [] }),
-            })
-            .openapi({ required: [] }),
+          schema: StdErrorSchema,
+          example: {
+            error: {
+              code: 'not_found',
+              message: "No action '35f461d4-e681-4957-ab14-c0ae1609431d' found",
+            },
+          },
         },
       },
     },
-    500: {
-      description: 'The action has completed with an error',
-      content: {
-        'application/json': {
-          schema: z
-            .object({
-              error: z
-                .object({
-                  message: z.string().exactOptional(),
-                  code: z.string().exactOptional(),
-                  payload: z.looseObject({}).exactOptional(),
-                })
-                .exactOptional()
-                .openapi({ required: [] }),
-            })
-            .openapi({ required: [] }),
-        },
-      },
-    },
+    410: ActionAbortedResponse,
+    424: ActionUpstreamErrorResponse,
+    500: ActionServerErrorResponse,
   },
   deprecated: true,
 })
@@ -5437,75 +5995,11 @@ export const postActionTriggerRoute = createRoute({
         },
       },
     },
-    400: {
-      description: 'Invalid request',
-      content: {
-        'application/json': {
-          schema: z.object({ message: z.string().exactOptional() }).openapi({ required: [] }),
-        },
-      },
-    },
-    424: {
-      description: 'Action http error',
-      content: {
-        'application/json': {
-          schema: z
-            .object({
-              error: z
-                .object({
-                  message: z.string(),
-                  code: z.string(),
-                  payload: z.looseObject({}),
-                  upstream: z
-                    .object({
-                      status: z.int().exactOptional(),
-                      headers: z
-                        .looseObject({ 'content-type': z.string().exactOptional() })
-                        .superRefine((o, ctx) => {
-                          const regex = new RegExp('^x-rate')
-                          const Schema = z.string()
-                          for (const [k, val] of Object.entries(o)) {
-                            if (!regex.test(k)) {
-                              continue
-                            }
-                            const result = Schema.safeParse(val)
-                            if (!result.success) {
-                              for (const issue of result.error.issues) {
-                                ctx.addIssue({ ...issue, path: [k, ...issue.path] })
-                              }
-                            }
-                          }
-                        })
-                        .exactOptional()
-                        .openapi({
-                          ...{ patternProperties: { '^x-rate': { type: 'string' } } },
-                          required: [],
-                        }),
-                      body: z.looseObject({}).exactOptional(),
-                    })
-                    .exactOptional()
-                    .openapi({ required: [] }),
-                })
-                .openapi({ required: ['message', 'code', 'payload'] }),
-            })
-            .openapi({ required: ['error'] }),
-        },
-      },
-    },
-    500: {
-      description: 'Action error',
-      content: {
-        'application/json': {
-          schema: z
-            .object({
-              error: z
-                .object({ message: z.string(), code: z.string(), payload: z.looseObject({}) })
-                .openapi({ required: ['message', 'code', 'payload'] }),
-            })
-            .openapi({ required: ['error'] }),
-        },
-      },
-    },
+    400: ActionBadRequestResponse,
+    404: NotFoundResponse,
+    410: ActionAbortedResponse,
+    424: ActionUpstreamErrorResponse,
+    500: ActionServerErrorResponse,
   },
   deprecated: true,
 })
@@ -6736,7 +7230,14 @@ export const getProxyAnyPathRoute = createRoute({
         }),
     }),
   },
-  responses: { 200: { description: 'The response exactly as returned by the external API' } },
+  responses: {
+    200: { description: 'The response exactly as returned by the external API' },
+    400: ProxyErrorResponse,
+    402: ProxyErrorResponse,
+    404: ProxyErrorResponse,
+    424: ProxyErrorResponse,
+    500: ProxyErrorResponse,
+  },
 })
 
 export const putProxyAnyPathRoute = createRoute({
@@ -6837,7 +7338,14 @@ export const putProxyAnyPathRoute = createRoute({
       },
     },
   },
-  responses: { 200: { description: 'The response exactly as returned by the external API' } },
+  responses: {
+    200: { description: 'The response exactly as returned by the external API' },
+    400: ProxyErrorResponse,
+    402: ProxyErrorResponse,
+    404: ProxyErrorResponse,
+    424: ProxyErrorResponse,
+    500: ProxyErrorResponse,
+  },
 })
 
 export const postProxyAnyPathRoute = createRoute({
@@ -6938,7 +7446,14 @@ export const postProxyAnyPathRoute = createRoute({
       },
     },
   },
-  responses: { 200: { description: 'The response exactly as returned by the external API' } },
+  responses: {
+    200: { description: 'The response exactly as returned by the external API' },
+    400: ProxyErrorResponse,
+    402: ProxyErrorResponse,
+    404: ProxyErrorResponse,
+    424: ProxyErrorResponse,
+    500: ProxyErrorResponse,
+  },
 })
 
 export const deleteProxyAnyPathRoute = createRoute({
@@ -7042,7 +7557,14 @@ export const deleteProxyAnyPathRoute = createRoute({
         }),
     }),
   },
-  responses: { 200: { description: 'The response exactly as returned by the external API' } },
+  responses: {
+    200: { description: 'The response exactly as returned by the external API' },
+    400: ProxyErrorResponse,
+    402: ProxyErrorResponse,
+    404: ProxyErrorResponse,
+    424: ProxyErrorResponse,
+    500: ProxyErrorResponse,
+  },
 })
 
 export const patchProxyAnyPathRoute = createRoute({
@@ -7143,7 +7665,14 @@ export const patchProxyAnyPathRoute = createRoute({
       },
     },
   },
-  responses: { 200: { description: 'The response exactly as returned by the external API' } },
+  responses: {
+    200: { description: 'The response exactly as returned by the external API' },
+    400: ProxyErrorResponse,
+    402: ProxyErrorResponse,
+    404: ProxyErrorResponse,
+    424: ProxyErrorResponse,
+    500: ProxyErrorResponse,
+  },
 })
 
 export const postConnectSessionsRoute = createRoute({

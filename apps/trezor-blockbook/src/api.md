@@ -862,6 +862,9 @@ unconfirmedBalance, unconfirmedSending, and unconfirmedReceiving are
 omitted, and unconfirmedTxs reports the raw mempool index size for the
 address.
 
+For Bitcoin-type coins, immatureBalance is the part of balance held in
+coinbase outputs that cannot be spent yet; it is omitted when zero.
+
 Load estimate: Variable; basic is low, token/tokenBalances and
 txids/txslight are medium, and txs can be high as it grows with
 pageSize, transactions, token rows, filters, and protocol enrichment.
@@ -961,6 +964,9 @@ Supported descriptors are pkh(xpub), sh(wpkh(xpub)), wpkh(xpub), and
 tr(xpub). Descriptors can include origin paths and change selectors
 such as <0;1> or {0,1}; when change is omitted, Blockbook defaults to
 <0;1>.
+
+immatureBalance reports the part of balance held in coinbase outputs
+that cannot be spent yet; it is omitted when zero.
 
 Note: usedTokens always reports the total number of used addresses for
 the XPUB, regardless of the tokens query filter.
@@ -3224,6 +3230,7 @@ Token standard name. Empty string means no token standard is known.
   "unconfirmedTxs": 0,
   "unconfirmedSending": "100000000",
   "unconfirmedReceiving": "100000000",
+  "immatureBalance": "100000000",
   "txs": 0,
   "addrTxCount": 0,
   "nonTokenTxs": 0,
@@ -3519,6 +3526,7 @@ Token standard name. Empty string means no token standard is known.
 |unconfirmedTxs|integer|true|none|none|
 |unconfirmedSending|[AmountString](#schemaamountstring)|false|none|Integer amount in the lowest chain denomination, encoded as a string.|
 |unconfirmedReceiving|[AmountString](#schemaamountstring)|false|none|Integer amount in the lowest chain denomination, encoded as a string.|
+|immatureBalance|[AmountString](#schemaamountstring)|false|none|Integer amount in the lowest chain denomination, encoded as a string.|
 |txs|integer|true|none|none|
 |addrTxCount|integer|false|none|none|
 |nonTokenTxs|integer|false|none|none|

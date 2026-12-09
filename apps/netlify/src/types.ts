@@ -1,150 +1,109 @@
-type FunctionSchedule = { name?: string | undefined; cron?: string | undefined }
+type FunctionSchedule = { name?: string; cron?: string }
 type Deploy = {
-  id?: string | undefined
-  site_id?: string | undefined
-  user_id?: string | undefined
-  build_id?: string | undefined
-  state?: string | undefined
-  name?: string | undefined
-  url?: string | undefined
-  ssl_url?: string | undefined
-  admin_url?: string | undefined
-  deploy_url?: string | undefined
-  deploy_ssl_url?: string | undefined
-  screenshot_url?: string | undefined
-  review_id?: number | undefined
-  draft?: boolean | undefined
-  required?: string[] | undefined
-  required_functions?: string[] | undefined
-  required_edge_functions?: string[] | undefined
-  required_server?: string[] | undefined
-  error_message?: string | undefined
-  branch?: string | undefined
-  commit_ref?: string | undefined
-  commit_url?: string | undefined
-  skipped?: boolean | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  published_at?: string | undefined
-  title?: string | undefined
-  context?: string | undefined
-  locked?: boolean | undefined
-  review_url?: string | undefined
-  framework?: string | undefined
-  skew_protection_token?: string | undefined
-  function_schedules?: FunctionSchedule[] | undefined
-  functions_region?: string | undefined
-  functions_region_overrides?:
-    | { name?: string | undefined; region?: string | undefined }[]
-    | undefined
+  id?: string
+  site_id?: string
+  user_id?: string
+  build_id?: string
+  state?: string
+  name?: string
+  url?: string
+  ssl_url?: string
+  admin_url?: string
+  deploy_url?: string
+  deploy_ssl_url?: string
+  screenshot_url?: string
+  review_id?: number
+  draft?: boolean
+  required?: string[]
+  required_functions?: string[]
+  required_edge_functions?: string[]
+  required_server?: string[]
+  error_message?: string
+  branch?: string
+  commit_ref?: string
+  commit_url?: string
+  skipped?: boolean
+  created_at?: string
+  updated_at?: string
+  published_at?: string
+  title?: string
+  context?: string
+  locked?: boolean
+  review_url?: string
+  framework?: string
+  skew_protection_token?: string
+  function_schedules?: FunctionSchedule[]
+  functions_region?: string
+  functions_region_overrides?: { name?: string; region?: string }[]
 }
 type RepoInfo = {
-  id?: number | undefined
-  provider?: string | undefined
-  deploy_key_id?: string | undefined
-  repo_path?: string | undefined
-  repo_branch?: string | undefined
-  dir?: string | undefined
-  functions_dir?: string | undefined
-  cmd?: string | undefined
-  allowed_branches?: string[] | undefined
-  public_repo?: boolean | undefined
-  private_logs?: boolean | undefined
-  repo_url?: string | undefined
-  env?: { [x: string]: string } | undefined
-  installation_id?: number | undefined
-  stop_builds?: boolean | undefined
+  id?: number
+  provider?: string
+  deploy_key_id?: string
+  repo_path?: string
+  repo_branch?: string
+  dir?: string
+  functions_dir?: string
+  cmd?: string
+  allowed_branches?: string[]
+  public_repo?: boolean
+  private_logs?: boolean
+  repo_url?: string
+  env?: { [key: string]: string }
+  installation_id?: number
+  stop_builds?: boolean
 }
 type Site = {
-  id?: string | undefined
-  state?: string | undefined
-  plan?: string | undefined
-  name?: string | undefined
-  custom_domain?: string | undefined
-  domain_aliases?: string[] | undefined
-  branch_deploy_custom_domain?: string | undefined
-  deploy_preview_custom_domain?: string | undefined
-  password?: string | undefined
-  notification_email?: string | undefined
-  url?: string | undefined
-  ssl_url?: string | undefined
-  admin_url?: string | undefined
-  screenshot_url?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  user_id?: string | undefined
-  session_id?: string | undefined
-  ssl?: boolean | undefined
-  force_ssl?: boolean | undefined
-  managed_dns?: boolean | undefined
-  deploy_url?: string | undefined
-  published_deploy?: Deploy | undefined
-  account_id?: string | undefined
-  account_name?: string | undefined
-  account_slug?: string | undefined
-  git_provider?: string | undefined
-  deploy_hook?: string | undefined
-  capabilities?: { [x: string]: { [x: string]: unknown } } | undefined
-  processing_settings?: { html?: { pretty_urls?: boolean | undefined } | undefined } | undefined
-  build_settings?: RepoInfo | undefined
-  id_domain?: string | undefined
-  default_hooks_data?: { access_token?: string | undefined } | undefined
-  build_image?: string | undefined
-  prerender?: string | undefined
-  functions_region?: string | undefined
-  prevent_non_git_prod_deploys?: boolean | undefined
+  id?: string
+  state?: string
+  plan?: string
+  name?: string
+  custom_domain?: string
+  domain_aliases?: string[]
+  branch_deploy_custom_domain?: string
+  deploy_preview_custom_domain?: string
+  password?: string
+  notification_email?: string
+  url?: string
+  ssl_url?: string
+  admin_url?: string
+  screenshot_url?: string
+  created_at?: string
+  updated_at?: string
+  user_id?: string
+  session_id?: string
+  ssl?: boolean
+  force_ssl?: boolean
+  managed_dns?: boolean
+  deploy_url?: string
+  published_deploy?: Deploy
+  account_id?: string
+  account_name?: string
+  account_slug?: string
+  git_provider?: string
+  deploy_hook?: string
+  capabilities?: { [key: string]: { [key: string]: unknown } }
+  processing_settings?: { html?: { pretty_urls?: boolean } }
+  build_settings?: RepoInfo
+  id_domain?: string
+  default_hooks_data?: { access_token?: string }
+  build_image?: string
+  prerender?: string
+  functions_region?: string
+  prevent_non_git_prod_deploys?: boolean
 }
-type Error = { code?: bigint | undefined; message: string }
-type SiteSetup = {
-  id?: string | undefined
-  state?: string | undefined
-  plan?: string | undefined
-  name?: string | undefined
-  custom_domain?: string | undefined
-  domain_aliases?: string[] | undefined
-  branch_deploy_custom_domain?: string | undefined
-  deploy_preview_custom_domain?: string | undefined
-  password?: string | undefined
-  notification_email?: string | undefined
-  url?: string | undefined
-  ssl_url?: string | undefined
-  admin_url?: string | undefined
-  screenshot_url?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  user_id?: string | undefined
-  session_id?: string | undefined
-  ssl?: boolean | undefined
-  force_ssl?: boolean | undefined
-  managed_dns?: boolean | undefined
-  deploy_url?: string | undefined
-  published_deploy?: Deploy | undefined
-  account_id?: string | undefined
-  account_name?: string | undefined
-  account_slug?: string | undefined
-  git_provider?: string | undefined
-  deploy_hook?: string | undefined
-  capabilities?: { [x: string]: { [x: string]: unknown } } | undefined
-  processing_settings?: { html?: { pretty_urls?: boolean | undefined } | undefined } | undefined
-  build_settings?: RepoInfo | undefined
-  id_domain?: string | undefined
-  default_hooks_data?: { access_token?: string | undefined } | undefined
-  build_image?: string | undefined
-  prerender?: string | undefined
-  functions_region?: string | undefined
-  prevent_non_git_prod_deploys?: boolean | undefined
-  repo?: RepoInfo | undefined
-}
+type Error = { code?: bigint; message: string }
+type SiteSetup = Site & { repo?: RepoInfo }
 type SniCertificate = {
-  state?: string | undefined
-  domains?: string[] | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  expires_at?: string | undefined
+  state?: string
+  domains?: string[]
+  created_at?: string
+  updated_at?: string
+  expires_at?: string
 }
 type EnvVarValue = {
-  id?: string | undefined
-  value?: string | undefined
+  id?: string
+  value?: string
   context?:
     | 'all'
     | 'dev'
@@ -153,146 +112,122 @@ type EnvVarValue = {
     | 'deploy-preview'
     | 'production'
     | 'branch'
-    | undefined
-  context_parameter?: string | undefined
+  context_parameter?: string
 }
-type EnvVarUser = {
-  id?: string | undefined
-  full_name?: string | undefined
-  email?: string | undefined
-  avatar_url?: string | undefined
-}
+type EnvVarUser = { id?: string; full_name?: string; email?: string; avatar_url?: string }
 type EnvVar = {
-  key?: string | undefined
-  scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[] | undefined
-  values?: EnvVarValue[] | undefined
-  is_secret?: boolean | undefined
-  updated_at?: string | undefined
-  updated_by?: EnvVarUser | undefined
+  key?: string
+  scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[]
+  values?: EnvVarValue[]
+  is_secret?: boolean
+  updated_at?: string
+  updated_by?: EnvVarUser
 }
 type SiteFunction = {
-  branch?: string | undefined
-  created_at?: string | undefined
-  functions?: { [x: string]: unknown }[] | undefined
-  id?: string | undefined
-  log_type?: string | undefined
-  provider?: string | undefined
+  branch?: string
+  created_at?: string
+  functions?: { [key: string]: unknown }[]
+  id?: string
+  log_type?: string
+  provider?: string
 }
 type Form = {
-  id?: string | undefined
-  site_id?: string | undefined
-  name?: string | undefined
-  paths?: string[] | undefined
-  submission_count?: number | undefined
-  fields?: { [x: string]: unknown }[] | undefined
-  created_at?: string | undefined
+  id?: string
+  site_id?: string
+  name?: string
+  paths?: string[]
+  submission_count?: number
+  fields?: { [key: string]: unknown }[]
+  created_at?: string
 }
 type Submission = {
-  id?: string | undefined
-  number?: number | undefined
-  email?: string | undefined
-  name?: string | undefined
-  first_name?: string | undefined
-  last_name?: string | undefined
-  company?: string | undefined
-  summary?: string | undefined
-  body?: string | undefined
-  data?: { [x: string]: unknown } | undefined
-  created_at?: string | undefined
-  site_url?: string | undefined
+  id?: string
+  number?: number
+  email?: string
+  name?: string
+  first_name?: string
+  last_name?: string
+  company?: string
+  summary?: string
+  body?: string
+  data?: { [key: string]: unknown }
+  created_at?: string
+  site_url?: string
 }
-type File2 = {
-  id?: string | undefined
-  path?: string | undefined
-  sha?: string | undefined
-  mime_type?: string | undefined
-  size?: bigint | undefined
-}
+type File2 = { id?: string; path?: string; sha?: string; mime_type?: string; size?: bigint }
 type Asset = {
-  id?: string | undefined
-  site_id?: string | undefined
-  creator_id?: string | undefined
-  name?: string | undefined
-  state?: string | undefined
-  content_type?: string | undefined
-  url?: string | undefined
-  key?: string | undefined
-  visibility?: string | undefined
-  size?: bigint | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  id?: string
+  site_id?: string
+  creator_id?: string
+  name?: string
+  state?: string
+  content_type?: string
+  url?: string
+  key?: string
+  visibility?: string
+  size?: bigint
+  created_at?: string
+  updated_at?: string
 }
-type AssetForm = { url?: string | undefined; fields?: { [x: string]: string } | undefined }
-type AssetSignature = { form?: AssetForm | undefined; asset?: Asset | undefined }
-type AssetPublicSignature = { url?: string | undefined }
-type Purge = {
-  site_id?: string | undefined
-  site_slug?: string | undefined
-  cache_tags?: string[] | undefined
-}
+type AssetForm = { url?: string; fields?: { [key: string]: string } }
+type AssetSignature = { form?: AssetForm; asset?: Asset }
+type AssetPublicSignature = { url?: string }
+type Purge = { site_id?: string; site_slug?: string; cache_tags?: string[] }
 type Snippet = {
-  id?: number | undefined
-  site_id?: string | undefined
-  title?: string | undefined
-  general?: string | undefined
-  general_position?: string | undefined
-  goal?: string | undefined
-  goal_position?: string | undefined
+  id?: number
+  site_id?: string
+  title?: string
+  general?: string
+  general_position?: string
+  goal?: string
+  goal_position?: string
 }
-type Metadata = { [x: string]: unknown }
+type Metadata = { [key: string]: unknown }
 type BuildHook = {
-  id?: string | undefined
-  title?: string | undefined
-  branch?: string | undefined
-  url?: string | undefined
-  site_id?: string | undefined
-  created_at?: string | undefined
+  id?: string
+  title?: string
+  branch?: string
+  url?: string
+  site_id?: string
+  created_at?: string
 }
-type BuildHookSetup = { title?: string | undefined; branch?: string | undefined }
+type BuildHookSetup = { title?: string; branch?: string }
 type FunctionRoute = {
-  pattern?: string | undefined
-  literal?: string | undefined
-  expression?: string | undefined
-  methods?: ('GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS')[] | undefined
-  prefer_static?: boolean | undefined
+  pattern?: string
+  literal?: string
+  expression?: string
+  methods?: ('GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS')[]
+  prefer_static?: boolean
 }
-type ExcludedFunctionRoute = {
-  pattern?: string | undefined
-  literal?: string | undefined
-  expression?: string | undefined
-}
+type ExcludedFunctionRoute = { pattern?: string; literal?: string; expression?: string }
 type TrafficRulesRateLimitConfig = {
-  algorithm?: 'sliding_window' | undefined
-  window_size?: number | undefined
-  window_limit?: number | undefined
+  algorithm?: 'sliding_window'
+  window_size?: number
+  window_limit?: number
 }
-type TrafficRulesAggregateConfig = { keys?: { type?: 'ip' | 'domain' | undefined }[] | undefined }
+type TrafficRulesAggregateConfig = { keys?: { type?: 'ip' | 'domain' }[] }
 type TrafficRulesConfig = {
-  action?:
-    | {
-        type?: string | undefined
-        config?:
-          | {
-              to?: string | undefined
-              rate_limit_config?: TrafficRulesRateLimitConfig | undefined
-              aggregate?: TrafficRulesAggregateConfig | undefined
-            }
-          | undefined
-      }
-    | undefined
+  action?: {
+    type?: string
+    config?: {
+      to?: string
+      rate_limit_config?: TrafficRulesRateLimitConfig
+      aggregate?: TrafficRulesAggregateConfig
+    }
+  }
 }
 type FunctionConfig = {
-  display_name?: string | undefined
-  generator?: string | undefined
-  build_data?: { [x: string]: unknown } | undefined
-  memory?: number | undefined
-  routes?: FunctionRoute[] | undefined
-  excluded_routes?: ExcludedFunctionRoute[] | undefined
-  priority?: number | undefined
-  region?: string | undefined
-  traffic_rules?: TrafficRulesConfig | undefined
-  vcpu?: number | undefined
-  event_subscriptions?: string[] | undefined
+  display_name?: string
+  generator?: string
+  build_data?: { [key: string]: unknown }
+  memory?: number
+  routes?: FunctionRoute[]
+  excluded_routes?: ExcludedFunctionRoute[]
+  priority?: number
+  region?: string
+  traffic_rules?: TrafficRulesConfig
+  vcpu?: number
+  event_subscriptions?: string[]
 }
 type DeployEnvironmentVariable = {
   key: string
@@ -301,539 +236,462 @@ type DeployEnvironmentVariable = {
   scopes: ('builds' | 'functions' | 'runtime' | 'post-processing')[]
 }
 type DeployFiles = {
-  files?: { [x: string]: unknown } | undefined
-  zip?: File | undefined
-  draft?: boolean | undefined
-  async?: boolean | undefined
-  functions?: { [x: string]: unknown } | undefined
-  edge_functions?: { [x: string]: unknown } | undefined
-  server?:
-    | {
-        sha: string
-        region?: string | undefined
-        instance_size?: 'small' | 'medium' | 'large' | undefined
-        routes?: FunctionRoute[] | undefined
-        excluded_routes?: ExcludedFunctionRoute[] | undefined
-        runtime_version?: string | undefined
-        scale?: { min?: (bigint | null) | undefined; max?: (bigint | null) | undefined } | undefined
-      }
-    | undefined
-  function_schedules?: FunctionSchedule[] | undefined
-  functions_config?: { [x: string]: FunctionConfig } | undefined
-  branch?: string | undefined
-  framework?: string | undefined
-  framework_version?: string | undefined
-  environment?: DeployEnvironmentVariable[] | undefined
+  files?: { [key: string]: unknown }
+  zip?: File
+  draft?: boolean
+  async?: boolean
+  functions?: { [key: string]: unknown }
+  edge_functions?: { [key: string]: unknown }
+  server?: {
+    sha: string
+    region?: string
+    instance_size?: 'small' | 'medium' | 'large'
+    routes?: FunctionRoute[]
+    excluded_routes?: ExcludedFunctionRoute[]
+    runtime_version?: string
+    scale?: { min?: bigint | null; max?: bigint | null }
+    sticky_sessions?: boolean
+  }
+  function_schedules?: FunctionSchedule[]
+  functions_config?: { [key: string]: FunctionConfig }
+  branch?: string
+  framework?: string
+  framework_version?: string
+  environment?: DeployEnvironmentVariable[]
 }
 type Build = {
-  id?: string | undefined
-  deploy_id?: string | undefined
-  sha?: string | undefined
-  done?: boolean | undefined
-  error?: string | undefined
-  created_at?: string | undefined
+  id?: string
+  deploy_id?: string
+  sha?: string
+  done?: boolean
+  error?: string
+  created_at?: string
 }
 type DeployedBranch = {
-  id?: string | undefined
-  deploy_id?: string | undefined
-  name?: string | undefined
-  slug?: string | undefined
-  url?: string | undefined
-  ssl_url?: string | undefined
+  id?: string
+  deploy_id?: string
+  name?: string
+  slug?: string
+  url?: string
+  ssl_url?: string
 }
 type BuildStatus = {
-  active?: number | undefined
-  pending_concurrency?: number | undefined
-  enqueued?: number | undefined
-  build_count?: number | undefined
-  minutes?:
-    | {
-        current?: number | undefined
-        current_average_sec?: number | undefined
-        previous?: number | undefined
-        period_start_date?: string | undefined
-        period_end_date?: string | undefined
-        last_updated_at?: string | undefined
-        included_minutes?: string | undefined
-        included_minutes_with_packs?: string | undefined
-      }
-    | undefined
+  active?: number
+  pending_concurrency?: number
+  enqueued?: number
+  build_count?: number
+  minutes?: {
+    current?: number
+    current_average_sec?: number
+    previous?: number
+    period_start_date?: string
+    period_end_date?: string
+    last_updated_at?: string
+    included_minutes?: string
+    included_minutes_with_packs?: string
+  }
 }
 type DnsRecord = {
-  id?: string | undefined
-  hostname?: string | undefined
-  type?: string | undefined
-  value?: string | undefined
-  ttl?: bigint | undefined
-  priority?: bigint | undefined
-  dns_zone_id?: string | undefined
-  site_id?: string | undefined
-  flag?: number | undefined
-  tag?: string | undefined
-  managed?: boolean | undefined
+  id?: string
+  hostname?: string
+  type?: string
+  value?: string
+  ttl?: bigint
+  priority?: bigint
+  dns_zone_id?: string
+  site_id?: string
+  flag?: number
+  tag?: string
+  managed?: boolean
 }
 type DnsZone = {
-  id?: string | undefined
-  name?: string | undefined
-  errors?: string[] | undefined
-  supported_record_types?: string[] | undefined
-  user_id?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  records?: DnsRecord[] | undefined
-  dns_servers?: string[] | undefined
-  account_id?: string | undefined
-  site_id?: string | undefined
-  account_slug?: string | undefined
-  account_name?: string | undefined
-  domain?: string | undefined
-  ipv6_enabled?: boolean | undefined
-  dedicated?: boolean | undefined
+  id?: string
+  name?: string
+  errors?: string[]
+  supported_record_types?: string[]
+  user_id?: string
+  created_at?: string
+  updated_at?: string
+  records?: DnsRecord[]
+  dns_servers?: string[]
+  account_id?: string
+  site_id?: string
+  account_slug?: string
+  account_name?: string
+  domain?: string
+  ipv6_enabled?: boolean
+  dedicated?: boolean
 }
-type Function = {
-  id?: string | undefined
-  name?: string | undefined
-  sha?: string | undefined
-  region?: string | undefined
-}
+type Function = { id?: string; name?: string; sha?: string; region?: string }
 type Hook = {
-  id?: string | undefined
-  site_id?: string | undefined
-  type?: string | undefined
-  event?: string | undefined
-  data?: { [x: string]: unknown } | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  disabled?: boolean | undefined
+  id?: string
+  site_id?: string
+  type?: string
+  event?: string
+  data?: { [key: string]: unknown }
+  created_at?: string
+  updated_at?: string
+  disabled?: boolean
 }
-type HookType = {
-  name?: string | undefined
-  events?: string[] | undefined
-  fields?: { [x: string]: unknown }[] | undefined
-}
-type Ticket = {
-  id?: string | undefined
-  client_id?: string | undefined
-  authorized?: boolean | undefined
-  created_at?: string | undefined
-}
+type HookType = { name?: string; events?: string[]; fields?: { [key: string]: unknown }[] }
+type Ticket = { id?: string; client_id?: string; authorized?: boolean; created_at?: string }
 type AccessToken = {
-  id?: string | undefined
-  access_token?: string | undefined
-  user_id?: string | undefined
-  user_email?: string | undefined
-  created_at?: string | undefined
+  id?: string
+  access_token?: string
+  user_id?: string
+  user_email?: string
+  created_at?: string
 }
-type DeployKey = {
-  id?: string | undefined
-  public_key?: string | undefined
-  created_at?: string | undefined
-}
-type Member = {
-  id?: string | undefined
-  full_name?: string | undefined
-  email?: string | undefined
-  avatar?: string | undefined
-  role?: string | undefined
-}
+type DeployKey = { id?: string; public_key?: string; created_at?: string }
+type Member = { id?: string; full_name?: string; email?: string; avatar?: string; role?: string }
 type AccountAddMemberSetup = {
-  role?: 'Owner' | 'Developer' | 'Billing Admin' | 'Reviewer' | undefined
-  email?: string | undefined
+  role?: 'Owner' | 'Developer' | 'Billing Admin' | 'Reviewer'
+  email?: string
 }
 type AccountUpdateMemberSetup = {
-  role?: 'Owner' | 'Developer' | 'Billing Admin' | 'Reviewer' | undefined
-  site_access?: 'all' | 'none' | 'selected' | undefined
-  site_ids?: string[] | undefined
+  role?: 'Owner' | 'Developer' | 'Billing Admin' | 'Reviewer'
+  site_access?: 'all' | 'none' | 'selected'
+  site_ids?: string[]
 }
 type PaymentMethod = {
-  id?: string | undefined
-  method_name?: string | undefined
-  type?: string | undefined
-  state?: string | undefined
-  data?:
-    | { card_type?: string | undefined; last4?: string | undefined; email?: string | undefined }
-    | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  id?: string
+  method_name?: string
+  type?: string
+  state?: string
+  data?: { card_type?: string; last4?: string; email?: string }
+  created_at?: string
+  updated_at?: string
 }
 type AccountType = {
-  id?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-  capabilities?: { [x: string]: unknown } | undefined
-  monthly_dollar_price?: number | undefined
-  yearly_dollar_price?: number | undefined
-  monthly_seats_addon_dollar_price?: number | undefined
-  yearly_seats_addon_dollar_price?: number | undefined
+  id?: string
+  name?: string
+  description?: string
+  capabilities?: { [key: string]: unknown }
+  monthly_dollar_price?: number
+  yearly_dollar_price?: number
+  monthly_seats_addon_dollar_price?: number
+  yearly_seats_addon_dollar_price?: number
 }
-type AccountUsageCapability = { included?: number | undefined; used?: number | undefined }
+type AccountUsageCapability = { included?: number; used?: number }
 type AccountMembership = {
-  id?: string | undefined
-  name?: string | undefined
-  slug?: string | undefined
-  type?: string | undefined
-  capabilities?:
-    | {
-        sites?: AccountUsageCapability | undefined
-        collaborators?: AccountUsageCapability | undefined
-      }
-    | undefined
-  billing_name?: string | undefined
-  billing_email?: string | undefined
-  billing_details?: string | undefined
-  billing_period?: string | undefined
-  payment_method_id?: string | undefined
-  type_name?: string | undefined
-  type_id?: string | undefined
-  owner_ids?: string[] | undefined
-  roles_allowed?: string[] | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  id?: string
+  name?: string
+  slug?: string
+  type?: string
+  capabilities?: { sites?: AccountUsageCapability; collaborators?: AccountUsageCapability }
+  billing_name?: string
+  billing_email?: string
+  billing_details?: string
+  billing_period?: string
+  payment_method_id?: string
+  type_name?: string
+  type_id?: string
+  owner_ids?: string[]
+  roles_allowed?: string[]
+  created_at?: string
+  updated_at?: string
 }
 type AccountSetup = {
   name: string
   type_id: string
-  payment_method_id?: string | undefined
-  period?: 'monthly' | 'yearly' | undefined
-  extra_seats_block?: number | undefined
+  payment_method_id?: string
+  period?: 'monthly' | 'yearly'
+  extra_seats_block?: number
 }
 type AccountUpdateSetup = {
-  name?: string | undefined
-  slug?: string | undefined
-  type_id?: string | undefined
-  extra_seats_block?: number | undefined
-  billing_name?: string | undefined
-  billing_email?: string | undefined
-  billing_details?: string | undefined
+  name?: string
+  slug?: string
+  type_id?: string
+  extra_seats_block?: number
+  billing_name?: string
+  billing_email?: string
+  billing_details?: string
 }
 type AuditLog = {
-  id?: string | undefined
-  account_id?: string | undefined
-  payload?:
-    | {
-        actor_id?: string | undefined
-        actor_name?: string | undefined
-        actor_email?: string | undefined
-        action?: string | undefined
-        timestamp?: string | undefined
-        log_type?: string | undefined
-      }
-    | undefined
+  id?: string
+  account_id?: string
+  payload?: {
+    actor_id?: string
+    actor_name?: string
+    actor_email?: string
+    action?: string
+    timestamp?: string
+    log_type?: string
+  }
 }
-type AgentRunnerUser = {
-  id?: string | undefined
-  full_name?: string | undefined
-  email?: string | undefined
-  avatar_url?: string | undefined
-}
+type AgentRunnerUser = { id?: string; full_name?: string; email?: string; avatar_url?: string }
 type AgentRunner = {
-  id?: string | undefined
-  site_id?: string | undefined
-  parent_agent_runner_id?: string | undefined
-  state?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  done_at?: string | undefined
-  title?: string | undefined
-  branch?: string | undefined
-  result_branch?: string | undefined
-  pr_url?: string | undefined
-  pr_branch?: string | undefined
-  pr_state?: string | undefined
-  pr_number?: number | undefined
-  pr_is_being_created?: boolean | undefined
-  pr_error?: string | undefined
-  current_task?: string | undefined
-  result_diff?: string | undefined
-  sha?: string | undefined
-  merge_commit_sha?: string | undefined
-  merge_commit_error?: string | undefined
-  merge_commit_is_being_created?: boolean | undefined
-  base_deploy_id?: string | undefined
-  attached_file_keys?: string[] | undefined
-  active_session_created_at?: string | undefined
-  has_result_diff?: boolean | undefined
-  latest_session_deploy_id?: string | undefined
-  latest_session_deploy_url?: string | undefined
-  preview_state?: string | undefined
-  user?: AgentRunnerUser | undefined
+  id?: string
+  site_id?: string
+  parent_agent_runner_id?: string
+  state?: string
+  created_at?: string
+  updated_at?: string
+  done_at?: string
+  title?: string
+  branch?: string
+  result_branch?: string
+  pr_url?: string
+  pr_branch?: string
+  pr_state?: string
+  pr_number?: number
+  pr_is_being_created?: boolean
+  pr_error?: string
+  current_task?: string
+  result_diff?: string
+  sha?: string
+  merge_commit_sha?: string
+  merge_commit_error?: string
+  merge_commit_is_being_created?: boolean
+  base_deploy_id?: string
+  attached_file_keys?: string[]
+  active_session_created_at?: string
+  has_result_diff?: boolean
+  latest_session_deploy_id?: string
+  latest_session_deploy_url?: string
+  preview_state?: string
+  user?: AgentRunnerUser
 }
 type AgentRunnerSetup = {
   prompt: string
-  branch?: string | undefined
-  deploy_id?: string | undefined
-  agent?: string | undefined
-  model?: string | undefined
-  effort?: 'low' | 'medium' | 'high' | undefined
-  mode?: 'normal' | 'ask' | undefined
+  branch?: string
+  deploy_id?: string
+  agent?: string
+  model?: string
+  effort?: 'low' | 'medium' | 'high'
+  mode?: 'normal' | 'ask'
 }
-type AgentRunnerError = {
-  code?: bigint | undefined
-  message: string
-  error_code?: string | undefined
-}
-type AgentRunnerSessionConfig = { agent?: string | undefined; model?: string | undefined }
+type AgentRunnerError = Error & { error_code?: string }
+type AgentRunnerSessionConfig = { agent?: string; model?: string }
 type AgentRunnerSessionUsage = {
-  total_input_tokens?: number | undefined
-  total_output_tokens?: number | undefined
-  total_cached_input_tokens?: number | undefined
-  total_cached_output_tokens?: number | undefined
-  total_tokens?: number | undefined
-  total_credits_cost?: number | undefined
+  total_input_tokens?: number
+  total_output_tokens?: number
+  total_cached_input_tokens?: number
+  total_cached_output_tokens?: number
+  total_tokens?: number
+  total_credits_cost?: number
 }
 type AgentRunnerSessionInteraction = {
-  type?: string | undefined
-  status?: string | undefined
-  payload?: { [x: string]: unknown } | undefined
-  response?: { [x: string]: unknown }[] | undefined
+  type?: string
+  status?: string
+  payload?: any
+  response?: any[]
 }
-type AgentRunnerSessionStep = { title?: string | undefined; message?: string | undefined }
+type AgentRunnerSessionStep = { title?: string; message?: string }
 type AgentRunnerSession = {
-  id?: string | undefined
-  agent_runner_id?: string | undefined
-  dev_server_id?: string | undefined
-  state?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  done_at?: string | undefined
-  paused_at?: string | undefined
-  title?: string | undefined
-  prompt?: string | undefined
-  agent_config?: AgentRunnerSessionConfig | undefined
-  result?: string | undefined
-  result_diff?: string | undefined
-  commit_sha?: string | undefined
-  deploy_id?: string | undefined
-  deploy_url?: string | undefined
-  duration?: number | undefined
-  usage?: AgentRunnerSessionUsage | undefined
-  interactions?: { [x: string]: AgentRunnerSessionInteraction } | undefined
-  steps?: AgentRunnerSessionStep[] | undefined
-  user?: AgentRunnerUser | undefined
-  attached_file_keys?: string[] | undefined
-  result_zip_file_name?: string | undefined
-  is_published?: boolean | undefined
+  id?: string
+  agent_runner_id?: string
+  dev_server_id?: string
+  state?: string
+  created_at?: string
+  updated_at?: string
+  done_at?: string
+  paused_at?: string
+  title?: string
+  prompt?: string
+  agent_config?: AgentRunnerSessionConfig
+  result?: string
+  result_diff?: string
+  commit_sha?: string
+  deploy_id?: string
+  deploy_url?: string
+  duration?: number
+  usage?: AgentRunnerSessionUsage
+  interactions?: { [key: string]: AgentRunnerSessionInteraction }
+  steps?: AgentRunnerSessionStep[]
+  user?: AgentRunnerUser
+  attached_file_keys?: string[]
+  result_zip_file_name?: string
+  is_published?: boolean
 }
 type AgentRunnerSessionSetup = {
-  prompt?: string | undefined
-  agent?: string | undefined
-  model?: string | undefined
-  mode?: 'normal' | 'ask' | undefined
+  prompt?: string
+  agent?: string
+  model?: string
+  mode?: 'normal' | 'ask'
 }
 type AgentRunnerSessionAnswer = {
   refId: string
-  response?: { [x: string]: unknown }[] | undefined
-  skipped?: boolean | undefined
-  instruction?: string | undefined
+  response?: any[]
+  skipped?: boolean
+  instruction?: string
 }
 type ServiceInstance = {
-  id?: string | undefined
-  url?: string | undefined
-  config?: { [x: string]: unknown } | undefined
-  external_attributes?: { [x: string]: unknown } | undefined
-  service_slug?: string | undefined
-  service_path?: string | undefined
-  service_name?: string | undefined
-  env?: { [x: string]: unknown } | undefined
-  snippets?: { [x: string]: unknown }[] | undefined
-  auth_url?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  id?: string
+  url?: string
+  config?: { [key: string]: unknown }
+  external_attributes?: { [key: string]: unknown }
+  service_slug?: string
+  service_path?: string
+  service_name?: string
+  env?: { [key: string]: unknown }
+  snippets?: { [key: string]: unknown }[]
+  auth_url?: string
+  created_at?: string
+  updated_at?: string
 }
 type IdentityUser = {
-  id?: string | undefined
-  email?: string | undefined
-  aud?: string | undefined
-  role?: string | undefined
-  confirmed_at?: string | undefined
-  invited_at?: string | undefined
-  confirmation_sent_at?: string | undefined
-  recovery_sent_at?: string | undefined
-  email_change_sent_at?: string | undefined
-  last_sign_in_at?: string | undefined
-  app_metadata?: { provider?: string | undefined; roles?: string[] | undefined } | undefined
-  user_metadata?: { [x: string]: unknown } | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  id?: string
+  email?: string
+  aud?: string
+  role?: string
+  confirmed_at?: string
+  invited_at?: string
+  confirmation_sent_at?: string
+  recovery_sent_at?: string
+  email_change_sent_at?: string
+  last_sign_in_at?: string
+  app_metadata?: { provider?: string; roles?: string[] }
+  user_metadata?: { [key: string]: unknown }
+  created_at?: string
+  updated_at?: string
 }
 type Service = {
-  id?: string | undefined
-  name?: string | undefined
-  slug?: string | undefined
-  service_path?: string | undefined
-  long_description?: string | undefined
-  description?: string | undefined
-  events?: { [x: string]: unknown }[] | undefined
-  tags?: string[] | undefined
-  icon?: string | undefined
-  manifest_url?: string | undefined
-  environments?: string[] | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
+  id?: string
+  name?: string
+  slug?: string
+  service_path?: string
+  long_description?: string
+  description?: string
+  events?: { [key: string]: unknown }[]
+  tags?: string[]
+  icon?: string
+  manifest_url?: string
+  environments?: string[]
+  created_at?: string
+  updated_at?: string
 }
 type User = {
-  id?: string | undefined
-  uid?: string | undefined
-  full_name?: string | undefined
-  avatar_url?: string | undefined
-  email?: string | undefined
-  affiliate_id?: string | undefined
-  site_count?: bigint | undefined
-  created_at?: string | undefined
-  last_login?: string | undefined
-  login_providers?: string[] | undefined
-  onboarding_progress?: { slides?: string | undefined } | undefined
+  id?: string
+  uid?: string
+  full_name?: string
+  avatar_url?: string
+  email?: string
+  affiliate_id?: string
+  site_count?: bigint
+  created_at?: string
+  last_login?: string
+  login_providers?: string[]
+  onboarding_progress?: { slides?: string }
 }
-type SplitTestSetup = { branch_tests?: { [x: string]: unknown } | undefined }
+type SplitTestSetup = { branch_tests?: { [key: string]: unknown } }
 type SplitTest = {
-  id?: string | undefined
-  site_id?: string | undefined
-  name?: string | undefined
-  path?: string | undefined
-  branches?: { [x: string]: unknown }[] | undefined
-  active?: boolean | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  unpublished_at?: string | undefined
+  id?: string
+  site_id?: string
+  name?: string
+  path?: string
+  branches?: { [key: string]: unknown }[]
+  active?: boolean
+  created_at?: string
+  updated_at?: string
+  unpublished_at?: string
 }
 type SplitTests = SplitTest[]
-type DnsZoneSetup = {
-  account_slug?: string | undefined
-  site_id?: string | undefined
-  name?: string | undefined
-}
+type DnsZoneSetup = { account_slug?: string; site_id?: string; name?: string }
 type DnsZones = DnsZone[]
 type DnsRecords = DnsRecord[]
 type DnsRecordCreate = {
-  type?: string | undefined
-  hostname?: string | undefined
-  value?: string | undefined
-  ttl?: bigint | undefined
-  priority?: bigint | undefined
-  weight?: bigint | undefined
-  port?: bigint | undefined
-  flag?: bigint | undefined
-  tag?: string | undefined
+  type?: string
+  hostname?: string
+  value?: string
+  ttl?: bigint
+  priority?: bigint
+  weight?: bigint
+  port?: bigint
+  flag?: bigint
+  tag?: string
 }
 type DevServer = {
-  id?: string | undefined
-  site_id?: string | undefined
-  branch?: string | undefined
-  url?: string | undefined
-  state?: string | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  starting_at?: string | undefined
-  error_at?: string | undefined
-  live_at?: string | undefined
-  done_at?: string | undefined
-  title?: string | undefined
+  id?: string
+  site_id?: string
+  branch?: string
+  url?: string
+  state?: string
+  created_at?: string
+  updated_at?: string
+  starting_at?: string
+  error_at?: string
+  live_at?: string
+  done_at?: string
+  title?: string
 }
 type DevServerHook = {
-  id?: string | undefined
-  title?: string | undefined
-  branch?: string | undefined
-  url?: string | undefined
-  site_id?: string | undefined
-  created_at?: string | undefined
-  type?: 'new_dev_server' | 'content_refresh' | undefined
+  id?: string
+  title?: string
+  branch?: string
+  url?: string
+  site_id?: string
+  created_at?: string
+  type?: 'new_dev_server' | 'content_refresh'
 }
 type DevServerHookSetup = {
-  title?: string | undefined
-  branch?: string | undefined
-  type?: 'new_dev_server' | 'content_refresh' | undefined
+  title?: string
+  branch?: string
+  type?: 'new_dev_server' | 'content_refresh'
 }
-type ProviderDefinition = {
-  token_env_var?: string | undefined
-  url_env_var?: string | undefined
-  models?: string[] | undefined
-}
-type AiGatewayToken = {
-  token?: string | undefined
-  url?: string | undefined
-  expires_at?: bigint | undefined
-}
-type CreateDatabaseRequest = { region?: string | undefined }
-type DatabaseResponse = { connection_string?: string | undefined }
+type ProviderDefinition = { token_env_var?: string; url_env_var?: string; models?: string[] }
+type AiGatewayToken = { token?: string; url?: string; expires_at?: bigint }
+type CreateDatabaseRequest = { region?: string }
+type DatabaseResponse = { connection_string?: string }
 type CreateDatabaseBranchRequest = {
-  parent_branch_id?: string | undefined
+  parent_branch_id?: string
   branch_id: string
-  metadata?: { [x: string]: unknown } | undefined
+  metadata?: { [key: string]: unknown }
 }
-type DatabaseBranchResponse = {
-  connection_string?: string | undefined
-  metadata?: { [x: string]: unknown } | undefined
-}
+type DatabaseBranchResponse = { connection_string?: string; metadata?: { [key: string]: unknown } }
 type DatabaseBranchCompute = {
-  current_state?: 'active' | 'idle' | undefined
-  autoscaling_limit_min_cu?: number | undefined
-  autoscaling_limit_max_cu?: number | undefined
-  suspend_timeout_seconds?: bigint | undefined
-  last_active?: string | undefined
+  current_state?: 'active' | 'idle'
+  autoscaling_limit_min_cu?: number
+  autoscaling_limit_max_cu?: number
+  suspend_timeout_seconds?: bigint
+  last_active?: string
 }
 type DatabaseBranchDetail = {
-  branch_id?: string | undefined
-  name?: string | undefined
-  connection_string?: string | undefined
-  state?: 'init' | 'creating' | 'resetting' | 'ready' | 'archived' | undefined
-  logical_size_bytes?: bigint | undefined
-  created_at?: string | undefined
-  updated_at?: string | undefined
-  last_active_at?: string | undefined
-  compute?: DatabaseBranchCompute | undefined
-  metadata?: { [x: string]: unknown } | undefined
+  branch_id?: string
+  name?: string
+  connection_string?: string
+  state?: 'init' | 'creating' | 'resetting' | 'ready' | 'archived'
+  logical_size_bytes?: bigint
+  created_at?: string
+  updated_at?: string
+  last_active_at?: string
+  compute?: DatabaseBranchCompute
+  metadata?: { [key: string]: unknown }
 }
-type DatabaseBranchesResponse = { branches?: DatabaseBranchDetail[] | undefined }
-type ResetDatabaseBranchRequest = { source_branch_id?: string | undefined }
+type DatabaseBranchesResponse = { branches?: DatabaseBranchDetail[] }
+type ResetDatabaseBranchRequest = { source_branch_id?: string }
 type ResetDatabaseBranchResponse = {
-  reset?: boolean | undefined
-  connection_string?: string | undefined
-  metadata?: { [x: string]: unknown } | undefined
+  reset?: boolean
+  connection_string?: string
+  metadata?: { [key: string]: unknown }
 }
 type DatabaseComputeSettingsRequest = {
-  min_cu?: (number | null) | undefined
-  max_cu?: (number | null) | undefined
-  sleep_timeout_seconds?: (bigint | null) | undefined
+  min_cu?: number | null
+  max_cu?: number | null
+  sleep_timeout_seconds?: bigint | null
 }
-type DatabaseComputeSettings = {
-  min_cu?: number | undefined
-  max_cu?: number | undefined
-  sleep_timeout_seconds?: bigint | undefined
-}
-type DatabaseMigration = {
-  version?: bigint | undefined
-  name?: string | undefined
-  path?: string | undefined
-  applied?: boolean | undefined
-}
-type ListDatabaseMigrationsResponse = { migrations?: DatabaseMigration[] | undefined }
-type DatabaseMigrationDetail = {
-  version?: bigint | undefined
-  name?: string | undefined
-  path?: string | undefined
-  content?: string | undefined
-}
-type RunDatabaseMigrationsRequest = { dry_run?: boolean | undefined }
-type DatabaseSnapshotMetadata = {
-  deploy?: { [x: string]: unknown } | undefined
-  source?: string | undefined
-}
+type DatabaseComputeSettings = { min_cu?: number; max_cu?: number; sleep_timeout_seconds?: bigint }
+type DatabaseMigration = { version?: bigint; name?: string; path?: string; applied?: boolean }
+type ListDatabaseMigrationsResponse = { migrations?: DatabaseMigration[] }
+type DatabaseMigrationDetail = { version?: bigint; name?: string; path?: string; content?: string }
+type RunDatabaseMigrationsRequest = { dry_run?: boolean }
+type DatabaseSnapshotMetadata = { deploy?: { [key: string]: unknown }; source?: string }
 type CreateDatabaseSnapshotRequest = {
-  branch_id?: string | undefined
-  name?: string | undefined
-  metadata?: DatabaseSnapshotMetadata | undefined
+  branch_id?: string
+  name?: string
+  metadata?: DatabaseSnapshotMetadata
 }
 type DatabaseSnapshot = {
-  id?: string | undefined
-  source_branch_id?: string | undefined
-  manual?: boolean | undefined
-  created_at?: string | undefined
-  expires_at?: string | undefined
-  timestamp?: string | undefined
-  metadata?: DatabaseSnapshotMetadata | undefined
+  id?: string
+  source_branch_id?: string
+  manual?: boolean
+  created_at?: string
+  expires_at?: string
+  timestamp?: string
+  metadata?: DatabaseSnapshotMetadata
 }
-type DatabaseSnapshotsResponse = { snapshots?: DatabaseSnapshot[] | undefined }
-type RestoreDatabaseSnapshotRequest = { branch_id?: string | undefined }
+type DatabaseSnapshotsResponse = { snapshots?: DatabaseSnapshot[] }
+type RestoreDatabaseSnapshotRequest = { branch_id?: string }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -842,10 +700,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                filter?: 'all' | 'owner' | 'guest' | undefined
-                page?: number | undefined
-                per_page?: number | undefined
+                name?: string
+                filter?: 'all' | 'owner' | 'guest'
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: Site[]
@@ -855,10 +713,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                name?: string | undefined
-                filter?: 'all' | 'owner' | 'guest' | undefined
-                page?: number | undefined
-                per_page?: number | undefined
+                name?: string
+                filter?: 'all' | 'owner' | 'guest'
+                page?: unknown
+                per_page?: unknown
               }
             }
             output: Error
@@ -867,13 +725,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { query: { configure_dns?: boolean | undefined } } & { json: SiteSetup }
+            input: { query: { configure_dns?: string } } & { json: SiteSetup }
             output: Site
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { configure_dns?: boolean | undefined } } & { json: SiteSetup }
+            input: { query: { configure_dns?: string } } & { json: SiteSetup }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -916,11 +774,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { site_id: string } } & {
-              query: {
-                certificate?: string | undefined
-                key?: string | undefined
-                ca_certificates?: string | undefined
-              }
+              query: { certificate?: string; key?: string; ca_certificates?: string }
             }
             output: SniCertificate
             outputFormat: 'json'
@@ -928,11 +782,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string } } & {
-              query: {
-                certificate?: string | undefined
-                key?: string | undefined
-                ca_certificates?: string | undefined
-              }
+              query: { certificate?: string; key?: string; ca_certificates?: string }
             }
             output: {}
             outputFormat: string
@@ -940,11 +790,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string } } & {
-              query: {
-                certificate?: string | undefined
-                key?: string | undefined
-                ca_certificates?: string | undefined
-              }
+              query: { certificate?: string; key?: string; ca_certificates?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -999,9 +845,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'branch-deploy'
                   | 'deploy-preview'
                   | 'production'
-                  | undefined
-                scope?: 'builds' | 'functions' | 'runtime' | 'post-processing' | undefined
-                site_id?: string | undefined
+                scope?: 'builds' | 'functions' | 'runtime' | 'post-processing'
+                site_id?: string
               }
             }
             output: EnvVar[]
@@ -1018,9 +863,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'branch-deploy'
                   | 'deploy-preview'
                   | 'production'
-                  | undefined
-                scope?: 'builds' | 'functions' | 'runtime' | 'post-processing' | undefined
-                site_id?: string | undefined
+                scope?: 'builds' | 'functions' | 'runtime' | 'post-processing'
+                site_id?: string
               }
             }
             output: Error
@@ -1029,14 +873,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { account_id: string } } & {
-              query: { site_id?: string | undefined }
-            } & {
+            input: { param: { account_id: string } } & { query: { site_id?: string } } & {
               json: {
-                key?: string | undefined
-                scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[] | undefined
-                values?: EnvVarValue[] | undefined
-                is_secret?: boolean | undefined
+                key?: string
+                scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[]
+                values?: EnvVarValue[]
+                is_secret?: boolean
               }[]
             }
             output: EnvVar[]
@@ -1044,14 +886,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 201
           }
         | {
-            input: { param: { account_id: string } } & {
-              query: { site_id?: string | undefined }
-            } & {
+            input: { param: { account_id: string } } & { query: { site_id?: string } } & {
               json: {
-                key?: string | undefined
-                scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[] | undefined
-                values?: EnvVarValue[] | undefined
-                is_secret?: boolean | undefined
+                key?: string
+                scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[]
+                values?: EnvVarValue[]
+                is_secret?: boolean
               }[]
             }
             output: Error
@@ -1072,8 +912,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'branch-deploy'
                   | 'deploy-preview'
                   | 'production'
-                  | undefined
-                scope?: 'builds' | 'functions' | 'runtime' | 'post_processing' | undefined
+                scope?: 'builds' | 'functions' | 'runtime' | 'post_processing'
               }
             }
             output: EnvVar[]
@@ -1090,8 +929,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'branch-deploy'
                   | 'deploy-preview'
                   | 'production'
-                  | undefined
-                scope?: 'builds' | 'functions' | 'runtime' | 'post_processing' | undefined
+                scope?: 'builds' | 'functions' | 'runtime' | 'post_processing'
               }
             }
             output: Error
@@ -1103,17 +941,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/accounts/:account_id/env/:key': {
       $get:
         | {
-            input: { param: { account_id: string; key: string } } & {
-              query: { site_id?: string | undefined }
-            }
+            input: { param: { account_id: string; key: string } } & { query: { site_id?: string } }
             output: EnvVar
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { account_id: string; key: string } } & {
-              query: { site_id?: string | undefined }
-            }
+            input: { param: { account_id: string; key: string } } & { query: { site_id?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -1121,13 +955,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { account_id: string; key: string } } & {
-              query: { site_id?: string | undefined }
+              query: { site_id?: string }
             } & {
               json: {
-                key?: string | undefined
-                scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[] | undefined
-                values?: EnvVarValue[] | undefined
-                is_secret?: boolean | undefined
+                key?: string
+                scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[]
+                values?: EnvVarValue[]
+                is_secret?: boolean
               }
             }
             output: EnvVar
@@ -1136,13 +970,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string; key: string } } & {
-              query: { site_id?: string | undefined }
+              query: { site_id?: string }
             } & {
               json: {
-                key?: string | undefined
-                scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[] | undefined
-                values?: EnvVarValue[] | undefined
-                is_secret?: boolean | undefined
+                key?: string
+                scopes?: ('builds' | 'functions' | 'runtime' | 'post-processing')[]
+                values?: EnvVarValue[]
+                is_secret?: boolean
               }
             }
             output: Error
@@ -1152,7 +986,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { account_id: string; key: string } } & {
-              query: { site_id?: string | undefined }
+              query: { site_id?: string }
             } & {
               json: {
                 context?:
@@ -1163,9 +997,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'deploy-preview'
                   | 'production'
                   | 'branch'
-                  | undefined
-                context_parameter?: string | undefined
-                value?: string | undefined
+                context_parameter?: string
+                value?: string
               }
             }
             output: EnvVar
@@ -1174,7 +1007,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string; key: string } } & {
-              query: { site_id?: string | undefined }
+              query: { site_id?: string }
             } & {
               json: {
                 context?:
@@ -1185,9 +1018,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'deploy-preview'
                   | 'production'
                   | 'branch'
-                  | undefined
-                context_parameter?: string | undefined
-                value?: string | undefined
+                context_parameter?: string
+                value?: string
               }
             }
             output: Error
@@ -1196,17 +1028,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { account_id: string; key: string } } & {
-              query: { site_id?: string | undefined }
-            }
+            input: { param: { account_id: string; key: string } } & { query: { site_id?: string } }
             output: {}
             outputFormat: string
             status: 204
           }
         | {
-            input: { param: { account_id: string; key: string } } & {
-              query: { site_id?: string | undefined }
-            }
+            input: { param: { account_id: string; key: string } } & { query: { site_id?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -1217,7 +1045,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { account_id: string; id: string; key: string } } & {
-              query: { site_id?: string | undefined }
+              query: { site_id?: string }
             }
             output: {}
             outputFormat: string
@@ -1225,7 +1053,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string; id: string; key: string } } & {
-              query: { site_id?: string | undefined }
+              query: { site_id?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1236,13 +1064,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sites/:site_id/functions': {
       $get:
         | {
-            input: { param: { site_id: string } } & { query: { filter?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { filter?: string } }
             output: SiteFunction[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { site_id: string } } & { query: { filter?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { filter?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -1285,7 +1113,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { site_id: string } } & {
-              query: { page?: number | undefined; per_page?: number | undefined }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: Submission[]
             outputFormat: 'json'
@@ -1293,7 +1121,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string } } & {
-              query: { page?: number | undefined; per_page?: number | undefined }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -1334,12 +1162,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { site_id: string } } & {
-              query: {
-                name: string
-                size: bigint
-                content_type: string
-                visibility?: string | undefined
-              }
+              query: { name: string; size: unknown; content_type: string; visibility?: string }
             }
             output: AssetSignature
             outputFormat: 'json'
@@ -1347,12 +1170,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string } } & {
-              query: {
-                name: string
-                size: bigint
-                content_type: string
-                visibility?: string | undefined
-              }
+              query: { name: string; size: unknown; content_type: string; visibility?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1617,10 +1435,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                page?: number | undefined
-                per_page?: number | undefined
-                'deploy-previews'?: boolean | undefined
-                production?: boolean | undefined
+                page?: unknown
+                per_page?: unknown
+                'deploy-previews'?: string
+                production?: string
                 state?:
                   | 'new'
                   | 'pending_review'
@@ -1637,9 +1455,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ready'
                   | 'error'
                   | 'retrying'
-                  | undefined
-                branch?: string | undefined
-                'latest-published'?: boolean | undefined
+                branch?: string
+                'latest-published'?: string
               }
             }
             output: Deploy[]
@@ -1649,10 +1466,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                page?: number | undefined
-                per_page?: number | undefined
-                'deploy-previews'?: boolean | undefined
-                production?: boolean | undefined
+                page?: unknown
+                per_page?: unknown
+                'deploy-previews'?: string
+                production?: string
                 state?:
                   | 'new'
                   | 'pending_review'
@@ -1669,9 +1486,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ready'
                   | 'error'
                   | 'retrying'
-                  | undefined
-                branch?: string | undefined
-                'latest-published'?: boolean | undefined
+                branch?: string
+                'latest-published'?: string
               }
             }
             output: Error
@@ -1682,9 +1498,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                title?: string | undefined
-                'deploy-previews'?: boolean | undefined
-                production?: boolean | undefined
+                title?: string
+                'deploy-previews'?: string
+                production?: string
                 state?:
                   | 'new'
                   | 'pending_review'
@@ -1701,9 +1517,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ready'
                   | 'error'
                   | 'retrying'
-                  | undefined
-                branch?: string | undefined
-                'latest-published'?: boolean | undefined
+                branch?: string
+                'latest-published'?: string
               }
             } & { json: DeployFiles }
             output: Deploy
@@ -1713,9 +1528,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                title?: string | undefined
-                'deploy-previews'?: boolean | undefined
-                production?: boolean | undefined
+                title?: string
+                'deploy-previews'?: string
+                production?: string
                 state?:
                   | 'new'
                   | 'pending_review'
@@ -1732,9 +1547,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'ready'
                   | 'error'
                   | 'retrying'
-                  | undefined
-                branch?: string | undefined
-                'latest-published'?: boolean | undefined
+                branch?: string
+                'latest-published'?: string
               }
             } & { json: DeployFiles }
             output: Error
@@ -1760,7 +1574,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { site_id: string; deploy_id: string } } & {
-              query: { commit_ref?: string | undefined }
+              query: { commit_ref?: string }
             } & { json: DeployFiles }
             output: Deploy
             outputFormat: 'json'
@@ -1768,7 +1582,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string; deploy_id: string } } & {
-              query: { commit_ref?: string | undefined }
+              query: { commit_ref?: string }
             } & { json: DeployFiles }
             output: Error
             outputFormat: 'json'
@@ -1825,7 +1639,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { site_id: string } } & {
-              query: { page?: number | undefined; per_page?: number | undefined }
+              query: { sha?: string; page?: unknown; per_page?: unknown }
             }
             output: Build[]
             outputFormat: 'json'
@@ -1833,7 +1647,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string } } & {
-              query: { page?: number | undefined; per_page?: number | undefined }
+              query: { sha?: string; page?: unknown; per_page?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -1843,16 +1657,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                branch?: string | undefined
-                clear_cache?: boolean | undefined
-                commit_sha?: string | undefined
-                draft?: boolean | undefined
-                image?: string | undefined
-                review_id?: number | undefined
-                template_id?: string | undefined
-                title?: string | undefined
+                branch?: string
+                clear_cache?: string
+                commit_sha?: string
+                draft?: string
+                image?: string
+                review_id?: unknown
+                template_id?: string
+                title?: string
               }
-            } & { form: { zip?: File | undefined } }
+            } & { form: { zip?: File } }
             output: Build
             outputFormat: 'json'
             status: 200
@@ -1860,16 +1674,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                branch?: string | undefined
-                clear_cache?: boolean | undefined
-                commit_sha?: string | undefined
-                draft?: boolean | undefined
-                image?: string | undefined
-                review_id?: number | undefined
-                template_id?: string | undefined
-                title?: string | undefined
+                branch?: string
+                clear_cache?: string
+                commit_sha?: string
+                draft?: string
+                image?: string
+                review_id?: unknown
+                template_id?: string
+                title?: string
               }
-            } & { form: { zip?: File | undefined } }
+            } & { form: { zip?: File } }
             output: {}
             outputFormat: string
             status: 400
@@ -1877,16 +1691,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                branch?: string | undefined
-                clear_cache?: boolean | undefined
-                commit_sha?: string | undefined
-                draft?: boolean | undefined
-                image?: string | undefined
-                review_id?: number | undefined
-                template_id?: string | undefined
-                title?: string | undefined
+                branch?: string
+                clear_cache?: string
+                commit_sha?: string
+                draft?: string
+                image?: string
+                review_id?: unknown
+                template_id?: string
+                title?: string
               }
-            } & { form: { zip?: File | undefined } }
+            } & { form: { zip?: File } }
             output: {}
             outputFormat: string
             status: 404
@@ -1894,16 +1708,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                branch?: string | undefined
-                clear_cache?: boolean | undefined
-                commit_sha?: string | undefined
-                draft?: boolean | undefined
-                image?: string | undefined
-                review_id?: number | undefined
-                template_id?: string | undefined
-                title?: string | undefined
+                branch?: string
+                clear_cache?: string
+                commit_sha?: string
+                draft?: string
+                image?: string
+                review_id?: unknown
+                template_id?: string
+                title?: string
               }
-            } & { form: { zip?: File | undefined } }
+            } & { form: { zip?: File } }
             output: {}
             outputFormat: string
             status: 422
@@ -1911,16 +1725,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { site_id: string } } & {
               query: {
-                branch?: string | undefined
-                clear_cache?: boolean | undefined
-                commit_sha?: string | undefined
-                draft?: boolean | undefined
-                image?: string | undefined
-                review_id?: number | undefined
-                template_id?: string | undefined
-                title?: string | undefined
+                branch?: string
+                clear_cache?: string
+                commit_sha?: string
+                draft?: string
+                image?: string
+                review_id?: unknown
+                template_id?: string
+                title?: string
               }
-            } & { form: { zip?: File | undefined } }
+            } & { form: { zip?: File } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2013,11 +1827,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { build_id: string } } & {
-              query: {
-                buildbot_version?: string | undefined
-                build_version?: string | undefined
-                task_id?: string | undefined
-              }
+              query: { buildbot_version?: string; build_version?: string; task_id?: string }
             }
             output: {}
             outputFormat: string
@@ -2025,11 +1835,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { build_id: string } } & {
-              query: {
-                buildbot_version?: string | undefined
-                build_version?: string | undefined
-                task_id?: string | undefined
-              }
+              query: { buildbot_version?: string; build_version?: string; task_id?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -2152,17 +1958,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/deploys/:deploy_id/files/:path': {
       $put:
         | {
-            input: { param: { deploy_id: string; path: string } } & {
-              query: { size?: number | undefined }
-            } & { json: File }
+            input: { param: { deploy_id: string; path: string } } & { query: { size?: unknown } }
             output: File2
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { deploy_id: string; path: string } } & {
-              query: { size?: number | undefined }
-            } & { json: File }
+            input: { param: { deploy_id: string; path: string } } & { query: { size?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2174,12 +1976,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { deploy_id: string; name: string } } & {
               query: {
-                runtime?: string | undefined
-                invocation_mode?: string | undefined
-                timeout?: number | undefined
-                size?: number | undefined
+                runtime?: string
+                invocation_mode?: string
+                timeout?: unknown
+                size?: unknown
               }
-            } & { header: { 'X-Nf-Retry-Count'?: number | undefined } } & { json: File }
+            } & { header: { 'X-Nf-Retry-Count'?: unknown } }
             output: Function
             outputFormat: 'json'
             status: 200
@@ -2187,12 +1989,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { deploy_id: string; name: string } } & {
               query: {
-                runtime?: string | undefined
-                invocation_mode?: string | undefined
-                timeout?: number | undefined
-                size?: number | undefined
+                runtime?: string
+                invocation_mode?: string
+                timeout?: unknown
+                size?: unknown
               }
-            } & { header: { 'X-Nf-Retry-Count'?: number | undefined } } & { json: File }
+            } & { header: { 'X-Nf-Retry-Count'?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2203,16 +2005,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { deploy_id: string; code_sha: string } } & {
-              query: { size?: number | undefined }
-            } & { header: { 'X-Nf-Retry-Count'?: number | undefined } } & { json: File }
+              query: { size?: unknown }
+            } & { header: { 'X-Nf-Retry-Count'?: unknown } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
             input: { param: { deploy_id: string; code_sha: string } } & {
-              query: { size?: number | undefined }
-            } & { header: { 'X-Nf-Retry-Count'?: number | undefined } } & { json: File }
+              query: { size?: unknown }
+            } & { header: { 'X-Nf-Retry-Count'?: unknown } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2223,16 +2025,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { deploy_id: string; code_sha: string } } & {
-              header: { 'X-Nf-Retry-Count'?: number | undefined }
-            } & { json: File }
+              header: { 'X-Nf-Retry-Count'?: unknown }
+            }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
             input: { param: { deploy_id: string; code_sha: string } } & {
-              header: { 'X-Nf-Retry-Count'?: number | undefined }
-            } & { json: File }
+              header: { 'X-Nf-Retry-Count'?: unknown }
+            }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2243,7 +2045,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { form_id: string } } & {
-              query: { page?: number | undefined; per_page?: number | undefined }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: Submission[]
             outputFormat: 'json'
@@ -2251,7 +2053,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { form_id: string } } & {
-              query: { page?: number | undefined; per_page?: number | undefined }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2262,17 +2064,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/hooks': {
       $get:
         | {
-            input: {
-              query: { site_id: string; form_id?: string | undefined; event?: string | undefined }
-            }
+            input: { query: { site_id: string; form_id?: string; event?: string } }
             output: Hook[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { site_id: string; form_id?: string | undefined; event?: string | undefined }
-            }
+            input: { query: { site_id: string; form_id?: string; event?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2336,13 +2134,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/hooks/types': {
       $get:
         | {
-            input: { query: { site_id?: string | undefined } }
+            input: { query: { site_id?: string } }
             output: HookType[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { site_id?: string | undefined } }
+            input: { query: { site_id?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2352,25 +2150,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/oauth/tickets': {
       $post:
         | {
-            input: { query: { client_id: string } } & { json: { message?: string | undefined } }
+            input: { query: { client_id: string } } & { json: { message?: string } }
             output: Ticket
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { client_id: string } } & { json: { message?: string | undefined } }
+            input: { query: { client_id: string } } & { json: { message?: string } }
             output: Error
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { query: { client_id: string } } & { json: { message?: string | undefined } }
+            input: { query: { client_id: string } } & { json: { message?: string } }
             output: Error
             outputFormat: 'json'
             status: 422
           }
         | {
-            input: { query: { client_id: string } } & { json: { message?: string | undefined } }
+            input: { query: { client_id: string } } & { json: { message?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2435,17 +2233,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/:account_slug/sites': {
       $post:
         | {
-            input: { param: { account_slug: string } } & {
-              query: { configure_dns?: boolean | undefined }
-            } & { json: SiteSetup }
+            input: { param: { account_slug: string } } & { query: { configure_dns?: string } } & {
+              json: SiteSetup
+            }
             output: Site
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { param: { account_slug: string } } & {
-              query: { configure_dns?: boolean | undefined }
-            } & { json: SiteSetup }
+            input: { param: { account_slug: string } } & { query: { configure_dns?: string } } & {
+              json: SiteSetup
+            }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -2453,11 +2251,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { account_slug: string } } & {
-              query: {
-                name?: string | undefined
-                page?: number | undefined
-                per_page?: number | undefined
-              }
+              query: { name?: string; page?: unknown; per_page?: unknown }
             }
             output: Site[]
             outputFormat: 'json'
@@ -2465,11 +2259,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_slug: string } } & {
-              query: {
-                name?: string | undefined
-                page?: number | undefined
-                per_page?: number | undefined
-              }
+              query: { name?: string; page?: unknown; per_page?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2624,12 +2414,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { account_id: string } } & {
-              query: {
-                query?: string | undefined
-                log_type?: string | undefined
-                page?: number | undefined
-                per_page?: number | undefined
-              }
+              query: { query?: string; log_type?: string; page?: unknown; per_page?: unknown }
             }
             output: AuditLog[]
             outputFormat: 'json'
@@ -2637,12 +2422,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { account_id: string } } & {
-              query: {
-                query?: string | undefined
-                log_type?: string | undefined
-                page?: number | undefined
-                per_page?: number | undefined
-              }
+              query: { query?: string; log_type?: string; page?: unknown; per_page?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -2657,15 +2437,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 site_id: string
                 account_id: string
-                page?: number | undefined
-                per_page?: number | undefined
-                state?: string | undefined
-                title?: string | undefined
-                branch?: string | undefined
-                result_branch?: string | undefined
-                user_id?: string | undefined
-                from?: number | undefined
-                to?: number | undefined
+                page?: unknown
+                per_page?: unknown
+                state?: string
+                title?: string
+                branch?: string
+                result_branch?: string
+                user_id?: string
+                from?: unknown
+                to?: unknown
               }
             }
             output: AgentRunner[]
@@ -2677,15 +2457,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 site_id: string
                 account_id: string
-                page?: number | undefined
-                per_page?: number | undefined
-                state?: string | undefined
-                title?: string | undefined
-                branch?: string | undefined
-                result_branch?: string | undefined
-                user_id?: string | undefined
-                from?: number | undefined
-                to?: number | undefined
+                page?: unknown
+                per_page?: unknown
+                state?: string
+                title?: string
+                branch?: string
+                result_branch?: string
+                user_id?: string
+                from?: unknown
+                to?: unknown
               }
             }
             output: Error
@@ -2697,14 +2477,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 site_id: string
-                deploy_id?: string | undefined
-                branch?: string | undefined
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                parent_agent_runner_id?: string | undefined
-                dev_server_image?: string | undefined
-                file_keys?: string[] | undefined
+                deploy_id?: string
+                branch?: string
+                prompt?: string
+                agent?: string
+                model?: string
+                parent_agent_runner_id?: string
+                dev_server_image?: string
+                file_keys?: unknown
               }
             }
             output: AgentRunner
@@ -2715,14 +2495,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 site_id: string
-                deploy_id?: string | undefined
-                branch?: string | undefined
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                parent_agent_runner_id?: string | undefined
-                dev_server_image?: string | undefined
-                file_keys?: string[] | undefined
+                deploy_id?: string
+                branch?: string
+                prompt?: string
+                agent?: string
+                model?: string
+                parent_agent_runner_id?: string
+                dev_server_image?: string
+                file_keys?: unknown
               }
             }
             output: {}
@@ -2733,14 +2513,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 site_id: string
-                deploy_id?: string | undefined
-                branch?: string | undefined
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                parent_agent_runner_id?: string | undefined
-                dev_server_image?: string | undefined
-                file_keys?: string[] | undefined
+                deploy_id?: string
+                branch?: string
+                prompt?: string
+                agent?: string
+                model?: string
+                parent_agent_runner_id?: string
+                dev_server_image?: string
+                file_keys?: unknown
               }
             }
             output: {}
@@ -2751,14 +2531,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 site_id: string
-                deploy_id?: string | undefined
-                branch?: string | undefined
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                parent_agent_runner_id?: string | undefined
-                dev_server_image?: string | undefined
-                file_keys?: string[] | undefined
+                deploy_id?: string
+                branch?: string
+                prompt?: string
+                agent?: string
+                model?: string
+                parent_agent_runner_id?: string
+                dev_server_image?: string
+                file_keys?: unknown
               }
             }
             output: Error
@@ -2875,11 +2655,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                page?: number | undefined
-                per_page?: number | undefined
-                strip_binary?: boolean | undefined
-              }
+              query: { page?: unknown; per_page?: unknown; strip_binary?: string }
             }
             output: string
             outputFormat: 'text'
@@ -2887,11 +2663,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                page?: number | undefined
-                per_page?: number | undefined
-                strip_binary?: boolean | undefined
-              }
+              query: { page?: unknown; per_page?: unknown; strip_binary?: string }
             }
             output: {}
             outputFormat: string
@@ -2899,11 +2671,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                page?: number | undefined
-                per_page?: number | undefined
-                strip_binary?: boolean | undefined
-              }
+              query: { page?: unknown; per_page?: unknown; strip_binary?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -2944,12 +2712,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { agent_runner_id: string } } & {
               query: {
-                page?: number | undefined
-                per_page?: number | undefined
-                state?: string | undefined
-                from?: number | undefined
-                to?: number | undefined
-                order_by?: 'asc' | 'desc' | undefined
+                page?: unknown
+                per_page?: unknown
+                state?: string
+                from?: unknown
+                to?: unknown
+                order_by?: 'asc' | 'desc'
               }
             }
             output: AgentRunnerSession[]
@@ -2959,12 +2727,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { agent_runner_id: string } } & {
               query: {
-                page?: number | undefined
-                per_page?: number | undefined
-                state?: string | undefined
-                from?: number | undefined
-                to?: number | undefined
-                order_by?: 'asc' | 'desc' | undefined
+                page?: unknown
+                per_page?: unknown
+                state?: string
+                from?: unknown
+                to?: unknown
+                order_by?: 'asc' | 'desc'
               }
             }
             output: Error
@@ -2974,12 +2742,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                file_keys?: string[] | undefined
-              }
+              query: { prompt?: string; agent?: string; model?: string; file_keys?: unknown }
             } & { json: AgentRunnerSessionSetup }
             output: AgentRunnerSession
             outputFormat: 'json'
@@ -2987,12 +2750,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                file_keys?: string[] | undefined
-              }
+              query: { prompt?: string; agent?: string; model?: string; file_keys?: unknown }
             } & { json: AgentRunnerSessionSetup }
             output: AgentRunnerError
             outputFormat: 'json'
@@ -3000,12 +2758,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                file_keys?: string[] | undefined
-              }
+              query: { prompt?: string; agent?: string; model?: string; file_keys?: unknown }
             } & { json: AgentRunnerSessionSetup }
             output: AgentRunnerError
             outputFormat: 'json'
@@ -3013,12 +2766,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                file_keys?: string[] | undefined
-              }
+              query: { prompt?: string; agent?: string; model?: string; file_keys?: unknown }
             } & { json: AgentRunnerSessionSetup }
             output: AgentRunnerError
             outputFormat: 'json'
@@ -3026,12 +2774,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                file_keys?: string[] | undefined
-              }
+              query: { prompt?: string; agent?: string; model?: string; file_keys?: unknown }
             } & { json: AgentRunnerSessionSetup }
             output: AgentRunnerError
             outputFormat: 'json'
@@ -3039,12 +2782,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                file_keys?: string[] | undefined
-              }
+              query: { prompt?: string; agent?: string; model?: string; file_keys?: unknown }
             } & { json: AgentRunnerSessionSetup }
             output: AgentRunnerError
             outputFormat: 'json'
@@ -3052,12 +2790,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                file_keys?: string[] | undefined
-              }
+              query: { prompt?: string; agent?: string; model?: string; file_keys?: unknown }
             } & { json: AgentRunnerSessionSetup }
             output: AgentRunnerError
             outputFormat: 'json'
@@ -3065,12 +2798,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string } } & {
-              query: {
-                prompt?: string | undefined
-                agent?: string | undefined
-                model?: string | undefined
-                file_keys?: string[] | undefined
-              }
+              query: { prompt?: string; agent?: string; model?: string; file_keys?: unknown }
             } & { json: AgentRunnerSessionSetup }
             output: Error
             outputFormat: 'json'
@@ -3095,7 +2823,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { agent_runner_id: string; agent_runner_session_id: string } } & {
-              query: { is_published?: boolean | undefined }
+              query: { is_published?: string }
             }
             output: AgentRunnerSession
             outputFormat: 'json'
@@ -3103,7 +2831,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { agent_runner_id: string; agent_runner_session_id: string } } & {
-              query: { is_published?: boolean | undefined }
+              query: { is_published?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -3188,11 +2916,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { submission_id: string } } & {
-              query: {
-                query?: string | undefined
-                page?: number | undefined
-                per_page?: number | undefined
-              }
+              query: { query?: string; page?: unknown; per_page?: unknown }
             }
             output: Submission[]
             outputFormat: 'json'
@@ -3200,11 +2924,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { submission_id: string } } & {
-              query: {
-                query?: string | undefined
-                page?: number | undefined
-                per_page?: number | undefined
-              }
+              query: { query?: string; page?: unknown; per_page?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3245,7 +2965,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { site_id: string; addon: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: ServiceInstance
             outputFormat: 'json'
@@ -3253,7 +2973,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string; addon: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3278,7 +2998,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $put:
         | {
             input: { param: { site_id: string; addon: string; instance_id: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: {}
             outputFormat: string
@@ -3286,7 +3006,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string; addon: string; instance_id: string } } & {
-              json: { [x: string]: unknown }
+              json: { [key: string]: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3342,13 +3062,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/services/': {
       $get:
         | {
-            input: { query: { search?: string | undefined } }
+            input: { query: { search?: string } }
             output: Service[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { search?: string | undefined } }
+            input: { query: { search?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -3375,7 +3095,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { addonName: string } }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 201
           }
@@ -3489,13 +3209,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: DnsZoneSetup }; output: Error; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { query: { account_slug?: string | undefined } }
+            input: { query: { account_slug?: string } }
             output: DnsZones
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { account_slug?: string | undefined } }
+            input: { query: { account_slug?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -3608,7 +3328,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { site_id: string } } & {
-              query: { page?: number | undefined; per_page?: number | undefined }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: DevServer[]
             outputFormat: 'json'
@@ -3616,7 +3336,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string } } & {
-              query: { page?: number | undefined; per_page?: number | undefined }
+              query: { page?: unknown; per_page?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -3624,26 +3344,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { site_id: string } } & { query: { branch?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { branch?: string } }
             output: DevServer[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { site_id: string } } & { query: { branch?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { branch?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
           }
       $delete:
         | {
-            input: { param: { site_id: string } } & { query: { branch?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { branch?: string } }
             output: {}
             outputFormat: string
             status: 202
           }
         | {
-            input: { param: { site_id: string } } & { query: { branch?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { branch?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -3665,8 +3385,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { site_id: string; dev_server_id: string } } & {
               json: {
                 state: 'starting' | 'live' | 'error' | 'done'
-                task_id?: string | undefined
-                error?: string | undefined
+                task_id?: string
+                error?: string
               }
             }
             output: DevServer
@@ -3677,8 +3397,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { site_id: string; dev_server_id: string } } & {
               json: {
                 state: 'starting' | 'live' | 'error' | 'done'
-                task_id?: string | undefined
-                error?: string | undefined
+                task_id?: string
+                error?: string
               }
             }
             output: {}
@@ -3762,7 +3482,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {}
-            output: { providers?: { [x: string]: ProviderDefinition } | undefined }
+            output: { providers?: { [key: string]: ProviderDefinition } }
             outputFormat: 'json'
             status: 200
           }
@@ -3831,7 +3551,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { site_id: string } } & {
-              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined }
+              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             }
             output: DatabaseResponse
             outputFormat: 'json'
@@ -3839,7 +3559,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string } } & {
-              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined }
+              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             }
             output: Error
             outputFormat: 'json'
@@ -3897,7 +3617,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { site_id: string; branch_id: string } } & {
-              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined }
+              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             }
             output: DatabaseBranchResponse
             outputFormat: 'json'
@@ -3905,7 +3625,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string; branch_id: string } } & {
-              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined }
+              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             }
             output: {}
             outputFormat: string
@@ -3913,7 +3633,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string; branch_id: string } } & {
-              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined }
+              query: { role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             }
             output: Error
             outputFormat: 'json'
@@ -3938,10 +3658,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { site_id: string; branch_id: string } } & {
-              query: {
-                force?: boolean | undefined
-                role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined
-              }
+              query: { force?: string; role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             } & { json: ResetDatabaseBranchRequest }
             output: ResetDatabaseBranchResponse
             outputFormat: 'json'
@@ -3949,10 +3666,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string; branch_id: string } } & {
-              query: {
-                force?: boolean | undefined
-                role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined
-              }
+              query: { force?: string; role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             } & { json: ResetDatabaseBranchRequest }
             output: {}
             outputFormat: string
@@ -3960,10 +3674,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string; branch_id: string } } & {
-              query: {
-                force?: boolean | undefined
-                role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined
-              }
+              query: { force?: string; role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             } & { json: ResetDatabaseBranchRequest }
             output: {}
             outputFormat: string
@@ -3971,10 +3682,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { site_id: string; branch_id: string } } & {
-              query: {
-                force?: boolean | undefined
-                role?: 'netlifydb_owner' | 'netlifydb_readonly' | undefined
-              }
+              query: { force?: string; role?: 'netlifydb_owner' | 'netlifydb_readonly' }
             } & { json: ResetDatabaseBranchRequest }
             output: Error
             outputFormat: 'json'
@@ -4058,25 +3766,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sites/:site_id/database/migrations': {
       $get:
         | {
-            input: { param: { site_id: string } } & { query: { branch?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { branch?: string } }
             output: ListDatabaseMigrationsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { site_id: string } } & { query: { branch?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { branch?: string } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { site_id: string } } & { query: { branch?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { branch?: string } }
             output: {}
             outputFormat: string
             status: 423
           }
         | {
-            input: { param: { site_id: string } } & { query: { branch?: string | undefined } }
+            input: { param: { site_id: string } } & { query: { branch?: string } }
             output: Error
             outputFormat: 'json'
             status: 200
@@ -4086,33 +3794,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/sites/:site_id/database/migrations/:name': {
       $get:
         | {
-            input: { param: { site_id: string; name: string } } & {
-              query: { branch?: string | undefined }
-            }
+            input: { param: { site_id: string; name: string } } & { query: { branch?: string } }
             output: DatabaseMigrationDetail
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { site_id: string; name: string } } & {
-              query: { branch?: string | undefined }
-            }
+            input: { param: { site_id: string; name: string } } & { query: { branch?: string } }
             output: {}
             outputFormat: string
             status: 404
           }
         | {
-            input: { param: { site_id: string; name: string } } & {
-              query: { branch?: string | undefined }
-            }
+            input: { param: { site_id: string; name: string } } & { query: { branch?: string } }
             output: {}
             outputFormat: string
             status: 423
           }
         | {
-            input: { param: { site_id: string; name: string } } & {
-              query: { branch?: string | undefined }
-            }
+            input: { param: { site_id: string; name: string } } & { query: { branch?: string } }
             output: Error
             outputFormat: 'json'
             status: 200

@@ -39,6 +39,13 @@ export async function getLogout(options?: ClientRequestOptions) {
   return await parseResponse(client.logout.$get(undefined, options))
 }
 
+export async function postLogoutBackchannel(
+  args: InferRequestType<typeof client.logout.backchannel.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.logout.backchannel.$post(args, options))
+}
+
 export async function getApiV3Autotagging(options?: ClientRequestOptions) {
   return await parseResponse(client.api.v3.autotagging.$get(undefined, options))
 }

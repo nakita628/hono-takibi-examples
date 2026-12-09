@@ -5,6 +5,73 @@ const ErrorSchema = z
   .openapi({ required: ['error'] })
   .openapi('Error')
 
+const DLQBulkActionCreatedSchema = z
+  .object({
+    actionId: z
+      .string()
+      .openapi({ description: "ID used to check the background action's progress." }),
+    total: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .openapi({
+        type: 'integer',
+        format: 'int64',
+        description:
+          'Number of failed workflow runs matching the filters when the action was created.',
+      }),
+  })
+  .openapi({ required: ['actionId', 'total'], example: { actionId: 'action_...', total: 42 } })
+  .openapi('DLQBulkActionCreated')
+
+const DLQMultipleIdsRequestSchema = z
+  .object({ dlqIds: z.array(z.string()).min(1).openapi({ description: 'DLQ IDs to process.' }) })
+  .openapi({ required: ['dlqIds'], example: { dlqIds: ['dlq_id_1', 'dlq_id_2'] } })
+  .openapi('DLQMultipleIdsRequest')
+
+const DLQMultipleWorkflowResponseSchema = z
+  .object({
+    workflowRuns: z
+      .array(
+        z
+          .object({
+            workflowRunId: z.string().openapi({ description: 'ID of the new workflow run.' }),
+            workflowCreatedAt: z
+              .preprocess(
+                (val) =>
+                  typeof val === 'number' && Number.isSafeInteger(val)
+                    ? BigInt(val)
+                    : typeof val === 'string' && /^-?\d+$/.test(val)
+                      ? BigInt(val)
+                      : val,
+                z.int64(),
+              )
+              .openapi({
+                type: 'integer',
+                format: 'int64',
+                description: 'Creation time of the new run in Unix milliseconds.',
+              }),
+            deduplicated: z
+              .boolean()
+              .exactOptional()
+              .openapi({ description: 'Whether the workflow run was deduplicated.' }),
+          })
+          .openapi({ required: ['workflowRunId', 'workflowCreatedAt'] }),
+      )
+      .openapi({
+        description:
+          'Results for the Workflow DLQ entries in the supplied ID list, in request order.',
+      }),
+  })
+  .openapi({ required: ['workflowRuns'] })
+  .openapi('DLQMultipleWorkflowResponse')
+
 const FlowControlKeySchema = z
   .object({
     flowControlKey: z
@@ -683,7 +750,7 @@ const BulkActionSchema = z
   .object({
     actionId: z.string().exactOptional().openapi({ description: 'The ID of the bulk action.' }),
     kind: z
-      .literal('cancel')
+      .enum(['cancel', 'dlq_delete', 'dlq_resume', 'dlq_restart'])
       .exactOptional()
       .openapi({ description: 'The kind of the bulk action.' }),
     state: z
@@ -708,7 +775,7 @@ const BulkActionSchema = z
         type: 'integer',
         format: 'int64',
         description:
-          'The number of in-progress workflow runs that matched the filter when the bulk action was created.',
+          'The number of workflow runs that matched the filter when the bulk action was created.',
       }),
     processed: z
       .preprocess(
@@ -764,7 +831,7 @@ const BulkActionSchema = z
       .exactOptional()
       .openapi({
         description:
-          'The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n',
+          "The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.\n",
         example: {
           workflowUrl: ['https://example.com/api/workflow'],
           label: ['label_1', 'label_2'],
@@ -773,6 +840,259 @@ const BulkActionSchema = z
   })
   .openapi({ required: [] })
   .openapi('BulkAction')
+
+const DLQMultipleIdsQueryParamsSchema = z
+  .preprocess(
+    (val) => (val === undefined || Array.isArray(val) ? val : [val]),
+    z.array(z.string()).min(1),
+  )
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'dlqIds',
+      in: 'query',
+      schema: { type: 'array', minItems: 1, items: { type: 'string' } },
+      style: 'form',
+      explode: true,
+      description:
+        'DLQ IDs to process when no JSON body is sent. Repeat this parameter or separate IDs with commas.',
+      required: false,
+    },
+  })
+
+const DLQOverrideRetriesParamsSchema = z
+  .preprocess(
+    (val) =>
+      typeof val === 'string' &&
+      /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+      (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+        ? Number(val)
+        : val,
+    z.int(),
+  )
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Retries',
+      in: 'header',
+      schema: { type: 'integer' },
+      description: 'Override the number of retries for the workflow steps.',
+      required: false,
+    },
+  })
+
+const DLQOverrideDelayParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Delay',
+      in: 'header',
+      schema: { type: 'string' },
+      description:
+        'Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).',
+      required: false,
+    },
+  })
+
+const DLQOverrideRetryDelayParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Retry-Delay',
+      in: 'header',
+      schema: { type: 'string' },
+      description: 'Override the retry delay expression for the workflow steps.',
+      required: false,
+    },
+  })
+
+const DLQOverrideFlowControlKeyParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Flow-Control-Key',
+      in: 'header',
+      schema: { type: 'string' },
+      description: 'Override the flow control key for the workflow.',
+      required: false,
+    },
+  })
+
+const DLQOverrideFlowControlValueParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Flow-Control-Value',
+      in: 'header',
+      schema: { type: 'string' },
+      description:
+        'Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.',
+      required: false,
+    },
+  })
+
+const DLQOverrideLabelParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Label',
+      in: 'header',
+      schema: { type: 'string' },
+      description:
+        'Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.',
+      required: false,
+    },
+  })
+
+const DLQOverrideFailureCallbackParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'Upstash-Failure-Callback',
+      in: 'header',
+      schema: { type: 'string' },
+      description: 'Override the failure callback URL for the workflow.',
+      required: false,
+    },
+  })
+
+const DLQFromDateFilterParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'fromDate',
+      in: 'query',
+      schema: { type: 'integer', format: 'int64' },
+      description: 'Inclusive start of the DLQ date range, in Unix milliseconds.',
+      required: false,
+    },
+  })
+
+const DLQToDateFilterParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'toDate',
+      in: 'query',
+      schema: { type: 'integer', format: 'int64' },
+      description: 'Inclusive end of the DLQ date range, in Unix milliseconds.',
+      required: false,
+    },
+  })
+
+const DLQWorkflowUrlFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'workflowUrl',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by workflow URL. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQWorkflowRunIdFilterParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'workflowRunId',
+      in: 'query',
+      schema: { type: 'string' },
+      description: 'Filter by workflow run ID.',
+      required: false,
+    },
+  })
+
+const DLQWorkflowCreatedAtFilterParamsSchema = z
+  .preprocess((val) => {
+    if (typeof val !== 'string' || !/^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val)) return val
+    if (/^-?\d+$/.test(val)) return BigInt(val)
+    const num = Number(val)
+    return Number.isSafeInteger(num) ? BigInt(num) : val
+  }, z.int64())
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'workflowCreatedAt',
+      in: 'query',
+      schema: { type: 'integer', format: 'int64' },
+      description: 'Filter by workflow creation time, in Unix milliseconds.',
+      required: false,
+    },
+  })
+
+const DLQLabelFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'label',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by workflow label. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQFailureFunctionStateFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'failureFunctionState',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by failure function state. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQCallerIpFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'callerIp',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by publisher IP address. Supports multiple values.',
+      required: false,
+    },
+  })
+
+const DLQFlowControlKeyFilterParamsSchema = z
+  .preprocess((val) => (val === undefined || Array.isArray(val) ? val : [val]), z.array(z.string()))
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'flowControlKey',
+      in: 'query',
+      schema: { type: 'array', items: { type: 'string' } },
+      description: 'Filter by flow control key. Supports multiple values.',
+      required: false,
+    },
+  })
 
 const BearerAuthSecurityScheme = {
   type: 'http',
@@ -1268,7 +1588,7 @@ export const deleteV2WorkflowsRunsRoute = createRoute({
             required: false,
             schema: { type: 'array', items: { type: 'string' } },
             description:
-              'Optional label to filter workflow runs to cancel. Supports multiple values. You can pass multiple values to match workflow runs with any of the given labels (OR logic).\n\nExamples:\n- `label=my_label`\n- `label=label_1&label=label_2`\n- `label=label_1,label_2`\n',
+              'Optional label to filter workflow runs to cancel. Supports multiple values.\n',
           },
         }),
       host: z
@@ -1424,7 +1744,7 @@ export const getV2WorkflowsBulkActionsRoute = createRoute({
   path: '/v2/workflows/bulkActions',
   tags: ['Bulk Actions'],
   summary: 'List Bulk Actions',
-  description: 'List the bulk actions created by filter-based workflow run cancels',
+  description: 'List all created bulk actions',
   request: {
     query: z.object({
       cursor: z
@@ -1519,7 +1839,7 @@ export const getV2WorkflowsBulkActionsActionIdRoute = createRoute({
             required: true,
             schema: { type: 'string' },
             description:
-              'The ID of the bulk action, as returned by a filter-based bulk cancel with `async=true`.',
+              'The ID returned by a filter-based bulk cancel or asynchronous DLQ action.',
           },
         }),
     }),
@@ -1722,8 +2042,7 @@ export const getV2WorkflowsLogsRoute = createRoute({
             schema: { type: 'array', items: { type: 'string' } },
             style: 'form',
             explode: true,
-            description:
-              'Filter workflow run by label. Supports multi-value filtering. You can pass multiple values to match workflow runs with any of the given labels (OR logic).\n\nExamples:\n- `label=my_label`\n- `label=label_1&label=label_2`\n',
+            description: 'Filter workflow run by label. Supports multi-value filtering.\n',
           },
         }),
       flowControlKey: z
@@ -1932,7 +2251,7 @@ export const getV2WorkflowsDlqRoute = createRoute({
             required: false,
             schema: { type: 'array', items: { type: 'string' } },
             description:
-              'Filter by label assigned to the workflow run. Supports multiple values. You can pass multiple values to match workflow runs with any of the given labels (OR logic).\n\nExamples:\n- `label=my_label`\n- `label=label_1&label=label_2`\n- `label=label_1,label_2`\n',
+              'Filter by label assigned to the workflow run. Supports multiple values.\n',
           },
         }),
       failureFunctionState: z
@@ -2018,27 +2337,11 @@ export const deleteV2WorkflowsDlqRoute = createRoute({
   method: 'delete',
   path: '/v2/workflows/dlq',
   tags: ['DLQ'],
-  summary: 'Bulk Delete Failed Workflow Runs',
+  summary: 'Delete Sync Bulk',
   description:
-    'Delete multiple failed workflow runs from the DLQ.\n\nWhen a workflow run fails, it is moved to the DLQ. You can manually remove a failed workflow run from the DLQ using this endpoint. This is useful for cleaning up failed runs that you no longer wish to retry or analyze.\n\nYou can either specify specific DLQ IDs to delete, or use filters to delete matching workflows.\nWhen using filters without DLQ IDs, the operation supports pagination via cursor.\n',
+    'Delete multiple failed workflow runs from the DLQ.\n\nWhen a workflow run fails, it is moved to the DLQ. You can manually remove a failed workflow run from the DLQ using this endpoint. This is useful for cleaning up failed runs that you no longer wish to retry or analyze.\n',
   request: {
     query: z.object({
-      dlqIds: z
-        .preprocess(
-          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-          z.array(z.string()),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'query',
-            name: 'dlqIds',
-            required: false,
-            schema: { type: 'array', items: { type: 'string' } },
-            description:
-              'List of specific DLQ IDs to delete. If provided, other filters are ignored.',
-          },
-        }),
       cursor: z
         .string()
         .exactOptional()
@@ -2167,7 +2470,7 @@ export const deleteV2WorkflowsDlqRoute = createRoute({
             required: false,
             schema: { type: 'array', items: { type: 'string' } },
             description:
-              'Filter by label assigned to the workflow run. Supports multiple values. You can pass multiple values to match workflow runs with any of the given labels (OR logic).\n\nExamples:\n- `label=my_label`\n- `label=label_1&label=label_2`\n- `label=label_1,label_2`\n',
+              'Filter by label assigned to the workflow run. Supports multiple values.\n',
           },
         }),
       failureFunctionState: z
@@ -2245,8 +2548,7 @@ export const deleteV2WorkflowsDlqRoute = createRoute({
                 .string()
                 .exactOptional()
                 .openapi({
-                  description:
-                    'Pagination cursor for the next batch. Only present when using filters without DLQ IDs.',
+                  description: 'Pagination cursor for the next batch, when more results remain.',
                 }),
             })
             .openapi({ required: [] }),
@@ -2257,6 +2559,168 @@ export const deleteV2WorkflowsDlqRoute = createRoute({
     401: { description: 'Unauthorized', content: { 'application/json': { schema: ErrorSchema } } },
     500: {
       description: 'Internal Server Error',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
+export const deleteV2WorkflowsDlqBulkRoute = createRoute({
+  method: 'delete',
+  path: '/v2/workflows/dlq/bulk',
+  tags: ['DLQ'],
+  summary: 'Delete Async Bulk',
+  description:
+    'Create a bulk action that deletes every failed workflow run matching the query filters.',
+  request: {
+    query: z.object({
+      fromDate: DLQFromDateFilterParamsSchema,
+      toDate: DLQToDateFilterParamsSchema,
+      workflowUrl: DLQWorkflowUrlFilterParamsSchema,
+      workflowRunId: DLQWorkflowRunIdFilterParamsSchema,
+      workflowCreatedAt: DLQWorkflowCreatedAtFilterParamsSchema,
+      label: DLQLabelFilterParamsSchema,
+      failureFunctionState: DLQFailureFunctionStateFilterParamsSchema,
+      callerIp: DLQCallerIpFilterParamsSchema,
+      flowControlKey: DLQFlowControlKeyFilterParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description:
+        'The background action was created or an identical in-progress action was returned.',
+      content: { 'application/json': { schema: DLQBulkActionCreatedSchema } },
+    },
+    412: {
+      description: 'Too many bulk actions are already in progress.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
+export const postV2WorkflowsDlqResumeBulkRoute = createRoute({
+  method: 'post',
+  path: '/v2/workflows/dlq/resume/bulk',
+  tags: ['DLQ'],
+  summary: 'Resume Async Bulk',
+  description:
+    'Create a bulk action that resumes every failed workflow run matching the query filters. Omit all filters to resume the entire Workflow DLQ.',
+  request: {
+    query: z.object({
+      fromDate: DLQFromDateFilterParamsSchema,
+      toDate: DLQToDateFilterParamsSchema,
+      workflowUrl: DLQWorkflowUrlFilterParamsSchema,
+      workflowRunId: DLQWorkflowRunIdFilterParamsSchema,
+      workflowCreatedAt: DLQWorkflowCreatedAtFilterParamsSchema,
+      label: DLQLabelFilterParamsSchema,
+      failureFunctionState: DLQFailureFunctionStateFilterParamsSchema,
+      callerIp: DLQCallerIpFilterParamsSchema,
+      flowControlKey: DLQFlowControlKeyFilterParamsSchema,
+    }),
+    headers: z.object({
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description:
+        'The background action was created or an identical in-progress action was returned.',
+      content: { 'application/json': { schema: DLQBulkActionCreatedSchema } },
+    },
+    412: {
+      description: 'Too many bulk actions are already in progress.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
+export const postV2WorkflowsDlqRestartBulkRoute = createRoute({
+  method: 'post',
+  path: '/v2/workflows/dlq/restart/bulk',
+  tags: ['DLQ'],
+  summary: 'Restart Async Bulk',
+  description:
+    'Create a bulk action that restarts every failed workflow run matching the query filters.',
+  request: {
+    query: z.object({
+      fromDate: DLQFromDateFilterParamsSchema,
+      toDate: DLQToDateFilterParamsSchema,
+      workflowUrl: DLQWorkflowUrlFilterParamsSchema,
+      workflowRunId: DLQWorkflowRunIdFilterParamsSchema,
+      workflowCreatedAt: DLQWorkflowCreatedAtFilterParamsSchema,
+      label: DLQLabelFilterParamsSchema,
+      failureFunctionState: DLQFailureFunctionStateFilterParamsSchema,
+      callerIp: DLQCallerIpFilterParamsSchema,
+      flowControlKey: DLQFlowControlKeyFilterParamsSchema,
+    }),
+    headers: z.object({
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
+    }),
+  },
+  responses: {
+    200: {
+      description:
+        'The background action was created or an identical in-progress action was returned.',
+      content: { 'application/json': { schema: DLQBulkActionCreatedSchema } },
+    },
+    412: {
+      description: 'Too many bulk actions are already in progress.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
+export const deleteV2WorkflowsDlqMultiRoute = createRoute({
+  method: 'delete',
+  path: '/v2/workflows/dlq/multi',
+  tags: ['DLQ'],
+  summary: 'Delete Multiple IDs',
+  description:
+    'Delete only the supplied DLQ entries. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters.',
+  request: {
+    query: z.object({ dlqIds: DLQMultipleIdsQueryParamsSchema }),
+    body: { content: { 'application/json': { schema: DLQMultipleIdsRequestSchema } } },
+  },
+  responses: {
+    200: {
+      description: 'The specified DLQ entries were deleted.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              deleted: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'number' && Number.isSafeInteger(val)
+                      ? BigInt(val)
+                      : typeof val === 'string' && /^-?\d+$/.test(val)
+                        ? BigInt(val)
+                        : val,
+                  z.int64(),
+                )
+                .openapi({
+                  type: 'integer',
+                  format: 'int64',
+                  description: 'Number of DLQ entries deleted.',
+                }),
+            })
+            .openapi({ required: ['deleted'] }),
+        },
+      },
+    },
+    400: {
+      description: 'The ID list is empty or contains an invalid DLQ ID.',
       content: { 'application/json': { schema: ErrorSchema } },
     },
   },
@@ -2308,7 +2772,7 @@ export const deleteV2WorkflowsDlqDlqIdRoute = createRoute({
   method: 'delete',
   path: '/v2/workflows/dlq/{dlqId}',
   tags: ['DLQ'],
-  summary: 'Delete Failed Workflow Run',
+  summary: 'Delete Single ID',
   description:
     'Delete a specific failed workflow run from the DLQ.\n\nUse this endpoint to remove a workflow from the DLQ after you have addressed the issue\nor determined that the workflow should not be retried.\n',
   request: {
@@ -2341,11 +2805,47 @@ export const deleteV2WorkflowsDlqDlqIdRoute = createRoute({
   },
 })
 
+export const postV2WorkflowsDlqResumeMultiRoute = createRoute({
+  method: 'post',
+  path: '/v2/workflows/dlq/resume/multi',
+  tags: ['DLQ'],
+  summary: 'Resume Multiple IDs',
+  description:
+    'Resume the supplied failed Workflow runs from their failed steps. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters. Non-Workflow DLQ entries are skipped.',
+  request: {
+    query: z.object({ dlqIds: DLQMultipleIdsQueryParamsSchema }),
+    headers: z.object({
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
+    }),
+    body: { content: { 'application/json': { schema: DLQMultipleIdsRequestSchema } } },
+  },
+  responses: {
+    200: {
+      description: 'The specified failed Workflow runs were resumed.',
+      content: { 'application/json': { schema: DLQMultipleWorkflowResponseSchema } },
+    },
+    400: {
+      description: 'The ID list is empty or contains an invalid DLQ ID.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+    404: {
+      description: 'A DLQ entry was not found.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
 export const postV2WorkflowsDlqResumeDlqIdRoute = createRoute({
   method: 'post',
   path: '/v2/workflows/dlq/resume/{dlqId}',
   tags: ['DLQ'],
-  summary: 'Resume Workflow from DLQ',
+  summary: 'Resume Single ID',
   description:
     'Resume a failed workflow run from the DLQ at the step where it failed, without re-running completed steps.',
   request: {
@@ -2363,101 +2863,13 @@ export const postV2WorkflowsDlqResumeDlqIdRoute = createRoute({
         }),
     }),
     headers: z.object({
-      'Upstash-Retries': z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int(),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Retries',
-            required: false,
-            schema: { type: 'integer' },
-            description: 'Override the number of retries for the remaining workflow steps.',
-          },
-        }),
-      'Upstash-Delay': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Delay',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the delay before executing the next workflow step. Format is `<value><unit>` (e.g., "10s", "5m").',
-          },
-        }),
-      'Upstash-Retry-Delay': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Retry-Delay',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the retry delay expression for the remaining workflow steps.',
-          },
-        }),
-      'Upstash-Flow-Control-Key': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Flow-Control-Key',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the flow control key for the remaining workflow steps.',
-          },
-        }),
-      'Upstash-Flow-Control-Value': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Flow-Control-Value',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.',
-          },
-        }),
-      'Upstash-Label': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Label',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the label(s) for the remaining workflow steps.\n\nYou can assign multiple labels by providing a comma-separated list.\n\nExample: `label_1,label_2`\n',
-          },
-        }),
-      'Upstash-Failure-Callback': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Failure-Callback',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the failure callback URL for the remaining workflow steps.',
-          },
-        }),
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
     }),
   },
   responses: {
@@ -2517,27 +2929,11 @@ export const postV2WorkflowsDlqResumeRoute = createRoute({
   method: 'post',
   path: '/v2/workflows/dlq/resume',
   tags: ['DLQ'],
-  summary: 'Bulk Resume Workflows from DLQ',
+  summary: 'Resume Sync Bulk',
   description:
-    "When a workflow run fails, it's automatically moved to the DLQ (Dead Letter Queue) where it can be analyzed and resumed. \n  The resume feature allows you to continue a failed workflow run from exactly where it failed, without re-executing successfully completed steps.\n\n  This is particularly useful for long-running workflows where you don't want to lose progress from successful steps when a single step fails.\n\n  When a workflow is resumed, it continues execution from the last failed step. A new workflow run ID is generated,\n  but the workflow maintains the state and results from previously completed steps.\n\n  <Note>\n    You can make changes to the workflow code as long as these changes come after the failed steps. \n    However, making changes before the failed step will break the code and is not allowed.\n\n    For more details, check out [Handle workflow route code changes](/workflow/howto/changes) page.\n  </Note>\n",
+    "When a workflow run fails, it's automatically moved to the DLQ (Dead Letter Queue) where it can be analyzed and resumed. \n  The resume feature allows you to continue a failed workflow run from exactly where it failed, without re-executing successfully completed steps.\n\n  This is particularly useful for long-running workflows where you don't want to lose progress from successful steps when a single step fails.\n\n  When a workflow is resumed, it continues execution from the last failed step. A new workflow run ID is generated,\n  but the workflow maintains the state and results from previously completed steps.\n\n  This request processes one page and returns a cursor for the next page. For all matching runs in a bulk action, use [Async Bulk](/workflow/api-reference/dlq/resume/resume-bulk-action).\n  <Note>\n    You can make changes to the workflow code as long as these changes come after the failed steps. \n    However, making changes before the failed step will break the code and is not allowed.\n\n    For more details, check out [Handle workflow route code changes](/workflow/howto/changes) page.\n  </Note>\n",
   request: {
     query: z.object({
-      dlqIds: z
-        .preprocess(
-          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-          z.array(z.string()),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'query',
-            name: 'dlqIds',
-            required: false,
-            schema: { type: 'array', items: { type: 'string' } },
-            description:
-              'List of specific DLQ IDs to resume. If provided, other filters are ignored.',
-          },
-        }),
       cursor: z
         .string()
         .exactOptional()
@@ -2567,8 +2963,7 @@ export const postV2WorkflowsDlqResumeRoute = createRoute({
             name: 'count',
             required: false,
             schema: { type: 'integer' },
-            description:
-              'Maximum number of workflows to resume. If not provided, all matching workflows will be resumed.',
+            description: 'Maximum number of workflows to resume in this page. Defaults to 100.',
           },
         }),
       fromDate: z
@@ -2719,101 +3114,13 @@ export const postV2WorkflowsDlqResumeRoute = createRoute({
         }),
     }),
     headers: z.object({
-      'Upstash-Retries': z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int(),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Retries',
-            required: false,
-            schema: { type: 'integer' },
-            description: 'Override the number of retries for the remaining workflow steps.',
-          },
-        }),
-      'Upstash-Delay': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Delay',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the delay before executing the next workflow step. Format is `<value><unit>` (e.g., "10s", "5m").',
-          },
-        }),
-      'Upstash-Retry-Delay': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Retry-Delay',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the retry delay expression for the remaining workflow steps.',
-          },
-        }),
-      'Upstash-Flow-Control-Key': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Flow-Control-Key',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the flow control key for the remaining workflow steps.',
-          },
-        }),
-      'Upstash-Flow-Control-Value': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Flow-Control-Value',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.',
-          },
-        }),
-      'Upstash-Label': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Label',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the label(s) for the remaining workflow steps.\n\nYou can assign multiple labels by providing a comma-separated list.\n\nExample: `label_1,label_2`\n',
-          },
-        }),
-      'Upstash-Failure-Callback': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Failure-Callback',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the failure callback URL for the remaining workflow steps.',
-          },
-        }),
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
     }),
   },
   responses: {
@@ -2881,11 +3188,47 @@ export const postV2WorkflowsDlqResumeRoute = createRoute({
   },
 })
 
+export const postV2WorkflowsDlqRestartMultiRoute = createRoute({
+  method: 'post',
+  path: '/v2/workflows/dlq/restart/multi',
+  tags: ['DLQ'],
+  summary: 'Restart Multiple IDs',
+  description:
+    'Restart the supplied failed Workflow runs from their first steps. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters. Non-Workflow DLQ entries are skipped.',
+  request: {
+    query: z.object({ dlqIds: DLQMultipleIdsQueryParamsSchema }),
+    headers: z.object({
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
+    }),
+    body: { content: { 'application/json': { schema: DLQMultipleIdsRequestSchema } } },
+  },
+  responses: {
+    200: {
+      description: 'The specified failed Workflow runs were restarted.',
+      content: { 'application/json': { schema: DLQMultipleWorkflowResponseSchema } },
+    },
+    400: {
+      description: 'The ID list is empty or contains an invalid DLQ ID.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+    404: {
+      description: 'A DLQ entry was not found.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+})
+
 export const postV2WorkflowsDlqRestartDlqIdRoute = createRoute({
   method: 'post',
   path: '/v2/workflows/dlq/restart/{dlqId}',
   tags: ['DLQ'],
-  summary: 'Restart Workflow from DLQ',
+  summary: 'Restart Single ID',
   description:
     'Restart a failed workflow run from the DLQ. The workflow will start from the beginning.\n\nUnlike resume, which continues from where the workflow failed, restart executes the entire workflow\nfrom the first step. A new workflow run ID is generated and all steps will be executed again.\n',
   request: {
@@ -2903,101 +3246,13 @@ export const postV2WorkflowsDlqRestartDlqIdRoute = createRoute({
         }),
     }),
     headers: z.object({
-      'Upstash-Retries': z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int(),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Retries',
-            required: false,
-            schema: { type: 'integer' },
-            description: 'Override the number of retries for the workflow steps.',
-          },
-        }),
-      'Upstash-Delay': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Delay',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the delay before executing the workflow. Format is `<value><unit>` (e.g., "10s", "5m").',
-          },
-        }),
-      'Upstash-Retry-Delay': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Retry-Delay',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the retry delay expression for the workflow steps.',
-          },
-        }),
-      'Upstash-Flow-Control-Key': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Flow-Control-Key',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the flow control key for the workflow.',
-          },
-        }),
-      'Upstash-Flow-Control-Value': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Flow-Control-Value',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.',
-          },
-        }),
-      'Upstash-Label': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Label',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the label(s) for the workflow.\n\nYou can assign multiple labels by providing a comma-separated list.\n\nExample: `label_1,label_2`\n',
-          },
-        }),
-      'Upstash-Failure-Callback': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Failure-Callback',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the failure callback URL for the workflow.',
-          },
-        }),
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
     }),
   },
   responses: {
@@ -3057,27 +3312,11 @@ export const postV2WorkflowsDlqRestartRoute = createRoute({
   method: 'post',
   path: '/v2/workflows/dlq/restart',
   tags: ['DLQ'],
-  summary: 'Bulk Restart Workflows from DLQ',
+  summary: 'Restart Sync Bulk',
   description:
-    'Restart multiple failed workflow runs from the DLQ. Each workflow will start from the beginning.\n\nUnlike resume, which continues from where workflows failed, restart executes the entire workflows\nfrom the first step. New workflow run IDs are generated and all steps will be executed again.\n\nA maximum of 50 workflow runs can be restarted per request. If more runs are available, a cursor is returned, which can be used in subsequent requests to continue the operation. When no cursor is returned, all entries have been processed.\nEach restarted workflow run is assigned a new random Run ID.\n',
+    'Restart multiple failed workflow runs from the DLQ. Each workflow will start from the beginning.\n\nUnlike resume, which continues from where workflows failed, restart executes the entire workflows\nfrom the first step. New workflow run IDs are generated and all steps will be executed again.\n\nA maximum of 50 workflow runs can be restarted per request. If more runs are available, a cursor is returned, which can be used in subsequent requests to continue the operation. When no cursor is returned, all entries have been processed.\nEach restarted workflow run is assigned a new random Run ID.\nFor all matching runs in a bulk action, use [Async Bulk](/workflow/api-reference/dlq/restart/restart-bulk-action).\nTo restart specific entries, use [Multiple IDs](/workflow/api-reference/dlq/restart/restart-list-of-ids).\n',
   request: {
     query: z.object({
-      dlqIds: z
-        .preprocess(
-          (val) => (val === undefined || Array.isArray(val) ? val : [val]),
-          z.array(z.string()),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'query',
-            name: 'dlqIds',
-            required: false,
-            schema: { type: 'array', items: { type: 'string' } },
-            description:
-              'List of specific DLQ IDs to restart. If provided, other filters are ignored.',
-          },
-        }),
       cursor: z
         .string()
         .exactOptional()
@@ -3107,8 +3346,7 @@ export const postV2WorkflowsDlqRestartRoute = createRoute({
             name: 'count',
             required: false,
             schema: { type: 'integer' },
-            description:
-              'Maximum number of workflows to restart. If not provided, all matching workflows will be restarted.',
+            description: 'Maximum number of workflows to restart in this page (up to 50).',
           },
         }),
       fromDate: z
@@ -3259,101 +3497,13 @@ export const postV2WorkflowsDlqRestartRoute = createRoute({
         }),
     }),
     headers: z.object({
-      'Upstash-Retries': z
-        .preprocess(
-          (val) =>
-            typeof val === 'string' &&
-            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
-            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
-              ? Number(val)
-              : val,
-          z.int(),
-        )
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Retries',
-            required: false,
-            schema: { type: 'integer' },
-            description: 'Override the number of retries for the workflow steps.',
-          },
-        }),
-      'Upstash-Delay': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Delay',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the delay before executing the workflows. Format is `<value><unit>` (e.g., "10s", "5m").',
-          },
-        }),
-      'Upstash-Retry-Delay': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Retry-Delay',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the retry delay expression for the workflow steps.',
-          },
-        }),
-      'Upstash-Flow-Control-Key': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Flow-Control-Key',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the flow control key for the workflows.',
-          },
-        }),
-      'Upstash-Flow-Control-Value': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Flow-Control-Value',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.',
-          },
-        }),
-      'Upstash-Label': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Label',
-            required: false,
-            schema: { type: 'string' },
-            description:
-              'Override the label(s) for the workflows.\n\nYou can assign multiple labels by providing a comma-separated list.\n\nExample: `label_1,label_2`\n',
-          },
-        }),
-      'Upstash-Failure-Callback': z
-        .string()
-        .exactOptional()
-        .openapi({
-          param: {
-            in: 'header',
-            name: 'Upstash-Failure-Callback',
-            required: false,
-            schema: { type: 'string' },
-            description: 'Override the failure callback URL for the workflows.',
-          },
-        }),
+      'Upstash-Retries': DLQOverrideRetriesParamsSchema,
+      'Upstash-Delay': DLQOverrideDelayParamsSchema,
+      'Upstash-Retry-Delay': DLQOverrideRetryDelayParamsSchema,
+      'Upstash-Flow-Control-Key': DLQOverrideFlowControlKeyParamsSchema,
+      'Upstash-Flow-Control-Value': DLQOverrideFlowControlValueParamsSchema,
+      'Upstash-Label': DLQOverrideLabelParamsSchema,
+      'Upstash-Failure-Callback': DLQOverrideFailureCallbackParamsSchema,
     }),
   },
   responses: {
@@ -3426,8 +3576,6 @@ export const postV2WorkflowsDlqCallbackDlqIdRoute = createRoute({
   path: '/v2/workflows/dlq/callback/{dlqId}',
   tags: ['DLQ'],
   summary: 'Retry Failure Callback',
-  description:
-    'If the failure callback for a workflow run has failed, you can use this endpoint to manually trigger the failure callback again. \nThis is useful for ensuring that your system is notified of workflow failures even if the original callback attempt did not succeed.\n\nThe state of the failure callback for each workflow run is included in the DLQ message response as failureCallbackInfo.state. \nYou can filter for all workflow runs with a failed failure callback by using the failureCallbackState filter when listing workflow runs in the DLQ with the `/v2/workflows/dlq` endpoint.\n',
   request: {
     params: z.object({
       dlqId: z
@@ -3499,8 +3647,6 @@ export const deleteV2WorkflowsDlqCallbackDlqIdRoute = createRoute({
   path: '/v2/workflows/dlq/callback/{dlqId}',
   tags: ['DLQ'],
   summary: 'Cancel In-Progress Failure Callback',
-  description:
-    "Cancel an in-progress failure callback for a failed workflow.\n\nWhen you retry a failed failure callback using the POST endpoint, it enters an in-progress state.\nThis endpoint allows you to cancel that in-progress callback before it completes.\n\nThe callback must be in an in-progress state. If there's no in-progress callback,\nthe request will fail with a 400 error.\n",
   request: {
     params: z.object({
       dlqId: z

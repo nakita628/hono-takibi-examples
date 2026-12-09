@@ -1,13 +1,13 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteConnectionConnectionIdRoute,
-  getConnectionConnectionIdRoute,
   getConnectionRoute,
-  patchConnectionConnectionIdMetadataRoute,
+  postConnectionRoute,
+  getConnectionConnectionIdRoute,
+  deleteConnectionConnectionIdRoute,
+  postConnectionMetadataRoute,
   patchConnectionMetadataRoute,
   postConnectionConnectionIdMetadataRoute,
-  postConnectionMetadataRoute,
-  postConnectionRoute,
+  patchConnectionConnectionIdMetadataRoute,
 } from '../routes'
 
 export const getConnectionRouteHandler: RouteHandler<typeof getConnectionRoute> = async (c) => {

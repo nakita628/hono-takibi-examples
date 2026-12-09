@@ -523,6 +523,62 @@ export function useSuspenseLogout<
   )
 }
 
+export function getPostLogoutBackchannelMutationKey() {
+  return ['logout', '/logout/backchannel', 'POST'] as const
+}
+
+export function getPostLogoutBackchannelMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.logout.backchannel.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.logout.backchannel.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostLogoutBackchannelMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.logout.backchannel.$post>) {
+      return parseResponse(client.logout.backchannel.$post(args, options))
+    },
+  })
+}
+
+export function usePostLogoutBackchannel<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.logout.backchannel.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.logout.backchannel.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostLogoutBackchannelMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getApiV3AutotaggingQueryKey() {
   return ['api', '/api/v3/autotagging'] as const
 }
@@ -17558,7 +17614,7 @@ export function getQueryOptions<
   })
 }
 
-export function use<
+export function useGet<
   TData = Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.index.$get>>>>>,
   TError = DefaultError,
 >(
@@ -17584,7 +17640,7 @@ export function use<
   )
 }
 
-export function useSuspense<
+export function useSuspenseGet<
   TData = Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.index.$get>>>>>,
   TError = DefaultError,
 >(

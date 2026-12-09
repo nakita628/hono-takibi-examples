@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteTagsTagIdRoute,
   getTagsRoute,
-  getTagsTagIdBookmarksRoute,
-  getTagsTagIdRoute,
-  patchTagsTagIdRoute,
   postTagsRoute,
+  getTagsTagIdRoute,
+  deleteTagsTagIdRoute,
+  patchTagsTagIdRoute,
+  getTagsTagIdBookmarksRoute,
 } from '../routes'
 
 export const getTagsRouteHandler: RouteHandler<typeof getTagsRoute> = async (c) => {

@@ -151,6 +151,41 @@ const RatingsSchema = z
   .openapi({ required: [] })
   .openapi('Ratings')
 
+const MediaInfoAudioStreamResourceSchema = z
+  .strictObject({
+    language: z.string().nullable().exactOptional(),
+    codec: z.string().nullable().exactOptional(),
+    profile: z.string().nullable().exactOptional(),
+    bitrate: z
+      .preprocess(
+        (val) =>
+          typeof val === 'number' && Number.isSafeInteger(val)
+            ? BigInt(val)
+            : typeof val === 'string' && /^-?\d+$/.test(val)
+              ? BigInt(val)
+              : val,
+        z.int64(),
+      )
+      .exactOptional()
+      .openapi({ type: 'integer', format: 'int64' }),
+    channels: z.float64().exactOptional(),
+    channelPositions: z.string().nullable().exactOptional(),
+    title: z.string().nullable().exactOptional(),
+  })
+  .openapi({ required: [] })
+  .openapi('MediaInfoAudioStreamResource')
+
+const MediaInfoSubtitleStreamResourceSchema = z
+  .strictObject({
+    language: z.string().nullable().exactOptional(),
+    format: z.string().nullable().exactOptional(),
+    title: z.string().nullable().exactOptional(),
+    forced: z.boolean().nullable().exactOptional(),
+    hearingImpaired: z.boolean().nullable().exactOptional(),
+  })
+  .openapi({ required: [] })
+  .openapi('MediaInfoSubtitleStreamResource')
+
 const MediaInfoResourceSchema = z
   .strictObject({
     id: z.int32().exactOptional(),
@@ -165,11 +200,11 @@ const MediaInfoResourceSchema = z
         z.int64(),
       )
       .exactOptional()
-      .openapi({ type: 'integer', format: 'int64' }),
-    audioChannels: z.float64().exactOptional(),
-    audioCodec: z.string().nullable().exactOptional(),
-    audioLanguages: z.string().nullable().exactOptional(),
-    audioStreamCount: z.int32().exactOptional(),
+      .openapi({ type: 'integer', format: 'int64', deprecated: true }),
+    audioChannels: z.float64().exactOptional().openapi({ deprecated: true }),
+    audioCodec: z.string().nullable().exactOptional().openapi({ deprecated: true }),
+    audioLanguages: z.string().nullable().exactOptional().openapi({ deprecated: true }),
+    audioStreamCount: z.int32().exactOptional().openapi({ deprecated: true }),
     videoBitDepth: z.int32().exactOptional(),
     videoBitrate: z
       .preprocess(
@@ -190,7 +225,9 @@ const MediaInfoResourceSchema = z
     resolution: z.string().nullable().exactOptional(),
     runTime: z.string().nullable().exactOptional(),
     scanType: z.string().nullable().exactOptional(),
-    subtitles: z.string().nullable().exactOptional(),
+    subtitles: z.string().nullable().exactOptional().openapi({ deprecated: true }),
+    audioStreams: z.array(MediaInfoAudioStreamResourceSchema).nullable().exactOptional(),
+    subtitleStreams: z.array(MediaInfoSubtitleStreamResourceSchema).nullable().exactOptional(),
   })
   .openapi({ required: [] })
   .openapi('MediaInfoResource')
@@ -950,7 +987,7 @@ type ReleaseResourceType = {
   seeders?: number | null
   leechers?: number | null
   protocol?: z.infer<typeof DownloadProtocolSchema>
-  indexerFlags?: unknown
+  indexerFlags?: any
   movieId?: number | null
   downloadClientId?: number | null
   downloadClient?: string | null
@@ -2712,6 +2749,18 @@ export const getLoginSsoRoute = createRoute({
         .openapi({
           param: { name: 'returnUrl', in: 'query', schema: { type: 'string' }, required: false },
         }),
+      rememberMe: z
+        .stringbool()
+        .default(false)
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'rememberMe',
+            in: 'query',
+            schema: { type: 'boolean', default: false },
+            required: false,
+          },
+        }),
     }),
   },
   responses: { 302: { description: 'Found' } },
@@ -2744,7 +2793,15 @@ export const postLoginRoute = createRoute({
             .object({
               username: z.string().exactOptional(),
               password: z.string().exactOptional(),
-              rememberMe: z.string().exactOptional(),
+              rememberMe: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .exactOptional(),
             })
             .openapi({ required: [] }),
           encoding: { username: {}, password: {}, rememberMe: {} },

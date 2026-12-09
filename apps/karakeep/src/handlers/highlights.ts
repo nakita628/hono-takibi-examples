@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteHighlightsHighlightIdRoute,
-  getHighlightsHighlightIdRoute,
   getHighlightsRoute,
-  patchHighlightsHighlightIdRoute,
   postHighlightsRoute,
+  getHighlightsHighlightIdRoute,
+  deleteHighlightsHighlightIdRoute,
+  patchHighlightsHighlightIdRoute,
 } from '../routes'
 
 export const getHighlightsRouteHandler: RouteHandler<typeof getHighlightsRoute> = async (c) => {

@@ -1,11 +1,5 @@
-import { injectQuery, queryOptions } from '@tanstack/angular-query-experimental'
-import type {
-  CreateQueryOptions,
-  DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, queryOptions } from '@tanstack/angular-query'
+import type { CreateQueryOptions, DefaultError } from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -134,12 +128,11 @@ export function injectBill<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getBillQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressQueryKey(
@@ -199,12 +192,11 @@ export function injectBillCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getBillCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeQueryKey(
@@ -279,7 +271,6 @@ export function injectBillCongressBillType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -287,7 +278,7 @@ export function injectBillCongressBillType<
       ...getBillCongressBillTypeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberQueryKey(
@@ -366,7 +357,6 @@ export function injectBillCongressBillTypeBillNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -374,7 +364,7 @@ export function injectBillCongressBillTypeBillNumber<
       ...getBillCongressBillTypeBillNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberActionsQueryKey(
@@ -471,7 +461,6 @@ export function injectBillCongressBillTypeBillNumberActions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -479,7 +468,7 @@ export function injectBillCongressBillTypeBillNumberActions<
       ...getBillCongressBillTypeBillNumberActionsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberAmendmentsQueryKey(
@@ -576,7 +565,6 @@ export function injectBillCongressBillTypeBillNumberAmendments<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -587,7 +575,7 @@ export function injectBillCongressBillTypeBillNumberAmendments<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberCommitteesQueryKey(
@@ -684,7 +672,6 @@ export function injectBillCongressBillTypeBillNumberCommittees<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -695,7 +682,7 @@ export function injectBillCongressBillTypeBillNumberCommittees<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberCosponsorsQueryKey(
@@ -792,7 +779,6 @@ export function injectBillCongressBillTypeBillNumberCosponsors<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -803,7 +789,7 @@ export function injectBillCongressBillTypeBillNumberCosponsors<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberRelatedbillsQueryKey(
@@ -900,7 +886,6 @@ export function injectBillCongressBillTypeBillNumberRelatedbills<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -911,7 +896,7 @@ export function injectBillCongressBillTypeBillNumberRelatedbills<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberSubjectsQueryKey(
@@ -1008,7 +993,6 @@ export function injectBillCongressBillTypeBillNumberSubjects<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1019,7 +1003,7 @@ export function injectBillCongressBillTypeBillNumberSubjects<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberSummariesQueryKey(
@@ -1116,7 +1100,6 @@ export function injectBillCongressBillTypeBillNumberSummaries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1127,7 +1110,7 @@ export function injectBillCongressBillTypeBillNumberSummaries<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberTextQueryKey(
@@ -1220,7 +1203,6 @@ export function injectBillCongressBillTypeBillNumberText<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1228,7 +1210,7 @@ export function injectBillCongressBillTypeBillNumberText<
       ...getBillCongressBillTypeBillNumberTextQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBillCongressBillTypeBillNumberTitlesQueryKey(
@@ -1325,7 +1307,6 @@ export function injectBillCongressBillTypeBillNumberTitles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1333,7 +1314,7 @@ export function injectBillCongressBillTypeBillNumberTitles<
       ...getBillCongressBillTypeBillNumberTitlesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getLawCongressQueryKey(
@@ -1393,12 +1374,11 @@ export function injectLawCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getLawCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getLawCongressLawTypeQueryKey(
@@ -1473,12 +1453,11 @@ export function injectLawCongressLawType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getLawCongressLawTypeQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getLawCongressLawTypeLawNumberQueryKey(
@@ -1555,7 +1534,6 @@ export function injectLawCongressLawTypeLawNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1563,7 +1541,7 @@ export function injectLawCongressLawTypeLawNumber<
       ...getLawCongressLawTypeLawNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAmendmentQueryKey(args: InferRequestType<typeof client.amendment.$get>) {
@@ -1612,12 +1590,11 @@ export function injectAmendment<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAmendmentQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAmendmentCongressQueryKey(
@@ -1686,12 +1663,11 @@ export function injectAmendmentCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getAmendmentCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getAmendmentCongressAmendmentTypeQueryKey(
@@ -1766,7 +1742,6 @@ export function injectAmendmentCongressAmendmentType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1774,7 +1749,7 @@ export function injectAmendmentCongressAmendmentType<
       ...getAmendmentCongressAmendmentTypeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAmendmentCongressAmendmentTypeAmendmentNumberQueryKey(
@@ -1871,7 +1846,6 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1882,7 +1856,7 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumber<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAmendmentCongressAmendmentTypeAmendmentNumberActionsQueryKey(
@@ -1983,7 +1957,6 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumberActions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1994,7 +1967,7 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumberActions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAmendmentCongressAmendmentTypeAmendmentNumberCosponsorsQueryKey(
@@ -2095,7 +2068,6 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumberCosponsors<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2106,7 +2078,7 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumberCosponsors<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAmendmentCongressAmendmentTypeAmendmentNumberAmendmentsQueryKey(
@@ -2207,7 +2179,6 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumberAmendments<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2218,7 +2189,7 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumberAmendments<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getAmendmentCongressAmendmentTypeAmendmentNumberTextQueryKey(
@@ -2315,7 +2286,6 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumberText<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2326,7 +2296,7 @@ export function injectAmendmentCongressAmendmentTypeAmendmentNumberText<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSummariesQueryKey(args: InferRequestType<typeof client.summaries.$get>) {
@@ -2375,12 +2345,11 @@ export function injectSummaries<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSummariesQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSummariesCongressQueryKey(
@@ -2449,12 +2418,11 @@ export function injectSummariesCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSummariesCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSummariesCongressBillTypeQueryKey(
@@ -2529,7 +2497,6 @@ export function injectSummariesCongressBillType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2537,7 +2504,7 @@ export function injectSummariesCongressBillType<
       ...getSummariesCongressBillTypeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCongressQueryKey(args: InferRequestType<typeof client.congress.$get>) {
@@ -2584,12 +2551,11 @@ export function injectCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCongressCongressQueryKey(
@@ -2653,12 +2619,11 @@ export function injectCongressCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCongressCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCongressCurrentQueryKey(
@@ -2711,12 +2676,11 @@ export function injectCongressCurrent<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCongressCurrentQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMemberQueryKey(args: InferRequestType<typeof client.member.$get>) {
@@ -2759,12 +2723,11 @@ export function injectMember<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMemberQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMemberBioguideIdQueryKey(
@@ -2828,12 +2791,11 @@ export function injectMemberBioguideId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMemberBioguideIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMemberBioguideIdSponsoredLegislationQueryKey(
@@ -2914,7 +2876,6 @@ export function injectMemberBioguideIdSponsoredLegislation<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2922,7 +2883,7 @@ export function injectMemberBioguideIdSponsoredLegislation<
       ...getMemberBioguideIdSponsoredLegislationQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMemberBioguideIdCosponsoredLegislationQueryKey(
@@ -3007,7 +2968,6 @@ export function injectMemberBioguideIdCosponsoredLegislation<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3018,7 +2978,7 @@ export function injectMemberBioguideIdCosponsoredLegislation<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMemberCongressCongressQueryKey(
@@ -3093,7 +3053,6 @@ export function injectMemberCongressCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3101,7 +3060,7 @@ export function injectMemberCongressCongress<
       ...getMemberCongressCongressQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMemberStateCodeQueryKey(
@@ -3165,12 +3124,11 @@ export function injectMemberStateCode<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getMemberStateCodeQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getMemberStateCodeDistrictQueryKey(
@@ -3245,7 +3203,6 @@ export function injectMemberStateCodeDistrict<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3253,7 +3210,7 @@ export function injectMemberStateCodeDistrict<
       ...getMemberStateCodeDistrictQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getMemberCongressCongressStateCodeDistrictQueryKey(
@@ -3350,7 +3307,6 @@ export function injectMemberCongressCongressStateCodeDistrict<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3361,7 +3317,7 @@ export function injectMemberCongressCongressStateCodeDistrict<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHouseVoteQueryKey(
@@ -3416,12 +3372,11 @@ export function injectHouseVote<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getHouseVoteQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getHouseVoteCongressQueryKey(
@@ -3492,12 +3447,11 @@ export function injectHouseVoteCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getHouseVoteCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getHouseVoteCongressSessionQueryKey(
@@ -3572,7 +3526,6 @@ export function injectHouseVoteCongressSession<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3580,7 +3533,7 @@ export function injectHouseVoteCongressSession<
       ...getHouseVoteCongressSessionQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHouseVoteCongressSessionVoteNumberQueryKey(
@@ -3673,7 +3626,6 @@ export function injectHouseVoteCongressSessionVoteNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3681,7 +3633,7 @@ export function injectHouseVoteCongressSessionVoteNumber<
       ...getHouseVoteCongressSessionVoteNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHouseVoteCongressSessionVoteNumberMembersQueryKey(
@@ -3778,7 +3730,6 @@ export function injectHouseVoteCongressSessionVoteNumberMembers<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -3789,7 +3740,7 @@ export function injectHouseVoteCongressSessionVoteNumberMembers<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeQueryKey(args: InferRequestType<typeof client.committee.$get>) {
@@ -3838,12 +3789,11 @@ export function injectCommittee<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCommitteeQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeChamberQueryKey(
@@ -3907,12 +3857,11 @@ export function injectCommitteeChamber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCommitteeChamberQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeCongressQueryKey(
@@ -3981,12 +3930,11 @@ export function injectCommitteeCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCommitteeCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeCongressChamberQueryKey(
@@ -4061,7 +4009,6 @@ export function injectCommitteeCongressChamber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4069,7 +4016,7 @@ export function injectCommitteeCongressChamber<
       ...getCommitteeCongressChamberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeChamberCommitteeCodeQueryKey(
@@ -4144,7 +4091,6 @@ export function injectCommitteeChamberCommitteeCode<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4152,7 +4098,7 @@ export function injectCommitteeChamberCommitteeCode<
       ...getCommitteeChamberCommitteeCodeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeCongressChamberCommitteeCodeQueryKey(
@@ -4243,7 +4189,6 @@ export function injectCommitteeCongressChamberCommitteeCode<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4251,7 +4196,7 @@ export function injectCommitteeCongressChamberCommitteeCode<
       ...getCommitteeCongressChamberCommitteeCodeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeChamberCommitteeCodeBillsQueryKey(
@@ -4336,7 +4281,6 @@ export function injectCommitteeChamberCommitteeCodeBills<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4344,7 +4288,7 @@ export function injectCommitteeChamberCommitteeCodeBills<
       ...getCommitteeChamberCommitteeCodeBillsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeChamberCommitteeCodeReportsQueryKey(
@@ -4435,7 +4379,6 @@ export function injectCommitteeChamberCommitteeCodeReports<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4443,7 +4386,7 @@ export function injectCommitteeChamberCommitteeCodeReports<
       ...getCommitteeChamberCommitteeCodeReportsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeChamberCommitteeCodeNominationsQueryKey(
@@ -4536,7 +4479,6 @@ export function injectCommitteeChamberCommitteeCodeNominations<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4547,7 +4489,7 @@ export function injectCommitteeChamberCommitteeCodeNominations<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeChamberCommitteeCodeHouseCommunicationQueryKey(
@@ -4644,7 +4586,6 @@ export function injectCommitteeChamberCommitteeCodeHouseCommunication<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4655,7 +4596,7 @@ export function injectCommitteeChamberCommitteeCodeHouseCommunication<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeChamberCommitteeCodeSenateCommunicationQueryKey(
@@ -4752,7 +4693,6 @@ export function injectCommitteeChamberCommitteeCodeSenateCommunication<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4763,7 +4703,7 @@ export function injectCommitteeChamberCommitteeCodeSenateCommunication<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeReportQueryKey(
@@ -4827,12 +4767,11 @@ export function injectCommitteeReport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCommitteeReportQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeReportCongressQueryKey(
@@ -4907,7 +4846,6 @@ export function injectCommitteeReportCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -4915,7 +4853,7 @@ export function injectCommitteeReportCongress<
       ...getCommitteeReportCongressQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeReportCongressReportTypeQueryKey(
@@ -4996,7 +4934,6 @@ export function injectCommitteeReportCongressReportType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5004,7 +4941,7 @@ export function injectCommitteeReportCongressReportType<
       ...getCommitteeReportCongressReportTypeQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeReportCongressReportTypeReportNumberQueryKey(
@@ -5105,7 +5042,6 @@ export function injectCommitteeReportCongressReportTypeReportNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5116,7 +5052,7 @@ export function injectCommitteeReportCongressReportTypeReportNumber<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeReportCongressReportTypeReportNumberTextQueryKey(
@@ -5217,7 +5153,6 @@ export function injectCommitteeReportCongressReportTypeReportNumberText<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5228,7 +5163,7 @@ export function injectCommitteeReportCongressReportTypeReportNumberText<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteePrintQueryKey(
@@ -5292,12 +5227,11 @@ export function injectCommitteePrint<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCommitteePrintQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteePrintCongressQueryKey(
@@ -5372,7 +5306,6 @@ export function injectCommitteePrintCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5380,7 +5313,7 @@ export function injectCommitteePrintCongress<
       ...getCommitteePrintCongressQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteePrintCongressChamberQueryKey(
@@ -5457,7 +5390,6 @@ export function injectCommitteePrintCongressChamber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5465,7 +5397,7 @@ export function injectCommitteePrintCongressChamber<
       ...getCommitteePrintCongressChamberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteePrintCongressChamberJacketNumberQueryKey(
@@ -5562,7 +5494,6 @@ export function injectCommitteePrintCongressChamberJacketNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5573,7 +5504,7 @@ export function injectCommitteePrintCongressChamberJacketNumber<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteePrintCongressChamberJacketNumberTextQueryKey(
@@ -5674,7 +5605,6 @@ export function injectCommitteePrintCongressChamberJacketNumberText<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5685,7 +5615,7 @@ export function injectCommitteePrintCongressChamberJacketNumberText<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeMeetingQueryKey(
@@ -5749,12 +5679,11 @@ export function injectCommitteeMeeting<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCommitteeMeetingQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeMeetingCongressQueryKey(
@@ -5829,7 +5758,6 @@ export function injectCommitteeMeetingCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5837,7 +5765,7 @@ export function injectCommitteeMeetingCongress<
       ...getCommitteeMeetingCongressQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeMeetingCongressChamberQueryKey(
@@ -5916,7 +5844,6 @@ export function injectCommitteeMeetingCongressChamber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -5924,7 +5851,7 @@ export function injectCommitteeMeetingCongressChamber<
       ...getCommitteeMeetingCongressChamberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCommitteeMeetingCongressChamberEventIdQueryKey(
@@ -6021,7 +5948,6 @@ export function injectCommitteeMeetingCongressChamberEventId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6032,7 +5958,7 @@ export function injectCommitteeMeetingCongressChamberEventId<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHearingQueryKey(args: InferRequestType<typeof client.hearing.$get>) {
@@ -6079,12 +6005,11 @@ export function injectHearing<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getHearingQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getHearingCongressQueryKey(
@@ -6148,12 +6073,11 @@ export function injectHearingCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getHearingCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getHearingCongressChamberQueryKey(
@@ -6228,7 +6152,6 @@ export function injectHearingCongressChamber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6236,7 +6159,7 @@ export function injectHearingCongressChamber<
       ...getHearingCongressChamberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHearingCongressChamberJacketNumberQueryKey(
@@ -6323,7 +6246,6 @@ export function injectHearingCongressChamberJacketNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6331,7 +6253,7 @@ export function injectHearingCongressChamberJacketNumber<
       ...getHearingCongressChamberJacketNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCongressionalRecordQueryKey(
@@ -6400,12 +6322,11 @@ export function injectCongressionalRecord<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCongressionalRecordQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDailyCongressionalRecordQueryKey(
@@ -6480,7 +6401,6 @@ export function injectDailyCongressionalRecord<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6488,7 +6408,7 @@ export function injectDailyCongressionalRecord<
       ...getDailyCongressionalRecordQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDailyCongressionalRecordVolumeNumberQueryKey(
@@ -6569,7 +6489,6 @@ export function injectDailyCongressionalRecordVolumeNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6577,7 +6496,7 @@ export function injectDailyCongressionalRecordVolumeNumber<
       ...getDailyCongressionalRecordVolumeNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDailyCongressionalRecordVolumeNumberIssueNumberQueryKey(
@@ -6678,7 +6597,6 @@ export function injectDailyCongressionalRecordVolumeNumberIssueNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6689,7 +6607,7 @@ export function injectDailyCongressionalRecordVolumeNumberIssueNumber<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDailyCongressionalRecordVolumeNumberIssueNumberArticlesQueryKey(
@@ -6790,7 +6708,6 @@ export function injectDailyCongressionalRecordVolumeNumberIssueNumberArticles<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6801,7 +6718,7 @@ export function injectDailyCongressionalRecordVolumeNumberIssueNumberArticles<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBoundCongressionalRecordQueryKey(
@@ -6876,7 +6793,6 @@ export function injectBoundCongressionalRecord<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6884,7 +6800,7 @@ export function injectBoundCongressionalRecord<
       ...getBoundCongressionalRecordQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBoundCongressionalRecordYearQueryKey(
@@ -6959,7 +6875,6 @@ export function injectBoundCongressionalRecordYear<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -6967,7 +6882,7 @@ export function injectBoundCongressionalRecordYear<
       ...getBoundCongressionalRecordYearQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBoundCongressionalRecordYearMonthQueryKey(
@@ -7052,7 +6967,6 @@ export function injectBoundCongressionalRecordYearMonth<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7060,7 +6974,7 @@ export function injectBoundCongressionalRecordYearMonth<
       ...getBoundCongressionalRecordYearMonthQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getBoundCongressionalRecordYearMonthDayQueryKey(
@@ -7161,7 +7075,6 @@ export function injectBoundCongressionalRecordYearMonthDay<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7169,7 +7082,7 @@ export function injectBoundCongressionalRecordYearMonthDay<
       ...getBoundCongressionalRecordYearMonthDayQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHouseCommunicationQueryKey(
@@ -7238,12 +7151,11 @@ export function injectHouseCommunication<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getHouseCommunicationQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getHouseCommunicationCongressQueryKey(
@@ -7318,7 +7230,6 @@ export function injectHouseCommunicationCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7326,7 +7237,7 @@ export function injectHouseCommunicationCongress<
       ...getHouseCommunicationCongressQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHouseCommunicationCongressCommunicationTypeQueryKey(
@@ -7423,7 +7334,6 @@ export function injectHouseCommunicationCongressCommunicationType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7434,7 +7344,7 @@ export function injectHouseCommunicationCongressCommunicationType<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHouseCommunicationCongressCommunicationTypeCommunicationNumberQueryKey(
@@ -7534,7 +7444,6 @@ export function injectHouseCommunicationCongressCommunicationTypeCommunicationNu
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7545,7 +7454,7 @@ export function injectHouseCommunicationCongressCommunicationTypeCommunicationNu
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHouseRequirementQueryKey(
@@ -7609,12 +7518,11 @@ export function injectHouseRequirement<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getHouseRequirementQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getHouseRequirementRequirementNumberQueryKey(
@@ -7691,7 +7599,6 @@ export function injectHouseRequirementRequirementNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7699,7 +7606,7 @@ export function injectHouseRequirementRequirementNumber<
       ...getHouseRequirementRequirementNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getHouseRequirementRequirementNumberMatchingCommunicationsQueryKey(
@@ -7800,7 +7707,6 @@ export function injectHouseRequirementRequirementNumberMatchingCommunications<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7811,7 +7717,7 @@ export function injectHouseRequirementRequirementNumberMatchingCommunications<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSenateCommunicationQueryKey(
@@ -7880,12 +7786,11 @@ export function injectSenateCommunication<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getSenateCommunicationQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getSenateCommunicationCongressQueryKey(
@@ -7960,7 +7865,6 @@ export function injectSenateCommunicationCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -7968,7 +7872,7 @@ export function injectSenateCommunicationCongress<
       ...getSenateCommunicationCongressQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSenateCommunicationCongressCommunicationTypeQueryKey(
@@ -8069,7 +7973,6 @@ export function injectSenateCommunicationCongressCommunicationType<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8080,7 +7983,7 @@ export function injectSenateCommunicationCongressCommunicationType<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getSenateCommunicationCongressCommunicationTypeCommunicationNumberQueryKey(
@@ -8182,7 +8085,6 @@ export function injectSenateCommunicationCongressCommunicationTypeCommunicationN
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8193,7 +8095,7 @@ export function injectSenateCommunicationCongressCommunicationTypeCommunicationN
       >(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getNominationQueryKey(args: InferRequestType<typeof client.nomination.$get>) {
@@ -8242,12 +8144,11 @@ export function injectNomination<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getNominationQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getNominationCongressQueryKey(
@@ -8316,12 +8217,11 @@ export function injectNominationCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getNominationCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getNominationCongressNominationNumberQueryKey(
@@ -8400,7 +8300,6 @@ export function injectNominationCongressNominationNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8408,7 +8307,7 @@ export function injectNominationCongressNominationNumber<
       ...getNominationCongressNominationNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getNominationCongressNominationNumberOrdinalQueryKey(
@@ -8505,7 +8404,6 @@ export function injectNominationCongressNominationNumberOrdinal<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8516,7 +8414,7 @@ export function injectNominationCongressNominationNumberOrdinal<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getNominationCongressNominationNumberActionsQueryKey(
@@ -8613,7 +8511,6 @@ export function injectNominationCongressNominationNumberActions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8624,7 +8521,7 @@ export function injectNominationCongressNominationNumberActions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getNominationCongressNominationNumberCommitteesQueryKey(
@@ -8721,7 +8618,6 @@ export function injectNominationCongressNominationNumberCommittees<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8732,7 +8628,7 @@ export function injectNominationCongressNominationNumberCommittees<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getNominationCongressNominationNumberHearingsQueryKey(
@@ -8829,7 +8725,6 @@ export function injectNominationCongressNominationNumberHearings<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8840,7 +8735,7 @@ export function injectNominationCongressNominationNumberHearings<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getCrsreportQueryKey(args: InferRequestType<typeof client.crsreport.$get>) {
@@ -8889,12 +8784,11 @@ export function injectCrsreport<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getCrsreportQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getCrsreportReportNumberQueryKey(
@@ -8965,7 +8859,6 @@ export function injectCrsreportReportNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -8973,7 +8866,7 @@ export function injectCrsreportReportNumber<
       ...getCrsreportReportNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTreatyQueryKey(args: InferRequestType<typeof client.treaty.$get>) {
@@ -9016,12 +8909,11 @@ export function injectTreaty<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getTreatyQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getTreatyCongressQueryKey(
@@ -9085,12 +8977,11 @@ export function injectTreatyCongress<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getTreatyCongressQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getTreatyCongressTreatyNumberQueryKey(
@@ -9165,7 +9056,6 @@ export function injectTreatyCongressTreatyNumber<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9173,7 +9063,7 @@ export function injectTreatyCongressTreatyNumber<
       ...getTreatyCongressTreatyNumberQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTreatyCongressTreatyNumberTreatySuffixQueryKey(
@@ -9266,7 +9156,6 @@ export function injectTreatyCongressTreatyNumberTreatySuffix<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9277,7 +9166,7 @@ export function injectTreatyCongressTreatyNumberTreatySuffix<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTreatyCongressTreatyNumberActionsQueryKey(
@@ -9358,7 +9247,6 @@ export function injectTreatyCongressTreatyNumberActions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9366,7 +9254,7 @@ export function injectTreatyCongressTreatyNumberActions<
       ...getTreatyCongressTreatyNumberActionsQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTreatyCongressTreatyNumberTreatySuffixActionsQueryKey(
@@ -9463,7 +9351,6 @@ export function injectTreatyCongressTreatyNumberTreatySuffixActions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9474,7 +9361,7 @@ export function injectTreatyCongressTreatyNumberTreatySuffixActions<
       ),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getTreatyCongressTreatyNumberCommitteesQueryKey(
@@ -9565,7 +9452,6 @@ export function injectTreatyCongressTreatyNumberCommittees<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -9573,5 +9459,5 @@ export function injectTreatyCongressTreatyNumberCommittees<
       ...getTreatyCongressTreatyNumberCommitteesQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }

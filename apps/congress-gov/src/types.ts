@@ -1,970 +1,798 @@
 type Bill = {
-  congress?: number | undefined
-  latestAction?: { actionDate?: string | undefined; text?: string | undefined } | undefined
-  number?: string | undefined
-  originChamber?: string | undefined
-  originChamberCode?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  updateDateIncludingText?: string | undefined
-  url?: string | undefined
+  congress?: number
+  latestAction?: { actionDate?: string; text?: string }
+  number?: string
+  originChamber?: string
+  originChamberCode?: string
+  title?: string
+  type?: string
+  updateDate?: string
+  updateDateIncludingText?: string
+  url?: string
 }
 type Sponsor = {
-  bioguideId?: string | undefined
-  firstName?: string | undefined
-  lastName?: string | undefined
-  fullName?: string | undefined
-  isByRequest?: string | undefined
-  middleName?: string | undefined
-  party?: string | undefined
-  state?: string | undefined
-  url?: string | undefined
+  bioguideId?: string
+  firstName?: string
+  lastName?: string
+  fullName?: string
+  isByRequest?: string
+  middleName?: string
+  party?: string
+  state?: string
+  url?: string
 }
 type BillDetail = {
-  actions?: { count?: number | undefined; url?: string | undefined } | undefined
-  committees?: { count?: number | undefined; url?: string | undefined } | undefined
-  congress?: number | undefined
-  introducedDate?: string | undefined
-  latestAction?: { actionDate?: string | undefined; text?: string | undefined } | undefined
-  legislationUrl?: string | undefined
-  number?: string | undefined
-  originChamber?: string | undefined
-  originChamberCode?: string | undefined
-  policyArea?: { name?: string | undefined } | undefined
-  relatedBills?: string | undefined
-  sponsors?: Sponsor[] | undefined
+  actions?: { count?: number; url?: string }
+  committees?: { count?: number; url?: string }
+  congress?: number
+  introducedDate?: string
+  latestAction?: { actionDate?: string; text?: string }
+  legislationUrl?: string
+  number?: string
+  originChamber?: string
+  originChamberCode?: string
+  policyArea?: { name?: string }
+  relatedBills?: string
+  sponsors?: Sponsor[]
 }
 type Actions = {
-  actionCode?: string | undefined
-  actionDate?: string | undefined
-  sourceSystem?: { code?: number | undefined; name?: string | undefined } | undefined
-  text?: string | undefined
-  type?: string | undefined
+  actionCode?: string
+  actionDate?: string
+  sourceSystem?: { code?: number; name?: string }
+  text?: string
+  type?: string
 }
 type Amendments = {
-  congress?: number | undefined
-  description?: string | undefined
-  latestAction?: { actionDate?: string | undefined; text?: string | undefined } | undefined
-  number?: string | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  congress?: number
+  description?: string
+  latestAction?: { actionDate?: string; text?: string }
+  number?: string
+  type?: string
+  updateDate?: string
+  url?: string
 }
-type Activity = { date?: string | undefined; name?: string | undefined }
+type Activity = { date?: string; name?: string }
 type Committee = {
-  activities?: Activity[] | undefined
-  chamber?: string | undefined
-  name?: string | undefined
-  systemCode?: string | undefined
-  type?: string | undefined
-  url?: string | undefined
+  activities?: Activity[]
+  chamber?: string
+  name?: string
+  systemCode?: string
+  type?: string
+  url?: string
 }
 type CoSponsor = {
-  bioguidId?: string | undefined
-  district?: number | undefined
-  firstName?: string | undefined
-  fullName?: string | undefined
-  isOriginalCosponsor?: boolean | undefined
-  lastName?: string | undefined
-  party?: string | undefined
-  sponsorshipDate?: string | undefined
-  state?: string | undefined
-  url?: string | undefined
+  bioguidId?: string
+  district?: number
+  firstName?: string
+  fullName?: string
+  isOriginalCosponsor?: boolean
+  lastName?: string
+  party?: string
+  sponsorshipDate?: string
+  state?: string
+  url?: string
 }
-type RelationshipDetails = { identifiedBy?: string | undefined; type?: string | undefined }
+type RelationshipDetails = { identifiedBy?: string; type?: string }
 type RelatedBills = {
-  congress?: number | undefined
-  lastestAction?: { actionDate?: string | undefined; text?: string | undefined } | undefined
-  number?: number | undefined
-  relationshipDetails?: RelationshipDetails[] | undefined
+  congress?: number
+  lastestAction?: { actionDate?: string; text?: string }
+  number?: number
+  relationshipDetails?: RelationshipDetails[]
 }
-type LegislativeSubjects = { name?: string | undefined; updateDate?: string | undefined }
-type PolicyArea = { name?: string | undefined }
-type Subjects = {
-  legislativeSubjects?: LegislativeSubjects[] | undefined
-  policyArea?: PolicyArea | undefined
-}
+type LegislativeSubjects = { name?: string; updateDate?: string }
+type PolicyArea = { name?: string }
+type Subjects = { legislativeSubjects?: LegislativeSubjects[]; policyArea?: PolicyArea }
 type BillSummariesArray = {
-  actionDate?: string | undefined
-  actionDesc?: string | undefined
-  text?: string | undefined
-  updateDate?: string | undefined
-  versionCode?: string | undefined
+  actionDate?: string
+  actionDesc?: string
+  text?: string
+  updateDate?: string
+  versionCode?: string
 }
 type BillSummaries = BillSummariesArray[]
-type Formats = { type?: string | undefined; url?: string | undefined }
-type TextVersions = {
-  date?: string | undefined
-  formats?: Formats[] | undefined
-  type?: string | undefined
-}
+type Formats = { type?: string; url?: string }
+type TextVersions = { date?: string; formats?: Formats[]; type?: string }
 type Text = TextVersions[]
 type TitlesArray = {
-  title?: string | undefined
-  updateDate?: string | undefined
-  titleType?: string | undefined
-  titleTypeCode?: number | undefined
-  billTextVersionCode?: string | undefined
-  billTextVersionName?: string | undefined
+  title?: string
+  updateDate?: string
+  titleType?: string
+  titleTypeCode?: number
+  billTextVersionCode?: string
+  billTextVersionName?: string
 }
 type Titles = TitlesArray[]
-type Laws = { number?: string | undefined; type?: string | undefined }
+type Laws = { number?: string; type?: string }
 type Law = {
-  congress?: number | undefined
-  latestAction?: { actionDate?: string | undefined; text?: string | undefined } | undefined
-  laws?: Laws[] | undefined
-  number?: string | undefined
-  originChamber?: string | undefined
-  originChamberCode?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  updateDateIncludingText?: string | undefined
-  url?: string | undefined
+  congress?: number
+  latestAction?: { actionDate?: string; text?: string }
+  laws?: Laws[]
+  number?: string
+  originChamber?: string
+  originChamberCode?: string
+  title?: string
+  type?: string
+  updateDate?: string
+  updateDateIncludingText?: string
+  url?: string
 }
-type CboCost = {
-  description?: string | undefined
-  pubDate?: string | undefined
-  title?: string | undefined
-  url?: string | undefined
-}
-type CommitteeReport = { citation?: string | undefined; url?: string | undefined }
+type CboCost = { description?: string; pubDate?: string; title?: string; url?: string }
+type CommitteeReport = { citation?: string; url?: string }
 type LawNumber = {
-  actions?: { count?: number | undefined; url?: string | undefined } | undefined
-  cboCostEstimates?: CboCost[] | undefined
-  committeeReports?: CommitteeReport[] | undefined
-  committees?: { count?: number | undefined; url?: string | undefined } | undefined
-  congress?: number | undefined
-  constitutionalAuthorityStatementText?: string | undefined
-  cosponsors?: { count?: number | undefined; url?: string | undefined } | undefined
-  introducedDate?: string | undefined
-  latestAction?: { actionDate?: string | undefined; text?: string | undefined } | undefined
-  laws?: Laws[] | undefined
-  number?: string | undefined
-  originChamber?: string | undefined
-  originChamberCode?: string | undefined
-  policyArea?: { name?: string | undefined } | undefined
-  sponsors?: Sponsor[] | undefined
-  subjects?: { count?: number | undefined; url?: string | undefined } | undefined
-  summaries?: { count?: number | undefined; url?: string | undefined } | undefined
-  textVersions?: { count?: number | undefined; url?: string | undefined } | undefined
-  title?: string | undefined
-  titles?: { count?: number | undefined; url?: string | undefined } | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  updateDateIncludingText?: string | undefined
+  actions?: { count?: number; url?: string }
+  cboCostEstimates?: CboCost[]
+  committeeReports?: CommitteeReport[]
+  committees?: { count?: number; url?: string }
+  congress?: number
+  constitutionalAuthorityStatementText?: string
+  cosponsors?: { count?: number; url?: string }
+  introducedDate?: string
+  latestAction?: { actionDate?: string; text?: string }
+  laws?: Laws[]
+  number?: string
+  originChamber?: string
+  originChamberCode?: string
+  policyArea?: { name?: string }
+  sponsors?: Sponsor[]
+  subjects?: { count?: number; url?: string }
+  summaries?: { count?: number; url?: string }
+  textVersions?: { count?: number; url?: string }
+  title?: string
+  titles?: { count?: number; url?: string }
+  type?: string
+  updateDate?: string
+  updateDateIncludingText?: string
 }
 type Amendment = {
-  congress?: number | undefined
-  description?: string | undefined
-  latestAction?:
-    | {
-        actionDate?: string | undefined
-        actionTime?: string | undefined
-        text?: string | undefined
-      }
-    | undefined
-  number?: string | undefined
-  purpose?: string | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  congress?: number
+  description?: string
+  latestAction?: { actionDate?: string; actionTime?: string; text?: string }
+  number?: string
+  purpose?: string
+  type?: string
+  updateDate?: string
+  url?: string
 }
 type AmendedBill = {
-  congress?: number | undefined
-  number?: string | undefined
-  originChamber?: string | undefined
-  originChamberCode?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  updateDateIncludingText?: string | undefined
-  url?: string | undefined
+  congress?: number
+  number?: string
+  originChamber?: string
+  originChamberCode?: string
+  title?: string
+  type?: string
+  updateDateIncludingText?: string
+  url?: string
 }
-type TextVersion = { count?: number | undefined; url?: string | undefined }
+type TextVersion = { count?: number; url?: string }
 type AmendmentNumber = {
-  actions?: { count?: number | undefined; url?: string | undefined } | undefined
-  amendedBill?: AmendedBill | undefined
-  chamber?: string | undefined
-  congress?: number | undefined
-  number?: string | undefined
-  sponsors?: Sponsor[] | undefined
-  submittedDate?: string | undefined
-  textVersions?: TextVersion | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
+  actions?: { count?: number; url?: string }
+  amendedBill?: AmendedBill
+  chamber?: string
+  congress?: number
+  number?: string
+  sponsors?: Sponsor[]
+  submittedDate?: string
+  textVersions?: TextVersion
+  type?: string
+  updateDate?: string
 }
 type RecordedVote = {
-  chamber?: string | undefined
-  congress?: number | undefined
-  date?: string | undefined
-  rollNumber?: number | undefined
-  sessionNumber?: number | undefined
-  url?: string | undefined
+  chamber?: string
+  congress?: number
+  date?: string
+  rollNumber?: number
+  sessionNumber?: number
+  url?: string
 }
-type SourceSystem = { code?: number | undefined; name?: string | undefined }
-type AmendmentActions = {
-  actionDate?: string | undefined
-  recordedVotes?: RecordedVote[] | undefined
-  sourceSystem?: SourceSystem | undefined
-  text?: string | undefined
-  type?: string | undefined
+type SourceSystem = { code?: number; name?: string }
+type AmendmentActions2 = {
+  actionDate?: string
+  recordedVotes?: RecordedVote[]
+  sourceSystem?: SourceSystem
+  text?: string
+  type?: string
 }
-type AmendmentActions2 = AmendmentActions[]
+type AmendmentActions = AmendmentActions2[]
 type AmendmentCosponsors = CoSponsor[]
 type AmendmentAmendments = Amendment[]
 type AmendmentText = TextVersions[]
 type SummaryBill = {
-  congress?: number | undefined
-  number?: string | undefined
-  originChamber?: string | undefined
-  originChamberCode?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
-  updateDateIncludingText?: string | undefined
-  url?: string | undefined
+  congress?: number
+  number?: string
+  originChamber?: string
+  originChamberCode?: string
+  title?: string
+  type?: string
+  updateDateIncludingText?: string
+  url?: string
 }
 type SummariesArray = {
-  actionDate?: string | undefined
-  actionDesc?: string | undefined
-  bill?: SummaryBill | undefined
-  currentChamber?: string | undefined
-  currentChamberCode?: string | undefined
-  lastSummaryUpdateDate?: string | undefined
-  text?: string | undefined
-  updateDate?: string | undefined
-  versionCode?: string | undefined
+  actionDate?: string
+  actionDesc?: string
+  bill?: SummaryBill
+  currentChamber?: string
+  currentChamberCode?: string
+  lastSummaryUpdateDate?: string
+  text?: string
+  updateDate?: string
+  versionCode?: string
 }
 type Summaries = SummariesArray[]
-type Sessions = {
-  chamber?: string | undefined
-  number?: number | undefined
-  startDate?: string | undefined
-  endDate?: string | undefined
-}
-type Congress = {
-  endYear?: string | undefined
-  name?: string | undefined
-  sessions?: Sessions[] | undefined
-  startYear?: string | undefined
-}
+type Sessions = { chamber?: string; number?: number; startDate?: string; endDate?: string }
+type Congress = { endYear?: string; name?: string; sessions?: Sessions[]; startYear?: string }
 type Congresses = Congress[]
-type MemberTerms = { chamber?: string | undefined; startYear?: number | undefined }
+type MemberTerms = { chamber?: string; startYear?: number }
 type Members = {
-  bioguideId?: string | undefined
-  depiction?: { attribution?: string | undefined; imageUrl?: string | undefined } | undefined
-  name?: string | undefined
-  partyName?: string | undefined
-  state?: string | undefined
-  terms?: { item?: MemberTerms[] | undefined } | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  bioguideId?: string
+  depiction?: { attribution?: string; imageUrl?: string }
+  name?: string
+  partyName?: string
+  state?: string
+  terms?: { item?: MemberTerms[] }
+  updateDate?: string
+  url?: string
 }
-type Leadership = { congress?: number | undefined; type?: string | undefined }
-type PartyHistory = {
-  partyAbbreviation?: string | undefined
-  partyName?: string | undefined
-  startYear?: number | undefined
-}
+type Leadership = { congress?: number; type?: string }
+type PartyHistory = { partyAbbreviation?: string; partyName?: string; startYear?: number }
 type MemberDetailTerms = {
-  chamber?: string | undefined
-  congress?: number | undefined
-  endYear?: number | undefined
-  memberType?: string | undefined
-  startYear?: number | undefined
-  stateCode?: string | undefined
-  stateName?: string | undefined
+  chamber?: string
+  congress?: number
+  endYear?: number
+  memberType?: string
+  startYear?: number
+  stateCode?: string
+  stateName?: string
 }
 type Member = {
-  bioguideId?: string | undefined
-  birthYear?: string | undefined
-  cosponsoredLegislation?: { count?: number | undefined; url?: string | undefined } | undefined
-  depiction?: { attribution?: string | undefined; imageUrl?: string | undefined } | undefined
-  directOrderName?: string | undefined
-  firstName?: string | undefined
-  honorificName?: string | undefined
-  invertedOrderName?: string | undefined
-  lastname?: string | undefined
-  leadership?: Leadership[] | undefined
-  partyHistory?: PartyHistory[] | undefined
-  sponsoredLegislation?: { count?: number | undefined; url?: string | undefined } | undefined
-  state?: string | undefined
-  terms?: MemberDetailTerms[] | undefined
-  updateDate?: string | undefined
+  bioguideId?: string
+  birthYear?: string
+  cosponsoredLegislation?: { count?: number; url?: string }
+  depiction?: { attribution?: string; imageUrl?: string }
+  directOrderName?: string
+  firstName?: string
+  honorificName?: string
+  invertedOrderName?: string
+  lastname?: string
+  leadership?: Leadership[]
+  partyHistory?: PartyHistory[]
+  sponsoredLegislation?: { count?: number; url?: string }
+  state?: string
+  terms?: MemberDetailTerms[]
+  updateDate?: string
 }
-type LatestAction = { actionDate?: string | undefined; text?: string | undefined }
+type LatestAction = { actionDate?: string; text?: string }
 type SponsoredLegislation = {
-  congress?: number | undefined
-  introducedDate?: string | undefined
-  latestAction?: LatestAction | undefined
-  number?: string | undefined
-  policyArea?: PolicyArea | undefined
-  title?: string | undefined
-  type?: string | undefined
-  url?: string | undefined
+  congress?: number
+  introducedDate?: string
+  latestAction?: LatestAction
+  number?: string
+  policyArea?: PolicyArea
+  title?: string
+  type?: string
+  url?: string
 }
 type MemberSponsoredLegislation = SponsoredLegislation[]
 type HouseVote = {
-  congress?: number | undefined
-  identifier?: number | undefined
-  legislationNumber?: string | undefined
-  legislationType?: string | undefined
-  legislationUrl?: string | undefined
-  result?: string | undefined
-  rollCallNumber?: number | undefined
-  sessionNumber?: number | undefined
-  sourceDataURL?: string | undefined
-  startDate?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
-  voteType?: string | undefined
+  congress?: number
+  identifier?: number
+  legislationNumber?: string
+  legislationType?: string
+  legislationUrl?: string
+  result?: string
+  rollCallNumber?: number
+  sessionNumber?: number
+  sourceDataURL?: string
+  startDate?: string
+  updateDate?: string
+  url?: string
+  voteType?: string
 }
-type Party = { name?: string | undefined; type?: string | undefined }
+type HouseVoteNumberBase = {
+  congress?: number
+  identifier?: number
+  legislationNumber?: string
+  legislationType?: string
+  legislationUrl?: string
+  result?: string
+  rollCallNumber?: number
+  sessionNumber?: number
+  sourceDataURL?: string
+  startDate?: string
+  updateDate?: string
+  voteType?: string
+}
+type Party = { name?: string; type?: string }
 type VoteParty = {
-  nayTotal?: number | undefined
-  notVotingTotal?: number | undefined
-  presentTotal?: number | undefined
-  voteParty?: string | undefined
-  yeaTotal?: number | undefined
-  party?: Party | undefined
+  nayTotal?: number
+  notVotingTotal?: number
+  presentTotal?: number
+  voteParty?: string
+  yeaTotal?: number
+  party?: Party
 }
-type HouseVoteNumber = {
-  congress?: number | undefined
-  identifier?: number | undefined
-  legislationNumber?: string | undefined
-  legislationType?: string | undefined
-  legislationUrl?: string | undefined
-  result?: string | undefined
-  rollCallNumber?: number | undefined
-  sessionNumber?: number | undefined
-  sourceDataURL?: string | undefined
-  startDate?: string | undefined
-  updateDate?: string | undefined
-  voteType?: string | undefined
-  votePartyTotal?: VoteParty[] | undefined
-  voteQuestion?: string | undefined
-}
+type HouseVoteNumber = HouseVoteNumberBase & { votePartyTotal?: VoteParty[]; voteQuestion?: string }
 type HouseVoteResults = {
-  bioguideID?: string | undefined
-  firstName?: string | undefined
-  lastName?: string | undefined
-  voteCast?: string | undefined
-  voteParty?: string | undefined
-  voteState?: string | undefined
+  bioguideID?: string
+  firstName?: string
+  lastName?: string
+  voteCast?: string
+  voteParty?: string
+  voteState?: string
 }
-type HouseVoteMembers = {
-  congress?: number | undefined
-  identifier?: number | undefined
-  legislationNumber?: string | undefined
-  legislationType?: string | undefined
-  legislationUrl?: string | undefined
-  result?: string | undefined
-  rollCallNumber?: number | undefined
-  sessionNumber?: number | undefined
-  sourceDataURL?: string | undefined
-  startDate?: string | undefined
-  updateDate?: string | undefined
-  voteType?: string | undefined
-  results?: HouseVoteResults[] | undefined
-  voteQuestion?: string | undefined
+type HouseVoteMembers = HouseVoteNumberBase & {
+  results?: HouseVoteResults[]
+  voteQuestion?: string
 }
-type Parentcommittee = {
-  name?: string | undefined
-  systemCode?: string | undefined
-  url?: string | undefined
-}
-type Subcommittees = {
-  name?: string | undefined
-  systemCode?: string | undefined
-  url?: string | undefined
-}
+type Parentcommittee = { name?: string; systemCode?: string; url?: string }
+type Subcommittees = { name?: string; systemCode?: string; url?: string }
 type Committees = {
-  chamber?: string | undefined
-  committeeTypeCode?: string | undefined
-  updateDate?: string | undefined
-  name?: string | undefined
-  parent?: Parentcommittee | undefined
-  subcommittees?: Subcommittees[] | undefined
-  systemCode?: string | undefined
-  url?: string | undefined
+  chamber?: string
+  committeeTypeCode?: string
+  updateDate?: string
+  name?: string
+  parent?: Parentcommittee
+  subcommittees?: Subcommittees[]
+  systemCode?: string
+  url?: string
 }
 type CommitteeHistory = {
-  libraryOfCongressName?: string | undefined
-  officialName?: string | undefined
-  startDate?: string | undefined
-  updateDate?: string | undefined
-  endDate?: string | undefined
+  libraryOfCongressName?: string
+  officialName?: string
+  startDate?: string
+  updateDate?: string
+  endDate?: string
 }
 type CommitteeDetail = {
-  bills?: { count?: number | undefined; url?: string | undefined } | undefined
-  communications?: { count?: number | undefined; url?: string | undefined } | undefined
-  history?: CommitteeHistory[] | undefined
-  isCurrent?: boolean | undefined
-  reports?: { count?: number | undefined; url?: string | undefined } | undefined
-  subcommittees?: Subcommittees[] | undefined
-  systemCode?: string | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
+  bills?: { count?: number; url?: string }
+  communications?: { count?: number; url?: string }
+  history?: CommitteeHistory[]
+  isCurrent?: boolean
+  reports?: { count?: number; url?: string }
+  subcommittees?: Subcommittees[]
+  systemCode?: string
+  type?: string
+  updateDate?: string
 }
 type CommitteeBill = {
-  actionDate?: string | undefined
-  congress?: number | undefined
-  number?: string | undefined
-  relationshipType?: string | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  actionDate?: string
+  congress?: number
+  number?: string
+  relationshipType?: string
+  type?: string
+  updateDate?: string
+  url?: string
 }
-type CommitteeBills = {
-  bills?: CommitteeBill[] | undefined
-  count?: number | undefined
-  url?: string | undefined
+type CommitteeBills = { bills?: CommitteeBill[]; count?: number; url?: string }
+type CommitteeReports2 = {
+  chamber?: string
+  citation?: string
+  congress?: number
+  number?: number
+  part?: number
+  type?: string
+  updateDate?: string
+  url?: string
 }
-type CommitteeReports = {
-  chamber?: string | undefined
-  citation?: string | undefined
-  congress?: number | undefined
-  number?: number | undefined
-  part?: number | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+type CommitteeReports = CommitteeReports2[]
+type NominationType = { isCivilian?: boolean; isMilitary?: boolean }
+type CommitteeNominations2 = {
+  citation?: string
+  congress?: number
+  description?: string
+  latestAction?: LatestAction
+  nominationType?: NominationType
+  number?: number
+  partNumber?: string
+  receivedDate?: string
+  updateDate?: string
+  url?: string
 }
-type CommitteeReports2 = CommitteeReports[]
-type NominationType = { isCivilian?: boolean | undefined; isMilitary?: boolean | undefined }
-type CommitteeNominations = {
-  citation?: string | undefined
-  congress?: number | undefined
-  description?: string | undefined
-  latestAction?: LatestAction | undefined
-  nominationType?: NominationType | undefined
-  number?: number | undefined
-  partNumber?: string | undefined
-  receivedDate?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+type CommitteeNominations = CommitteeNominations2[]
+type CommitteeCommunication = {
+  communicationType?: { code?: string; name?: string }
+  congress?: number
+  number?: number
+  referralDate?: string
+  updateDate?: string
 }
-type CommitteeNominations2 = CommitteeNominations[]
-type CommitteeHouseCommunication = {
-  communicationType?: { code?: string | undefined; name?: string | undefined } | undefined
-  congress?: number | undefined
-  number?: number | undefined
-  referralDate?: string | undefined
-  updateDate?: string | undefined
-  chamber?: string | undefined
-  url?: string | undefined
-}
-type CommitteeSenateCommunication = {
-  communicationType?: { code?: string | undefined; name?: string | undefined } | undefined
-  congress?: number | undefined
-  number?: number | undefined
-  referralDate?: string | undefined
-  updateDate?: string | undefined
-  chamber?: string | undefined
-  url?: string | undefined
-}
-type AssociatedBill = {
-  congress?: number | undefined
-  number?: string | undefined
-  type?: string | undefined
-  url?: string | undefined
-}
-type CommitteeReportsNumber = {
-  chamber?: string | undefined
-  citation?: string | undefined
-  congress?: number | undefined
-  number?: number | undefined
-  part?: number | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
-  associatedBill?: AssociatedBill[] | undefined
-  isConferenceReport?: boolean | undefined
-  issueDate?: string | undefined
-  reportType?: string | undefined
-  sessionNumber?: number | undefined
-  text?: { count?: number | undefined; url?: string | undefined } | undefined
-  title?: string | undefined
-}[]
-type Committeereportsformats = {
-  isErrata?: string | undefined
-  type?: string | undefined
-  url?: string | undefined
-}
+type CommitteeHouseCommunication = CommitteeCommunication & { chamber?: string; url?: string }
+type CommitteeSenateCommunication = CommitteeCommunication & { chamber?: string; url?: string }
+type AssociatedBill = { congress?: number; number?: string; type?: string; url?: string }
+type CommitteeReportsNumber = (CommitteeReports2 & {
+  associatedBill?: AssociatedBill[]
+  isConferenceReport?: boolean
+  issueDate?: string
+  reportType?: string
+  sessionNumber?: number
+  text?: { count?: number; url?: string }
+  title?: string
+})[]
+type Committeereportsformats = { isErrata?: string; type?: string; url?: string }
 type CommitteeReportsText = Committeereportsformats[]
 type CommitteePrints = {
-  chamber?: string | undefined
-  congress?: number | undefined
-  jacketNumber?: number | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  chamber?: string
+  congress?: number
+  jacketNumber?: number
+  updateDate?: string
+  url?: string
 }
 type CommitteePrint = CommitteePrints[]
-type CommitteePrintCommittees = {
-  name?: string | undefined
-  systemCode?: string | undefined
-  url?: string | undefined
-}
+type CommitteePrintCommittees = { name?: string; systemCode?: string; url?: string }
 type CommitteePrintDetail = {
-  associatedBills?: AssociatedBill[] | undefined
-  chamber?: string | undefined
-  citation?: string | undefined
-  committees?: CommitteePrintCommittees[] | undefined
-  congress?: number | undefined
-  jacketNumber?: number | undefined
-  text?: { count?: number | undefined; url?: string | undefined } | undefined
-  number?: string | undefined
-  title?: string | undefined
-  updateDate?: string | undefined
+  associatedBills?: AssociatedBill[]
+  chamber?: string
+  citation?: string
+  committees?: CommitteePrintCommittees[]
+  congress?: number
+  jacketNumber?: number
+  text?: { count?: number; url?: string }
+  number?: string
+  title?: string
+  updateDate?: string
 }
-type CommitteePrintText = { type?: string | undefined; url?: string | undefined }
+type CommitteePrintText = { type?: string; url?: string }
 type CommitteePrintDetailText = CommitteePrintText[]
 type CommitteeMeetings = {
-  chamber?: string | undefined
-  congress?: number | undefined
-  eventid?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  chamber?: string
+  congress?: number
+  eventid?: string
+  updateDate?: string
+  url?: string
 }
 type CommitteeMeeting = CommitteeMeetings[]
-type AssociatedHearingTranscript = { jacketNumber?: number | undefined; url?: string | undefined }
+type AssociatedHearingTranscript = { jacketNumber?: number; url?: string }
 type Meetingdocument = {
-  description?: string | undefined
-  documentType?: string | undefined
-  format?: string | undefined
-  name?: string | undefined
-  url?: string | undefined
+  description?: string
+  documentType?: string
+  format?: string
+  name?: string
+  url?: string
 }
-type AssociatedNomination = {
-  congress?: number | undefined
-  number?: number | undefined
-  part?: string | undefined
-  url?: string | undefined
-}
-type AssociatedTreaty = {
-  congress?: number | undefined
-  number?: number | undefined
-  url?: string | undefined
-}
+type AssociatedNomination = { congress?: number; number?: number; part?: string; url?: string }
+type AssociatedTreaty = { congress?: number; number?: number; url?: string }
 type RelatedItem = {
-  bills?: AssociatedBill[] | undefined
-  nominations?: AssociatedNomination[] | undefined
-  treaties?: AssociatedTreaty[] | undefined
+  bills?: AssociatedBill[]
+  nominations?: AssociatedNomination[]
+  treaties?: AssociatedTreaty[]
 }
-type Video = { name?: string | undefined; url?: string | undefined }
-type WitnessDocument = {
-  documentType?: string | undefined
-  format?: string | undefined
-  url?: string | undefined
-}
-type Witness = {
-  name?: string | undefined
-  organization?: string | undefined
-  position?: string | undefined
-}
+type Video = { name?: string; url?: string }
+type WitnessDocument = { documentType?: string; format?: string; url?: string }
+type Witness = { name?: string; organization?: string; position?: string }
 type CommitteeMeetingDetail = {
-  chamber?: string | undefined
-  committees?: Subcommittees[] | undefined
-  congress?: number | undefined
-  date?: string | undefined
-  eventid?: string | undefined
-  hearingTranscript?: AssociatedHearingTranscript[] | undefined
-  location?: { building?: string | undefined; room?: string | undefined } | undefined
-  meetingDocuments?: Meetingdocument[] | undefined
-  meetingStatus?: 'Canceled' | 'Draft' | 'Postponed' | 'Rescheduled' | 'Scheduled' | undefined
-  relatedItems?: RelatedItem[] | undefined
-  title?: string | undefined
-  type?: string | undefined
-  updateDate?: string | undefined
-  videos?: Video[] | undefined
-  witnessDocuments?: WitnessDocument[] | undefined
-  witnesses?: Witness[] | undefined
+  chamber?: string
+  committees?: Subcommittees[]
+  congress?: number
+  date?: string
+  eventid?: string
+  hearingTranscript?: AssociatedHearingTranscript[]
+  location?: { building?: string; room?: string }
+  meetingDocuments?: Meetingdocument[]
+  meetingStatus?: 'Canceled' | 'Draft' | 'Postponed' | 'Rescheduled' | 'Scheduled'
+  relatedItems?: RelatedItem[]
+  title?: string
+  type?: string
+  updateDate?: string
+  videos?: Video[]
+  witnessDocuments?: WitnessDocument[]
+  witnesses?: Witness[]
 }
 type Hearing = {
-  chamber?: string | undefined
-  congress?: number | undefined
-  jacketNumber?: number | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  chamber?: string
+  congress?: number
+  jacketNumber?: number
+  updateDate?: string
+  url?: string
 }
 type Hearings = Hearing[]
-type AssociatedMeeting = { eventId?: string | undefined; url?: string | undefined }
+type AssociatedMeeting = { eventId?: string; url?: string }
 type HearingDetail = {
-  associatedMeeting?: AssociatedMeeting | undefined
-  chamber?: string | undefined
-  citation?: string | undefined
-  committees?: Subcommittees[] | undefined
-  congress?: number | undefined
-  dates?: string[] | undefined
-  formats?: Formats[] | undefined
-  jacketNumber?: number | undefined
-  libraryOfCongressidentifier?: string | undefined
-  title?: string | undefined
-  updateDate?: string | undefined
+  associatedMeeting?: AssociatedMeeting
+  chamber?: string
+  citation?: string
+  committees?: Subcommittees[]
+  congress?: number
+  dates?: string[]
+  formats?: Formats[]
+  jacketNumber?: number
+  libraryOfCongressidentifier?: string
+  title?: string
+  updateDate?: string
 }
 type Issues = {
-  Congress?: string | undefined
-  Id?: number | undefined
-  Issue?: string | undefined
-  Links?:
-    | {
-        Digest?:
-          | {
-              Label?: string | undefined
-              Ordinal?: number | undefined
-              PDF?: { Part?: string | undefined; Url?: string | undefined }[] | undefined
-            }
-          | undefined
-        FullRecord?:
-          | {
-              Label?: string | undefined
-              Ordinal?: number | undefined
-              PDF?: { Part?: string | undefined; Url?: string | undefined }[] | undefined
-            }
-          | undefined
-        House?:
-          | {
-              Label?: string | undefined
-              Ordinal?: number | undefined
-              PDF?: { Part?: string | undefined; Url?: string | undefined }[] | undefined
-            }
-          | undefined
-        Remarks?:
-          | {
-              Label?: string | undefined
-              Ordinal?: number | undefined
-              PDF?: { Part?: string | undefined; Url?: string | undefined }[] | undefined
-            }
-          | undefined
-        Senate?:
-          | {
-              Label?: string | undefined
-              Ordinal?: number | undefined
-              PDF?: { Part?: string | undefined; Url?: string | undefined }[] | undefined
-            }
-          | undefined
-      }
-    | undefined
-  PublishDate?: string | undefined
-  Session?: string | undefined
-  Volume?: string | undefined
+  Congress?: string
+  Id?: number
+  Issue?: string
+  Links?: {
+    Digest?: { Label?: string; Ordinal?: number; PDF?: { Part?: string; Url?: string }[] }
+    FullRecord?: { Label?: string; Ordinal?: number; PDF?: { Part?: string; Url?: string }[] }
+    House?: { Label?: string; Ordinal?: number; PDF?: { Part?: string; Url?: string }[] }
+    Remarks?: { Label?: string; Ordinal?: number; PDF?: { Part?: string; Url?: string }[] }
+    Senate?: { Label?: string; Ordinal?: number; PDF?: { Part?: string; Url?: string }[] }
+  }
+  PublishDate?: string
+  Session?: string
+  Volume?: string
 }
-type CongressionalRecord = { IndexStart?: number | undefined; Issues?: Issues[] | undefined }
-type DailyCongressionalRecord = {
-  congress?: string | undefined
-  issueDate?: string | undefined
-  issueNumber?: string | undefined
-  sessionNumber?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
-  volumeNumber?: string | undefined
+type CongressionalRecord = { IndexStart?: number; Issues?: Issues[] }
+type DailyCongressionalRecord2 = {
+  congress?: string
+  issueDate?: string
+  issueNumber?: string
+  sessionNumber?: string
+  updateDate?: string
+  url?: string
+  volumeNumber?: string
 }
-type DailyCongressionalRecord2 = DailyCongressionalRecord[]
+type DailyCongressionalRecord = DailyCongressionalRecord2[]
 type FullIssue = {
-  articles?: { count?: number | undefined; url?: string | undefined } | undefined
-  entireIssue?:
-    | { part?: string | undefined; type?: string | undefined; url?: string | undefined }[]
-    | undefined
-  sections?:
-    | {
-        endPage?: string | undefined
-        name?: string | undefined
-        startPage?: string | undefined
-        text?: { type?: string | undefined; url?: string | undefined }[] | undefined
-      }[]
-    | undefined
+  articles?: { count?: number; url?: string }
+  entireIssue?: { part?: string; type?: string; url?: string }[]
+  sections?: {
+    endPage?: string
+    name?: string
+    startPage?: string
+    text?: { type?: string; url?: string }[]
+  }[]
 }
 type DailyCongressionalRecordIssue = {
-  issue?:
-    | {
-        congress?: number | undefined
-        fullIssue?: FullIssue | undefined
-        issueDate?: string | undefined
-        issueNumber?: string | undefined
-        sessionNumber?: number | undefined
-        updateDate?: string | undefined
-        url?: string | undefined
-        volumeNumber?: number | undefined
-      }
-    | undefined
+  issue?: {
+    congress?: number
+    fullIssue?: FullIssue
+    issueDate?: string
+    issueNumber?: string
+    sessionNumber?: number
+    updateDate?: string
+    url?: string
+    volumeNumber?: number
+  }
 }
 type SectionArticle = {
-  endPage?: string | undefined
-  startPage?: string | undefined
-  text?: { type?: string | undefined; url?: string | undefined }[] | undefined
-  title?: string | undefined
+  endPage?: string
+  startPage?: string
+  text?: { type?: string; url?: string }[]
+  title?: string
 }
-type Article = { name?: string | undefined; sectionArticles?: SectionArticle[] | undefined }
-type DailyCongressionalRecordArticles = { articles?: Article[] | undefined }
-type BoundCongressionalRecord = {
-  congress?: number | undefined
-  date?: string | undefined
-  sessionNumber?: number | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
-  volumeNumber?: number | undefined
-}
+type Article = { name?: string; sectionArticles?: SectionArticle[] }
+type DailyCongressionalRecordArticles = { articles?: Article[] }
 type BoundCongressionalRecord2 = {
-  boundCongressionalRecord?: BoundCongressionalRecord[] | undefined
+  congress?: number
+  date?: string
+  sessionNumber?: number
+  updateDate?: string
+  url?: string
+  volumeNumber?: number
 }
-type CommunicationType = { code?: string | undefined; name?: string | undefined }
+type BoundCongressionalRecord = { boundCongressionalRecord?: BoundCongressionalRecord2[] }
+type CommunicationType = { code?: string; name?: string }
 type HouseCommunication = {
-  chamber?: string | undefined
-  communicationType?: CommunicationType | undefined
-  congressNumber?: number | undefined
-  number?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  chamber?: string
+  communicationType?: CommunicationType
+  congressNumber?: number
+  number?: string
+  updateDate?: string
+  url?: string
 }
-type HouseCommunications = { houseCommunications?: HouseCommunication[] | undefined }
+type HouseCommunications = { houseCommunications?: HouseCommunication[] }
 type HouseCommunicationTypeNumber = {
-  abstract?: string | undefined
-  chamber?: string | undefined
-  committees?:
-    | {
-        name?: string | undefined
-        systemCode?: string | undefined
-        url?: string | undefined
-        referralDate?: string | undefined
-      }[]
-    | undefined
-  communicationType?: CommunicationType | undefined
-  congress?: number | undefined
-  congressionalRecordDate?: string | undefined
-  isRulemaking?: string | undefined
-  legalAuthority?: string | undefined
-  matchingRequirements?: { number?: number | undefined; url?: string | undefined }[] | undefined
-  number?: number | undefined
-  reportNature?: string | undefined
-  sessionNumber?: number | undefined
-  submittingAgency?: string | undefined
-  submittingOfficial?: string | undefined
-  updateDate?: string | undefined
+  abstract?: string
+  chamber?: string
+  committees?: (Subcommittees & { referralDate?: string })[]
+  communicationType?: CommunicationType
+  congress?: number
+  congressionalRecordDate?: string
+  isRulemaking?: string
+  legalAuthority?: string
+  matchingRequirements?: { number?: number; url?: string }[]
+  number?: number
+  reportNature?: string
+  sessionNumber?: number
+  submittingAgency?: string
+  submittingOfficial?: string
+  updateDate?: string
 }
-type HouseRequirement = {
-  number?: number | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
-}
-type HouseRequirements = { houseRequirements?: HouseRequirement[] | undefined }
-type MatchCommunication = { count?: number | undefined; url?: string | undefined }
+type HouseRequirement = { number?: number; updateDate?: string; url?: string }
+type HouseRequirements = { houseRequirements?: HouseRequirement[] }
+type MatchCommunication = { count?: number; url?: string }
 type HouseRequirement2 = {
-  houseRequirement?:
-    | {
-        activeRecord?: boolean | undefined
-        frequency?: string | undefined
-        legalAuthority?: string | undefined
-        matchingCommunications?: MatchCommunication | undefined
-        nature?: string | undefined
-        number?: number | undefined
-        parentAgency?: string | undefined
-        submittingAgency?: string | undefined
-        updateDate?: string | undefined
-      }
-    | undefined
+  houseRequirement?: {
+    activeRecord?: boolean
+    frequency?: string
+    legalAuthority?: string
+    matchingCommunications?: MatchCommunication
+    nature?: string
+    number?: number
+    parentAgency?: string
+    submittingAgency?: string
+    updateDate?: string
+  }
 }
-type MatchCommunications = {
-  chamber?: string | undefined
-  communicationType?: CommunicationType | undefined
-  congress?: number | undefined
-  number?: number | undefined
-  url?: string | undefined
+type MatchCommunications2 = {
+  chamber?: string
+  communicationType?: CommunicationType
+  congress?: number
+  number?: number
+  url?: string
 }
-type MatchCommunications2 = { matchCommunications?: MatchCommunications[] | undefined }
+type MatchCommunications = { matchCommunications?: MatchCommunications2[] }
 type SenateCommunication = {
-  chamber?: string | undefined
-  communicationType?: CommunicationType | undefined
-  congress?: number | undefined
-  number?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  chamber?: string
+  communicationType?: CommunicationType
+  congress?: number
+  number?: string
+  updateDate?: string
+  url?: string
 }
-type SenateCommunications = { senateCommunications?: SenateCommunication[] | undefined }
+type SenateCommunications = { senateCommunications?: SenateCommunication[] }
 type SenateCommunicationTypeNumber = {
-  abstract?: string | undefined
-  chamber?: string | undefined
-  committees?:
-    | {
-        name?: string | undefined
-        systemCode?: string | undefined
-        url?: string | undefined
-        referralDate?: string | undefined
-      }[]
-    | undefined
-  congress?: number | undefined
-  congressionalRecordDate?: string | undefined
-  number?: number | undefined
-  sessionNumber?: number | undefined
-  updateDate?: string | undefined
+  abstract?: string
+  chamber?: string
+  committees?: (Subcommittees & { referralDate?: string })[]
+  congress?: number
+  congressionalRecordDate?: string
+  number?: number
+  sessionNumber?: number
+  updateDate?: string
 }
-type LatestNominationAction = { actionDate?: string | undefined; text?: string | undefined }
+type LatestNominationAction = { actionDate?: string; text?: string }
 type Nomination = {
-  citation?: string | undefined
-  congress?: number | undefined
-  description?: string | undefined
-  latestAction?: LatestNominationAction | undefined
-  nominationType?: NominationType | undefined
-  number?: number | undefined
-  organization?: string | undefined
-  partNumber?: string | undefined
-  receivedDate?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+  citation?: string
+  congress?: number
+  description?: string
+  latestAction?: LatestNominationAction
+  nominationType?: NominationType
+  number?: number
+  organization?: string
+  partNumber?: string
+  receivedDate?: string
+  updateDate?: string
+  url?: string
 }
-type Nominations = { nominations?: Nomination[] | undefined }
+type Nominations = { nominations?: Nomination[] }
 type Nominee = {
-  nomineeCount?: number | undefined
-  ordinal?: number | undefined
-  organization?: string | undefined
-  positionTitle?: string | undefined
-  url?: string | undefined
+  nomineeCount?: number
+  ordinal?: number
+  organization?: string
+  positionTitle?: string
+  url?: string
 }
 type Nomination2 = {
-  nomination?:
-    | {
-        actions?: { count?: number | undefined; url?: string | undefined } | undefined
-        authorityDate?: string | undefined
-        citation?: string | undefined
-        committees?: { count?: number | undefined; url?: string | undefined } | undefined
-        congress?: number | undefined
-        description?: string | undefined
-        hearings?: { count?: number | undefined; url?: string | undefined } | undefined
-        latestAction?: { actionDate?: string | undefined; text?: string | undefined } | undefined
-        nominationType?: NominationType | undefined
-        nominees?: Nominee[] | undefined
-        number?: number | undefined
-        partNumber?: string | undefined
-        receivedDate?: string | undefined
-        updateDate?: string | undefined
-      }
-    | undefined
+  nomination?: {
+    actions?: { count?: number; url?: string }
+    authorityDate?: string
+    citation?: string
+    committees?: { count?: number; url?: string }
+    congress?: number
+    description?: string
+    hearings?: { count?: number; url?: string }
+    latestAction?: { actionDate?: string; text?: string }
+    nominationType?: NominationType
+    nominees?: Nominee[]
+    number?: number
+    partNumber?: string
+    receivedDate?: string
+    updateDate?: string
+  }
 }
-type NominationNominee = { nominees?: Nominee[] | undefined }
-type Senatecommittee = {
-  name?: string | undefined
-  systemCode?: string | undefined
-  url?: string | undefined
-}
+type NominationNominee = { nominees?: Nominee[] }
+type Senatecommittee = { name?: string; systemCode?: string; url?: string }
 type NomineeAction = {
-  actionCode?: string | undefined
-  actionDate?: string | undefined
-  committees?: Senatecommittee[] | undefined
-  text?: string | undefined
-  type?: string | undefined
+  actionCode?: string
+  actionDate?: string
+  committees?: Senatecommittee[]
+  text?: string
+  type?: string
 }
-type NominationActions = { actions?: NomineeAction[] | undefined }
+type NominationActions = { actions?: NomineeAction[] }
 type NominationCommittee = {
-  activities?: Activity[] | undefined
-  chamber?: string | undefined
-  name?: string | undefined
-  systemCode?: string | undefined
-  type?: string | undefined
-  url?: string | undefined
+  activities?: Activity[]
+  chamber?: string
+  name?: string
+  systemCode?: string
+  type?: string
+  url?: string
 }
-type NominationCommittees = { committees?: NominationCommittee[] | undefined }
-type NominationHearing = {
-  chamber?: string | undefined
-  citation?: string | undefined
-  date?: string | undefined
-  jacketNumber?: number | undefined
-  number?: number | undefined
+type NominationCommittees = { committees?: NominationCommittee[] }
+type NominationHearing2 = {
+  chamber?: string
+  citation?: string
+  date?: string
+  jacketNumber?: number
+  number?: number
 }
-type NominationHearing2 = { hearings?: NominationHearing[] | undefined }
+type NominationHearing = { hearings?: NominationHearing2[] }
 type Crsreport = {
-  contentType?: string | undefined
-  id?: string | undefined
-  publishDate?: string | undefined
-  status?: string | undefined
-  title?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
-  version?: number | undefined
+  contentType?: string
+  id?: string
+  publishDate?: string
+  status?: string
+  title?: string
+  updateDate?: string
+  url?: string
+  version?: number
 }
-type CrsReport = { CRSReports?: Crsreport[] | undefined }
-type Author = { author?: string | undefined }
-type Format = { format?: string | undefined; url?: string | undefined }
+type CrsReport = { CRSReports?: Crsreport[] }
+type Author = { author?: string }
+type Format = { format?: string; url?: string }
 type RelatedMaterial = {
-  URL?: string | undefined
-  congress?: number | undefined
-  number?: string | undefined
-  title?: string | undefined
-  type?: string | undefined
+  URL?: string
+  congress?: number
+  number?: string
+  title?: string
+  type?: string
 }
-type Topic = { topic?: string | undefined }
+type Topic = { topic?: string }
 type CrsReportDetail = {
-  authors?: Author[] | undefined
-  contentType?: string | undefined
-  formats?: Format[] | undefined
-  id?: string | undefined
-  publishDate?: string | undefined
-  relatedMaterials?: RelatedMaterial[] | undefined
-  status?: string | undefined
-  summary?: string | undefined
-  title?: string | undefined
-  topics?: Topic[] | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
-  version?: number | undefined
+  authors?: Author[]
+  contentType?: string
+  formats?: Format[]
+  id?: string
+  publishDate?: string
+  relatedMaterials?: RelatedMaterial[]
+  status?: string
+  summary?: string
+  title?: string
+  topics?: Topic[]
+  updateDate?: string
+  url?: string
+  version?: number
 }
-type Treaty = {
-  congressReceived?: number | undefined
-  congressConsidered?: number | undefined
-  number?: number | undefined
-  parts?: { [x: string]: unknown } | undefined
-  suffix?: string | undefined
-  topic?: string | undefined
-  transmittedDate?: string | undefined
-  updateDate?: string | undefined
-  url?: string | undefined
+type Treaty2 = {
+  congressReceived?: number
+  congressConsidered?: number
+  number?: number
+  parts?: { [key: string]: unknown }
+  suffix?: string
+  topic?: string
+  transmittedDate?: string
+  updateDate?: string
+  url?: string
 }
-type Treaty2 = { treaties?: Treaty[] | undefined }
+type Treaty = { treaties?: Treaty2[] }
 type TreatyDetail = {
-  treaty?:
-    | {
-        actions?: { count?: number | undefined; url?: string | undefined } | undefined
-        congressConsidered?: number | undefined
-        congressReceived?: number | undefined
-        countriesParties?: { name?: string | undefined }[] | undefined
-        inForceDate?: string | undefined
-        indexTerms?: { name?: string | undefined }[] | undefined
-        number?: number | undefined
-        oldNumber?: string | undefined
-        oldNumberDisplayName?: string | undefined
-        parts?: { [x: string]: unknown } | undefined
-        relatedDocs?: { [x: string]: unknown }[] | undefined
-        resolutionText?: string | undefined
-        suffix?: string | undefined
-        titles?: { title?: string | undefined; titleType?: string | undefined }[] | undefined
-        topic?: string | undefined
-        transmitted?: string | undefined
-        updateDate?: string | undefined
-      }
-    | undefined
+  treaty?: {
+    actions?: { count?: number; url?: string }
+    congressConsidered?: number
+    congressReceived?: number
+    countriesParties?: { name?: string }[]
+    inForceDate?: string
+    indexTerms?: { name?: string }[]
+    number?: number
+    oldNumber?: string
+    oldNumberDisplayName?: string
+    parts?: { [key: string]: unknown }
+    relatedDocs?: { [key: string]: unknown }[]
+    resolutionText?: string
+    suffix?: string
+    titles?: { title?: string; titleType?: string }[]
+    topic?: string
+    transmitted?: string
+    updateDate?: string
+  }
 }
 type TreatyAction = {
-  actionCode?: string | undefined
-  actionDate?: string | undefined
-  committee?: Senatecommittee | undefined
-  text?: string | undefined
-  type?: string | undefined
+  actionCode?: string
+  actionDate?: string
+  committee?: Senatecommittee
+  text?: string
+  type?: string
 }
-type TreatyActions = { actions?: TreatyAction[] | undefined }
+type TreatyActions = { actions?: TreatyAction[] }
 type TreatySubcommittee = {
-  activities?: { date?: string | undefined; name?: string | undefined }[] | undefined
-  name?: string | undefined
-  systemCode?: string | undefined
-  url?: string | undefined
+  activities?: { date?: string; name?: string }[]
+  name?: string
+  systemCode?: string
+  url?: string
 }
 type TreatyCommittee = {
-  activities?: { date?: string | undefined; name?: string | undefined }[] | undefined
-  chamber?: string | undefined
-  name?: string | undefined
-  subcommittees?: TreatySubcommittee[] | undefined
-  systemCode?: string | undefined
-  type?: string | undefined
-  url?: string | undefined
+  activities?: { date?: string; name?: string }[]
+  chamber?: string
+  name?: string
+  subcommittees?: TreatySubcommittee[]
+  systemCode?: string
+  type?: string
+  url?: string
 }
-type TreatyCommittees = { treatyCommittees?: TreatyCommittee[] | undefined }
+type TreatyCommittees = { treatyCommittees?: TreatyCommittee[] }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -973,11 +801,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
             output: Bill
@@ -987,25 +819,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
-            output: Bill
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
             output: {}
@@ -1015,11 +855,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
             output: {}
@@ -1031,13 +875,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/bill/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
             output: Bill
@@ -1045,27 +893,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
-            output: Bill
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
             output: {}
@@ -1079,16 +935,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
             output: Bill
@@ -1098,35 +958,43 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
-            output: Bill
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                fromIntroducedDate?: string
+                toIntroducedDate?: string
+                introducedDate?: string
+                policyArea?: string
               }
             }
             output: {}
@@ -1140,17 +1008,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: BillDetail
@@ -1160,37 +1028,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: BillDetail
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -1204,17 +1072,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Actions
@@ -1224,37 +1092,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Actions
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -1268,17 +1136,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Amendments
@@ -1288,37 +1156,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Amendments
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -1332,17 +1200,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: Committee
             outputFormat: 'json'
             status: 200
@@ -1350,35 +1212,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: Committee
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -1390,18 +1240,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
             output: CoSponsor
@@ -1411,39 +1261,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
-            output: CoSponsor
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
             output: {}
@@ -1457,17 +1307,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: RelatedBills
             outputFormat: 'json'
             status: 200
@@ -1475,35 +1319,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: RelatedBills
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -1515,17 +1347,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Subjects
@@ -1535,37 +1367,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Subjects
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -1579,17 +1411,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: BillSummaries
             outputFormat: 'json'
             status: 200
@@ -1597,35 +1423,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: BillSummaries
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -1637,17 +1451,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: Text
             outputFormat: 'json'
             status: 200
@@ -1655,35 +1463,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: Text
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -1695,17 +1491,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Titles
@@ -1715,37 +1511,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Titles
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
-                billNumber: number
+                billNumber: unknown
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -1757,36 +1553,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/law/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: Law
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: Law
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -1797,36 +1581,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/law/:congress/:lawType': {
       $get:
         | {
-            input: { param: { congress: number; lawType: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; lawType: string } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: Law
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; lawType: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; lawType: string } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: Law
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; lawType: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; lawType: string } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -1837,36 +1609,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/law/:congress/:lawType/:lawNumber': {
       $get:
         | {
-            input: { param: { congress: number; lawType: string; lawNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; lawType: string; lawNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: LawNumber
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; lawType: string; lawNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; lawType: string; lawNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: LawNumber
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; lawType: string; lawNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; lawType: string; lawNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -1879,11 +1639,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Amendment
@@ -1893,25 +1653,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Amendment
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -1923,13 +1683,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/amendment/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Amendment
@@ -1937,27 +1697,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Amendment
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -1969,13 +1729,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/amendment/:congress/:amendmentType': {
       $get:
         | {
-            input: { param: { congress: number; amendmentType: string } } & {
+            input: { param: { congress: unknown; amendmentType: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Amendment
@@ -1983,27 +1743,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number; amendmentType: string } } & {
+            input: { param: { congress: unknown; amendmentType: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Amendment
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; amendmentType: string } } & {
+            input: { param: { congress: unknown; amendmentType: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -2016,14 +1776,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: AmendmentNumber
@@ -2032,30 +1792,30 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: AmendmentNumber
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -2068,42 +1828,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: AmendmentActions2
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: AmendmentActions
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: AmendmentActions2
-            outputFormat: 'text'
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -2114,42 +1856,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: AmendmentCosponsors
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: AmendmentCosponsors
-            outputFormat: 'text'
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -2160,42 +1884,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: AmendmentAmendments
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: AmendmentAmendments
-            outputFormat: 'text'
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -2206,42 +1912,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: AmendmentText
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: AmendmentText
-            outputFormat: 'text'
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
-              param: { congress: number; amendmentType: string; amendmentNumber: string }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+              param: { congress: unknown; amendmentType: string; amendmentNumber: string }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -2253,12 +1941,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
             output: Summaries
@@ -2268,27 +1956,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
-            output: Summaries
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
             output: {}
@@ -2300,14 +1988,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/summaries/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
             output: Summaries
@@ -2315,29 +2003,29 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
-            output: Summaries
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
             output: {}
@@ -2351,17 +2039,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
             output: Summaries
@@ -2371,37 +2059,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
-            output: Summaries
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 billType: 'hr' | 's' | 'hjres' | 'sjres' | 'hconres' | 'sconres' | 'hres' | 'sres'
               }
             } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                sort?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                sort?: string
               }
             }
             output: {}
@@ -2413,37 +2101,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/congress': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: Congresses
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: Congresses
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -2453,36 +2123,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/congress/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: Congresses
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: Congresses
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -2493,37 +2151,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/congress/current': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: Congresses
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: Congresses
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -2535,12 +2175,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                currentMember?: boolean | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                currentMember?: string
               }
             }
             output: Members
@@ -2550,27 +2190,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                currentMember?: boolean | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                currentMember?: string
               }
             }
-            output: Members
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
-                currentMember?: boolean | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
+                currentMember?: string
               }
             }
             output: {}
@@ -2582,25 +2222,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/member/:bioguideId': {
       $get:
         | {
-            input: { param: { bioguideId: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
-            }
+            input: { param: { bioguideId: string } } & { query: { format?: 'xml' | 'json' } }
             output: Member
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { bioguideId: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
-            }
-            output: Member
-            outputFormat: 'text'
+            input: { param: { bioguideId: string } } & { query: { format?: 'xml' | 'json' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { bioguideId: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
-            }
+            input: { param: { bioguideId: string } } & { query: { format?: 'xml' | 'json' } }
             output: {}
             outputFormat: string
             status: 400
@@ -2611,11 +2245,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { bioguideId: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: MemberSponsoredLegislation
             outputFormat: 'json'
@@ -2623,23 +2253,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bioguideId: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: MemberSponsoredLegislation
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { bioguideId: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -2651,11 +2273,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { bioguideId: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: MemberSponsoredLegislation
             outputFormat: 'json'
@@ -2663,23 +2281,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bioguideId: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: MemberSponsoredLegislation
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { bioguideId: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -2690,12 +2300,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/member/congress/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                currentMember?: boolean | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                currentMember?: string
               }
             }
             output: Members
@@ -2703,25 +2313,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                currentMember?: boolean | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                currentMember?: string
               }
             }
-            output: Members
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                currentMember?: boolean | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                currentMember?: string
               }
             }
             output: {}
@@ -2734,11 +2344,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { stateCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                limit?: number | undefined
-                currentMember?: boolean | undefined
-              }
+              query: { format?: 'xml' | 'json'; limit?: unknown; currentMember?: string }
             }
             output: Members
             outputFormat: 'json'
@@ -2746,23 +2352,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { stateCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                limit?: number | undefined
-                currentMember?: boolean | undefined
-              }
+              query: { format?: 'xml' | 'json'; limit?: unknown; currentMember?: string }
             }
-            output: Members
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { stateCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                limit?: number | undefined
-                currentMember?: boolean | undefined
-              }
+              query: { format?: 'xml' | 'json'; limit?: unknown; currentMember?: string }
             }
             output: {}
             outputFormat: string
@@ -2773,24 +2371,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/member/:stateCode/:district': {
       $get:
         | {
-            input: { param: { stateCode: string; district: number } } & {
-              query: { format?: 'xml' | 'json' | undefined; currentMember?: boolean | undefined }
+            input: { param: { stateCode: string; district: unknown } } & {
+              query: { format?: 'xml' | 'json'; currentMember?: string }
             }
             output: Members
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { stateCode: string; district: number } } & {
-              query: { format?: 'xml' | 'json' | undefined; currentMember?: boolean | undefined }
+            input: { param: { stateCode: string; district: unknown } } & {
+              query: { format?: 'xml' | 'json'; currentMember?: string }
             }
-            output: Members
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { stateCode: string; district: number } } & {
-              query: { format?: 'xml' | 'json' | undefined; currentMember?: boolean | undefined }
+            input: { param: { stateCode: string; district: unknown } } & {
+              query: { format?: 'xml' | 'json'; currentMember?: string }
             }
             output: {}
             outputFormat: string
@@ -2801,24 +2399,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/member/congress/:congress/:stateCode/:district': {
       $get:
         | {
-            input: { param: { stateCode: string; district: number; congress: number } } & {
-              query: { format?: 'xml' | 'json' | undefined; currentMember?: boolean | undefined }
+            input: { param: { stateCode: string; district: unknown; congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; currentMember?: string }
             }
             output: Members
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { stateCode: string; district: number; congress: number } } & {
-              query: { format?: 'xml' | 'json' | undefined; currentMember?: boolean | undefined }
+            input: { param: { stateCode: string; district: unknown; congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; currentMember?: string }
             }
-            output: Members
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { stateCode: string; district: number; congress: number } } & {
-              query: { format?: 'xml' | 'json' | undefined; currentMember?: boolean | undefined }
+            input: { param: { stateCode: string; district: unknown; congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; currentMember?: string }
             }
             output: {}
             outputFormat: string
@@ -2829,37 +2427,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-vote': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: HouseVote
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: HouseVote
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -2869,36 +2449,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-vote/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: HouseVote
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: HouseVote
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -2909,36 +2477,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-vote/:congress/:session': {
       $get:
         | {
-            input: { param: { congress: number; session: 1 | 2 } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: HouseVote
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; session: 1 | 2 } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: HouseVote
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; session: 1 | 2 } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -2949,36 +2505,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-vote/:congress/:session/:voteNumber': {
       $get:
         | {
-            input: { param: { congress: number; session: 1 | 2; voteNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown; voteNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: HouseVoteNumber
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; session: 1 | 2; voteNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown; voteNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: HouseVoteNumber
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; session: 1 | 2; voteNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown; voteNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -2989,36 +2533,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-vote/:congress/:session/:voteNumber/members': {
       $get:
         | {
-            input: { param: { congress: number; session: 1 | 2; voteNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown; voteNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: HouseVoteMembers
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; session: 1 | 2; voteNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown; voteNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: HouseVoteMembers
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; session: 1 | 2; voteNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; session: unknown; voteNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -3031,11 +2563,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Committees
@@ -3045,25 +2577,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Committees
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3077,11 +2609,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Committees
@@ -3091,25 +2623,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Committees
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3121,13 +2653,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/committee/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Committees
@@ -3135,27 +2667,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Committees
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3167,13 +2699,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/committee/:congress/:chamber': {
       $get:
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Committees
@@ -3181,27 +2713,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Committees
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3214,7 +2746,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+              query: { format?: 'xml' | 'json' }
             }
             output: CommitteeDetail
             outputFormat: 'json'
@@ -3222,15 +2754,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+              query: { format?: 'xml' | 'json' }
             }
-            output: CommitteeDetail
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+              query: { format?: 'xml' | 'json' }
             }
             output: {}
             outputFormat: string
@@ -3243,11 +2775,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
                 committeeCode: string
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: CommitteeDetail
             outputFormat: 'json'
             status: 200
@@ -3255,23 +2787,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
                 committeeCode: string
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
-            output: CommitteeDetail
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
                 committeeCode: string
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: {}
             outputFormat: string
             status: 400
@@ -3283,11 +2815,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: CommitteeBills
@@ -3297,25 +2829,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeBills
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3329,39 +2861,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeReports2
+            output: CommitteeReports
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeReports2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3374,35 +2906,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: CommitteeNominations2
+            output: CommitteeNominations
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: CommitteeNominations2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { chamber: 'house' | 'senate' | 'joint'; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -3414,11 +2934,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { chamber: string; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: CommitteeHouseCommunication
             outputFormat: 'json'
@@ -3426,23 +2942,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { chamber: string; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: CommitteeHouseCommunication
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { chamber: string; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -3454,11 +2962,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { chamber: string; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: CommitteeSenateCommunication
             outputFormat: 'json'
@@ -3466,23 +2970,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { chamber: string; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: CommitteeSenateCommunication
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { chamber: string; committeeCode: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -3495,42 +2991,42 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeReports2
+            output: CommitteeReports
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeReports2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3542,44 +3038,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/committee-report/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeReports2
+            output: CommitteeReports
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeReports2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3591,44 +3087,44 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/committee-report/:congress/:reportType': {
       $get:
         | {
-            input: { param: { congress: number; reportType: 'hrpt' | 'srpt' | 'erpt' } } & {
+            input: { param: { congress: unknown; reportType: 'hrpt' | 'srpt' | 'erpt' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeReports2
+            output: CommitteeReports
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; reportType: 'hrpt' | 'srpt' | 'erpt' } } & {
+            input: { param: { congress: unknown; reportType: 'hrpt' | 'srpt' | 'erpt' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeReports2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; reportType: 'hrpt' | 'srpt' | 'erpt' } } & {
+            input: { param: { congress: unknown; reportType: 'hrpt' | 'srpt' | 'erpt' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                conference?: boolean | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                conference?: string
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3642,11 +3138,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 reportType: 'hrpt' | 'srpt' | 'erpt'
-                reportNumber: number
+                reportNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: CommitteeReportsNumber
             outputFormat: 'json'
             status: 200
@@ -3654,23 +3150,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 reportType: 'hrpt' | 'srpt' | 'erpt'
-                reportNumber: number
+                reportNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
-            output: CommitteeReportsNumber
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 reportType: 'hrpt' | 'srpt' | 'erpt'
-                reportNumber: number
+                reportNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: {}
             outputFormat: string
             status: 400
@@ -3682,17 +3178,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 reportType: 'hrpt' | 'srpt' | 'erpt'
-                reportNumber: number
+                reportNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: CommitteeReportsText
             outputFormat: 'json'
             status: 200
@@ -3700,35 +3190,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 reportType: 'hrpt' | 'srpt' | 'erpt'
-                reportNumber: number
+                reportNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: CommitteeReportsText
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 reportType: 'hrpt' | 'srpt' | 'erpt'
-                reportNumber: number
+                reportNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -3740,11 +3218,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: CommitteePrint
@@ -3754,25 +3232,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteePrint
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3784,13 +3262,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/committee-print/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: CommitteePrint
@@ -3798,27 +3276,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteePrint
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3830,13 +3308,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/committee-print/:congress/:chamber': {
       $get:
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: CommitteePrint
@@ -3844,27 +3322,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteePrint
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -3878,11 +3356,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: CommitteePrintDetail
             outputFormat: 'json'
             status: 200
@@ -3890,23 +3368,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
-            output: CommitteePrintDetail
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: {}
             outputFormat: string
             status: 400
@@ -3918,17 +3396,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: CommitteePrintDetailText
             outputFormat: 'json'
             status: 200
@@ -3936,35 +3408,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: CommitteePrintDetailText
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -3976,11 +3436,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: CommitteeMeeting
@@ -3990,25 +3450,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeMeeting
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -4020,13 +3480,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/committee-meeting/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: CommitteeMeeting
@@ -4034,27 +3494,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeMeeting
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -4066,13 +3526,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/committee-meeting/:congress/:chamber': {
       $get:
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: CommitteeMeeting
@@ -4080,27 +3540,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CommitteeMeeting
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -4113,24 +3573,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              param: { congress: number; chamber: 'house' | 'senate' | 'joint'; eventId: string }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+              param: { congress: unknown; chamber: 'house' | 'senate' | 'joint'; eventId: string }
+            } & { query: { format?: 'xml' | 'json' } }
             output: CommitteeMeetingDetail
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              param: { congress: number; chamber: 'house' | 'senate' | 'joint'; eventId: string }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
-            output: CommitteeMeetingDetail
-            outputFormat: 'text'
+              param: { congress: unknown; chamber: 'house' | 'senate' | 'joint'; eventId: string }
+            } & { query: { format?: 'xml' | 'json' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
-              param: { congress: number; chamber: 'house' | 'senate' | 'joint'; eventId: string }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+              param: { congress: unknown; chamber: 'house' | 'senate' | 'joint'; eventId: string }
+            } & { query: { format?: 'xml' | 'json' } }
             output: {}
             outputFormat: string
             status: 400
@@ -4140,37 +3600,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/hearing': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: Hearings
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: Hearings
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -4180,36 +3622,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/hearing/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: Hearings
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: Hearings
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4220,36 +3650,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/hearing/:congress/:chamber': {
       $get:
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: Hearings
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: Hearings
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; chamber: 'house' | 'senate' | 'joint' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; chamber: 'house' | 'senate' | 'joint' } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4262,17 +3680,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: HearingDetail
             outputFormat: 'json'
             status: 200
@@ -4280,35 +3692,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: HearingDetail
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 chamber: 'house' | 'senate' | 'joint'
-                jacketNumber: number
+                jacketNumber: unknown
               }
-            } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -4320,12 +3720,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                y?: number | undefined
-                m?: number | undefined
-                d?: number | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                y?: unknown
+                m?: unknown
+                d?: unknown
               }
             }
             output: CongressionalRecord
@@ -4335,27 +3735,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                y?: number | undefined
-                m?: number | undefined
-                d?: number | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                y?: unknown
+                m?: unknown
+                d?: unknown
               }
             }
-            output: CongressionalRecord
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                y?: number | undefined
-                m?: number | undefined
-                d?: number | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                y?: unknown
+                m?: unknown
+                d?: unknown
               }
             }
             output: {}
@@ -4367,37 +3767,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/daily-congressional-record': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: DailyCongressionalRecord2
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: DailyCongressionalRecord
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: DailyCongressionalRecord2
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -4407,36 +3789,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/daily-congressional-record/:volumeNumber': {
       $get:
         | {
-            input: { param: { volumeNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: DailyCongressionalRecord2
+            output: DailyCongressionalRecord
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { volumeNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: DailyCongressionalRecord2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { volumeNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4447,36 +3817,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/daily-congressional-record/:volumeNumber/:issueNumber': {
       $get:
         | {
-            input: { param: { volumeNumber: number; issueNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown; issueNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: DailyCongressionalRecordIssue
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { volumeNumber: number; issueNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown; issueNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: DailyCongressionalRecordIssue
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { volumeNumber: number; issueNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown; issueNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4487,36 +3845,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/daily-congressional-record/:volumeNumber/:issueNumber/articles': {
       $get:
         | {
-            input: { param: { volumeNumber: number; issueNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown; issueNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: DailyCongressionalRecordArticles
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { volumeNumber: number; issueNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown; issueNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: DailyCongressionalRecordArticles
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { volumeNumber: number; issueNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { volumeNumber: unknown; issueNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4527,37 +3873,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/bound-congressional-record': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: BoundCongressionalRecord2
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: BoundCongressionalRecord
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: BoundCongressionalRecord2
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -4567,36 +3895,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/bound-congressional-record/:year': {
       $get:
         | {
-            input: { param: { year: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: BoundCongressionalRecord2
+            output: BoundCongressionalRecord
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { year: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: BoundCongressionalRecord2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { year: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4607,36 +3923,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/bound-congressional-record/:year/:month': {
       $get:
         | {
-            input: { param: { year: number; month: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown; month: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: BoundCongressionalRecord2
+            output: BoundCongressionalRecord
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { year: number; month: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown; month: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: BoundCongressionalRecord2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { year: number; month: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown; month: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4647,36 +3951,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/bound-congressional-record/:year/:month/:day': {
       $get:
         | {
-            input: { param: { year: number; month: number; day: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown; month: unknown; day: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: BoundCongressionalRecord2
+            output: BoundCongressionalRecord
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { year: number; month: number; day: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown; month: unknown; day: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: BoundCongressionalRecord2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { year: number; month: number; day: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { year: unknown; month: unknown; day: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4687,37 +3979,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-communication': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: HouseCommunications
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: HouseCommunications
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -4727,36 +4001,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-communication/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: HouseCommunications
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: HouseCommunications
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4767,37 +4029,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-communication/:congress/:communicationType': {
       $get:
         | {
-            input: { param: { congress: number; communicationType: 'ec' | 'ml' | 'pm' | 'pt' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: {
+              param: { congress: unknown; communicationType: 'ec' | 'ml' | 'pm' | 'pt' }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: HouseCommunications
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; communicationType: 'ec' | 'ml' | 'pm' | 'pt' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: HouseCommunications
-            outputFormat: 'text'
+            input: {
+              param: { congress: unknown; communicationType: 'ec' | 'ml' | 'pm' | 'pt' }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; communicationType: 'ec' | 'ml' | 'pm' | 'pt' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: {
+              param: { congress: unknown; communicationType: 'ec' | 'ml' | 'pm' | 'pt' }
+            } & { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -4809,11 +4059,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 communicationType: 'ec' | 'ml' | 'pm' | 'pt'
-                communicationNumber: number
+                communicationNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: HouseCommunicationTypeNumber
             outputFormat: 'json'
             status: 200
@@ -4821,23 +4071,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 communicationType: 'ec' | 'ml' | 'pm' | 'pt'
-                communicationNumber: number
+                communicationNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
-            output: HouseCommunicationTypeNumber
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 communicationType: 'ec' | 'ml' | 'pm' | 'pt'
-                communicationNumber: number
+                communicationNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: {}
             outputFormat: string
             status: 400
@@ -4847,37 +4097,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-requirement': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: HouseRequirements
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: HouseRequirements
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -4887,24 +4119,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-requirement/:requirementNumber': {
       $get:
         | {
-            input: { param: { requirementNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { requirementNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
             output: HouseRequirement2
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { requirementNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { requirementNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
-            output: HouseRequirement2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { requirementNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { requirementNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
             output: {}
             outputFormat: string
@@ -4915,36 +4147,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/house-requirement/:requirementNumber/matching-communications': {
       $get:
         | {
-            input: { param: { requirementNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { requirementNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: MatchCommunications2
+            output: MatchCommunications
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { requirementNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { requirementNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: MatchCommunications2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { requirementNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { requirementNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -4955,37 +4175,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/senate-communication': {
       $get:
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: SenateCommunications
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
-            output: SenateCommunications
-            outputFormat: 'text'
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
-            }
+            input: { query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -4995,36 +4197,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/senate-communication/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: SenateCommunications
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: SenateCommunications
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -5035,36 +4225,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/senate-communication/:congress/:communicationType': {
       $get:
         | {
-            input: { param: { congress: number; communicationType: 'ec' | 'pm' | 'pom' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; communicationType: 'ec' | 'pm' | 'pom' } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: SenateCommunications
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; communicationType: 'ec' | 'pm' | 'pom' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; communicationType: 'ec' | 'pm' | 'pom' } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: SenateCommunications
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; communicationType: 'ec' | 'pm' | 'pom' } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; communicationType: 'ec' | 'pm' | 'pom' } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -5077,11 +4255,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 communicationType: 'ec' | 'pm' | 'pom'
-                communicationNumber: number
+                communicationNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: SenateCommunicationTypeNumber
             outputFormat: 'json'
             status: 200
@@ -5089,23 +4267,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 communicationType: 'ec' | 'pm' | 'pom'
-                communicationNumber: number
+                communicationNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
-            output: SenateCommunicationTypeNumber
-            outputFormat: 'text'
+            } & { query: { format?: 'xml' | 'json' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               param: {
-                congress: number
+                congress: unknown
                 communicationType: 'ec' | 'pm' | 'pom'
-                communicationNumber: number
+                communicationNumber: unknown
               }
-            } & { query: { format?: 'xml' | 'json' | undefined } }
+            } & { query: { format?: 'xml' | 'json' } }
             output: {}
             outputFormat: string
             status: 400
@@ -5117,11 +4295,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Nominations
@@ -5131,25 +4309,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Nominations
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -5161,13 +4339,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/nomination/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: Nominations
@@ -5175,27 +4353,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Nominations
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -5207,24 +4385,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/nomination/:congress/:nominationNumber': {
       $get:
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
             output: Nomination2
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
-            output: Nomination2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
             output: {}
             outputFormat: string
@@ -5235,36 +4413,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/nomination/:congress/:nominationNumber/:ordinal': {
       $get:
         | {
-            input: { param: { congress: number; nominationNumber: number; ordinal: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown; ordinal: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: NominationNominee
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number; ordinal: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown; ordinal: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: NominationNominee
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number; ordinal: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown; ordinal: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -5275,36 +4441,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/nomination/:congress/:nominationNumber/actions': {
       $get:
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: NominationActions
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: NominationActions
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -5315,36 +4469,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/nomination/:congress/:nominationNumber/committees': {
       $get:
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: NominationCommittees
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: NominationCommittees
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -5355,36 +4497,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/nomination/:congress/:nominationNumber/hearings': {
       $get:
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: NominationHearing2
+            output: NominationHearing
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: NominationHearing2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; nominationNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; nominationNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -5397,11 +4527,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: CrsReport
@@ -5411,25 +4541,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: CrsReport
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -5441,25 +4571,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/crsreport/:reportNumber': {
       $get:
         | {
-            input: { param: { reportNumber: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
-            }
+            input: { param: { reportNumber: string } } & { query: { format?: 'xml' | 'json' } }
             output: CrsReportDetail
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { reportNumber: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
-            }
-            output: CrsReportDetail
-            outputFormat: 'text'
+            input: { param: { reportNumber: string } } & { query: { format?: 'xml' | 'json' } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { reportNumber: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
-            }
+            input: { param: { reportNumber: string } } & { query: { format?: 'xml' | 'json' } }
             output: {}
             outputFormat: string
             status: 400
@@ -5471,39 +4595,39 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Treaty2
+            output: Treaty
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Treaty2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -5515,41 +4639,41 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/treaty/:congress': {
       $get:
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Treaty2
+            output: Treaty
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
-            output: Treaty2
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number } } & {
+            input: { param: { congress: unknown } } & {
               query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-                fromDateTime?: string | undefined
-                toDateTime?: string | undefined
+                format?: 'xml' | 'json'
+                offset?: unknown
+                limit?: unknown
+                fromDateTime?: string
+                toDateTime?: string
               }
             }
             output: {}
@@ -5561,24 +4685,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/treaty/:congress/:treatyNumber': {
       $get:
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
             output: TreatyDetail
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
-            output: TreatyDetail
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json' }
             }
             output: {}
             outputFormat: string
@@ -5589,24 +4713,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/treaty/:congress/:treatyNumber/:treatySuffix': {
       $get:
         | {
-            input: { param: { congress: number; treatyNumber: number; treatySuffix: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; treatyNumber: unknown; treatySuffix: string } } & {
+              query: { format?: 'xml' | 'json' }
             }
             output: TreatyDetail
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number; treatySuffix: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; treatyNumber: unknown; treatySuffix: string } } & {
+              query: { format?: 'xml' | 'json' }
             }
-            output: TreatyDetail
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number; treatySuffix: string } } & {
-              query: { format?: 'xml' | 'json' | undefined }
+            input: { param: { congress: unknown; treatyNumber: unknown; treatySuffix: string } } & {
+              query: { format?: 'xml' | 'json' }
             }
             output: {}
             outputFormat: string
@@ -5617,36 +4741,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/treaty/:congress/:treatyNumber/actions': {
       $get:
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: TreatyActions
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: TreatyActions
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -5657,36 +4769,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/treaty/:congress/:treatyNumber/:treatySuffix/actions': {
       $get:
         | {
-            input: { param: { congress: number; treatyNumber: number; treatySuffix: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown; treatySuffix: string } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: TreatyActions
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number; treatySuffix: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown; treatySuffix: string } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: TreatyActions
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number; treatySuffix: string } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown; treatySuffix: string } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string
@@ -5697,36 +4797,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/treaty/:congress/:treatyNumber/committees': {
       $get:
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: TreatyCommittees
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
-            output: TreatyCommittees
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { congress: number; treatyNumber: number } } & {
-              query: {
-                format?: 'xml' | 'json' | undefined
-                offset?: number | undefined
-                limit?: number | undefined
-              }
+            input: { param: { congress: unknown; treatyNumber: unknown } } & {
+              query: { format?: 'xml' | 'json'; offset?: unknown; limit?: unknown }
             }
             output: {}
             outputFormat: string

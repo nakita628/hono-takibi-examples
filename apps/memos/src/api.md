@@ -6,6 +6,263 @@
 
 AIService runs AI tasks through the AI providers configured on the instance.
 
+## AIService_GetEmbeddingIndexStatus
+
+<a id="opIdAIService_GetEmbeddingIndexStatus"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:5230/api/ai/embeddingIndexStatus \
+  -H 'Accept: application/json'
+```
+
+`GET /api/ai/embeddingIndexStatus`
+
+GetEmbeddingIndexStatus reports how far the instance has indexed its memos for
+ MemoService.SemanticSearchMemos. The caller must be an administrator.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "memoCount": 0,
+  "indexedCount": 0,
+  "lastFailureReason": "string",
+  "lastFailureTime": "1970-01-01T00:00:00Z"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "details": [
+    {
+      "@type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="aiservicegetembeddingindexstatus-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[EmbeddingIndexStatus](#schemaembeddingindexstatus)|
+|default|Default|Default error response|[Status](#schemastatus)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## AIService_ListAIProviderTypes
+
+<a id="opIdAIService_ListAIProviderTypes"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:5230/api/ai/providerTypes \
+  -H 'Accept: application/json'
+```
+
+`GET /api/ai/providerTypes`
+
+ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,
+ key rules and capabilities. The caller must be an administrator.
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "providerTypes": [
+    {
+      "type": "AI_PROVIDER_TYPE_UNSPECIFIED",
+      "defaultEndpoint": "string",
+      "apiKeyRequired": true,
+      "apiKeyUrl": "string",
+      "local": true,
+      "capabilities": [
+        {
+          "kind": "AI_CAPABILITY_KIND_UNSPECIFIED",
+          "suggestedModel": "string"
+        }
+      ]
+    }
+  ]
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "details": [
+    {
+      "@type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="aiservicelistaiprovidertypes-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[ListAIProviderTypesResponse](#schemalistaiprovidertypesresponse)|
+|default|Default|Default error response|[Status](#schemastatus)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## AIService_ListAIProviderModels
+
+<a id="opIdAIService_ListAIProviderModels"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:5230/api/ai/providers/string/models \
+  -H 'Accept: application/json'
+```
+
+`GET /api/ai/providers/{providerId}/models`
+
+ListAIProviderModels lists the models a configured provider reports. Errors carry the AI failure reasons of
+ InstanceService.UpdateInstanceSetting. The caller must be an administrator.
+
+<h3 id="aiservicelistaiprovidermodels-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|providerId|path|string|true|Required. The ID of a provider in the instance's AI setting.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "models": [
+    "string"
+  ]
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "details": [
+    {
+      "@type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="aiservicelistaiprovidermodels-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[ListAIProviderModelsResponse](#schemalistaiprovidermodelsresponse)|
+|default|Default|Default error response|[Status](#schemastatus)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## AIService_SuggestTags
+
+<a id="opIdAIService_SuggestTags"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:5230/api/ai:suggestTags \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "content": "string",
+    "candidateTags": [
+      "string"
+    ]
+  }'
+```
+
+`POST /api/ai:suggestTags`
+
+SuggestTags recommends tags for a Markdown draft, preferring the caller's existing vocabulary.
+
+> Body parameter
+
+```json
+{
+  "content": "string",
+  "candidateTags": [
+    "string"
+  ]
+}
+```
+
+<h3 id="aiservicesuggesttags-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|[SuggestTagsRequest](#schemasuggesttagsrequest)|true|none|
+|» content|body|string|true|The current Markdown draft, up to 64 KiB.|
+|» candidateTags|body|[string]|false|Optional vocabulary to prefer. Supply up to 64 tag values without the leading hash, each at most 256 bytes.<br> Values that are not valid tags are ignored.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "tags": [
+    "string"
+  ]
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "details": [
+    {
+      "@type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="aiservicesuggesttags-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[SuggestTagsResponse](#schemasuggesttagsresponse)|
+|default|Default|Default error response|[Status](#schemastatus)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 ## AIService_Transcribe
 
 <a id="opIdAIService_Transcribe"></a>
@@ -1339,7 +1596,7 @@ SignIn authenticates a user with password or SSO credentials.
 |» ssoCredentials|body|object|false|SSO credentials from an OAuth2 authorization code flow.|
 |» » identityProvider|body|string|true|Required. The resource name of the identity provider.<br> Format: identity-providers/{idp}|
 |» » code|body|string|true|Required. The authorization code returned by the identity provider.|
-|» » redirectUri|body|string|true|Required. The redirect URI used in the authorization request.|
+|» » redirectUri|body|string|true|Required. The redirect URI used in the authorization request.<br> When the instance URL is configured, it must be that URL's `/auth/callback`.|
 |» » codeVerifier|body|string|false|Optional. The PKCE code verifier (RFC 7636). Set it when the authorization request used a code challenge.|
 
 > Example responses
@@ -2074,6 +2331,11 @@ GetInstanceProfile gets the instance profile. Available without authentication, 
   "challenge": {
     "provider": "string",
     "siteKey": "string"
+  },
+  "aiFeatures": {
+    "transcription": true,
+    "tagSuggestions": true,
+    "semanticSearch": true
   }
 }
 ```
@@ -2342,6 +2604,14 @@ BatchGetInstanceSettings gets up to 100 instance settings in request order, with
           "model": "string",
           "language": "string",
           "prompt": "string"
+        },
+        "textGeneration": {
+          "providerId": "string",
+          "model": "string"
+        },
+        "embedding": {
+          "providerId": "string",
+          "model": "string"
         }
       },
       "accessSetting": {
@@ -2459,8 +2729,8 @@ curl 'http://localhost:5230/api/instance/string/*' \
 
 `GET /api/instance/{instance}/*`
 
-GetInstanceSetting gets an instance setting. Available without authentication, except STORAGE and NOTIFICATION,
- which are admin only, and AI, which requires a signed-in user and hides transcription defaults from non-admins.
+GetInstanceSetting gets an instance setting. Available without authentication, except STORAGE, NOTIFICATION,
+ USAGE_LIMITS and AI, which are admin only.
 
 <h3 id="instanceservicegetinstancesetting-parameters">Parameters</h3>
 
@@ -2568,6 +2838,14 @@ GetInstanceSetting gets an instance setting. Available without authentication, e
       "model": "string",
       "language": "string",
       "prompt": "string"
+    },
+    "textGeneration": {
+      "providerId": "string",
+      "model": "string"
+    },
+    "embedding": {
+      "providerId": "string",
+      "model": "string"
     }
   },
   "accessSetting": {
@@ -2723,6 +3001,14 @@ curl 'http://localhost:5230/api/instance/string/*' \
         "model": "string",
         "language": "string",
         "prompt": "string"
+      },
+      "textGeneration": {
+        "providerId": "string",
+        "model": "string"
+      },
+      "embedding": {
+        "providerId": "string",
+        "model": "string"
       }
     },
     "accessSetting": {
@@ -2749,6 +3035,13 @@ curl 'http://localhost:5230/api/instance/string/*' \
 
 UpdateInstanceSetting replaces an instance setting. Admin only. Fields declarative configuration manages cannot be
  changed. Empty write-only credentials keep the stored values.
+
+ Saving the AI setting lists the models of each provider that is new or whose type, endpoint or key changed. A
+ rejected key, an unreachable or redirecting endpoint, or no answer in time refuses the save with a
+ google.rpc.ErrorInfo in the "memos.api" domain: AI_PROVIDER_AUTH_FAILED or AI_PROVIDER_REDIRECTED with
+ FAILED_PRECONDITION, AI_PROVIDER_UNREACHABLE with UNAVAILABLE, AI_PROVIDER_TIMEOUT with DEADLINE_EXCEEDED.
+ Metadata "upstream_status" carries the provider's HTTP status when there was one. Other provider answers do not
+ refuse the save.
 
 > Body parameter
 
@@ -2850,6 +3143,14 @@ UpdateInstanceSetting replaces an instance setting. Admin only. Fields declarati
       "model": "string",
       "language": "string",
       "prompt": "string"
+    },
+    "textGeneration": {
+      "providerId": "string",
+      "model": "string"
+    },
+    "embedding": {
+      "providerId": "string",
+      "model": "string"
     }
   },
   "accessSetting": {
@@ -2921,12 +3222,18 @@ UpdateInstanceSetting replaces an instance setting. Admin only. Fields declarati
 |» » » fromName|body|string|false|The sender display name.|
 |» » » replyTo|body|string|false|The Reply-To email address.|
 |» aiSetting|body|object|false|The value of the AI setting.|
-|» » providers|body|[[InstanceSetting_AIProviderConfig](#schemainstancesetting_aiproviderconfig)]|false|The AI provider configurations available instance-wide.|
-|» » transcription|body|object|false|The speech-to-text feature configuration.<br> When unset or transcription.provider_id is empty, transcription is disabled. An update that omits it keeps the<br> stored configuration.|
-|» » » providerId|body|string|false|The ID of the provider used for transcription; must reference an entry in AISetting.providers.<br> Empty means transcription is disabled.|
-|» » » model|body|string|false|The provider-specific model identifier. Hidden from non-admins.<br> Empty falls back to the engine default (whisper-1 for OPENAI providers, gemini-2.5-flash for GEMINI providers).|
-|» » » language|body|string|false|The default ISO 639-1 language hint sent to the provider. Hidden from non-admins.<br> Empty lets the provider auto-detect.|
-|» » » prompt|body|string|false|A default spelling and vocabulary hint passed to the provider. Hidden from non-admins.|
+|» » providers|body|[[InstanceSetting_AIProviderConfig](#schemainstancesetting_aiproviderconfig)]|false|The provider connections the capabilities below can use.|
+|» » transcription|body|object|false|The speech-to-text capability, used by AIService.Transcribe. Unset turns it off.|
+|» » » providerId|body|string|true|Required. The ID of an entry in AISetting.providers.|
+|» » » model|body|string|true|Required. The provider's model identifier.|
+|» » » language|body|string|false|The ISO 639-1 language hint sent to the provider. Empty lets the provider detect the language.|
+|» » » prompt|body|string|false|A spelling and vocabulary hint sent to the provider.|
+|» » textGeneration|body|object|false|The text generation capability, used by AIService.SuggestTags. Unset turns it off.|
+|» » » providerId|body|string|true|Required. The ID of an entry in AISetting.providers.|
+|» » » model|body|string|true|Required. The provider's model identifier.|
+|» » embedding|body|object|false|The text embedding capability, used by MemoService.SemanticSearchMemos. Unset turns it off and deletes<br> the stored embeddings; setting it indexes every memo in the background.|
+|» » » providerId|body|string|true|Required. The ID of an entry in AISetting.providers.|
+|» » » model|body|string|true|Required. The provider's model identifier.|
 |» accessSetting|body|object|false|The value of the ACCESS setting.|
 |» » accessMode|body|string(enum)|false|Whether unauthenticated users may access instance content. Must be PRIVATE or PUBLIC on update.|
 |» usageLimitsSetting|body|object|false|The value of the USAGE_LIMITS setting.|
@@ -3044,6 +3351,14 @@ UpdateInstanceSetting replaces an instance setting. Admin only. Fields declarati
       "model": "string",
       "language": "string",
       "prompt": "string"
+    },
+    "textGeneration": {
+      "providerId": "string",
+      "model": "string"
+    },
+    "embedding": {
+      "providerId": "string",
+      "model": "string"
     }
   },
   "accessSetting": {
@@ -5071,6 +5386,175 @@ DeleteMemoShare revokes a share link. Requires the memo creator or an
 This operation does not require authentication
 </aside>
 
+## MemoService_SemanticSearchMemos
+
+<a id="opIdMemoService_SemanticSearchMemos"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:5230/api/memos:semanticSearch \
+  -H 'Accept: application/json'
+```
+
+`GET /api/memos:semanticSearch`
+
+SemanticSearchMemos lists the memos closest in meaning to a phrase or a
+ natural-language description, closest first, among the memos the caller can
+ read. It does not match words; use ListMemos with a content.contains filter
+ for that. Requires authentication and an embedding model on the instance.
+
+<h3 id="memoservicesemanticsearchmemos-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|query|query|string|false|Required. A phrase or a natural-language description of what to find, from<br> 1 to 1024 characters.|
+|pageSize|query|integer(int32)|false|Optional. The maximum number of memos to return. The service may return<br> fewer. Defaults to 50; values above 1000 are coerced to 1000.|
+|pageToken|query|string|false|Optional. A page token from a previous call. Provide it to retrieve the<br> next page.|
+|filter|query|string|false|Optional. A CEL expression to filter memos, in the same grammar and with<br> the same fields as ListMemosRequest.filter.|
+|state|query|string(enum)|false|Optional. The state of the memos to search. Defaults to NORMAL. Set to<br> ARCHIVED to search the caller's own archived memos.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|state|STATE_UNSPECIFIED|
+|state|NORMAL|
+|state|ARCHIVED|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "memos": [
+    {
+      "name": "string",
+      "creator": "string",
+      "space": "string",
+      "content": "string",
+      "location": {
+        "placeholder": "string",
+        "latitude": 0,
+        "longitude": 0
+      },
+      "visibility": "VISIBILITY_UNSPECIFIED",
+      "state": "STATE_UNSPECIFIED",
+      "pinned": true,
+      "attachments": [
+        {
+          "name": "string",
+          "creator": "string",
+          "filename": "string",
+          "type": "string",
+          "externalLink": "string",
+          "motionMedia": {
+            "family": "MOTION_MEDIA_FAMILY_UNSPECIFIED",
+            "role": "MOTION_MEDIA_ROLE_UNSPECIFIED",
+            "groupId": "string",
+            "presentationTimestampUs": "string",
+            "hasEmbeddedVideo": true
+          },
+          "mediaMetadata": {
+            "width": 0,
+            "height": 0,
+            "photo": {
+              "captureTime": {
+                "localDateTime": "string",
+                "utcOffset": "string"
+              },
+              "location": {
+                "latitude": 0,
+                "longitude": 0,
+                "altitudeMeters": 0
+              },
+              "sourceExifOrientation": 0,
+              "cameraMake": "string",
+              "cameraModel": "string",
+              "lensModel": "string",
+              "fNumber": 0,
+              "exposureTimeSeconds": 0,
+              "iso": 0,
+              "focalLengthMm": 0
+            },
+            "video": {
+              "durationSeconds": 0
+            }
+          },
+          "memo": "string",
+          "size": "string",
+          "createTime": "1970-01-01T00:00:00Z"
+        }
+      ],
+      "relations": [
+        {
+          "memo": {
+            "name": "string",
+            "snippet": "string"
+          },
+          "relatedMemo": {
+            "name": "string",
+            "snippet": "string"
+          },
+          "type": "TYPE_UNSPECIFIED"
+        }
+      ],
+      "reactions": [
+        {
+          "name": "string",
+          "creator": "string",
+          "reactionType": "string",
+          "createTime": "1970-01-01T00:00:00Z"
+        }
+      ],
+      "parent": "string",
+      "tags": [
+        "string"
+      ],
+      "property": {
+        "title": "string",
+        "hasLink": true,
+        "hasCode": true,
+        "hasTaskList": true,
+        "hasIncompleteTasks": true,
+        "hasInlineImage": true
+      },
+      "snippet": "string",
+      "createTime": "1970-01-01T00:00:00Z",
+      "updateTime": "1970-01-01T00:00:00Z",
+      "commentCount": 0
+    }
+  ],
+  "nextPageToken": "string"
+}
+```
+
+> default Response
+
+```json
+{
+  "code": 0,
+  "message": "string",
+  "details": [
+    {
+      "@type": "string"
+    }
+  ]
+}
+```
+
+<h3 id="memoservicesemanticsearchmemos-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|[SemanticSearchMemosResponse](#schemasemanticsearchmemosresponse)|
+|default|Default|Default error response|[Status](#schemastatus)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 ## MemoService_GetSharedMemo
 
 <a id="opIdMemoService_GetSharedMemo"></a>
@@ -6932,7 +7416,7 @@ CreateLinkedIdentity completes an OAuth flow and links the resulting SSO
 |» parent|body|string|true|Required. The user who owns the linked identity. Must be the caller.<br> Format: users/{user}|
 |» identityProvider|body|string|true|Required. The identity provider to link.<br> Format: identity-providers/{idp}|
 |» code|body|string|true|Required. The authorization code from the identity provider.|
-|» redirectUri|body|string|true|Required. The redirect URI used in the OAuth flow.|
+|» redirectUri|body|string|true|Required. The redirect URI used in the OAuth flow.<br> When the instance URL is configured, it must be that URL's `/auth/callback`.|
 |» codeVerifier|body|string|false|Optional. The PKCE code verifier used in the OAuth flow.|
 
 > Example responses
@@ -9280,6 +9764,88 @@ This operation does not require authentication
 
 # Schemas
 
+<h2 id="tocS_AICapability">AICapability</h2>
+<!-- backwards compatibility -->
+<a id="schemaaicapability"></a>
+<a id="schema_AICapability"></a>
+<a id="tocSaicapability"></a>
+<a id="tocsaicapability"></a>
+
+```json
+{
+  "kind": "AI_CAPABILITY_KIND_UNSPECIFIED",
+  "suggestedModel": "string"
+}
+```
+
+AICapability is one capability an AI provider type can serve.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|kind|string(enum)|false|none|The capability.|
+|suggestedModel|string|false|none|A model that serves the capability well. Empty when there is no single good default.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|kind|AI_CAPABILITY_KIND_UNSPECIFIED|
+|kind|TEXT_GENERATION|
+|kind|TRANSCRIPTION|
+|kind|EMBEDDING|
+
+<h2 id="tocS_AIProviderTypeInfo">AIProviderTypeInfo</h2>
+<!-- backwards compatibility -->
+<a id="schemaaiprovidertypeinfo"></a>
+<a id="schema_AIProviderTypeInfo"></a>
+<a id="tocSaiprovidertypeinfo"></a>
+<a id="tocsaiprovidertypeinfo"></a>
+
+```json
+{
+  "type": "AI_PROVIDER_TYPE_UNSPECIFIED",
+  "defaultEndpoint": "string",
+  "apiKeyRequired": true,
+  "apiKeyUrl": "string",
+  "local": true,
+  "capabilities": [
+    {
+      "kind": "AI_CAPABILITY_KIND_UNSPECIFIED",
+      "suggestedModel": "string"
+    }
+  ]
+}
+```
+
+AIProviderTypeInfo describes one AI provider type.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|type|string(enum)|false|none|The type described.|
+|defaultEndpoint|string|false|none|The endpoint used when a provider leaves its endpoint empty. Empty when the type requires an endpoint.|
+|apiKeyRequired|boolean|false|none|Whether a provider of this type needs an API key.|
+|apiKeyUrl|string|false|none|Where to create an API key for this type. Empty when there is no single place.|
+|local|boolean|false|none|Whether the service usually runs on the administrator's own machine or network rather than in the cloud.|
+|capabilities|[[AICapability](#schemaaicapability)]|false|none|The capabilities a provider of this type can serve.|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|AI_PROVIDER_TYPE_UNSPECIFIED|
+|type|OPENAI|
+|type|GEMINI|
+|type|ANTHROPIC|
+|type|DEEPSEEK|
+|type|OPENROUTER|
+|type|OLLAMA|
+|type|OPENAI_COMPATIBLE|
+|type|ANTHROPIC_COMPATIBLE|
+
 <h2 id="tocS_AcceptSpaceInvitationRequest">AcceptSpaceInvitationRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemaacceptspaceinvitationrequest"></a>
@@ -9528,6 +10094,14 @@ Request message for InstanceService.BatchGetInstanceSettings.
           "model": "string",
           "language": "string",
           "prompt": "string"
+        },
+        "textGeneration": {
+          "providerId": "string",
+          "model": "string"
+        },
+        "embedding": {
+          "providerId": "string",
+          "model": "string"
         }
       },
       "accessSetting": {
@@ -9918,7 +10492,7 @@ Request message for UserService.CreateLinkedIdentity.
 |parent|string|true|none|Required. The user who owns the linked identity. Must be the caller.<br> Format: users/{user}|
 |identityProvider|string|true|none|Required. The identity provider to link.<br> Format: identity-providers/{idp}|
 |code|string|true|none|Required. The authorization code from the identity provider.|
-|redirectUri|string|true|none|Required. The redirect URI used in the OAuth flow.|
+|redirectUri|string|true|none|Required. The redirect URI used in the OAuth flow.<br> When the instance URL is configured, it must be that URL's `/auth/callback`.|
 |codeVerifier|string|false|none|Optional. The PKCE code verifier used in the OAuth flow.|
 
 <h2 id="tocS_CreatePersonalAccessTokenRequest">CreatePersonalAccessTokenRequest</h2>
@@ -9995,6 +10569,33 @@ Request message for SpaceService.DeclineSpaceInvitation.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|true|none|Required. The resource name of the invitation.<br> Format: spaces/{space}/invitations/{invitation}|
+
+<h2 id="tocS_EmbeddingIndexStatus">EmbeddingIndexStatus</h2>
+<!-- backwards compatibility -->
+<a id="schemaembeddingindexstatus"></a>
+<a id="schema_EmbeddingIndexStatus"></a>
+<a id="tocSembeddingindexstatus"></a>
+<a id="tocsembeddingindexstatus"></a>
+
+```json
+{
+  "memoCount": 0,
+  "indexedCount": 0,
+  "lastFailureReason": "string",
+  "lastFailureTime": "1970-01-01T00:00:00Z"
+}
+```
+
+EmbeddingIndexStatus is the progress of the index that MemoService.SemanticSearchMemos reads.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|memoCount|integer(int32)|false|none|The number of memos on the instance, comments and archived memos included.|
+|indexedCount|integer(int32)|false|none|The number of memos indexed with the current embedding model and text. Zero when the embedding capability<br> is off.|
+|lastFailureReason|string|false|none|The AI failure reason of the indexer's last failed provider call, as in the errors of AIService.SuggestTags.<br> Empty when its last call succeeded or none has failed since the server started.|
+|lastFailureTime|string(date-time)|false|none|When the last failed provider call happened. Unset when last_failure_reason is empty.|
 
 <h2 id="tocS_FieldMapping">FieldMapping</h2>
 <!-- backwards compatibility -->
@@ -10479,6 +11080,11 @@ ImportMemosSpec describes a new memo import upload.
   "challenge": {
     "provider": "string",
     "siteKey": "string"
+  },
+  "aiFeatures": {
+    "transcription": true,
+    "tagSuggestions": true,
+    "semanticSearch": true
   }
 }
 ```
@@ -10497,6 +11103,7 @@ InstanceProfile is the basic information about the instance.
 |needsSetup|boolean|false|none|Whether the instance has no users yet and requires initial setup (creating the first admin account).<br> Unlike a null admin, this stays false once any user exists, so an instance that has lost its admins is not<br> mistaken for a fresh install.|
 |admin|object|false|none|The first administrator of the instance, for display purposes.<br> Only set for signed-in callers; anonymous requests never receive it, so the admin's login identifier is not<br> disclosed before authentication. May also be null on an instance that has lost all admins; use needs_setup to<br> determine whether initial setup is required.|
 |challenge|object|false|none|The proof-of-humanity challenge required on signup and password sign-in.<br> Absent when none is configured, which is the case on every self-hosted instance.|
+|aiFeatures|object|false|none|The AI features that are ready to use, derived from the AI setting.<br> Only set for signed-in callers.|
 
 #### Enumerated Values
 
@@ -10505,6 +11112,31 @@ InstanceProfile is the basic information about the instance.
 |accessMode|INSTANCE_ACCESS_MODE_UNSPECIFIED|
 |accessMode|INSTANCE_ACCESS_MODE_PRIVATE|
 |accessMode|INSTANCE_ACCESS_MODE_PUBLIC|
+
+<h2 id="tocS_InstanceProfile_AIFeatures">InstanceProfile_AIFeatures</h2>
+<!-- backwards compatibility -->
+<a id="schemainstanceprofile_aifeatures"></a>
+<a id="schema_InstanceProfile_AIFeatures"></a>
+<a id="tocSinstanceprofile_aifeatures"></a>
+<a id="tocsinstanceprofile_aifeatures"></a>
+
+```json
+{
+  "transcription": true,
+  "tagSuggestions": true,
+  "semanticSearch": true
+}
+```
+
+AIFeatures says which AI features the instance can serve.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|transcription|boolean|false|none|Whether AIService.Transcribe is available.|
+|tagSuggestions|boolean|false|none|Whether AIService.SuggestTags is available.|
+|semanticSearch|boolean|false|none|Whether MemoService.SemanticSearchMemos is available.|
 
 <h2 id="tocS_InstanceProfile_Challenge">InstanceProfile_Challenge</h2>
 <!-- backwards compatibility -->
@@ -10636,6 +11268,14 @@ Challenge describes a proof-of-humanity challenge widget.
       "model": "string",
       "language": "string",
       "prompt": "string"
+    },
+    "textGeneration": {
+      "providerId": "string",
+      "model": "string"
+    },
+    "embedding": {
+      "providerId": "string",
+      "model": "string"
     }
   },
   "accessSetting": {
@@ -10692,18 +11332,18 @@ InstanceSetting is one group of instance-wide settings, selected by its key.
 }
 ```
 
-AIProviderConfig is one callable AI provider connection.
+AIProviderConfig is one connection to an AI provider.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|string|false|none|The provider ID. Generated when empty on update.|
-|title|string|false|none|The provider display title.|
-|type|string(enum)|false|none|The provider implementation type.|
-|endpoint|string|false|none|The provider API endpoint. Defaults to the provider's public endpoint when empty.|
-|apiKey|string|false|write-only|Input only. The provider API key. Never returned; an empty value keeps the stored key.|
-|apiKeySet|boolean|false|read-only|Output only. Whether an API key is stored for this provider.|
+|id|string|false|none|The provider ID, unique within the setting. Generated when empty.|
+|title|string|true|none|Required. The display title.|
+|type|string(enum)|true|none|Required. The service the provider connects to.|
+|endpoint|string|false|none|The base URL of the provider API. Empty selects the type's default endpoint; a value equal to the default is<br> stored as empty. Required for the *_COMPATIBLE types.<br><br> An address without a path takes the path of the type's default endpoint, so http://host:11434 is stored as<br> http://host:11434/v1 for OLLAMA. A trailing /v1 is dropped for the Anthropic types, whose API adds it.<br> An endpoint with a query or fragment is refused.|
+|apiKey|string|false|write-only|Input only. The API key. Never returned. Required unless the type marks it optional. An empty value keeps the<br> stored key while type and endpoint are unchanged; changing either requires the key again, so that it is never<br> sent to a different service.|
+|apiKeySet|boolean|false|read-only|Output only. Whether an API key is stored.|
 |apiKeyHint|string|false|read-only|Output only. A masked hint of the stored API key.|
 
 #### Enumerated Values
@@ -10713,6 +11353,12 @@ AIProviderConfig is one callable AI provider connection.
 |type|AI_PROVIDER_TYPE_UNSPECIFIED|
 |type|OPENAI|
 |type|GEMINI|
+|type|ANTHROPIC|
+|type|DEEPSEEK|
+|type|OPENROUTER|
+|type|OLLAMA|
+|type|OPENAI_COMPATIBLE|
+|type|ANTHROPIC_COMPATIBLE|
 
 <h2 id="tocS_InstanceSetting_AISetting">InstanceSetting_AISetting</h2>
 <!-- backwards compatibility -->
@@ -10739,18 +11385,29 @@ AIProviderConfig is one callable AI provider connection.
     "model": "string",
     "language": "string",
     "prompt": "string"
+  },
+  "textGeneration": {
+    "providerId": "string",
+    "model": "string"
+  },
+  "embedding": {
+    "providerId": "string",
+    "model": "string"
   }
 }
 ```
 
-AISetting is the AI provider configuration.
+AISetting is the instance's AI configuration: the provider connections, and the provider and model that
+ serve each capability. Admin only. The setting is read and replaced whole.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|providers|[[InstanceSetting_AIProviderConfig](#schemainstancesetting_aiproviderconfig)]|false|none|The AI provider configurations available instance-wide.|
-|transcription|object|false|none|The speech-to-text feature configuration.<br> When unset or transcription.provider_id is empty, transcription is disabled. An update that omits it keeps the<br> stored configuration.|
+|providers|[[InstanceSetting_AIProviderConfig](#schemainstancesetting_aiproviderconfig)]|false|none|The provider connections the capabilities below can use.|
+|transcription|object|false|none|The speech-to-text capability, used by AIService.Transcribe. Unset turns it off.|
+|textGeneration|object|false|none|The text generation capability, used by AIService.SuggestTags. Unset turns it off.|
+|embedding|object|false|none|The text embedding capability, used by MemoService.SemanticSearchMemos. Unset turns it off and deletes<br> the stored embeddings; setting it indexes every memo in the background.|
 
 <h2 id="tocS_InstanceSetting_AccessSetting">InstanceSetting_AccessSetting</h2>
 <!-- backwards compatibility -->
@@ -10780,6 +11437,29 @@ AccessSetting is the instance access policy.
 |accessMode|INSTANCE_ACCESS_MODE_UNSPECIFIED|
 |accessMode|INSTANCE_ACCESS_MODE_PRIVATE|
 |accessMode|INSTANCE_ACCESS_MODE_PUBLIC|
+
+<h2 id="tocS_InstanceSetting_EmbeddingConfig">InstanceSetting_EmbeddingConfig</h2>
+<!-- backwards compatibility -->
+<a id="schemainstancesetting_embeddingconfig"></a>
+<a id="schema_InstanceSetting_EmbeddingConfig"></a>
+<a id="tocSinstancesetting_embeddingconfig"></a>
+<a id="tocsinstancesetting_embeddingconfig"></a>
+
+```json
+{
+  "providerId": "string",
+  "model": "string"
+}
+```
+
+EmbeddingConfig selects the provider and model for text embedding.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|providerId|string|true|none|Required. The ID of an entry in AISetting.providers.|
+|model|string|true|none|Required. The provider's model identifier.|
 
 <h2 id="tocS_InstanceSetting_GeneralSetting">InstanceSetting_GeneralSetting</h2>
 <!-- backwards compatibility -->
@@ -11027,6 +11707,29 @@ TagsSetting is the instance-wide tag metadata configuration.
 |---|---|---|---|---|
 |tags|object|false|none|Map of tag name pattern to tag metadata.<br> Each key is treated as an anchored regular expression (^pattern$), so a single entry like "project/.*" matches<br> all tags under that prefix. Exact tag names are also valid.|
 
+<h2 id="tocS_InstanceSetting_TextGenerationConfig">InstanceSetting_TextGenerationConfig</h2>
+<!-- backwards compatibility -->
+<a id="schemainstancesetting_textgenerationconfig"></a>
+<a id="schema_InstanceSetting_TextGenerationConfig"></a>
+<a id="tocSinstancesetting_textgenerationconfig"></a>
+<a id="tocsinstancesetting_textgenerationconfig"></a>
+
+```json
+{
+  "providerId": "string",
+  "model": "string"
+}
+```
+
+TextGenerationConfig selects the provider and model for text generation.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|providerId|string|true|none|Required. The ID of an entry in AISetting.providers.|
+|model|string|true|none|Required. The provider's model identifier.|
+
 <h2 id="tocS_InstanceSetting_TranscriptionConfig">InstanceSetting_TranscriptionConfig</h2>
 <!-- backwards compatibility -->
 <a id="schemainstancesetting_transcriptionconfig"></a>
@@ -11043,16 +11746,16 @@ TagsSetting is the instance-wide tag metadata configuration.
 }
 ```
 
-TranscriptionConfig is the speech-to-text feature configuration.
+TranscriptionConfig selects the provider and model for speech to text.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|providerId|string|false|none|The ID of the provider used for transcription; must reference an entry in AISetting.providers.<br> Empty means transcription is disabled.|
-|model|string|false|none|The provider-specific model identifier. Hidden from non-admins.<br> Empty falls back to the engine default (whisper-1 for OPENAI providers, gemini-2.5-flash for GEMINI providers).|
-|language|string|false|none|The default ISO 639-1 language hint sent to the provider. Hidden from non-admins.<br> Empty lets the provider auto-detect.|
-|prompt|string|false|none|A default spelling and vocabulary hint passed to the provider. Hidden from non-admins.|
+|providerId|string|true|none|Required. The ID of an entry in AISetting.providers.|
+|model|string|true|none|Required. The provider's model identifier.|
+|language|string|false|none|The ISO 639-1 language hint sent to the provider. Empty lets the provider detect the language.|
+|prompt|string|false|none|A spelling and vocabulary hint sent to the provider.|
 
 <h2 id="tocS_InstanceSetting_UsageLimitsSetting">InstanceSetting_UsageLimitsSetting</h2>
 <!-- backwards compatibility -->
@@ -11191,6 +11894,64 @@ LinkedIdentity is an SSO identity linked to a user account.
 |name|string|false|none|Identifier. The resource name of the linked identity. {linked_identity} is<br> the ID of the identity provider.<br> Format: users/{user}/linkedIdentities/{linked_identity}|
 |identityProvider|string|false|read-only|Output only. The resource name of the identity provider.<br> Format: identity-providers/{idp}|
 |externalUid|string|false|none|The external user identifier from the identity provider: the subject that<br> signs in as this user. Set by signing in through the provider, or declared<br> in a configuration file for a declared user.|
+
+<h2 id="tocS_ListAIProviderModelsResponse">ListAIProviderModelsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemalistaiprovidermodelsresponse"></a>
+<a id="schema_ListAIProviderModelsResponse"></a>
+<a id="tocSlistaiprovidermodelsresponse"></a>
+<a id="tocslistaiprovidermodelsresponse"></a>
+
+```json
+{
+  "models": [
+    "string"
+  ]
+}
+```
+
+Response message for AIService.ListAIProviderModels.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|models|[string]|false|none|The model identifiers the provider reports, sorted. Empty when the provider does not list its models.|
+
+<h2 id="tocS_ListAIProviderTypesResponse">ListAIProviderTypesResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemalistaiprovidertypesresponse"></a>
+<a id="schema_ListAIProviderTypesResponse"></a>
+<a id="tocSlistaiprovidertypesresponse"></a>
+<a id="tocslistaiprovidertypesresponse"></a>
+
+```json
+{
+  "providerTypes": [
+    {
+      "type": "AI_PROVIDER_TYPE_UNSPECIFIED",
+      "defaultEndpoint": "string",
+      "apiKeyRequired": true,
+      "apiKeyUrl": "string",
+      "local": true,
+      "capabilities": [
+        {
+          "kind": "AI_CAPABILITY_KIND_UNSPECIFIED",
+          "suggestedModel": "string"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Response message for AIService.ListAIProviderTypes.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|providerTypes|[[AIProviderTypeInfo](#schemaaiprovidertypeinfo)]|false|none|Every supported type, in the order a picker should offer them.|
 
 <h2 id="tocS_ListAttachmentsResponse">ListAttachmentsResponse</h2>
 <!-- backwards compatibility -->
@@ -12829,6 +13590,127 @@ Response message for UserService.ReorderMemoViews.
 |---|---|---|---|---|
 |memoViews|[[MemoView](#schemamemoview)]|false|none|The memo views in their new order.|
 
+<h2 id="tocS_SemanticSearchMemosResponse">SemanticSearchMemosResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemasemanticsearchmemosresponse"></a>
+<a id="schema_SemanticSearchMemosResponse"></a>
+<a id="tocSsemanticsearchmemosresponse"></a>
+<a id="tocssemanticsearchmemosresponse"></a>
+
+```json
+{
+  "memos": [
+    {
+      "name": "string",
+      "creator": "string",
+      "space": "string",
+      "content": "string",
+      "location": {
+        "placeholder": "string",
+        "latitude": 0,
+        "longitude": 0
+      },
+      "visibility": "VISIBILITY_UNSPECIFIED",
+      "state": "STATE_UNSPECIFIED",
+      "pinned": true,
+      "attachments": [
+        {
+          "name": "string",
+          "creator": "string",
+          "filename": "string",
+          "type": "string",
+          "content": "string",
+          "externalLink": "string",
+          "motionMedia": {
+            "family": "MOTION_MEDIA_FAMILY_UNSPECIFIED",
+            "role": "MOTION_MEDIA_ROLE_UNSPECIFIED",
+            "groupId": "string",
+            "presentationTimestampUs": "string",
+            "hasEmbeddedVideo": true
+          },
+          "mediaMetadata": {
+            "width": 0,
+            "height": 0,
+            "photo": {
+              "captureTime": {
+                "localDateTime": "string",
+                "utcOffset": "string"
+              },
+              "location": {
+                "latitude": 0,
+                "longitude": 0,
+                "altitudeMeters": 0
+              },
+              "sourceExifOrientation": 0,
+              "cameraMake": "string",
+              "cameraModel": "string",
+              "lensModel": "string",
+              "fNumber": 0,
+              "exposureTimeSeconds": 0,
+              "iso": 0,
+              "focalLengthMm": 0
+            },
+            "video": {
+              "durationSeconds": 0
+            }
+          },
+          "memo": "string",
+          "size": "string",
+          "createTime": "1970-01-01T00:00:00Z"
+        }
+      ],
+      "relations": [
+        {
+          "memo": {
+            "name": "string",
+            "snippet": "string"
+          },
+          "relatedMemo": {
+            "name": "string",
+            "snippet": "string"
+          },
+          "type": "TYPE_UNSPECIFIED"
+        }
+      ],
+      "reactions": [
+        {
+          "name": "string",
+          "creator": "string",
+          "reactionType": "string",
+          "createTime": "1970-01-01T00:00:00Z"
+        }
+      ],
+      "parent": "string",
+      "tags": [
+        "string"
+      ],
+      "property": {
+        "title": "string",
+        "hasLink": true,
+        "hasCode": true,
+        "hasTaskList": true,
+        "hasIncompleteTasks": true,
+        "hasInlineImage": true
+      },
+      "snippet": "string",
+      "createTime": "1970-01-01T00:00:00Z",
+      "updateTime": "1970-01-01T00:00:00Z",
+      "commentCount": 0
+    }
+  ],
+  "nextPageToken": "string"
+}
+```
+
+Response message for MemoService.SemanticSearchMemos.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|memos|[[Memo](#schemamemo)]|false|none|The memos, closest to the query in meaning first.|
+|nextPageToken|string|false|none|A token to retrieve the next page. Empty when there are no more pages.|
+
 <h2 id="tocS_SetMemoAttachmentsRequest">SetMemoAttachmentsRequest</h2>
 <!-- backwards compatibility -->
 <a id="schemasetmemoattachmentsrequest"></a>
@@ -13012,7 +13894,7 @@ SsoCredentials are the result of an OAuth2 authorization code flow with an ident
 |---|---|---|---|---|
 |identityProvider|string|true|none|Required. The resource name of the identity provider.<br> Format: identity-providers/{idp}|
 |code|string|true|none|Required. The authorization code returned by the identity provider.|
-|redirectUri|string|true|none|Required. The redirect URI used in the authorization request.|
+|redirectUri|string|true|none|Required. The redirect URI used in the authorization request.<br> When the instance URL is configured, it must be that URL's `/auth/callback`.|
 |codeVerifier|string|false|none|Optional. The PKCE code verifier (RFC 7636). Set it when the authorization request used a code challenge.|
 
 <h2 id="tocS_SignInResponse">SignInResponse</h2>
@@ -13291,6 +14173,54 @@ S3Config is the configuration of an S3-compatible object store.
 |accessKeySecret|string|false|write-only|Input only. The S3 access key secret. Never returned; an empty value keeps the stored secret.|
 |usePathStyle|boolean|false|none|Whether to use path-style addressing instead of virtual-hosted-style.|
 |insecureSkipTlsVerify|boolean|false|none|Whether to skip TLS certificate verification when connecting to the S3 endpoint.<br> Only enable this for trusted endpoints that use a self-signed certificate; it removes protection against<br> man-in-the-middle attacks.|
+
+<h2 id="tocS_SuggestTagsRequest">SuggestTagsRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemasuggesttagsrequest"></a>
+<a id="schema_SuggestTagsRequest"></a>
+<a id="tocSsuggesttagsrequest"></a>
+<a id="tocssuggesttagsrequest"></a>
+
+```json
+{
+  "content": "string",
+  "candidateTags": [
+    "string"
+  ]
+}
+```
+
+Request message for AIService.SuggestTags.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|content|string|true|none|The current Markdown draft, up to 64 KiB.|
+|candidateTags|[string]|false|none|Optional vocabulary to prefer. Supply up to 64 tag values without the leading hash, each at most 256 bytes.<br> Values that are not valid tags are ignored.|
+
+<h2 id="tocS_SuggestTagsResponse">SuggestTagsResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemasuggesttagsresponse"></a>
+<a id="schema_SuggestTagsResponse"></a>
+<a id="tocSsuggesttagsresponse"></a>
+<a id="tocssuggesttagsresponse"></a>
+
+```json
+{
+  "tags": [
+    "string"
+  ]
+}
+```
+
+Response message for AIService.SuggestTags.
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|tags|[string]|false|none|Up to three matching candidates, most relevant first. If none fit, this may contain one new tag.<br> Values omit the leading hash and exclude tags already in the draft. The list may be empty.|
 
 <h2 id="tocS_TestInstanceEmailSettingRequest">TestInstanceEmailSettingRequest</h2>
 <!-- backwards compatibility -->

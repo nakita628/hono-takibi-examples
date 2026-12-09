@@ -40,9 +40,9 @@ Retrieves the available think models that can be used for AI agent processing
 {
   "models": [
     {
+      "provider": "open_ai",
       "id": "gpt-5",
-      "name": "string",
-      "provider": null
+      "name": "string"
     }
   ]
 }
@@ -4137,12 +4137,12 @@ ApiKeyAuth
 
 # Schemas
 
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsOneOf0Id">AgentThinkModelsV1ResponseModelsItemsOneOf0Id</h2>
+<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId">AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId</h2>
 <!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitemsoneof0id"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItemsOneOf0Id"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitemsoneof0id"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitemsoneof0id"></a>
+<a id="schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappingopenaiid"></a>
+<a id="schema_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId"></a>
+<a id="tocSagentthinkmodelsv1responsemodelsitemsdiscriminatormappingopenaiid"></a>
+<a id="tocsagentthinkmodelsv1responsemodelsitemsdiscriminatormappingopenaiid"></a>
 
 ```json
 "gpt-5"
@@ -4150,50 +4150,12 @@ ApiKeyAuth
 
 The unique identifier of the OpenAI model
 
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItems0">AgentThinkModelsV1ResponseModelsItems0</h2>
+<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId">AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId</h2>
 <!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitems0"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItems0"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitems0"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitems0"></a>
-
-```json
-{
-  "id": "gpt-5",
-  "name": "string",
-  "provider": null
-}
-```
-
-OpenAI models
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|[AgentThinkModelsV1ResponseModelsItemsOneOf0Id](#schemaagentthinkmodelsv1responsemodelsitemsoneof0id)|true|none|The unique identifier of the OpenAI model|
-|name|string|true|none|The display name of the model|
-|provider|object|true|none|The provider of the model|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|id|gpt-5|
-|id|gpt-5-mini|
-|id|gpt-5-nano|
-|id|gpt-4.1|
-|id|gpt-4.1-mini|
-|id|gpt-4.1-nano|
-|id|gpt-4o|
-|id|gpt-4o-mini|
-
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsOneOf1Id">AgentThinkModelsV1ResponseModelsItemsOneOf1Id</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitemsoneof1id"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItemsOneOf1Id"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitemsoneof1id"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitemsoneof1id"></a>
+<a id="schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappinganthropicid"></a>
+<a id="schema_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId"></a>
+<a id="tocSagentthinkmodelsv1responsemodelsitemsdiscriminatormappinganthropicid"></a>
+<a id="tocsagentthinkmodelsv1responsemodelsitemsdiscriminatormappinganthropicid"></a>
 
 ```json
 "claude-3-5-haiku-latest"
@@ -4201,44 +4163,12 @@ OpenAI models
 
 The unique identifier of the Anthropic model
 
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItems1">AgentThinkModelsV1ResponseModelsItems1</h2>
+<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId">AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId</h2>
 <!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitems1"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItems1"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitems1"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitems1"></a>
-
-```json
-{
-  "id": "claude-3-5-haiku-latest",
-  "name": "string",
-  "provider": null
-}
-```
-
-Anthropic models
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|[AgentThinkModelsV1ResponseModelsItemsOneOf1Id](#schemaagentthinkmodelsv1responsemodelsitemsoneof1id)|true|none|The unique identifier of the Anthropic model|
-|name|string|true|none|The display name of the model|
-|provider|object|true|none|The provider of the model|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|id|claude-3-5-haiku-latest|
-|id|claude-sonnet-4-20250514|
-
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsOneOf2Id">AgentThinkModelsV1ResponseModelsItemsOneOf2Id</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitemsoneof2id"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItemsOneOf2Id"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitemsoneof2id"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitemsoneof2id"></a>
+<a id="schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappinggoogleid"></a>
+<a id="schema_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId"></a>
+<a id="tocSagentthinkmodelsv1responsemodelsitemsdiscriminatormappinggoogleid"></a>
+<a id="tocsagentthinkmodelsv1responsemodelsitemsdiscriminatormappinggoogleid"></a>
 
 ```json
 "gemini-2.5-flash"
@@ -4246,45 +4176,12 @@ Anthropic models
 
 The unique identifier of the Google model
 
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItems2">AgentThinkModelsV1ResponseModelsItems2</h2>
+<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId">AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId</h2>
 <!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitems2"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItems2"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitems2"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitems2"></a>
-
-```json
-{
-  "id": "gemini-2.5-flash",
-  "name": "string",
-  "provider": null
-}
-```
-
-Google models
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|[AgentThinkModelsV1ResponseModelsItemsOneOf2Id](#schemaagentthinkmodelsv1responsemodelsitemsoneof2id)|true|none|The unique identifier of the Google model|
-|name|string|true|none|The display name of the model|
-|provider|object|true|none|The provider of the model|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|id|gemini-2.5-flash|
-|id|gemini-2.0-flash|
-|id|gemini-2.0-flash-lite|
-
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsOneOf3Id">AgentThinkModelsV1ResponseModelsItemsOneOf3Id</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitemsoneof3id"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItemsOneOf3Id"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitemsoneof3id"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitemsoneof3id"></a>
+<a id="schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappinggroqid"></a>
+<a id="schema_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId"></a>
+<a id="tocSagentthinkmodelsv1responsemodelsitemsdiscriminatormappinggroqid"></a>
+<a id="tocsagentthinkmodelsv1responsemodelsitemsdiscriminatormappinggroqid"></a>
 
 ```json
 "openai/gpt-oss-20b"
@@ -4292,61 +4189,18 @@ Google models
 
 The unique identifier of the Groq model
 
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItems3">AgentThinkModelsV1ResponseModelsItems3</h2>
+<h2 id="tocS_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId">AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId</h2>
 <!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitems3"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItems3"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitems3"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitems3"></a>
+<a id="schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappingdeepgramid"></a>
+<a id="schema_AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId"></a>
+<a id="tocSagentthinkmodelsv1responsemodelsitemsdiscriminatormappingdeepgramid"></a>
+<a id="tocsagentthinkmodelsv1responsemodelsitemsdiscriminatormappingdeepgramid"></a>
 
 ```json
-{
-  "id": "openai/gpt-oss-20b",
-  "name": "string",
-  "provider": null
-}
+"think-fast"
 ```
 
-Groq models
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|[AgentThinkModelsV1ResponseModelsItemsOneOf3Id](#schemaagentthinkmodelsv1responsemodelsitemsoneof3id)|true|none|The unique identifier of the Groq model|
-|name|string|true|none|The display name of the model|
-|provider|object|true|none|The provider of the model|
-
-#### Enumerated Values
-
-|Property|Value|
-|---|---|
-|id|openai/gpt-oss-20b|
-
-<h2 id="tocS_AgentThinkModelsV1ResponseModelsItems4">AgentThinkModelsV1ResponseModelsItems4</h2>
-<!-- backwards compatibility -->
-<a id="schemaagentthinkmodelsv1responsemodelsitems4"></a>
-<a id="schema_AgentThinkModelsV1ResponseModelsItems4"></a>
-<a id="tocSagentthinkmodelsv1responsemodelsitems4"></a>
-<a id="tocsagentthinkmodelsv1responsemodelsitems4"></a>
-
-```json
-{
-  "id": "string",
-  "name": "string",
-  "provider": null
-}
-```
-
-AWS Bedrock models (custom models accepted)
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|id|string|true|none|The unique identifier of the AWS Bedrock model (any model string accepted for BYO LLMs)|
-|name|string|true|none|The display name of the model|
-|provider|object|true|none|The provider of the model|
+The unique identifier of the Deepgram model
 
 <h2 id="tocS_AgentThinkModelsV1ResponseModelsItems">AgentThinkModelsV1ResponseModelsItems</h2>
 <!-- backwards compatibility -->
@@ -4357,9 +4211,9 @@ AWS Bedrock models (custom models accepted)
 
 ```json
 {
+  "provider": "open_ai",
   "id": "gpt-5",
-  "name": "string",
-  "provider": null
+  "name": "string"
 }
 ```
 
@@ -4367,11 +4221,62 @@ AWS Bedrock models (custom models accepted)
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*oneOf*|[AgentThinkModelsV1ResponseModelsItems0](#schemaagentthinkmodelsv1responsemodelsitems0)|false|none|OpenAI models|
-|*oneOf*|[AgentThinkModelsV1ResponseModelsItems1](#schemaagentthinkmodelsv1responsemodelsitems1)|false|none|Anthropic models|
-|*oneOf*|[AgentThinkModelsV1ResponseModelsItems2](#schemaagentthinkmodelsv1responsemodelsitems2)|false|none|Google models|
-|*oneOf*|[AgentThinkModelsV1ResponseModelsItems3](#schemaagentthinkmodelsv1responsemodelsitems3)|false|none|Groq models|
-|*oneOf*|[AgentThinkModelsV1ResponseModelsItems4](#schemaagentthinkmodelsv1responsemodelsitems4)|false|none|AWS Bedrock models (custom models accepted)|
+|*oneOf*|object|false|none|OpenAI models|
+|provider|string|true|none|Discriminator value: open_ai|
+|id|[AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId](#schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappingopenaiid)|true|none|The unique identifier of the OpenAI model|
+|name|string|true|none|The display name of the model|
+|*oneOf*|object|false|none|Anthropic models|
+|provider|string|true|none|Discriminator value: anthropic|
+|id|[AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId](#schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappinganthropicid)|true|none|The unique identifier of the Anthropic model|
+|name|string|true|none|The display name of the model|
+|*oneOf*|object|false|none|Google models|
+|provider|string|true|none|Discriminator value: google|
+|id|[AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId](#schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappinggoogleid)|true|none|The unique identifier of the Google model|
+|name|string|true|none|The display name of the model|
+|*oneOf*|object|false|none|Groq models|
+|provider|string|true|none|Discriminator value: groq|
+|id|[AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId](#schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappinggroqid)|true|none|The unique identifier of the Groq model|
+|name|string|true|none|The display name of the model|
+|*oneOf*|object|false|none|AWS Bedrock models (custom models accepted)|
+|provider|string|true|none|Discriminator value: aws_bedrock|
+|id|string|true|none|The unique identifier of the AWS Bedrock model (any model string accepted for BYO LLMs)|
+|name|string|true|none|The display name of the model|
+|*oneOf*|object|false|none|NVIDIA models|
+|provider|string|true|none|Discriminator value: nvidia|
+|id|string|true|none|The unique identifier of the NVIDIA model, for example nvidia/nemotron-3.5-lightning-30b-a3b|
+|name|string|true|none|The display name of the model|
+|*oneOf*|object|false|none|Deepgram models (Early Access)|
+|provider|string|true|none|Discriminator value: deepgram|
+|id|[AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId](#schemaagentthinkmodelsv1responsemodelsitemsdiscriminatormappingdeepgramid)|true|none|The unique identifier of the Deepgram model|
+|name|string|true|none|The display name of the model|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|provider|open_ai|
+|id|gpt-5|
+|id|gpt-5-mini|
+|id|gpt-5-nano|
+|id|gpt-4.1|
+|id|gpt-4.1-mini|
+|id|gpt-4.1-nano|
+|id|gpt-4o|
+|id|gpt-4o-mini|
+|provider|anthropic|
+|id|claude-3-5-haiku-latest|
+|id|claude-sonnet-4-20250514|
+|provider|google|
+|id|gemini-2.5-flash|
+|id|gemini-2.0-flash|
+|id|gemini-2.0-flash-lite|
+|provider|groq|
+|id|openai/gpt-oss-20b|
+|provider|aws_bedrock|
+|provider|nvidia|
+|provider|deepgram|
+|id|think-fast|
+|id|phonellm-mini-alpha-2-fp8|
 
 <h2 id="tocS_AgentThinkModelsV1Response">AgentThinkModelsV1Response</h2>
 <!-- backwards compatibility -->
@@ -4384,9 +4289,9 @@ AWS Bedrock models (custom models accepted)
 {
   "models": [
     {
+      "provider": "open_ai",
       "id": "gpt-5",
-      "name": "string",
-      "provider": null
+      "name": "string"
     }
   ]
 }

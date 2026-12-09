@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-09",
+    "generated": true,
+    "config": "9d1f4223f3498bc81025eb22705f9d8a8d2d68ee10470c0a6ed4fe78756b422c",
+    "sources": {
+      "https://raw.githubusercontent.com/packom/mbus-api/master/api/openapi.yaml": {
+        "etag": "W/\"5df7e0e6ea1a3fec8b50326134aa8f4af9e4b4bae6549ebd09ec64c6b4ec1216\"",
+        "sha256": "d0c22158c39cc899e5bac7136721d4c5ba322bb5d0882347ed5eeb49319777b7"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

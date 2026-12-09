@@ -1,19 +1,19 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteCollectionsCollectionNameDocumentsDocumentIdRoute,
-  deleteCollectionsCollectionNameDocumentsRoute,
-  deleteCollectionsCollectionNameRoute,
-  getCollectionsCollectionNameDocumentsDocumentIdRoute,
-  getCollectionsCollectionNameDocumentsExportRoute,
-  getCollectionsCollectionNameDocumentsSearchRoute,
-  getCollectionsCollectionNameRoute,
   getCollectionsRoute,
-  patchCollectionsCollectionNameDocumentsDocumentIdRoute,
-  patchCollectionsCollectionNameDocumentsRoute,
-  patchCollectionsCollectionNameRoute,
-  postCollectionsCollectionNameDocumentsImportRoute,
-  postCollectionsCollectionNameDocumentsRoute,
   postCollectionsRoute,
+  getCollectionsCollectionNameRoute,
+  patchCollectionsCollectionNameRoute,
+  deleteCollectionsCollectionNameRoute,
+  postCollectionsCollectionNameDocumentsRoute,
+  patchCollectionsCollectionNameDocumentsRoute,
+  deleteCollectionsCollectionNameDocumentsRoute,
+  getCollectionsCollectionNameDocumentsSearchRoute,
+  getCollectionsCollectionNameDocumentsExportRoute,
+  postCollectionsCollectionNameDocumentsImportRoute,
+  getCollectionsCollectionNameDocumentsDocumentIdRoute,
+  patchCollectionsCollectionNameDocumentsDocumentIdRoute,
+  deleteCollectionsCollectionNameDocumentsDocumentIdRoute,
 } from '../routes'
 
 export const getCollectionsRouteHandler: RouteHandler<typeof getCollectionsRoute> = async (c) => {

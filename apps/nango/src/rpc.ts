@@ -2,6 +2,34 @@ import type { InferRequestType, ClientRequestOptions } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from './client'
 
+export async function getCatalog(
+  args: InferRequestType<typeof client.catalog.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.catalog.$get(args, options))
+}
+
+export async function getCatalogProvider(
+  args: InferRequestType<(typeof client.catalog)[':provider']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.catalog[':provider'].$get(args, options))
+}
+
+export async function getCatalogProviderFunctions(
+  args: InferRequestType<(typeof client.catalog)[':provider']['functions']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.catalog[':provider'].functions.$get(args, options))
+}
+
+export async function getCatalogProviderFunctionsName(
+  args: InferRequestType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.catalog[':provider'].functions[':name'].$get(args, options))
+}
+
 export async function getProviders(options?: ClientRequestOptions) {
   return await parseResponse(client.providers.$get(undefined, options))
 }

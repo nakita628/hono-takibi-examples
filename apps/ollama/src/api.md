@@ -665,6 +665,9 @@ curl http://localhost:11434/api/show \
 {
   "parameters": "temperature 0.7\nnum_ctx 2048",
   "license": "Gemma Terms of Use \n\nLast modified: February 21, 2024...",
+  "licenses": [
+    "Gemma Terms of Use \n\nLast modified: February 21, 2024..."
+  ],
   "capabilities": [
     "completion",
     "thinking",
@@ -2313,6 +2316,9 @@ Thinking controls advertised by a model. Models without thinking metadata omit t
   },
   "parameters": "string",
   "license": "string",
+  "licenses": [
+    "string"
+  ],
   "modified_at": "string",
   "details": {},
   "template": "string",
@@ -2332,7 +2338,8 @@ Thinking controls advertised by a model. Models without thinking metadata omit t
 |---|---|---|---|---|
 |thinking|[Thinking](#schemathinking)|false|none|Thinking controls advertised by a model. Models without thinking metadata omit this field.|
 |parameters|string|false|none|Model parameter settings serialized as text|
-|license|string|false|none|The license of the model|
+|license|string|false|none|**Deprecated.** All license text for the model, with multiple licenses joined by newlines. Use `licenses` instead.|
+|licenses|[string]|false|none|One entry per license layer, in manifest order (for example, a base model and a draft model from different publishers)|
 |modified_at|string|false|none|Last modified timestamp in ISO 8601 format|
 |details|object|false|none|High-level model details|
 |template|string|false|none|The template used by the model to render prompts|

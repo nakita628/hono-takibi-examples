@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteSyncNameVariantVariantRoute,
+  postSyncTriggerRoute,
+  postSyncStartRoute,
+  postSyncPauseRoute,
   getSyncStatusRoute,
   postSyncNameVariantVariantRoute,
-  postSyncPauseRoute,
-  postSyncStartRoute,
-  postSyncTriggerRoute,
+  deleteSyncNameVariantVariantRoute,
   putSyncUpdateConnectionFrequencyRoute,
 } from '../routes'
 

@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteConnectSessionRoute,
-  getConnectSessionRoute,
-  postConnectSessionsReconnectRoute,
   postConnectSessionsRoute,
+  postConnectSessionsReconnectRoute,
+  getConnectSessionRoute,
+  deleteConnectSessionRoute,
 } from '../routes'
 
 export const postConnectSessionsRouteHandler: RouteHandler<

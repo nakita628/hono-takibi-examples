@@ -240,6 +240,62 @@ To perform this operation, you must be authenticated by means of one of the foll
 X-Api-Key, apikey
 </aside>
 
+## post/logout/backchannel
+
+> Code samples
+
+```bash
+curl http://localhost:8989/logout/backchannel \
+  -X POST \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -H 'Accept: application/json' \
+  -H "X-Api-Key: ${API_KEY}" \
+  -d 'logout_token=string'
+```
+
+`POST /logout/backchannel`
+
+> Body parameter
+
+```yaml
+logout_token: string
+```
+
+<h3 id="postlogoutbackchannel-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|false|none|
+|» logout_token|body|string|false|none|
+
+> Example responses
+
+> 400 Response
+
+```json
+{
+  "type": "string",
+  "title": "string",
+  "status": 0,
+  "detail": "string",
+  "instance": "string",
+  "property1": null,
+  "property2": null
+}
+```
+
+<h3 id="postlogoutbackchannel-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|OK|None|
+|400|Bad Request|Bad Request|[ProblemDetails](#schemaproblemdetails)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+X-Api-Key, apikey
+</aside>
+
 <h1 id="sonarr-staticresource">StaticResource</h1>
 
 ## get/login
@@ -23695,6 +23751,7 @@ curl http://localhost:8989/api/v3/release \
     "tvdbId": 0,
     "tvRageId": 0,
     "imdbId": "string",
+    "tmdbId": 0,
     "rejections": [
       "string"
     ],
@@ -23883,6 +23940,7 @@ curl http://localhost:8989/api/v3/release \
     "tvdbId": 0,
     "tvRageId": 0,
     "imdbId": "string",
+    "tmdbId": 0,
     "rejections": [
       "string"
     ],
@@ -24047,6 +24105,7 @@ curl http://localhost:8989/api/v3/release \
   "tvdbId": 0,
   "tvRageId": 0,
   "imdbId": "string",
+  "tmdbId": 0,
   "rejections": [
     "string"
   ],
@@ -24175,6 +24234,7 @@ curl http://localhost:8989/api/v3/release \
 |» tvdbId|body|integer(int32)|false|none|
 |» tvRageId|body|integer(int32)|false|none|
 |» imdbId|body|string \| null|false|none|
+|» tmdbId|body|integer(int32)|false|none|
 |» rejections|body|[string]|false|none|
 |» publishDate|body|string(date-time)|false|none|
 |» commentUrl|body|string \| null|false|none|
@@ -24658,6 +24718,7 @@ curl http://localhost:8989/api/v3/release/push \
     "tvdbId": 0,
     "tvRageId": 0,
     "imdbId": "string",
+    "tmdbId": 0,
     "rejections": [
       "string"
     ],
@@ -24822,6 +24883,7 @@ curl http://localhost:8989/api/v3/release/push \
   "tvdbId": 0,
   "tvRageId": 0,
   "imdbId": "string",
+  "tmdbId": 0,
   "rejections": [
     "string"
   ],
@@ -24950,6 +25012,7 @@ curl http://localhost:8989/api/v3/release/push \
 |» tvdbId|body|integer(int32)|false|none|
 |» tvRageId|body|integer(int32)|false|none|
 |» imdbId|body|string \| null|false|none|
+|» tmdbId|body|integer(int32)|false|none|
 |» rejections|body|[string]|false|none|
 |» publishDate|body|string(date-time)|false|none|
 |» commentUrl|body|string \| null|false|none|
@@ -25063,6 +25126,7 @@ curl http://localhost:8989/api/v3/release/push \
     "tvdbId": 0,
     "tvRageId": 0,
     "imdbId": "string",
+    "tmdbId": 0,
     "rejections": [
       "string"
     ],
@@ -37927,6 +37991,7 @@ X-Api-Key, apikey
   "tvdbId": 0,
   "tvRageId": 0,
   "imdbId": "string",
+  "tmdbId": 0,
   "rejections": [
     "string"
   ],
@@ -38054,6 +38119,7 @@ X-Api-Key, apikey
 |tvdbId|integer(int32)|false|none|none|
 |tvRageId|integer(int32)|false|none|none|
 |imdbId|string \| null|false|none|none|
+|tmdbId|integer(int32)|false|none|none|
 |rejections|[string]|false|none|none|
 |publishDate|string(date-time)|false|none|none|
 |commentUrl|string \| null|false|none|none|

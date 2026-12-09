@@ -2362,9 +2362,9 @@ curl http://localhost:9999/factors/2b306a77-21dc-4110-ba71-537cb56b9e98 \
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|This MFA factor is removed (unenrolled) and cannot be used for increasing the AAL level of user's sessions. Client libraries should use the `POST /token?grant_type=refresh_token` endpoint to get a new access and refresh token with a decreased AAL.<br>|Inline|
+|200|OK|This MFA factor is removed (unenrolled) and cannot be used for increasing the AAL level of user's sessions. Recovery codes can never be the user's only second factor, so when this was the user's last verified second factor their recovery codes are removed with it and sessions that reached AAL2 with a recovery code are downgraded to AAL1. Client libraries should use the `POST /token?grant_type=refresh_token` endpoint to get a new access and refresh token with a decreased AAL.<br>|Inline|
 |400|Bad Request|HTTP Bad Request response. Can occur if the passed in JSON cannot be unmarshalled properly or when CAPTCHA verification was not successful. In certain cases can also occur when features are disabled on the server (e.g. sign ups). It may also mean that the operation failed due to some constraint not being met (such a user already exists for example).<br>|[ErrorSchema](#schemaerrorschema)|
-|422|Unprocessable Entity|Unprocessable entity. Returned when the factor is a recovery-code factor (use `DELETE /factors/recovery-codes` instead), when unenrolling the user's last verified second factor would leave recovery codes as the only second factor, or when the session does not have the required AAL.<br>|[ErrorSchema](#schemaerrorschema)|
+|422|Unprocessable Entity|Unprocessable entity. Returned when the factor is a recovery-code factor (use `DELETE /factors/recovery-codes` instead), or when the session does not have the required AAL.<br>|[ErrorSchema](#schemaerrorschema)|
 
 <h3 id="remove-a-mfa-factor-from-a-user-responseschema">Response Schema</h3>
 
@@ -2550,7 +2550,7 @@ curl http://localhost:9999/factors/recovery-codes \
 
 `DELETE /factors/recovery-codes`
 
-Removes the recovery-code factor and all of its codes. Sessions that reached AAL2 with a recovery code are downgraded to AAL1. Requires an AAL2 session. Works regardless of whether recovery-code enrollment or verification is enabled on the server.
+Removes the recovery-code factor and all of its codes. Sessions that reached AAL2 with a recovery code are downgraded to AAL1. Requires an AAL2 session that was not itself verified with a recovery code. Works regardless of whether recovery-code enrollment or verification is enabled on the server.
 
 
 > Example responses
@@ -2579,6 +2579,14 @@ Removes the recovery-code factor and all of its codes. Sessions that reached AAL
 }
 ```
 
+> 422 Response
+
+```json
+{
+  "error_code": "mfa_recovery_codes_in_use"
+}
+```
+
 <h3 id="revoke-the-users-mfa-recovery-codes-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
@@ -2586,6 +2594,7 @@ Removes the recovery-code factor and all of its codes. Sessions that reached AAL
 |200|OK|The recovery-code factor was removed.|Inline|
 |403|Forbidden|Forbidden error. Requires an AAL2 session; anonymous users cannot use recovery codes.|[ErrorSchema](#schemaerrorschema)|
 |404|Not Found|The user has not enrolled recovery codes.|[ErrorSchema](#schemaerrorschema)|
+|422|Unprocessable Entity|Unprocessable entity. The session was verified with a recovery code. Verify with another factor first, or unenroll the factor the user has lost access to.|[ErrorSchema](#schemaerrorschema)|
 
 <h3 id="revoke-the-users-mfa-recovery-codes-responseschema">Response Schema</h3>
 
@@ -5107,6 +5116,9 @@ curl http://localhost:9999/admin/users/497f6eca-6276-4993-bfeb-53cbbbba6f08/fact
 ```
 
 `DELETE /admin/users/{userId}/factors/{factorId}`
+
+Removes the factor and downgrades the sessions that reached AAL2 with it. Recovery codes can never be the user's only second factor, so when this was the user's last verified second factor their recovery codes are removed with it.
+
 
 <h3 id="remove-a-users-mfa-factor-parameters">Parameters</h3>
 

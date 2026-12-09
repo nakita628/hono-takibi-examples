@@ -4205,7 +4205,8 @@ const EtfResponseItemSchema = z
     isin: z
       .string()
       .openapi({
-        description: 'International securities identification number (ISIN)',
+        description:
+          'International securities identification number (ISIN). Available with the <a href="https://twelvedata.com/account/add-ons">ISIN Data add-on</a>.',
         examples: ['US78462F1030'],
         'x-go-name': 'Isin',
         'x-order': 100,
@@ -4214,7 +4215,7 @@ const EtfResponseItemSchema = z
       .string()
       .openapi({
         description:
-          'A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset',
+          'A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset. Available with the <a href="https://twelvedata.com/account/add-ons">CUSIP Data add-on</a>.',
         examples: ['037833100'],
         'x-go-name': 'Cusip',
         'x-order': 110,
@@ -4354,7 +4355,7 @@ const ExchangesResponseItemAccessSchema = z
       .string()
       .openapi({
         description: 'The business plan name for the symbol',
-        examples: ['Basic'],
+        examples: ['Venture'],
         'x-go-name': 'PlanBusiness',
       }),
   })
@@ -4611,7 +4612,8 @@ const FundResponseItemSchema = z
     isin: z
       .string()
       .openapi({
-        description: 'International securities identification number (ISIN)',
+        description:
+          'International securities identification number (ISIN). Available with the <a href="https://twelvedata.com/account/add-ons">ISIN Data add-on</a>.',
         examples: ['GB00B65TLW28'],
         'x-go-name': 'Isin',
         'x-order': 100,
@@ -4620,7 +4622,7 @@ const FundResponseItemSchema = z
       .string()
       .openapi({
         description:
-          'A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset',
+          'A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset. Available with the <a href="https://twelvedata.com/account/add-ons">CUSIP Data add-on</a>.',
         examples: ['35473P108'],
         'x-go-name': 'Cusip',
         'x-order': 110,
@@ -7291,57 +7293,6 @@ const GetMutualFundsWorld_200ResponseMutualFundCompositionMajorMarketSectorsInne
   .openapi({ required: [] })
   .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionMajorMarketSectorsInner')
 
-const GetMutualFundsWorld_200ResponseMutualFundCompositionTopHoldingsInnerSchema = z
-  .object({
-    symbol: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Symbol ticker of a holding instrument',
-        examples: ['BBWI'],
-        'x-go-name': 'Symbol',
-        'x-order': 10,
-      }),
-    name: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Name of a holding instrument',
-        examples: ['Bath & Body Works Inc'],
-        'x-go-name': 'Name',
-        'x-order': 20,
-      }),
-    exchange: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Exchange where instrument is traded',
-        examples: ['NASDAQ'],
-        'x-go-name': 'Exchange',
-        'x-order': 30,
-      }),
-    mic_code: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Market Identifier Code (MIC) under ISO 10383 standard',
-        examples: ['XNAS'],
-        'x-go-name': 'MicCode',
-        'x-order': 40,
-      }),
-    weight: z
-      .float64()
-      .exactOptional()
-      .openapi({
-        description: 'Weight of a holding instrument in overall portfolio composition',
-        examples: [0.00624],
-        'x-go-name': 'Weight',
-        'x-order': 50,
-      }),
-  })
-  .openapi({ required: [] })
-  .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionTopHoldingsInner')
-
 const GetMutualFundsWorld_200ResponseMutualFundCompositionAssetAllocationSchema = z
   .object({
     cash: z
@@ -7408,6 +7359,57 @@ const GetMutualFundsWorld_200ResponseMutualFundCompositionAssetAllocationSchema 
   })
   .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionAssetAllocation')
 
+const GetMutualFundsWorld_200ResponseMutualFundCompositionTopHoldingsInnerSchema = z
+  .object({
+    symbol: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Symbol ticker of a holding instrument',
+        examples: ['BBWI'],
+        'x-go-name': 'Symbol',
+        'x-order': 10,
+      }),
+    name: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Name of a holding instrument',
+        examples: ['Bath & Body Works Inc'],
+        'x-go-name': 'Name',
+        'x-order': 20,
+      }),
+    exchange: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Exchange where instrument is traded',
+        examples: ['NASDAQ'],
+        'x-go-name': 'Exchange',
+        'x-order': 30,
+      }),
+    mic_code: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Market Identifier Code (MIC) under ISO 10383 standard',
+        examples: ['XNAS'],
+        'x-go-name': 'MicCode',
+        'x-order': 40,
+      }),
+    weight: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description: 'Weight of a holding instrument in overall portfolio composition',
+        examples: [0.00624],
+        'x-go-name': 'Weight',
+        'x-order': 50,
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionTopHoldingsInner')
+
 const GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageMaturitySchema = z
   .object({
     fund: z
@@ -7435,30 +7437,6 @@ const GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageMa
     required: [],
   })
   .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageMaturity')
-
-const GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownCreditQualityInnerSchema = z
-  .object({
-    grade: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description: 'Rating of bond holding of a fund from AAA to below B',
-        examples: ['U.S. Government'],
-        'x-go-name': 'Grade',
-        'x-order': 10,
-      }),
-    weight: z
-      .float64()
-      .exactOptional()
-      .openapi({
-        description: 'Weight of bond holding in fund portfolio',
-        examples: [0],
-        'x-go-name': 'Weight',
-        'x-order': 20,
-      }),
-  })
-  .openapi({ required: [] })
-  .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownCreditQualityInner')
 
 const GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageDurationSchema = z
   .object({
@@ -7488,10 +7466,36 @@ const GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageDu
   })
   .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageDuration')
 
-const ResponseMutualFundWorldCompositionBondBreakdownSchema = z
+const GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownCreditQualityInnerSchema = z
+  .object({
+    grade: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Rating of bond holding of a fund from AAA to below B',
+        examples: ['U.S. Government'],
+        'x-go-name': 'Grade',
+        'x-order': 10,
+      }),
+    weight: z
+      .float64()
+      .exactOptional()
+      .openapi({
+        description: 'Weight of bond holding in fund portfolio',
+        examples: [0],
+        'x-go-name': 'Weight',
+        'x-order': 20,
+      }),
+  })
+  .openapi({ required: [] })
+  .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownCreditQualityInner')
+
+const GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownSchema = z
   .object({
     average_maturity:
       GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageMaturitySchema.exactOptional(),
+    average_duration:
+      GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageDurationSchema.exactOptional(),
     credit_quality: z
       .array(
         GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownCreditQualityInnerSchema,
@@ -7503,8 +7507,6 @@ const ResponseMutualFundWorldCompositionBondBreakdownSchema = z
         'x-go-name': 'CreditQuality',
         'x-order': 20,
       }),
-    average_duration:
-      GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageDurationSchema.exactOptional(),
   })
   .openapi({
     description: 'Breakdown of the fund’s bond holdings by maturity, duration, and credit quality',
@@ -7512,7 +7514,7 @@ const ResponseMutualFundWorldCompositionBondBreakdownSchema = z
     'x-order': 30,
     required: [],
   })
-  .openapi('ResponseMutualFundWorldCompositionBondBreakdown')
+  .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdown')
 
 const ResponseMutualFundWorldCompositionSchema = z
   .object({
@@ -7525,6 +7527,8 @@ const ResponseMutualFundWorldCompositionSchema = z
         'x-go-name': 'MajorMarketSectors',
         'x-order': 10,
       }),
+    asset_allocation:
+      GetMutualFundsWorld_200ResponseMutualFundCompositionAssetAllocationSchema.exactOptional(),
     top_holdings: z
       .array(GetMutualFundsWorld_200ResponseMutualFundCompositionTopHoldingsInnerSchema)
       .exactOptional()
@@ -7534,9 +7538,8 @@ const ResponseMutualFundWorldCompositionSchema = z
         'x-go-name': 'TopHoldings',
         'x-order': 20,
       }),
-    asset_allocation:
-      GetMutualFundsWorld_200ResponseMutualFundCompositionAssetAllocationSchema.exactOptional(),
-    bond_breakdown: ResponseMutualFundWorldCompositionBondBreakdownSchema.exactOptional(),
+    bond_breakdown:
+      GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownSchema.exactOptional(),
   })
   .openapi({
     description: 'Mutual fund composition',
@@ -8877,7 +8880,7 @@ const StocksResponseItemSchema = z
       .string()
       .openapi({
         description:
-          'International securities identification number (ISIN), available by individual request to support',
+          'International securities identification number (ISIN). Available with the <a href="https://twelvedata.com/account/add-ons">ISIN Data add-on</a>.',
         examples: ['US0378331005'],
         'x-go-name': 'Isin',
         'x-order': 100,
@@ -8886,7 +8889,7 @@ const StocksResponseItemSchema = z
       .string()
       .openapi({
         description:
-          'A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset',
+          'A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset. Available with the <a href="https://twelvedata.com/account/add-ons">CUSIP Data add-on</a>.',
         examples: ['037833100'],
         'x-go-name': 'Cusip',
         'x-order': 110,
@@ -25913,32 +25916,6 @@ const GetMutualFundsWorld_200ResponseMutualFundRatingsSchema = z
     required: [],
   })
   .openapi('GetMutualFundsWorld_200ResponseMutualFundRatings')
-
-const GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownSchema = z
-  .object({
-    average_maturity:
-      GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageMaturitySchema.exactOptional(),
-    average_duration:
-      GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownAverageDurationSchema.exactOptional(),
-    credit_quality: z
-      .array(
-        GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdownCreditQualityInnerSchema,
-      )
-      .exactOptional()
-      .openapi({
-        description:
-          'Breakdown of the fund’s bond holdings by credit rating and their respective portfolio weights',
-        'x-go-name': 'CreditQuality',
-        'x-order': 20,
-      }),
-  })
-  .openapi({
-    description: 'Breakdown of the fund’s bond holdings by maturity, duration, and credit quality',
-    'x-go-name': 'BondBreakdown',
-    'x-order': 30,
-    required: [],
-  })
-  .openapi('GetMutualFundsWorld_200ResponseMutualFundCompositionBondBreakdown')
 
 const GetMutualFundsWorld_200ResponseMutualFundCompositionSchema = z
   .object({
@@ -46269,7 +46246,8 @@ export const getBondsRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'Page number of the results to fetch',
+            description:
+              'Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.',
             in: 'query',
             name: 'page',
             schema: { default: 1, format: 'int64', type: 'integer', 'x-go-name': 'Page' },
@@ -46286,15 +46264,21 @@ export const getBondsRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n).max(1000n))
         .exactOptional()
         .openapi({
           param: {
             description:
-              'Determines the number of data points returned in the output. If not specified, all available records are returned',
+              'Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.',
             in: 'query',
             name: 'outputsize',
-            schema: { format: 'int64', type: 'integer', 'x-go-name': 'PageSize' },
+            schema: {
+              format: 'int64',
+              maximum: 1000,
+              minimum: 1,
+              type: 'integer',
+              'x-go-name': 'PageSize',
+            },
             'x-go-name': 'PageSize',
             example: 50,
             required: false,
@@ -48959,7 +48943,8 @@ export const getCommoditiesRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'Page number of the results to fetch',
+            description:
+              'Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.',
             in: 'query',
             name: 'page',
             schema: {
@@ -48984,15 +48969,22 @@ export const getCommoditiesRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n).max(1000n))
         .exactOptional()
         .openapi({
           param: {
             description:
-              'Determines the number of data points returned in the output. If not specified, all available records are returned',
+              'Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.',
             in: 'query',
             name: 'outputsize',
-            schema: { format: 'int64', type: 'integer', 'x-go-name': 'PageSize', 'x-order': '60' },
+            schema: {
+              format: 'int64',
+              maximum: 1000,
+              minimum: 1,
+              type: 'integer',
+              'x-go-name': 'PageSize',
+              'x-order': '60',
+            },
             'x-go-name': 'PageSize',
             'x-order': '60',
             example: 50,
@@ -50991,7 +50983,8 @@ export const getCryptocurrenciesRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'Page number of the results to fetch',
+            description:
+              'Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.',
             in: 'query',
             name: 'page',
             schema: { default: 1, format: 'int64', type: 'integer', 'x-go-name': 'Page' },
@@ -51008,15 +51001,21 @@ export const getCryptocurrenciesRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n).max(1000n))
         .exactOptional()
         .openapi({
           param: {
             description:
-              'Determines the number of data points returned in the output. If not specified, all available records are returned',
+              'Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.',
             in: 'query',
             name: 'outputsize',
-            schema: { format: 'int64', type: 'integer', 'x-go-name': 'PageSize' },
+            schema: {
+              format: 'int64',
+              maximum: 1000,
+              minimum: 1,
+              type: 'integer',
+              'x-go-name': 'PageSize',
+            },
             'x-go-name': 'PageSize',
             example: 50,
             required: false,
@@ -56756,7 +56755,8 @@ export const getEtfsRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'Page number of the results to fetch',
+            description:
+              'Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.',
             in: 'query',
             name: 'page',
             schema: { default: 1, format: 'int64', type: 'integer', 'x-go-name': 'Page' },
@@ -56773,15 +56773,21 @@ export const getEtfsRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n).max(1000n))
         .exactOptional()
         .openapi({
           param: {
             description:
-              'Determines the number of data points returned in the output. If not specified, all available records are returned',
+              'Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.',
             in: 'query',
             name: 'outputsize',
-            schema: { format: 'int64', type: 'integer', 'x-go-name': 'PageSize' },
+            schema: {
+              format: 'int64',
+              maximum: 1000,
+              minimum: 1,
+              type: 'integer',
+              'x-go-name': 'PageSize',
+            },
             'x-go-name': 'PageSize',
             example: 50,
             required: false,
@@ -57114,15 +57120,22 @@ export const getEtfsListRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n))
         .default(50n)
         .exactOptional()
         .openapi({
           param: {
-            description: 'Number of records in response',
+            description:
+              'Number of records in response, from 1 to 50, or to 1000 on the Enterprise plan. A value outside this range returns an error.',
             in: 'query',
             name: 'outputsize',
-            schema: { default: 50, format: 'int64', type: 'integer', 'x-go-name': 'OutputSize' },
+            schema: {
+              default: 50,
+              format: 'int64',
+              minimum: 1,
+              type: 'integer',
+              'x-go-name': 'OutputSize',
+            },
             'x-go-name': 'OutputSize',
             required: false,
           },
@@ -59721,7 +59734,8 @@ export const getForexPairsRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'Page number of the results to fetch',
+            description:
+              'Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.',
             in: 'query',
             name: 'page',
             schema: { default: 1, format: 'int64', type: 'integer', 'x-go-name': 'Page' },
@@ -59738,15 +59752,21 @@ export const getForexPairsRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n).max(1000n))
         .exactOptional()
         .openapi({
           param: {
             description:
-              'Determines the number of data points returned in the output. If not specified, all available records are returned',
+              'Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.',
             in: 'query',
             name: 'outputsize',
-            schema: { format: 'int64', type: 'integer', 'x-go-name': 'PageSize' },
+            schema: {
+              format: 'int64',
+              maximum: 1000,
+              minimum: 1,
+              type: 'integer',
+              'x-go-name': 'PageSize',
+            },
             'x-go-name': 'PageSize',
             example: 50,
             required: false,
@@ -60175,7 +60195,8 @@ export const getFundsRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'Page number of the results to fetch',
+            description:
+              'Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.',
             in: 'query',
             name: 'page',
             schema: { default: 1, format: 'int64', type: 'integer', 'x-go-name': 'Page' },
@@ -60192,15 +60213,21 @@ export const getFundsRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n).max(1000n))
         .exactOptional()
         .openapi({
           param: {
             description:
-              'Determines the number of data points returned in the output. If not specified, all available records are returned',
+              'Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.',
             in: 'query',
             name: 'outputsize',
-            schema: { format: 'int64', type: 'integer', 'x-go-name': 'PageSize' },
+            schema: {
+              format: 'int64',
+              maximum: 1000,
+              minimum: 1,
+              type: 'integer',
+              'x-go-name': 'PageSize',
+            },
             'x-go-name': 'PageSize',
             example: 50,
             required: false,
@@ -82193,17 +82220,19 @@ export const getMoneyMarketFundsListRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n))
         .default(100n)
         .exactOptional()
         .openapi({
           param: {
-            description: 'Number of records in response',
+            description:
+              'Number of records in response, from 1 to 50, or to 1000 on the Ultra and Enterprise plans. A value outside this range returns an error.',
             in: 'query',
             name: 'outputsize',
             schema: {
               default: 100,
               format: 'int64',
+              minimum: 1,
               type: 'integer',
               'x-go-name': 'PageSize',
               'x-order': '60',
@@ -83285,17 +83314,19 @@ export const getMutualFundsListRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n))
         .default(100n)
         .exactOptional()
         .openapi({
           param: {
-            description: 'Number of records in response',
+            description:
+              'Number of records in response, from 1 to 50, or to 1000 on the Ultra and Enterprise plans. A value outside this range returns an error.',
             in: 'query',
             name: 'outputsize',
             schema: {
               default: 100,
               format: 'int64',
+              minimum: 1,
               type: 'integer',
               'x-go-name': 'PageSize',
               'x-order': '90',
@@ -99094,7 +99125,8 @@ export const getStocksRoute = createRoute({
         .exactOptional()
         .openapi({
           param: {
-            description: 'Page number of the results to fetch',
+            description:
+              'Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.',
             in: 'query',
             name: 'page',
             schema: { default: 1, format: 'int64', type: 'integer', 'x-go-name': 'Page' },
@@ -99111,15 +99143,21 @@ export const getStocksRoute = createRoute({
           if (/^-?\d+$/.test(val)) return BigInt(val)
           const num = Number(val)
           return Number.isSafeInteger(num) ? BigInt(num) : val
-        }, z.int64())
+        }, z.int64().min(1n).max(1000n))
         .exactOptional()
         .openapi({
           param: {
             description:
-              'Determines the number of data points returned in the output. If not specified, all available records are returned',
+              'Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.',
             in: 'query',
             name: 'outputsize',
-            schema: { format: 'int64', type: 'integer', 'x-go-name': 'PageSize' },
+            schema: {
+              format: 'int64',
+              maximum: 1000,
+              minimum: 1,
+              type: 'integer',
+              'x-go-name': 'PageSize',
+            },
             'x-go-name': 'PageSize',
             example: 50,
             required: false,

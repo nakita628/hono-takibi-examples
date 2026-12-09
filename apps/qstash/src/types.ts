@@ -1,51 +1,47 @@
-type PublishResponse = { messageId?: string | undefined; deduplicated?: boolean | undefined }
-type PublishToUrlGroupResponse = {
-  messageId?: string | undefined
-  deduplicated?: boolean | undefined
-  url?: string | undefined
-}
+type PublishResponse = { messageId?: string; deduplicated?: boolean }
+type PublishToUrlGroupResponse = { messageId?: string; deduplicated?: boolean; url?: string }
 type Error = { error: string }
 type Message = {
-  messageId?: string | undefined
-  url?: string | undefined
-  topicName?: string | undefined
-  endpointName?: string | undefined
-  method?: string | undefined
-  header?: { [x: string]: string[] } | undefined
-  body?: string | undefined
-  bodyBase64?: string | undefined
-  maxRetries?: number | undefined
-  notBefore?: bigint | undefined
-  createdAt?: bigint | undefined
-  callback?: string | undefined
-  failureCallback?: string | undefined
-  queueName?: string | undefined
-  scheduleId?: string | undefined
-  callerIP?: string | undefined
-  label?: string | undefined
-  labels?: string[] | undefined
-  flowControlKey?: string | undefined
-  rate?: number | undefined
-  period?: number | undefined
-  parallelism?: number | undefined
+  messageId?: string
+  url?: string
+  topicName?: string
+  endpointName?: string
+  method?: string
+  header?: { [key: string]: string[] }
+  body?: string
+  bodyBase64?: string
+  maxRetries?: number
+  notBefore?: bigint
+  createdAt?: bigint
+  callback?: string
+  failureCallback?: string
+  queueName?: string
+  scheduleId?: string
+  callerIP?: string
+  label?: string
+  labels?: string[]
+  flowControlKey?: string
+  rate?: number
+  period?: number
+  parallelism?: number
 }
 type BulkAction = {
-  actionId?: string | undefined
-  kind?: 'cancel' | undefined
-  state?: 'IN_PROGRESS' | 'FINISHED' | undefined
-  total?: bigint | undefined
-  processed?: bigint | undefined
-  createdAt?: bigint | undefined
-  completedAt?: bigint | undefined
-  filter?: { [x: string]: string[] } | undefined
+  actionId?: string
+  kind?: 'cancel' | 'dlq_delete' | 'dlq_retry'
+  state?: 'IN_PROGRESS' | 'FINISHED'
+  total?: bigint
+  processed?: bigint
+  createdAt?: bigint
+  completedAt?: bigint
+  filter?: { [key: string]: string[] }
 }
 type Queue = {
-  name?: string | undefined
-  createdAt?: bigint | undefined
-  updatedAt?: bigint | undefined
-  parallelism?: number | undefined
-  paused?: boolean | undefined
-  lag?: number | undefined
+  name?: string
+  createdAt?: bigint
+  updatedAt?: bigint
+  parallelism?: number
+  paused?: boolean
+  lag?: number
 }
 type Schedule = {
   scheduleId: string
@@ -53,79 +49,87 @@ type Schedule = {
   destination: string
   createdAt: bigint
   method: string
-  header?: { [x: string]: string[] } | undefined
-  body?: string | undefined
-  retries?: number | undefined
-  delay?: number | undefined
-  callback?: string | undefined
-  failureCallback?: string | undefined
-  callerIp?: string | undefined
+  header?: { [key: string]: string[] }
+  body?: string
+  retries?: number
+  delay?: number
+  callback?: string
+  failureCallback?: string
+  callerIp?: string
   isPaused: boolean
-  flowControlKey?: string | undefined
-  parallelism?: number | undefined
-  rate?: number | undefined
-  period?: number | undefined
-  retryDelayExpression?: string | undefined
-  label?: string | undefined
-  labels?: string[] | undefined
-  lastScheduleTime?: bigint | undefined
-  nextScheduleTime?: bigint | undefined
-  lastScheduleStates?: { [x: string]: string } | undefined
+  flowControlKey?: string
+  parallelism?: number
+  rate?: number
+  period?: number
+  retryDelayExpression?: string
+  label?: string
+  labels?: string[]
+  lastScheduleTime?: bigint
+  nextScheduleTime?: bigint
+  lastScheduleStates?: { [key: string]: string }
 }
-type Endpoint = { name?: string | undefined; url?: string | undefined }
+type Endpoint = { name?: string; url?: string }
 type URLGroup = {
-  name?: string | undefined
-  createdAt?: number | undefined
-  updatedAt?: number | undefined
-  endpoints?: Endpoint[] | undefined
+  name?: string
+  createdAt?: number
+  updatedAt?: number
+  endpoints?: Endpoint[]
+  method?: string
+  retries?: number
+  delay?: number
+  timeout?: number
+  forwardAllHeaders?: boolean
+  header?: { [key: string]: string[] }
 }
 type DLQMessage = {
-  messageId?: string | undefined
-  url?: string | undefined
-  topicName?: string | undefined
-  endpointName?: string | undefined
-  method?: string | undefined
-  header?: { [x: string]: string[] } | undefined
-  body?: string | undefined
-  bodyBase64?: string | undefined
-  maxRetries?: number | undefined
-  notBefore?: bigint | undefined
-  createdAt?: bigint | undefined
-  callback?: string | undefined
-  failureCallback?: string | undefined
-  queueName?: string | undefined
-  scheduleId?: string | undefined
-  callerIP?: string | undefined
-  label?: string | undefined
-  labels?: string[] | undefined
-  flowControlKey?: string | undefined
-  rate?: number | undefined
-  period?: number | undefined
-  parallelism?: number | undefined
-  responseStatus?: number | undefined
-  responseHeader?: { [x: string]: string[] } | undefined
-  responseBody?: string | undefined
-  responseBodyBase64?: string | undefined
+  messageId?: string
+  url?: string
+  topicName?: string
+  endpointName?: string
+  method?: string
+  header?: { [key: string]: string[] }
+  body?: string
+  bodyBase64?: string
+  maxRetries?: number
+  notBefore?: bigint
+  createdAt?: bigint
+  callback?: string
+  failureCallback?: string
+  queueName?: string
+  scheduleId?: string
+  callerIP?: string
+  label?: string
+  labels?: string[]
+  flowControlKey?: string
+  rate?: number
+  period?: number
+  parallelism?: number
+  responseStatus?: number
+  responseHeader?: { [key: string]: string[] }
+  responseBody?: string
+  responseBodyBase64?: string
 }
+type DLQBulkActionCreated = { actionId: string; total: bigint }
+type DLQMultipleIdsRequest = { dlqIds: string[] }
 type FlowControlKey = {
-  flowControlKey?: string | undefined
-  waitListSize?: number | undefined
-  parallelismMax?: number | undefined
-  parallelismCount?: number | undefined
-  rateMax?: number | undefined
-  rateCount?: number | undefined
-  ratePeriod?: number | undefined
-  ratePeriodStart?: number | undefined
-  isPinnedParallelism?: boolean | undefined
-  isPinnedRate?: boolean | undefined
-  isPaused?: boolean | undefined
+  flowControlKey?: string
+  waitListSize?: number
+  parallelismMax?: number
+  parallelismCount?: number
+  rateMax?: number
+  rateCount?: number
+  ratePeriod?: number
+  ratePeriodStart?: number
+  isPinnedParallelism?: boolean
+  isPinnedRate?: boolean
+  isPaused?: boolean
 }
-type SigningKeys = { current?: string | undefined; next?: string | undefined }
+type SigningKeys = { current?: string; next?: string }
 type LogEntry = {
-  time?: bigint | undefined
-  messageId?: string | undefined
-  header?: { [x: string]: string[] } | undefined
-  body?: string | undefined
+  time?: bigint
+  messageId?: string
+  header?: { [key: string]: string[] }
+  body?: string
   state?:
     | 'CREATED'
     | 'ACTIVE'
@@ -135,27 +139,26 @@ type LogEntry = {
     | 'FAILED'
     | 'CANCEL_REQUESTED'
     | 'CANCELLED'
-    | undefined
-  error?: string | undefined
-  nextDeliveryTime?: bigint | undefined
-  url?: string | undefined
-  topicName?: string | undefined
-  endpointName?: string | undefined
-  scheduleId?: string | undefined
-  queueName?: string | undefined
-  responseStatus?: number | undefined
-  responseBody?: string | undefined
-  responseHeaders?: { [x: string]: string[] } | undefined
-  timeout?: number | undefined
-  method?: string | undefined
-  callback?: string | undefined
-  callbackHeaders?: { [x: string]: string[] } | undefined
-  failureCallback?: string | undefined
-  failureCallbackHeaders?: { [x: string]: string[] } | undefined
-  maxRetries?: number | undefined
-  retryDelayExpression?: string | undefined
-  label?: string | undefined
-  labels?: string[] | undefined
+  error?: string
+  nextDeliveryTime?: bigint
+  url?: string
+  topicName?: string
+  endpointName?: string
+  scheduleId?: string
+  queueName?: string
+  responseStatus?: number
+  responseBody?: string
+  responseHeaders?: { [key: string]: string[] }
+  timeout?: number
+  method?: string
+  callback?: string
+  callbackHeaders?: { [key: string]: string[] }
+  failureCallback?: string
+  failureCallbackHeaders?: { [key: string]: string[] }
+  maxRetries?: number
+  retryDelayExpression?: string
+  label?: string
+  labels?: string[]
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -165,57 +168,57 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { destination: string } } & {
               header: {
-                'Content-Type'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Not-Before'?: number | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Deduplication-Id'?: string | undefined
-                'Upstash-Content-Based-Deduplication'?: 'true' | 'false' | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
+                'Content-Type'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Deduplication-Id'?: string
+                'Upstash-Content-Based-Deduplication'?: 'true' | 'false'
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
-            output: PublishResponse | { messages?: PublishToUrlGroupResponse[] | undefined }
+            } & { json: { [key: string]: unknown } }
+            output: PublishResponse | { messages?: PublishToUrlGroupResponse[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { destination: string } } & {
               header: {
-                'Content-Type'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Not-Before'?: number | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Deduplication-Id'?: string | undefined
-                'Upstash-Content-Based-Deduplication'?: 'true' | 'false' | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
+                'Content-Type'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Deduplication-Id'?: string
+                'Upstash-Content-Based-Deduplication'?: 'true' | 'false'
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
@@ -223,28 +226,28 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { destination: string } } & {
               header: {
-                'Content-Type'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Not-Before'?: number | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Flow-Control-Key'?: string | undefined
-                'Upstash-Flow-Control-Value'?: string | undefined
-                'Upstash-Deduplication-Id'?: string | undefined
-                'Upstash-Content-Based-Deduplication'?: 'true' | 'false' | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
+                'Content-Type'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Deduplication-Id'?: string
+                'Upstash-Content-Based-Deduplication'?: 'true' | 'false'
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 401
@@ -256,49 +259,49 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { queueName: string; destination: string; queueName: string } } & {
               header: {
-                'Content-Type'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Deduplication-Id'?: string | undefined
-                'Upstash-Content-Based-Deduplication'?: 'true' | 'false' | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
+                'Content-Type'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Label'?: string
+                'Upstash-Deduplication-Id'?: string
+                'Upstash-Content-Based-Deduplication'?: 'true' | 'false'
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
-            output: PublishResponse | { messages?: PublishToUrlGroupResponse[] | undefined }
+            } & { json: { [key: string]: unknown } }
+            output: PublishResponse | { messages?: PublishToUrlGroupResponse[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { queueName: string; destination: string; queueName: string } } & {
               header: {
-                'Content-Type'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Deduplication-Id'?: string | undefined
-                'Upstash-Content-Based-Deduplication'?: 'true' | 'false' | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
+                'Content-Type'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Label'?: string
+                'Upstash-Deduplication-Id'?: string
+                'Upstash-Content-Based-Deduplication'?: 'true' | 'false'
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
@@ -306,24 +309,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { queueName: string; destination: string; queueName: string } } & {
               header: {
-                'Content-Type'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Label'?: string | undefined
-                'Upstash-Deduplication-Id'?: string | undefined
-                'Upstash-Content-Based-Deduplication'?: 'true' | 'false' | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
+                'Content-Type'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Label'?: string
+                'Upstash-Deduplication-Id'?: string
+                'Upstash-Content-Based-Deduplication'?: 'true' | 'false'
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
               }
-            } & { json: string | { [x: string]: unknown } | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -336,9 +339,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 destination: string
-                body?: string | undefined
-                headers?: { [x: string]: string } | undefined
-                queue?: string | undefined
+                body?: string
+                headers?: { [key: string]: string }
+                queue?: string
               }[]
             }
             output: PublishResponse[]
@@ -349,9 +352,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 destination: string
-                body?: string | undefined
-                headers?: { [x: string]: string } | undefined
-                queue?: string | undefined
+                body?: string
+                headers?: { [key: string]: string }
+                queue?: string
               }[]
             }
             output: Error
@@ -377,7 +380,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { messageId: string } }
-            output: { cancelled?: number | undefined }
+            output: { cancelled?: number }
             outputFormat: 'json'
             status: 202
           }
@@ -411,45 +414,45 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                messageIds?: string[] | undefined
-                topicName?: string[] | undefined
-                queueName?: string[] | undefined
-                url?: string[] | undefined
-                host?: string[] | undefined
-                path?: string[] | undefined
-                label?: string[] | undefined
-                flowControlKey?: string[] | undefined
-                fromDate?: number | undefined
-                toDate?: number | undefined
-                scheduleId?: string[] | undefined
-                callerIp?: string[] | undefined
-                callerIP?: string[] | undefined
-                async?: boolean | undefined
-                count?: number | undefined
+                messageIds?: unknown
+                topicName?: unknown
+                queueName?: unknown
+                url?: unknown
+                host?: unknown
+                path?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                scheduleId?: unknown
+                callerIp?: unknown
+                callerIP?: unknown
+                async?: string
+                count?: unknown
               }
             }
-            output: { cancelled?: number | undefined; actionId?: string | undefined }
+            output: { cancelled?: number; actionId?: string }
             outputFormat: 'json'
             status: 202
           }
         | {
             input: {
               query: {
-                messageIds?: string[] | undefined
-                topicName?: string[] | undefined
-                queueName?: string[] | undefined
-                url?: string[] | undefined
-                host?: string[] | undefined
-                path?: string[] | undefined
-                label?: string[] | undefined
-                flowControlKey?: string[] | undefined
-                fromDate?: number | undefined
-                toDate?: number | undefined
-                scheduleId?: string[] | undefined
-                callerIp?: string[] | undefined
-                callerIP?: string[] | undefined
-                async?: boolean | undefined
-                count?: number | undefined
+                messageIds?: unknown
+                topicName?: unknown
+                queueName?: unknown
+                url?: unknown
+                host?: unknown
+                path?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                scheduleId?: unknown
+                callerIp?: unknown
+                callerIP?: unknown
+                async?: string
+                count?: unknown
               }
             }
             output: Error
@@ -459,21 +462,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                messageIds?: string[] | undefined
-                topicName?: string[] | undefined
-                queueName?: string[] | undefined
-                url?: string[] | undefined
-                host?: string[] | undefined
-                path?: string[] | undefined
-                label?: string[] | undefined
-                flowControlKey?: string[] | undefined
-                fromDate?: number | undefined
-                toDate?: number | undefined
-                scheduleId?: string[] | undefined
-                callerIp?: string[] | undefined
-                callerIP?: string[] | undefined
-                async?: boolean | undefined
-                count?: number | undefined
+                messageIds?: unknown
+                topicName?: unknown
+                queueName?: unknown
+                url?: unknown
+                host?: unknown
+                path?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                scheduleId?: unknown
+                callerIp?: unknown
+                callerIP?: unknown
+                async?: string
+                count?: unknown
               }
             }
             output: Error
@@ -483,21 +486,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                messageIds?: string[] | undefined
-                topicName?: string[] | undefined
-                queueName?: string[] | undefined
-                url?: string[] | undefined
-                host?: string[] | undefined
-                path?: string[] | undefined
-                label?: string[] | undefined
-                flowControlKey?: string[] | undefined
-                fromDate?: number | undefined
-                toDate?: number | undefined
-                scheduleId?: string[] | undefined
-                callerIp?: string[] | undefined
-                callerIP?: string[] | undefined
-                async?: boolean | undefined
-                count?: number | undefined
+                messageIds?: unknown
+                topicName?: unknown
+                queueName?: unknown
+                url?: unknown
+                host?: unknown
+                path?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                scheduleId?: unknown
+                callerIp?: unknown
+                callerIP?: unknown
+                async?: string
+                count?: unknown
               }
             }
             output: Error
@@ -510,23 +513,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                cursor?: string | undefined
-                count?: number | undefined
-                state?: 'IN_PROGRESS' | 'FINISHED' | undefined
-              }
+              query: { cursor?: string; count?: unknown; state?: 'IN_PROGRESS' | 'FINISHED' }
             }
-            output: { bulkActions?: BulkAction[] | undefined; cursor?: string | undefined }
+            output: { bulkActions?: BulkAction[]; cursor?: string }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: {
-              query: {
-                cursor?: string | undefined
-                count?: number | undefined
-                state?: 'IN_PROGRESS' | 'FINISHED' | undefined
-              }
+              query: { cursor?: string; count?: unknown; state?: 'IN_PROGRESS' | 'FINISHED' }
             }
             output: Error
             outputFormat: 'json'
@@ -629,25 +624,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { destination: string } } & {
               header: {
                 'Upstash-Cron': string
-                'Upstash-Schedule-Id'?: string | undefined
-                'Content-Type'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
-                'Upstash-Label'?: string | undefined
+                'Upstash-Schedule-Id'?: string
+                'Content-Type'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
+                'Upstash-Label'?: string
               }
-            } & { json: { [x: string]: unknown } | string | File }
-            output: { scheduleId?: string | undefined }
+            } & { json: { [key: string]: unknown } }
+            output: { scheduleId?: string }
             outputFormat: 'json'
             status: 200
           }
@@ -655,24 +650,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { destination: string } } & {
               header: {
                 'Upstash-Cron': string
-                'Upstash-Schedule-Id'?: string | undefined
-                'Content-Type'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
-                'Upstash-Label'?: string | undefined
+                'Upstash-Schedule-Id'?: string
+                'Content-Type'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
+                'Upstash-Label'?: string
               }
-            } & { json: { [x: string]: unknown } | string | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
@@ -681,24 +676,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { destination: string } } & {
               header: {
                 'Upstash-Cron': string
-                'Upstash-Schedule-Id'?: string | undefined
-                'Content-Type'?: string | undefined
-                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | undefined
-                'Upstash-Timeout'?: string | undefined
-                'Upstash-Retries'?: number | undefined
-                'Upstash-Retry-Delay'?: string | undefined
-                'Upstash-Delay'?: string | undefined
-                'Upstash-Forward-*'?: string | undefined
-                'Upstash-Callback'?: string | undefined
-                'Upstash-Callback-Forward-*'?: string | undefined
-                'Upstash-Callback-*'?: string | undefined
-                'Upstash-Failure-Callback'?: string | undefined
-                'Upstash-Failure-Callback-Forward-*'?: string | undefined
-                'Upstash-Failure-Callback-*'?: string | undefined
-                'Upstash-Redact-Fields'?: string | undefined
-                'Upstash-Label'?: string | undefined
+                'Upstash-Schedule-Id'?: string
+                'Content-Type'?: string
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Forward-*'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Callback-Forward-*'?: string
+                'Upstash-Callback-*'?: string
+                'Upstash-Failure-Callback'?: string
+                'Upstash-Failure-Callback-Forward-*'?: string
+                'Upstash-Failure-Callback-*'?: string
+                'Upstash-Redact-Fields'?: string
+                'Upstash-Label'?: string
               }
-            } & { json: { [x: string]: unknown } | string | File }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 412
@@ -772,14 +767,40 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/v2/topics/:urlGroupName/endpoints': {
-      $post: {
-        input: { param: { urlGroupName: string } } & {
-          json: { endpoints: { url: string; name?: string | undefined }[] }
-        }
-        output: {}
-        outputFormat: string
-        status: 200
-      }
+      $post:
+        | {
+            input: { param: { urlGroupName: string } } & {
+              json: {
+                endpoints?: { url: string; name?: string }[]
+                headers?: { [key: string]: string[] }
+              }
+            }
+            output: {}
+            outputFormat: string
+            status: 201
+          }
+        | {
+            input: { param: { urlGroupName: string } } & {
+              json: {
+                endpoints?: { url: string; name?: string }[]
+                headers?: { [key: string]: string[] }
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { urlGroupName: string } } & {
+              json: {
+                endpoints?: { url: string; name?: string }[]
+                headers?: { [key: string]: string[] }
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
       $delete: {
         input: { param: { urlGroupName: string } } & { json: { endpoints: Endpoint[] } }
         output: {}
@@ -792,47 +813,178 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            cursor?: string | undefined
-            messageId?: string | undefined
-            url?: string[] | undefined
-            topicName?: string[] | undefined
-            scheduleId?: string[] | undefined
-            queueName?: string[] | undefined
-            fromDate?: bigint | undefined
-            toDate?: bigint | undefined
-            responseStatus?: number[] | undefined
-            callerIp?: string[] | undefined
-            label?: string[] | undefined
-            count?: number | undefined
+            cursor?: string
+            messageId?: string
+            url?: unknown
+            topicName?: unknown
+            scheduleId?: unknown
+            queueName?: unknown
+            fromDate?: unknown
+            toDate?: unknown
+            responseStatus?: unknown
+            callerIp?: unknown
+            label?: unknown
+            count?: unknown
           }
         }
-        output: { cursor?: string | undefined; messages?: DLQMessage[] | undefined }
+        output: { cursor?: string; messages?: DLQMessage[] }
         outputFormat: 'json'
         status: 200
       }
       $delete: {
         input: {
           query: {
-            dlqIds?: string[] | undefined
-            cursor?: string | undefined
-            messageId?: string | undefined
-            url?: string[] | undefined
-            topicName?: string[] | undefined
-            scheduleId?: string[] | undefined
-            queueName?: string[] | undefined
-            fromDate?: bigint | undefined
-            toDate?: bigint | undefined
-            responseStatus?: number[] | undefined
-            callerIp?: string[] | undefined
-            label?: string[] | undefined
-            flowControlKey?: string[] | undefined
-            count?: number | undefined
+            cursor?: string
+            messageId?: string
+            url?: unknown
+            topicName?: unknown
+            scheduleId?: unknown
+            queueName?: unknown
+            fromDate?: unknown
+            toDate?: unknown
+            responseStatus?: unknown
+            callerIp?: unknown
+            label?: unknown
+            flowControlKey?: unknown
+            count?: unknown
           }
         }
-        output: { cursor?: string | undefined; deleted?: number | undefined }
+        output: { cursor?: string; deleted?: number }
         outputFormat: 'json'
         status: 200
       }
+    }
+  } & {
+    '/v2/dlq/bulk': {
+      $delete:
+        | {
+            input: {
+              query: {
+                messageId?: string
+                url?: unknown
+                topicName?: unknown
+                scheduleId?: unknown
+                queueName?: unknown
+                responseStatus?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                callerIp?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+              }
+            }
+            output: DLQBulkActionCreated
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                messageId?: string
+                url?: unknown
+                topicName?: unknown
+                scheduleId?: unknown
+                queueName?: unknown
+                responseStatus?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                callerIp?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 412
+          }
+    }
+  } & {
+    '/v2/dlq/retry/bulk': {
+      $post:
+        | {
+            input: {
+              query: {
+                messageId?: string
+                url?: unknown
+                topicName?: unknown
+                scheduleId?: unknown
+                queueName?: unknown
+                responseStatus?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                callerIp?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+              }
+            } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            }
+            output: DLQBulkActionCreated
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                messageId?: string
+                url?: unknown
+                topicName?: unknown
+                scheduleId?: unknown
+                queueName?: unknown
+                responseStatus?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                callerIp?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+              }
+            } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 412
+          }
+    }
+  } & {
+    '/v2/dlq/multi': {
+      $delete:
+        | {
+            input: { query: { dlqIds?: unknown } } & { json: DLQMultipleIdsRequest }
+            output: { deleted: bigint }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { dlqIds?: unknown } } & { json: DLQMultipleIdsRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
     }
   } & {
     '/v2/dlq/:dlqId': {
@@ -849,15 +1001,112 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { dlqId: string } }; output: Error; outputFormat: 'json'; status: 404 }
     }
   } & {
+    '/v2/dlq/retry/multi': {
+      $post:
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: { responses: PublishResponse[] }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { query: { dlqIds?: unknown } } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            } & { json: DLQMultipleIdsRequest }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
+    }
+  } & {
     '/v2/dlq/retry/:dlqId': {
       $post:
         | {
-            input: { param: { dlqId: string } }
+            input: { param: { dlqId: string } } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            }
             output: PublishResponse
             outputFormat: 'json'
             status: 201
           }
-        | { input: { param: { dlqId: string } }; output: Error; outputFormat: 'json'; status: 404 }
+        | {
+            input: { param: { dlqId: string } } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 404
+          }
     }
   } & {
     '/v2/dlq/retry': {
@@ -865,39 +1114,69 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                messageId?: string | undefined
-                url?: string[] | undefined
-                topicName?: string[] | undefined
-                scheduleId?: string[] | undefined
-                queueName?: string[] | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                responseStatus?: number[] | undefined
-                callerIp?: string[] | undefined
-                label?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                messageId?: string
+                url?: unknown
+                topicName?: unknown
+                scheduleId?: unknown
+                queueName?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                responseStatus?: unknown
+                callerIp?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+              }
+            } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
-            output: { cursor?: string | undefined; responses?: PublishResponse[] | undefined }
+            output: { cursor?: string; responses?: PublishResponse[] }
             outputFormat: 'json'
-            status: 201
+            status: 200
           }
         | {
             input: {
               query: {
-                dlqIds?: string[] | undefined
-                messageId?: string | undefined
-                url?: string[] | undefined
-                topicName?: string[] | undefined
-                scheduleId?: string[] | undefined
-                queueName?: string[] | undefined
-                fromDate?: bigint | undefined
-                toDate?: bigint | undefined
-                responseStatus?: number[] | undefined
-                callerIp?: string[] | undefined
-                label?: string[] | undefined
-                flowControlKey?: string[] | undefined
+                cursor?: string
+                count?: unknown
+                messageId?: string
+                url?: unknown
+                topicName?: unknown
+                scheduleId?: unknown
+                queueName?: unknown
+                fromDate?: unknown
+                toDate?: unknown
+                responseStatus?: unknown
+                callerIp?: unknown
+                label?: unknown
+                flowControlKey?: unknown
+              }
+            } & {
+              header: {
+                'Upstash-Method'?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+                'Upstash-Timeout'?: string
+                'Upstash-Retries'?: unknown
+                'Upstash-Retry-Delay'?: string
+                'Upstash-Delay'?: string
+                'Upstash-Not-Before'?: unknown
+                'Upstash-Label'?: string
+                'Upstash-Flow-Control-Key'?: string
+                'Upstash-Flow-Control-Value'?: string
+                'Upstash-Callback'?: string
+                'Upstash-Failure-Callback'?: string
               }
             }
             output: Error
@@ -962,11 +1241,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { flowControlKey: string } } & {
-              query: {
-                parallelism?: number | undefined
-                rate?: number | undefined
-                period?: number | undefined
-              }
+              query: { parallelism?: unknown; rate?: unknown; period?: unknown }
             }
             output: {}
             outputFormat: string
@@ -974,11 +1249,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { flowControlKey: string } } & {
-              query: {
-                parallelism?: number | undefined
-                rate?: number | undefined
-                period?: number | undefined
-              }
+              query: { parallelism?: unknown; rate?: unknown; period?: unknown }
             }
             output: Error
             outputFormat: 'json'
@@ -990,7 +1261,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { flowControlKey: string } } & {
-              query: { parallelism?: boolean | undefined; rate?: boolean | undefined }
+              query: { parallelism?: string; rate?: string }
             }
             output: {}
             outputFormat: string
@@ -998,7 +1269,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { flowControlKey: string } } & {
-              query: { parallelism?: boolean | undefined; rate?: boolean | undefined }
+              query: { parallelism?: string; rate?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1031,7 +1302,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/v2/globalParallelism': {
       $get: {
         input: {}
-        output: { parallelismMax?: number | undefined; parallelismCount?: number | undefined }
+        output: { parallelismMax?: number; parallelismCount?: number }
         outputFormat: 'json'
         status: 200
       }
@@ -1047,8 +1318,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            cursor?: string | undefined
-            messageId?: string | undefined
+            cursor?: string
+            messageId?: string
             state?:
               | 'CREATED'
               | 'ACTIVE'
@@ -1058,18 +1329,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               | 'DELIVERED'
               | 'CANCEL_REQUESTED'
               | 'CANCELLED'
-              | undefined
-            url?: string | undefined
-            topicName?: string | undefined
-            scheduleId?: string | undefined
-            queueName?: string | undefined
-            fromDate?: bigint | undefined
-            toDate?: bigint | undefined
-            count?: number | undefined
-            label?: string[] | undefined
+            url?: string
+            topicName?: string
+            scheduleId?: string
+            queueName?: string
+            fromDate?: unknown
+            toDate?: unknown
+            count?: unknown
+            label?: unknown
           }
         }
-        output: { cursor?: string | undefined; logs?: LogEntry[] | undefined }
+        output: { cursor?: string; logs?: LogEntry[] }
         outputFormat: 'json'
         status: 200
       }

@@ -1,18 +1,18 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
+  getBillRoute,
+  getBillCongressRoute,
+  getBillCongressBillTypeRoute,
+  getBillCongressBillTypeBillNumberRoute,
   getBillCongressBillTypeBillNumberActionsRoute,
   getBillCongressBillTypeBillNumberAmendmentsRoute,
   getBillCongressBillTypeBillNumberCommitteesRoute,
   getBillCongressBillTypeBillNumberCosponsorsRoute,
   getBillCongressBillTypeBillNumberRelatedbillsRoute,
-  getBillCongressBillTypeBillNumberRoute,
   getBillCongressBillTypeBillNumberSubjectsRoute,
   getBillCongressBillTypeBillNumberSummariesRoute,
   getBillCongressBillTypeBillNumberTextRoute,
   getBillCongressBillTypeBillNumberTitlesRoute,
-  getBillCongressBillTypeRoute,
-  getBillCongressRoute,
-  getBillRoute,
 } from '../routes'
 
 export const getBillRouteHandler: RouteHandler<typeof getBillRoute> = async (c) => {

@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { deleteSubmissionsSubmissionIdRoute, getSubmissionsSubmissionIdRoute } from '../routes'
+import type { getSubmissionsSubmissionIdRoute, deleteSubmissionsSubmissionIdRoute } from '../routes'
 
 export const getSubmissionsSubmissionIdRouteHandler: RouteHandler<
   typeof getSubmissionsSubmissionIdRoute

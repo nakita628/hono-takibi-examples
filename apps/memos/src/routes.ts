@@ -459,6 +459,80 @@ const MemoSchema = z
 
 type ListMemosResponseType = { memos?: z.infer<typeof MemoSchema>[]; nextPageToken?: string }
 
+type SemanticSearchMemosResponseType = {
+  memos?: z.infer<typeof MemoSchema>[]
+  nextPageToken?: string
+}
+
+const AICapabilitySchema = z
+  .object({
+    kind: z
+      .enum(['AI_CAPABILITY_KIND_UNSPECIFIED', 'TEXT_GENERATION', 'TRANSCRIPTION', 'EMBEDDING'])
+      .exactOptional()
+      .openapi({ description: 'The capability.' }),
+    suggestedModel: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'A model that serves the capability well. Empty when there is no single good default.',
+      }),
+  })
+  .openapi({
+    description: 'AICapability is one capability an AI provider type can serve.',
+    required: [],
+  })
+  .openapi('AICapability')
+
+const AIProviderTypeInfoSchema = z
+  .object({
+    type: z
+      .enum([
+        'AI_PROVIDER_TYPE_UNSPECIFIED',
+        'OPENAI',
+        'GEMINI',
+        'ANTHROPIC',
+        'DEEPSEEK',
+        'OPENROUTER',
+        'OLLAMA',
+        'OPENAI_COMPATIBLE',
+        'ANTHROPIC_COMPATIBLE',
+      ])
+      .exactOptional()
+      .openapi({ description: 'The type described.' }),
+    defaultEndpoint: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The endpoint used when a provider leaves its endpoint empty. Empty when the type requires an endpoint.',
+      }),
+    apiKeyRequired: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether a provider of this type needs an API key.' }),
+    apiKeyUrl: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Where to create an API key for this type. Empty when there is no single place.',
+      }),
+    local: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "Whether the service usually runs on the administrator's own machine or network rather than in the cloud.",
+      }),
+    capabilities: z
+      .array(AICapabilitySchema)
+      .exactOptional()
+      .openapi({ description: 'The capabilities a provider of this type can serve.' }),
+  })
+  .openapi({ description: 'AIProviderTypeInfo describes one AI provider type.', required: [] })
+  .openapi('AIProviderTypeInfo')
+
 const AcceptSpaceInvitationRequestSchema = z
   .object({
     name: z
@@ -787,18 +861,29 @@ const InstanceSettingAIProviderConfigSchema = z
     id: z
       .string()
       .exactOptional()
-      .openapi({ description: 'The provider ID. Generated when empty on update.' }),
-    title: z.string().exactOptional().openapi({ description: 'The provider display title.' }),
+      .openapi({
+        description: 'The provider ID, unique within the setting. Generated when empty.',
+      }),
+    title: z.string().openapi({ description: 'Required. The display title.' }),
     type: z
-      .enum(['AI_PROVIDER_TYPE_UNSPECIFIED', 'OPENAI', 'GEMINI'])
-      .exactOptional()
-      .openapi({ description: 'The provider implementation type.' }),
+      .enum([
+        'AI_PROVIDER_TYPE_UNSPECIFIED',
+        'OPENAI',
+        'GEMINI',
+        'ANTHROPIC',
+        'DEEPSEEK',
+        'OPENROUTER',
+        'OLLAMA',
+        'OPENAI_COMPATIBLE',
+        'ANTHROPIC_COMPATIBLE',
+      ])
+      .openapi({ description: 'Required. The service the provider connects to.' }),
     endpoint: z
       .string()
       .exactOptional()
       .openapi({
         description:
-          "The provider API endpoint. Defaults to the provider's public endpoint when empty.",
+          "The base URL of the provider API. Empty selects the type's default endpoint; a value equal to the default is\n stored as empty. Required for the *_COMPATIBLE types.\n\n An address without a path takes the path of the type's default endpoint, so http://host:11434 is stored as\n http://host:11434/v1 for OLLAMA. A trailing /v1 is dropped for the Anthropic types, whose API adds it.\n An endpoint with a query or fragment is refused.",
       }),
     apiKey: z
       .string()
@@ -806,15 +891,12 @@ const InstanceSettingAIProviderConfigSchema = z
       .openapi({
         writeOnly: true,
         description:
-          'Input only. The provider API key. Never returned; an empty value keeps the stored key.',
+          'Input only. The API key. Never returned. Required unless the type marks it optional. An empty value keeps the\n stored key while type and endpoint are unchanged; changing either requires the key again, so that it is never\n sent to a different service.',
       }),
     apiKeySet: z
       .boolean()
       .exactOptional()
-      .openapi({
-        readOnly: true,
-        description: 'Output only. Whether an API key is stored for this provider.',
-      }),
+      .openapi({ readOnly: true, description: 'Output only. Whether an API key is stored.' }),
     apiKeyHint: z
       .string()
       .exactOptional()
@@ -824,8 +906,8 @@ const InstanceSettingAIProviderConfigSchema = z
       }),
   })
   .openapi({
-    description: 'AIProviderConfig is one callable AI provider connection.',
-    required: [],
+    required: ['title', 'type'],
+    description: 'AIProviderConfig is one connection to an AI provider.',
   })
   .openapi('InstanceSettingAIProviderConfig')
 
@@ -833,51 +915,76 @@ const InstanceSettingTranscriptionConfigSchema = z
   .object({
     providerId: z
       .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The ID of the provider used for transcription; must reference an entry in AISetting.providers.\n Empty means transcription is disabled.',
-      }),
-    model: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'The provider-specific model identifier. Hidden from non-admins.\n Empty falls back to the engine default (whisper-1 for OPENAI providers, gemini-2.5-flash for GEMINI providers).',
-      }),
+      .openapi({ description: 'Required. The ID of an entry in AISetting.providers.' }),
+    model: z.string().openapi({ description: "Required. The provider's model identifier." }),
     language: z
       .string()
       .exactOptional()
       .openapi({
         description:
-          'The default ISO 639-1 language hint sent to the provider. Hidden from non-admins.\n Empty lets the provider auto-detect.',
+          'The ISO 639-1 language hint sent to the provider. Empty lets the provider detect the language.',
       }),
     prompt: z
       .string()
       .exactOptional()
-      .openapi({
-        description:
-          'A default spelling and vocabulary hint passed to the provider. Hidden from non-admins.',
-      }),
+      .openapi({ description: 'A spelling and vocabulary hint sent to the provider.' }),
   })
   .openapi({
-    description: 'TranscriptionConfig is the speech-to-text feature configuration.',
-    required: [],
+    required: ['providerId', 'model'],
+    description: 'TranscriptionConfig selects the provider and model for speech to text.',
   })
   .openapi('InstanceSettingTranscriptionConfig')
+
+const InstanceSettingTextGenerationConfigSchema = z
+  .object({
+    providerId: z
+      .string()
+      .openapi({ description: 'Required. The ID of an entry in AISetting.providers.' }),
+    model: z.string().openapi({ description: "Required. The provider's model identifier." }),
+  })
+  .openapi({
+    required: ['providerId', 'model'],
+    description: 'TextGenerationConfig selects the provider and model for text generation.',
+  })
+  .openapi('InstanceSettingTextGenerationConfig')
+
+const InstanceSettingEmbeddingConfigSchema = z
+  .object({
+    providerId: z
+      .string()
+      .openapi({ description: 'Required. The ID of an entry in AISetting.providers.' }),
+    model: z.string().openapi({ description: "Required. The provider's model identifier." }),
+  })
+  .openapi({
+    required: ['providerId', 'model'],
+    description: 'EmbeddingConfig selects the provider and model for text embedding.',
+  })
+  .openapi('InstanceSettingEmbeddingConfig')
 
 const InstanceSettingAISettingSchema = z
   .object({
     providers: z
       .array(InstanceSettingAIProviderConfigSchema)
       .exactOptional()
-      .openapi({ description: 'The AI provider configurations available instance-wide.' }),
+      .openapi({ description: 'The provider connections the capabilities below can use.' }),
     transcription: InstanceSettingTranscriptionConfigSchema.exactOptional().openapi({
       description:
-        'The speech-to-text feature configuration.\n When unset or transcription.provider_id is empty, transcription is disabled. An update that omits it keeps the\n stored configuration.',
+        'The speech-to-text capability, used by AIService.Transcribe. Unset turns it off.',
+    }),
+    textGeneration: InstanceSettingTextGenerationConfigSchema.exactOptional().openapi({
+      description:
+        'The text generation capability, used by AIService.SuggestTags. Unset turns it off.',
+    }),
+    embedding: InstanceSettingEmbeddingConfigSchema.exactOptional().openapi({
+      description:
+        'The text embedding capability, used by MemoService.SemanticSearchMemos. Unset turns it off and deletes\n the stored embeddings; setting it indexes every memo in the background.',
     }),
   })
-  .openapi({ description: 'AISetting is the AI provider configuration.', required: [] })
+  .openapi({
+    description:
+      "AISetting is the instance's AI configuration: the provider connections, and the provider and model that\n serve each capability. Admin only. The setting is read and replaced whole.",
+    required: [],
+  })
   .openapi('InstanceSettingAISetting')
 
 const InstanceSettingAccessSettingSchema = z
@@ -1219,7 +1326,10 @@ const CreateLinkedIdentityRequestSchema = z
       .openapi({ description: 'Required. The authorization code from the identity provider.' }),
     redirectUri: z
       .string()
-      .openapi({ description: 'Required. The redirect URI used in the OAuth flow.' }),
+      .openapi({
+        description:
+          "Required. The redirect URI used in the OAuth flow.\n When the instance URL is configured, it must be that URL's `/auth/callback`.",
+      }),
     codeVerifier: z
       .string()
       .exactOptional()
@@ -1322,6 +1432,43 @@ const DeclineSpaceInvitationRequestSchema = z
     description: 'Request message for SpaceService.DeclineSpaceInvitation.',
   })
   .openapi('DeclineSpaceInvitationRequest')
+
+const EmbeddingIndexStatusSchema = z
+  .object({
+    memoCount: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description: 'The number of memos on the instance, comments and archived memos included.',
+      }),
+    indexedCount: z
+      .int32()
+      .exactOptional()
+      .openapi({
+        description:
+          'The number of memos indexed with the current embedding model and text. Zero when the embedding capability\n is off.',
+      }),
+    lastFailureReason: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The AI failure reason of the indexer's last failed provider call, as in the errors of AIService.SuggestTags.\n Empty when its last call succeeded or none has failed since the server started.",
+      }),
+    lastFailureTime: z.iso
+      .datetime({ offset: true })
+      .exactOptional()
+      .openapi({
+        description:
+          'When the last failed provider call happened. Unset when last_failure_reason is empty.',
+      }),
+  })
+  .openapi({
+    description:
+      'EmbeddingIndexStatus is the progress of the index that MemoService.SemanticSearchMemos reads.',
+    required: [],
+  })
+  .openapi('EmbeddingIndexStatus')
 
 const FieldMappingSchema = z
   .object({
@@ -1666,6 +1813,27 @@ const InstanceProfileChallengeSchema = z
   })
   .openapi('InstanceProfileChallenge')
 
+const InstanceProfileAIFeaturesSchema = z
+  .object({
+    transcription: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether AIService.Transcribe is available.' }),
+    tagSuggestions: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether AIService.SuggestTags is available.' }),
+    semanticSearch: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether MemoService.SemanticSearchMemos is available.' }),
+  })
+  .openapi({
+    description: 'AIFeatures says which AI features the instance can serve.',
+    required: [],
+  })
+  .openapi('InstanceProfileAIFeatures')
+
 const InstanceProfileSchema = z
   .object({
     version: z
@@ -1706,6 +1874,10 @@ const InstanceProfileSchema = z
     challenge: InstanceProfileChallengeSchema.exactOptional().openapi({
       description:
         'The proof-of-humanity challenge required on signup and password sign-in.\n Absent when none is configured, which is the case on every self-hosted instance.',
+    }),
+    aiFeatures: InstanceProfileAIFeaturesSchema.exactOptional().openapi({
+      description:
+        'The AI features that are ready to use, derived from the AI setting.\n Only set for signed-in callers.',
     }),
   })
   .openapi({
@@ -1780,6 +1952,29 @@ const LinkedIdentitySchema = z
     required: [],
   })
   .openapi('LinkedIdentity')
+
+const ListAIProviderModelsResponseSchema = z
+  .object({
+    models: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'The model identifiers the provider reports, sorted. Empty when the provider does not list its models.',
+      }),
+  })
+  .openapi({ description: 'Response message for AIService.ListAIProviderModels.', required: [] })
+  .openapi('ListAIProviderModelsResponse')
+
+const ListAIProviderTypesResponseSchema = z
+  .object({
+    providerTypes: z
+      .array(AIProviderTypeInfoSchema)
+      .exactOptional()
+      .openapi({ description: 'Every supported type, in the order a picker should offer them.' }),
+  })
+  .openapi({ description: 'Response message for AIService.ListAIProviderTypes.', required: [] })
+  .openapi('ListAIProviderTypesResponse')
 
 const ListAttachmentsResponseSchema = z
   .object({
@@ -2629,6 +2824,22 @@ const ReorderMemoViewsResponseSchema = z
   .openapi({ description: 'Response message for UserService.ReorderMemoViews.', required: [] })
   .openapi('ReorderMemoViewsResponse')
 
+const SemanticSearchMemosResponseSchema: z.ZodType<SemanticSearchMemosResponseType> = z
+  .object({
+    memos: z
+      .array(MemoSchema)
+      .exactOptional()
+      .openapi({ description: 'The memos, closest to the query in meaning first.' }),
+    nextPageToken: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'A token to retrieve the next page. Empty when there are no more pages.',
+      }),
+  })
+  .openapi({ description: 'Response message for MemoService.SemanticSearchMemos.', required: [] })
+  .openapi('SemanticSearchMemosResponse')
+
 const SetMemoAttachmentsRequestSchema = z
   .object({
     name: z
@@ -2686,7 +2897,10 @@ const SignInRequestSsoCredentialsSchema = z
       }),
     redirectUri: z
       .string()
-      .openapi({ description: 'Required. The redirect URI used in the authorization request.' }),
+      .openapi({
+        description:
+          "Required. The redirect URI used in the authorization request.\n When the instance URL is configured, it must be that URL's `/auth/callback`.",
+      }),
     codeVerifier: z
       .string()
       .exactOptional()
@@ -2764,6 +2978,33 @@ const StatusSchema = z
     required: [],
   })
   .openapi('Status')
+
+const SuggestTagsRequestSchema = z
+  .object({
+    content: z.string().openapi({ description: 'The current Markdown draft, up to 64 KiB.' }),
+    candidateTags: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'Optional vocabulary to prefer. Supply up to 64 tag values without the leading hash, each at most 256 bytes.\n Values that are not valid tags are ignored.',
+      }),
+  })
+  .openapi({ required: ['content'], description: 'Request message for AIService.SuggestTags.' })
+  .openapi('SuggestTagsRequest')
+
+const SuggestTagsResponseSchema = z
+  .object({
+    tags: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'Up to three matching candidates, most relevant first. If none fit, this may contain one new tag.\n Values omit the leading hash and exclude tags already in the draft. The list may be empty.',
+      }),
+  })
+  .openapi({ description: 'Response message for AIService.SuggestTags.', required: [] })
+  .openapi('SuggestTagsResponse')
 
 const TestInstanceEmailSettingRequestSchema = z
   .object({
@@ -3003,6 +3244,100 @@ const UserUsageSchema = z
     required: [],
   })
   .openapi('UserUsage')
+
+export const getApiAiEmbeddingIndexStatusRoute = createRoute({
+  method: 'get',
+  path: '/api/ai/embeddingIndexStatus',
+  tags: ['AIService'],
+  description:
+    'GetEmbeddingIndexStatus reports how far the instance has indexed its memos for\n MemoService.SemanticSearchMemos. The caller must be an administrator.',
+  operationId: 'AIService_GetEmbeddingIndexStatus',
+  responses: {
+    200: {
+      description: 'OK',
+      content: { 'application/json': { schema: EmbeddingIndexStatusSchema } },
+    },
+    default: {
+      description: 'Default error response',
+      content: { 'application/json': { schema: StatusSchema } },
+    },
+  },
+})
+
+export const getApiAiProviderTypesRoute = createRoute({
+  method: 'get',
+  path: '/api/ai/providerTypes',
+  tags: ['AIService'],
+  description:
+    "ListAIProviderTypes describes the AI provider types this server supports: each type's default endpoint,\n key rules and capabilities. The caller must be an administrator.",
+  operationId: 'AIService_ListAIProviderTypes',
+  responses: {
+    200: {
+      description: 'OK',
+      content: { 'application/json': { schema: ListAIProviderTypesResponseSchema } },
+    },
+    default: {
+      description: 'Default error response',
+      content: { 'application/json': { schema: StatusSchema } },
+    },
+  },
+})
+
+export const getApiAiProvidersProviderIdModelsRoute = createRoute({
+  method: 'get',
+  path: '/api/ai/providers/{providerId}/models',
+  tags: ['AIService'],
+  description:
+    'ListAIProviderModels lists the models a configured provider reports. Errors carry the AI failure reasons of\n InstanceService.UpdateInstanceSetting. The caller must be an administrator.',
+  operationId: 'AIService_ListAIProviderModels',
+  request: {
+    params: z.object({
+      providerId: z
+        .string()
+        .openapi({
+          param: {
+            name: 'providerId',
+            in: 'path',
+            description: "Required. The ID of a provider in the instance's AI setting.",
+            required: true,
+            schema: { type: 'string' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: { 'application/json': { schema: ListAIProviderModelsResponseSchema } },
+    },
+    default: {
+      description: 'Default error response',
+      content: { 'application/json': { schema: StatusSchema } },
+    },
+  },
+})
+
+export const postApiAiSuggestTagsRoute = createRoute({
+  method: 'post',
+  path: '/api/ai:suggestTags',
+  tags: ['AIService'],
+  description:
+    "SuggestTags recommends tags for a Markdown draft, preferring the caller's existing vocabulary.",
+  operationId: 'AIService_SuggestTags',
+  request: {
+    body: { content: { 'application/json': { schema: SuggestTagsRequestSchema } }, required: true },
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: { 'application/json': { schema: SuggestTagsResponseSchema } },
+    },
+    default: {
+      description: 'Default error response',
+      content: { 'application/json': { schema: StatusSchema } },
+    },
+  },
+})
 
 export const postApiAiTranscribeRoute = createRoute({
   method: 'post',
@@ -3640,7 +3975,7 @@ export const getApiInstanceInstanceStarRoute = createRoute({
   path: '/api/instance/{instance}/*',
   tags: ['InstanceService'],
   description:
-    'GetInstanceSetting gets an instance setting. Available without authentication, except STORAGE and NOTIFICATION,\n which are admin only, and AI, which requires a signed-in user and hides transcription defaults from non-admins.',
+    'GetInstanceSetting gets an instance setting. Available without authentication, except STORAGE, NOTIFICATION,\n USAGE_LIMITS and AI, which are admin only.',
   operationId: 'InstanceService_GetInstanceSetting',
   request: {
     params: z.object({
@@ -3671,7 +4006,7 @@ export const patchApiInstanceInstanceStarRoute = createRoute({
   path: '/api/instance/{instance}/*',
   tags: ['InstanceService'],
   description:
-    'UpdateInstanceSetting replaces an instance setting. Admin only. Fields declarative configuration manages cannot be\n changed. Empty write-only credentials keep the stored values.',
+    'UpdateInstanceSetting replaces an instance setting. Admin only. Fields declarative configuration manages cannot be\n changed. Empty write-only credentials keep the stored values.\n\n Saving the AI setting lists the models of each provider that is new or whose type, endpoint or key changed. A\n rejected key, an unreachable or redirecting endpoint, or no answer in time refuses the save with a\n google.rpc.ErrorInfo in the "memos.api" domain: AI_PROVIDER_AUTH_FAILED or AI_PROVIDER_REDIRECTED with\n FAILED_PRECONDITION, AI_PROVIDER_UNREACHABLE with UNAVAILABLE, AI_PROVIDER_TIMEOUT with DEADLINE_EXCEEDED.\n Metadata "upstream_status" carries the provider\'s HTTP status when there was one. Other provider answers do not\n refuse the save.',
   operationId: 'InstanceService_UpdateInstanceSetting',
   request: {
     params: z.object({
@@ -4496,6 +4831,106 @@ export const deleteApiMemosMemoSharesShareRoute = createRoute({
   },
   responses: {
     200: { description: 'OK' },
+    default: {
+      description: 'Default error response',
+      content: { 'application/json': { schema: StatusSchema } },
+    },
+  },
+})
+
+export const getApiMemosSemanticSearchRoute = createRoute({
+  method: 'get',
+  path: '/api/memos:semanticSearch',
+  tags: ['MemoService'],
+  description:
+    'SemanticSearchMemos lists the memos closest in meaning to a phrase or a\n natural-language description, closest first, among the memos the caller can\n read. It does not match words; use ListMemos with a content.contains filter\n for that. Requires authentication and an embedding model on the instance.',
+  operationId: 'MemoService_SemanticSearchMemos',
+  request: {
+    query: z.object({
+      query: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'query',
+            in: 'query',
+            description:
+              'Required. A phrase or a natural-language description of what to find, from\n 1 to 1024 characters.',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      pageSize: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int32(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'pageSize',
+            in: 'query',
+            description:
+              'Optional. The maximum number of memos to return. The service may return\n fewer. Defaults to 50; values above 1000 are coerced to 1000.',
+            schema: { type: 'integer', format: 'int32' },
+            required: false,
+          },
+        }),
+      pageToken: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'pageToken',
+            in: 'query',
+            description:
+              'Optional. A page token from a previous call. Provide it to retrieve the\n next page.',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      filter: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'filter',
+            in: 'query',
+            description:
+              'Optional. A CEL expression to filter memos, in the same grammar and with\n the same fields as ListMemosRequest.filter.',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      state: z
+        .enum(['STATE_UNSPECIFIED', 'NORMAL', 'ARCHIVED'])
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'state',
+            in: 'query',
+            description:
+              "Optional. The state of the memos to search. Defaults to NORMAL. Set to\n ARCHIVED to search the caller's own archived memos.",
+            schema: {
+              enum: ['STATE_UNSPECIFIED', 'NORMAL', 'ARCHIVED'],
+              type: 'string',
+              format: 'enum',
+            },
+            required: false,
+          },
+        }),
+    }),
+  },
+  responses: {
+    200: {
+      description: 'OK',
+      content: { 'application/json': { schema: SemanticSearchMemosResponseSchema } },
+    },
     default: {
       description: 'Default error response',
       content: { 'application/json': { schema: StatusSchema } },

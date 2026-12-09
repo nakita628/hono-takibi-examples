@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getOauthTicketsTicketIdRoute,
   postOauthTicketsRoute,
+  getOauthTicketsTicketIdRoute,
   postOauthTicketsTicketIdExchangeRoute,
 } from '../routes'
 

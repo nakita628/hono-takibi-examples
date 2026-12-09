@@ -337,6 +337,35 @@ export function useImmutableGetLogout<TError = unknown>(options?: {
   }
 }
 
+export function getPostLogoutBackchannelKey() {
+  return ['logout', '/logout/backchannel', 'POST'] as const
+}
+
+export function usePostLogoutBackchannel<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.logout.backchannel.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.logout.backchannel.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostLogoutBackchannelKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.logout.backchannel.$post> }) =>
+        parseResponse(client.logout.backchannel.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetApiV3AutotaggingKey() {
   return ['api', '/api/v3/autotagging'] as const
 }

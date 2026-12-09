@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getSummariesCongressBillTypeRoute,
-  getSummariesCongressRoute,
   getSummariesRoute,
+  getSummariesCongressRoute,
+  getSummariesCongressBillTypeRoute,
 } from '../routes'
 
 export const getSummariesRouteHandler: RouteHandler<typeof getSummariesRoute> = async (c) => {

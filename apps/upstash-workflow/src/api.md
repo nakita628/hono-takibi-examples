@@ -291,7 +291,7 @@ Cancel all matching workflow runs.
 |toDate|query|number(date-time)|false|Optional end date to filter workflow runs to cancel. Unix timestamp in milliseconds.|
 |callerIp|query|[string]|false|Optional caller IP address to filter workflow runs to cancel. Supports multiple values.|
 |flowControlKey|query|[string]|false|Optional flow control key to filter workflow runs to cancel. Supports multiple values.|
-|label|query|[string]|false|Optional label to filter workflow runs to cancel. Supports multiple values. You can pass multiple values to match workflow runs with any of the given labels (OR logic).<br><br>Examples:<br>- `label=my_label`<br>- `label=label_1&label=label_2`<br>- `label=label_1,label_2`<br>|
+|label|query|[string]|false|Optional label to filter workflow runs to cancel. Supports multiple values.<br>|
 |host|query|[string]|false|Optional host of the workflow URL to filter workflow runs to cancel. Supports multiple values.|
 |path|query|[string]|false|Optional path of the workflow URL to filter workflow runs to cancel. Supports multiple values.|
 |async|query|boolean|false|Only applies to filter-based cancels. If `true`, the request returns as soon as the bulk action is created, without waiting for it to finish. The response includes the `actionId` of the bulk action.<br>|
@@ -430,7 +430,7 @@ curl https://qstash-eu-central-1.upstash.io/v2/workflows/bulkActions \
 
 `GET /v2/workflows/bulkActions`
 
-List the bulk actions created by filter-based workflow run cancels
+List all created bulk actions
 
 <h3 id="list-bulk-actions-parameters">Parameters</h3>
 
@@ -524,7 +524,7 @@ Retrieve the details and progress of a bulk action
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|actionId|path|string|true|The ID of the bulk action, as returned by a filter-based bulk cancel with `async=true`.|
+|actionId|path|string|true|The ID returned by a filter-based bulk cancel or asynchronous DLQ action.|
 
 > Example responses
 
@@ -601,7 +601,7 @@ List and filter workflow runs with their state, completed and in-progress steps,
 |toDate|query|integer(int64)|false|Filter events up to this date in milliseconds (Unix timestamp). Inclusive.|
 |count|query|integer|false|Maximum number of results to return per page.<br>- Event mode: Max 1000 (default 1000)<br>- Run mode (groupBy=workflowRunId): Max 10 (default 10)<br>|
 |trimBody|query|integer|false|Trim request/response bodies to this many bytes. Use -1 to exclude bodies entirely.<br>Useful for reducing response size when bodies are large.<br>|
-|label|query|[string]|false|Filter workflow run by label. Supports multi-value filtering. You can pass multiple values to match workflow runs with any of the given labels (OR logic).<br><br>Examples:<br>- `label=my_label`<br>- `label=label_1&label=label_2`<br>|
+|label|query|[string]|false|Filter workflow run by label. Supports multi-value filtering.<br>|
 |flowControlKey|query|string|false|Filter workflow run by the flow control key assigned by the user on trigger.<br>|
 |callerIp|query|string|false|Filter workflow run by the callerIp that started to workflow run.<br>|
 
@@ -796,7 +796,7 @@ resume, restart, or delete them.
 |workflowUrl|query|[string]|false|Filter by workflow URL. Supports multiple values.|
 |workflowRunId|query|string|false|Filter by workflow run ID.|
 |workflowCreatedAt|query|integer(int64)|false|Filter by workflow creation timestamp in milliseconds (Unix timestamp).|
-|label|query|[string]|false|Filter by label assigned to the workflow run. Supports multiple values. You can pass multiple values to match workflow runs with any of the given labels (OR logic).<br><br>Examples:<br>- `label=my_label`<br>- `label=label_1&label=label_2`<br>- `label=label_1,label_2`<br>|
+|label|query|[string]|false|Filter by label assigned to the workflow run. Supports multiple values.<br>|
 |failureFunctionState|query|[string]|false|Filter by failure function state. Supports multiple values.<br><br> \| State \| Description \|<br>\|--------\|--------------\|<br>\| CALLBACK_INPROGRESS \| The failure function is in progress. \|<br>\| CALLBACK_SUCCESS \| The failure function run successfully. \|<br>\| CALLBACK_FAIL \| The failure function failed to run. \|<br>\| CALLBACK_CANCELED \| The failure function was manually canceled \|<br>|
 |callerIp|query|[string]|false|Filter by IP address of the publisher. Supports multiple values.|
 |flowControlKey|query|[string]|false|Filter by Flow Control Key. Supports multiple values.|
@@ -899,7 +899,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, bearerAuthQuery
 </aside>
 
-## Bulk Delete Failed Workflow Runs
+## Delete Sync Bulk
 
 > Code samples
 
@@ -916,15 +916,11 @@ Delete multiple failed workflow runs from the DLQ.
 
 When a workflow run fails, it is moved to the DLQ. You can manually remove a failed workflow run from the DLQ using this endpoint. This is useful for cleaning up failed runs that you no longer wish to retry or analyze.
 
-You can either specify specific DLQ IDs to delete, or use filters to delete matching workflows.
-When using filters without DLQ IDs, the operation supports pagination via cursor.
 
-
-<h3 id="bulk-delete-failed-workflow-runs-parameters">Parameters</h3>
+<h3 id="delete-sync-bulk-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|dlqIds|query|[string]|false|List of specific DLQ IDs to delete. If provided, other filters are ignored.|
 |cursor|query|string|false|Pagination cursor for deleting in batches.|
 |count|query|integer|false|Maximum number of workflows to delete per request.|
 |fromDate|query|integer(int64)|false|Filter by starting date in milliseconds (Unix timestamp). This is inclusive.|
@@ -932,7 +928,7 @@ When using filters without DLQ IDs, the operation supports pagination via cursor
 |workflowUrl|query|[string]|false|Filter by workflow URL. Supports multiple values.|
 |workflowRunId|query|string|false|Filter by workflow run ID.|
 |workflowCreatedAt|query|integer(int64)|false|Filter by workflow creation timestamp in milliseconds (Unix timestamp).|
-|label|query|[string]|false|Filter by label assigned to the workflow run. Supports multiple values. You can pass multiple values to match workflow runs with any of the given labels (OR logic).<br><br>Examples:<br>- `label=my_label`<br>- `label=label_1&label=label_2`<br>- `label=label_1,label_2`<br>|
+|label|query|[string]|false|Filter by label assigned to the workflow run. Supports multiple values.<br>|
 |failureFunctionState|query|[string]|false|Filter by failure function state. Supports multiple values.<br><br>\| State \| Description \|<br>\|--------\|--------------\|<br>\| CALLBACK_INPROGRESS \| The failure function is in progress. \|<br>\| CALLBACK_SUCCESS \| The failure function run successfully. \|<br>\| CALLBACK_FAIL \| The failure function failed to run. \|<br>\| CALLBACK_CANCELED \| The failure function was manually canceled \|<br>|
 |callerIp|query|[string]|false|Filter by IP address of the publisher. Supports multiple values.|
 |flowControlKey|query|[string]|false|Filter by Flow Control Key. Supports multiple values.|
@@ -972,7 +968,7 @@ When using filters without DLQ IDs, the operation supports pagination via cursor
 }
 ```
 
-<h3 id="bulk-delete-failed-workflow-runs-responses">Responses</h3>
+<h3 id="delete-sync-bulk-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -981,14 +977,287 @@ When using filters without DLQ IDs, the operation supports pagination via cursor
 |401|Unauthorized|Unauthorized|[Error](#schemaerror)|
 |500|Internal Server Error|Internal Server Error|[Error](#schemaerror)|
 
-<h3 id="bulk-delete-failed-workflow-runs-responseschema">Response Schema</h3>
+<h3 id="delete-sync-bulk-responseschema">Response Schema</h3>
 
 Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |deleted|integer(int64)|false|none|The number of workflow runs that were deleted.|
-|cursor|string|false|none|Pagination cursor for the next batch. Only present when using filters without DLQ IDs.|
+|cursor|string|false|none|Pagination cursor for the next batch, when more results remain.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Delete Async Bulk
+
+> Code samples
+
+```bash
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/bulk \
+  -X DELETE \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`DELETE /v2/workflows/dlq/bulk`
+
+Create a bulk action that deletes every failed workflow run matching the query filters.
+
+<h3 id="delete-async-bulk-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|fromDate|query|integer(int64)|false|Inclusive start of the DLQ date range, in Unix milliseconds.|
+|toDate|query|integer(int64)|false|Inclusive end of the DLQ date range, in Unix milliseconds.|
+|workflowUrl|query|[string]|false|Filter by workflow URL. Supports multiple values.|
+|workflowRunId|query|string|false|Filter by workflow run ID.|
+|workflowCreatedAt|query|integer(int64)|false|Filter by workflow creation time, in Unix milliseconds.|
+|label|query|[string]|false|Filter by workflow label. Supports multiple values.|
+|failureFunctionState|query|[string]|false|Filter by failure function state. Supports multiple values.|
+|callerIp|query|[string]|false|Filter by publisher IP address. Supports multiple values.|
+|flowControlKey|query|[string]|false|Filter by flow control key. Supports multiple values.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "actionId": "action_...",
+  "total": 42
+}
+```
+
+> 412 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="delete-async-bulk-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The background action was created or an identical in-progress action was returned.|[DLQBulkActionCreated](#schemadlqbulkactioncreated)|
+|412|Precondition Failed|Too many bulk actions are already in progress.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Resume Async Bulk
+
+> Code samples
+
+```bash
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/resume/bulk \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /v2/workflows/dlq/resume/bulk`
+
+Create a bulk action that resumes every failed workflow run matching the query filters. Omit all filters to resume the entire Workflow DLQ.
+
+<h3 id="resume-async-bulk-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|fromDate|query|integer(int64)|false|Inclusive start of the DLQ date range, in Unix milliseconds.|
+|toDate|query|integer(int64)|false|Inclusive end of the DLQ date range, in Unix milliseconds.|
+|workflowUrl|query|[string]|false|Filter by workflow URL. Supports multiple values.|
+|workflowRunId|query|string|false|Filter by workflow run ID.|
+|workflowCreatedAt|query|integer(int64)|false|Filter by workflow creation time, in Unix milliseconds.|
+|label|query|[string]|false|Filter by workflow label. Supports multiple values.|
+|failureFunctionState|query|[string]|false|Filter by failure function state. Supports multiple values.|
+|callerIp|query|[string]|false|Filter by publisher IP address. Supports multiple values.|
+|flowControlKey|query|[string]|false|Filter by flow control key. Supports multiple values.|
+|Upstash-Retries|header|integer|false|Override the number of retries for the workflow steps.|
+|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the workflow steps.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflow.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Label|header|string|false|Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflow.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "actionId": "action_...",
+  "total": 42
+}
+```
+
+> 412 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="resume-async-bulk-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The background action was created or an identical in-progress action was returned.|[DLQBulkActionCreated](#schemadlqbulkactioncreated)|
+|412|Precondition Failed|Too many bulk actions are already in progress.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Restart Async Bulk
+
+> Code samples
+
+```bash
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/restart/bulk \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /v2/workflows/dlq/restart/bulk`
+
+Create a bulk action that restarts every failed workflow run matching the query filters.
+
+<h3 id="restart-async-bulk-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|fromDate|query|integer(int64)|false|Inclusive start of the DLQ date range, in Unix milliseconds.|
+|toDate|query|integer(int64)|false|Inclusive end of the DLQ date range, in Unix milliseconds.|
+|workflowUrl|query|[string]|false|Filter by workflow URL. Supports multiple values.|
+|workflowRunId|query|string|false|Filter by workflow run ID.|
+|workflowCreatedAt|query|integer(int64)|false|Filter by workflow creation time, in Unix milliseconds.|
+|label|query|[string]|false|Filter by workflow label. Supports multiple values.|
+|failureFunctionState|query|[string]|false|Filter by failure function state. Supports multiple values.|
+|callerIp|query|[string]|false|Filter by publisher IP address. Supports multiple values.|
+|flowControlKey|query|[string]|false|Filter by flow control key. Supports multiple values.|
+|Upstash-Retries|header|integer|false|Override the number of retries for the workflow steps.|
+|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the workflow steps.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflow.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Label|header|string|false|Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflow.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "actionId": "action_...",
+  "total": 42
+}
+```
+
+> 412 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="restart-async-bulk-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The background action was created or an identical in-progress action was returned.|[DLQBulkActionCreated](#schemadlqbulkactioncreated)|
+|412|Precondition Failed|Too many bulk actions are already in progress.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Delete Multiple IDs
+
+> Code samples
+
+```bash
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/multi \
+  -X DELETE \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "dlqIds": [
+      "dlq_id_1",
+      "dlq_id_2"
+    ]
+  }'
+```
+
+`DELETE /v2/workflows/dlq/multi`
+
+Delete only the supplied DLQ entries. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters.
+
+> Body parameter
+
+```json
+{
+  "dlqIds": [
+    "dlq_id_1",
+    "dlq_id_2"
+  ]
+}
+```
+
+<h3 id="delete-multiple-ids-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|dlqIds|query|[string]|false|DLQ IDs to process when no JSON body is sent. Repeat this parameter or separate IDs with commas.|
+|body|body|[DLQMultipleIdsRequest](#schemadlqmultipleidsrequest)|false|none|
+|» dlqIds|body|[string]|true|DLQ IDs to process.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "deleted": 0
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="delete-multiple-ids-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The specified DLQ entries were deleted.|Inline|
+|400|Bad Request|The ID list is empty or contains an invalid DLQ ID.|[Error](#schemaerror)|
+
+<h3 id="delete-multiple-ids-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|deleted|integer(int64)|true|none|Number of DLQ entries deleted.|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
@@ -1109,7 +1378,7 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, bearerAuthQuery
 </aside>
 
-## Delete Failed Workflow Run
+## Delete Single ID
 
 > Code samples
 
@@ -1128,7 +1397,7 @@ Use this endpoint to remove a workflow from the DLQ after you have addressed the
 or determined that the workflow should not be retried.
 
 
-<h3 id="delete-failed-workflow-run-parameters">Parameters</h3>
+<h3 id="delete-single-id-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -1160,7 +1429,7 @@ or determined that the workflow should not be retried.
 }
 ```
 
-<h3 id="delete-failed-workflow-run-responses">Responses</h3>
+<h3 id="delete-single-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -1175,7 +1444,100 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth, bearerAuthQuery
 </aside>
 
-## Resume Workflow from DLQ
+## Resume Multiple IDs
+
+> Code samples
+
+```bash
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/resume/multi \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "dlqIds": [
+      "dlq_id_1",
+      "dlq_id_2"
+    ]
+  }'
+```
+
+`POST /v2/workflows/dlq/resume/multi`
+
+Resume the supplied failed Workflow runs from their failed steps. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters. Non-Workflow DLQ entries are skipped.
+
+> Body parameter
+
+```json
+{
+  "dlqIds": [
+    "dlq_id_1",
+    "dlq_id_2"
+  ]
+}
+```
+
+<h3 id="resume-multiple-ids-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|dlqIds|query|[string]|false|DLQ IDs to process when no JSON body is sent. Repeat this parameter or separate IDs with commas.|
+|Upstash-Retries|header|integer|false|Override the number of retries for the workflow steps.|
+|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the workflow steps.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflow.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Label|header|string|false|Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflow.|
+|body|body|[DLQMultipleIdsRequest](#schemadlqmultipleidsrequest)|false|none|
+|» dlqIds|body|[string]|true|DLQ IDs to process.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "workflowRuns": [
+    {
+      "workflowRunId": "string",
+      "workflowCreatedAt": 0,
+      "deduplicated": true
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="resume-multiple-ids-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The specified failed Workflow runs were resumed.|[DLQMultipleWorkflowResponse](#schemadlqmultipleworkflowresponse)|
+|400|Bad Request|The ID list is empty or contains an invalid DLQ ID.|[Error](#schemaerror)|
+|404|Not Found|A DLQ entry was not found.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Resume Single ID
 
 > Code samples
 
@@ -1190,243 +1552,17 @@ curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/resume/string \
 
 Resume a failed workflow run from the DLQ at the step where it failed, without re-running completed steps.
 
-<h3 id="resume-workflow-from-dlq-parameters">Parameters</h3>
+<h3 id="resume-single-id-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |dlqId|path|string|true|The DLQ ID of the workflow run to resume.|
-|Upstash-Retries|header|integer|false|Override the number of retries for the remaining workflow steps.|
-|Upstash-Delay|header|string|false|Override the delay before executing the next workflow step. Format is `<value><unit>` (e.g., "10s", "5m").|
-|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the remaining workflow steps.|
-|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the remaining workflow steps.|
-|Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
-|Upstash-Label|header|string|false|Override the label(s) for the remaining workflow steps.<br><br>You can assign multiple labels by providing a comma-separated list.<br><br>Example: `label_1,label_2`<br>|
-|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the remaining workflow steps.|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "workflowRunId": "string",
-  "workflowCreatedAt": 0
-}
-```
-
-> 400 Response
-
-```json
-{
-  "error": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "error": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "error": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "error": "string"
-}
-```
-
-<h3 id="resume-workflow-from-dlq-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Workflow resumed successfully|Inline|
-|400|Bad Request|Bad Request - Invalid DLQ ID, not a workflow message, or workflow doesn't support resume|[Error](#schemaerror)|
-|401|Unauthorized|Unauthorized|[Error](#schemaerror)|
-|404|Not Found|DLQ message not found|[Error](#schemaerror)|
-|500|Internal Server Error|Internal Server Error|[Error](#schemaerror)|
-
-<h3 id="resume-workflow-from-dlq-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|workflowRunId|string|false|none|The ID of the resumed workflow run (a new ID is generated for the resumed run).|
-|workflowCreatedAt|integer(int64)|false|none|The timestamp when the resumed workflow run was created (Unix timestamp in milliseconds).|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-bearerAuth, bearerAuthQuery
-</aside>
-
-## Bulk Resume Workflows from DLQ
-
-> Code samples
-
-```bash
-curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/resume \
-  -X POST \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
-```
-
-`POST /v2/workflows/dlq/resume`
-
-When a workflow run fails, it's automatically moved to the DLQ (Dead Letter Queue) where it can be analyzed and resumed. 
-  The resume feature allows you to continue a failed workflow run from exactly where it failed, without re-executing successfully completed steps.
-
-  This is particularly useful for long-running workflows where you don't want to lose progress from successful steps when a single step fails.
-
-  When a workflow is resumed, it continues execution from the last failed step. A new workflow run ID is generated,
-  but the workflow maintains the state and results from previously completed steps.
-
-  <Note>
-    You can make changes to the workflow code as long as these changes come after the failed steps. 
-    However, making changes before the failed step will break the code and is not allowed.
-
-    For more details, check out [Handle workflow route code changes](/workflow/howto/changes) page.
-  </Note>
-
-
-<h3 id="bulk-resume-workflows-from-dlq-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|dlqIds|query|[string]|false|List of specific DLQ IDs to resume. If provided, other filters are ignored.|
-|cursor|query|string|false|Pagination cursor for resuming workflows in batches.|
-|count|query|integer|false|Maximum number of workflows to resume. If not provided, all matching workflows will be resumed.|
-|fromDate|query|integer(int64)|false|Filter workflows by starting date, in milliseconds (Unix timestamp). This is inclusive.|
-|toDate|query|integer(int64)|false|Filter workflows by ending date, in milliseconds (Unix timestamp). This is inclusive.|
-|workflowUrl|query|[string]|false|Filter workflows by workflow URL. Supports multiple values.|
-|workflowRunId|query|string|false|Filter workflows by workflow run ID.|
-|workflowCreatedAt|query|integer(int64)|false|Filter workflows by creation timestamp in milliseconds (Unix timestamp).|
-|label|query|[string]|false|Filter workflows by label. Supports multiple values. You can pass multiple values to match workflows with any of the given labels (OR logic).<br><br>Examples:<br>- `label=my_label`<br>- `label=label_1&label=label_2`<br>- `label=label_1,label_2`<br>|
-|failureFunctionState|query|[string]|false|Filter workflows by failure function state. Supports multiple values.<br><br>\| State \| Description \|<br>\|--------\|--------------\|<br>\| CALLBACK_INPROGRESS \| The failure function is in progress. \|<br>\| CALLBACK_SUCCESS \| The failure function run successfully. \|<br>\| CALLBACK_FAIL \| The failure function failed to run. \|<br>\| CALLBACK_CANCELED \| The failure function was manually canceled \|<br>|
-|callerIp|query|[string]|false|Filter workflows by IP address of the publisher. Supports multiple values.|
-|flowControlKey|query|[string]|false|Filter workflows by Flow Control Key. Supports multiple values.|
-|Upstash-Retries|header|integer|false|Override the number of retries for the remaining workflow steps.|
-|Upstash-Delay|header|string|false|Override the delay before executing the next workflow step. Format is `<value><unit>` (e.g., "10s", "5m").|
-|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the remaining workflow steps.|
-|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the remaining workflow steps.|
-|Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
-|Upstash-Label|header|string|false|Override the label(s) for the remaining workflow steps.<br><br>You can assign multiple labels by providing a comma-separated list.<br><br>Example: `label_1,label_2`<br>|
-|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the remaining workflow steps.|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "workflowRuns": [
-    {
-      "workflowRunId": "string",
-      "workflowCreatedAt": 0
-    }
-  ],
-  "cursor": "string"
-}
-```
-
-> 400 Response
-
-```json
-{
-  "error": "string"
-}
-```
-
-> 401 Response
-
-```json
-{
-  "error": "string"
-}
-```
-
-> 404 Response
-
-```json
-{
-  "error": "string"
-}
-```
-
-> 500 Response
-
-```json
-{
-  "error": "string"
-}
-```
-
-<h3 id="bulk-resume-workflows-from-dlq-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|OK|Workflows resumed successfully|Inline|
-|400|Bad Request|Bad Request|[Error](#schemaerror)|
-|401|Unauthorized|Unauthorized|[Error](#schemaerror)|
-|404|Not Found|Some DLQ messages were not found|[Error](#schemaerror)|
-|500|Internal Server Error|Internal Server Error|[Error](#schemaerror)|
-
-<h3 id="bulk-resume-workflows-from-dlq-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|workflowRuns|[object]|false|none|Array of resumed workflow runs.|
-|» workflowRunId|string|false|none|The ID of the resumed workflow run (a new ID is generated for each resumed run).|
-|» workflowCreatedAt|integer(int64)|false|none|The timestamp when the resumed workflow run was created (Unix timestamp in milliseconds).|
-|cursor|string|false|none|Pagination cursor to use in subsequent requests. If empty, all matching workflows have been processed.|
-
-<aside class="warning">
-To perform this operation, you must be authenticated by means of one of the following methods:
-bearerAuth, bearerAuthQuery
-</aside>
-
-## Restart Workflow from DLQ
-
-> Code samples
-
-```bash
-curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/restart/string \
-  -X POST \
-  -H 'Accept: application/json' \
-  -H "Authorization: Bearer ${ACCESS_TOKEN}"
-```
-
-`POST /v2/workflows/dlq/restart/{dlqId}`
-
-Restart a failed workflow run from the DLQ. The workflow will start from the beginning.
-
-Unlike resume, which continues from where the workflow failed, restart executes the entire workflow
-from the first step. A new workflow run ID is generated and all steps will be executed again.
-
-
-<h3 id="restart-workflow-from-dlq-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|dlqId|path|string|true|The DLQ ID of the workflow run to restart.|
 |Upstash-Retries|header|integer|false|Override the number of retries for the workflow steps.|
-|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (e.g., "10s", "5m").|
+|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).|
 |Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the workflow steps.|
 |Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflow.|
 |Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
-|Upstash-Label|header|string|false|Override the label(s) for the workflow.<br><br>You can assign multiple labels by providing a comma-separated list.<br><br>Example: `label_1,label_2`<br>|
+|Upstash-Label|header|string|false|Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.|
 |Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflow.|
 
 > Example responses
@@ -1472,59 +1608,66 @@ from the first step. A new workflow run ID is generated and all steps will be ex
 }
 ```
 
-<h3 id="restart-workflow-from-dlq-responses">Responses</h3>
+<h3 id="resume-single-id-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Workflow restarted successfully|Inline|
-|400|Bad Request|Bad Request - Invalid DLQ ID, not a workflow message, or workflow doesn't support restart|[Error](#schemaerror)|
+|200|OK|Workflow resumed successfully|Inline|
+|400|Bad Request|Bad Request - Invalid DLQ ID, not a workflow message, or workflow doesn't support resume|[Error](#schemaerror)|
 |401|Unauthorized|Unauthorized|[Error](#schemaerror)|
 |404|Not Found|DLQ message not found|[Error](#schemaerror)|
 |500|Internal Server Error|Internal Server Error|[Error](#schemaerror)|
 
-<h3 id="restart-workflow-from-dlq-responseschema">Response Schema</h3>
+<h3 id="resume-single-id-responseschema">Response Schema</h3>
 
 Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|workflowRunId|string|false|none|The ID of the restarted workflow run (a new ID is generated for the restarted run).|
-|workflowCreatedAt|integer(int64)|false|none|The timestamp when the restarted workflow run was created (Unix timestamp in milliseconds).|
+|workflowRunId|string|false|none|The ID of the resumed workflow run (a new ID is generated for the resumed run).|
+|workflowCreatedAt|integer(int64)|false|none|The timestamp when the resumed workflow run was created (Unix timestamp in milliseconds).|
 
 <aside class="warning">
 To perform this operation, you must be authenticated by means of one of the following methods:
 bearerAuth, bearerAuthQuery
 </aside>
 
-## Bulk Restart Workflows from DLQ
+## Resume Sync Bulk
 
 > Code samples
 
 ```bash
-curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/restart \
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/resume \
   -X POST \
   -H 'Accept: application/json' \
   -H "Authorization: Bearer ${ACCESS_TOKEN}"
 ```
 
-`POST /v2/workflows/dlq/restart`
+`POST /v2/workflows/dlq/resume`
 
-Restart multiple failed workflow runs from the DLQ. Each workflow will start from the beginning.
+When a workflow run fails, it's automatically moved to the DLQ (Dead Letter Queue) where it can be analyzed and resumed. 
+  The resume feature allows you to continue a failed workflow run from exactly where it failed, without re-executing successfully completed steps.
 
-Unlike resume, which continues from where workflows failed, restart executes the entire workflows
-from the first step. New workflow run IDs are generated and all steps will be executed again.
+  This is particularly useful for long-running workflows where you don't want to lose progress from successful steps when a single step fails.
 
-A maximum of 50 workflow runs can be restarted per request. If more runs are available, a cursor is returned, which can be used in subsequent requests to continue the operation. When no cursor is returned, all entries have been processed.
-Each restarted workflow run is assigned a new random Run ID.
+  When a workflow is resumed, it continues execution from the last failed step. A new workflow run ID is generated,
+  but the workflow maintains the state and results from previously completed steps.
+
+  This request processes one page and returns a cursor for the next page. For all matching runs in a bulk action, use [Async Bulk](/workflow/api-reference/dlq/resume/resume-bulk-action).
+  <Note>
+    You can make changes to the workflow code as long as these changes come after the failed steps. 
+    However, making changes before the failed step will break the code and is not allowed.
+
+    For more details, check out [Handle workflow route code changes](/workflow/howto/changes) page.
+  </Note>
 
 
-<h3 id="bulk-restart-workflows-from-dlq-parameters">Parameters</h3>
+<h3 id="resume-sync-bulk-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|dlqIds|query|[string]|false|List of specific DLQ IDs to restart. If provided, other filters are ignored.|
-|cursor|query|string|false|Pagination cursor for restarting workflows in batches.|
-|count|query|integer|false|Maximum number of workflows to restart. If not provided, all matching workflows will be restarted.|
+|cursor|query|string|false|Pagination cursor for resuming workflows in batches.|
+|count|query|integer|false|Maximum number of workflows to resume in this page. Defaults to 100.|
 |fromDate|query|integer(int64)|false|Filter workflows by starting date, in milliseconds (Unix timestamp). This is inclusive.|
 |toDate|query|integer(int64)|false|Filter workflows by ending date, in milliseconds (Unix timestamp). This is inclusive.|
 |workflowUrl|query|[string]|false|Filter workflows by workflow URL. Supports multiple values.|
@@ -1535,12 +1678,12 @@ Each restarted workflow run is assigned a new random Run ID.
 |callerIp|query|[string]|false|Filter workflows by IP address of the publisher. Supports multiple values.|
 |flowControlKey|query|[string]|false|Filter workflows by Flow Control Key. Supports multiple values.|
 |Upstash-Retries|header|integer|false|Override the number of retries for the workflow steps.|
-|Upstash-Delay|header|string|false|Override the delay before executing the workflows. Format is `<value><unit>` (e.g., "10s", "5m").|
+|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).|
 |Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the workflow steps.|
-|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflows.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflow.|
 |Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
-|Upstash-Label|header|string|false|Override the label(s) for the workflows.<br><br>You can assign multiple labels by providing a comma-separated list.<br><br>Example: `label_1,label_2`<br>|
-|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflows.|
+|Upstash-Label|header|string|false|Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflow.|
 
 > Example responses
 
@@ -1590,7 +1733,320 @@ Each restarted workflow run is assigned a new random Run ID.
 }
 ```
 
-<h3 id="bulk-restart-workflows-from-dlq-responses">Responses</h3>
+<h3 id="resume-sync-bulk-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Workflows resumed successfully|Inline|
+|400|Bad Request|Bad Request|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized|[Error](#schemaerror)|
+|404|Not Found|Some DLQ messages were not found|[Error](#schemaerror)|
+|500|Internal Server Error|Internal Server Error|[Error](#schemaerror)|
+
+<h3 id="resume-sync-bulk-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workflowRuns|[object]|false|none|Array of resumed workflow runs.|
+|» workflowRunId|string|false|none|The ID of the resumed workflow run (a new ID is generated for each resumed run).|
+|» workflowCreatedAt|integer(int64)|false|none|The timestamp when the resumed workflow run was created (Unix timestamp in milliseconds).|
+|cursor|string|false|none|Pagination cursor to use in subsequent requests. If empty, all matching workflows have been processed.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Restart Multiple IDs
+
+> Code samples
+
+```bash
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/restart/multi \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "dlqIds": [
+      "dlq_id_1",
+      "dlq_id_2"
+    ]
+  }'
+```
+
+`POST /v2/workflows/dlq/restart/multi`
+
+Restart the supplied failed Workflow runs from their first steps. Provide at least one `dlqId` in the JSON body or, if the body is empty, in the query string. A JSON body takes precedence over query parameters. Non-Workflow DLQ entries are skipped.
+
+> Body parameter
+
+```json
+{
+  "dlqIds": [
+    "dlq_id_1",
+    "dlq_id_2"
+  ]
+}
+```
+
+<h3 id="restart-multiple-ids-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|dlqIds|query|[string]|false|DLQ IDs to process when no JSON body is sent. Repeat this parameter or separate IDs with commas.|
+|Upstash-Retries|header|integer|false|Override the number of retries for the workflow steps.|
+|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the workflow steps.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflow.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Label|header|string|false|Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflow.|
+|body|body|[DLQMultipleIdsRequest](#schemadlqmultipleidsrequest)|false|none|
+|» dlqIds|body|[string]|true|DLQ IDs to process.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "workflowRuns": [
+    {
+      "workflowRunId": "string",
+      "workflowCreatedAt": 0,
+      "deduplicated": true
+    }
+  ]
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="restart-multiple-ids-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|The specified failed Workflow runs were restarted.|[DLQMultipleWorkflowResponse](#schemadlqmultipleworkflowresponse)|
+|400|Bad Request|The ID list is empty or contains an invalid DLQ ID.|[Error](#schemaerror)|
+|404|Not Found|A DLQ entry was not found.|[Error](#schemaerror)|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Restart Single ID
+
+> Code samples
+
+```bash
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/restart/string \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /v2/workflows/dlq/restart/{dlqId}`
+
+Restart a failed workflow run from the DLQ. The workflow will start from the beginning.
+
+Unlike resume, which continues from where the workflow failed, restart executes the entire workflow
+from the first step. A new workflow run ID is generated and all steps will be executed again.
+
+
+<h3 id="restart-single-id-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|dlqId|path|string|true|The DLQ ID of the workflow run to restart.|
+|Upstash-Retries|header|integer|false|Override the number of retries for the workflow steps.|
+|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the workflow steps.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflow.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Label|header|string|false|Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflow.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "workflowRunId": "string",
+  "workflowCreatedAt": 0
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="restart-single-id-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|OK|Workflow restarted successfully|Inline|
+|400|Bad Request|Bad Request - Invalid DLQ ID, not a workflow message, or workflow doesn't support restart|[Error](#schemaerror)|
+|401|Unauthorized|Unauthorized|[Error](#schemaerror)|
+|404|Not Found|DLQ message not found|[Error](#schemaerror)|
+|500|Internal Server Error|Internal Server Error|[Error](#schemaerror)|
+
+<h3 id="restart-single-id-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workflowRunId|string|false|none|The ID of the restarted workflow run (a new ID is generated for the restarted run).|
+|workflowCreatedAt|integer(int64)|false|none|The timestamp when the restarted workflow run was created (Unix timestamp in milliseconds).|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth, bearerAuthQuery
+</aside>
+
+## Restart Sync Bulk
+
+> Code samples
+
+```bash
+curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/restart \
+  -X POST \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+```
+
+`POST /v2/workflows/dlq/restart`
+
+Restart multiple failed workflow runs from the DLQ. Each workflow will start from the beginning.
+
+Unlike resume, which continues from where workflows failed, restart executes the entire workflows
+from the first step. New workflow run IDs are generated and all steps will be executed again.
+
+A maximum of 50 workflow runs can be restarted per request. If more runs are available, a cursor is returned, which can be used in subsequent requests to continue the operation. When no cursor is returned, all entries have been processed.
+Each restarted workflow run is assigned a new random Run ID.
+For all matching runs in a bulk action, use [Async Bulk](/workflow/api-reference/dlq/restart/restart-bulk-action).
+To restart specific entries, use [Multiple IDs](/workflow/api-reference/dlq/restart/restart-list-of-ids).
+
+
+<h3 id="restart-sync-bulk-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|cursor|query|string|false|Pagination cursor for restarting workflows in batches.|
+|count|query|integer|false|Maximum number of workflows to restart in this page (up to 50).|
+|fromDate|query|integer(int64)|false|Filter workflows by starting date, in milliseconds (Unix timestamp). This is inclusive.|
+|toDate|query|integer(int64)|false|Filter workflows by ending date, in milliseconds (Unix timestamp). This is inclusive.|
+|workflowUrl|query|[string]|false|Filter workflows by workflow URL. Supports multiple values.|
+|workflowRunId|query|string|false|Filter workflows by workflow run ID.|
+|workflowCreatedAt|query|integer(int64)|false|Filter workflows by creation timestamp in milliseconds (Unix timestamp).|
+|label|query|[string]|false|Filter workflows by label. Supports multiple values. You can pass multiple values to match workflows with any of the given labels (OR logic).<br><br>Examples:<br>- `label=my_label`<br>- `label=label_1&label=label_2`<br>- `label=label_1,label_2`<br>|
+|failureFunctionState|query|[string]|false|Filter workflows by failure function state. Supports multiple values.<br><br>\| State \| Description \|<br>\|--------\|--------------\|<br>\| CALLBACK_INPROGRESS \| The failure function is in progress. \|<br>\| CALLBACK_SUCCESS \| The failure function run successfully. \|<br>\| CALLBACK_FAIL \| The failure function failed to run. \|<br>\| CALLBACK_CANCELED \| The failure function was manually canceled \|<br>|
+|callerIp|query|[string]|false|Filter workflows by IP address of the publisher. Supports multiple values.|
+|flowControlKey|query|[string]|false|Filter workflows by Flow Control Key. Supports multiple values.|
+|Upstash-Retries|header|integer|false|Override the number of retries for the workflow steps.|
+|Upstash-Delay|header|string|false|Override the delay before executing the workflow. Format is `<value><unit>` (for example, `10s` or `5m`).|
+|Upstash-Retry-Delay|header|string|false|Override the retry delay expression for the workflow steps.|
+|Upstash-Flow-Control-Key|header|string|false|Override the flow control key for the workflow.|
+|Upstash-Flow-Control-Value|header|string|false|Override the flow control configuration in the format `parallelism=<value>, rate=<value>, period=<value>`.|
+|Upstash-Label|header|string|false|Override the workflow labels. Use a comma-separated list for multiple labels, such as `label_1,label_2`.|
+|Upstash-Failure-Callback|header|string|false|Override the failure callback URL for the workflow.|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "workflowRuns": [
+    {
+      "workflowRunId": "string",
+      "workflowCreatedAt": 0
+    }
+  ],
+  "cursor": "string"
+}
+```
+
+> 400 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 401 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 404 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+> 500 Response
+
+```json
+{
+  "error": "string"
+}
+```
+
+<h3 id="restart-sync-bulk-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -1600,7 +2056,7 @@ Each restarted workflow run is assigned a new random Run ID.
 |404|Not Found|Some DLQ messages were not found|[Error](#schemaerror)|
 |500|Internal Server Error|Internal Server Error|[Error](#schemaerror)|
 
-<h3 id="bulk-restart-workflows-from-dlq-responseschema">Response Schema</h3>
+<h3 id="restart-sync-bulk-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -1628,13 +2084,6 @@ curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/callback/string \
 ```
 
 `POST /v2/workflows/dlq/callback/{dlqId}`
-
-If the failure callback for a workflow run has failed, you can use this endpoint to manually trigger the failure callback again. 
-This is useful for ensuring that your system is notified of workflow failures even if the original callback attempt did not succeed.
-
-The state of the failure callback for each workflow run is included in the DLQ message response as failureCallbackInfo.state. 
-You can filter for all workflow runs with a failed failure callback by using the failureCallbackState filter when listing workflow runs in the DLQ with the `/v2/workflows/dlq` endpoint.
-
 
 <h3 id="retry-failure-callback-parameters">Parameters</h3>
 
@@ -1721,15 +2170,6 @@ curl https://qstash-eu-central-1.upstash.io/v2/workflows/dlq/callback/string \
 ```
 
 `DELETE /v2/workflows/dlq/callback/{dlqId}`
-
-Cancel an in-progress failure callback for a failed workflow.
-
-When you retry a failed failure callback using the POST endpoint, it enters an in-progress state.
-This endpoint allows you to cancel that in-progress callback before it completes.
-
-The callback must be in an in-progress state. If there's no in-progress callback,
-the request will fail with a 400 error.
-
 
 <h3 id="cancel-in-progress-failure-callback-parameters">Parameters</h3>
 
@@ -2696,6 +3136,74 @@ bearerAuth, bearerAuthQuery
 |---|---|---|---|---|
 |error|string|true|none|Error message|
 
+<h2 id="tocS_DLQBulkActionCreated">DLQBulkActionCreated</h2>
+<!-- backwards compatibility -->
+<a id="schemadlqbulkactioncreated"></a>
+<a id="schema_DLQBulkActionCreated"></a>
+<a id="tocSdlqbulkactioncreated"></a>
+<a id="tocsdlqbulkactioncreated"></a>
+
+```json
+{
+  "actionId": "action_...",
+  "total": 42
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|actionId|string|true|none|ID used to check the background action's progress.|
+|total|integer(int64)|true|none|Number of failed workflow runs matching the filters when the action was created.|
+
+<h2 id="tocS_DLQMultipleIdsRequest">DLQMultipleIdsRequest</h2>
+<!-- backwards compatibility -->
+<a id="schemadlqmultipleidsrequest"></a>
+<a id="schema_DLQMultipleIdsRequest"></a>
+<a id="tocSdlqmultipleidsrequest"></a>
+<a id="tocsdlqmultipleidsrequest"></a>
+
+```json
+{
+  "dlqIds": [
+    "dlq_id_1",
+    "dlq_id_2"
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|dlqIds|[string]|true|none|DLQ IDs to process.|
+
+<h2 id="tocS_DLQMultipleWorkflowResponse">DLQMultipleWorkflowResponse</h2>
+<!-- backwards compatibility -->
+<a id="schemadlqmultipleworkflowresponse"></a>
+<a id="schema_DLQMultipleWorkflowResponse"></a>
+<a id="tocSdlqmultipleworkflowresponse"></a>
+<a id="tocsdlqmultipleworkflowresponse"></a>
+
+```json
+{
+  "workflowRuns": [
+    {
+      "workflowRunId": "string",
+      "workflowCreatedAt": 0,
+      "deduplicated": true
+    }
+  ]
+}
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|workflowRuns|[object]|true|none|Results for the Workflow DLQ entries in the supplied ID list, in request order.|
+
 <h2 id="tocS_FlowControlKey">FlowControlKey</h2>
 <!-- backwards compatibility -->
 <a id="schemaflowcontrolkey"></a>
@@ -3386,16 +3894,19 @@ bearerAuth, bearerAuthQuery
 |actionId|string|false|none|The ID of the bulk action.|
 |kind|string|false|none|The kind of the bulk action.|
 |state|string|false|none|The state of the bulk action.<br><br>\|Value	\|Description\|<br>\|-------\|------------\|<br>\| IN_PROGRESS	\|The bulk action is running in the background.\|<br>\| FINISHED	\|The bulk action has finished.\|<br>|
-|total|integer(int64)|false|none|The number of in-progress workflow runs that matched the filter when the bulk action was created.|
+|total|integer(int64)|false|none|The number of workflow runs that matched the filter when the bulk action was created.|
 |processed|integer(int64)|false|none|The number of workflow runs processed by the bulk action so far.|
 |createdAt|integer(int64)|false|none|The creation time of the bulk action, in milliseconds (Unix timestamp).|
 |completedAt|integer(int64)|false|none|The completion time of the bulk action, in milliseconds (Unix timestamp). Only present once the bulk action has finished.|
-|filter|object|false|none|The filter the bulk action was created with. Keys are the filter parameter names of the bulk cancel request, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.<br>|
+|filter|object|false|none|The filter the bulk action was created with. Keys are the request's filter parameter names, such as `workflowUrl`, `label` or `fromDate`, and values are the given values.<br>|
 
 #### Enumerated Values
 
 |Property|Value|
 |---|---|
 |kind|cancel|
+|kind|dlq_delete|
+|kind|dlq_resume|
+|kind|dlq_restart|
 |state|IN_PROGRESS|
 |state|FINISHED|

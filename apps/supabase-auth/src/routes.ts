@@ -1921,7 +1921,7 @@ export const deleteFactorsFactorIdRoute = createRoute({
   responses: {
     200: {
       description:
-        "This MFA factor is removed (unenrolled) and cannot be used for increasing the AAL level of user's sessions. Client libraries should use the `POST /token?grant_type=refresh_token` endpoint to get a new access and refresh token with a decreased AAL.\n",
+        "This MFA factor is removed (unenrolled) and cannot be used for increasing the AAL level of user's sessions. Recovery codes can never be the user's only second factor, so when this was the user's last verified second factor their recovery codes are removed with it and sessions that reached AAL2 with a recovery code are downgraded to AAL1. Client libraries should use the `POST /token?grant_type=refresh_token` endpoint to get a new access and refresh token with a decreased AAL.\n",
       content: {
         'application/json': {
           schema: z
@@ -1938,17 +1938,13 @@ export const deleteFactorsFactorIdRoute = createRoute({
     400: BadRequestResponseResponse,
     422: {
       description:
-        "Unprocessable entity. Returned when the factor is a recovery-code factor (use `DELETE /factors/recovery-codes` instead), when unenrolling the user's last verified second factor would leave recovery codes as the only second factor, or when the session does not have the required AAL.\n",
+        'Unprocessable entity. Returned when the factor is a recovery-code factor (use `DELETE /factors/recovery-codes` instead), or when the session does not have the required AAL.\n',
       content: {
         'application/json': {
           schema: ErrorSchemaSchema,
           examples: {
             example: { summary: 'validation_failed', value: { error_code: 'validation_failed' } },
-            example1: {
-              summary: 'mfa_recovery_codes_sole_factor',
-              value: { error_code: 'mfa_recovery_codes_sole_factor' },
-            },
-            example2: { summary: 'insufficient_aal', value: { error_code: 'insufficient_aal' } },
+            example1: { summary: 'insufficient_aal', value: { error_code: 'insufficient_aal' } },
           },
         },
       },
@@ -2085,7 +2081,7 @@ export const deleteFactorsRecoveryCodesRoute = createRoute({
   tags: ['user'],
   summary: "Revoke the user's MFA recovery codes.",
   description:
-    'Removes the recovery-code factor and all of its codes. Sessions that reached AAL2 with a recovery code are downgraded to AAL1. Requires an AAL2 session. Works regardless of whether recovery-code enrollment or verification is enabled on the server.\n',
+    'Removes the recovery-code factor and all of its codes. Sessions that reached AAL2 with a recovery code are downgraded to AAL1. Requires an AAL2 session that was not itself verified with a recovery code. Works regardless of whether recovery-code enrollment or verification is enabled on the server.\n',
   responses: {
     200: {
       description: 'The recovery-code factor was removed.',
@@ -2124,6 +2120,21 @@ export const deleteFactorsRecoveryCodesRoute = createRoute({
             example: {
               summary: 'mfa_factor_not_found',
               value: { error_code: 'mfa_factor_not_found' },
+            },
+          },
+        },
+      },
+    },
+    422: {
+      description:
+        'Unprocessable entity. The session was verified with a recovery code. Verify with another factor first, or unenroll the factor the user has lost access to.',
+      content: {
+        'application/json': {
+          schema: ErrorSchemaSchema,
+          examples: {
+            example: {
+              summary: 'mfa_recovery_codes_in_use',
+              value: { error_code: 'mfa_recovery_codes_in_use' },
             },
           },
         },
@@ -2985,6 +2996,8 @@ export const deleteAdminUsersUserIdFactorsFactorIdRoute = createRoute({
   path: '/admin/users/{userId}/factors/{factorId}',
   tags: ['admin'],
   summary: "Remove a user's MFA factor.",
+  description:
+    "Removes the factor and downgrades the sessions that reached AAL2 with it. Recovery codes can never be the user's only second factor, so when this was the user's last verified second factor their recovery codes are removed with it.\n",
   request: {
     params: z.object({
       userId: z

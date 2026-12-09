@@ -464,7 +464,7 @@ type ListenV1MediaTranscribeResponse_200Type =
   | z.infer<typeof ListenV1ResponseSchema>
   | z.infer<typeof ListenV1AcceptedResponseSchema>
 
-const AgentThinkModelsV1ResponseModelsItemsOneOf0IdSchema = z
+const AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiIdSchema = z
   .enum([
     'gpt-5',
     'gpt-5-mini',
@@ -477,121 +477,126 @@ const AgentThinkModelsV1ResponseModelsItemsOneOf0IdSchema = z
   ])
   .openapi({
     description: 'The unique identifier of the OpenAI model',
-    title: 'AgentThinkModelsV1ResponseModelsItemsOneOf0Id',
+    title: 'AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId',
   })
-  .openapi('AgentThinkModelsV1ResponseModelsItemsOneOf0Id')
+  .openapi('AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId')
 
-const AgentThinkModelsV1ResponseModelsItems0Schema = z
-  .object({
-    id: AgentThinkModelsV1ResponseModelsItemsOneOf0IdSchema.openapi({
-      description: 'The unique identifier of the OpenAI model',
-    }),
-    name: z.string().openapi({ description: 'The display name of the model' }),
-    provider: z.any().openapi({ description: 'The provider of the model' }),
-  })
-  .openapi({
-    required: ['id', 'name', 'provider'],
-    description: 'OpenAI models',
-    title: 'AgentThinkModelsV1ResponseModelsItems0',
-  })
-  .openapi('AgentThinkModelsV1ResponseModelsItems0')
-
-const AgentThinkModelsV1ResponseModelsItemsOneOf1IdSchema = z
+const AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicIdSchema = z
   .enum(['claude-3-5-haiku-latest', 'claude-sonnet-4-20250514'])
   .openapi({
     description: 'The unique identifier of the Anthropic model',
-    title: 'AgentThinkModelsV1ResponseModelsItemsOneOf1Id',
+    title: 'AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId',
   })
-  .openapi('AgentThinkModelsV1ResponseModelsItemsOneOf1Id')
+  .openapi('AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId')
 
-const AgentThinkModelsV1ResponseModelsItems1Schema = z
-  .object({
-    id: AgentThinkModelsV1ResponseModelsItemsOneOf1IdSchema.openapi({
-      description: 'The unique identifier of the Anthropic model',
-    }),
-    name: z.string().openapi({ description: 'The display name of the model' }),
-    provider: z.any().openapi({ description: 'The provider of the model' }),
-  })
-  .openapi({
-    required: ['id', 'name', 'provider'],
-    description: 'Anthropic models',
-    title: 'AgentThinkModelsV1ResponseModelsItems1',
-  })
-  .openapi('AgentThinkModelsV1ResponseModelsItems1')
-
-const AgentThinkModelsV1ResponseModelsItemsOneOf2IdSchema = z
+const AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleIdSchema = z
   .enum(['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'])
   .openapi({
     description: 'The unique identifier of the Google model',
-    title: 'AgentThinkModelsV1ResponseModelsItemsOneOf2Id',
+    title: 'AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId',
   })
-  .openapi('AgentThinkModelsV1ResponseModelsItemsOneOf2Id')
+  .openapi('AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId')
 
-const AgentThinkModelsV1ResponseModelsItems2Schema = z
-  .object({
-    id: AgentThinkModelsV1ResponseModelsItemsOneOf2IdSchema.openapi({
-      description: 'The unique identifier of the Google model',
-    }),
-    name: z.string().openapi({ description: 'The display name of the model' }),
-    provider: z.any().openapi({ description: 'The provider of the model' }),
-  })
-  .openapi({
-    required: ['id', 'name', 'provider'],
-    description: 'Google models',
-    title: 'AgentThinkModelsV1ResponseModelsItems2',
-  })
-  .openapi('AgentThinkModelsV1ResponseModelsItems2')
-
-const AgentThinkModelsV1ResponseModelsItemsOneOf3IdSchema = z
+const AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqIdSchema = z
   .literal('openai/gpt-oss-20b')
   .openapi({
     description: 'The unique identifier of the Groq model',
-    title: 'AgentThinkModelsV1ResponseModelsItemsOneOf3Id',
+    title: 'AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId',
   })
-  .openapi('AgentThinkModelsV1ResponseModelsItemsOneOf3Id')
+  .openapi('AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId')
 
-const AgentThinkModelsV1ResponseModelsItems3Schema = z
-  .object({
-    id: AgentThinkModelsV1ResponseModelsItemsOneOf3IdSchema.openapi({
-      description: 'The unique identifier of the Groq model',
-    }),
-    name: z.string().openapi({ description: 'The display name of the model' }),
-    provider: z.any().openapi({ description: 'The provider of the model' }),
-  })
+const AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramIdSchema = z
+  .enum(['think-fast', 'phonellm-mini-alpha-2-fp8'])
   .openapi({
-    required: ['id', 'name', 'provider'],
-    description: 'Groq models',
-    title: 'AgentThinkModelsV1ResponseModelsItems3',
+    description: 'The unique identifier of the Deepgram model',
+    title: 'AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId',
   })
-  .openapi('AgentThinkModelsV1ResponseModelsItems3')
-
-const AgentThinkModelsV1ResponseModelsItems4Schema = z
-  .object({
-    id: z
-      .string()
-      .openapi({
-        description:
-          'The unique identifier of the AWS Bedrock model (any model string accepted for BYO LLMs)',
-      }),
-    name: z.string().openapi({ description: 'The display name of the model' }),
-    provider: z.any().openapi({ description: 'The provider of the model' }),
-  })
-  .openapi({
-    required: ['id', 'name', 'provider'],
-    description: 'AWS Bedrock models (custom models accepted)',
-    title: 'AgentThinkModelsV1ResponseModelsItems4',
-  })
-  .openapi('AgentThinkModelsV1ResponseModelsItems4')
+  .openapi('AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId')
 
 const AgentThinkModelsV1ResponseModelsItemsSchema = z
-  .xor([
-    AgentThinkModelsV1ResponseModelsItems0Schema,
-    AgentThinkModelsV1ResponseModelsItems1Schema,
-    AgentThinkModelsV1ResponseModelsItems2Schema,
-    AgentThinkModelsV1ResponseModelsItems3Schema,
-    AgentThinkModelsV1ResponseModelsItems4Schema,
+  .discriminatedUnion('provider', [
+    z
+      .object({
+        provider: z.literal('open_ai').openapi({ description: 'Discriminator value: open_ai' }),
+        id: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiIdSchema.openapi({
+          description: 'The unique identifier of the OpenAI model',
+        }),
+        name: z.string().openapi({ description: 'The display name of the model' }),
+      })
+      .openapi({ required: ['provider', 'id', 'name'], description: 'OpenAI models' }),
+    z
+      .object({
+        provider: z.literal('anthropic').openapi({ description: 'Discriminator value: anthropic' }),
+        id: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicIdSchema.openapi({
+          description: 'The unique identifier of the Anthropic model',
+        }),
+        name: z.string().openapi({ description: 'The display name of the model' }),
+      })
+      .openapi({ required: ['provider', 'id', 'name'], description: 'Anthropic models' }),
+    z
+      .object({
+        provider: z.literal('google').openapi({ description: 'Discriminator value: google' }),
+        id: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleIdSchema.openapi({
+          description: 'The unique identifier of the Google model',
+        }),
+        name: z.string().openapi({ description: 'The display name of the model' }),
+      })
+      .openapi({ required: ['provider', 'id', 'name'], description: 'Google models' }),
+    z
+      .object({
+        provider: z.literal('groq').openapi({ description: 'Discriminator value: groq' }),
+        id: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqIdSchema.openapi({
+          description: 'The unique identifier of the Groq model',
+        }),
+        name: z.string().openapi({ description: 'The display name of the model' }),
+      })
+      .openapi({ required: ['provider', 'id', 'name'], description: 'Groq models' }),
+    z
+      .object({
+        provider: z
+          .literal('aws_bedrock')
+          .openapi({ description: 'Discriminator value: aws_bedrock' }),
+        id: z
+          .string()
+          .openapi({
+            description:
+              'The unique identifier of the AWS Bedrock model (any model string accepted for BYO LLMs)',
+          }),
+        name: z.string().openapi({ description: 'The display name of the model' }),
+      })
+      .openapi({
+        required: ['provider', 'id', 'name'],
+        description: 'AWS Bedrock models (custom models accepted)',
+      }),
+    z
+      .object({
+        provider: z.literal('nvidia').openapi({ description: 'Discriminator value: nvidia' }),
+        id: z
+          .string()
+          .openapi({
+            description:
+              'The unique identifier of the NVIDIA model, for example nvidia/nemotron-3.5-lightning-30b-a3b',
+          }),
+        name: z.string().openapi({ description: 'The display name of the model' }),
+      })
+      .openapi({ required: ['provider', 'id', 'name'], description: 'NVIDIA models' }),
+    z
+      .object({
+        provider: z.literal('deepgram').openapi({ description: 'Discriminator value: deepgram' }),
+        id: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramIdSchema.openapi({
+          description: 'The unique identifier of the Deepgram model',
+        }),
+        name: z.string().openapi({ description: 'The display name of the model' }),
+      })
+      .openapi({
+        required: ['provider', 'id', 'name'],
+        description: 'Deepgram models (Early Access)',
+      }),
   ])
-  .openapi({ title: 'AgentThinkModelsV1ResponseModelsItems' })
+  .openapi({
+    discriminator: { propertyName: 'provider' },
+    title: 'AgentThinkModelsV1ResponseModelsItems',
+  })
   .openapi('AgentThinkModelsV1ResponseModelsItems')
 
 const AgentThinkModelsV1ResponseSchema = z

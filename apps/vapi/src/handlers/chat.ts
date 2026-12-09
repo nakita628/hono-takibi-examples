@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteChatIdRoute,
-  getChatIdRoute,
   getChatRoute,
-  postChatResponsesRoute,
   postChatRoute,
+  getChatIdRoute,
+  deleteChatIdRoute,
+  postChatResponsesRoute,
 } from '../routes'
 
 export const getChatRouteHandler: RouteHandler<typeof getChatRoute> = async (c) => {

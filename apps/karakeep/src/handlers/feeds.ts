@@ -1,11 +1,11 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteFeedsFeedIdRoute,
-  getFeedsFeedIdRoute,
   getFeedsRoute,
-  patchFeedsFeedIdRoute,
-  postFeedsFeedIdFetchRoute,
   postFeedsRoute,
+  getFeedsFeedIdRoute,
+  patchFeedsFeedIdRoute,
+  deleteFeedsFeedIdRoute,
+  postFeedsFeedIdFetchRoute,
 } from '../routes'
 
 export const getFeedsRouteHandler: RouteHandler<typeof getFeedsRoute> = async (c) => {

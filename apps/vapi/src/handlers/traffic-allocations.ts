@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getTrafficAllocationsIdRoute,
+  postTrafficAllocationsRoute,
+  getTrafficAllocationsRoute,
   getTrafficAllocationsLatestRoute,
   getTrafficAllocationsMetricsRoute,
-  getTrafficAllocationsRoute,
-  postTrafficAllocationsRoute,
+  getTrafficAllocationsIdRoute,
 } from '../routes'
 
 export const postTrafficAllocationsRouteHandler: RouteHandler<

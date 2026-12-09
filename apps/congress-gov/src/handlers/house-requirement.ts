@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getHouseRequirementRequirementNumberMatchingCommunicationsRoute,
-  getHouseRequirementRequirementNumberRoute,
   getHouseRequirementRoute,
+  getHouseRequirementRequirementNumberRoute,
+  getHouseRequirementRequirementNumberMatchingCommunicationsRoute,
 } from '../routes'
 
 export const getHouseRequirementRouteHandler: RouteHandler<

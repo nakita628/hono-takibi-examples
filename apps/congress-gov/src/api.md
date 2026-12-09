@@ -41,6 +41,10 @@ Returns a list of bills sorted by date of latest action
 |limit|query|integer|false|The number of records returned. The maximum limit is 250.|
 |fromDateTime|query|string|false|The starting timestamp to filter by update date. Use format: YYYY-MM-DDT00:00:00Z.|
 |toDateTime|query|string|false|The ending timestamp to filter by update date. Use format: YYYY-MM-DDT00:00:00Z.|
+|fromIntroducedDate|query|string(date)|false|The starting date to filter by introduced date. Use format: YYYY-MM-DD|
+|toIntroducedDate|query|string(date)|false|The ending date to filter by introduced date. Use format: YYYY-MM-DD|
+|introducedDate|query|string(date)|false|The introduced date all bills in the response should match. Use format: YYYY-MM-DD|
+|policyArea|query|string|false|Filter bill list endpoints on their assigned policy area. Valid arguments are at https://www.congress.gov/help/field-values/policy-area.|
 
 #### Enumerated Values
 
@@ -109,6 +113,10 @@ Returns a list of bills filtered by the specified congress, sorted by date of la
 |limit|query|integer|false|The number of records returned. The maximum limit is 250.|
 |fromDateTime|query|string|false|The starting timestamp to filter by update date. Use format: YYYY-MM-DDT00:00:00Z.|
 |toDateTime|query|string|false|The ending timestamp to filter by update date. Use format: YYYY-MM-DDT00:00:00Z.|
+|fromIntroducedDate|query|string(date)|false|The starting date to filter by introduced date. Use format: YYYY-MM-DD|
+|toIntroducedDate|query|string(date)|false|The ending date to filter by introduced date. Use format: YYYY-MM-DD|
+|introducedDate|query|string(date)|false|The introduced date all bills in the response should match. Use format: YYYY-MM-DD|
+|policyArea|query|string|false|Filter bill list endpoints on their assigned policy area. Valid arguments are at https://www.congress.gov/help/field-values/policy-area.|
 
 #### Enumerated Values
 
@@ -177,6 +185,10 @@ Returns a list of bills filtered by the specified congress and bill type, sorted
 |limit|query|integer|false|The number of records returned. The maximum limit is 250.|
 |fromDateTime|query|string|false|The starting timestamp to filter by update date. Use format: YYYY-MM-DDT00:00:00Z.|
 |toDateTime|query|string|false|The ending timestamp to filter by update date. Use format: YYYY-MM-DDT00:00:00Z.|
+|fromIntroducedDate|query|string(date)|false|The starting date to filter by introduced date. Use format: YYYY-MM-DD|
+|toIntroducedDate|query|string(date)|false|The ending date to filter by introduced date. Use format: YYYY-MM-DD|
+|introducedDate|query|string(date)|false|The introduced date all bills in the response should match. Use format: YYYY-MM-DD|
+|policyArea|query|string|false|Filter bill list endpoints on their assigned policy area. Valid arguments are at https://www.congress.gov/help/field-values/policy-area.|
 
 #### Enumerated Values
 
@@ -1615,7 +1627,7 @@ Returns the list of actions on a specified amendment.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[AmendmentActions2](#schemaamendmentactions2)|
+|200|OK|Successful operation|[AmendmentActions](#schemaamendmentactions-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -3806,7 +3818,7 @@ Returns the list of committee reports associated with a specified congressional 
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[CommitteeReports2](#schemacommitteereports2)|
+|200|OK|Successful operation|[CommitteeReports](#schemacommitteereports-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -3880,7 +3892,7 @@ Returns the list of nominations associated with a specified congressional commit
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[CommitteeNominations2](#schemacommitteenominations2)|
+|200|OK|Successful operation|[CommitteeNominations](#schemacommitteenominations-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -4074,7 +4086,7 @@ Returns the list of committee reports.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[CommitteeReports2](#schemacommitteereports2)|
+|200|OK|Successful operation|[CommitteeReports](#schemacommitteereports-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -4139,7 +4151,7 @@ Returns the list of committee reports filtered by specified congress.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[CommitteeReports2](#schemacommitteereports2)|
+|200|OK|Successful operation|[CommitteeReports](#schemacommitteereports-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -4208,7 +4220,7 @@ Returns the list of committee reports filtered by specified congress and report 
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[CommitteeReports2](#schemacommitteereports2)|
+|200|OK|Successful operation|[CommitteeReports](#schemacommitteereports-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -5463,7 +5475,7 @@ Returns a list of daily congressional record issues sorted by most recent.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[DailyCongressionalRecord2](#schemadailycongressionalrecord2)|
+|200|OK|Successful operation|[DailyCongressionalRecord](#schemadailycongressionalrecord-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -5524,7 +5536,7 @@ Returns a list of daily Congressional Records filtered by the specified volume n
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[DailyCongressionalRecord2](#schemadailycongressionalrecord2)|
+|200|OK|Successful operation|[DailyCongressionalRecord](#schemadailycongressionalrecord-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -5748,7 +5760,7 @@ Returns a list of bound congressional record issues sorted by most recent.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[BoundCongressionalRecord2](#schemaboundcongressionalrecord2)|
+|200|OK|Successful operation|[BoundCongressionalRecord](#schemaboundcongressionalrecord-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -5810,7 +5822,7 @@ Returns a list of bound congressional record issues sorted by most recent.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[BoundCongressionalRecord2](#schemaboundcongressionalrecord2)|
+|200|OK|Successful operation|[BoundCongressionalRecord](#schemaboundcongressionalrecord-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -5873,7 +5885,7 @@ Returns a list of bound congressional record issues sorted by most recent.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[BoundCongressionalRecord2](#schemaboundcongressionalrecord2)|
+|200|OK|Successful operation|[BoundCongressionalRecord](#schemaboundcongressionalrecord-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -5937,7 +5949,7 @@ Returns a list of bound congressional record issues sorted by most recent.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[BoundCongressionalRecord2](#schemaboundcongressionalrecord2)|
+|200|OK|Successful operation|[BoundCongressionalRecord](#schemaboundcongressionalrecord-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -6352,7 +6364,7 @@ Returns detailed information for a specified House requirement.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[HouseRequirement2](#schemahouserequirement2)|
+|200|OK|Successful operation|[HouseRequirement](#schemahouserequirement-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -6416,7 +6428,7 @@ Returns a list of matching communications to a House requirement.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[MatchCommunications2](#schemamatchcommunications2)|
+|200|OK|Successful operation|[MatchCommunications](#schemamatchcommunications-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -6931,7 +6943,7 @@ Returns detailed information for a specified nomination.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[Nomination2](#schemanomination2)|
+|200|OK|Successful operation|[Nomination](#schemanomination-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -7192,7 +7204,7 @@ Returns the list of printed associated with a specified nomination.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[NominationHearing2](#schemanominationhearing2)|
+|200|OK|Successful operation|[NominationHearing](#schemanominationhearing-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -7415,7 +7427,7 @@ Returns a list of treaties sorted by date of last update.
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[Treaty2](#schematreaty2)|
+|200|OK|Successful operation|[Treaty](#schematreaty-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -7482,7 +7494,7 @@ Returns a list of treaties for the specified congress, sorted by date of last up
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|200|OK|Successful operation|[Treaty2](#schematreaty2)|
+|200|OK|Successful operation|[Treaty](#schematreaty-1)|
 |400|Bad Request|Invalid status value|None|
 
 <aside class="warning">
@@ -8942,12 +8954,12 @@ ApiKeyAuth
 |text|string|false|none|none|
 |type|string|false|none|none|
 
-<h2 id="tocS_AmendmentActions2">AmendmentActions2</h2>
+<h2 id="tocS_AmendmentActions">AmendmentActions</h2>
 <!-- backwards compatibility -->
-<a id="schemaamendmentactions2"></a>
-<a id="schema_AmendmentActions2"></a>
-<a id="tocSamendmentactions2"></a>
-<a id="tocsamendmentactions2"></a>
+<a id="schemaamendmentactions-1"></a>
+<a id="schema_AmendmentActions"></a>
+<a id="tocSamendmentactions-1"></a>
+<a id="tocsamendmentactions-1"></a>
 
 ```json
 [
@@ -10086,12 +10098,12 @@ ApiKeyAuth
 |count|integer|false|none|none|
 |url|string(url)|false|none|none|
 
-<h2 id="tocS_CommitteeReports2">CommitteeReports2</h2>
+<h2 id="tocS_CommitteeReports">CommitteeReports</h2>
 <!-- backwards compatibility -->
-<a id="schemacommitteereports2"></a>
-<a id="schema_CommitteeReports2"></a>
-<a id="tocScommitteereports2"></a>
-<a id="tocscommitteereports2"></a>
+<a id="schemacommitteereports-1"></a>
+<a id="schema_CommitteeReports"></a>
+<a id="tocScommitteereports-1"></a>
+<a id="tocscommitteereports-1"></a>
 
 ```json
 [
@@ -10345,12 +10357,12 @@ ApiKeyAuth
 |updateDate|string(date-time)|false|none|none|
 |url|string(url)|false|none|none|
 
-<h2 id="tocS_CommitteeNominations2">CommitteeNominations2</h2>
+<h2 id="tocS_CommitteeNominations">CommitteeNominations</h2>
 <!-- backwards compatibility -->
-<a id="schemacommitteenominations2"></a>
-<a id="schema_CommitteeNominations2"></a>
-<a id="tocScommitteenominations2"></a>
-<a id="tocscommitteenominations2"></a>
+<a id="schemacommitteenominations-1"></a>
+<a id="schema_CommitteeNominations"></a>
+<a id="tocScommitteenominations-1"></a>
+<a id="tocscommitteenominations-1"></a>
 
 ```json
 [
@@ -11256,12 +11268,12 @@ ApiKeyAuth
 |url|string(url)|false|none|none|
 |volumeNumber|string|false|none|none|
 
-<h2 id="tocS_DailyCongressionalRecord2">DailyCongressionalRecord2</h2>
+<h2 id="tocS_DailyCongressionalRecord">DailyCongressionalRecord</h2>
 <!-- backwards compatibility -->
-<a id="schemadailycongressionalrecord2"></a>
-<a id="schema_DailyCongressionalRecord2"></a>
-<a id="tocSdailycongressionalrecord2"></a>
-<a id="tocsdailycongressionalrecord2"></a>
+<a id="schemadailycongressionalrecord-1"></a>
+<a id="schema_DailyCongressionalRecord"></a>
+<a id="tocSdailycongressionalrecord-1"></a>
+<a id="tocsdailycongressionalrecord-1"></a>
 
 ```json
 [
@@ -11502,12 +11514,12 @@ ApiKeyAuth
 |url|string(url)|false|none|none|
 |volumeNumber|integer|false|none|none|
 
-<h2 id="tocS_BoundCongressionalRecord2">BoundCongressionalRecord2</h2>
+<h2 id="tocS_BoundCongressionalRecord">BoundCongressionalRecord</h2>
 <!-- backwards compatibility -->
-<a id="schemaboundcongressionalrecord2"></a>
-<a id="schema_BoundCongressionalRecord2"></a>
-<a id="tocSboundcongressionalrecord2"></a>
-<a id="tocsboundcongressionalrecord2"></a>
+<a id="schemaboundcongressionalrecord-1"></a>
+<a id="schema_BoundCongressionalRecord"></a>
+<a id="tocSboundcongressionalrecord-1"></a>
+<a id="tocsboundcongressionalrecord-1"></a>
 
 ```json
 {
@@ -11745,12 +11757,12 @@ ApiKeyAuth
 |count|integer|false|none|none|
 |url|string(url)|false|none|none|
 
-<h2 id="tocS_HouseRequirement2">HouseRequirement2</h2>
+<h2 id="tocS_HouseRequirement">HouseRequirement</h2>
 <!-- backwards compatibility -->
-<a id="schemahouserequirement2"></a>
-<a id="schema_HouseRequirement2"></a>
-<a id="tocShouserequirement2"></a>
-<a id="tocshouserequirement2"></a>
+<a id="schemahouserequirement-1"></a>
+<a id="schema_HouseRequirement"></a>
+<a id="tocShouserequirement-1"></a>
+<a id="tocshouserequirement-1"></a>
 
 ```json
 {
@@ -11807,12 +11819,12 @@ ApiKeyAuth
 |number|integer|false|none|none|
 |url|string(url)|false|none|none|
 
-<h2 id="tocS_MatchCommunications2">MatchCommunications2</h2>
+<h2 id="tocS_MatchCommunications">MatchCommunications</h2>
 <!-- backwards compatibility -->
-<a id="schemamatchcommunications2"></a>
-<a id="schema_MatchCommunications2"></a>
-<a id="tocSmatchcommunications2"></a>
-<a id="tocsmatchcommunications2"></a>
+<a id="schemamatchcommunications-1"></a>
+<a id="schema_MatchCommunications"></a>
+<a id="tocSmatchcommunications-1"></a>
+<a id="tocsmatchcommunications-1"></a>
 
 ```json
 {
@@ -12072,12 +12084,12 @@ ApiKeyAuth
 |positionTitle|string|false|none|none|
 |url|string(url)|false|none|none|
 
-<h2 id="tocS_Nomination2">Nomination2</h2>
+<h2 id="tocS_Nomination">Nomination</h2>
 <!-- backwards compatibility -->
-<a id="schemanomination2"></a>
-<a id="schema_Nomination2"></a>
-<a id="tocSnomination2"></a>
-<a id="tocsnomination2"></a>
+<a id="schemanomination-1"></a>
+<a id="schema_Nomination"></a>
+<a id="tocSnomination-1"></a>
+<a id="tocsnomination-1"></a>
 
 ```json
 {
@@ -12339,12 +12351,12 @@ ApiKeyAuth
 |jacketNumber|integer|false|none|none|
 |number|integer|false|none|none|
 
-<h2 id="tocS_NominationHearing2">NominationHearing2</h2>
+<h2 id="tocS_NominationHearing">NominationHearing</h2>
 <!-- backwards compatibility -->
-<a id="schemanominationhearing2"></a>
-<a id="schema_NominationHearing2"></a>
-<a id="tocSnominationhearing2"></a>
-<a id="tocsnominationhearing2"></a>
+<a id="schemanominationhearing-1"></a>
+<a id="schema_NominationHearing"></a>
+<a id="tocSnominationhearing-1"></a>
+<a id="tocsnominationhearing-1"></a>
 
 ```json
 {
@@ -12614,12 +12626,12 @@ ApiKeyAuth
 |updateDate|string(date-time)|false|none|none|
 |url|string(url)|false|none|none|
 
-<h2 id="tocS_Treaty2">Treaty2</h2>
+<h2 id="tocS_Treaty">Treaty</h2>
 <!-- backwards compatibility -->
-<a id="schematreaty2"></a>
-<a id="schema_Treaty2"></a>
-<a id="tocStreaty2"></a>
-<a id="tocstreaty2"></a>
+<a id="schematreaty-1"></a>
+<a id="schema_Treaty"></a>
+<a id="tocStreaty-1"></a>
+<a id="tocstreaty-1"></a>
 
 ```json
 {

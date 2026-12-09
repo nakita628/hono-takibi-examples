@@ -1,79 +1,75 @@
 type SourceType = 'tmdb' | 'mappings' | 'user' | 'indexer'
 type AlternativeTitleResource = {
-  id?: number | undefined
-  sourceType?: SourceType | undefined
-  movieMetadataId?: number | undefined
-  title?: (string | null) | undefined
-  cleanTitle?: (string | null) | undefined
+  id?: number
+  sourceType?: SourceType
+  movieMetadataId?: number
+  title?: string | null
+  cleanTitle?: string | null
 }
-type ApiInfoResource = {
-  current?: (string | null) | undefined
-  deprecated?: (string[] | null) | undefined
-}
+type ApiInfoResource = { current?: string | null; deprecated?: string[] | null }
 type ProblemDetails = {
-  type?: (string | null) | undefined
-  title?: (string | null) | undefined
-  status?: (number | null) | undefined
-  detail?: (string | null) | undefined
-  instance?: (string | null) | undefined
+  type?: string | null
+  title?: string | null
+  status?: number | null
+  detail?: string | null
+  instance?: string | null
 }
 type SelectOption = {
-  value?: number | undefined
-  name?: (string | null) | undefined
-  order?: number | undefined
-  hint?: (string | null) | undefined
-  dividerAfter?: boolean | undefined
+  value?: number
+  name?: string | null
+  order?: number
+  hint?: string | null
+  dividerAfter?: boolean
 }
 type PrivacyLevel = 'normal' | 'password' | 'apiKey' | 'userName'
 type Field = {
-  order?: number | undefined
-  name?: (string | null) | undefined
-  label?: (string | null) | undefined
-  unit?: (string | null) | undefined
-  helpText?: (string | null) | undefined
-  helpTextWarning?: (string | null) | undefined
-  helpLink?: (string | null) | undefined
-  value?: { [x: string]: unknown } | undefined
-  type?: (string | null) | undefined
-  advanced?: boolean | undefined
-  selectOptions?: (SelectOption[] | null) | undefined
-  selectOptionsProviderAction?: (string | null) | undefined
-  section?: (string | null) | undefined
-  hidden?: (string | null) | undefined
-  privacy?: PrivacyLevel | undefined
-  placeholder?: (string | null) | undefined
-  isFloat?: boolean | undefined
+  order?: number
+  name?: string | null
+  label?: string | null
+  unit?: string | null
+  helpText?: string | null
+  helpTextWarning?: string | null
+  helpLink?: string | null
+  value?: any
+  type?: string | null
+  advanced?: boolean
+  selectOptions?: SelectOption[] | null
+  selectOptionsProviderAction?: string | null
+  section?: string | null
+  hidden?: string | null
+  privacy?: PrivacyLevel
+  placeholder?: string | null
+  isFloat?: boolean
 }
 type AutoTaggingSpecificationSchema = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  implementation?: (string | null) | undefined
-  implementationName?: (string | null) | undefined
-  negate?: boolean | undefined
-  required?: boolean | undefined
-  fields?: (Field[] | null) | undefined
+  id?: number
+  name?: string | null
+  implementation?: string | null
+  implementationName?: string | null
+  negate?: boolean
+  required?: boolean
+  fields?: Field[] | null
 }
 type AutoTaggingResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  removeTagsAutomatically?: boolean | undefined
-  tags?: (number[] | null) | undefined
-  specifications?: (AutoTaggingSpecificationSchema[] | null) | undefined
+  id?: number
+  name?: string | null
+  removeTagsAutomatically?: boolean
+  tags?: number[] | null
+  specifications?: AutoTaggingSpecificationSchema[] | null
 }
 type BackupType = 'scheduled' | 'manual' | 'update'
 type BackupResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  path?: (string | null) | undefined
-  type?: BackupType | undefined
-  size?: bigint | undefined
-  time?: string | undefined
+  id?: number
+  name?: string | null
+  path?: string | null
+  type?: BackupType
+  size?: bigint
+  time?: string
 }
-type BackupRestoreResource = { restartRequired?: boolean | undefined }
-type BackupRestoreErrorResource = { error?: (string | null) | undefined }
+type BackupRestoreResource = { restartRequired?: boolean }
+type BackupRestoreErrorResource = { error?: string | null }
 type SortDirection = 'default' | 'ascending' | 'descending'
-type DownloadProtocol = 'unknown' | 'usenet' | 'torrent'
-type Language = { id?: number | undefined; name?: (string | null) | undefined }
+type Language = { id?: number; name?: string | null }
 type QualitySource =
   | 'unknown'
   | 'cam'
@@ -87,35 +83,32 @@ type QualitySource =
   | 'bluray'
 type Modifier = 'none' | 'regional' | 'screener' | 'rawhd' | 'brdisk' | 'remux'
 type Quality = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  source?: QualitySource | undefined
-  resolution?: number | undefined
-  modifier?: Modifier | undefined
+  id?: number
+  name?: string | null
+  source?: QualitySource
+  resolution?: number
+  modifier?: Modifier
 }
-type Revision = {
-  version?: number | undefined
-  real?: number | undefined
-  isRepack?: boolean | undefined
-}
-type QualityModel = { quality?: Quality | undefined; revision?: Revision | undefined }
+type Revision = { version?: number; real?: number; isRepack?: boolean }
+type QualityModel = { quality?: Quality; revision?: Revision }
 type CustomFormatSpecificationSchema = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  implementation?: (string | null) | undefined
-  implementationName?: (string | null) | undefined
-  infoLink?: (string | null) | undefined
-  negate?: boolean | undefined
-  required?: boolean | undefined
-  fields?: (Field[] | null) | undefined
-  presets?: (CustomFormatSpecificationSchema[] | null) | undefined
+  id?: number
+  name?: string | null
+  implementation?: string | null
+  implementationName?: string | null
+  infoLink?: string | null
+  negate?: boolean
+  required?: boolean
+  fields?: Field[] | null
+  presets?: CustomFormatSpecificationSchema[] | null
 }
 type CustomFormatResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  includeCustomFormatWhenRenaming?: (boolean | null) | undefined
-  specifications?: (CustomFormatSpecificationSchema[] | null) | undefined
+  id?: number
+  name?: string | null
+  includeCustomFormatWhenRenaming?: boolean | null
+  specifications?: CustomFormatSpecificationSchema[] | null
 }
+type DownloadProtocol = 'unknown' | 'usenet' | 'torrent'
 type MovieStatusType = 'tba' | 'announced' | 'inCinemas' | 'released' | 'deleted'
 type MediaCoverTypes =
   | 'unknown'
@@ -125,208 +118,217 @@ type MediaCoverTypes =
   | 'screenshot'
   | 'headshot'
   | 'clearlogo'
-type MediaCover = {
-  coverType?: MediaCoverTypes | undefined
-  url?: (string | null) | undefined
-  remoteUrl?: (string | null) | undefined
-}
+type MediaCover = { coverType?: MediaCoverTypes; url?: string | null; remoteUrl?: string | null }
 type MonitorTypes = 'movieOnly' | 'movieAndCollection' | 'none'
 type AddMovieMethod = 'manual' | 'list' | 'collection'
 type AddMovieOptions = {
-  ignoreEpisodesWithFiles?: boolean | undefined
-  ignoreEpisodesWithoutFiles?: boolean | undefined
-  monitor?: MonitorTypes | undefined
-  searchForMovie?: boolean | undefined
-  addMethod?: AddMovieMethod | undefined
+  ignoreEpisodesWithFiles?: boolean
+  ignoreEpisodesWithoutFiles?: boolean
+  monitor?: MonitorTypes
+  searchForMovie?: boolean
+  addMethod?: AddMovieMethod
 }
 type RatingType = 'user' | 'critic'
-type RatingChild = {
-  votes?: number | undefined
-  value?: number | undefined
-  type?: RatingType | undefined
-}
+type RatingChild = { votes?: number; value?: number; type?: RatingType }
 type Ratings = {
-  imdb?: RatingChild | undefined
-  tmdb?: RatingChild | undefined
-  metacritic?: RatingChild | undefined
-  rottenTomatoes?: RatingChild | undefined
-  trakt?: RatingChild | undefined
+  imdb?: RatingChild
+  tmdb?: RatingChild
+  metacritic?: RatingChild
+  rottenTomatoes?: RatingChild
+  trakt?: RatingChild
+}
+type MediaInfoAudioStreamResource = {
+  language?: string | null
+  codec?: string | null
+  profile?: string | null
+  bitrate?: bigint
+  channels?: number
+  channelPositions?: string | null
+  title?: string | null
+}
+type MediaInfoSubtitleStreamResource = {
+  language?: string | null
+  format?: string | null
+  title?: string | null
+  forced?: boolean | null
+  hearingImpaired?: boolean | null
 }
 type MediaInfoResource = {
-  id?: number | undefined
-  audioBitrate?: bigint | undefined
-  audioChannels?: number | undefined
-  audioCodec?: (string | null) | undefined
-  audioLanguages?: (string | null) | undefined
-  audioStreamCount?: number | undefined
-  videoBitDepth?: number | undefined
-  videoBitrate?: bigint | undefined
-  videoCodec?: (string | null) | undefined
-  videoFps?: number | undefined
-  videoDynamicRange?: (string | null) | undefined
-  videoDynamicRangeType?: (string | null) | undefined
-  resolution?: (string | null) | undefined
-  runTime?: (string | null) | undefined
-  scanType?: (string | null) | undefined
-  subtitles?: (string | null) | undefined
+  id?: number
+  audioBitrate?: bigint
+  audioChannels?: number
+  audioCodec?: string | null
+  audioLanguages?: string | null
+  audioStreamCount?: number
+  videoBitDepth?: number
+  videoBitrate?: bigint
+  videoCodec?: string | null
+  videoFps?: number
+  videoDynamicRange?: string | null
+  videoDynamicRangeType?: string | null
+  resolution?: string | null
+  runTime?: string | null
+  scanType?: string | null
+  subtitles?: string | null
+  audioStreams?: MediaInfoAudioStreamResource[] | null
+  subtitleStreams?: MediaInfoSubtitleStreamResource[] | null
 }
 type MovieFileResource = {
-  id?: number | undefined
-  movieId?: number | undefined
-  relativePath?: (string | null) | undefined
-  path?: (string | null) | undefined
-  size?: bigint | undefined
-  dateAdded?: string | undefined
-  sceneName?: (string | null) | undefined
-  releaseGroup?: (string | null) | undefined
-  edition?: (string | null) | undefined
-  languages?: (Language[] | null) | undefined
-  quality?: QualityModel | undefined
-  customFormats?: (CustomFormatResource[] | null) | undefined
-  customFormatScore?: (number | null) | undefined
-  indexerFlags?: (number | null) | undefined
-  mediaInfo?: MediaInfoResource | undefined
-  originalFilePath?: (string | null) | undefined
-  qualityCutoffNotMet?: boolean | undefined
+  id?: number
+  movieId?: number
+  relativePath?: string | null
+  path?: string | null
+  size?: bigint
+  dateAdded?: string
+  sceneName?: string | null
+  releaseGroup?: string | null
+  edition?: string | null
+  languages?: Language[] | null
+  quality?: QualityModel
+  customFormats?: CustomFormatResource[] | null
+  customFormatScore?: number | null
+  indexerFlags?: number | null
+  mediaInfo?: MediaInfoResource
+  originalFilePath?: string | null
+  qualityCutoffNotMet?: boolean
 }
-type MovieCollectionResource = { title?: (string | null) | undefined; tmdbId?: number | undefined }
+type MovieCollectionResource = { title?: string | null; tmdbId?: number }
 type MovieStatisticsResource = {
-  movieFileCount?: number | undefined
-  sizeOnDisk?: bigint | undefined
-  releaseGroups?: (string[] | null) | undefined
-  movieFileQualities?: (Quality[] | null) | undefined
+  movieFileCount?: number
+  sizeOnDisk?: bigint
+  releaseGroups?: string[] | null
+  movieFileQualities?: Quality[] | null
 }
 type MovieResource = {
-  id?: number | undefined
-  title?: (string | null) | undefined
-  originalTitle?: (string | null) | undefined
-  originalLanguage?: Language | undefined
-  alternateTitles?: (AlternativeTitleResource[] | null) | undefined
-  secondaryYear?: (number | null) | undefined
-  secondaryYearSourceId?: number | undefined
-  sortTitle?: (string | null) | undefined
-  sizeOnDisk?: (bigint | null) | undefined
-  status?: MovieStatusType | undefined
-  overview?: (string | null) | undefined
-  inCinemas?: (string | null) | undefined
-  physicalRelease?: (string | null) | undefined
-  digitalRelease?: (string | null) | undefined
-  releaseDate?: (string | null) | undefined
-  physicalReleaseNote?: (string | null) | undefined
-  images?: (MediaCover[] | null) | undefined
-  website?: (string | null) | undefined
-  remotePoster?: (string | null) | undefined
-  year?: number | undefined
-  youTubeTrailerId?: (string | null) | undefined
-  studio?: (string | null) | undefined
-  path?: (string | null) | undefined
-  qualityProfileId?: number | undefined
-  hasFile?: (boolean | null) | undefined
-  movieFileId?: number | undefined
-  monitored?: boolean | undefined
-  minimumAvailability?: MovieStatusType | undefined
-  isAvailable?: boolean | undefined
-  folderName?: (string | null) | undefined
-  runtime?: number | undefined
-  cleanTitle?: (string | null) | undefined
-  imdbId?: (string | null) | undefined
-  tmdbId?: number | undefined
-  titleSlug?: (string | null) | undefined
-  rootFolderPath?: (string | null) | undefined
-  folder?: (string | null) | undefined
-  certification?: (string | null) | undefined
-  genres?: (string[] | null) | undefined
-  keywords?: (string[] | null) | undefined
-  tags?: (number[] | null) | undefined
-  added?: string | undefined
-  addOptions?: AddMovieOptions | undefined
-  ratings?: Ratings | undefined
-  movieFile?: MovieFileResource | undefined
-  collection?: MovieCollectionResource | undefined
-  popularity?: number | undefined
-  lastSearchTime?: (string | null) | undefined
-  statistics?: MovieStatisticsResource | undefined
+  id?: number
+  title?: string | null
+  originalTitle?: string | null
+  originalLanguage?: Language
+  alternateTitles?: AlternativeTitleResource[] | null
+  secondaryYear?: number | null
+  secondaryYearSourceId?: number
+  sortTitle?: string | null
+  sizeOnDisk?: bigint | null
+  status?: MovieStatusType
+  overview?: string | null
+  inCinemas?: string | null
+  physicalRelease?: string | null
+  digitalRelease?: string | null
+  releaseDate?: string | null
+  physicalReleaseNote?: string | null
+  images?: MediaCover[] | null
+  website?: string | null
+  remotePoster?: string | null
+  year?: number
+  youTubeTrailerId?: string | null
+  studio?: string | null
+  path?: string | null
+  qualityProfileId?: number
+  hasFile?: boolean | null
+  movieFileId?: number
+  monitored?: boolean
+  minimumAvailability?: MovieStatusType
+  isAvailable?: boolean
+  folderName?: string | null
+  runtime?: number
+  cleanTitle?: string | null
+  imdbId?: string | null
+  tmdbId?: number
+  titleSlug?: string | null
+  rootFolderPath?: string | null
+  folder?: string | null
+  certification?: string | null
+  genres?: string[] | null
+  keywords?: string[] | null
+  tags?: number[] | null
+  added?: string
+  addOptions?: AddMovieOptions
+  ratings?: Ratings
+  movieFile?: MovieFileResource
+  collection?: MovieCollectionResource
+  popularity?: number
+  lastSearchTime?: string | null
+  statistics?: MovieStatisticsResource
 }
 type BlocklistResource = {
-  id?: number | undefined
-  movieId?: number | undefined
-  sourceTitle?: (string | null) | undefined
-  languages?: (Language[] | null) | undefined
-  quality?: QualityModel | undefined
-  customFormats?: (CustomFormatResource[] | null) | undefined
-  date?: string | undefined
-  protocol?: DownloadProtocol | undefined
-  indexer?: (string | null) | undefined
-  message?: (string | null) | undefined
-  movie?: MovieResource | undefined
+  id?: number
+  movieId?: number
+  sourceTitle?: string | null
+  languages?: Language[] | null
+  quality?: QualityModel
+  customFormats?: CustomFormatResource[] | null
+  date?: string
+  protocol?: DownloadProtocol
+  indexer?: string | null
+  message?: string | null
+  movie?: MovieResource
 }
 type BlocklistResourcePagingResource = {
-  page?: number | undefined
-  pageSize?: number | undefined
-  sortKey?: (string | null) | undefined
-  sortDirection?: SortDirection | undefined
-  totalRecords?: number | undefined
-  records?: (BlocklistResource[] | null) | undefined
+  page?: number
+  pageSize?: number
+  sortKey?: string | null
+  sortDirection?: SortDirection
+  totalRecords?: number
+  records?: BlocklistResource[] | null
 }
-type BlocklistBulkResource = { ids?: (number[] | null) | undefined }
-type CalendarReleaseType = 'cinemaRelease' | 'digitalRelease' | 'physicalRelease'
+type BlocklistBulkResource = { ids?: number[] | null }
 type CollectionMovieResource = {
-  tmdbId?: number | undefined
-  imdbId?: (string | null) | undefined
-  title?: (string | null) | undefined
-  cleanTitle?: (string | null) | undefined
-  sortTitle?: (string | null) | undefined
-  status?: MovieStatusType | undefined
-  overview?: (string | null) | undefined
-  runtime?: number | undefined
-  images?: (MediaCover[] | null) | undefined
-  year?: number | undefined
-  ratings?: Ratings | undefined
-  genres?: (string[] | null) | undefined
-  folder?: (string | null) | undefined
-  isExisting?: boolean | undefined
-  isExcluded?: boolean | undefined
+  tmdbId?: number
+  imdbId?: string | null
+  title?: string | null
+  cleanTitle?: string | null
+  sortTitle?: string | null
+  status?: MovieStatusType
+  overview?: string | null
+  runtime?: number
+  images?: MediaCover[] | null
+  year?: number
+  ratings?: Ratings
+  genres?: string[] | null
+  folder?: string | null
+  isExisting?: boolean
+  isExcluded?: boolean
 }
 type CollectionResource = {
-  id?: number | undefined
-  title?: (string | null) | undefined
-  sortTitle?: (string | null) | undefined
-  tmdbId?: number | undefined
-  images?: (MediaCover[] | null) | undefined
-  overview?: (string | null) | undefined
-  monitored?: boolean | undefined
-  rootFolderPath?: (string | null) | undefined
-  qualityProfileId?: number | undefined
-  searchOnAdd?: boolean | undefined
-  minimumAvailability?: MovieStatusType | undefined
-  movies?: (CollectionMovieResource[] | null) | undefined
-  missingMovies?: number | undefined
-  tags?: (number[] | null) | undefined
+  id?: number
+  title?: string | null
+  sortTitle?: string | null
+  tmdbId?: number
+  images?: MediaCover[] | null
+  overview?: string | null
+  monitored?: boolean
+  rootFolderPath?: string | null
+  qualityProfileId?: number
+  searchOnAdd?: boolean
+  minimumAvailability?: MovieStatusType
+  movies?: CollectionMovieResource[] | null
+  missingMovies?: number
+  tags?: number[] | null
 }
 type CollectionUpdateResource = {
-  collectionIds?: (number[] | null) | undefined
-  monitored?: (boolean | null) | undefined
-  monitorMovies?: (boolean | null) | undefined
-  searchOnAdd?: (boolean | null) | undefined
-  qualityProfileId?: (number | null) | undefined
-  rootFolderPath?: (string | null) | undefined
-  minimumAvailability?: MovieStatusType | undefined
+  collectionIds?: number[] | null
+  monitored?: boolean | null
+  monitorMovies?: boolean | null
+  searchOnAdd?: boolean | null
+  qualityProfileId?: number | null
+  rootFolderPath?: string | null
+  minimumAvailability?: MovieStatusType
 }
 type CommandTrigger = 'unspecified' | 'manual' | 'scheduled'
 type Command = {
-  sendUpdatesToClient?: boolean | undefined
-  updateScheduledTask?: boolean | undefined
-  completionMessage?: (string | null) | undefined
-  requiresDiskAccess?: boolean | undefined
-  isExclusive?: boolean | undefined
-  isTypeExclusive?: boolean | undefined
-  isLongRunning?: boolean | undefined
-  name?: (string | null) | undefined
-  lastExecutionTime?: (string | null) | undefined
-  lastStartTime?: (string | null) | undefined
-  trigger?: CommandTrigger | undefined
-  suppressMessages?: boolean | undefined
-  clientUserAgent?: (string | null) | undefined
+  sendUpdatesToClient?: boolean
+  updateScheduledTask?: boolean
+  completionMessage?: string | null
+  requiresDiskAccess?: boolean
+  isExclusive?: boolean
+  isTypeExclusive?: boolean
+  isLongRunning?: boolean
+  name?: string | null
+  lastExecutionTime?: string | null
+  lastStartTime?: string | null
+  trigger?: CommandTrigger
+  suppressMessages?: boolean
+  clientUserAgent?: string | null
 }
 type CommandPriority = 'normal' | 'high' | 'low'
 type CommandStatus =
@@ -339,172 +341,169 @@ type CommandStatus =
   | 'orphaned'
 type CommandResult = 'unknown' | 'successful' | 'unsuccessful'
 type CommandResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  commandName?: (string | null) | undefined
-  message?: (string | null) | undefined
-  body?: Command | undefined
-  priority?: CommandPriority | undefined
-  status?: CommandStatus | undefined
-  result?: CommandResult | undefined
-  queued?: string | undefined
-  started?: (string | null) | undefined
-  ended?: (string | null) | undefined
-  duration?: (string | null) | undefined
-  exception?: (string | null) | undefined
-  trigger?: CommandTrigger | undefined
-  clientUserAgent?: (string | null) | undefined
-  stateChangeTime?: (string | null) | undefined
-  sendUpdatesToClient?: boolean | undefined
-  updateScheduledTask?: boolean | undefined
-  lastExecutionTime?: (string | null) | undefined
+  id?: number
+  name?: string | null
+  commandName?: string | null
+  message?: string | null
+  body?: Command
+  priority?: CommandPriority
+  status?: CommandStatus
+  result?: CommandResult
+  queued?: string
+  started?: string | null
+  ended?: string | null
+  duration?: string | null
+  exception?: string | null
+  trigger?: CommandTrigger
+  clientUserAgent?: string | null
+  stateChangeTime?: string | null
+  sendUpdatesToClient?: boolean
+  updateScheduledTask?: boolean
+  lastExecutionTime?: string | null
 }
 type CreditType = 'cast' | 'crew'
 type CreditResource = {
-  id?: number | undefined
-  personName?: (string | null) | undefined
-  creditTmdbId?: (string | null) | undefined
-  personTmdbId?: number | undefined
-  movieMetadataId?: number | undefined
-  images?: (MediaCover[] | null) | undefined
-  department?: (string | null) | undefined
-  job?: (string | null) | undefined
-  character?: (string | null) | undefined
-  order?: number | undefined
-  type?: CreditType | undefined
+  id?: number
+  personName?: string | null
+  creditTmdbId?: string | null
+  personTmdbId?: number
+  movieMetadataId?: number
+  images?: MediaCover[] | null
+  department?: string | null
+  job?: string | null
+  character?: string | null
+  order?: number
+  type?: CreditType
 }
 type CustomFilterResource = {
-  id?: number | undefined
-  type?: (string | null) | undefined
-  label?: (string | null) | undefined
-  filters?: ({ [x: string]: { [x: string]: unknown } }[] | null) | undefined
+  id?: number
+  type?: string | null
+  label?: string | null
+  filters?: { [key: string]: any }[] | null
 }
 type CustomFormatBulkResource = {
-  ids?: (number[] | null) | undefined
-  includeCustomFormatWhenRenaming?: (boolean | null) | undefined
+  ids?: number[] | null
+  includeCustomFormatWhenRenaming?: boolean | null
 }
 type MovieResourcePagingResource = {
-  page?: number | undefined
-  pageSize?: number | undefined
-  sortKey?: (string | null) | undefined
-  sortDirection?: SortDirection | undefined
-  totalRecords?: number | undefined
-  records?: (MovieResource[] | null) | undefined
+  page?: number
+  pageSize?: number
+  sortKey?: string | null
+  sortDirection?: SortDirection
+  totalRecords?: number
+  records?: MovieResource[] | null
 }
 type DelayProfileResource = {
-  id?: number | undefined
-  enableUsenet?: boolean | undefined
-  enableTorrent?: boolean | undefined
-  preferredProtocol?: DownloadProtocol | undefined
-  usenetDelay?: number | undefined
-  torrentDelay?: number | undefined
-  bypassIfHighestQuality?: boolean | undefined
-  bypassIfAboveCustomFormatScore?: boolean | undefined
-  minimumCustomFormatScore?: number | undefined
-  order?: number | undefined
-  tags?: (number[] | null) | undefined
+  id?: number
+  enableUsenet?: boolean
+  enableTorrent?: boolean
+  preferredProtocol?: DownloadProtocol
+  usenetDelay?: number
+  torrentDelay?: number
+  bypassIfHighestQuality?: boolean
+  bypassIfAboveCustomFormatScore?: boolean
+  minimumCustomFormatScore?: number
+  order?: number
+  tags?: number[] | null
 }
 type DiskSpaceResource = {
-  id?: number | undefined
-  path?: (string | null) | undefined
-  label?: (string | null) | undefined
-  freeSpace?: bigint | undefined
-  totalSpace?: bigint | undefined
+  id?: number
+  path?: string | null
+  label?: string | null
+  freeSpace?: bigint
+  totalSpace?: bigint
 }
 type ProviderMessageType = 'info' | 'warning' | 'error'
-type ProviderMessage = {
-  message?: (string | null) | undefined
-  type?: ProviderMessageType | undefined
-}
+type ProviderMessage = { message?: string | null; type?: ProviderMessageType }
 type DownloadClientResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  fields?: (Field[] | null) | undefined
-  implementationName?: (string | null) | undefined
-  implementation?: (string | null) | undefined
-  configContract?: (string | null) | undefined
-  infoLink?: (string | null) | undefined
-  message?: ProviderMessage | undefined
-  tags?: (number[] | null) | undefined
-  presets?: (DownloadClientResource[] | null) | undefined
-  enable?: boolean | undefined
-  protocol?: DownloadProtocol | undefined
-  priority?: number | undefined
-  removeCompletedDownloads?: boolean | undefined
-  removeFailedDownloads?: boolean | undefined
+  id?: number
+  name?: string | null
+  fields?: Field[] | null
+  implementationName?: string | null
+  implementation?: string | null
+  configContract?: string | null
+  infoLink?: string | null
+  message?: ProviderMessage
+  tags?: number[] | null
+  presets?: DownloadClientResource[] | null
+  enable?: boolean
+  protocol?: DownloadProtocol
+  priority?: number
+  removeCompletedDownloads?: boolean
+  removeFailedDownloads?: boolean
 }
 type ApplyTags = 'add' | 'remove' | 'replace'
 type DownloadClientBulkResource = {
-  ids?: (number[] | null) | undefined
-  tags?: (number[] | null) | undefined
-  applyTags?: ApplyTags | undefined
-  enable?: (boolean | null) | undefined
-  priority?: (number | null) | undefined
-  removeCompletedDownloads?: (boolean | null) | undefined
-  removeFailedDownloads?: (boolean | null) | undefined
+  ids?: number[] | null
+  tags?: number[] | null
+  applyTags?: ApplyTags
+  enable?: boolean | null
+  priority?: number | null
+  removeCompletedDownloads?: boolean | null
+  removeFailedDownloads?: boolean | null
 }
 type Severity = 'error' | 'warning' | 'info'
 type ValidationFailure = {
-  propertyName?: (string | null) | undefined
-  errorMessage?: (string | null) | undefined
-  attemptedValue?: { [x: string]: unknown } | undefined
-  customState?: { [x: string]: unknown } | undefined
-  severity?: Severity | undefined
-  errorCode?: (string | null) | undefined
-  formattedMessageArguments?: ({ [x: string]: unknown }[] | null) | undefined
-  formattedMessagePlaceholderValues?: ({ [x: string]: { [x: string]: unknown } } | null) | undefined
+  propertyName?: string | null
+  errorMessage?: string | null
+  attemptedValue?: any
+  customState?: any
+  severity?: Severity
+  errorCode?: string | null
+  formattedMessageArguments?: any[] | null
+  formattedMessagePlaceholderValues?: { [key: string]: any } | null
 }
 type ProviderTestAllResult = {
-  id?: number | undefined
-  isValid?: boolean | undefined
-  validationFailures?: (ValidationFailure[] | null) | undefined
+  id?: number
+  isValid?: boolean
+  validationFailures?: ValidationFailure[] | null
 }
 type DownloadClientConfigResource = {
-  id?: number | undefined
-  downloadClientWorkingFolders?: (string | null) | undefined
-  enableCompletedDownloadHandling?: boolean | undefined
-  checkForFinishedDownloadInterval?: number | undefined
-  autoRedownloadFailed?: boolean | undefined
-  autoRedownloadFailedFromInteractiveSearch?: boolean | undefined
+  id?: number
+  downloadClientWorkingFolders?: string | null
+  enableCompletedDownloadHandling?: boolean
+  checkForFinishedDownloadInterval?: number
+  autoRedownloadFailed?: boolean
+  autoRedownloadFailedFromInteractiveSearch?: boolean
 }
 type ExtraFileType = 'subtitle' | 'metadata' | 'other'
 type ExtraFileResource = {
-  id?: number | undefined
-  movieId?: number | undefined
-  movieFileId?: (number | null) | undefined
-  relativePath?: (string | null) | undefined
-  extension?: (string | null) | undefined
-  languageTags?: (string[] | null) | undefined
-  title?: (string | null) | undefined
-  type?: ExtraFileType | undefined
+  id?: number
+  movieId?: number
+  movieFileId?: number | null
+  relativePath?: string | null
+  extension?: string | null
+  languageTags?: string[] | null
+  title?: string | null
+  type?: ExtraFileType
 }
 type FileSystemEntityType = 'parent' | 'drive' | 'folder' | 'file'
 type FileSystemModel = {
-  type?: FileSystemEntityType | undefined
-  name?: (string | null) | undefined
-  path?: (string | null) | undefined
-  extension?: (string | null) | undefined
-  size?: bigint | undefined
-  lastModified?: (string | null) | undefined
+  type?: FileSystemEntityType
+  name?: string | null
+  path?: string | null
+  extension?: string | null
+  size?: bigint
+  lastModified?: string | null
 }
 type FileSystemResult = {
-  parent?: (string | null) | undefined
-  directories?: (FileSystemModel[] | null) | undefined
-  files?: (FileSystemModel[] | null) | undefined
+  parent?: string | null
+  directories?: FileSystemModel[] | null
+  files?: FileSystemModel[] | null
 }
-type FileSystemTypeResource = { type?: FileSystemEntityType | undefined }
+type FileSystemTypeResource = { type?: FileSystemEntityType }
 type FileSystemMediaFileResource = {
-  path?: (string | null) | undefined
-  relativePath?: (string | null) | undefined
-  name?: (string | null) | undefined
+  path?: string | null
+  relativePath?: string | null
+  name?: string | null
 }
 type HealthCheckResult = 'ok' | 'notice' | 'warning' | 'error'
 type HealthResource = {
-  id?: number | undefined
-  source?: (string | null) | undefined
-  type?: HealthCheckResult | undefined
-  message?: (string | null) | undefined
-  wikiUrl?: (string | null) | undefined
+  id?: number
+  source?: string | null
+  type?: HealthCheckResult
+  message?: string | null
+  wikiUrl?: string | null
 }
 type MovieHistoryEventType =
   | 'unknown'
@@ -516,27 +515,27 @@ type MovieHistoryEventType =
   | 'movieFileRenamed'
   | 'downloadIgnored'
 type HistoryResource = {
-  id?: number | undefined
-  movieId?: number | undefined
-  sourceTitle?: (string | null) | undefined
-  languages?: (Language[] | null) | undefined
-  quality?: QualityModel | undefined
-  customFormats?: (CustomFormatResource[] | null) | undefined
-  customFormatScore?: number | undefined
-  qualityCutoffNotMet?: boolean | undefined
-  date?: string | undefined
-  downloadId?: (string | null) | undefined
-  eventType?: MovieHistoryEventType | undefined
-  data?: ({ [x: string]: string | null } | null) | undefined
-  movie?: MovieResource | undefined
+  id?: number
+  movieId?: number
+  sourceTitle?: string | null
+  languages?: Language[] | null
+  quality?: QualityModel
+  customFormats?: CustomFormatResource[] | null
+  customFormatScore?: number
+  qualityCutoffNotMet?: boolean
+  date?: string
+  downloadId?: string | null
+  eventType?: MovieHistoryEventType
+  data?: { [key: string]: string | null } | null
+  movie?: MovieResource
 }
 type HistoryResourcePagingResource = {
-  page?: number | undefined
-  pageSize?: number | undefined
-  sortKey?: (string | null) | undefined
-  sortDirection?: SortDirection | undefined
-  totalRecords?: number | undefined
-  records?: (HistoryResource[] | null) | undefined
+  page?: number
+  pageSize?: number
+  sortKey?: string | null
+  sortDirection?: SortDirection
+  totalRecords?: number
+  records?: HistoryResource[] | null
 }
 type AuthenticationType = 'none' | 'basic' | 'forms' | 'external' | 'oidc'
 type AuthenticationRequiredType = 'enabled' | 'disabledForLocalAddresses' | 'disabledForLocalhost'
@@ -544,367 +543,353 @@ type UpdateMechanism = 'builtIn' | 'script' | 'external' | 'apt' | 'docker'
 type ProxyType = 'http' | 'socks4' | 'socks5'
 type CertificateValidationType = 'enabled' | 'disabledForLocalAddresses' | 'disabled'
 type HostConfigResource = {
-  id?: number | undefined
-  bindAddress?: (string | null) | undefined
-  port?: number | undefined
-  sslPort?: number | undefined
-  enableSsl?: boolean | undefined
-  launchBrowser?: boolean | undefined
-  authenticationMethod?: AuthenticationType | undefined
-  authenticationRequired?: AuthenticationRequiredType | undefined
-  allowedHosts?: (string | null) | undefined
-  analyticsEnabled?: boolean | undefined
-  username?: (string | null) | undefined
-  password?: (string | null) | undefined
-  passwordConfirmation?: (string | null) | undefined
-  oidcAuthority?: (string | null) | undefined
-  oidcClientId?: (string | null) | undefined
-  oidcClientSecret?: (string | null) | undefined
-  oidcUserIdentifier?: (string | null) | undefined
-  oidcScopes?: (string | null) | undefined
-  logLevel?: (string | null) | undefined
-  logSizeLimit?: number | undefined
-  consoleLogLevel?: (string | null) | undefined
-  branch?: (string | null) | undefined
-  apiKey?: (string | null) | undefined
-  sslCertPath?: (string | null) | undefined
-  sslKeyPath?: (string | null) | undefined
-  sslCertPassword?: (string | null) | undefined
-  urlBase?: (string | null) | undefined
-  trustedNetworks?: (string | null) | undefined
-  instanceName?: (string | null) | undefined
-  applicationUrl?: (string | null) | undefined
-  updateAutomatically?: boolean | undefined
-  updateMechanism?: UpdateMechanism | undefined
-  updateScriptPath?: (string | null) | undefined
-  proxyEnabled?: boolean | undefined
-  proxyType?: ProxyType | undefined
-  proxyHostname?: (string | null) | undefined
-  proxyPort?: number | undefined
-  proxyUsername?: (string | null) | undefined
-  proxyPassword?: (string | null) | undefined
-  proxyBypassFilter?: (string | null) | undefined
-  proxyBypassLocalAddresses?: boolean | undefined
-  certificateValidation?: CertificateValidationType | undefined
-  backupFolder?: (string | null) | undefined
-  backupInterval?: number | undefined
-  backupRetention?: number | undefined
-  trustCgnatIpAddresses?: boolean | undefined
+  id?: number
+  bindAddress?: string | null
+  port?: number
+  sslPort?: number
+  enableSsl?: boolean
+  launchBrowser?: boolean
+  authenticationMethod?: AuthenticationType
+  authenticationRequired?: AuthenticationRequiredType
+  allowedHosts?: string | null
+  analyticsEnabled?: boolean
+  username?: string | null
+  password?: string | null
+  passwordConfirmation?: string | null
+  oidcAuthority?: string | null
+  oidcClientId?: string | null
+  oidcClientSecret?: string | null
+  oidcUserIdentifier?: string | null
+  oidcScopes?: string | null
+  logLevel?: string | null
+  logSizeLimit?: number
+  consoleLogLevel?: string | null
+  branch?: string | null
+  apiKey?: string | null
+  sslCertPath?: string | null
+  sslKeyPath?: string | null
+  sslCertPassword?: string | null
+  urlBase?: string | null
+  trustedNetworks?: string | null
+  instanceName?: string | null
+  applicationUrl?: string | null
+  updateAutomatically?: boolean
+  updateMechanism?: UpdateMechanism
+  updateScriptPath?: string | null
+  proxyEnabled?: boolean
+  proxyType?: ProxyType
+  proxyHostname?: string | null
+  proxyPort?: number
+  proxyUsername?: string | null
+  proxyPassword?: string | null
+  proxyBypassFilter?: string | null
+  proxyBypassLocalAddresses?: boolean
+  certificateValidation?: CertificateValidationType
+  backupFolder?: string | null
+  backupInterval?: number
+  backupRetention?: number
+  trustCgnatIpAddresses?: boolean
 }
 type ImportListType = 'program' | 'tmdb' | 'trakt' | 'plex' | 'simkl' | 'other' | 'advanced'
 type ImportListResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  fields?: (Field[] | null) | undefined
-  implementationName?: (string | null) | undefined
-  implementation?: (string | null) | undefined
-  configContract?: (string | null) | undefined
-  infoLink?: (string | null) | undefined
-  message?: ProviderMessage | undefined
-  tags?: (number[] | null) | undefined
-  presets?: (ImportListResource[] | null) | undefined
-  enabled?: boolean | undefined
-  enableAuto?: boolean | undefined
-  monitor?: MonitorTypes | undefined
-  rootFolderPath?: (string | null) | undefined
-  qualityProfileId?: number | undefined
-  searchOnAdd?: boolean | undefined
-  minimumAvailability?: MovieStatusType | undefined
-  listType?: ImportListType | undefined
-  listOrder?: number | undefined
-  minRefreshInterval?: string | undefined
+  id?: number
+  name?: string | null
+  fields?: Field[] | null
+  implementationName?: string | null
+  implementation?: string | null
+  configContract?: string | null
+  infoLink?: string | null
+  message?: ProviderMessage
+  tags?: number[] | null
+  presets?: ImportListResource[] | null
+  enabled?: boolean
+  enableAuto?: boolean
+  monitor?: MonitorTypes
+  rootFolderPath?: string | null
+  qualityProfileId?: number
+  searchOnAdd?: boolean
+  minimumAvailability?: MovieStatusType
+  listType?: ImportListType
+  listOrder?: number
+  minRefreshInterval?: string
 }
 type ImportListBulkResource = {
-  ids?: (number[] | null) | undefined
-  tags?: (number[] | null) | undefined
-  applyTags?: ApplyTags | undefined
-  enabled?: (boolean | null) | undefined
-  enableAuto?: (boolean | null) | undefined
-  rootFolderPath?: (string | null) | undefined
-  qualityProfileId?: (number | null) | undefined
-  minimumAvailability?: MovieStatusType | undefined
+  ids?: number[] | null
+  tags?: number[] | null
+  applyTags?: ApplyTags
+  enabled?: boolean | null
+  enableAuto?: boolean | null
+  rootFolderPath?: string | null
+  qualityProfileId?: number | null
+  minimumAvailability?: MovieStatusType
 }
-type ImportListConfigResource = {
-  id?: number | undefined
-  listSyncLevel?: (string | null) | undefined
-}
+type ImportListConfigResource = { id?: number; listSyncLevel?: string | null }
 type ImportListExclusionResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  fields?: (Field[] | null) | undefined
-  implementationName?: (string | null) | undefined
-  implementation?: (string | null) | undefined
-  configContract?: (string | null) | undefined
-  infoLink?: (string | null) | undefined
-  message?: ProviderMessage | undefined
-  tags?: (number[] | null) | undefined
-  presets?: (ImportListExclusionResource[] | null) | undefined
-  tmdbId?: number | undefined
-  movieTitle?: (string | null) | undefined
-  movieYear?: number | undefined
+  id?: number
+  name?: string | null
+  fields?: Field[] | null
+  implementationName?: string | null
+  implementation?: string | null
+  configContract?: string | null
+  infoLink?: string | null
+  message?: ProviderMessage
+  tags?: number[] | null
+  presets?: ImportListExclusionResource[] | null
+  tmdbId?: number
+  movieTitle?: string | null
+  movieYear?: number
 }
 type ImportListExclusionResourcePagingResource = {
-  page?: number | undefined
-  pageSize?: number | undefined
-  sortKey?: (string | null) | undefined
-  sortDirection?: SortDirection | undefined
-  totalRecords?: number | undefined
-  records?: (ImportListExclusionResource[] | null) | undefined
+  page?: number
+  pageSize?: number
+  sortKey?: string | null
+  sortDirection?: SortDirection
+  totalRecords?: number
+  records?: ImportListExclusionResource[] | null
 }
-type ImportListExclusionBulkResource = { ids?: (number[] | null) | undefined }
+type ImportListExclusionBulkResource = { ids?: number[] | null }
 type AlternativeTitle = {
-  id?: number | undefined
-  sourceType?: SourceType | undefined
-  movieMetadataId?: number | undefined
-  title?: (string | null) | undefined
-  cleanTitle?: (string | null) | undefined
+  id?: number
+  sourceType?: SourceType
+  movieMetadataId?: number
+  title?: string | null
+  cleanTitle?: string | null
 }
 type MovieTranslation = {
-  id?: number | undefined
-  movieMetadataId?: number | undefined
-  title?: (string | null) | undefined
-  cleanTitle?: (string | null) | undefined
-  overview?: (string | null) | undefined
-  language?: Language | undefined
+  id?: number
+  movieMetadataId?: number
+  title?: string | null
+  cleanTitle?: string | null
+  overview?: string | null
+  language?: Language
 }
 type MovieMetadata = {
-  id?: number | undefined
-  tmdbId?: number | undefined
-  images?: (MediaCover[] | null) | undefined
-  genres?: (string[] | null) | undefined
-  keywords?: (string[] | null) | undefined
-  inCinemas?: (string | null) | undefined
-  physicalRelease?: (string | null) | undefined
-  digitalRelease?: (string | null) | undefined
-  certification?: (string | null) | undefined
-  year?: number | undefined
-  ratings?: Ratings | undefined
-  collectionTmdbId?: number | undefined
-  collectionTitle?: (string | null) | undefined
-  lastInfoSync?: (string | null) | undefined
-  runtime?: number | undefined
-  website?: (string | null) | undefined
-  imdbId?: (string | null) | undefined
-  title?: (string | null) | undefined
-  cleanTitle?: (string | null) | undefined
-  sortTitle?: (string | null) | undefined
-  status?: MovieStatusType | undefined
-  overview?: (string | null) | undefined
-  alternativeTitles?: (AlternativeTitle[] | null) | undefined
-  translations?: (MovieTranslation[] | null) | undefined
-  secondaryYear?: (number | null) | undefined
-  youTubeTrailerId?: (string | null) | undefined
-  studio?: (string | null) | undefined
-  originalTitle?: (string | null) | undefined
-  cleanOriginalTitle?: (string | null) | undefined
-  originalLanguage?: Language | undefined
-  recommendations?: (number[] | null) | undefined
-  popularity?: number | undefined
-  isRecentMovie?: boolean | undefined
+  id?: number
+  tmdbId?: number
+  images?: MediaCover[] | null
+  genres?: string[] | null
+  keywords?: string[] | null
+  inCinemas?: string | null
+  physicalRelease?: string | null
+  digitalRelease?: string | null
+  certification?: string | null
+  year?: number
+  ratings?: Ratings
+  collectionTmdbId?: number
+  collectionTitle?: string | null
+  lastInfoSync?: string | null
+  runtime?: number
+  website?: string | null
+  imdbId?: string | null
+  title?: string | null
+  cleanTitle?: string | null
+  sortTitle?: string | null
+  status?: MovieStatusType
+  overview?: string | null
+  alternativeTitles?: AlternativeTitle[] | null
+  translations?: MovieTranslation[] | null
+  secondaryYear?: number | null
+  youTubeTrailerId?: string | null
+  studio?: string | null
+  originalTitle?: string | null
+  cleanOriginalTitle?: string | null
+  originalLanguage?: Language
+  recommendations?: number[] | null
+  popularity?: number
+  isRecentMovie?: boolean
 }
 type MovieCollection = {
-  id?: number | undefined
-  title?: (string | null) | undefined
-  cleanTitle?: (string | null) | undefined
-  sortTitle?: (string | null) | undefined
-  tmdbId?: number | undefined
-  overview?: (string | null) | undefined
-  monitored?: boolean | undefined
-  qualityProfileId?: number | undefined
-  rootFolderPath?: (string | null) | undefined
-  searchOnAdd?: boolean | undefined
-  minimumAvailability?: MovieStatusType | undefined
-  lastInfoSync?: (string | null) | undefined
-  images?: (MediaCover[] | null) | undefined
-  added?: string | undefined
-  movies?: (MovieMetadata[] | null) | undefined
-  tags?: (number[] | null) | undefined
+  id?: number
+  title?: string | null
+  cleanTitle?: string | null
+  sortTitle?: string | null
+  tmdbId?: number
+  overview?: string | null
+  monitored?: boolean
+  qualityProfileId?: number
+  rootFolderPath?: string | null
+  searchOnAdd?: boolean
+  minimumAvailability?: MovieStatusType
+  lastInfoSync?: string | null
+  images?: MediaCover[] | null
+  added?: string
+  movies?: MovieMetadata[] | null
+  tags?: number[] | null
 }
 type ImportListMoviesResource = {
-  id?: number | undefined
-  title?: (string | null) | undefined
-  sortTitle?: (string | null) | undefined
-  originalLanguage?: Language | undefined
-  status?: MovieStatusType | undefined
-  overview?: (string | null) | undefined
-  inCinemas?: (string | null) | undefined
-  physicalRelease?: (string | null) | undefined
-  digitalRelease?: (string | null) | undefined
-  images?: (MediaCover[] | null) | undefined
-  website?: (string | null) | undefined
-  remotePoster?: (string | null) | undefined
-  year?: number | undefined
-  youTubeTrailerId?: (string | null) | undefined
-  studio?: (string | null) | undefined
-  runtime?: number | undefined
-  imdbId?: (string | null) | undefined
-  tmdbId?: number | undefined
-  folder?: (string | null) | undefined
-  certification?: (string | null) | undefined
-  popularity?: number | undefined
-  genres?: (string[] | null) | undefined
-  ratings?: Ratings | undefined
-  collection?: MovieCollection | undefined
-  isExcluded?: boolean | undefined
-  isExisting?: boolean | undefined
-  isTrending?: boolean | undefined
-  isPopular?: boolean | undefined
-  isRecommendation?: boolean | undefined
-  lists?: (number[] | null) | undefined
+  id?: number
+  title?: string | null
+  sortTitle?: string | null
+  originalLanguage?: Language
+  status?: MovieStatusType
+  overview?: string | null
+  inCinemas?: string | null
+  physicalRelease?: string | null
+  digitalRelease?: string | null
+  images?: MediaCover[] | null
+  website?: string | null
+  remotePoster?: string | null
+  year?: number
+  youTubeTrailerId?: string | null
+  studio?: string | null
+  runtime?: number
+  imdbId?: string | null
+  tmdbId?: number
+  folder?: string | null
+  certification?: string | null
+  popularity?: number
+  genres?: string[] | null
+  ratings?: Ratings
+  collection?: MovieCollection
+  isExcluded?: boolean
+  isExisting?: boolean
+  isTrending?: boolean
+  isPopular?: boolean
+  isRecommendation?: boolean
+  lists?: number[] | null
 }
 type IndexerResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  fields?: (Field[] | null) | undefined
-  implementationName?: (string | null) | undefined
-  implementation?: (string | null) | undefined
-  configContract?: (string | null) | undefined
-  infoLink?: (string | null) | undefined
-  message?: ProviderMessage | undefined
-  tags?: (number[] | null) | undefined
-  presets?: (IndexerResource[] | null) | undefined
-  enableRss?: boolean | undefined
-  enableAutomaticSearch?: boolean | undefined
-  enableInteractiveSearch?: boolean | undefined
-  supportsRss?: boolean | undefined
-  supportsSearch?: boolean | undefined
-  protocol?: DownloadProtocol | undefined
-  priority?: number | undefined
-  downloadClientId?: number | undefined
+  id?: number
+  name?: string | null
+  fields?: Field[] | null
+  implementationName?: string | null
+  implementation?: string | null
+  configContract?: string | null
+  infoLink?: string | null
+  message?: ProviderMessage
+  tags?: number[] | null
+  presets?: IndexerResource[] | null
+  enableRss?: boolean
+  enableAutomaticSearch?: boolean
+  enableInteractiveSearch?: boolean
+  supportsRss?: boolean
+  supportsSearch?: boolean
+  protocol?: DownloadProtocol
+  priority?: number
+  downloadClientId?: number
 }
 type IndexerBulkResource = {
-  ids?: (number[] | null) | undefined
-  tags?: (number[] | null) | undefined
-  applyTags?: ApplyTags | undefined
-  enableRss?: (boolean | null) | undefined
-  enableAutomaticSearch?: (boolean | null) | undefined
-  enableInteractiveSearch?: (boolean | null) | undefined
-  priority?: (number | null) | undefined
+  ids?: number[] | null
+  tags?: number[] | null
+  applyTags?: ApplyTags
+  enableRss?: boolean | null
+  enableAutomaticSearch?: boolean | null
+  enableInteractiveSearch?: boolean | null
+  priority?: number | null
 }
 type IndexerConfigResource = {
-  id?: number | undefined
-  minimumAge?: number | undefined
-  maximumSize?: number | undefined
-  retention?: number | undefined
-  rssSyncInterval?: number | undefined
-  preferIndexerFlags?: boolean | undefined
-  availabilityDelay?: number | undefined
-  allowHardcodedSubs?: boolean | undefined
-  whitelistedHardcodedSubs?: (string | null) | undefined
+  id?: number
+  minimumAge?: number
+  maximumSize?: number
+  retention?: number
+  rssSyncInterval?: number
+  preferIndexerFlags?: boolean
+  availabilityDelay?: number
+  allowHardcodedSubs?: boolean
+  whitelistedHardcodedSubs?: string | null
 }
-type IndexerFlagResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  nameLower?: (string | null) | undefined
-}
-type LanguageResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  nameLower?: (string | null) | undefined
-}
-type LocalizationLanguageResource = { identifier?: (string | null) | undefined }
+type IndexerFlagResource = { id?: number; name?: string | null; nameLower?: string | null }
+type LanguageResource = { id?: number; name?: string | null; nameLower?: string | null }
+type LocalizationLanguageResource = { identifier?: string | null }
 type LogResource = {
-  id?: number | undefined
-  time?: string | undefined
-  exception?: (string | null) | undefined
-  exceptionType?: (string | null) | undefined
-  level?: (string | null) | undefined
-  logger?: (string | null) | undefined
-  message?: (string | null) | undefined
-  method?: (string | null) | undefined
+  id?: number
+  time?: string
+  exception?: string | null
+  exceptionType?: string | null
+  level?: string | null
+  logger?: string | null
+  message?: string | null
+  method?: string | null
 }
 type LogResourcePagingResource = {
-  page?: number | undefined
-  pageSize?: number | undefined
-  sortKey?: (string | null) | undefined
-  sortDirection?: SortDirection | undefined
-  totalRecords?: number | undefined
-  records?: (LogResource[] | null) | undefined
+  page?: number
+  pageSize?: number
+  sortKey?: string | null
+  sortDirection?: SortDirection
+  totalRecords?: number
+  records?: LogResource[] | null
 }
 type LogFileResource = {
-  id?: number | undefined
-  filename?: (string | null) | undefined
-  lastWriteTime?: string | undefined
-  contentsUrl?: (string | null) | undefined
-  downloadUrl?: (string | null) | undefined
+  id?: number
+  filename?: string | null
+  lastWriteTime?: string
+  contentsUrl?: string | null
+  downloadUrl?: string | null
 }
 type RejectionType = 'permanent' | 'temporary'
-type ImportRejectionResource = {
-  reason?: (string | null) | undefined
-  type?: RejectionType | undefined
-}
+type ImportRejectionResource = { reason?: string | null; type?: RejectionType }
 type ManualImportResource = {
-  id?: number | undefined
-  path?: (string | null) | undefined
-  relativePath?: (string | null) | undefined
-  folderName?: (string | null) | undefined
-  name?: (string | null) | undefined
-  size?: bigint | undefined
-  movie?: MovieResource | undefined
-  movieFileId?: (number | null) | undefined
-  releaseGroup?: (string | null) | undefined
-  quality?: QualityModel | undefined
-  languages?: (Language[] | null) | undefined
-  qualityWeight?: number | undefined
-  downloadId?: (string | null) | undefined
-  customFormats?: (CustomFormatResource[] | null) | undefined
-  customFormatScore?: number | undefined
-  indexerFlags?: number | undefined
-  rejections?: (ImportRejectionResource[] | null) | undefined
+  id?: number
+  path?: string | null
+  relativePath?: string | null
+  folderName?: string | null
+  name?: string | null
+  size?: bigint
+  movie?: MovieResource
+  movieFileId?: number | null
+  releaseGroup?: string | null
+  quality?: QualityModel
+  languages?: Language[] | null
+  qualityWeight?: number
+  downloadId?: string | null
+  customFormats?: CustomFormatResource[] | null
+  customFormatScore?: number
+  indexerFlags?: number
+  rejections?: ImportRejectionResource[] | null
 }
 type ManualImportReprocessResource = {
-  id?: number | undefined
-  path?: (string | null) | undefined
-  movieId?: number | undefined
-  movie?: MovieResource | undefined
-  quality?: QualityModel | undefined
-  languages?: (Language[] | null) | undefined
-  releaseGroup?: (string | null) | undefined
-  downloadId?: (string | null) | undefined
-  customFormats?: (CustomFormatResource[] | null) | undefined
-  customFormatScore?: number | undefined
-  indexerFlags?: number | undefined
-  rejections?: (ImportRejectionResource[] | null) | undefined
+  id?: number
+  path?: string | null
+  movieId?: number
+  movie?: MovieResource
+  quality?: QualityModel
+  languages?: Language[] | null
+  releaseGroup?: string | null
+  downloadId?: string | null
+  customFormats?: CustomFormatResource[] | null
+  customFormatScore?: number
+  indexerFlags?: number
+  rejections?: ImportRejectionResource[] | null
 }
 type ProperDownloadTypes = 'preferAndUpgrade' | 'doNotUpgrade' | 'doNotPrefer'
 type FileDateType = 'none' | 'cinemas' | 'release'
 type RescanAfterRefreshType = 'always' | 'afterManual' | 'never'
 type MediaManagementConfigResource = {
-  id?: number | undefined
-  autoUnmonitorPreviouslyDownloadedMovies?: boolean | undefined
-  recycleBin?: (string | null) | undefined
-  recycleBinCleanupDays?: number | undefined
-  downloadPropersAndRepacks?: ProperDownloadTypes | undefined
-  createEmptyMovieFolders?: boolean | undefined
-  deleteEmptyFolders?: boolean | undefined
-  fileDate?: FileDateType | undefined
-  rescanAfterRefresh?: RescanAfterRefreshType | undefined
-  autoRenameFolders?: boolean | undefined
-  pathsDefaultStatic?: boolean | undefined
-  setPermissionsLinux?: boolean | undefined
-  chmodFolder?: (string | null) | undefined
-  chownGroup?: (string | null) | undefined
-  skipFreeSpaceCheckWhenImporting?: boolean | undefined
-  minimumFreeSpaceWhenImporting?: number | undefined
-  copyUsingHardlinks?: boolean | undefined
-  useScriptImport?: boolean | undefined
-  scriptImportPath?: (string | null) | undefined
-  importExtraFiles?: boolean | undefined
-  extraFileExtensions?: (string | null) | undefined
-  enableMediaInfo?: boolean | undefined
+  id?: number
+  autoUnmonitorPreviouslyDownloadedMovies?: boolean
+  recycleBin?: string | null
+  recycleBinCleanupDays?: number
+  downloadPropersAndRepacks?: ProperDownloadTypes
+  createEmptyMovieFolders?: boolean
+  deleteEmptyFolders?: boolean
+  fileDate?: FileDateType
+  rescanAfterRefresh?: RescanAfterRefreshType
+  autoRenameFolders?: boolean
+  pathsDefaultStatic?: boolean
+  setPermissionsLinux?: boolean
+  chmodFolder?: string | null
+  chownGroup?: string | null
+  skipFreeSpaceCheckWhenImporting?: boolean
+  minimumFreeSpaceWhenImporting?: number
+  copyUsingHardlinks?: boolean
+  useScriptImport?: boolean
+  scriptImportPath?: string | null
+  importExtraFiles?: boolean
+  extraFileExtensions?: string | null
+  enableMediaInfo?: boolean
 }
 type MetadataResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  fields?: (Field[] | null) | undefined
-  implementationName?: (string | null) | undefined
-  implementation?: (string | null) | undefined
-  configContract?: (string | null) | undefined
-  infoLink?: (string | null) | undefined
-  message?: ProviderMessage | undefined
-  tags?: (number[] | null) | undefined
-  presets?: (MetadataResource[] | null) | undefined
-  enable?: boolean | undefined
+  id?: number
+  name?: string | null
+  fields?: Field[] | null
+  implementationName?: string | null
+  implementation?: string | null
+  configContract?: string | null
+  infoLink?: string | null
+  message?: ProviderMessage
+  tags?: number[] | null
+  presets?: MetadataResource[] | null
+  enable?: boolean
 }
 type TMDbCountryCode =
   | 'au'
@@ -920,147 +905,141 @@ type TMDbCountryCode =
   | 'ro'
   | 'es'
   | 'us'
-type MetadataConfigResource = {
-  id?: number | undefined
-  certificationCountry?: TMDbCountryCode | undefined
-}
+type MetadataConfigResource = { id?: number; certificationCountry?: TMDbCountryCode }
 type MovieEditorResource = {
-  movieIds?: (number[] | null) | undefined
-  monitored?: (boolean | null) | undefined
-  qualityProfileId?: (number | null) | undefined
-  minimumAvailability?: MovieStatusType | undefined
-  rootFolderPath?: (string | null) | undefined
-  tags?: (number[] | null) | undefined
-  applyTags?: ApplyTags | undefined
-  moveFiles?: boolean | undefined
-  deleteFiles?: boolean | undefined
-  addImportExclusion?: boolean | undefined
+  movieIds?: number[] | null
+  monitored?: boolean | null
+  qualityProfileId?: number | null
+  minimumAvailability?: MovieStatusType
+  rootFolderPath?: string | null
+  tags?: number[] | null
+  applyTags?: ApplyTags
+  moveFiles?: boolean
+  deleteFiles?: boolean
+  addImportExclusion?: boolean
 }
 type MovieFileListResource = {
-  movieFileIds?: (number[] | null) | undefined
-  languages?: (Language[] | null) | undefined
-  quality?: QualityModel | undefined
-  edition?: (string | null) | undefined
-  releaseGroup?: (string | null) | undefined
-  sceneName?: (string | null) | undefined
-  indexerFlags?: (number | null) | undefined
+  movieFileIds?: number[] | null
+  languages?: Language[] | null
+  quality?: QualityModel
+  edition?: string | null
+  releaseGroup?: string | null
+  sceneName?: string | null
+  indexerFlags?: number | null
 }
-type MovieFolderResource = { folder?: (string | null) | undefined }
+type MovieFolderResource = { folder?: string | null }
 type ColonReplacementFormat = 'delete' | 'dash' | 'spaceDash' | 'spaceDashSpace' | 'smart'
 type NamingConfigResource = {
-  id?: number | undefined
-  renameMovies?: boolean | undefined
-  replaceIllegalCharacters?: boolean | undefined
-  colonReplacementFormat?: ColonReplacementFormat | undefined
-  standardMovieFormat?: (string | null) | undefined
-  movieFolderFormat?: (string | null) | undefined
+  id?: number
+  renameMovies?: boolean
+  replaceIllegalCharacters?: boolean
+  colonReplacementFormat?: ColonReplacementFormat
+  standardMovieFormat?: string | null
+  movieFolderFormat?: string | null
 }
-type NamingExampleResource = {
-  movieExample?: (string | null) | undefined
-  movieFolderExample?: (string | null) | undefined
-}
+type NamingExampleResource = { movieExample?: string | null; movieFolderExample?: string | null }
 type NotificationResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  fields?: (Field[] | null) | undefined
-  implementationName?: (string | null) | undefined
-  implementation?: (string | null) | undefined
-  configContract?: (string | null) | undefined
-  infoLink?: (string | null) | undefined
-  message?: ProviderMessage | undefined
-  tags?: (number[] | null) | undefined
-  presets?: (NotificationResource[] | null) | undefined
-  link?: (string | null) | undefined
-  onGrab?: boolean | undefined
-  onDownload?: boolean | undefined
-  onUpgrade?: boolean | undefined
-  onRename?: boolean | undefined
-  onMovieAdded?: boolean | undefined
-  onMovieDelete?: boolean | undefined
-  onMovieFileDelete?: boolean | undefined
-  onMovieFileDeleteForUpgrade?: boolean | undefined
-  onHealthIssue?: boolean | undefined
-  includeHealthWarnings?: boolean | undefined
-  onHealthRestored?: boolean | undefined
-  onApplicationUpdate?: boolean | undefined
-  onManualInteractionRequired?: boolean | undefined
-  supportsOnGrab?: boolean | undefined
-  supportsOnDownload?: boolean | undefined
-  supportsOnUpgrade?: boolean | undefined
-  supportsOnRename?: boolean | undefined
-  supportsOnMovieAdded?: boolean | undefined
-  supportsOnMovieDelete?: boolean | undefined
-  supportsOnMovieFileDelete?: boolean | undefined
-  supportsOnMovieFileDeleteForUpgrade?: boolean | undefined
-  supportsOnHealthIssue?: boolean | undefined
-  supportsOnHealthRestored?: boolean | undefined
-  supportsOnApplicationUpdate?: boolean | undefined
-  supportsOnManualInteractionRequired?: boolean | undefined
-  testCommand?: (string | null) | undefined
+  id?: number
+  name?: string | null
+  fields?: Field[] | null
+  implementationName?: string | null
+  implementation?: string | null
+  configContract?: string | null
+  infoLink?: string | null
+  message?: ProviderMessage
+  tags?: number[] | null
+  presets?: NotificationResource[] | null
+  link?: string | null
+  onGrab?: boolean
+  onDownload?: boolean
+  onUpgrade?: boolean
+  onRename?: boolean
+  onMovieAdded?: boolean
+  onMovieDelete?: boolean
+  onMovieFileDelete?: boolean
+  onMovieFileDeleteForUpgrade?: boolean
+  onHealthIssue?: boolean
+  includeHealthWarnings?: boolean
+  onHealthRestored?: boolean
+  onApplicationUpdate?: boolean
+  onManualInteractionRequired?: boolean
+  supportsOnGrab?: boolean
+  supportsOnDownload?: boolean
+  supportsOnUpgrade?: boolean
+  supportsOnRename?: boolean
+  supportsOnMovieAdded?: boolean
+  supportsOnMovieDelete?: boolean
+  supportsOnMovieFileDelete?: boolean
+  supportsOnMovieFileDeleteForUpgrade?: boolean
+  supportsOnHealthIssue?: boolean
+  supportsOnHealthRestored?: boolean
+  supportsOnApplicationUpdate?: boolean
+  supportsOnManualInteractionRequired?: boolean
+  testCommand?: string | null
 }
 type ParsedMovieInfo = {
-  movieTitles?: (string[] | null) | undefined
-  originalTitle?: (string | null) | undefined
-  releaseTitle?: (string | null) | undefined
-  simpleReleaseTitle?: (string | null) | undefined
-  quality?: QualityModel | undefined
-  languages?: (Language[] | null) | undefined
-  releaseGroup?: (string | null) | undefined
-  releaseHash?: (string | null) | undefined
-  edition?: (string | null) | undefined
-  year?: number | undefined
-  imdbId?: (string | null) | undefined
-  tmdbId?: number | undefined
-  hardcodedSubs?: (string | null) | undefined
-  movieTitle?: (string | null) | undefined
-  primaryMovieTitle?: (string | null) | undefined
+  movieTitles?: string[] | null
+  originalTitle?: string | null
+  releaseTitle?: string | null
+  simpleReleaseTitle?: string | null
+  quality?: QualityModel
+  languages?: Language[] | null
+  releaseGroup?: string | null
+  releaseHash?: string | null
+  edition?: string | null
+  year?: number
+  imdbId?: string | null
+  tmdbId?: number
+  hardcodedSubs?: string | null
+  movieTitle?: string | null
+  primaryMovieTitle?: string | null
 }
 type ParseResource = {
-  id?: number | undefined
-  title?: (string | null) | undefined
-  parsedMovieInfo?: ParsedMovieInfo | undefined
-  movie?: MovieResource | undefined
-  languages?: (Language[] | null) | undefined
-  customFormats?: (CustomFormatResource[] | null) | undefined
-  customFormatScore?: number | undefined
+  id?: number
+  title?: string | null
+  parsedMovieInfo?: ParsedMovieInfo
+  movie?: MovieResource
+  languages?: Language[] | null
+  customFormats?: CustomFormatResource[] | null
+  customFormatScore?: number
 }
-type PingResource = { status?: (string | null) | undefined }
+type PingResource = { status?: string | null }
 type QualityDefinitionResource = {
-  id?: number | undefined
-  quality?: Quality | undefined
-  title?: (string | null) | undefined
-  weight?: number | undefined
-  minSize?: (number | null) | undefined
-  maxSize?: (number | null) | undefined
-  preferredSize?: (number | null) | undefined
+  id?: number
+  quality?: Quality
+  title?: string | null
+  weight?: number
+  minSize?: number | null
+  maxSize?: number | null
+  preferredSize?: number | null
 }
-type QualityDefinitionLimitsResource = { min?: number | undefined; max?: number | undefined }
+type QualityDefinitionLimitsResource = { min?: number; max?: number }
 type QualityProfileQualityItemResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  quality?: Quality | undefined
-  items?: (QualityProfileQualityItemResource[] | null) | undefined
-  allowed?: boolean | undefined
+  id?: number
+  name?: string | null
+  quality?: Quality
+  items?: QualityProfileQualityItemResource[] | null
+  allowed?: boolean
 }
 type ProfileFormatItemResource = {
-  id?: number | undefined
-  format?: number | undefined
-  name?: (string | null) | undefined
-  score?: number | undefined
+  id?: number
+  format?: number
+  name?: string | null
+  score?: number
 }
 type QualityProfileResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  upgradeAllowed?: boolean | undefined
-  cutoff?: number | undefined
-  items?: (QualityProfileQualityItemResource[] | null) | undefined
-  minFormatScore?: number | undefined
-  cutoffFormatScore?: number | undefined
-  minUpgradeFormatScore?: number | undefined
-  formatItems?: (ProfileFormatItemResource[] | null) | undefined
-  language?: Language | undefined
+  id?: number
+  name?: string | null
+  upgradeAllowed?: boolean
+  cutoff?: number
+  items?: QualityProfileQualityItemResource[] | null
+  minFormatScore?: number
+  cutoffFormatScore?: number
+  minUpgradeFormatScore?: number
+  formatItems?: ProfileFormatItemResource[] | null
+  language?: Language
 }
-type QueueBulkResource = { ids?: (number[] | null) | undefined }
+type QueueBulkResource = { ids?: number[] | null }
 type QueueStatus =
   | 'unknown'
   | 'queued'
@@ -1082,236 +1061,226 @@ type TrackedDownloadState =
   | 'failedPending'
   | 'failed'
   | 'ignored'
-type TrackedDownloadStatusMessage = {
-  title?: (string | null) | undefined
-  messages?: (string[] | null) | undefined
-}
+type TrackedDownloadStatusMessage = { title?: string | null; messages?: string[] | null }
 type QueueResource = {
-  id?: number | undefined
-  movieId?: (number | null) | undefined
-  movie?: MovieResource | undefined
-  languages?: (Language[] | null) | undefined
-  quality?: QualityModel | undefined
-  customFormats?: (CustomFormatResource[] | null) | undefined
-  customFormatScore?: number | undefined
-  size?: number | undefined
-  title?: (string | null) | undefined
-  estimatedCompletionTime?: (string | null) | undefined
-  added?: (string | null) | undefined
-  status?: QueueStatus | undefined
-  trackedDownloadStatus?: TrackedDownloadStatus | undefined
-  trackedDownloadState?: TrackedDownloadState | undefined
-  statusMessages?: (TrackedDownloadStatusMessage[] | null) | undefined
-  errorMessage?: (string | null) | undefined
-  downloadId?: (string | null) | undefined
-  protocol?: DownloadProtocol | undefined
-  downloadClient?: (string | null) | undefined
-  downloadClientHasPostImportCategory?: boolean | undefined
-  indexer?: (string | null) | undefined
-  outputPath?: (string | null) | undefined
-  sizeleft?: number | undefined
-  timeleft?: (string | null) | undefined
+  id?: number
+  movieId?: number | null
+  movie?: MovieResource
+  languages?: Language[] | null
+  quality?: QualityModel
+  customFormats?: CustomFormatResource[] | null
+  customFormatScore?: number
+  size?: number
+  title?: string | null
+  estimatedCompletionTime?: string | null
+  added?: string | null
+  status?: QueueStatus
+  trackedDownloadStatus?: TrackedDownloadStatus
+  trackedDownloadState?: TrackedDownloadState
+  statusMessages?: TrackedDownloadStatusMessage[] | null
+  errorMessage?: string | null
+  downloadId?: string | null
+  protocol?: DownloadProtocol
+  downloadClient?: string | null
+  downloadClientHasPostImportCategory?: boolean
+  indexer?: string | null
+  outputPath?: string | null
+  sizeleft?: number
+  timeleft?: string | null
 }
 type QueueResourcePagingResource = {
-  page?: number | undefined
-  pageSize?: number | undefined
-  sortKey?: (string | null) | undefined
-  sortDirection?: SortDirection | undefined
-  totalRecords?: number | undefined
-  records?: (QueueResource[] | null) | undefined
+  page?: number
+  pageSize?: number
+  sortKey?: string | null
+  sortDirection?: SortDirection
+  totalRecords?: number
+  records?: QueueResource[] | null
 }
 type QueueStatusResource = {
-  id?: number | undefined
-  totalCount?: number | undefined
-  count?: number | undefined
-  unknownCount?: number | undefined
-  errors?: boolean | undefined
-  warnings?: boolean | undefined
-  unknownErrors?: boolean | undefined
-  unknownWarnings?: boolean | undefined
+  id?: number
+  totalCount?: number
+  count?: number
+  unknownCount?: number
+  errors?: boolean
+  warnings?: boolean
+  unknownErrors?: boolean
+  unknownWarnings?: boolean
 }
-type ReleaseHistoryResource = {
-  grabbed?: (string | null) | undefined
-  failed?: (string | null) | undefined
-}
+type ReleaseHistoryResource = { grabbed?: string | null; failed?: string | null }
 type ReleaseResource = {
-  id?: number | undefined
-  guid?: (string | null) | undefined
-  quality?: QualityModel | undefined
-  customFormats?: (CustomFormatResource[] | null) | undefined
-  customFormatScore?: number | undefined
-  history?: ReleaseHistoryResource | undefined
-  qualityWeight?: number | undefined
-  age?: number | undefined
-  ageHours?: number | undefined
-  ageMinutes?: number | undefined
-  size?: bigint | undefined
-  indexerId?: number | undefined
-  indexer?: (string | null) | undefined
-  releaseGroup?: (string | null) | undefined
-  subGroup?: (string | null) | undefined
-  releaseHash?: (string | null) | undefined
-  title?: (string | null) | undefined
-  sceneSource?: boolean | undefined
-  movieTitles?: (string[] | null) | undefined
-  languages?: (Language[] | null) | undefined
-  mappedMovieId?: (number | null) | undefined
-  approved?: boolean | undefined
-  temporarilyRejected?: boolean | undefined
-  rejected?: boolean | undefined
-  tmdbId?: number | undefined
-  imdbId?: number | undefined
-  rejections?: (string[] | null) | undefined
-  publishDate?: string | undefined
-  commentUrl?: (string | null) | undefined
-  downloadUrl?: (string | null) | undefined
-  infoUrl?: (string | null) | undefined
-  movieRequested?: boolean | undefined
-  downloadAllowed?: boolean | undefined
-  releaseWeight?: number | undefined
-  edition?: (string | null) | undefined
-  magnetUrl?: (string | null) | undefined
-  infoHash?: (string | null) | undefined
-  seeders?: (number | null) | undefined
-  leechers?: (number | null) | undefined
-  protocol?: DownloadProtocol | undefined
-  indexerFlags?: { [x: string]: unknown } | undefined
-  movieId?: (number | null) | undefined
-  downloadClientId?: (number | null) | undefined
-  downloadClient?: (string | null) | undefined
-  shouldOverride?: (boolean | null) | undefined
+  id?: number
+  guid?: string | null
+  quality?: QualityModel
+  customFormats?: CustomFormatResource[] | null
+  customFormatScore?: number
+  history?: ReleaseHistoryResource
+  qualityWeight?: number
+  age?: number
+  ageHours?: number
+  ageMinutes?: number
+  size?: bigint
+  indexerId?: number
+  indexer?: string | null
+  releaseGroup?: string | null
+  subGroup?: string | null
+  releaseHash?: string | null
+  title?: string | null
+  sceneSource?: boolean
+  movieTitles?: string[] | null
+  languages?: Language[] | null
+  mappedMovieId?: number | null
+  approved?: boolean
+  temporarilyRejected?: boolean
+  rejected?: boolean
+  tmdbId?: number
+  imdbId?: number
+  rejections?: string[] | null
+  publishDate?: string
+  commentUrl?: string | null
+  downloadUrl?: string | null
+  infoUrl?: string | null
+  movieRequested?: boolean
+  downloadAllowed?: boolean
+  releaseWeight?: number
+  edition?: string | null
+  magnetUrl?: string | null
+  infoHash?: string | null
+  seeders?: number | null
+  leechers?: number | null
+  protocol?: DownloadProtocol
+  indexerFlags?: any
+  movieId?: number | null
+  downloadClientId?: number | null
+  downloadClient?: string | null
+  shouldOverride?: boolean | null
 }
 type ReleaseProfileResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  enabled?: boolean | undefined
-  required?: { [x: string]: unknown } | undefined
-  ignored?: { [x: string]: unknown } | undefined
-  indexerId?: number | undefined
-  tags?: (number[] | null) | undefined
+  id?: number
+  name?: string | null
+  enabled?: boolean
+  required?: any
+  ignored?: any
+  indexerId?: number
+  tags?: number[] | null
 }
 type RemotePathMappingResource = {
-  id?: number | undefined
-  host?: (string | null) | undefined
-  remotePath?: (string | null) | undefined
-  localPath?: (string | null) | undefined
+  id?: number
+  host?: string | null
+  remotePath?: string | null
+  localPath?: string | null
 }
 type RenameMovieResource = {
-  id?: number | undefined
-  movieId?: number | undefined
-  movieFileId?: number | undefined
-  existingPath?: (string | null) | undefined
-  newPath?: (string | null) | undefined
+  id?: number
+  movieId?: number
+  movieFileId?: number
+  existingPath?: string | null
+  newPath?: string | null
 }
-type UnmappedFolder = {
-  name?: (string | null) | undefined
-  path?: (string | null) | undefined
-  relativePath?: (string | null) | undefined
-}
+type UnmappedFolder = { name?: string | null; path?: string | null; relativePath?: string | null }
 type RootFolderResource = {
-  id?: number | undefined
-  path?: (string | null) | undefined
-  accessible?: boolean | undefined
-  freeSpace?: (bigint | null) | undefined
-  unmappedFolders?: (UnmappedFolder[] | null) | undefined
+  id?: number
+  path?: string | null
+  accessible?: boolean
+  freeSpace?: bigint | null
+  unmappedFolders?: UnmappedFolder[] | null
 }
 type RuntimeMode = 'console' | 'service' | 'tray'
 type DatabaseType = 'sqLite' | 'postgreSQL'
 type SystemResource = {
-  appName?: (string | null) | undefined
-  instanceName?: (string | null) | undefined
-  version?: (string | null) | undefined
-  buildTime?: string | undefined
-  isDebug?: boolean | undefined
-  isProduction?: boolean | undefined
-  isAdmin?: boolean | undefined
-  isUserInteractive?: boolean | undefined
-  startupPath?: (string | null) | undefined
-  appData?: (string | null) | undefined
-  osName?: (string | null) | undefined
-  osVersion?: (string | null) | undefined
-  isNetCore?: boolean | undefined
-  isLinux?: boolean | undefined
-  isOsx?: boolean | undefined
-  isWindows?: boolean | undefined
-  isDocker?: boolean | undefined
-  isContainerized?: boolean | undefined
-  mode?: RuntimeMode | undefined
-  branch?: (string | null) | undefined
-  databaseType?: DatabaseType | undefined
-  databaseVersion?: (string | null) | undefined
-  authentication?: AuthenticationType | undefined
-  migrationVersion?: number | undefined
-  urlBase?: (string | null) | undefined
-  runtimeVersion?: (string | null) | undefined
-  runtimeName?: (string | null) | undefined
-  startTime?: string | undefined
-  packageVersion?: (string | null) | undefined
-  packageAuthor?: (string | null) | undefined
-  packageUpdateMechanism?: UpdateMechanism | undefined
-  packageUpdateMechanismMessage?: (string | null) | undefined
+  appName?: string | null
+  instanceName?: string | null
+  version?: string | null
+  buildTime?: string
+  isDebug?: boolean
+  isProduction?: boolean
+  isAdmin?: boolean
+  isUserInteractive?: boolean
+  startupPath?: string | null
+  appData?: string | null
+  osName?: string | null
+  osVersion?: string | null
+  isNetCore?: boolean
+  isLinux?: boolean
+  isOsx?: boolean
+  isWindows?: boolean
+  isDocker?: boolean
+  isContainerized?: boolean
+  mode?: RuntimeMode
+  branch?: string | null
+  databaseType?: DatabaseType
+  databaseVersion?: string | null
+  authentication?: AuthenticationType
+  migrationVersion?: number
+  urlBase?: string | null
+  runtimeVersion?: string | null
+  runtimeName?: string | null
+  startTime?: string
+  packageVersion?: string | null
+  packageAuthor?: string | null
+  packageUpdateMechanism?: UpdateMechanism
+  packageUpdateMechanismMessage?: string | null
 }
-type SystemShutdownResource = { shuttingDown?: boolean | undefined }
-type SystemRestartResource = { restarting?: boolean | undefined }
-type TagResource = { id?: number | undefined; label?: (string | null) | undefined }
+type SystemShutdownResource = { shuttingDown?: boolean }
+type SystemRestartResource = { restarting?: boolean }
+type TagResource = { id?: number; label?: string | null }
 type TagDetailsResource = {
-  id?: number | undefined
-  label?: (string | null) | undefined
-  delayProfileIds?: (number[] | null) | undefined
-  importListIds?: (number[] | null) | undefined
-  notificationIds?: (number[] | null) | undefined
-  releaseProfileIds?: (number[] | null) | undefined
-  indexerIds?: (number[] | null) | undefined
-  downloadClientIds?: (number[] | null) | undefined
-  autoTagIds?: (number[] | null) | undefined
-  movieIds?: (number[] | null) | undefined
+  id?: number
+  label?: string | null
+  delayProfileIds?: number[] | null
+  importListIds?: number[] | null
+  notificationIds?: number[] | null
+  releaseProfileIds?: number[] | null
+  indexerIds?: number[] | null
+  downloadClientIds?: number[] | null
+  autoTagIds?: number[] | null
+  movieIds?: number[] | null
 }
 type TaskResource = {
-  id?: number | undefined
-  name?: (string | null) | undefined
-  taskName?: (string | null) | undefined
-  interval?: number | undefined
-  lastExecution?: string | undefined
-  lastStartTime?: string | undefined
-  nextExecution?: string | undefined
-  lastDuration?: string | undefined
+  id?: number
+  name?: string | null
+  taskName?: string | null
+  interval?: number
+  lastExecution?: string
+  lastStartTime?: string
+  nextExecution?: string
+  lastDuration?: string
 }
 type MovieRuntimeFormatType = 'hoursMinutes' | 'minutes'
 type UiConfigResource = {
-  id?: number | undefined
-  firstDayOfWeek?: number | undefined
-  calendarWeekColumnHeader?: (string | null) | undefined
-  movieRuntimeFormat?: MovieRuntimeFormatType | undefined
-  shortDateFormat?: (string | null) | undefined
-  longDateFormat?: (string | null) | undefined
-  timeFormat?: (string | null) | undefined
-  showRelativeDates?: boolean | undefined
-  enableColorImpairedMode?: boolean | undefined
-  movieInfoLanguage?: number | undefined
-  uiLanguage?: number | undefined
-  theme?: (string | null) | undefined
+  id?: number
+  firstDayOfWeek?: number
+  calendarWeekColumnHeader?: string | null
+  movieRuntimeFormat?: MovieRuntimeFormatType
+  shortDateFormat?: string | null
+  longDateFormat?: string | null
+  timeFormat?: string | null
+  showRelativeDates?: boolean
+  enableColorImpairedMode?: boolean
+  movieInfoLanguage?: number
+  uiLanguage?: number
+  theme?: string | null
 }
-type UpdateChanges = { new?: (string[] | null) | undefined; fixed?: (string[] | null) | undefined }
+type UpdateChanges = { new?: string[] | null; fixed?: string[] | null }
 type UpdateResource = {
-  id?: number | undefined
-  version?: (string | null) | undefined
-  branch?: (string | null) | undefined
-  releaseDate?: string | undefined
-  fileName?: (string | null) | undefined
-  url?: (string | null) | undefined
-  installed?: boolean | undefined
-  installedOn?: (string | null) | undefined
-  installable?: boolean | undefined
-  latest?: boolean | undefined
-  changes?: UpdateChanges | undefined
-  hash?: (string | null) | undefined
+  id?: number
+  version?: string | null
+  branch?: string | null
+  releaseDate?: string
+  fileName?: string | null
+  url?: string | null
+  installed?: boolean
+  installedOn?: string | null
+  installable?: boolean
+  latest?: boolean
+  changes?: UpdateChanges
+  hash?: string | null
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
     '/api/v3/alttitle': {
       $get: {
-        input: { query: { movieId?: number | undefined; movieMetadataId?: number | undefined } }
+        input: { query: { movieId?: unknown; movieMetadataId?: unknown } }
         output: AlternativeTitleResource[]
         outputFormat: 'json'
         status: 200
@@ -1321,19 +1290,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/alttitle/:id': {
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: AlternativeTitleResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api': { $get: { input: {}; output: ApiInfoResource; outputFormat: 'json'; status: 200 } }
   } & {
     '/login/sso': {
       $get: {
-        input: { query: { returnUrl?: string | undefined } }
+        input: { query: { returnUrl?: string; rememberMe?: string } }
         output: {}
         outputFormat: string
         status: 302
@@ -1343,24 +1312,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/login': {
       $post:
         | {
-            input: { query: { returnUrl?: string | undefined } } & {
-              form: {
-                username?: string | undefined
-                password?: string | undefined
-                rememberMe?: string | undefined
-              }
+            input: { query: { returnUrl?: string } } & {
+              form: { username?: string; password?: string; rememberMe?: boolean }
             }
             output: {}
             outputFormat: string
             status: 302
           }
         | {
-            input: { query: { returnUrl?: string | undefined } } & {
-              form: {
-                username?: string | undefined
-                password?: string | undefined
-                rememberMe?: string | undefined
-              }
+            input: { query: { returnUrl?: string } } & {
+              form: { username?: string; password?: string; rememberMe?: boolean }
             }
             output: ProblemDetails
             outputFormat: 'json'
@@ -1395,15 +1356,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: string
             status: 404
           }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: AutoTaggingResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/autotagging/schema': {
@@ -1421,24 +1382,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/system/backup/:id': {
       $delete:
-        | {
-            input: { param: { id: number } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: any; outputFormat: 'json'; status: 200 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/system/backup/restore/:id': {
       $post:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: BackupRestoreResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/system/backup/restore/upload': {
@@ -1451,12 +1407,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?: number | undefined
-            pageSize?: number | undefined
-            sortKey?: string | undefined
-            sortDirection?: SortDirection | undefined
-            movieIds?: number[] | undefined
-            protocols?: DownloadProtocol[] | undefined
+            page?: unknown
+            pageSize?: unknown
+            sortKey?: string
+            sortDirection?: SortDirection
+            movieIds?: unknown
+            protocols?: unknown
           }
         }
         output: BlocklistResourcePagingResource
@@ -1467,7 +1423,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/blocklist/movie': {
       $get: {
-        input: { query: { movieId?: number | undefined } }
+        input: { query: { movieId?: unknown } }
         output: BlocklistResource[]
         outputFormat: 'json'
         status: 200
@@ -1475,13 +1431,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/blocklist/:id': {
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/api/v3/blocklist/bulk': {
       $delete: {
         input: { json: BlocklistBulkResource }
-        output: { [x: string]: unknown }
+        output: any
         outputFormat: 'json'
         status: 200
       }
@@ -1489,14 +1445,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/calendar': {
       $get: {
-        input: {
-          query: {
-            start?: string | undefined
-            end?: string | undefined
-            unmonitored?: boolean | undefined
-            tags?: string | undefined
-          }
-        }
+        input: { query: { start?: string; end?: string; unmonitored?: string; tags?: string } }
         output: MovieResource[]
         outputFormat: 'json'
         status: 200
@@ -1507,11 +1456,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            pastDays?: number | undefined
-            futureDays?: number | undefined
-            tags?: string | undefined
-            unmonitored?: boolean | undefined
-            releaseTypes?: CalendarReleaseType[] | undefined
+            pastDays?: unknown
+            futureDays?: unknown
+            tags?: string
+            unmonitored?: string
+            releaseTypes?: unknown
           }
         }
         output: {}
@@ -1522,7 +1471,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/collection': {
       $get: {
-        input: { query: { tmdbId?: number | undefined } }
+        input: { query: { tmdbId?: unknown } }
         output: CollectionResource[]
         outputFormat: 'json'
         status: 200
@@ -1551,12 +1500,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: CollectionResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/command': {
@@ -1572,20 +1521,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/command/:id': {
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: CommandResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/credit': {
       $get: {
-        input: { query: { movieId?: number | undefined; movieMetadataId?: number | undefined } }
+        input: { query: { movieId?: unknown; movieMetadataId?: unknown } }
         output: CreditResource[]
         outputFormat: 'json'
         status: 200
@@ -1595,12 +1544,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/credit/:id': {
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: CreditResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/customfilter': {
@@ -1629,15 +1578,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: string
             status: 404
           }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: CustomFilterResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/customformat': {
@@ -1666,15 +1615,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: string
             status: 404
           }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: CustomFormatResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/customformat/bulk': {
@@ -1693,7 +1642,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete: {
         input: { json: CustomFormatBulkResource }
-        output: { [x: string]: unknown }
+        output: any
         outputFormat: 'json'
         status: 200
       }
@@ -1712,11 +1661,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?: number | undefined
-            pageSize?: number | undefined
-            sortKey?: string | undefined
-            sortDirection?: SortDirection | undefined
-            monitored?: boolean | undefined
+            page?: unknown
+            pageSize?: unknown
+            sortKey?: string
+            sortDirection?: SortDirection
+            monitored?: string
           }
         }
         output: MovieResourcePagingResource
@@ -1738,7 +1687,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/delayprofile/:id': {
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $put:
         | {
             input: { param: { id: string } } & { json: DelayProfileResource }
@@ -1754,17 +1703,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: DelayProfileResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/delayprofile/reorder/:id': {
       $put: {
-        input: { param: { id: number } } & { query: { after?: number | undefined } }
+        input: { param: { id: unknown } } & { query: { after?: unknown } }
         output: DelayProfileResource[]
         outputFormat: 'json'
         status: 200
@@ -1779,13 +1728,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: { input: {}; output: DownloadClientResource[]; outputFormat: 'json'; status: 200 }
       $post:
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: DownloadClientResource }
+            input: { query: { forceSave?: string } } & { json: DownloadClientResource }
             output: DownloadClientResource
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: DownloadClientResource }
+            input: { query: { forceSave?: string } } & { json: DownloadClientResource }
             output: {}
             outputFormat: string
             status: 404
@@ -1795,7 +1744,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/downloadclient/:id': {
       $put:
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: DownloadClientResource
             }
             output: DownloadClientResource
@@ -1803,27 +1752,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: DownloadClientResource
             }
             output: {}
             outputFormat: string
             status: 404
           }
-      $delete: {
-        input: { param: { id: number } }
-        output: { [x: string]: unknown }
-        outputFormat: 'json'
-        status: 200
-      }
+      $delete: { input: { param: { id: unknown } }; output: any; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: DownloadClientResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/downloadclient/bulk': {
@@ -1842,7 +1786,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete: {
         input: { json: DownloadClientBulkResource }
-        output: { [x: string]: unknown }
+        output: any
         outputFormat: 'json'
         status: 200
       }
@@ -1854,7 +1798,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/downloadclient/test': {
       $post: {
-        input: { query: { forceTest?: boolean | undefined } } & { json: DownloadClientResource }
+        input: { query: { forceTest?: string } } & { json: DownloadClientResource }
         output: {}
         outputFormat: string
         status: 204
@@ -1896,17 +1840,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: DownloadClientConfigResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/extrafile': {
       $get: {
-        input: { query: { movieId?: number | undefined } }
+        input: { query: { movieId?: unknown } }
         output: ExtraFileResource[]
         outputFormat: 'json'
         status: 200
@@ -1917,9 +1861,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            path?: string | undefined
-            includeFiles?: boolean | undefined
-            allowFoldersWithoutTrailingSlashes?: boolean | undefined
+            path?: string
+            includeFiles?: string
+            allowFoldersWithoutTrailingSlashes?: string
           }
         }
         output: FileSystemResult
@@ -1930,7 +1874,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/filesystem/type': {
       $get: {
-        input: { query: { path?: string | undefined } }
+        input: { query: { path?: string } }
         output: FileSystemTypeResource
         outputFormat: 'json'
         status: 200
@@ -1939,7 +1883,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/filesystem/mediafiles': {
       $get: {
-        input: { query: { path?: string | undefined } }
+        input: { query: { path?: string } }
         output: FileSystemMediaFileResource[]
         outputFormat: 'json'
         status: 200
@@ -1954,16 +1898,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?: number | undefined
-            pageSize?: number | undefined
-            sortKey?: string | undefined
-            sortDirection?: SortDirection | undefined
-            includeMovie?: boolean | undefined
-            eventType?: number[] | undefined
-            downloadId?: string | undefined
-            movieIds?: number[] | undefined
-            languages?: number[] | undefined
-            quality?: number[] | undefined
+            page?: unknown
+            pageSize?: unknown
+            sortKey?: string
+            sortDirection?: SortDirection
+            includeMovie?: string
+            eventType?: unknown
+            downloadId?: string
+            movieIds?: unknown
+            languages?: unknown
+            quality?: unknown
           }
         }
         output: HistoryResourcePagingResource
@@ -1975,11 +1919,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/history/since': {
       $get: {
         input: {
-          query: {
-            date?: string | undefined
-            eventType?: MovieHistoryEventType | undefined
-            includeMovie?: boolean | undefined
-          }
+          query: { date?: string; eventType?: MovieHistoryEventType; includeMovie?: string }
         }
         output: HistoryResource[]
         outputFormat: 'json'
@@ -1990,11 +1930,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/history/movie': {
       $get: {
         input: {
-          query: {
-            movieId?: number | undefined
-            eventType?: MovieHistoryEventType | undefined
-            includeMovie?: boolean | undefined
-          }
+          query: { movieId?: unknown; eventType?: MovieHistoryEventType; includeMovie?: string }
         }
         output: HistoryResource[]
         outputFormat: 'json'
@@ -2003,12 +1939,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/history/failed/:id': {
-      $post: {
-        input: { param: { id: number } }
-        output: { [x: string]: unknown }
-        outputFormat: 'json'
-        status: 200
-      }
+      $post: { input: { param: { id: unknown } }; output: any; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/api/v3/config/host': {
@@ -2031,25 +1962,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: HostConfigResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/importlist': {
       $get: { input: {}; output: ImportListResource[]; outputFormat: 'json'; status: 200 }
       $post:
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: ImportListResource }
+            input: { query: { forceSave?: string } } & { json: ImportListResource }
             output: ImportListResource
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: ImportListResource }
+            input: { query: { forceSave?: string } } & { json: ImportListResource }
             output: {}
             outputFormat: string
             status: 404
@@ -2059,7 +1990,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/importlist/:id': {
       $put:
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: ImportListResource
             }
             output: ImportListResource
@@ -2067,27 +1998,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: ImportListResource
             }
             output: {}
             outputFormat: string
             status: 404
           }
-      $delete: {
-        input: { param: { id: number } }
-        output: { [x: string]: unknown }
-        outputFormat: 'json'
-        status: 200
-      }
+      $delete: { input: { param: { id: unknown } }; output: any; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: ImportListResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/importlist/bulk': {
@@ -2101,7 +2027,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: ImportListBulkResource }; output: {}; outputFormat: string; status: 400 }
       $delete: {
         input: { json: ImportListBulkResource }
-        output: { [x: string]: unknown }
+        output: any
         outputFormat: 'json'
         status: 200
       }
@@ -2113,7 +2039,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/importlist/test': {
       $post: {
-        input: { query: { forceTest?: boolean | undefined } } & { json: ImportListResource }
+        input: { query: { forceTest?: string } } & { json: ImportListResource }
         output: {}
         outputFormat: string
         status: 204
@@ -2155,12 +2081,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: ImportListConfigResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/exclusions': {
@@ -2184,10 +2110,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?: number | undefined
-            pageSize?: number | undefined
-            sortKey?: string | undefined
-            sortDirection?: SortDirection | undefined
+            page?: unknown
+            pageSize?: unknown
+            sortKey?: string
+            sortDirection?: SortDirection
           }
         }
         output: ImportListExclusionResourcePagingResource
@@ -2210,15 +2136,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: string
             status: 404
           }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: ImportListExclusionResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/exclusions/bulk': {
@@ -2230,7 +2156,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $delete: {
         input: { json: ImportListExclusionBulkResource }
-        output: { [x: string]: unknown }
+        output: any
         outputFormat: 'json'
         status: 200
       }
@@ -2240,9 +2166,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            includeRecommendations?: boolean | undefined
-            includeTrending?: boolean | undefined
-            includePopular?: boolean | undefined
+            includeRecommendations?: string
+            includeTrending?: string
+            includePopular?: string
           }
         }
         output: ImportListMoviesResource[]
@@ -2261,13 +2187,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: { input: {}; output: IndexerResource[]; outputFormat: 'json'; status: 200 }
       $post:
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: IndexerResource }
+            input: { query: { forceSave?: string } } & { json: IndexerResource }
             output: IndexerResource
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: IndexerResource }
+            input: { query: { forceSave?: string } } & { json: IndexerResource }
             output: {}
             outputFormat: string
             status: 404
@@ -2277,7 +2203,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/indexer/:id': {
       $put:
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: IndexerResource
             }
             output: IndexerResource
@@ -2285,27 +2211,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: IndexerResource
             }
             output: {}
             outputFormat: string
             status: 404
           }
-      $delete: {
-        input: { param: { id: number } }
-        output: { [x: string]: unknown }
-        outputFormat: 'json'
-        status: 200
-      }
+      $delete: { input: { param: { id: unknown } }; output: any; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: IndexerResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/indexer/bulk': {
@@ -2319,7 +2240,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: IndexerBulkResource }; output: {}; outputFormat: string; status: 400 }
       $delete: {
         input: { json: IndexerBulkResource }
-        output: { [x: string]: unknown }
+        output: any
         outputFormat: 'json'
         status: 200
       }
@@ -2331,7 +2252,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/indexer/test': {
       $post: {
-        input: { query: { forceTest?: boolean | undefined } } & { json: IndexerResource }
+        input: { query: { forceTest?: string } } & { json: IndexerResource }
         output: {}
         outputFormat: string
         status: 204
@@ -2373,12 +2294,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: IndexerConfigResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/indexerflag': {
@@ -2392,12 +2313,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/language/:id': {
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: LanguageResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/localization': { $get: { input: {}; output: {}; outputFormat: string; status: 200 } }
@@ -2410,11 +2331,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?: number | undefined
-            pageSize?: number | undefined
-            sortKey?: string | undefined
-            sortDirection?: SortDirection | undefined
-            level?: string | undefined
+            page?: unknown
+            pageSize?: unknown
+            sortKey?: string
+            sortDirection?: SortDirection
+            level?: string
           }
         }
         output: LogResourcePagingResource
@@ -2442,10 +2363,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            folder?: string | undefined
-            downloadId?: string | undefined
-            movieId?: number | undefined
-            filterExistingFiles?: boolean | undefined
+            folder?: string
+            downloadId?: string
+            movieId?: unknown
+            filterExistingFiles?: string
           }
         }
         output: ManualImportResource[]
@@ -2469,7 +2390,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/mediacover/:movieId/:filename': {
       $get: {
-        input: { param: { movieId: number; filename: string } }
+        input: { param: { movieId: unknown; filename: string } }
         output: {}
         outputFormat: string
         status: 404
@@ -2496,25 +2417,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: MediaManagementConfigResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/metadata': {
       $get: { input: {}; output: MetadataResource[]; outputFormat: 'json'; status: 200 }
       $post:
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: MetadataResource }
+            input: { query: { forceSave?: string } } & { json: MetadataResource }
             output: MetadataResource
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: MetadataResource }
+            input: { query: { forceSave?: string } } & { json: MetadataResource }
             output: {}
             outputFormat: string
             status: 404
@@ -2524,7 +2445,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/metadata/:id': {
       $put:
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: MetadataResource
             }
             output: MetadataResource
@@ -2532,27 +2453,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: MetadataResource
             }
             output: {}
             outputFormat: string
             status: 404
           }
-      $delete: {
-        input: { param: { id: number } }
-        output: { [x: string]: unknown }
-        outputFormat: 'json'
-        status: 200
-      }
+      $delete: { input: { param: { id: unknown } }; output: any; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: MetadataResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/metadata/schema': {
@@ -2561,7 +2477,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/metadata/test': {
       $post: {
-        input: { query: { forceTest?: boolean | undefined } } & { json: MetadataResource }
+        input: { query: { forceTest?: string } } & { json: MetadataResource }
         output: {}
         outputFormat: string
         status: 204
@@ -2603,23 +2519,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: MetadataConfigResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/wanted/missing': {
       $get: {
         input: {
           query: {
-            page?: number | undefined
-            pageSize?: number | undefined
-            sortKey?: string | undefined
-            sortDirection?: SortDirection | undefined
-            monitored?: boolean | undefined
+            page?: unknown
+            pageSize?: unknown
+            sortKey?: string
+            sortDirection?: SortDirection
+            monitored?: string
           }
         }
         output: MovieResourcePagingResource
@@ -2630,13 +2546,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/movie': {
       $get: {
-        input: {
-          query: {
-            tmdbId?: number | undefined
-            excludeLocalCovers?: boolean | undefined
-            languageId?: number | undefined
-          }
-        }
+        input: { query: { tmdbId?: unknown; excludeLocalCovers?: string; languageId?: unknown } }
         output: MovieResource[]
         outputFormat: 'json'
         status: 200
@@ -2654,7 +2564,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/movie/:id': {
       $put:
         | {
-            input: { param: { id: string } } & { query: { moveFiles?: boolean | undefined } } & {
+            input: { param: { id: string } } & { query: { moveFiles?: string } } & {
               json: MovieResource
             }
             output: MovieResource
@@ -2662,7 +2572,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: string } } & { query: { moveFiles?: boolean | undefined } } & {
+            input: { param: { id: string } } & { query: { moveFiles?: string } } & {
               json: MovieResource
             }
             output: {}
@@ -2670,8 +2580,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
       $delete: {
-        input: { param: { id: number } } & {
-          query: { deleteFiles?: boolean | undefined; addImportExclusion?: boolean | undefined }
+        input: { param: { id: unknown } } & {
+          query: { deleteFiles?: string; addImportExclusion?: string }
         }
         output: {}
         outputFormat: string
@@ -2679,12 +2589,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: MovieResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/movie/editor': {
@@ -2698,7 +2608,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: MovieEditorResource }; output: {}; outputFormat: string; status: 400 }
       $delete: {
         input: { json: MovieEditorResource }
-        output: { [x: string]: unknown }
+        output: any
         outputFormat: 'json'
         status: 200
       }
@@ -2707,17 +2617,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/moviefile': {
       $get:
         | {
-            input: {
-              query: { movieId?: number[] | undefined; movieFileIds?: number[] | undefined }
-            }
+            input: { query: { movieId?: unknown; movieFileIds?: unknown } }
             output: MovieFileResource[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: { movieId?: number[] | undefined; movieFileIds?: number[] | undefined }
-            }
+            input: { query: { movieId?: unknown; movieFileIds?: unknown } }
             output: {}
             outputFormat: string
             status: 400
@@ -2739,16 +2645,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
       $delete:
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: MovieFileResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/moviefile/editor': {
@@ -2762,12 +2668,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/moviefile/bulk': {
       $delete:
-        | {
-            input: { json: MovieFileListResource }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: MovieFileListResource }; output: any; outputFormat: 'json'; status: 200 }
         | { input: { json: MovieFileListResource }; output: {}; outputFormat: string; status: 400 }
       $put: {
         input: { json: MovieFileResource[] }
@@ -2779,7 +2680,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/movie/:id/folder': {
       $get: {
-        input: { param: { id: number } }
+        input: { param: { id: unknown } }
         output: MovieFolderResource
         outputFormat: 'json'
         status: 200
@@ -2797,7 +2698,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/movie/lookup/tmdb': {
       $get: {
-        input: { query: { tmdbId?: number | undefined } }
+        input: { query: { tmdbId?: unknown } }
         output: MovieResource
         outputFormat: 'json'
         status: 200
@@ -2806,7 +2707,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/movie/lookup/imdb': {
       $get: {
-        input: { query: { imdbId?: string | undefined } }
+        input: { query: { imdbId?: string } }
         output: MovieResource
         outputFormat: 'json'
         status: 200
@@ -2815,7 +2716,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/movie/lookup': {
       $get: {
-        input: { query: { term?: string | undefined } }
+        input: { query: { term?: string } }
         output: MovieResource[]
         outputFormat: 'json'
         status: 200
@@ -2842,25 +2743,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: NamingConfigResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/config/naming/examples': {
       $get: {
         input: {
           query: {
-            renameMovies?: boolean | undefined
-            replaceIllegalCharacters?: boolean | undefined
-            colonReplacementFormat?: ColonReplacementFormat | undefined
-            standardMovieFormat?: string | undefined
-            movieFolderFormat?: string | undefined
-            id?: number | undefined
-            resourceName?: string | undefined
+            renameMovies?: string
+            replaceIllegalCharacters?: string
+            colonReplacementFormat?: ColonReplacementFormat
+            standardMovieFormat?: string
+            movieFolderFormat?: string
+            id?: unknown
+            resourceName?: string
           }
         }
         output: NamingExampleResource
@@ -2873,13 +2774,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: { input: {}; output: NotificationResource[]; outputFormat: 'json'; status: 200 }
       $post:
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: NotificationResource }
+            input: { query: { forceSave?: string } } & { json: NotificationResource }
             output: NotificationResource
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { query: { forceSave?: boolean | undefined } } & { json: NotificationResource }
+            input: { query: { forceSave?: string } } & { json: NotificationResource }
             output: {}
             outputFormat: string
             status: 404
@@ -2889,7 +2790,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/notification/:id': {
       $put:
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: NotificationResource
             }
             output: NotificationResource
@@ -2897,27 +2798,22 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 202
           }
         | {
-            input: { param: { id: number } } & { query: { forceSave?: boolean | undefined } } & {
+            input: { param: { id: unknown } } & { query: { forceSave?: string } } & {
               json: NotificationResource
             }
             output: {}
             outputFormat: string
             status: 404
           }
-      $delete: {
-        input: { param: { id: number } }
-        output: { [x: string]: unknown }
-        outputFormat: 'json'
-        status: 200
-      }
+      $delete: { input: { param: { id: unknown } }; output: any; outputFormat: 'json'; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: NotificationResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/notification/schema': {
@@ -2926,7 +2822,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/notification/test': {
       $post: {
-        input: { query: { forceTest?: boolean | undefined } } & { json: NotificationResource }
+        input: { query: { forceTest?: string } } & { json: NotificationResource }
         output: {}
         outputFormat: string
         status: 204
@@ -2950,7 +2846,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/parse': {
       $get: {
-        input: { query: { title?: string | undefined } }
+        input: { query: { title?: string } }
         output: ParseResource
         outputFormat: 'json'
         status: 200
@@ -2982,12 +2878,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: QualityDefinitionResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/qualitydefinition': {
@@ -3025,7 +2921,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/qualityprofile/:id': {
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $put:
         | {
             input: { param: { id: string } } & { json: QualityProfileResource }
@@ -3041,12 +2937,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: QualityProfileResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/qualityprofile/schema': {
@@ -3056,12 +2952,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/queue/:id': {
       $delete:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                removeFromClient?: boolean | undefined
-                blocklist?: boolean | undefined
-                skipRedownload?: boolean | undefined
-                changeCategory?: boolean | undefined
+                removeFromClient?: string
+                blocklist?: string
+                skipRedownload?: string
+                changeCategory?: string
               }
             }
             output: {}
@@ -3069,12 +2965,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               query: {
-                removeFromClient?: boolean | undefined
-                blocklist?: boolean | undefined
-                skipRedownload?: boolean | undefined
-                changeCategory?: boolean | undefined
+                removeFromClient?: string
+                blocklist?: string
+                skipRedownload?: string
+                changeCategory?: string
               }
             }
             output: {}
@@ -3087,13 +2983,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete: {
         input: {
           query: {
-            removeFromClient?: boolean | undefined
-            blocklist?: boolean | undefined
-            skipRedownload?: boolean | undefined
-            changeCategory?: boolean | undefined
+            removeFromClient?: string
+            blocklist?: string
+            skipRedownload?: string
+            changeCategory?: string
           }
         } & { json: QueueBulkResource }
-        output: { [x: string]: unknown }
+        output: any
         outputFormat: 'json'
         status: 200
       }
@@ -3103,17 +2999,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            page?: number | undefined
-            pageSize?: number | undefined
-            sortKey?: string | undefined
-            sortDirection?: SortDirection | undefined
-            includeUnknownMovieItems?: boolean | undefined
-            includeMovie?: boolean | undefined
-            movieIds?: number[] | undefined
-            protocol?: DownloadProtocol | undefined
-            languages?: number[] | undefined
-            quality?: number[] | undefined
-            status?: QueueStatus[] | undefined
+            page?: unknown
+            pageSize?: unknown
+            sortKey?: string
+            sortDirection?: SortDirection
+            includeUnknownMovieItems?: string
+            includeMovie?: string
+            movieIds?: unknown
+            protocol?: DownloadProtocol
+            languages?: unknown
+            quality?: unknown
+            status?: unknown
           }
         }
         output: QueueResourcePagingResource
@@ -3124,29 +3020,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v3/queue/grab/:id': {
       $post:
-        | {
-            input: { param: { id: number } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: any; outputFormat: 'json'; status: 200 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/queue/grab/bulk': {
       $post:
-        | {
-            input: { json: QueueBulkResource }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { json: QueueBulkResource }; output: any; outputFormat: 'json'; status: 200 }
         | { input: { json: QueueBulkResource }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/queue/details': {
       $get: {
-        input: { query: { movieId?: number | undefined; includeMovie?: boolean | undefined } }
+        input: { query: { movieId?: unknown; includeMovie?: string } }
         output: QueueResource[]
         outputFormat: 'json'
         status: 200
@@ -3168,17 +3054,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { json: ReleaseResource }; output: {}; outputFormat: string; status: 404 }
       $get:
         | {
-            input: { query: { movieId?: number | undefined } }
+            input: { query: { movieId?: unknown } }
             output: ReleaseResource[]
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { movieId?: number | undefined } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
+        | { input: { query: { movieId?: unknown } }; output: {}; outputFormat: string; status: 400 }
     }
   } & {
     '/api/v3/releaseprofile': {
@@ -3194,7 +3075,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/releaseprofile/:id': {
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $put:
         | {
             input: { param: { id: string } } & { json: ReleaseProfileResource }
@@ -3210,12 +3091,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: ReleaseProfileResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/release/push': {
@@ -3247,7 +3128,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/remotepathmapping/:id': {
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $put:
         | {
             input: { param: { id: string } } & { json: RemotePathMappingResource }
@@ -3263,28 +3144,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: RemotePathMappingResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/rename': {
       $get:
         | {
-            input: { query: { movieId?: number[] | undefined } }
+            input: { query: { movieId?: unknown } }
             output: RenameMovieResource[]
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { movieId?: number[] | undefined } }
-            output: {}
-            outputFormat: string
-            status: 400
-          }
+        | { input: { query: { movieId?: unknown } }; output: {}; outputFormat: string; status: 400 }
     }
   } & {
     '/api/v3/rootfolder': {
@@ -3300,15 +3176,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/rootfolder/:id': {
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: RootFolderResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & { '/loggedout': { $get: { input: {}; output: {}; outputFormat: string; status: 200 } } } & {
     '/content/:path': {
@@ -3328,7 +3204,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/api/v3/system/routes/duplicate': {
-      $get: { input: {}; output: { [x: string]: string[] }; outputFormat: 'json'; status: 200 }
+      $get: { input: {}; output: { [key: string]: string[] }; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/api/v3/system/shutdown': {
@@ -3360,15 +3236,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: string
             status: 404
           }
-      $delete: { input: { param: { id: number } }; output: {}; outputFormat: string; status: 200 }
+      $delete: { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 200 }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: TagResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/tag/detail': {
@@ -3378,12 +3254,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/tag/detail/:id': {
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: TagDetailsResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/system/task': {
@@ -3393,12 +3269,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v3/system/task/:id': {
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: TaskResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/config/ui/:id': {
@@ -3417,12 +3293,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: UiConfigResource
             outputFormat: 'json'
             status: 200
           }
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 404 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 404 }
     }
   } & {
     '/api/v3/config/ui': {

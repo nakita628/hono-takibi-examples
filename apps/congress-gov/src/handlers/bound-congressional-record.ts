@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
   getBoundCongressionalRecordRoute,
-  getBoundCongressionalRecordYearMonthDayRoute,
-  getBoundCongressionalRecordYearMonthRoute,
   getBoundCongressionalRecordYearRoute,
+  getBoundCongressionalRecordYearMonthRoute,
+  getBoundCongressionalRecordYearMonthDayRoute,
 } from '../routes'
 
 export const getBoundCongressionalRecordRouteHandler: RouteHandler<

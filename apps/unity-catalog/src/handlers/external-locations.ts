@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteExternalLocationsNameRoute,
-  getExternalLocationsNameRoute,
-  getExternalLocationsRoute,
-  patchExternalLocationsNameRoute,
   postExternalLocationsRoute,
+  getExternalLocationsRoute,
+  getExternalLocationsNameRoute,
+  deleteExternalLocationsNameRoute,
+  patchExternalLocationsNameRoute,
 } from '../routes'
 
 export const postExternalLocationsRouteHandler: RouteHandler<

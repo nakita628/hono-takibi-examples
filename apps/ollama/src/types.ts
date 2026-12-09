@@ -1,25 +1,25 @@
-type SystemOneContent = string | { [x: string]: unknown } | { [x: string]: unknown }[]
+type SystemOneContent = string | { [key: string]: unknown } | any[]
 type SystemOneChoiceQuestion = {
   type: 'choice'
   instructions: SystemOneContent
-  criteria: { [x: string]: string | null }
+  criteria: { [key: string]: string | null }
 }
 type SystemOneNoulQuestion = {
   type: 'noul'
   instructions: SystemOneContent
-  criteria?: { false?: string | undefined; true?: string | undefined } | undefined
+  criteria?: { false?: string; true?: string }
 }
 type SystemOneScoreQuestion = { type: 'score'; instructions: SystemOneContent; criteria: string[] }
 type SystemOneRequest = {
   model: string
   state: SystemOneContent
-  images?: string[] | undefined
+  images?: string[]
   questions: {
-    [x: string]: SystemOneChoiceQuestion | SystemOneNoulQuestion | SystemOneScoreQuestion
+    [key: string]: SystemOneChoiceQuestion | SystemOneNoulQuestion | SystemOneScoreQuestion
   }
-  keep_alive?: string | number | undefined
+  keep_alive?: string | number
 }
-type SystemOneProbabilities = { [x: string]: number }
+type SystemOneProbabilities = { [key: string]: number }
 type SystemOneConfidence = number
 type SystemOneChoiceAnswer = {
   type: 'choice'
@@ -31,283 +31,204 @@ type SystemOneNoulAnswer = { type: 'noul'; noul: number }
 type SystemOneScoreAnswer = {
   type: 'score'
   score: number
-  legend: { [x: string]: string }
+  legend: { [key: string]: string }
   probabilities: SystemOneProbabilities
   confidence: SystemOneConfidence
 }
 type SystemOneResponse = {
   model: string
-  answers: { [x: string]: SystemOneChoiceAnswer | SystemOneNoulAnswer | SystemOneScoreAnswer }
+  answers: { [key: string]: SystemOneChoiceAnswer | SystemOneNoulAnswer | SystemOneScoreAnswer }
   usage: { input_tokens: number; output_tokens: number }
 }
-type ErrorResponse = { error?: string | undefined }
-type ThinkValue = boolean | string | ({ [x: string]: unknown } | null)
+type ErrorResponse = { error?: string }
+type ThinkValue = boolean | string | null
 type ModelOptions = {
-  seed?: number | undefined
-  temperature?: number | undefined
-  top_k?: number | undefined
-  top_p?: number | undefined
-  min_p?: number | undefined
-  stop?: string | string[] | undefined
-  num_ctx?: number | undefined
-  num_predict?: number | undefined
+  seed?: number
+  temperature?: number
+  top_k?: number
+  top_p?: number
+  min_p?: number
+  stop?: string | string[]
+  num_ctx?: number
+  num_predict?: number
 }
 type GenerateRequest = {
   model: string
-  prompt?: string | undefined
-  suffix?: string | undefined
-  images?: string[] | undefined
-  format?: string | { [x: string]: unknown } | undefined
-  system?: string | undefined
-  stream?: boolean | undefined
-  think?: ThinkValue | undefined
-  raw?: boolean | undefined
-  keep_alive?: string | number | undefined
-  options?: ModelOptions | undefined
-  logprobs?: boolean | undefined
-  top_logprobs?: number | undefined
+  prompt?: string
+  suffix?: string
+  images?: string[]
+  format?: string | { [key: string]: unknown }
+  system?: string
+  stream?: boolean
+  think?: ThinkValue
+  raw?: boolean
+  keep_alive?: string | number
+  options?: ModelOptions
+  logprobs?: boolean
+  top_logprobs?: number
 }
-type TokenLogprob = {
-  token?: string | undefined
-  logprob?: number | undefined
-  bytes?: number[] | undefined
-}
-type Logprob = {
-  token?: string | undefined
-  logprob?: number | undefined
-  bytes?: number[] | undefined
-  top_logprobs?: TokenLogprob[] | undefined
-}
+type TokenLogprob = { token?: string; logprob?: number; bytes?: number[] }
+type Logprob = { token?: string; logprob?: number; bytes?: number[]; top_logprobs?: TokenLogprob[] }
 type GenerateResponse = {
-  model?: string | undefined
-  created_at?: string | undefined
-  response?: string | undefined
-  thinking?: string | undefined
-  done?: boolean | undefined
-  done_reason?: string | undefined
-  total_duration?: number | undefined
-  load_duration?: number | undefined
-  prompt_eval_count?: number | undefined
-  prompt_eval_cached_count?: number | undefined
-  prompt_eval_duration?: number | undefined
-  eval_count?: number | undefined
-  eval_duration?: number | undefined
-  logprobs?: Logprob[] | undefined
-}
-type GenerateStreamEvent = {
-  model?: string | undefined
-  created_at?: string | undefined
-  response?: string | undefined
-  thinking?: string | undefined
-  done?: boolean | undefined
-  done_reason?: string | undefined
-  total_duration?: number | undefined
-  load_duration?: number | undefined
-  prompt_eval_count?: number | undefined
-  prompt_eval_cached_count?: number | undefined
-  prompt_eval_duration?: number | undefined
-  eval_count?: number | undefined
-  eval_duration?: number | undefined
+  model?: string
+  created_at?: string
+  response?: string
+  thinking?: string
+  done?: boolean
+  done_reason?: string
+  total_duration?: number
+  load_duration?: number
+  prompt_eval_count?: number
+  prompt_eval_cached_count?: number
+  prompt_eval_duration?: number
+  eval_count?: number
+  eval_duration?: number
+  logprobs?: Logprob[]
 }
 type ToolCall = {
-  function?:
-    | {
-        name: string
-        description?: string | undefined
-        arguments?: { [x: string]: unknown } | undefined
-      }
-    | undefined
+  function?: { name: string; description?: string; arguments?: { [key: string]: unknown } }
 }
 type ChatMessage = {
   role: 'system' | 'user' | 'assistant' | 'tool'
   content: string
-  images?: string[] | undefined
-  tool_calls?: ToolCall[] | undefined
+  images?: string[]
+  tool_calls?: ToolCall[]
 }
 type ToolDefinition = {
   type: 'function'
-  function: { name: string; description?: string | undefined; parameters: { [x: string]: unknown } }
+  function: { name: string; description?: string; parameters: { [key: string]: unknown } }
 }
 type ChatRequest = {
   model: string
   messages: ChatMessage[]
-  tools?: ToolDefinition[] | undefined
-  format?: 'json' | { [x: string]: unknown } | undefined
-  options?: ModelOptions | undefined
-  stream?: boolean | undefined
-  think?: ThinkValue | undefined
-  keep_alive?: string | number | undefined
-  logprobs?: boolean | undefined
-  top_logprobs?: number | undefined
+  tools?: ToolDefinition[]
+  format?: 'json' | { [key: string]: unknown }
+  options?: ModelOptions
+  stream?: boolean
+  think?: ThinkValue
+  keep_alive?: string | number
+  logprobs?: boolean
+  top_logprobs?: number
 }
 type ChatResponse = {
-  model?: string | undefined
-  created_at?: string | undefined
-  message?:
-    | {
-        role?: 'assistant' | undefined
-        content?: string | undefined
-        thinking?: string | undefined
-        tool_calls?: ToolCall[] | undefined
-        images?: string[] | undefined
-      }
-    | undefined
-  done?: boolean | undefined
-  done_reason?: string | undefined
-  total_duration?: number | undefined
-  load_duration?: number | undefined
-  prompt_eval_count?: number | undefined
-  prompt_eval_cached_count?: number | undefined
-  prompt_eval_duration?: number | undefined
-  eval_count?: number | undefined
-  eval_duration?: number | undefined
-  logprobs?: Logprob[] | undefined
-}
-type ChatStreamEvent = {
-  model?: string | undefined
-  created_at?: string | undefined
-  message?:
-    | {
-        role?: string | undefined
-        content?: string | undefined
-        thinking?: string | undefined
-        tool_calls?: ToolCall[] | undefined
-        images?: string[] | undefined
-      }
-    | undefined
-  done?: boolean | undefined
+  model?: string
+  created_at?: string
+  message?: {
+    role?: 'assistant'
+    content?: string
+    thinking?: string
+    tool_calls?: ToolCall[]
+    images?: string[]
+  }
+  done?: boolean
+  done_reason?: string
+  total_duration?: number
+  load_duration?: number
+  prompt_eval_count?: number
+  prompt_eval_cached_count?: number
+  prompt_eval_duration?: number
+  eval_count?: number
+  eval_duration?: number
+  logprobs?: Logprob[]
 }
 type EmbedRequest = {
   model: string
   input: string | string[]
-  truncate?: boolean | undefined
-  dimensions?: number | undefined
-  keep_alive?: string | undefined
-  options?: ModelOptions | undefined
+  truncate?: boolean
+  dimensions?: number
+  keep_alive?: string
+  options?: ModelOptions
 }
 type EmbedResponse = {
-  model?: string | undefined
-  embeddings?: number[][] | undefined
-  total_duration?: number | undefined
-  load_duration?: number | undefined
-  prompt_eval_count?: number | undefined
+  model?: string
+  embeddings?: number[][]
+  total_duration?: number
+  load_duration?: number
+  prompt_eval_count?: number
 }
 type ModelSummary = {
-  name?: string | undefined
-  model?: string | undefined
-  remote_model?: string | undefined
-  remote_host?: string | undefined
-  modified_at?: string | undefined
-  size?: number | undefined
-  digest?: string | undefined
-  details?:
-    | {
-        format?: string | undefined
-        family?: string | undefined
-        families?: string[] | undefined
-        parameter_size?: string | undefined
-        quantization_level?: string | undefined
-      }
-    | undefined
+  name?: string
+  model?: string
+  remote_model?: string
+  remote_host?: string
+  modified_at?: string
+  size?: number
+  digest?: string
+  details?: {
+    format?: string
+    family?: string
+    families?: string[]
+    parameter_size?: string
+    quantization_level?: string
+  }
 }
-type ListResponse = { models?: ModelSummary[] | undefined }
+type ListResponse = { models?: ModelSummary[] }
 type Ps = {
-  name?: string | undefined
-  model?: string | undefined
-  size?: number | undefined
-  digest?: string | undefined
-  details?: { [x: string]: unknown } | undefined
-  expires_at?: string | undefined
-  size_vram?: number | undefined
-  context_length?: number | undefined
+  name?: string
+  model?: string
+  size?: number
+  digest?: string
+  details?: { [key: string]: unknown }
+  expires_at?: string
+  size_vram?: number
+  context_length?: number
 }
-type PsResponse = { models?: Ps[] | undefined }
-type ShowRequest = { model: string; verbose?: boolean | undefined }
+type PsResponse = { models?: Ps[] }
+type ShowRequest = { model: string; verbose?: boolean }
 type Thinking = { values: (boolean | string)[]; default: boolean | string }
 type ShowResponse = {
-  thinking?: Thinking | undefined
-  parameters?: string | undefined
-  license?: string | undefined
-  modified_at?: string | undefined
-  details?: { [x: string]: unknown } | undefined
-  template?: string | undefined
-  renderer?: string | undefined
-  parser?: string | undefined
-  template_source?: string | undefined
-  capabilities?: string[] | undefined
-  model_info?: { [x: string]: unknown } | undefined
+  thinking?: Thinking
+  parameters?: string
+  license?: string
+  licenses?: string[]
+  modified_at?: string
+  details?: { [key: string]: unknown }
+  template?: string
+  renderer?: string
+  parser?: string
+  template_source?: string
+  capabilities?: string[]
+  model_info?: { [key: string]: unknown }
 }
 type CreateRequest = {
   model: string
-  from?: string | undefined
-  template?: string | undefined
-  renderer?: string | undefined
-  parser?: string | undefined
-  files?: { [x: string]: string } | undefined
-  draft_files?: { [x: string]: string } | undefined
-  license?: string | string[] | undefined
-  system?: string | undefined
-  parameters?: { [x: string]: unknown } | undefined
-  messages?: ChatMessage[] | undefined
-  quantize?: string | undefined
-  draft_quantize?: string | undefined
-  requires?: string | undefined
-  capabilities?: string[] | undefined
-  stream?: boolean | undefined
+  from?: string
+  template?: string
+  renderer?: string
+  parser?: string
+  files?: { [key: string]: string }
+  draft_files?: { [key: string]: string }
+  license?: string | string[]
+  system?: string
+  parameters?: { [key: string]: unknown }
+  messages?: ChatMessage[]
+  quantize?: string
+  draft_quantize?: string
+  requires?: string
+  capabilities?: string[]
+  stream?: boolean
 }
-type StatusResponse = { status?: string | undefined }
-type StatusEvent = {
-  status?: string | undefined
-  digest?: string | undefined
-  total?: number | undefined
-  completed?: number | undefined
-}
+type StatusResponse = { status?: string }
 type CopyRequest = { source: string; destination: string }
-type PullRequest = { model: string; insecure?: boolean | undefined; stream?: boolean | undefined }
-type PushRequest = { model: string; insecure?: boolean | undefined; stream?: boolean | undefined }
+type PullRequest = { model: string; insecure?: boolean; stream?: boolean }
+type PushRequest = { model: string; insecure?: boolean; stream?: boolean }
 type DeleteRequest = { model: string }
-type VersionResponse = { version?: string | undefined }
-type UsageGroup = {
-  request_count: number
-  usage_usd?: number | undefined
-  input_tokens?: number | undefined
-  cached_input_tokens?: number | undefined
-  output_tokens?: number | undefined
-  model: string
-}
+type VersionResponse = { version?: string }
 type UsageMetrics = {
   request_count: number
-  usage_usd?: number | undefined
-  input_tokens?: number | undefined
-  cached_input_tokens?: number | undefined
-  output_tokens?: number | undefined
+  usage_usd?: number
+  input_tokens?: number
+  cached_input_tokens?: number
+  output_tokens?: number
 }
-type UsageSummary = {
-  request_count: number
-  usage_usd?: number | undefined
-  input_tokens?: number | undefined
-  cached_input_tokens?: number | undefined
-  output_tokens?: number | undefined
-  groups?: UsageGroup[] | undefined
-  remainder?: UsageMetrics | undefined
-}
-type UsageBucket = {
-  request_count: number
-  usage_usd?: number | undefined
-  input_tokens?: number | undefined
-  cached_input_tokens?: number | undefined
-  output_tokens?: number | undefined
-  groups?: UsageGroup[] | undefined
-  remainder?: UsageMetrics | undefined
-  from: string
-  until: string
-  partial?: boolean | undefined
-}
+type UsageGroup = UsageMetrics & { model: string }
+type UsageSummary = UsageMetrics & { groups?: UsageGroup[]; remainder?: UsageMetrics }
+type UsageBucket = UsageSummary & { from: string; until: string; partial?: boolean }
 type UsageResponse = {
   range: '24h' | '7d' | '30d'
   scope: 'self' | 'team'
   granularity: 'hour' | 'day'
-  group_by?: 'model' | undefined
+  group_by?: 'model'
   from: string
   until: string
   totals: UsageSummary
@@ -381,23 +302,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { json: GenerateRequest }
-            output: GenerateStreamEvent
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { json: GenerateRequest }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/api/chat': {
       $post:
         | { input: { json: ChatRequest }; output: ChatResponse; outputFormat: 'json'; status: 200 }
-        | {
-            input: { json: ChatRequest }
-            output: ChatStreamEvent
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { json: ChatRequest }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/api/embed': {
@@ -430,7 +341,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: { json: CreateRequest }; output: StatusEvent; outputFormat: 'text'; status: 200 }
+        | { input: { json: CreateRequest }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/api/blobs/:digest': {
@@ -455,26 +366,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 500
           }
       $post:
+        | { input: { param: { digest: string } }; output: {}; outputFormat: string; status: 200 }
+        | { input: { param: { digest: string } }; output: {}; outputFormat: string; status: 201 }
         | {
-            input: { param: { digest: string } } & { json: File }
-            output: {}
-            outputFormat: string
-            status: 200
-          }
-        | {
-            input: { param: { digest: string } } & { json: File }
-            output: {}
-            outputFormat: string
-            status: 201
-          }
-        | {
-            input: { param: { digest: string } } & { json: File }
+            input: { param: { digest: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { digest: string } } & { json: File }
+            input: { param: { digest: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 500
@@ -501,7 +402,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: { json: PullRequest }; output: StatusEvent; outputFormat: 'text'; status: 200 }
+        | { input: { json: PullRequest }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/api/push': {
@@ -512,7 +413,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             outputFormat: 'json'
             status: 200
           }
-        | { input: { json: PushRequest }; output: StatusEvent; outputFormat: 'text'; status: 200 }
+        | { input: { json: PushRequest }; output: {}; outputFormat: string; status: 200 }
     }
   } & {
     '/api/delete': {
@@ -527,11 +428,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                range?: '24h' | '7d' | '30d' | undefined
-                scope?: 'self' | 'team' | undefined
-                group_by?: 'model' | undefined
-              }
+              query: { range?: '24h' | '7d' | '30d'; scope?: 'self' | 'team'; group_by?: 'model' }
             }
             output: UsageResponse
             outputFormat: 'json'
@@ -539,11 +436,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                range?: '24h' | '7d' | '30d' | undefined
-                scope?: 'self' | 'team' | undefined
-                group_by?: 'model' | undefined
-              }
+              query: { range?: '24h' | '7d' | '30d'; scope?: 'self' | 'team'; group_by?: 'model' }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -551,11 +444,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                range?: '24h' | '7d' | '30d' | undefined
-                scope?: 'self' | 'team' | undefined
-                group_by?: 'model' | undefined
-              }
+              query: { range?: '24h' | '7d' | '30d'; scope?: 'self' | 'team'; group_by?: 'model' }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -563,11 +452,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                range?: '24h' | '7d' | '30d' | undefined
-                scope?: 'self' | 'team' | undefined
-                group_by?: 'model' | undefined
-              }
+              query: { range?: '24h' | '7d' | '30d'; scope?: 'self' | 'team'; group_by?: 'model' }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -575,11 +460,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                range?: '24h' | '7d' | '30d' | undefined
-                scope?: 'self' | 'team' | undefined
-                group_by?: 'model' | undefined
-              }
+              query: { range?: '24h' | '7d' | '30d'; scope?: 'self' | 'team'; group_by?: 'model' }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -587,11 +468,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                range?: '24h' | '7d' | '30d' | undefined
-                scope?: 'self' | 'team' | undefined
-                group_by?: 'model' | undefined
-              }
+              query: { range?: '24h' | '7d' | '30d'; scope?: 'self' | 'team'; group_by?: 'model' }
             }
             output: ErrorResponse
             outputFormat: 'json'

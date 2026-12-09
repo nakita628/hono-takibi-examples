@@ -531,6 +531,138 @@ export function useDeleteV2WorkflowsDlq<TError = unknown>(options?: {
   }
 }
 
+export function getDeleteV2WorkflowsDlqBulkKey() {
+  return ['v2', '/v2/workflows/dlq/bulk', 'DELETE'] as const
+}
+
+export function useDeleteV2WorkflowsDlqBulk<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.workflows.dlq.bulk.$delete>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.workflows.dlq.bulk.$delete>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2WorkflowsDlqBulkKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.v2.workflows.dlq.bulk.$delete> },
+      ) => parseResponse(client.v2.workflows.dlq.bulk.$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2WorkflowsDlqResumeBulkKey() {
+  return ['v2', '/v2/workflows/dlq/resume/bulk', 'POST'] as const
+}
+
+export function usePostV2WorkflowsDlqResumeBulk<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.bulk.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.workflows.dlq.resume.bulk.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2WorkflowsDlqResumeBulkKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.v2.workflows.dlq.resume.bulk.$post> },
+      ) => parseResponse(client.v2.workflows.dlq.resume.bulk.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2WorkflowsDlqRestartBulkKey() {
+  return ['v2', '/v2/workflows/dlq/restart/bulk', 'POST'] as const
+}
+
+export function usePostV2WorkflowsDlqRestartBulk<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.bulk.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.workflows.dlq.restart.bulk.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2WorkflowsDlqRestartBulkKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.v2.workflows.dlq.restart.bulk.$post> },
+      ) => parseResponse(client.v2.workflows.dlq.restart.bulk.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV2WorkflowsDlqMultiKey() {
+  return ['v2', '/v2/workflows/dlq/multi', 'DELETE'] as const
+}
+
+export function useDeleteV2WorkflowsDlqMulti<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.workflows.dlq.multi.$delete>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.workflows.dlq.multi.$delete>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2WorkflowsDlqMultiKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.v2.workflows.dlq.multi.$delete> },
+      ) => parseResponse(client.v2.workflows.dlq.multi.$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV2WorkflowsDlqDlqIdKey(
   args: InferRequestType<(typeof client.v2.workflows.dlq)[':dlqId']['$get']>,
 ) {
@@ -658,6 +790,39 @@ export function useDeleteV2WorkflowsDlqDlqId<TError = unknown>(options?: {
   }
 }
 
+export function getPostV2WorkflowsDlqResumeMultiKey() {
+  return ['v2', '/v2/workflows/dlq/resume/multi', 'POST'] as const
+}
+
+export function usePostV2WorkflowsDlqResumeMulti<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.v2.workflows.dlq.resume.multi.$post>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.workflows.dlq.resume.multi.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2WorkflowsDlqResumeMultiKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.v2.workflows.dlq.resume.multi.$post> },
+      ) => parseResponse(client.v2.workflows.dlq.resume.multi.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostV2WorkflowsDlqResumeDlqIdKey() {
   return ['v2', '/v2/workflows/dlq/resume/:dlqId', 'POST'] as const
 }
@@ -723,6 +888,41 @@ export function usePostV2WorkflowsDlqResume<TError = unknown>(options?: {
         _: Key,
         { arg }: { arg: InferRequestType<typeof client.v2.workflows.dlq.resume.$post> },
       ) => parseResponse(client.v2.workflows.dlq.resume.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2WorkflowsDlqRestartMultiKey() {
+  return ['v2', '/v2/workflows/dlq/restart/multi', 'POST'] as const
+}
+
+export function usePostV2WorkflowsDlqRestartMulti<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<typeof client.v2.workflows.dlq.restart.multi.$post>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.workflows.dlq.restart.multi.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2WorkflowsDlqRestartMultiKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<typeof client.v2.workflows.dlq.restart.multi.$post> },
+      ) => parseResponse(client.v2.workflows.dlq.restart.multi.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }

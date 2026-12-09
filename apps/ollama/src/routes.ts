@@ -712,7 +712,21 @@ const ShowResponseSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'Model parameter settings serialized as text' }),
-    license: z.string().exactOptional().openapi({ description: 'The license of the model' }),
+    license: z
+      .string()
+      .exactOptional()
+      .openapi({
+        deprecated: true,
+        description:
+          'All license text for the model, with multiple licenses joined by newlines. Use `licenses` instead.',
+      }),
+    licenses: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({
+        description:
+          'One entry per license layer, in manifest order (for example, a base model and a draft model from different publishers)',
+      }),
     modified_at: z
       .string()
       .exactOptional()
@@ -1593,6 +1607,7 @@ export const postApiShowRoute = createRoute({
           example: {
             parameters: 'temperature 0.7\nnum_ctx 2048',
             license: 'Gemma Terms of Use \n\nLast modified: February 21, 2024...',
+            licenses: ['Gemma Terms of Use \n\nLast modified: February 21, 2024...'],
             capabilities: ['completion', 'thinking', 'vision'],
             thinking: { values: [false, true], default: true },
             modified_at: '2025-08-14T15:49:43.634137516-07:00',

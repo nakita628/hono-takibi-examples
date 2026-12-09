@@ -1,7 +1,7 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getStemmingDictionariesDictionaryIdRoute,
   getStemmingDictionariesRoute,
+  getStemmingDictionariesDictionaryIdRoute,
   postStemmingDictionariesImportRoute,
 } from '../routes'
 

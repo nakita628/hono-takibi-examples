@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deletePostureIntegrationsIdRoute,
   getPostureIntegrationsIdRoute,
   patchPostureIntegrationsIdRoute,
+  deletePostureIntegrationsIdRoute,
 } from '../routes'
 
 export const getPostureIntegrationsIdRouteHandler: RouteHandler<

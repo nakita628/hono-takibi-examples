@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deletePhoneNumberIdRoute,
-  getPhoneNumberIdRoute,
-  getPhoneNumberRoute,
-  patchPhoneNumberIdRoute,
   postPhoneNumberRoute,
+  getPhoneNumberRoute,
+  getPhoneNumberIdRoute,
+  patchPhoneNumberIdRoute,
+  deletePhoneNumberIdRoute,
 } from '../routes'
 
 export const postPhoneNumberRouteHandler: RouteHandler<typeof postPhoneNumberRoute> = async (c) => {

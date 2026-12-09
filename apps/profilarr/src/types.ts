@@ -10,14 +10,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               name: string
               type: 'radarr' | 'sonarr'
               url: string
-              external_url?: (string | null) | undefined
-              tags?: (string | null) | undefined
+              external_url?: string | null
+              tags?: string | null
               enabled: number
               library_refresh_interval: number
-              library_last_refreshed_at?: (string | null) | undefined
-              detected_version?: (string | null) | undefined
-              detected_api?: (string | null) | undefined
-              detected_at?: (string | null) | undefined
+              library_last_refreshed_at?: string | null
+              detected_version?: string | null
+              detected_api?: string | null
+              detected_at?: string | null
               created_at: string
               updated_at: string
             }[]
@@ -26,6 +26,209 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | { input: {}; output: {}; outputFormat: string; status: 401 }
         | { input: {}; output: { error: string }; outputFormat: 'json'; status: 403 }
+      $post:
+        | {
+            input: {
+              json: {
+                name: string
+                type: 'radarr' | 'sonarr'
+                url: string
+                external_url?: string | null
+                api_key: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+              }
+            }
+            output: {
+              id: number
+              name: string
+              type: 'radarr' | 'sonarr'
+              url: string
+              external_url?: string | null
+              tags?: string | null
+              enabled: number
+              library_refresh_interval: number
+              library_last_refreshed_at?: string | null
+              detected_version?: string | null
+              detected_api?: string | null
+              detected_at?: string | null
+              created_at: string
+              updated_at: string
+            }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                type: 'radarr' | 'sonarr'
+                url: string
+                external_url?: string | null
+                api_key: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+              }
+            }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                type: 'radarr' | 'sonarr'
+                url: string
+                external_url?: string | null
+                api_key: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+              }
+            }
+            output: {}
+            outputFormat: string
+            status: 401
+          }
+        | {
+            input: {
+              json: {
+                name: string
+                type: 'radarr' | 'sonarr'
+                url: string
+                external_url?: string | null
+                api_key: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+              }
+            }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 403
+          }
+    }
+  } & {
+    '/arr/:id': {
+      $patch:
+        | {
+            input: { param: { id: unknown } } & {
+              json: {
+                name?: string
+                url?: string
+                external_url?: string | null
+                api_key?: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+                library_refresh_interval?: number
+              }
+            }
+            output: {
+              id: number
+              name: string
+              type: 'radarr' | 'sonarr'
+              url: string
+              external_url?: string | null
+              tags?: string | null
+              enabled: number
+              library_refresh_interval: number
+              library_last_refreshed_at?: string | null
+              detected_version?: string | null
+              detected_api?: string | null
+              detected_at?: string | null
+              created_at: string
+              updated_at: string
+            }
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { id: unknown } } & {
+              json: {
+                name?: string
+                url?: string
+                external_url?: string | null
+                api_key?: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+                library_refresh_interval?: number
+              }
+            }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 400
+          }
+        | {
+            input: { param: { id: unknown } } & {
+              json: {
+                name?: string
+                url?: string
+                external_url?: string | null
+                api_key?: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+                library_refresh_interval?: number
+              }
+            }
+            output: {}
+            outputFormat: string
+            status: 401
+          }
+        | {
+            input: { param: { id: unknown } } & {
+              json: {
+                name?: string
+                url?: string
+                external_url?: string | null
+                api_key?: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+                library_refresh_interval?: number
+              }
+            }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { id: unknown } } & {
+              json: {
+                name?: string
+                url?: string
+                external_url?: string | null
+                api_key?: string
+                basic_auth_username?: string | null
+                basic_auth_password?: string | null
+                tags?: string[]
+                library_refresh_interval?: number
+              }
+            }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 404
+          }
+      $delete:
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 401 }
+        | {
+            input: { param: { id: unknown } }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 403
+          }
+        | {
+            input: { param: { id: unknown } }
+            output: { error: string }
+            outputFormat: 'json'
+            status: 404
+          }
     }
   } & {
     '/databases': {
@@ -42,10 +245,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               enabled: number
               is_private: number
               local_ops_enabled: number
-              git_user_name?: (string | null) | undefined
-              git_user_email?: (string | null) | undefined
+              git_user_name?: string | null
+              git_user_email?: string | null
               conflict_strategy: 'override' | 'align' | 'ask'
-              last_synced_at?: (string | null) | undefined
+              last_synced_at?: string | null
               created_at: string
               updated_at: string
               hasPat: boolean
@@ -61,14 +264,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 repository_url: string
-                branch?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                branch?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: {
@@ -81,10 +284,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               enabled: number
               is_private: number
               local_ops_enabled: number
-              git_user_name?: (string | null) | undefined
-              git_user_email?: (string | null) | undefined
+              git_user_name?: string | null
+              git_user_email?: string | null
               conflict_strategy: 'override' | 'align' | 'ask'
-              last_synced_at?: (string | null) | undefined
+              last_synced_at?: string | null
               created_at: string
               updated_at: string
               hasPat: boolean
@@ -97,14 +300,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 repository_url: string
-                branch?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                branch?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -116,14 +319,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 repository_url: string
-                branch?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                branch?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -135,14 +338,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 repository_url: string
-                branch?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                branch?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -154,14 +357,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 repository_url: string
-                branch?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                branch?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -173,14 +376,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json: {
                 name: string
                 repository_url: string
-                branch?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                branch?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -192,7 +395,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/databases/:id': {
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: {
               id: number
               uuid: string
@@ -203,10 +406,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               enabled: number
               is_private: number
               local_ops_enabled: number
-              git_user_name?: (string | null) | undefined
-              git_user_email?: (string | null) | undefined
+              git_user_name?: string | null
+              git_user_email?: string | null
               conflict_strategy: 'override' | 'align' | 'ask'
-              last_synced_at?: (string | null) | undefined
+              last_synced_at?: string | null
               created_at: string
               updated_at: string
               hasPat: boolean
@@ -215,35 +418,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 404
           }
       $patch:
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                name?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: {
@@ -256,10 +459,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               enabled: number
               is_private: number
               local_ops_enabled: number
-              git_user_name?: (string | null) | undefined
-              git_user_email?: (string | null) | undefined
+              git_user_name?: string | null
+              git_user_email?: string | null
               conflict_strategy: 'override' | 'align' | 'ask'
-              last_synced_at?: (string | null) | undefined
+              last_synced_at?: string | null
               created_at: string
               updated_at: string
               hasPat: boolean
@@ -268,16 +471,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                name?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -285,16 +488,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                name?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -302,16 +505,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                name?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -319,16 +522,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 403
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                name?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -336,16 +539,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 404
           }
         | {
-            input: { param: { id: number } } & {
+            input: { param: { id: unknown } } & {
               json: {
-                name?: string | undefined
-                personal_access_token?: string | undefined
-                git_user_name?: string | undefined
-                git_user_email?: string | undefined
-                sync_strategy?: number | undefined
-                auto_pull?: boolean | undefined
-                local_ops_enabled?: boolean | undefined
-                conflict_strategy?: 'override' | 'align' | 'ask' | undefined
+                name?: string
+                personal_access_token?: string
+                git_user_name?: string
+                git_user_email?: string
+                sync_strategy?: number
+                auto_pull?: boolean
+                local_ops_enabled?: boolean
+                conflict_strategy?: 'override' | 'align' | 'ask'
               }
             }
             output: { error: string }
@@ -353,21 +556,21 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 409
           }
       $delete:
-        | { input: { param: { id: number } }; output: {}; outputFormat: string; status: 204 }
+        | { input: { param: { id: unknown } }; output: {}; outputFormat: string; status: 204 }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 404
@@ -377,31 +580,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/databases/:id/sync': {
       $post:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { jobId: number }
             outputFormat: 'json'
             status: 202
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 404
@@ -463,17 +666,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                     lastSyncedAt: string | null
                   }
                 }
-                drift:
-                  | {
-                      lastCheckedAt: string
-                      drifted: boolean
-                      details: {
-                        qualityProfiles: number
-                        delayProfiles: number
-                        mediaManagement: number
-                      }
-                    }
-                  | ({ [x: string]: unknown } | null)
+                drift: {
+                  lastCheckedAt: string
+                  drifted: boolean
+                  details: {
+                    qualityProfiles: number
+                    delayProfiles: number
+                    mediaManagement: number
+                  }
+                } | null
               }[]
               jobs: { active: number; queued: number; nextRunAt: string | null }
               backups: { enabled: boolean; lastBackupAt: string | null }
@@ -488,14 +689,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/openapi.json': {
       $get:
-        | { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: { [key: string]: unknown }; outputFormat: 'json'; status: 200 }
         | { input: {}; output: { error: string }; outputFormat: 'json'; status: 403 }
     }
   } & {
     '/jobs/:id': {
       $get:
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: {
               id: number
               jobType: string
@@ -504,38 +705,36 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               createdAt: string
               startedAt: string | null
               finishedAt: string | null
-              result:
-                | {
-                    status: 'success' | 'failure' | 'skipped' | 'cancelled'
-                    output: string | null
-                    error: string | null
-                    durationMs: number
-                  }
-                | ({ [x: string]: unknown } | null)
+              result: {
+                status: 'success' | 'failure' | 'skipped' | 'cancelled'
+                output: string | null
+                error: string | null
+                durationMs: number
+              } | null
             }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 401
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { id: number } }
+            input: { param: { id: unknown } }
             output: { error: string }
             outputFormat: 'json'
             status: 404
@@ -560,12 +759,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/backups/:filename': {
       $get:
-        | {
-            input: { param: { filename: string } }
-            output: File
-            outputFormat: 'text'
-            status: 200
-          }
+        | { input: { param: { filename: string } }; output: {}; outputFormat: string; status: 200 }
         | {
             input: { param: { filename: string } }
             output: { error: string }
@@ -671,9 +865,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                schedule?: 'hourly' | 'daily' | 'weekly' | 'monthly' | undefined
-                retentionDays?: number | undefined
-                enabled?: boolean | undefined
+                schedule?: 'hourly' | 'daily' | 'weekly' | 'monthly'
+                retentionDays?: number
+                enabled?: boolean
               }
             }
             output: {
@@ -689,9 +883,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                schedule?: 'hourly' | 'daily' | 'weekly' | 'monthly' | undefined
-                retentionDays?: number | undefined
-                enabled?: boolean | undefined
+                schedule?: 'hourly' | 'daily' | 'weekly' | 'monthly'
+                retentionDays?: number
+                enabled?: boolean
               }
             }
             output: { error: string }
@@ -701,9 +895,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                schedule?: 'hourly' | 'daily' | 'weekly' | 'monthly' | undefined
-                retentionDays?: number | undefined
-                enabled?: boolean | undefined
+                schedule?: 'hourly' | 'daily' | 'weekly' | 'monthly'
+                retentionDays?: number
+                enabled?: boolean
               }
             }
             output: { error: string }
@@ -713,9 +907,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                schedule?: 'hourly' | 'daily' | 'weekly' | 'monthly' | undefined
-                retentionDays?: number | undefined
-                enabled?: boolean | undefined
+                schedule?: 'hourly' | 'daily' | 'weekly' | 'monthly'
+                retentionDays?: number
+                enabled?: boolean
               }
             }
             output: { error: string }

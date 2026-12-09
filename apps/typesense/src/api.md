@@ -1,4 +1,4 @@
-<h1 id="typesense-api">Typesense API v30.0</h1>
+<h1 id="typesense-api">Typesense API v30.2</h1>
 
 > Scroll down for code samples, example requests and responses. Select a language for code samples from the tabs above or the mobile navigation menu.
 
@@ -77,6 +77,9 @@ Returns a summary of all your collections. The collections are returned sorted b
     ],
     "enable_nested_fields": true,
     "symbols_to_index": [],
+    "curation_sets": [
+      "string"
+    ],
     "voice_query_model": {
       "model_name": "ts/whisper/base.en"
     },
@@ -144,6 +147,9 @@ curl http://localhost:8108/collections \
     ],
     "enable_nested_fields": true,
     "symbols_to_index": [],
+    "curation_sets": [
+      "string"
+    ],
     "voice_query_model": {
       "model_name": "ts/whisper/base.en"
     },
@@ -184,6 +190,9 @@ When a collection is created, we give it a name and describe the fields that wil
   ],
   "enable_nested_fields": true,
   "symbols_to_index": [],
+  "curation_sets": [
+    "string"
+  ],
   "voice_query_model": {
     "model_name": "ts/whisper/base.en"
   },
@@ -195,6 +204,8 @@ When a collection is created, we give it a name and describe the fields that wil
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
+|src_name|query|string|false|Name of an existing collection to clone. The new collection copies its fields and settings, but not its `metadata`, and only `name` is read from the request body.<br>|
+|copy_documents|query|boolean|false|With `src_name`, also copy the source collection's documents. The server only checks that the parameter is present, so any value, including `false`, copies them.<br>|
 |body|body|[CollectionSchema](#schemacollectionschema)|true|The collection object to be created|
 |» name|body|string|true|Name of the collection|
 |» fields|body|[[Field](#schemafield)]|true|A list of fields for querying, filtering and faceting|
@@ -203,6 +214,7 @@ When a collection is created, we give it a name and describe the fields that wil
 |» synonym_sets|body|[string]|false|List of synonym set names to associate with this collection|
 |» enable_nested_fields|body|boolean|false|Enables experimental support at a collection level for nested object or object array fields. This field is only available if the Typesense server is version `0.24.0.rcn34` or later.|
 |» symbols_to_index|body|[string]|false|List of symbols or special characters to be indexed.<br>|
+|» curation_sets|body|[string]|false|List of curation set names to associate with this collection|
 |» voice_query_model|body|[VoiceQueryModelCollectionConfig](#schemavoicequerymodelcollectionconfig)|false|Configuration for the voice query model<br>|
 |» metadata|body|object|false|Optional details about the collection, e.g., when it was created, who created it etc.<br>|
 
@@ -237,6 +249,9 @@ When a collection is created, we give it a name and describe the fields that wil
   ],
   "enable_nested_fields": true,
   "symbols_to_index": [],
+  "curation_sets": [
+    "string"
+  ],
   "voice_query_model": {
     "model_name": "ts/whisper/base.en"
   },
@@ -328,6 +343,9 @@ Retrieve the details of a collection, given its name.
   ],
   "enable_nested_fields": true,
   "symbols_to_index": [],
+  "curation_sets": [
+    "string"
+  ],
   "voice_query_model": {
     "model_name": "ts/whisper/base.en"
   },
@@ -379,6 +397,7 @@ Permanently drops a collection. This action cannot be undone. For large collecti
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |collectionName|path|string|true|The name of the collection to delete|
+|compact_store|query|boolean|false|Compact the on-disk store's key range for the collection after deleting it, to reclaim disk space immediately. Default: false.<br>|
 
 > Example responses
 
@@ -411,6 +430,9 @@ Permanently drops a collection. This action cannot be undone. For large collecti
   ],
   "enable_nested_fields": true,
   "symbols_to_index": [],
+  "curation_sets": [
+    "string"
+  ],
   "voice_query_model": {
     "model_name": "ts/whisper/base.en"
   },
@@ -473,6 +495,9 @@ curl http://localhost:8108/collections/string \
     "synonym_sets": [
       "synonym_set_1"
     ],
+    "curation_sets": [
+      "string"
+    ],
     "metadata": {}
   }'
 ```
@@ -505,6 +530,9 @@ Update a collection's schema to modify the fields and their types.
   "synonym_sets": [
     "synonym_set_1"
   ],
+  "curation_sets": [
+    "string"
+  ],
   "metadata": {}
 }
 ```
@@ -517,6 +545,7 @@ Update a collection's schema to modify the fields and their types.
 |body|body|[CollectionUpdateSchema](#schemacollectionupdateschema)|true|The document object with fields to be updated|
 |» fields|body|[[Field](#schemafield)]|false|A list of fields for querying, filtering and faceting|
 |» synonym_sets|body|[string]|false|List of synonym set names to associate with this collection|
+|» curation_sets|body|[string]|false|List of curation set names to associate with this collection|
 |» metadata|body|object|false|Optional details about the collection, e.g., when it was created, who created it etc.<br>|
 
 > Example responses
@@ -544,6 +573,9 @@ Update a collection's schema to modify the fields and their types.
   ],
   "synonym_sets": [
     "synonym_set_1"
+  ],
+  "curation_sets": [
+    "string"
   ],
   "metadata": {}
 }
@@ -840,6 +872,8 @@ A document to be indexed in a given collection must conform to the schema of the
 |collectionName|path|string|true|The name of the collection to add the document to|
 |action|query|[IndexAction](#schemaindexaction)|false|Additional action to perform|
 |dirty_values|query|[DirtyValues](#schemadirtyvalues)|false|Dealing with Dirty Data|
+|remote_embedding_timeout_ms|query|integer|false|Timeout (in milliseconds) for fetching remote embeddings. Default: 60000.|
+|remote_embedding_num_tries|query|integer|false|Number of times to retry fetching remote embeddings. Default: 2.|
 |body|body|object|true|The document object to be indexed|
 
 #### Enumerated Values
@@ -1032,7 +1066,7 @@ api_key_header
 > Code samples
 
 ```bash
-curl 'http://localhost:8108/collections/string/documents/search?q=string&query_by=string&validate_field_names=true&nl_query=true&nl_model_id=string&query_by_weights=string&text_match_type=string&prefix=string&infix=string&max_extra_prefix=0&max_extra_suffix=0&filter_by=num_employees%3A%3E100%20%26%26%20country%3A%20%5BUSA%2C%20UK%5D&enable_lazy_filter=true&max_filter_by_candidates=0&sort_by=num_employees%3Adesc&facet_by=string&max_facet_values=0&facet_query=string&facet_query_num_typos=0&num_typos=string&page=0&per_page=0&limit=0&offset=0&group_by=string&group_limit=0&group_missing_values=true&group_max_candidates=0&include_fields=string&exclude_fields=string&highlight_full_fields=string&highlight_affix_num_tokens=0&highlight_start_tag=string&highlight_end_tag=string&enable_highlight_v1=true&enable_analytics=true&snippet_threshold=0&synonym_sets=synonym_set_1%2Csynonym_set_2&drop_tokens_threshold=0&drop_tokens_mode=right_to_left&typo_tokens_threshold=0&enable_typos_for_alpha_numerical_tokens=true&filter_curated_hits=true&enable_synonyms=true&synonym_prefix=true&demote_synonym_match=true&synonym_num_typos=0&pinned_hits=string&hidden_hits=string&curation_tags=string&highlight_fields=string&rerank_hybrid_matches=false&split_join_tokens=string&pre_segmented_query=true&preset=string&enable_curations=false&prioritize_exact_match=true&max_candidates=0&prioritize_token_position=false&prioritize_num_matching_fields=true&enable_typos_for_numerical_tokens=true&exhaustive_search=true&search_cutoff_ms=0&limit_hits=0&use_cache=true&cache_ttl=0&min_len_1typo=0&min_len_2typo=0&vector_query=string&remote_embedding_timeout_ms=0&remote_embedding_num_tries=0&facet_strategy=string&stopwords=string&facet_return_parent=string&facet_sample_percent=0&facet_sample_threshold=0&facet_sample_slope=0&voice_query=string&conversation=true&conversation_model_id=string&conversation_id=string' \
+curl 'http://localhost:8108/collections/string/documents/search?q=string&query_by=string&validate_field_names=true&nl_query=true&nl_model_id=string&nl_query_prompt_cache_ttl=0&query_by_weights=string&text_match_type=string&prefix=string&infix=string&max_extra_prefix=0&max_extra_suffix=0&filter_by=num_employees%3A%3E100%20%26%26%20country%3A%20%5BUSA%2C%20UK%5D&enable_lazy_filter=true&max_filter_by_candidates=0&sort_by=num_employees%3Adesc&facet_by=string&max_facet_values=0&facet_query=string&facet_query_num_typos=0&num_typos=string&page=0&per_page=0&limit=0&offset=0&group_by=string&group_limit=0&group_missing_values=true&group_max_candidates=0&include_fields=string&exclude_fields=string&highlight_full_fields=string&highlight_affix_num_tokens=0&highlight_start_tag=string&highlight_end_tag=string&enable_highlight_v1=true&enable_analytics=true&analytics_tag=string&snippet_threshold=0&synonym_sets=synonym_set_1%2Csynonym_set_2&drop_tokens_threshold=0&drop_tokens_mode=right_to_left&typo_tokens_threshold=0&enable_typos_for_alpha_numerical_tokens=true&filter_curated_hits=true&enable_synonyms=true&synonym_prefix=true&demote_synonym_match=true&synonym_num_typos=0&pinned_hits=string&hidden_hits=string&curation_tags=string&highlight_fields=string&rerank_hybrid_matches=false&split_join_tokens=string&pre_segmented_query=true&preset=string&enable_curations=true&prioritize_exact_match=true&max_candidates=0&prioritize_token_position=false&prioritize_num_matching_fields=true&enable_typos_for_numerical_tokens=true&exhaustive_search=true&search_cutoff_ms=0&limit_hits=0&use_cache=true&cache_ttl=0&min_len_1typo=0&min_len_2typo=0&vector_query=string&remote_embedding_timeout_ms=0&remote_embedding_num_tries=0&facet_strategy=string&stopwords=string&facet_return_parent=string&facet_sample_percent=0&facet_sample_threshold=0&facet_sample_slope=0&voice_query=string&conversation=true&conversation_model_id=string&conversation_id=string&diversity_lambda=0' \
   -H 'Accept: application/json' \
   -H "X-TYPESENSE-API-KEY: ${API_KEY}"
 ```
@@ -1315,6 +1349,8 @@ Fetch an individual document from a collection by using its ID.
 |---|---|---|---|---|
 |collectionName|path|string|true|The name of the collection to search for the document under|
 |documentId|path|string|true|The Document ID|
+|include_fields|query|string|false|Comma-separated list of fields from the document to include in the response|
+|exclude_fields|query|string|false|Comma-separated list of fields from the document to exclude from the response|
 
 > Example responses
 
@@ -1367,6 +1403,7 @@ Delete an individual document from a collection by using its ID.
 |---|---|---|---|---|
 |collectionName|path|string|true|The name of the collection to search for the document under|
 |documentId|path|string|true|The Document ID|
+|ignore_not_found|query|boolean|false|Respond 200 with `{"id": documentId}` instead of 404 when the document doesn't exist.<br>|
 
 > Example responses
 
@@ -1474,17 +1511,21 @@ api_key_header
 > Code samples
 
 ```bash
-curl 'http://localhost:8108/multi_search?q=string&query_by=string&query_by_weights=string&text_match_type=string&prefix=string&infix=string&max_extra_prefix=0&max_extra_suffix=0&filter_by=num_employees%3A%3E100%20%26%26%20country%3A%20%5BUSA%2C%20UK%5D&enable_lazy_filter=true&max_filter_by_candidates=0&sort_by=string&facet_by=string&max_facet_values=0&facet_query=string&facet_query_num_typos=0&num_typos=string&page=0&per_page=0&limit=0&offset=0&group_by=string&group_limit=0&group_missing_values=true&group_max_candidates=0&include_fields=string&exclude_fields=string&highlight_full_fields=string&highlight_affix_num_tokens=0&highlight_start_tag=string&highlight_end_tag=string&snippet_threshold=0&drop_tokens_threshold=0&drop_tokens_mode=right_to_left&typo_tokens_threshold=0&enable_typos_for_alpha_numerical_tokens=true&filter_curated_hits=true&enable_synonyms=true&enable_analytics=true&synonym_prefix=true&demote_synonym_match=true&synonym_num_typos=0&pinned_hits=string&hidden_hits=string&curation_tags=string&highlight_fields=string&rerank_hybrid_matches=false&pre_segmented_query=false&preset=string&enable_curations=false&prioritize_exact_match=true&prioritize_token_position=false&prioritize_num_matching_fields=true&enable_typos_for_numerical_tokens=true&exhaustive_search=true&search_cutoff_ms=0&limit_hits=0&use_cache=true&cache_ttl=0&min_len_1typo=0&min_len_2typo=0&vector_query=string&remote_embedding_timeout_ms=0&remote_embedding_num_tries=0&facet_strategy=string&stopwords=string&facet_return_parent=string&facet_sample_percent=0&facet_sample_threshold=0&facet_sample_slope=0&voice_query=string&conversation=true&conversation_model_id=string&conversation_id=string&validate_field_names=true' \
+curl 'http://localhost:8108/multi_search?q=string&query_by=string&nl_query=true&nl_model_id=string&nl_query_prompt_cache_ttl=0&query_by_weights=string&text_match_type=string&prefix=string&infix=string&max_extra_prefix=0&max_extra_suffix=0&filter_by=num_employees%3A%3E100%20%26%26%20country%3A%20%5BUSA%2C%20UK%5D&enable_lazy_filter=true&max_filter_by_candidates=0&sort_by=string&facet_by=string&max_facet_values=0&facet_query=string&facet_query_num_typos=0&num_typos=string&page=0&per_page=0&limit=0&offset=0&group_by=string&group_limit=0&group_missing_values=true&group_max_candidates=0&include_fields=string&exclude_fields=string&highlight_full_fields=string&highlight_affix_num_tokens=0&highlight_start_tag=string&highlight_end_tag=string&enable_highlight_v1=true&snippet_threshold=0&drop_tokens_threshold=0&drop_tokens_mode=right_to_left&typo_tokens_threshold=0&enable_typos_for_alpha_numerical_tokens=true&filter_curated_hits=true&enable_synonyms=true&synonym_sets=synonym_set_1%2Csynonym_set_2&enable_analytics=true&analytics_tag=string&synonym_prefix=true&demote_synonym_match=true&synonym_num_typos=0&pinned_hits=string&hidden_hits=string&curation_tags=string&highlight_fields=string&rerank_hybrid_matches=false&split_join_tokens=string&pre_segmented_query=false&preset=string&enable_curations=true&prioritize_exact_match=true&max_candidates=0&prioritize_token_position=false&prioritize_num_matching_fields=true&enable_typos_for_numerical_tokens=true&exhaustive_search=true&search_cutoff_ms=0&limit_hits=0&use_cache=true&cache_ttl=0&min_len_1typo=0&min_len_2typo=0&vector_query=string&remote_embedding_timeout_ms=0&remote_embedding_num_tries=0&facet_strategy=string&stopwords=string&facet_return_parent=string&facet_sample_percent=0&facet_sample_threshold=0&facet_sample_slope=0&voice_query=string&conversation=true&conversation_model_id=string&conversation_id=string&conversation_stream=true&collection=string&limit_multi_searches=0&validate_field_names=true&diversity_lambda=0' \
   -X POST \
   -H 'Content-Type: application/json' \
   -H 'Accept: application/json' \
   -H "X-TYPESENSE-API-KEY: ${API_KEY}" \
   -d '{
     "union": false,
+    "remove_duplicates": true,
     "searches": [
       {
         "q": "string",
         "query_by": "string",
+        "nl_query": true,
+        "nl_model_id": "string",
+        "nl_query_prompt_cache_ttl": 0,
         "query_by_weights": "string",
         "text_match_type": "string",
         "prefix": "string",
@@ -1514,6 +1555,7 @@ curl 'http://localhost:8108/multi_search?q=string&query_by=string&query_by_weigh
         "highlight_affix_num_tokens": 0,
         "highlight_start_tag": "string",
         "highlight_end_tag": "string",
+        "enable_highlight_v1": true,
         "snippet_threshold": 0,
         "drop_tokens_threshold": 0,
         "drop_tokens_mode": "right_to_left",
@@ -1521,7 +1563,9 @@ curl 'http://localhost:8108/multi_search?q=string&query_by=string&query_by_weigh
         "enable_typos_for_alpha_numerical_tokens": true,
         "filter_curated_hits": true,
         "enable_synonyms": true,
+        "synonym_sets": "synonym_set_1,synonym_set_2",
         "enable_analytics": true,
+        "analytics_tag": "string",
         "synonym_prefix": true,
         "demote_synonym_match": true,
         "synonym_num_typos": 0,
@@ -1530,10 +1574,12 @@ curl 'http://localhost:8108/multi_search?q=string&query_by=string&query_by_weigh
         "curation_tags": "string",
         "highlight_fields": "string",
         "rerank_hybrid_matches": false,
+        "split_join_tokens": "string",
         "pre_segmented_query": false,
         "preset": "string",
-        "enable_curations": false,
+        "enable_curations": true,
         "prioritize_exact_match": true,
+        "max_candidates": 0,
         "prioritize_token_position": false,
         "prioritize_num_matching_fields": true,
         "enable_typos_for_numerical_tokens": true,
@@ -1557,8 +1603,11 @@ curl 'http://localhost:8108/multi_search?q=string&query_by=string&query_by_weigh
         "conversation": true,
         "conversation_model_id": "string",
         "conversation_id": "string",
-        "validate_field_names": true,
+        "conversation_stream": true,
         "collection": "string",
+        "limit_multi_searches": 0,
+        "validate_field_names": true,
+        "diversity_lambda": 0,
         "x-typesense-api-key": "string"
       }
     ]
@@ -1574,10 +1623,14 @@ This is especially useful to avoid round-trip network latencies incurred otherwi
 ```json
 {
   "union": false,
+  "remove_duplicates": true,
   "searches": [
     {
       "q": "string",
       "query_by": "string",
+      "nl_query": true,
+      "nl_model_id": "string",
+      "nl_query_prompt_cache_ttl": 0,
       "query_by_weights": "string",
       "text_match_type": "string",
       "prefix": "string",
@@ -1607,6 +1660,7 @@ This is especially useful to avoid round-trip network latencies incurred otherwi
       "highlight_affix_num_tokens": 0,
       "highlight_start_tag": "string",
       "highlight_end_tag": "string",
+      "enable_highlight_v1": true,
       "snippet_threshold": 0,
       "drop_tokens_threshold": 0,
       "drop_tokens_mode": "right_to_left",
@@ -1614,7 +1668,9 @@ This is especially useful to avoid round-trip network latencies incurred otherwi
       "enable_typos_for_alpha_numerical_tokens": true,
       "filter_curated_hits": true,
       "enable_synonyms": true,
+      "synonym_sets": "synonym_set_1,synonym_set_2",
       "enable_analytics": true,
+      "analytics_tag": "string",
       "synonym_prefix": true,
       "demote_synonym_match": true,
       "synonym_num_typos": 0,
@@ -1623,10 +1679,12 @@ This is especially useful to avoid round-trip network latencies incurred otherwi
       "curation_tags": "string",
       "highlight_fields": "string",
       "rerank_hybrid_matches": false,
+      "split_join_tokens": "string",
       "pre_segmented_query": false,
       "preset": "string",
-      "enable_curations": false,
+      "enable_curations": true,
       "prioritize_exact_match": true,
+      "max_candidates": 0,
       "prioritize_token_position": false,
       "prioritize_num_matching_fields": true,
       "enable_typos_for_numerical_tokens": true,
@@ -1650,8 +1708,11 @@ This is especially useful to avoid round-trip network latencies incurred otherwi
       "conversation": true,
       "conversation_model_id": "string",
       "conversation_id": "string",
-      "validate_field_names": true,
+      "conversation_stream": true,
       "collection": "string",
+      "limit_multi_searches": 0,
+      "validate_field_names": true,
+      "diversity_lambda": 0,
       "x-typesense-api-key": "string"
     }
   ]
@@ -1665,6 +1726,7 @@ This is especially useful to avoid round-trip network latencies incurred otherwi
 |multiSearchParameters|query|[MultiSearchParameters](#schemamultisearchparameters)|true|none|
 |body|body|[MultiSearchSearchesParameter](#schemamultisearchsearchesparameter)|false|none|
 |» union|body|boolean|false|When true, merges the search results from each search query into a single ordered set of hits.|
+|» remove_duplicates|body|boolean|false|When `union` is true, keeps only the highest-ranked hit of a document that more than one search returns. Ignored when the searches use `group_by`.<br>|
 |» searches|body|[[MultiSearchCollectionParameters](#schemamultisearchcollectionparameters)]|true|none|
 
 > Example responses
@@ -2329,6 +2391,9 @@ curl http://localhost:8108/analytics/rules/string \
   -H "X-TYPESENSE-API-KEY: ${API_KEY}" \
   -d '{
     "name": "string",
+    "type": "popular_queries",
+    "collection": "string",
+    "event_type": "string",
     "rule_tag": "string",
     "params": {
       "destination_collection": "string",
@@ -2353,6 +2418,9 @@ Upserts an analytics rule with the given name.
 ```json
 {
   "name": "string",
+  "type": "popular_queries",
+  "collection": "string",
+  "event_type": "string",
   "rule_tag": "string",
   "params": {
     "destination_collection": "string",
@@ -2375,6 +2443,9 @@ Upserts an analytics rule with the given name.
 |ruleName|path|string|true|The name of the analytics rule to upsert|
 |body|body|[AnalyticsRuleUpdate](#schemaanalyticsruleupdate)|true|The Analytics rule to be upserted|
 |» name|body|string|false|none|
+|» type|body|[AnalyticsRuleType](#schemaanalyticsruletype)|false|none|
+|» collection|body|string|false|Required when creating the rule. Can't be changed on an existing rule.|
+|» event_type|body|string|false|Required when creating the rule. Can't be changed on an existing rule.|
 |» rule_tag|body|string|false|none|
 |» params|body|object|false|none|
 |» » destination_collection|body|string|false|none|
@@ -2384,6 +2455,15 @@ Upserts an analytics rule with the given name.
 |» » expand_query|body|boolean|false|none|
 |» » counter_field|body|string|false|none|
 |» » weight|body|integer|false|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» type|popular_queries|
+|» type|nohits_queries|
+|» type|counter|
+|» type|log|
 
 > Example responses
 
@@ -2535,6 +2615,7 @@ curl http://localhost:8108/keys \
         "string"
       ],
       "expires_at": 0,
+      "autodelete": true,
       "id": 0,
       "value_prefix": "string"
     }
@@ -2574,7 +2655,8 @@ curl http://localhost:8108/keys \
     "collections": [
       "string"
     ],
-    "expires_at": 0
+    "expires_at": 0,
+    "autodelete": true
   }'
 ```
 
@@ -2594,7 +2676,8 @@ Create an API Key with fine-grain access control. You can restrict access on bot
   "collections": [
     "string"
   ],
-  "expires_at": 0
+  "expires_at": 0,
+  "autodelete": true
 }
 ```
 
@@ -2608,6 +2691,7 @@ Create an API Key with fine-grain access control. You can restrict access on bot
 |» actions|body|[string]|true|none|
 |» collections|body|[string]|true|none|
 |» expires_at|body|integer(int64)|false|none|
+|» autodelete|body|boolean|false|Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false.<br>|
 
 > Example responses
 
@@ -2624,6 +2708,7 @@ Create an API Key with fine-grain access control. You can restrict access on bot
     "string"
   ],
   "expires_at": 0,
+  "autodelete": true,
   "id": 0,
   "value_prefix": "string"
 }
@@ -2695,6 +2780,7 @@ Retrieve (metadata about) a key. Only the key prefix is returned when you retrie
     "string"
   ],
   "expires_at": 0,
+  "autodelete": true,
   "id": 0,
   "value_prefix": "string"
 }
@@ -3427,6 +3513,7 @@ Retrieve the details of all presets
         "validate_field_names": true,
         "nl_query": true,
         "nl_model_id": "string",
+        "nl_query_prompt_cache_ttl": 0,
         "query_by_weights": "string",
         "text_match_type": "string",
         "prefix": "string",
@@ -3458,6 +3545,7 @@ Retrieve the details of all presets
         "highlight_end_tag": "string",
         "enable_highlight_v1": true,
         "enable_analytics": true,
+        "analytics_tag": "string",
         "snippet_threshold": 0,
         "synonym_sets": "synonym_set_1,synonym_set_2",
         "drop_tokens_threshold": 0,
@@ -3477,7 +3565,7 @@ Retrieve the details of all presets
         "split_join_tokens": "string",
         "pre_segmented_query": true,
         "preset": "string",
-        "enable_curations": false,
+        "enable_curations": true,
         "prioritize_exact_match": true,
         "max_candidates": 0,
         "prioritize_token_position": false,
@@ -3502,7 +3590,8 @@ Retrieve the details of all presets
         "voice_query": "string",
         "conversation": true,
         "conversation_model_id": "string",
-        "conversation_id": "string"
+        "conversation_id": "string",
+        "diversity_lambda": 0
       },
       "name": "string"
     }
@@ -3555,6 +3644,7 @@ Retrieve the details of a preset, given it's name.
     "validate_field_names": true,
     "nl_query": true,
     "nl_model_id": "string",
+    "nl_query_prompt_cache_ttl": 0,
     "query_by_weights": "string",
     "text_match_type": "string",
     "prefix": "string",
@@ -3586,6 +3676,7 @@ Retrieve the details of a preset, given it's name.
     "highlight_end_tag": "string",
     "enable_highlight_v1": true,
     "enable_analytics": true,
+    "analytics_tag": "string",
     "snippet_threshold": 0,
     "synonym_sets": "synonym_set_1,synonym_set_2",
     "drop_tokens_threshold": 0,
@@ -3605,7 +3696,7 @@ Retrieve the details of a preset, given it's name.
     "split_join_tokens": "string",
     "pre_segmented_query": true,
     "preset": "string",
-    "enable_curations": false,
+    "enable_curations": true,
     "prioritize_exact_match": true,
     "max_candidates": 0,
     "prioritize_token_position": false,
@@ -3630,7 +3721,8 @@ Retrieve the details of a preset, given it's name.
     "voice_query": "string",
     "conversation": true,
     "conversation_model_id": "string",
-    "conversation_id": "string"
+    "conversation_id": "string",
+    "diversity_lambda": 0
   },
   "name": "string"
 }
@@ -3675,6 +3767,7 @@ curl http://localhost:8108/presets/listing_view \
       "validate_field_names": true,
       "nl_query": true,
       "nl_model_id": "string",
+      "nl_query_prompt_cache_ttl": 0,
       "query_by_weights": "string",
       "text_match_type": "string",
       "prefix": "string",
@@ -3706,6 +3799,7 @@ curl http://localhost:8108/presets/listing_view \
       "highlight_end_tag": "string",
       "enable_highlight_v1": true,
       "enable_analytics": true,
+      "analytics_tag": "string",
       "snippet_threshold": 0,
       "synonym_sets": "synonym_set_1,synonym_set_2",
       "drop_tokens_threshold": 0,
@@ -3725,7 +3819,7 @@ curl http://localhost:8108/presets/listing_view \
       "split_join_tokens": "string",
       "pre_segmented_query": true,
       "preset": "string",
-      "enable_curations": false,
+      "enable_curations": true,
       "prioritize_exact_match": true,
       "max_candidates": 0,
       "prioritize_token_position": false,
@@ -3750,7 +3844,8 @@ curl http://localhost:8108/presets/listing_view \
       "voice_query": "string",
       "conversation": true,
       "conversation_model_id": "string",
-      "conversation_id": "string"
+      "conversation_id": "string",
+      "diversity_lambda": 0
     }
   }'
 ```
@@ -3769,6 +3864,7 @@ Create or update an existing preset.
     "validate_field_names": true,
     "nl_query": true,
     "nl_model_id": "string",
+    "nl_query_prompt_cache_ttl": 0,
     "query_by_weights": "string",
     "text_match_type": "string",
     "prefix": "string",
@@ -3800,6 +3896,7 @@ Create or update an existing preset.
     "highlight_end_tag": "string",
     "enable_highlight_v1": true,
     "enable_analytics": true,
+    "analytics_tag": "string",
     "snippet_threshold": 0,
     "synonym_sets": "synonym_set_1,synonym_set_2",
     "drop_tokens_threshold": 0,
@@ -3819,7 +3916,7 @@ Create or update an existing preset.
     "split_join_tokens": "string",
     "pre_segmented_query": true,
     "preset": "string",
-    "enable_curations": false,
+    "enable_curations": true,
     "prioritize_exact_match": true,
     "max_candidates": 0,
     "prioritize_token_position": false,
@@ -3844,7 +3941,8 @@ Create or update an existing preset.
     "voice_query": "string",
     "conversation": true,
     "conversation_model_id": "string",
-    "conversation_id": "string"
+    "conversation_id": "string",
+    "diversity_lambda": 0
   }
 }
 ```
@@ -3871,6 +3969,7 @@ Create or update an existing preset.
     "validate_field_names": true,
     "nl_query": true,
     "nl_model_id": "string",
+    "nl_query_prompt_cache_ttl": 0,
     "query_by_weights": "string",
     "text_match_type": "string",
     "prefix": "string",
@@ -3902,6 +4001,7 @@ Create or update an existing preset.
     "highlight_end_tag": "string",
     "enable_highlight_v1": true,
     "enable_analytics": true,
+    "analytics_tag": "string",
     "snippet_threshold": 0,
     "synonym_sets": "synonym_set_1,synonym_set_2",
     "drop_tokens_threshold": 0,
@@ -3921,7 +4021,7 @@ Create or update an existing preset.
     "split_join_tokens": "string",
     "pre_segmented_query": true,
     "preset": "string",
-    "enable_curations": false,
+    "enable_curations": true,
     "prioritize_exact_match": true,
     "max_candidates": 0,
     "prioritize_token_position": false,
@@ -3946,7 +4046,8 @@ Create or update an existing preset.
     "voice_query": "string",
     "conversation": true,
     "conversation_model_id": "string",
-    "conversation_id": "string"
+    "conversation_id": "string",
+    "diversity_lambda": 0
   },
   "name": "string"
 }
@@ -4062,7 +4163,10 @@ Retrieve all conversation models
     "system_prompt": "string",
     "ttl": 0,
     "max_bytes": 0,
-    "vllm_url": "string"
+    "vllm_url": "string",
+    "openai_url": "string",
+    "openai_path": "string",
+    "url": "string"
   }
 ]
 ```
@@ -4107,7 +4211,10 @@ curl http://localhost:8108/conversations/models \
     "system_prompt": "string",
     "ttl": 0,
     "max_bytes": 0,
-    "vllm_url": "string"
+    "vllm_url": "string",
+    "openai_url": "string",
+    "openai_path": "string",
+    "url": "string"
   }'
 ```
 
@@ -4127,7 +4234,10 @@ Create a Conversation Model
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -4145,6 +4255,9 @@ Create a Conversation Model
 |» ttl|body|integer|false|Time interval in seconds after which the messages would be deleted. Default: 86400 (24 hours)<br>|
 |» max_bytes|body|integer|true|The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.<br>|
 |» vllm_url|body|string|false|URL of vLLM service|
+|» openai_url|body|string|false|Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`.|
+|» openai_path|body|string|false|Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`.|
+|» url|body|string|false|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |» model_name|body|string|true|Name of the LLM model offered by OpenAI, Cloudflare or vLLM|
 |» max_bytes|body|integer|true|The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.<br>|
 |» history_collection|body|string|true|Typesense collection that stores the historical conversations|
@@ -4163,7 +4276,10 @@ Create a Conversation Model
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -4223,7 +4339,10 @@ Retrieve a conversation model
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -4259,7 +4378,10 @@ curl http://localhost:8108/conversations/models/string \
     "system_prompt": "string",
     "ttl": 0,
     "max_bytes": 0,
-    "vllm_url": "string"
+    "vllm_url": "string",
+    "openai_url": "string",
+    "openai_path": "string",
+    "url": "string"
   }'
 ```
 
@@ -4279,7 +4401,10 @@ Update a conversation model
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -4298,6 +4423,9 @@ Update a conversation model
 |» ttl|body|integer|false|Time interval in seconds after which the messages would be deleted. Default: 86400 (24 hours)<br>|
 |» max_bytes|body|integer|false|The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.<br>|
 |» vllm_url|body|string|false|URL of vLLM service|
+|» openai_url|body|string|false|Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`.|
+|» openai_path|body|string|false|Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`.|
+|» url|body|string|false|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 
 > Example responses
 
@@ -4313,7 +4441,10 @@ Update a conversation model
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -4365,7 +4496,10 @@ Delete a conversation model
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -4981,7 +5115,10 @@ Retrieve all curation sets
           ],
           "query": "string",
           "match": "exact",
-          "filter_by": "string"
+          "filter_by": "string",
+          "synonyms": true,
+          "stem": true,
+          "stemming_dictionary": "string"
         },
         "includes": [
           {
@@ -5003,7 +5140,16 @@ Retrieve all curation sets
         "effective_from_ts": 0,
         "effective_to_ts": 0,
         "stop_processing": true,
-        "id": "string"
+        "id": "string",
+        "diversity": {
+          "similarity_metric": [
+            {
+              "field": "string",
+              "method": "equality",
+              "weight": 0
+            }
+          ]
+        }
       }
     ],
     "description": "string",
@@ -5067,7 +5213,10 @@ Retrieve a specific curation set by its name
         ],
         "query": "string",
         "match": "exact",
-        "filter_by": "string"
+        "filter_by": "string",
+        "synonyms": true,
+        "stem": true,
+        "stemming_dictionary": "string"
       },
       "includes": [
         {
@@ -5089,7 +5238,16 @@ Retrieve a specific curation set by its name
       "effective_from_ts": 0,
       "effective_to_ts": 0,
       "stop_processing": true,
-      "id": "string"
+      "id": "string",
+      "diversity": {
+        "similarity_metric": [
+          {
+            "field": "string",
+            "method": "equality",
+            "weight": 0
+          }
+        ]
+      }
     }
   ],
   "description": "string",
@@ -5138,7 +5296,10 @@ curl http://localhost:8108/curation_sets/string \
           ],
           "query": "string",
           "match": "exact",
-          "filter_by": "string"
+          "filter_by": "string",
+          "synonyms": true,
+          "stem": true,
+          "stemming_dictionary": "string"
         },
         "includes": [
           {
@@ -5160,7 +5321,16 @@ curl http://localhost:8108/curation_sets/string \
         "effective_from_ts": 0,
         "effective_to_ts": 0,
         "stop_processing": true,
-        "id": "string"
+        "id": "string",
+        "diversity": {
+          "similarity_metric": [
+            {
+              "field": "string",
+              "method": "equality",
+              "weight": 0
+            }
+          ]
+        }
       }
     ],
     "description": "string"
@@ -5183,7 +5353,10 @@ Create or update a curation set with the given name
         ],
         "query": "string",
         "match": "exact",
-        "filter_by": "string"
+        "filter_by": "string",
+        "synonyms": true,
+        "stem": true,
+        "stemming_dictionary": "string"
       },
       "includes": [
         {
@@ -5205,7 +5378,16 @@ Create or update a curation set with the given name
       "effective_from_ts": 0,
       "effective_to_ts": 0,
       "stop_processing": true,
-      "id": "string"
+      "id": "string",
+      "diversity": {
+        "similarity_metric": [
+          {
+            "field": "string",
+            "method": "equality",
+            "weight": 0
+          }
+        ]
+      }
     }
   ],
   "description": "string"
@@ -5235,7 +5417,10 @@ Create or update a curation set with the given name
         ],
         "query": "string",
         "match": "exact",
-        "filter_by": "string"
+        "filter_by": "string",
+        "synonyms": true,
+        "stem": true,
+        "stemming_dictionary": "string"
       },
       "includes": [
         {
@@ -5257,7 +5442,16 @@ Create or update a curation set with the given name
       "effective_from_ts": 0,
       "effective_to_ts": 0,
       "stop_processing": true,
-      "id": "string"
+      "id": "string",
+      "diversity": {
+        "similarity_metric": [
+          {
+            "field": "string",
+            "method": "equality",
+            "weight": 0
+          }
+        ]
+      }
     }
   ],
   "description": "string",
@@ -5373,7 +5567,10 @@ Retrieve all curation items in a set
       ],
       "query": "string",
       "match": "exact",
-      "filter_by": "string"
+      "filter_by": "string",
+      "synonyms": true,
+      "stem": true,
+      "stemming_dictionary": "string"
     },
     "includes": [
       {
@@ -5395,7 +5592,16 @@ Retrieve all curation items in a set
     "effective_from_ts": 0,
     "effective_to_ts": 0,
     "stop_processing": true,
-    "id": "string"
+    "id": "string",
+    "diversity": {
+      "similarity_metric": [
+        {
+          "field": "string",
+          "method": "equality",
+          "weight": 0
+        }
+      ]
+    }
   }
 ]
 ```
@@ -5463,7 +5669,10 @@ Retrieve a specific curation item by its id
     ],
     "query": "string",
     "match": "exact",
-    "filter_by": "string"
+    "filter_by": "string",
+    "synonyms": true,
+    "stem": true,
+    "stemming_dictionary": "string"
   },
   "includes": [
     {
@@ -5485,7 +5694,16 @@ Retrieve a specific curation item by its id
   "effective_from_ts": 0,
   "effective_to_ts": 0,
   "stop_processing": true,
-  "id": "string"
+  "id": "string",
+  "diversity": {
+    "similarity_metric": [
+      {
+        "field": "string",
+        "method": "equality",
+        "weight": 0
+      }
+    ]
+  }
 }
 ```
 
@@ -5528,7 +5746,10 @@ curl http://localhost:8108/curation_sets/string/items/string \
       ],
       "query": "string",
       "match": "exact",
-      "filter_by": "string"
+      "filter_by": "string",
+      "synonyms": true,
+      "stem": true,
+      "stemming_dictionary": "string"
     },
     "includes": [
       {
@@ -5550,7 +5771,16 @@ curl http://localhost:8108/curation_sets/string/items/string \
     "effective_from_ts": 0,
     "effective_to_ts": 0,
     "stop_processing": true,
-    "id": "string"
+    "id": "string",
+    "diversity": {
+      "similarity_metric": [
+        {
+          "field": "string",
+          "method": "equality",
+          "weight": 0
+        }
+      ]
+    }
   }'
 ```
 
@@ -5568,7 +5798,10 @@ Create or update a curation set item with the given id
     ],
     "query": "string",
     "match": "exact",
-    "filter_by": "string"
+    "filter_by": "string",
+    "synonyms": true,
+    "stem": true,
+    "stemming_dictionary": "string"
   },
   "includes": [
     {
@@ -5590,7 +5823,16 @@ Create or update a curation set item with the given id
   "effective_from_ts": 0,
   "effective_to_ts": 0,
   "stop_processing": true,
-  "id": "string"
+  "id": "string",
+  "diversity": {
+    "similarity_metric": [
+      {
+        "field": "string",
+        "method": "equality",
+        "weight": 0
+      }
+    ]
+  }
 }
 ```
 
@@ -5614,6 +5856,19 @@ Create or update a curation set item with the given id
 |» effective_to_ts|body|integer|false|A Unix timestamp that indicates the date/time until which the curation will be active. You can use this to create rules that stop applying after a period of time.<br>|
 |» stop_processing|body|boolean|false|When set to true, curation processing will stop at the first matching rule. When set to false curation processing will continue and multiple curation actions will be triggered in sequence. Curations are processed in the lexical sort order of their id field.<br>|
 |» id|body|string|false|ID of the curation item|
+|» diversity|body|object|false|Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it.<br>|
+|» » similarity_metric|body|[object]|false|The measures that are combined to score how similar two hits are.|
+|» » » field|body|string|true|The field to compare.|
+|» » » method|body|string|true|How the field's values are compared (case-insensitive).|
+|» » » weight|body|number|false|Weight of this measure in the combined similarity. Default: 1.|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» » » method|equality|
+|» » » method|jaccard|
+|» » » method|vector_distance|
 
 > Example responses
 
@@ -5627,7 +5882,10 @@ Create or update a curation set item with the given id
     ],
     "query": "string",
     "match": "exact",
-    "filter_by": "string"
+    "filter_by": "string",
+    "synonyms": true,
+    "stem": true,
+    "stemming_dictionary": "string"
   },
   "includes": [
     {
@@ -5649,7 +5907,16 @@ Create or update a curation set item with the given id
   "effective_from_ts": 0,
   "effective_to_ts": 0,
   "stop_processing": true,
-  "id": "string"
+  "id": "string",
+  "diversity": {
+    "similarity_metric": [
+      {
+        "field": "string",
+        "method": "equality",
+        "weight": 0
+      }
+    ]
+  }
 }
 ```
 
@@ -5925,6 +6192,7 @@ Retrieve all NL search models.
     "model_name": "string",
     "api_key": "string",
     "api_url": "string",
+    "url": "string",
     "max_bytes": 0,
     "temperature": 0,
     "system_prompt": "string",
@@ -5939,6 +6207,11 @@ Retrieve all NL search models.
     "refresh_token": "string",
     "client_id": "string",
     "client_secret": "string",
+    "service_account": {
+      "client_email": "string",
+      "private_key": "string",
+      "token_uri": "string"
+    },
     "region": "string",
     "max_output_tokens": 0,
     "account_id": "string",
@@ -5982,6 +6255,7 @@ curl http://localhost:8108/nl_search_models \
     "model_name": "string",
     "api_key": "string",
     "api_url": "string",
+    "url": "string",
     "max_bytes": 0,
     "temperature": 0,
     "system_prompt": "string",
@@ -5996,6 +6270,11 @@ curl http://localhost:8108/nl_search_models \
     "refresh_token": "string",
     "client_id": "string",
     "client_secret": "string",
+    "service_account": {
+      "client_email": "string",
+      "private_key": "string",
+      "token_uri": "string"
+    },
     "region": "string",
     "max_output_tokens": 0,
     "account_id": "string",
@@ -6014,6 +6293,7 @@ Create a new NL search model.
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -6028,6 +6308,11 @@ Create a new NL search model.
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string",
@@ -6043,6 +6328,7 @@ Create a new NL search model.
 |» model_name|body|string|false|Name of the NL model to use|
 |» api_key|body|string|false|API key for the NL model service|
 |» api_url|body|string|false|Custom API URL for the NL model service|
+|» url|body|string|false|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |» max_bytes|body|integer|false|Maximum number of bytes to process|
 |» temperature|body|number|false|Temperature parameter for the NL model|
 |» system_prompt|body|string|false|System prompt for the NL model|
@@ -6055,6 +6341,10 @@ Create a new NL search model.
 |» refresh_token|body|string|false|Refresh token for GCP Vertex AI|
 |» client_id|body|string|false|Client ID for GCP Vertex AI|
 |» client_secret|body|string|false|Client secret for GCP Vertex AI|
+|» service_account|body|object|false|GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`.<br>|
+|» » client_email|body|string|true|none|
+|» » private_key|body|string|true|none|
+|» » token_uri|body|string|false|Default: `https://oauth2.googleapis.com/token`.|
 |» region|body|string|false|Region for GCP Vertex AI|
 |» max_output_tokens|body|integer|false|Maximum output tokens for GCP Vertex AI|
 |» account_id|body|string|false|Account ID for Cloudflare-specific models|
@@ -6069,6 +6359,7 @@ Create a new NL search model.
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -6083,6 +6374,11 @@ Create a new NL search model.
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string",
@@ -6141,6 +6437,7 @@ Retrieve a specific NL search model by its ID.
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -6155,6 +6452,11 @@ Retrieve a specific NL search model by its ID.
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string",
@@ -6198,6 +6500,7 @@ curl http://localhost:8108/nl_search_models/string \
     "model_name": "string",
     "api_key": "string",
     "api_url": "string",
+    "url": "string",
     "max_bytes": 0,
     "temperature": 0,
     "system_prompt": "string",
@@ -6212,6 +6515,11 @@ curl http://localhost:8108/nl_search_models/string \
     "refresh_token": "string",
     "client_id": "string",
     "client_secret": "string",
+    "service_account": {
+      "client_email": "string",
+      "private_key": "string",
+      "token_uri": "string"
+    },
     "region": "string",
     "max_output_tokens": 0,
     "account_id": "string",
@@ -6230,6 +6538,7 @@ Update an existing NL search model.
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -6244,6 +6553,11 @@ Update an existing NL search model.
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string",
@@ -6260,6 +6574,7 @@ Update an existing NL search model.
 |» model_name|body|string|false|Name of the NL model to use|
 |» api_key|body|string|false|API key for the NL model service|
 |» api_url|body|string|false|Custom API URL for the NL model service|
+|» url|body|string|false|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |» max_bytes|body|integer|false|Maximum number of bytes to process|
 |» temperature|body|number|false|Temperature parameter for the NL model|
 |» system_prompt|body|string|false|System prompt for the NL model|
@@ -6272,6 +6587,10 @@ Update an existing NL search model.
 |» refresh_token|body|string|false|Refresh token for GCP Vertex AI|
 |» client_id|body|string|false|Client ID for GCP Vertex AI|
 |» client_secret|body|string|false|Client secret for GCP Vertex AI|
+|» service_account|body|object|false|GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`.<br>|
+|» » client_email|body|string|true|none|
+|» » private_key|body|string|true|none|
+|» » token_uri|body|string|false|Default: `https://oauth2.googleapis.com/token`.|
 |» region|body|string|false|Region for GCP Vertex AI|
 |» max_output_tokens|body|integer|false|Maximum output tokens for GCP Vertex AI|
 |» account_id|body|string|false|Account ID for Cloudflare-specific models|
@@ -6286,6 +6605,7 @@ Update an existing NL search model.
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -6300,6 +6620,11 @@ Update an existing NL search model.
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string",
@@ -6464,6 +6789,9 @@ api_key_header
   ],
   "enable_nested_fields": true,
   "symbols_to_index": [],
+  "curation_sets": [
+    "string"
+  ],
   "voice_query_model": {
     "model_name": "ts/whisper/base.en"
   },
@@ -6482,6 +6810,7 @@ api_key_header
 |synonym_sets|[string]|false|none|List of synonym set names to associate with this collection|
 |enable_nested_fields|boolean|false|none|Enables experimental support at a collection level for nested object or object array fields. This field is only available if the Typesense server is version `0.24.0.rcn34` or later.|
 |symbols_to_index|[string]|false|none|List of symbols or special characters to be indexed.<br>|
+|curation_sets|[string]|false|none|List of curation set names to associate with this collection|
 |voice_query_model|[VoiceQueryModelCollectionConfig](#schemavoicequerymodelcollectionconfig)|false|none|Configuration for the voice query model<br>|
 |metadata|object|false|none|Optional details about the collection, e.g., when it was created, who created it etc.<br>|
 
@@ -6514,6 +6843,9 @@ api_key_header
   "synonym_sets": [
     "synonym_set_1"
   ],
+  "curation_sets": [
+    "string"
+  ],
   "metadata": {}
 }
 ```
@@ -6524,6 +6856,7 @@ api_key_header
 |---|---|---|---|---|
 |fields|[[Field](#schemafield)]|false|none|A list of fields for querying, filtering and faceting|
 |synonym_sets|[string]|false|none|List of synonym set names to associate with this collection|
+|curation_sets|[string]|false|none|List of curation set names to associate with this collection|
 |metadata|object|false|none|Optional details about the collection, e.g., when it was created, who created it etc.<br>|
 
 <h2 id="tocS_CollectionResponse">CollectionResponse</h2>
@@ -6560,6 +6893,9 @@ api_key_header
   ],
   "enable_nested_fields": true,
   "symbols_to_index": [],
+  "curation_sets": [
+    "string"
+  ],
   "voice_query_model": {
     "model_name": "ts/whisper/base.en"
   },
@@ -6580,6 +6916,7 @@ api_key_header
 |synonym_sets|[string]|false|none|List of synonym set names to associate with this collection|
 |enable_nested_fields|boolean|false|none|Enables experimental support at a collection level for nested object or object array fields. This field is only available if the Typesense server is version `0.24.0.rcn34` or later.|
 |symbols_to_index|[string]|false|none|List of symbols or special characters to be indexed.<br>|
+|curation_sets|[string]|false|none|List of curation set names to associate with this collection|
 |voice_query_model|[VoiceQueryModelCollectionConfig](#schemavoicequerymodelcollectionconfig)|false|none|Configuration for the voice query model<br>|
 |metadata|object|false|none|Optional details about the collection, e.g., when it was created, who created it etc.<br>|
 |num_documents|integer(int64)|true|read-only|Number of documents in the collection|
@@ -6604,13 +6941,19 @@ api_key_header
   "infix": true,
   "reference": "string",
   "async_reference": true,
+  "cascade_delete": true,
   "num_dim": 256,
+  "hnsw_params": {
+    "ef_construction": 1,
+    "M": 1
+  },
   "drop": true,
   "store": true,
   "vec_dist": "string",
   "range_index": true,
   "stem": true,
   "stem_dictionary": "irregular-plurals",
+  "truncate_len": 0,
   "token_separators": [],
   "symbols_to_index": [],
   "embed": {
@@ -6626,6 +6969,14 @@ api_key_header
       "client_id": "string",
       "client_secret": "string",
       "project_id": "string",
+      "region": "string",
+      "service_account": {
+        "client_email": "string",
+        "private_key": "string",
+        "token_uri": "string"
+      },
+      "document_task": "string",
+      "query_task": "string",
       "indexing_prefix": "string",
       "query_prefix": "string"
     }
@@ -6647,13 +6998,16 @@ api_key_header
 |infix|boolean|false|none|none|
 |reference|string|false|none|Name of a field in another collection that should be linked to this collection so that it can be joined during query.<br>|
 |async_reference|boolean|false|none|Allow documents to be indexed successfully even when the referenced document doesn't exist yet.<br>|
+|cascade_delete|boolean|false|none|Delete this document once every document it references is deleted. Can only be false on a `reference` field with `async_reference` set to true. Default: true.<br>|
 |num_dim|integer|false|none|none|
+|hnsw_params|object|false|none|Parameters of the HNSW index built for a vector field.|
 |drop|boolean|false|none|none|
 |store|boolean|false|none|When set to false, the field value will not be stored on disk. Default: true.<br>|
 |vec_dist|string|false|none|The distance metric to be used for vector search. Default: `cosine`. You can also use `ip` for inner product.<br>|
 |range_index|boolean|false|none|Enables an index optimized for range filtering on numerical fields (e.g. rating:>3.5). Default: false.<br>|
 |stem|boolean|false|none|Values are stemmed before indexing in-memory. Default: false.<br>|
 |stem_dictionary|string|false|none|Name of the stemming dictionary to use for this field|
+|truncate_len|integer|false|none|String tokens longer than this many characters are truncated when indexed and filtered. 0 disables truncation. Default: 100.<br>|
 |token_separators|[string]|false|none|List of symbols or special characters to be used for splitting the text into individual words in addition to space and new-line characters.<br>|
 |symbols_to_index|[string]|false|none|List of symbols or special characters to be indexed.<br>|
 |embed|object|false|none|none|
@@ -7253,7 +7607,8 @@ Configuration for the voice query model
   "collections": [
     "string"
   ],
-  "expires_at": 0
+  "expires_at": 0,
+  "autodelete": true
 }
 ```
 
@@ -7266,6 +7621,7 @@ Configuration for the voice query model
 |actions|[string]|true|none|none|
 |collections|[string]|true|none|none|
 |expires_at|integer(int64)|false|none|none|
+|autodelete|boolean|false|none|Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false.<br>|
 
 <h2 id="tocS_ApiKey">ApiKey</h2>
 <!-- backwards compatibility -->
@@ -7285,6 +7641,7 @@ Configuration for the voice query model
     "string"
   ],
   "expires_at": 0,
+  "autodelete": true,
   "id": 0,
   "value_prefix": "string"
 }
@@ -7299,6 +7656,7 @@ Configuration for the voice query model
 |actions|[string]|true|none|none|
 |collections|[string]|true|none|none|
 |expires_at|integer(int64)|false|none|none|
+|autodelete|boolean|false|none|Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false.<br>|
 |id|integer(int64)|false|read-only|none|
 |value_prefix|string|false|read-only|none|
 
@@ -7341,6 +7699,7 @@ Configuration for the voice query model
         "string"
       ],
       "expires_at": 0,
+      "autodelete": true,
       "id": 0,
       "value_prefix": "string"
     }
@@ -7631,6 +7990,7 @@ Configuration for the voice query model
   "validate_field_names": true,
   "nl_query": true,
   "nl_model_id": "string",
+  "nl_query_prompt_cache_ttl": 0,
   "query_by_weights": "string",
   "text_match_type": "string",
   "prefix": "string",
@@ -7662,6 +8022,7 @@ Configuration for the voice query model
   "highlight_end_tag": "string",
   "enable_highlight_v1": true,
   "enable_analytics": true,
+  "analytics_tag": "string",
   "snippet_threshold": 0,
   "synonym_sets": "synonym_set_1,synonym_set_2",
   "drop_tokens_threshold": 0,
@@ -7681,7 +8042,7 @@ Configuration for the voice query model
   "split_join_tokens": "string",
   "pre_segmented_query": true,
   "preset": "string",
-  "enable_curations": false,
+  "enable_curations": true,
   "prioritize_exact_match": true,
   "max_candidates": 0,
   "prioritize_token_position": false,
@@ -7706,7 +8067,8 @@ Configuration for the voice query model
   "voice_query": "string",
   "conversation": true,
   "conversation_model_id": "string",
-  "conversation_id": "string"
+  "conversation_id": "string",
+  "diversity_lambda": 0
 }
 ```
 
@@ -7719,6 +8081,7 @@ Configuration for the voice query model
 |validate_field_names|boolean|false|none|Controls whether Typesense should validate if the fields exist in the schema. When set to false, Typesense will not throw an error if a field is missing. This is useful for programmatic grouping where not all fields may exist.<br>|
 |nl_query|boolean|false|none|Whether to use natural language processing to parse the query.|
 |nl_model_id|string|false|none|The ID of the natural language model to use.|
+|nl_query_prompt_cache_ttl|integer|false|none|How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.<br>|
 |query_by_weights|string|false|none|The relative weight to give each `query_by` field when ranking results. This can be used to boost fields in priority, when looking for matches. Multiple fields are separated with a comma.|
 |text_match_type|string|false|none|In a multi-field matching context, this parameter determines how the representative text match score of a record is calculated. Possible values are max_score (default) or max_weight.|
 |prefix|string|false|none|Boolean field to indicate that the last word in the query should be treated as a prefix, and not as a whole word. This is used for building autocomplete and instant search interfaces. Defaults to true.|
@@ -7750,6 +8113,7 @@ Configuration for the voice query model
 |highlight_end_tag|string|false|none|The end tag used for the highlighted snippets. Default: `</mark>`<br>|
 |enable_highlight_v1|boolean|false|none|Flag for enabling/disabling the deprecated, old highlight structure in the response. Default: true<br>|
 |enable_analytics|boolean|false|none|Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script).<br>|
+|analytics_tag|string|false|none|A tag recorded with the analytics events this search query generates.<br>|
 |snippet_threshold|integer|false|none|Field values under this length will be fully highlighted, instead of showing a snippet of relevant portion. Default: 30<br>|
 |synonym_sets|string|false|none|List of synonym set names to associate with this search query|
 |drop_tokens_threshold|integer|false|none|If the number of results found for a specific query is less than this number, Typesense will attempt to drop the tokens in the query until enough results are found. Tokens that have the least individual hits are dropped first. Set to 0 to disable. Default: 10<br>|
@@ -7766,7 +8130,7 @@ Configuration for the voice query model
 |curation_tags|string|false|none|Comma separated list of tags to trigger the curations rules that match the tags.|
 |highlight_fields|string|false|none|A list of custom fields that must be highlighted even if you don't query for them<br>|
 |rerank_hybrid_matches|boolean|false|none|When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score.<br>|
-|split_join_tokens|string|false|none|Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always``. To disable, set value to `off`. Default is `fallback`.<br>|
+|split_join_tokens|string|false|none|Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.<br>|
 |pre_segmented_query|boolean|false|none|You can index content from any logographic language into Typesense if you are able to segment / split the text into space-separated words yourself before indexing and querying.<br>Set this parameter to true to do the same<br>|
 |preset|string|false|none|Search using a bunch of search parameters by setting this parameter to the name of the existing Preset.<br>|
 |enable_curations|boolean|false|none|If you have some curation sets defined but want to disable all of them during query time, you can do that by setting this parameter to false<br>|
@@ -7795,6 +8159,7 @@ Configuration for the voice query model
 |conversation|boolean|false|none|Enable conversational search.<br>|
 |conversation_model_id|string|false|none|The Id of Conversation Model to be used.<br>|
 |conversation_id|string|false|none|The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.<br>|
+|diversity_lambda|number|false|none|Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.<br>|
 
 #### Enumerated Values
 
@@ -7815,6 +8180,9 @@ Configuration for the voice query model
 {
   "q": "string",
   "query_by": "string",
+  "nl_query": true,
+  "nl_model_id": "string",
+  "nl_query_prompt_cache_ttl": 0,
   "query_by_weights": "string",
   "text_match_type": "string",
   "prefix": "string",
@@ -7844,6 +8212,7 @@ Configuration for the voice query model
   "highlight_affix_num_tokens": 0,
   "highlight_start_tag": "string",
   "highlight_end_tag": "string",
+  "enable_highlight_v1": true,
   "snippet_threshold": 0,
   "drop_tokens_threshold": 0,
   "drop_tokens_mode": "right_to_left",
@@ -7851,7 +8220,9 @@ Configuration for the voice query model
   "enable_typos_for_alpha_numerical_tokens": true,
   "filter_curated_hits": true,
   "enable_synonyms": true,
+  "synonym_sets": "synonym_set_1,synonym_set_2",
   "enable_analytics": true,
+  "analytics_tag": "string",
   "synonym_prefix": true,
   "demote_synonym_match": true,
   "synonym_num_typos": 0,
@@ -7860,10 +8231,12 @@ Configuration for the voice query model
   "curation_tags": "string",
   "highlight_fields": "string",
   "rerank_hybrid_matches": false,
+  "split_join_tokens": "string",
   "pre_segmented_query": false,
   "preset": "string",
-  "enable_curations": false,
+  "enable_curations": true,
   "prioritize_exact_match": true,
+  "max_candidates": 0,
   "prioritize_token_position": false,
   "prioritize_num_matching_fields": true,
   "enable_typos_for_numerical_tokens": true,
@@ -7887,7 +8260,11 @@ Configuration for the voice query model
   "conversation": true,
   "conversation_model_id": "string",
   "conversation_id": "string",
-  "validate_field_names": true
+  "conversation_stream": true,
+  "collection": "string",
+  "limit_multi_searches": 0,
+  "validate_field_names": true,
+  "diversity_lambda": 0
 }
 ```
 
@@ -7899,6 +8276,9 @@ Parameters for the multi search API.
 |---|---|---|---|---|
 |q|string|false|none|The query text to search for in the collection. Use * as the search string to return all documents. This is typically useful when used in conjunction with filter_by.|
 |query_by|string|false|none|A list of `string` fields that should be queried against. Multiple fields are separated with a comma.|
+|nl_query|boolean|false|none|Whether to use natural language processing to parse the query.|
+|nl_model_id|string|false|none|The ID of the natural language model to use.|
+|nl_query_prompt_cache_ttl|integer|false|none|How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.<br>|
 |query_by_weights|string|false|none|The relative weight to give each `query_by` field when ranking results. This can be used to boost fields in priority, when looking for matches. Multiple fields are separated with a comma.|
 |text_match_type|string|false|none|In a multi-field matching context, this parameter determines how the representative text match score of a record is calculated. Possible values are max_score (default) or max_weight.|
 |prefix|string|false|none|Boolean field to indicate that the last word in the query should be treated as a prefix, and not as a whole word. This is used for building autocomplete and instant search interfaces. Defaults to true.|
@@ -7928,6 +8308,7 @@ Parameters for the multi search API.
 |highlight_affix_num_tokens|integer|false|none|The number of tokens that should surround the highlighted text on each side. Default: 4<br>|
 |highlight_start_tag|string|false|none|The start tag used for the highlighted snippets. Default: `<mark>`<br>|
 |highlight_end_tag|string|false|none|The end tag used for the highlighted snippets. Default: `</mark>`<br>|
+|enable_highlight_v1|boolean|false|none|Flag for enabling/disabling the deprecated, old highlight structure in the response. Default: true<br>|
 |snippet_threshold|integer|false|none|Field values under this length will be fully highlighted, instead of showing a snippet of relevant portion. Default: 30<br>|
 |drop_tokens_threshold|integer|false|none|If the number of results found for a specific query is less than this number, Typesense will attempt to drop the tokens in the query until enough results are found. Tokens that have the least individual hits are dropped first. Set to 0 to disable. Default: 10<br>|
 |drop_tokens_mode|[DropTokensMode](#schemadroptokensmode)|false|none|Dictates the direction in which the words in the query must be dropped when the original words in the query do not appear in any document. Values: right_to_left (default), left_to_right, both_sides:3 A note on both_sides:3 - for queries up to 3 tokens (words) in length, this mode will drop tokens from both sides and exhaustively rank all matching results. If query length is greater than 3 words, Typesense will just fallback to default behavior of right_to_left<br>|
@@ -7935,7 +8316,9 @@ Parameters for the multi search API.
 |enable_typos_for_alpha_numerical_tokens|boolean|false|none|Set this parameter to false to disable typos on alphanumerical query tokens. Default: true.<br>|
 |filter_curated_hits|boolean|false|none|Whether the filter_by condition of the search query should be applicable to curated results (curation definitions, pinned hits, hidden hits, etc.). Default: false<br>|
 |enable_synonyms|boolean|false|none|If you have some synonyms defined but want to disable all of them for a particular search query, set enable_synonyms to false. Default: true<br>|
+|synonym_sets|string|false|none|List of synonym set names to associate with this search query|
 |enable_analytics|boolean|false|none|Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script).<br>|
+|analytics_tag|string|false|none|A tag recorded with the analytics events this search query generates.<br>|
 |synonym_prefix|boolean|false|none|Allow synonym resolution on word prefixes in the query. Default: false<br>|
 |demote_synonym_match|boolean|false|none|When set to true, search results that matched via synonyms will be demoted in ranking, appearing below results that have a direct match. Default: false<br>|
 |synonym_num_typos|integer|false|none|Allow synonym resolution on typo-corrected words in the query. Default: 0<br>|
@@ -7944,10 +8327,12 @@ Parameters for the multi search API.
 |curation_tags|string|false|none|Comma separated list of tags to trigger the curations rules that match the tags.|
 |highlight_fields|string|false|none|A list of custom fields that must be highlighted even if you don't query for them<br>|
 |rerank_hybrid_matches|boolean|false|none|When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score.<br>|
+|split_join_tokens|string|false|none|Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.<br>|
 |pre_segmented_query|boolean|false|none|You can index content from any logographic language into Typesense if you are able to segment / split the text into space-separated words yourself before indexing and querying.<br>Set this parameter to true to do the same<br>|
 |preset|string|false|none|Search using a bunch of search parameters by setting this parameter to the name of the existing Preset.<br>|
 |enable_curations|boolean|false|none|If you have some curation sets defined but want to disable all of them during query time, you can do that by setting this parameter to false<br>|
 |prioritize_exact_match|boolean|false|none|Set this parameter to true to ensure that an exact match is ranked above the others<br>|
+|max_candidates|integer|false|none|Control the number of words that Typesense considers for typo and prefix searching.<br>|
 |prioritize_token_position|boolean|false|none|Make Typesense prioritize documents where the query words appear earlier in the text.<br>|
 |prioritize_num_matching_fields|boolean|false|none|Make Typesense prioritize documents where the query words appear in more number of fields.<br>|
 |enable_typos_for_numerical_tokens|boolean|false|none|Make Typesense disable typos for numerical tokens.<br>|
@@ -7971,7 +8356,11 @@ Parameters for the multi search API.
 |conversation|boolean|false|none|Enable conversational search.<br>|
 |conversation_model_id|string|false|none|The Id of Conversation Model to be used.<br>|
 |conversation_id|string|false|none|The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.<br>|
+|conversation_stream|boolean|false|none|When `conversation` is true, streams the response as server-sent events. Only read from the query string.<br>|
+|collection|string|false|none|The collection to search in. In the query string, it applies to each search that doesn't name its own.<br>|
+|limit_multi_searches|integer|false|none|Maximum number of searches the request may contain. A value embedded in a scoped API key overrides it. Only read from the query string. Default: 50.<br>|
 |validate_field_names|boolean|false|none|Controls whether Typesense should validate if the fields exist in the schema. When set to false, Typesense will not throw an error if a field is missing. This is useful for programmatic grouping where not all fields may exist.<br>|
+|diversity_lambda|number|false|none|Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.<br>|
 
 #### Enumerated Values
 
@@ -7991,10 +8380,14 @@ Parameters for the multi search API.
 ```json
 {
   "union": false,
+  "remove_duplicates": true,
   "searches": [
     {
       "q": "string",
       "query_by": "string",
+      "nl_query": true,
+      "nl_model_id": "string",
+      "nl_query_prompt_cache_ttl": 0,
       "query_by_weights": "string",
       "text_match_type": "string",
       "prefix": "string",
@@ -8024,6 +8417,7 @@ Parameters for the multi search API.
       "highlight_affix_num_tokens": 0,
       "highlight_start_tag": "string",
       "highlight_end_tag": "string",
+      "enable_highlight_v1": true,
       "snippet_threshold": 0,
       "drop_tokens_threshold": 0,
       "drop_tokens_mode": "right_to_left",
@@ -8031,7 +8425,9 @@ Parameters for the multi search API.
       "enable_typos_for_alpha_numerical_tokens": true,
       "filter_curated_hits": true,
       "enable_synonyms": true,
+      "synonym_sets": "synonym_set_1,synonym_set_2",
       "enable_analytics": true,
+      "analytics_tag": "string",
       "synonym_prefix": true,
       "demote_synonym_match": true,
       "synonym_num_typos": 0,
@@ -8040,10 +8436,12 @@ Parameters for the multi search API.
       "curation_tags": "string",
       "highlight_fields": "string",
       "rerank_hybrid_matches": false,
+      "split_join_tokens": "string",
       "pre_segmented_query": false,
       "preset": "string",
-      "enable_curations": false,
+      "enable_curations": true,
       "prioritize_exact_match": true,
+      "max_candidates": 0,
       "prioritize_token_position": false,
       "prioritize_num_matching_fields": true,
       "enable_typos_for_numerical_tokens": true,
@@ -8067,8 +8465,11 @@ Parameters for the multi search API.
       "conversation": true,
       "conversation_model_id": "string",
       "conversation_id": "string",
-      "validate_field_names": true,
+      "conversation_stream": true,
       "collection": "string",
+      "limit_multi_searches": 0,
+      "validate_field_names": true,
+      "diversity_lambda": 0,
       "x-typesense-api-key": "string"
     }
   ]
@@ -8080,6 +8481,7 @@ Parameters for the multi search API.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |union|boolean|false|none|When true, merges the search results from each search query into a single ordered set of hits.|
+|remove_duplicates|boolean|false|none|When `union` is true, keeps only the highest-ranked hit of a document that more than one search returns. Ignored when the searches use `group_by`.<br>|
 |searches|[[MultiSearchCollectionParameters](#schemamultisearchcollectionparameters)]|true|none|none|
 
 <h2 id="tocS_MultiSearchCollectionParameters">MultiSearchCollectionParameters</h2>
@@ -8093,6 +8495,9 @@ Parameters for the multi search API.
 {
   "q": "string",
   "query_by": "string",
+  "nl_query": true,
+  "nl_model_id": "string",
+  "nl_query_prompt_cache_ttl": 0,
   "query_by_weights": "string",
   "text_match_type": "string",
   "prefix": "string",
@@ -8122,6 +8527,7 @@ Parameters for the multi search API.
   "highlight_affix_num_tokens": 0,
   "highlight_start_tag": "string",
   "highlight_end_tag": "string",
+  "enable_highlight_v1": true,
   "snippet_threshold": 0,
   "drop_tokens_threshold": 0,
   "drop_tokens_mode": "right_to_left",
@@ -8129,7 +8535,9 @@ Parameters for the multi search API.
   "enable_typos_for_alpha_numerical_tokens": true,
   "filter_curated_hits": true,
   "enable_synonyms": true,
+  "synonym_sets": "synonym_set_1,synonym_set_2",
   "enable_analytics": true,
+  "analytics_tag": "string",
   "synonym_prefix": true,
   "demote_synonym_match": true,
   "synonym_num_typos": 0,
@@ -8138,10 +8546,12 @@ Parameters for the multi search API.
   "curation_tags": "string",
   "highlight_fields": "string",
   "rerank_hybrid_matches": false,
+  "split_join_tokens": "string",
   "pre_segmented_query": false,
   "preset": "string",
-  "enable_curations": false,
+  "enable_curations": true,
   "prioritize_exact_match": true,
+  "max_candidates": 0,
   "prioritize_token_position": false,
   "prioritize_num_matching_fields": true,
   "enable_typos_for_numerical_tokens": true,
@@ -8165,8 +8575,11 @@ Parameters for the multi search API.
   "conversation": true,
   "conversation_model_id": "string",
   "conversation_id": "string",
-  "validate_field_names": true,
+  "conversation_stream": true,
   "collection": "string",
+  "limit_multi_searches": 0,
+  "validate_field_names": true,
+  "diversity_lambda": 0,
   "x-typesense-api-key": "string"
 }
 ```
@@ -8177,6 +8590,9 @@ Parameters for the multi search API.
 |---|---|---|---|---|
 |q|string|false|none|The query text to search for in the collection. Use * as the search string to return all documents. This is typically useful when used in conjunction with filter_by.|
 |query_by|string|false|none|A list of `string` fields that should be queried against. Multiple fields are separated with a comma.|
+|nl_query|boolean|false|none|Whether to use natural language processing to parse the query.|
+|nl_model_id|string|false|none|The ID of the natural language model to use.|
+|nl_query_prompt_cache_ttl|integer|false|none|How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.<br>|
 |query_by_weights|string|false|none|The relative weight to give each `query_by` field when ranking results. This can be used to boost fields in priority, when looking for matches. Multiple fields are separated with a comma.|
 |text_match_type|string|false|none|In a multi-field matching context, this parameter determines how the representative text match score of a record is calculated. Possible values are max_score (default) or max_weight.|
 |prefix|string|false|none|Boolean field to indicate that the last word in the query should be treated as a prefix, and not as a whole word. This is used for building autocomplete and instant search interfaces. Defaults to true.|
@@ -8206,6 +8622,7 @@ Parameters for the multi search API.
 |highlight_affix_num_tokens|integer|false|none|The number of tokens that should surround the highlighted text on each side. Default: 4<br>|
 |highlight_start_tag|string|false|none|The start tag used for the highlighted snippets. Default: `<mark>`<br>|
 |highlight_end_tag|string|false|none|The end tag used for the highlighted snippets. Default: `</mark>`<br>|
+|enable_highlight_v1|boolean|false|none|Flag for enabling/disabling the deprecated, old highlight structure in the response. Default: true<br>|
 |snippet_threshold|integer|false|none|Field values under this length will be fully highlighted, instead of showing a snippet of relevant portion. Default: 30<br>|
 |drop_tokens_threshold|integer|false|none|If the number of results found for a specific query is less than this number, Typesense will attempt to drop the tokens in the query until enough results are found. Tokens that have the least individual hits are dropped first. Set to 0 to disable. Default: 10<br>|
 |drop_tokens_mode|[DropTokensMode](#schemadroptokensmode)|false|none|Dictates the direction in which the words in the query must be dropped when the original words in the query do not appear in any document. Values: right_to_left (default), left_to_right, both_sides:3 A note on both_sides:3 - for queries up to 3 tokens (words) in length, this mode will drop tokens from both sides and exhaustively rank all matching results. If query length is greater than 3 words, Typesense will just fallback to default behavior of right_to_left<br>|
@@ -8213,7 +8630,9 @@ Parameters for the multi search API.
 |enable_typos_for_alpha_numerical_tokens|boolean|false|none|Set this parameter to false to disable typos on alphanumerical query tokens. Default: true.<br>|
 |filter_curated_hits|boolean|false|none|Whether the filter_by condition of the search query should be applicable to curated results (curation definitions, pinned hits, hidden hits, etc.). Default: false<br>|
 |enable_synonyms|boolean|false|none|If you have some synonyms defined but want to disable all of them for a particular search query, set enable_synonyms to false. Default: true<br>|
+|synonym_sets|string|false|none|List of synonym set names to associate with this search query|
 |enable_analytics|boolean|false|none|Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script).<br>|
+|analytics_tag|string|false|none|A tag recorded with the analytics events this search query generates.<br>|
 |synonym_prefix|boolean|false|none|Allow synonym resolution on word prefixes in the query. Default: false<br>|
 |demote_synonym_match|boolean|false|none|When set to true, search results that matched via synonyms will be demoted in ranking, appearing below results that have a direct match. Default: false<br>|
 |synonym_num_typos|integer|false|none|Allow synonym resolution on typo-corrected words in the query. Default: 0<br>|
@@ -8222,10 +8641,12 @@ Parameters for the multi search API.
 |curation_tags|string|false|none|Comma separated list of tags to trigger the curations rules that match the tags.|
 |highlight_fields|string|false|none|A list of custom fields that must be highlighted even if you don't query for them<br>|
 |rerank_hybrid_matches|boolean|false|none|When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score.<br>|
+|split_join_tokens|string|false|none|Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.<br>|
 |pre_segmented_query|boolean|false|none|You can index content from any logographic language into Typesense if you are able to segment / split the text into space-separated words yourself before indexing and querying.<br>Set this parameter to true to do the same<br>|
 |preset|string|false|none|Search using a bunch of search parameters by setting this parameter to the name of the existing Preset.<br>|
 |enable_curations|boolean|false|none|If you have some curation sets defined but want to disable all of them during query time, you can do that by setting this parameter to false<br>|
 |prioritize_exact_match|boolean|false|none|Set this parameter to true to ensure that an exact match is ranked above the others<br>|
+|max_candidates|integer|false|none|Control the number of words that Typesense considers for typo and prefix searching.<br>|
 |prioritize_token_position|boolean|false|none|Make Typesense prioritize documents where the query words appear earlier in the text.<br>|
 |prioritize_num_matching_fields|boolean|false|none|Make Typesense prioritize documents where the query words appear in more number of fields.<br>|
 |enable_typos_for_numerical_tokens|boolean|false|none|Make Typesense disable typos for numerical tokens.<br>|
@@ -8249,8 +8670,11 @@ Parameters for the multi search API.
 |conversation|boolean|false|none|Enable conversational search.<br>|
 |conversation_model_id|string|false|none|The Id of Conversation Model to be used.<br>|
 |conversation_id|string|false|none|The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.<br>|
+|conversation_stream|boolean|false|none|When `conversation` is true, streams the response as server-sent events. Only read from the query string.<br>|
+|collection|string|false|none|The collection to search in. In the query string, it applies to each search that doesn't name its own.<br>|
+|limit_multi_searches|integer|false|none|Maximum number of searches the request may contain. A value embedded in a scoped API key overrides it. Only read from the query string. Default: 50.<br>|
 |validate_field_names|boolean|false|none|Controls whether Typesense should validate if the fields exist in the schema. When set to false, Typesense will not throw an error if a field is missing. This is useful for programmatic grouping where not all fields may exist.<br>|
-|collection|string|false|none|The collection to search in.<br>|
+|diversity_lambda|number|false|none|Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.<br>|
 |x-typesense-api-key|string|false|none|A separate search API key for each search within a multi_search request|
 
 #### Enumerated Values
@@ -8450,6 +8874,9 @@ Parameters for the multi search API.
 ```json
 {
   "name": "string",
+  "type": "popular_queries",
+  "collection": "string",
+  "event_type": "string",
   "rule_tag": "string",
   "params": {
     "destination_collection": "string",
@@ -8465,15 +8892,27 @@ Parameters for the multi search API.
 }
 ```
 
-Fields allowed to update on an analytics rule
+Fields allowed to update on an analytics rule. When no rule has this name, the rule is created, and `type`, `collection` and `event_type` are required.
 
 ### Properties
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |name|string|false|none|none|
+|type|[AnalyticsRuleType](#schemaanalyticsruletype)|false|none|none|
+|collection|string|false|none|Required when creating the rule. Can't be changed on an existing rule.|
+|event_type|string|false|none|Required when creating the rule. Can't be changed on an existing rule.|
 |rule_tag|string|false|none|none|
 |params|object|false|none|none|
+
+#### Enumerated Values
+
+|Property|Value|
+|---|---|
+|type|popular_queries|
+|type|nohits_queries|
+|type|counter|
+|type|log|
 
 <h2 id="tocS_AnalyticsRule">AnalyticsRule</h2>
 <!-- backwards compatibility -->
@@ -8683,6 +9122,7 @@ Fields allowed to update on an analytics rule
     "validate_field_names": true,
     "nl_query": true,
     "nl_model_id": "string",
+    "nl_query_prompt_cache_ttl": 0,
     "query_by_weights": "string",
     "text_match_type": "string",
     "prefix": "string",
@@ -8714,6 +9154,7 @@ Fields allowed to update on an analytics rule
     "highlight_end_tag": "string",
     "enable_highlight_v1": true,
     "enable_analytics": true,
+    "analytics_tag": "string",
     "snippet_threshold": 0,
     "synonym_sets": "synonym_set_1,synonym_set_2",
     "drop_tokens_threshold": 0,
@@ -8733,7 +9174,7 @@ Fields allowed to update on an analytics rule
     "split_join_tokens": "string",
     "pre_segmented_query": true,
     "preset": "string",
-    "enable_curations": false,
+    "enable_curations": true,
     "prioritize_exact_match": true,
     "max_candidates": 0,
     "prioritize_token_position": false,
@@ -8758,7 +9199,8 @@ Fields allowed to update on an analytics rule
     "voice_query": "string",
     "conversation": true,
     "conversation_model_id": "string",
-    "conversation_id": "string"
+    "conversation_id": "string",
+    "diversity_lambda": 0
   }
 }
 ```
@@ -8784,6 +9226,7 @@ Fields allowed to update on an analytics rule
     "validate_field_names": true,
     "nl_query": true,
     "nl_model_id": "string",
+    "nl_query_prompt_cache_ttl": 0,
     "query_by_weights": "string",
     "text_match_type": "string",
     "prefix": "string",
@@ -8815,6 +9258,7 @@ Fields allowed to update on an analytics rule
     "highlight_end_tag": "string",
     "enable_highlight_v1": true,
     "enable_analytics": true,
+    "analytics_tag": "string",
     "snippet_threshold": 0,
     "synonym_sets": "synonym_set_1,synonym_set_2",
     "drop_tokens_threshold": 0,
@@ -8834,7 +9278,7 @@ Fields allowed to update on an analytics rule
     "split_join_tokens": "string",
     "pre_segmented_query": true,
     "preset": "string",
-    "enable_curations": false,
+    "enable_curations": true,
     "prioritize_exact_match": true,
     "max_candidates": 0,
     "prioritize_token_position": false,
@@ -8859,7 +9303,8 @@ Fields allowed to update on an analytics rule
     "voice_query": "string",
     "conversation": true,
     "conversation_model_id": "string",
-    "conversation_id": "string"
+    "conversation_id": "string",
+    "diversity_lambda": 0
   },
   "name": "string"
 }
@@ -8889,6 +9334,7 @@ Fields allowed to update on an analytics rule
         "validate_field_names": true,
         "nl_query": true,
         "nl_model_id": "string",
+        "nl_query_prompt_cache_ttl": 0,
         "query_by_weights": "string",
         "text_match_type": "string",
         "prefix": "string",
@@ -8920,6 +9366,7 @@ Fields allowed to update on an analytics rule
         "highlight_end_tag": "string",
         "enable_highlight_v1": true,
         "enable_analytics": true,
+        "analytics_tag": "string",
         "snippet_threshold": 0,
         "synonym_sets": "synonym_set_1,synonym_set_2",
         "drop_tokens_threshold": 0,
@@ -8939,7 +9386,7 @@ Fields allowed to update on an analytics rule
         "split_join_tokens": "string",
         "pre_segmented_query": true,
         "preset": "string",
-        "enable_curations": false,
+        "enable_curations": true,
         "prioritize_exact_match": true,
         "max_candidates": 0,
         "prioritize_token_position": false,
@@ -8964,7 +9411,8 @@ Fields allowed to update on an analytics rule
         "voice_query": "string",
         "conversation": true,
         "conversation_model_id": "string",
-        "conversation_id": "string"
+        "conversation_id": "string",
+        "diversity_lambda": 0
       },
       "name": "string"
     }
@@ -9049,7 +9497,10 @@ Dictates the direction in which the words in the query must be dropped when the 
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -9066,6 +9517,9 @@ Dictates the direction in which the words in the query must be dropped when the 
 |ttl|integer|false|none|Time interval in seconds after which the messages would be deleted. Default: 86400 (24 hours)<br>|
 |max_bytes|integer|true|none|The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.<br>|
 |vllm_url|string|false|none|URL of vLLM service|
+|openai_url|string|false|none|Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`.|
+|openai_path|string|false|none|Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`.|
+|url|string|false|none|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |model_name|string|true|none|Name of the LLM model offered by OpenAI, Cloudflare or vLLM|
 |max_bytes|integer|true|none|The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.<br>|
 |history_collection|string|true|none|Typesense collection that stores the historical conversations|
@@ -9087,7 +9541,10 @@ Dictates the direction in which the words in the query must be dropped when the 
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -9104,6 +9561,9 @@ Dictates the direction in which the words in the query must be dropped when the 
 |ttl|integer|false|none|Time interval in seconds after which the messages would be deleted. Default: 86400 (24 hours)<br>|
 |max_bytes|integer|false|none|The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.<br>|
 |vllm_url|string|false|none|URL of vLLM service|
+|openai_url|string|false|none|Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`.|
+|openai_path|string|false|none|Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`.|
+|url|string|false|none|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 
 <h2 id="tocS_ConversationModelSchema">ConversationModelSchema</h2>
 <!-- backwards compatibility -->
@@ -9122,7 +9582,10 @@ Dictates the direction in which the words in the query must be dropped when the 
   "system_prompt": "string",
   "ttl": 0,
   "max_bytes": 0,
-  "vllm_url": "string"
+  "vllm_url": "string",
+  "openai_url": "string",
+  "openai_path": "string",
+  "url": "string"
 }
 ```
 
@@ -9139,6 +9602,9 @@ Dictates the direction in which the words in the query must be dropped when the 
 |ttl|integer|false|none|Time interval in seconds after which the messages would be deleted. Default: 86400 (24 hours)<br>|
 |max_bytes|integer|true|none|The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.<br>|
 |vllm_url|string|false|none|URL of vLLM service|
+|openai_url|string|false|none|Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`.|
+|openai_path|string|false|none|Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`.|
+|url|string|false|none|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |model_name|string|true|none|Name of the LLM model offered by OpenAI, Cloudflare or vLLM|
 |max_bytes|integer|true|none|The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.<br>|
 |history_collection|string|true|none|Typesense collection that stores the historical conversations|
@@ -9182,6 +9648,7 @@ Dictates the direction in which the words in the query must be dropped when the 
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -9196,6 +9663,11 @@ Dictates the direction in which the words in the query must be dropped when the 
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string"
@@ -9209,6 +9681,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |model_name|string|false|none|Name of the NL model to use|
 |api_key|string|false|none|API key for the NL model service|
 |api_url|string|false|none|Custom API URL for the NL model service|
+|url|string|false|none|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |max_bytes|integer|false|none|Maximum number of bytes to process|
 |temperature|number|false|none|Temperature parameter for the NL model|
 |system_prompt|string|false|none|System prompt for the NL model|
@@ -9221,6 +9694,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |refresh_token|string|false|none|Refresh token for GCP Vertex AI|
 |client_id|string|false|none|Client ID for GCP Vertex AI|
 |client_secret|string|false|none|Client secret for GCP Vertex AI|
+|service_account|object|false|none|GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`.<br>|
 |region|string|false|none|Region for GCP Vertex AI|
 |max_output_tokens|integer|false|none|Maximum output tokens for GCP Vertex AI|
 |account_id|string|false|none|Account ID for Cloudflare-specific models|
@@ -9237,6 +9711,7 @@ Dictates the direction in which the words in the query must be dropped when the 
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -9251,6 +9726,11 @@ Dictates the direction in which the words in the query must be dropped when the 
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string",
@@ -9265,6 +9745,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |model_name|string|false|none|Name of the NL model to use|
 |api_key|string|false|none|API key for the NL model service|
 |api_url|string|false|none|Custom API URL for the NL model service|
+|url|string|false|none|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |max_bytes|integer|false|none|Maximum number of bytes to process|
 |temperature|number|false|none|Temperature parameter for the NL model|
 |system_prompt|string|false|none|System prompt for the NL model|
@@ -9277,6 +9758,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |refresh_token|string|false|none|Refresh token for GCP Vertex AI|
 |client_id|string|false|none|Client ID for GCP Vertex AI|
 |client_secret|string|false|none|Client secret for GCP Vertex AI|
+|service_account|object|false|none|GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`.<br>|
 |region|string|false|none|Region for GCP Vertex AI|
 |max_output_tokens|integer|false|none|Maximum output tokens for GCP Vertex AI|
 |account_id|string|false|none|Account ID for Cloudflare-specific models|
@@ -9294,6 +9776,7 @@ Dictates the direction in which the words in the query must be dropped when the 
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -9308,6 +9791,11 @@ Dictates the direction in which the words in the query must be dropped when the 
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string",
@@ -9322,6 +9810,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |model_name|string|false|none|Name of the NL model to use|
 |api_key|string|false|none|API key for the NL model service|
 |api_url|string|false|none|Custom API URL for the NL model service|
+|url|string|false|none|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |max_bytes|integer|false|none|Maximum number of bytes to process|
 |temperature|number|false|none|Temperature parameter for the NL model|
 |system_prompt|string|false|none|System prompt for the NL model|
@@ -9334,6 +9823,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |refresh_token|string|false|none|Refresh token for GCP Vertex AI|
 |client_id|string|false|none|Client ID for GCP Vertex AI|
 |client_secret|string|false|none|Client secret for GCP Vertex AI|
+|service_account|object|false|none|GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`.<br>|
 |region|string|false|none|Region for GCP Vertex AI|
 |max_output_tokens|integer|false|none|Maximum output tokens for GCP Vertex AI|
 |account_id|string|false|none|Account ID for Cloudflare-specific models|
@@ -9352,6 +9842,7 @@ Dictates the direction in which the words in the query must be dropped when the 
   "model_name": "string",
   "api_key": "string",
   "api_url": "string",
+  "url": "string",
   "max_bytes": 0,
   "temperature": 0,
   "system_prompt": "string",
@@ -9366,6 +9857,11 @@ Dictates the direction in which the words in the query must be dropped when the 
   "refresh_token": "string",
   "client_id": "string",
   "client_secret": "string",
+  "service_account": {
+    "client_email": "string",
+    "private_key": "string",
+    "token_uri": "string"
+  },
   "region": "string",
   "max_output_tokens": 0,
   "account_id": "string",
@@ -9380,6 +9876,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |model_name|string|false|none|Name of the NL model to use|
 |api_key|string|false|none|API key for the NL model service|
 |api_url|string|false|none|Custom API URL for the NL model service|
+|url|string|false|none|Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.|
 |max_bytes|integer|false|none|Maximum number of bytes to process|
 |temperature|number|false|none|Temperature parameter for the NL model|
 |system_prompt|string|false|none|System prompt for the NL model|
@@ -9392,6 +9889,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |refresh_token|string|false|none|Refresh token for GCP Vertex AI|
 |client_id|string|false|none|Client ID for GCP Vertex AI|
 |client_secret|string|false|none|Client secret for GCP Vertex AI|
+|service_account|object|false|none|GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`.<br>|
 |region|string|false|none|Region for GCP Vertex AI|
 |max_output_tokens|integer|false|none|Maximum output tokens for GCP Vertex AI|
 |account_id|string|false|none|Account ID for Cloudflare-specific models|
@@ -9629,7 +10127,10 @@ Dictates the direction in which the words in the query must be dropped when the 
     ],
     "query": "string",
     "match": "exact",
-    "filter_by": "string"
+    "filter_by": "string",
+    "synonyms": true,
+    "stem": true,
+    "stemming_dictionary": "string"
   },
   "includes": [
     {
@@ -9651,7 +10152,16 @@ Dictates the direction in which the words in the query must be dropped when the 
   "effective_from_ts": 0,
   "effective_to_ts": 0,
   "stop_processing": true,
-  "id": "string"
+  "id": "string",
+  "diversity": {
+    "similarity_metric": [
+      {
+        "field": "string",
+        "method": "equality",
+        "weight": 0
+      }
+    ]
+  }
 }
 ```
 
@@ -9672,6 +10182,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |effective_to_ts|integer|false|none|A Unix timestamp that indicates the date/time until which the curation will be active. You can use this to create rules that stop applying after a period of time.<br>|
 |stop_processing|boolean|false|none|When set to true, curation processing will stop at the first matching rule. When set to false curation processing will continue and multiple curation actions will be triggered in sequence. Curations are processed in the lexical sort order of their id field.<br>|
 |id|string|false|none|ID of the curation item|
+|diversity|object|false|none|Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it.<br>|
 
 <h2 id="tocS_CurationItemSchema">CurationItemSchema</h2>
 <!-- backwards compatibility -->
@@ -9688,7 +10199,10 @@ Dictates the direction in which the words in the query must be dropped when the 
     ],
     "query": "string",
     "match": "exact",
-    "filter_by": "string"
+    "filter_by": "string",
+    "synonyms": true,
+    "stem": true,
+    "stemming_dictionary": "string"
   },
   "includes": [
     {
@@ -9710,7 +10224,16 @@ Dictates the direction in which the words in the query must be dropped when the 
   "effective_from_ts": 0,
   "effective_to_ts": 0,
   "stop_processing": true,
-  "id": "string"
+  "id": "string",
+  "diversity": {
+    "similarity_metric": [
+      {
+        "field": "string",
+        "method": "equality",
+        "weight": 0
+      }
+    ]
+  }
 }
 ```
 
@@ -9731,6 +10254,7 @@ Dictates the direction in which the words in the query must be dropped when the 
 |effective_to_ts|integer|false|none|A Unix timestamp that indicates the date/time until which the curation will be active. You can use this to create rules that stop applying after a period of time.<br>|
 |stop_processing|boolean|false|none|When set to true, curation processing will stop at the first matching rule. When set to false curation processing will continue and multiple curation actions will be triggered in sequence. Curations are processed in the lexical sort order of their id field.<br>|
 |id|string|true|none|ID of the curation item|
+|diversity|object|false|none|Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it.<br>|
 |id|string|true|none|none|
 
 <h2 id="tocS_CurationSetCreateSchema">CurationSetCreateSchema</h2>
@@ -9750,7 +10274,10 @@ Dictates the direction in which the words in the query must be dropped when the 
         ],
         "query": "string",
         "match": "exact",
-        "filter_by": "string"
+        "filter_by": "string",
+        "synonyms": true,
+        "stem": true,
+        "stemming_dictionary": "string"
       },
       "includes": [
         {
@@ -9772,7 +10299,16 @@ Dictates the direction in which the words in the query must be dropped when the 
       "effective_from_ts": 0,
       "effective_to_ts": 0,
       "stop_processing": true,
-      "id": "string"
+      "id": "string",
+      "diversity": {
+        "similarity_metric": [
+          {
+            "field": "string",
+            "method": "equality",
+            "weight": 0
+          }
+        ]
+      }
     }
   ],
   "description": "string"
@@ -9803,7 +10339,10 @@ Dictates the direction in which the words in the query must be dropped when the 
         ],
         "query": "string",
         "match": "exact",
-        "filter_by": "string"
+        "filter_by": "string",
+        "synonyms": true,
+        "stem": true,
+        "stemming_dictionary": "string"
       },
       "includes": [
         {
@@ -9825,7 +10364,16 @@ Dictates the direction in which the words in the query must be dropped when the 
       "effective_from_ts": 0,
       "effective_to_ts": 0,
       "stop_processing": true,
-      "id": "string"
+      "id": "string",
+      "diversity": {
+        "similarity_metric": [
+          {
+            "field": "string",
+            "method": "equality",
+            "weight": 0
+          }
+        ]
+      }
     }
   ],
   "description": "string",
@@ -9855,7 +10403,10 @@ Dictates the direction in which the words in the query must be dropped when the 
   ],
   "query": "string",
   "match": "exact",
-  "filter_by": "string"
+  "filter_by": "string",
+  "synonyms": true,
+  "stem": true,
+  "stemming_dictionary": "string"
 }
 ```
 
@@ -9867,6 +10418,9 @@ Dictates the direction in which the words in the query must be dropped when the 
 |query|string|false|none|Indicates what search queries should be curated|
 |match|string|false|none|Indicates whether the match on the query term should be `exact` or `contains`. If we want to match all queries that contained the word `apple`, we will use the `contains` match instead.<br>|
 |filter_by|string|false|none|Indicates that the curation should apply when the filter_by parameter in a search query exactly matches the string specified here (including backticks, spaces, brackets, etc).<br>|
+|synonyms|boolean|false|none|Also match search queries that match `query` through synonyms. Default: false.<br>|
+|stem|boolean|false|none|Stem both the rule's `query` and the search query before matching them. Default: false.<br>|
+|stemming_dictionary|string|false|none|Name of the stemming dictionary to stem with. Only used when `stem` is true.<br>|
 
 #### Enumerated Values
 

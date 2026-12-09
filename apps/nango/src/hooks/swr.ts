@@ -11,6 +11,10 @@ export function getActionKey() {
   return ['action'] as const
 }
 
+export function getCatalogKey() {
+  return ['catalog'] as const
+}
+
 export function getConnectKey() {
   return ['connect'] as const
 }
@@ -61,6 +65,326 @@ export function getScriptsKey() {
 
 export function getSyncKey() {
   return ['sync'] as const
+}
+
+export function getGetCatalogKey(args: InferRequestType<typeof client.catalog.$get>) {
+  return ['catalog', '/catalog', args] as const
+}
+
+export function useGetCatalog<TError = unknown>(
+  args: InferRequestType<typeof client.catalog.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.catalog.$get>>>>>,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetCatalogKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.catalog.$get>>>>>,
+      TError
+    >(swrKey, async () => parseResponse(client.catalog.$get(args, clientOptions)), restSwrOptions),
+  }
+}
+
+export function useImmutableGetCatalog<TError = unknown>(
+  args: InferRequestType<typeof client.catalog.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.catalog.$get>>>>>,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetCatalogKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.catalog.$get>>>>>,
+      TError
+    >(swrKey, async () => parseResponse(client.catalog.$get(args, clientOptions)), restSwrOptions),
+  }
+}
+
+export function getGetCatalogProviderKey(
+  args: InferRequestType<(typeof client.catalog)[':provider']['$get']>,
+) {
+  return ['catalog', '/catalog/:provider', args] as const
+}
+
+export function useGetCatalogProvider<TError = unknown>(
+  args: InferRequestType<(typeof client.catalog)[':provider']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<(typeof client.catalog)[':provider']['$get']>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCatalogProviderKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<(typeof client.catalog)[':provider']['$get']>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.catalog[':provider'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCatalogProvider<TError = unknown>(
+  args: InferRequestType<(typeof client.catalog)[':provider']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<(typeof client.catalog)[':provider']['$get']>>>
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCatalogProviderKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<Awaited<ReturnType<(typeof client.catalog)[':provider']['$get']>>>
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.catalog[':provider'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetCatalogProviderFunctionsKey(
+  args: InferRequestType<(typeof client.catalog)[':provider']['functions']['$get']>,
+) {
+  return ['catalog', '/catalog/:provider/functions', args] as const
+}
+
+export function useGetCatalogProviderFunctions<TError = unknown>(
+  args: InferRequestType<(typeof client.catalog)[':provider']['functions']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.catalog)[':provider']['functions']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCatalogProviderFunctionsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.catalog)[':provider']['functions']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.catalog[':provider'].functions.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCatalogProviderFunctions<TError = unknown>(
+  args: InferRequestType<(typeof client.catalog)[':provider']['functions']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.catalog)[':provider']['functions']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCatalogProviderFunctionsKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.catalog)[':provider']['functions']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.catalog[':provider'].functions.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetCatalogProviderFunctionsNameKey(
+  args: InferRequestType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>,
+) {
+  return ['catalog', '/catalog/:provider/functions/:name', args] as const
+}
+
+export function useGetCatalogProviderFunctionsName<TError = unknown>(
+  args: InferRequestType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCatalogProviderFunctionsNameKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.catalog[':provider'].functions[':name'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetCatalogProviderFunctionsName<TError = unknown>(
+  args: InferRequestType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetCatalogProviderFunctionsNameKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.catalog)[':provider']['functions'][':name']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () =>
+        parseResponse(client.catalog[':provider'].functions[':name'].$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
 }
 
 export function getGetProvidersKey() {

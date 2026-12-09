@@ -1,5 +1,5 @@
 import type { RouteHandler } from '@hono/zod-openapi'
-import type { getTimeSeriesCrossRoute, getTimeSeriesRoute } from '../routes'
+import type { getTimeSeriesRoute, getTimeSeriesCrossRoute } from '../routes'
 
 export const getTimeSeriesRouteHandler: RouteHandler<typeof getTimeSeriesRoute> = async (c) => {
   throw new Error('Not implemented')

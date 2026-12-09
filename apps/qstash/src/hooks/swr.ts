@@ -1363,6 +1363,93 @@ export function useDeleteV2Dlq<TError = unknown>(options?: {
   }
 }
 
+export function getDeleteV2DlqBulkKey() {
+  return ['v2', '/v2/dlq/bulk', 'DELETE'] as const
+}
+
+export function useDeleteV2DlqBulk<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.bulk.$delete>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.dlq.bulk.$delete>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2DlqBulkKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.v2.dlq.bulk.$delete> }) =>
+        parseResponse(client.v2.dlq.bulk.$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2DlqRetryBulkKey() {
+  return ['v2', '/v2/dlq/retry/bulk', 'POST'] as const
+}
+
+export function usePostV2DlqRetryBulk<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.bulk.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.dlq.retry.bulk.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2DlqRetryBulkKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.v2.dlq.retry.bulk.$post> }) =>
+        parseResponse(client.v2.dlq.retry.bulk.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV2DlqMultiKey() {
+  return ['v2', '/v2/dlq/multi', 'DELETE'] as const
+}
+
+export function useDeleteV2DlqMulti<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.multi.$delete>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.dlq.multi.$delete>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2DlqMultiKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.v2.dlq.multi.$delete> }) =>
+        parseResponse(client.v2.dlq.multi.$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getGetV2DlqDlqIdKey(
   args: InferRequestType<(typeof client.v2.dlq)[':dlqId']['$get']>,
 ) {
@@ -1467,6 +1554,35 @@ export function useDeleteV2DlqDlqId<TError = unknown>(options?: {
         _: Key,
         { arg }: { arg: InferRequestType<(typeof client.v2.dlq)[':dlqId']['$delete']> },
       ) => parseResponse(client.v2.dlq[':dlqId'].$delete(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2DlqRetryMultiKey() {
+  return ['v2', '/v2/dlq/retry/multi', 'POST'] as const
+}
+
+export function usePostV2DlqRetryMulti<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.multi.$post>>>>
+    >,
+    TError,
+    Key,
+    InferRequestType<typeof client.v2.dlq.retry.multi.$post>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2DlqRetryMultiKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (_: Key, { arg }: { arg: InferRequestType<typeof client.v2.dlq.retry.multi.$post> }) =>
+        parseResponse(client.v2.dlq.retry.multi.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }

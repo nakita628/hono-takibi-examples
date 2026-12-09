@@ -1,16 +1,16 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteModelsFullNameRoute,
-  deleteModelsFullNameVersionsVersionRoute,
+  postModelsRoute,
+  getModelsRoute,
   getModelsFullNameRoute,
+  patchModelsFullNameRoute,
+  deleteModelsFullNameRoute,
+  postModelsVersionsRoute,
   getModelsFullNameVersionsRoute,
   getModelsFullNameVersionsVersionRoute,
-  getModelsRoute,
-  patchModelsFullNameRoute,
-  patchModelsFullNameVersionsVersionFinalizeRoute,
   patchModelsFullNameVersionsVersionRoute,
-  postModelsRoute,
-  postModelsVersionsRoute,
+  deleteModelsFullNameVersionsVersionRoute,
+  patchModelsFullNameVersionsVersionFinalizeRoute,
 } from '../routes'
 
 export const postModelsRouteHandler: RouteHandler<typeof postModelsRoute> = async (c) => {

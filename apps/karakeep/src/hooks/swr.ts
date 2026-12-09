@@ -35,6 +35,10 @@ export function getListsKey() {
   return ['lists'] as const
 }
 
+export function getProblemReportsKey() {
+  return ['problem-reports'] as const
+}
+
 export function getTagsKey() {
   return ['tags'] as const
 }
@@ -2907,6 +2911,39 @@ export function usePostFeedsFeedIdFetch<TError = unknown>(options?: {
         _: Key,
         { arg }: { arg: InferRequestType<(typeof client.feeds)[':feedId']['fetch']['$post']> },
       ) => parseResponse(client.feeds[':feedId'].fetch.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostProblemReportsKey() {
+  return ['problem-reports', '/problem-reports', 'POST'] as const
+}
+
+export function usePostProblemReports<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client)['problem-reports']['$post']>>>
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client)['problem-reports']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostProblemReportsKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client)['problem-reports']['$post']> },
+      ) => parseResponse(client['problem-reports'].$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }

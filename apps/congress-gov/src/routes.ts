@@ -2810,6 +2810,49 @@ const ToDateTimeParamsSchema = z
     },
   })
 
+const FromIntroducedDateParamsSchema = z.iso
+  .date()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'fromIntroducedDate',
+      in: 'query',
+      description: 'The starting date to filter by introduced date. Use format: YYYY-MM-DD',
+      required: false,
+      schema: { type: 'string', format: 'date', example: '2025-01-03' },
+    },
+    example: '2025-01-03',
+  })
+
+const ToIntroducedDateParamsSchema = z.iso
+  .date()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'toIntroducedDate',
+      in: 'query',
+      description: 'The ending date to filter by introduced date. Use format: YYYY-MM-DD',
+      required: false,
+      schema: { type: 'string', format: 'date', example: '2025-01-03' },
+    },
+    example: '2025-01-03',
+  })
+
+const IntroducedDateParamsSchema = z.iso
+  .date()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'introducedDate',
+      in: 'query',
+      description:
+        'The introduced date all bills in the response should match. Use format: YYYY-MM-DD',
+      required: false,
+      schema: { type: 'string', format: 'date', example: '2025-01-03' },
+    },
+    example: '2025-01-03',
+  })
+
 const SortParamsSchema = z
   .string()
   .exactOptional()
@@ -2819,6 +2862,20 @@ const SortParamsSchema = z
       in: 'query',
       description:
         'Sort by update date in Congress.gov. Value can be updateDate+asc or updateDate+desc.',
+      required: false,
+      schema: { type: 'string' },
+    },
+  })
+
+const PolicyAreaParamsSchema = z
+  .string()
+  .exactOptional()
+  .openapi({
+    param: {
+      name: 'policyArea',
+      in: 'query',
+      description:
+        'Filter bill list endpoints on their assigned policy area. Valid arguments are at https://www.congress.gov/help/field-values/policy-area.',
       required: false,
       schema: { type: 'string' },
     },
@@ -3493,6 +3550,10 @@ export const getBillRoute = createRoute({
       limit: LimitParamsSchema,
       fromDateTime: FromDateTimeParamsSchema,
       toDateTime: ToDateTimeParamsSchema,
+      fromIntroducedDate: FromIntroducedDateParamsSchema,
+      toIntroducedDate: ToIntroducedDateParamsSchema,
+      introducedDate: IntroducedDateParamsSchema,
+      policyArea: PolicyAreaParamsSchema,
     }),
   },
   responses: {
@@ -3545,6 +3606,10 @@ export const getBillCongressRoute = createRoute({
       limit: LimitParamsSchema,
       fromDateTime: FromDateTimeParamsSchema,
       toDateTime: ToDateTimeParamsSchema,
+      fromIntroducedDate: FromIntroducedDateParamsSchema,
+      toIntroducedDate: ToIntroducedDateParamsSchema,
+      introducedDate: IntroducedDateParamsSchema,
+      policyArea: PolicyAreaParamsSchema,
     }),
   },
   responses: {
@@ -3576,6 +3641,10 @@ export const getBillCongressBillTypeRoute = createRoute({
       limit: LimitParamsSchema,
       fromDateTime: FromDateTimeParamsSchema,
       toDateTime: ToDateTimeParamsSchema,
+      fromIntroducedDate: FromIntroducedDateParamsSchema,
+      toIntroducedDate: ToIntroducedDateParamsSchema,
+      introducedDate: IntroducedDateParamsSchema,
+      policyArea: PolicyAreaParamsSchema,
     }),
   },
   responses: {

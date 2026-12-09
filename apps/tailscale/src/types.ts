@@ -1,106 +1,81 @@
 type Device = {
-  addresses?: string[] | undefined
-  id?: string | undefined
-  nodeId?: string | undefined
-  user?: string | undefined
-  name?: string | undefined
-  hostname?: string | undefined
-  clientVersion?: string | undefined
-  updateAvailable?: boolean | undefined
-  os?: string | undefined
-  created?: string | undefined
-  connectedToControl?: boolean | undefined
-  lastSeen?: string | undefined
-  keyExpiryDisabled?: boolean | undefined
-  expires?: string | undefined
-  authorized?: boolean | undefined
-  isExternal?: boolean | undefined
-  multipleConnections?: boolean | undefined
-  machineKey?: string | undefined
-  nodeKey?: string | undefined
-  blocksIncomingConnections?: boolean | undefined
-  enabledRoutes?: string[] | undefined
-  advertisedRoutes?: string[] | undefined
-  clientConnectivity?:
-    | {
-        endpoints?: string[] | undefined
-        mappingVariesByDestIP?: boolean | undefined
-        latency?:
-          | { [x: string]: { preferred?: boolean | undefined; latencyMs?: number | undefined } }
-          | undefined
-        clientSupports?:
-          | {
-              hairPinning?: (boolean | null) | undefined
-              ipv6?: (boolean | null) | undefined
-              pcp?: (boolean | null) | undefined
-              pmp?: (boolean | null) | undefined
-              udp?: (boolean | null) | undefined
-              upnp?: (boolean | null) | undefined
-            }
-          | undefined
-      }
-    | undefined
-  tags?: string[] | undefined
-  tailnetLockError?: string | undefined
-  tailnetLockKey?: string | undefined
-  sshEnabled?: boolean | undefined
-  postureIdentity?:
-    | { serialNumbers?: string[] | undefined; disabled?: boolean | undefined }
-    | undefined
-  postureStatus?:
-    | {
-        passing?: boolean | undefined
-        impacting?: boolean | undefined
-        failingAssertions?: string[] | undefined
-      }
-    | undefined
-  isEphemeral?: boolean | undefined
-  distro?:
-    | { name?: string | undefined; version?: string | undefined; codeName?: string | undefined }
-    | undefined
+  addresses?: string[]
+  id?: string
+  nodeId?: string
+  user?: string
+  name?: string
+  hostname?: string
+  clientVersion?: string
+  updateAvailable?: boolean
+  os?: string
+  created?: string
+  connectedToControl?: boolean
+  lastSeen?: string
+  keyExpiryDisabled?: boolean
+  expires?: string
+  authorized?: boolean
+  isExternal?: boolean
+  multipleConnections?: boolean
+  machineKey?: string
+  nodeKey?: string
+  blocksIncomingConnections?: boolean
+  enabledRoutes?: string[]
+  advertisedRoutes?: string[]
+  clientConnectivity?: {
+    endpoints?: string[]
+    mappingVariesByDestIP?: boolean
+    latency?: { [key: string]: { preferred?: boolean; latencyMs?: number } }
+    clientSupports?: {
+      hairPinning?: boolean | null
+      ipv6?: boolean | null
+      pcp?: boolean | null
+      pmp?: boolean | null
+      udp?: boolean | null
+      upnp?: boolean | null
+    }
+  }
+  tags?: string[]
+  tailnetLockError?: string
+  tailnetLockKey?: string
+  sshEnabled?: boolean
+  postureIdentity?: { serialNumbers?: string[]; disabled?: boolean }
+  postureStatus?: { passing?: boolean; impacting?: boolean; failingAssertions?: string[] }
+  isEphemeral?: boolean
+  distro?: { name?: string; version?: string; codeName?: string }
 }
 type Error = { message: string }
-type DeviceRoutes = {
-  advertisedRoutes?: string[] | undefined
-  enabledRoutes?: string[] | undefined
-}
+type DeviceRoutes = { advertisedRoutes?: string[]; enabledRoutes?: string[] }
 type DevicePostureAttributes = {
-  attributes?: { [x: string]: string | number | boolean } | undefined
-  expiries?: { [x: string]: string } | undefined
+  attributes?: { [key: string]: string | number | boolean }
+  expiries?: { [key: string]: string }
 }
 type DeviceInvite = {
-  id?: string | undefined
-  created?: string | undefined
-  tailnetId?: bigint | undefined
-  deviceId?: bigint | undefined
-  sharerId?: bigint | undefined
-  multiUse?: boolean | undefined
-  allowExitNode?: boolean | undefined
-  email?: string | undefined
-  lastEmailSentAt?: string | undefined
-  inviteUrl?: string | undefined
-  accepted?: boolean | undefined
-  acceptedBy?:
-    | {
-        id?: bigint | undefined
-        loginName?: string | undefined
-        profilePicUrl?: string | undefined
-      }
-    | undefined
+  id?: string
+  created?: string
+  tailnetId?: bigint
+  deviceId?: bigint
+  sharerId?: bigint
+  multiUse?: boolean
+  allowExitNode?: boolean
+  email?: string
+  lastEmailSentAt?: string
+  inviteUrl?: string
+  accepted?: boolean
+  acceptedBy?: { id?: bigint; loginName?: string; profilePicUrl?: string }
 }
 type UserInvite = {
   id: string
   role: 'member' | 'admin' | 'it-admin' | 'network-admin' | 'billing-admin' | 'auditor'
   tailnetId: bigint
   inviterId: bigint
-  email?: string | undefined
-  lastEmailSentAt?: string | undefined
-  inviteUrl?: string | undefined
+  email?: string
+  lastEmailSentAt?: string
+  inviteUrl?: string
 }
 type ConfigurationAuditLog = {
   eventTime: string
   type: 'CONFIG'
-  deferredAt?: string | undefined
+  deferredAt?: string
   eventGroupID: string
   origin:
     | 'ADMIN_CONSOLE'
@@ -114,7 +89,7 @@ type ConfigurationAuditLog = {
     | 'LEGAL_NOTIFICATION'
     | 'BORDER0_API'
   actor: {
-    id?: string | undefined
+    id?: string
     type?:
       | 'USER'
       | 'NODE'
@@ -126,14 +101,13 @@ type ConfigurationAuditLog = {
       | 'SECRET_SCANNER'
       | 'PAM_CONNECTOR'
       | 'PAM_SERVICE_ACCOUNT'
-      | undefined
-    loginName?: string | undefined
-    displayName?: string | undefined
-    tags?: string[] | undefined
+    loginName?: string
+    displayName?: string
+    tags?: string[]
   }
   target: {
-    id?: string | undefined
-    name?: string | undefined
+    id?: string
+    name?: string
     type?:
       | 'TAILNET'
       | 'USER'
@@ -147,8 +121,7 @@ type ConfigurationAuditLog = {
       | 'WEB_INTERFACE'
       | 'WEBHOOK_ENDPOINT'
       | 'FAILED_REQUEST'
-      | undefined
-    isEphemeral?: boolean | undefined
+    isEphemeral?: boolean
     property?:
       | 'ACL'
       | 'ACL_TAGS'
@@ -196,7 +169,6 @@ type ConfigurationAuditLog = {
       | 'TKA'
       | 'AUTH_PROVIDER'
       | 'ROUTE_SELECTION'
-      | undefined
   }
   action:
     | 'LOGIN'
@@ -222,24 +194,10 @@ type ConfigurationAuditLog = {
     | 'LEAVE'
     | 'RESEND'
     | 'MIGRATE_AUTH_PROVIDER'
-  old?:
-    | string
-    | number
-    | number
-    | boolean
-    | { [x: string]: unknown }[]
-    | { [x: string]: unknown }
-    | undefined
-  new?:
-    | string
-    | number
-    | number
-    | boolean
-    | { [x: string]: unknown }[]
-    | { [x: string]: unknown }
-    | undefined
-  actionDetails?: string | undefined
-  error?: string | undefined
+  old?: string | number | number | boolean | any[] | { [key: string]: unknown }
+  new?: string | number | number | boolean | any[] | { [key: string]: unknown }
+  actionDetails?: string
+  error?: string
 }
 type ConnectionCounts = {
   proto?:
@@ -256,23 +214,22 @@ type ConnectionCounts = {
     | 'sctp'
     | 'tcp'
     | 'udp'
-    | undefined
-  src?: string | undefined
-  dst?: string | undefined
-  txPkts?: number | undefined
-  txBytes?: number | undefined
-  rxPkts?: number | undefined
-  rxBytes?: number | undefined
+  src?: string
+  dst?: string
+  txPkts?: number
+  txBytes?: number
+  rxPkts?: number
+  rxBytes?: number
 }
 type NetworkFlowLog = {
-  logged?: string | undefined
-  nodeId?: string | undefined
-  start?: string | undefined
-  end?: string | undefined
-  virtualTraffic?: ConnectionCounts[] | undefined
-  subnetTraffic?: ConnectionCounts[] | undefined
-  exitTraffic?: ConnectionCounts[] | undefined
-  physicalTraffic?: ConnectionCounts[] | undefined
+  logged?: string
+  nodeId?: string
+  start?: string
+  end?: string
+  virtualTraffic?: ConnectionCounts[]
+  subnetTraffic?: ConnectionCounts[]
+  exitTraffic?: ConnectionCounts[]
+  physicalTraffic?: ConnectionCounts[]
 }
 type LogType = 'configuration' | 'network'
 type LogstreamEndpointPublishingStatus = {
@@ -290,7 +247,7 @@ type LogstreamEndpointPublishingStatus = {
   rateFailedRequests: number
 }
 type LogstreamEndpointConfiguration = {
-  logType?: LogType | undefined
+  logType?: LogType
   destinationType?:
     | 'splunk'
     | 'elastic'
@@ -300,153 +257,126 @@ type LogstreamEndpointConfiguration = {
     | 'datadog'
     | 'axiom'
     | 's3'
-    | undefined
-  url?: string | undefined
-  user?: string | undefined
-  uploadPeriodMinutes?: number | undefined
-  compressionFormat?: 'zstd' | 'gzip' | 'none' | undefined
-  token?: string | undefined
-  s3Bucket?: string | undefined
-  s3Region?: string | undefined
-  s3KeyPrefix?: string | undefined
-  s3AuthenticationType?: 'accesskey' | 'rolearn' | undefined
-  s3AccessKeyId?: string | undefined
-  s3SecretAccessKey?: string | undefined
-  s3RoleArn?: string | undefined
-  s3ExternalId?: string | undefined
-  gcsBucket?: string | undefined
-  gcsKeyPrefix?: string | undefined
-  gcsScopes?: string[] | undefined
-  gcsCredentials?: string | undefined
+  url?: string
+  user?: string
+  uploadPeriodMinutes?: number
+  compressionFormat?: 'zstd' | 'gzip' | 'none'
+  token?: string
+  s3Bucket?: string
+  s3Region?: string
+  s3KeyPrefix?: string
+  s3AuthenticationType?: 'accesskey' | 'rolearn'
+  s3AccessKeyId?: string
+  s3SecretAccessKey?: string
+  s3RoleArn?: string
+  s3ExternalId?: string
+  gcsBucket?: string
+  gcsKeyPrefix?: string
+  gcsScopes?: string[]
+  gcsCredentials?: string
 }
-type AwsExternalId = { externalId?: string | undefined; tailscaleAwsAccountId?: string | undefined }
+type AwsExternalId = { externalId?: string; tailscaleAwsAccountId?: string }
 type DnsPreferences = { magicDNS: boolean }
 type DnsSearchPaths = { searchPaths: string[] }
-type SplitDns = { [x: string]: string[] | null }
-type DnsConfigurationResolver = {
-  address?: string | undefined
-  useWithExitNode?: boolean | undefined
-}
-type DnsConfigurationPreferences = {
-  overrideLocalDNS?: boolean | undefined
-  magicDNS?: boolean | undefined
-}
+type SplitDns = { [key: string]: string[] | null }
+type DnsConfigurationResolver = { address?: string; useWithExitNode?: boolean }
+type DnsConfigurationPreferences = { overrideLocalDNS?: boolean; magicDNS?: boolean }
 type DnsConfiguration = {
-  nameservers?: DnsConfigurationResolver[] | undefined
-  splitDNS?: { [x: string]: DnsConfigurationResolver[] | null } | undefined
-  searchPaths?: string[] | undefined
-  preferences?: DnsConfigurationPreferences | undefined
+  nameservers?: DnsConfigurationResolver[]
+  splitDNS?: { [key: string]: DnsConfigurationResolver[] | null }
+  searchPaths?: string[]
+  preferences?: DnsConfigurationPreferences
 }
 type KeyCapabilities = {
-  devices?:
-    | {
-        create?:
-          | {
-              reusable?: boolean | undefined
-              ephemeral?: boolean | undefined
-              preauthorized?: boolean | undefined
-              tags?: string[] | undefined
-              nodeAttributes?: { [x: string]: string | number | boolean } | undefined
-            }
-          | undefined
-      }
-    | undefined
+  devices?: {
+    create?: {
+      reusable?: boolean
+      ephemeral?: boolean
+      preauthorized?: boolean
+      tags?: string[]
+      nodeAttributes?: { [key: string]: string | number | boolean }
+    }
+  }
 }
 type Key = {
-  id?: string | undefined
-  key?: string | undefined
-  keyType?: 'auth' | 'client' | 'api' | 'federated' | undefined
-  expirySeconds?: bigint | undefined
-  created?: string | undefined
-  updated?: string | undefined
-  expires?: string | undefined
-  revoked?: string | undefined
-  capabilities?: KeyCapabilities | undefined
-  scopes?: string[] | undefined
-  tags?: string[] | undefined
-  description?: string | undefined
-  invalid?: boolean | undefined
-  userId?: string | undefined
-  audience?: string | undefined
-  issuer?: string | undefined
-  subject?: string | undefined
-  customClaimRules?: { [x: string]: string } | undefined
+  id?: string
+  key?: string
+  keyType?: 'auth' | 'client' | 'api' | 'federated'
+  expirySeconds?: bigint
+  created?: string
+  updated?: string
+  expires?: string
+  revoked?: string
+  capabilities?: KeyCapabilities
+  scopes?: string[]
+  tags?: string[]
+  description?: string
+  invalid?: boolean
+  userId?: string
+  audience?: string
+  issuer?: string
+  subject?: string
+  customClaimRules?: { [key: string]: string }
 }
 type PostureIntegration = {
-  provider?: 'falcon' | 'intune' | 'jamfpro' | 'kandji' | 'kolide' | 'sentinelone' | undefined
-  cloudId?: string | undefined
-  clientId?: string | undefined
-  tenantId?: string | undefined
-  clientSecret?: string | undefined
-  id?: string | undefined
-  configUpdated?: string | undefined
-  status?:
-    | {
-        lastSync?: string | undefined
-        error?: string | undefined
-        providerHostCount?: number | undefined
-        matchedCount?: number | undefined
-        possibleMatchedCount?: number | undefined
-      }
-    | undefined
+  provider?: 'falcon' | 'intune' | 'jamfpro' | 'kandji' | 'kolide' | 'sentinelone'
+  cloudId?: string
+  clientId?: string
+  tenantId?: string
+  clientSecret?: string
+  id?: string
+  configUpdated?: string
+  status?: {
+    lastSync?: string
+    error?: string
+    providerHostCount?: number
+    matchedCount?: number
+    possibleMatchedCount?: number
+  }
 }
 type User = {
-  id?: string | undefined
-  displayName?: string | undefined
-  loginName?: string | undefined
-  profilePicUrl?: string | undefined
-  tailnetId?: string | undefined
-  created?: string | undefined
-  type?: 'member' | 'shared' | undefined
-  role?:
-    | 'owner'
-    | 'member'
-    | 'admin'
-    | 'it-admin'
-    | 'network-admin'
-    | 'billing-admin'
-    | 'auditor'
-    | undefined
-  status?: 'active' | 'idle' | 'suspended' | 'needs-approval' | 'over-billing-limit' | undefined
-  deviceCount?: number | undefined
-  lastSeen?: string | undefined
-  currentlyConnected?: boolean | undefined
+  id?: string
+  displayName?: string
+  loginName?: string
+  profilePicUrl?: string
+  tailnetId?: string
+  created?: string
+  type?: 'member' | 'shared'
+  role?: 'owner' | 'member' | 'admin' | 'it-admin' | 'network-admin' | 'billing-admin' | 'auditor'
+  status?: 'active' | 'idle' | 'suspended' | 'needs-approval' | 'over-billing-limit'
+  deviceCount?: number
+  lastSeen?: string
+  currentlyConnected?: boolean
 }
-type Contact = {
-  email?: string | undefined
-  fallbackEmail?: string | undefined
-  needsVerification?: boolean | undefined
-}
+type Contact = { email?: string; fallbackEmail?: string; needsVerification?: boolean }
 type Webhook = {
-  endpointId?: string | undefined
-  endpointUrl?: string | undefined
-  providerType?: 'slack' | 'mattermost' | 'googlechat' | 'discord' | undefined
-  creatorLoginName?: string | undefined
-  created?: string | undefined
-  lastModified?: string | undefined
-  subscriptions?:
-    | (
-        | 'nodeCreated'
-        | 'nodeNeedsApproval'
-        | 'nodeApproved'
-        | 'nodeKeyExpiringInOneDay'
-        | 'nodeKeyExpired'
-        | 'nodeDeleted'
-        | 'nodeSigned'
-        | 'nodeNeedsSignature'
-        | 'policyUpdate'
-        | 'userCreated'
-        | 'userNeedsApproval'
-        | 'userSuspended'
-        | 'userRestored'
-        | 'userDeleted'
-        | 'userApproved'
-        | 'userRoleUpdated'
-        | 'subnetIPForwardingNotEnabled'
-        | 'exitNodeIPForwardingNotEnabled'
-      )[]
-    | undefined
-  secret?: string | undefined
+  endpointId?: string
+  endpointUrl?: string
+  providerType?: 'slack' | 'mattermost' | 'googlechat' | 'discord'
+  creatorLoginName?: string
+  created?: string
+  lastModified?: string
+  subscriptions?: (
+    | 'nodeCreated'
+    | 'nodeNeedsApproval'
+    | 'nodeApproved'
+    | 'nodeKeyExpiringInOneDay'
+    | 'nodeKeyExpired'
+    | 'nodeDeleted'
+    | 'nodeSigned'
+    | 'nodeNeedsSignature'
+    | 'policyUpdate'
+    | 'userCreated'
+    | 'userNeedsApproval'
+    | 'userSuspended'
+    | 'userRestored'
+    | 'userDeleted'
+    | 'userApproved'
+    | 'userRoleUpdated'
+    | 'subnetIPForwardingNotEnabled'
+    | 'exitNodeIPForwardingNotEnabled'
+  )[]
+  secret?: string
 }
 type ProviderType = 'slack' | 'mattermost' | 'googlechat' | 'discord'
 type Subscriptions = (
@@ -470,84 +400,72 @@ type Subscriptions = (
   | 'exitNodeIPForwardingNotEnabled'
 )[]
 type TailnetSettings = {
-  aclsExternallyManagedOn?: (boolean | null) | undefined
-  aclsExternalLink?: string | undefined
-  adminConsoleSessionTimeoutMinutes?: number | undefined
-  devicesApprovalOn?: (boolean | null) | undefined
-  devicesAutoUpdatesOn?: (boolean | null) | undefined
-  devicesKeyDurationDays?: number | undefined
-  usersApprovalOn?: (boolean | null) | undefined
-  usersRoleAllowedToJoinExternalTailnets?: 'none' | 'admin' | 'member' | undefined
-  networkFlowLoggingOn?: (boolean | null) | undefined
-  regionalRoutingOn?: (boolean | null) | undefined
+  aclsExternallyManagedOn?: boolean | null
+  aclsExternalLink?: string
+  adminConsoleSessionTimeoutMinutes?: number
+  devicesApprovalOn?: boolean | null
+  devicesAutoUpdatesOn?: boolean | null
+  devicesKeyDurationDays?: number
+  usersApprovalOn?: boolean | null
+  usersRoleAllowedToJoinExternalTailnets?: 'none' | 'admin' | 'member'
+  networkFlowLoggingOn?: boolean | null
+  regionalRoutingOn?: boolean | null
   routeSelection?:
     | 'active-passive-failover'
     | 'regional-routing'
     | 'regional-routing-failover'
     | 'magicroute'
-    | undefined
-  postureIdentityCollectionOn?: (boolean | null) | undefined
-  httpsEnabled?: (boolean | null) | undefined
+  postureIdentityCollectionOn?: boolean | null
+  httpsEnabled?: boolean | null
 }
 type VIPServiceInfo = {
-  name?: string | undefined
-  displayName?: string | undefined
-  addrs?: string[] | undefined
-  comment?: string | undefined
-  ports?: string[] | undefined
-  tags?: string[] | undefined
+  id?: string
+  name?: string
+  displayName?: string
+  addrs?: string[]
+  comment?: string
+  ports?: string[]
+  tags?: string[]
 }
-type VIPServiceInfoPut = {
-  addrs?: string[] | undefined
-  name?: string | undefined
-  displayName?: string | undefined
-  comment?: string | undefined
-  ports?: string[] | undefined
-  tags?: string[] | undefined
-}
+type VIPServiceInfoPut = { addrs?: string[] } & VIPServiceInfo
 type ServiceHostInfo = {
-  stableNodeID?: string | undefined
-  approvalLevel?: 'not-approved' | 'approved:auto' | 'approved:manual' | undefined
-  configured?: string | undefined
+  stableNodeID?: string
+  approvalLevel?: 'not-approved' | 'approved:auto' | 'approved:manual'
+  configured?: string
 }
-type VIPServiceApproval = { approved?: boolean | undefined; autoApproved?: boolean | undefined }
+type VIPServiceApproval = { approved?: boolean; autoApproved?: boolean }
 type OAuthApp = {
-  id?: string | undefined
-  name?: string | undefined
-  description?: string | undefined
-  redirectURIs?: string[] | undefined
-  scopes?: string[] | undefined
-  allowedNodeAttributes?: string[] | undefined
-  clientSecret?: string | undefined
-  created?: string | undefined
-  updated?: string | undefined
+  id?: string
+  name?: string
+  description?: string
+  redirectURIs?: string[]
+  scopes?: string[]
+  allowedNodeAttributes?: string[]
+  clientSecret?: string
+  created?: string
+  updated?: string
 }
 type Name = string
 type Description = string
 type RedirectURIs = string[]
 type Scopes = string[]
 type AllowedNodeAttributes = string[]
-type OrganizationTailnet = {
-  id?: string | undefined
-  displayName?: string | undefined
-  orgId?: string | undefined
-  createdAt?: string | undefined
-}
+type OrganizationTailnet = { id?: string; displayName?: string; orgId?: string; createdAt?: string }
 type ListOrganizationTailnetsResponse = {
-  tailnets?: OrganizationTailnet[] | undefined
-  cursor?: string | undefined
-  totalCount?: number | undefined
+  tailnets?: OrganizationTailnet[]
+  cursor?: string
+  totalCount?: number
 }
 type CreateOrganizationTailnetRequest = { displayName: string }
-type TailnetOAuthClient = { id?: string | undefined; secret?: string | undefined }
+type TailnetOAuthClient = { id?: string; secret?: string }
 type CreateOrganizationTailnetResponse = {
-  id?: string | undefined
-  displayName?: string | undefined
-  orgId?: string | undefined
-  dnsName?: string | undefined
-  createdAt?: string | undefined
-  oauthClient?: TailnetOAuthClient | undefined
-  alreadyExists?: boolean | undefined
+  id?: string
+  displayName?: string
+  orgId?: string
+  dnsName?: string
+  createdAt?: string
+  oauthClient?: TailnetOAuthClient
+  alreadyExists?: boolean
 }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -556,21 +474,15 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string } } & {
-              query: {
-                fields?: 'all' | 'default' | undefined
-                '<field>=<value> filters'?: string | undefined
-              }
+              query: { fields?: 'all' | 'default'; '<field>=<value> filters'?: string }
             }
-            output: { devices?: Device[] | undefined }
+            output: { devices?: Device[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { tailnet: string } } & {
-              query: {
-                fields?: 'all' | 'default' | undefined
-                '<field>=<value> filters'?: string | undefined
-              }
+              query: { fields?: 'all' | 'default'; '<field>=<value> filters'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -578,10 +490,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tailnet: string } } & {
-              query: {
-                fields?: 'all' | 'default' | undefined
-                '<field>=<value> filters'?: string | undefined
-              }
+              query: { fields?: 'all' | 'default'; '<field>=<value> filters'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -589,10 +498,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tailnet: string } } & {
-              query: {
-                fields?: 'all' | 'default' | undefined
-                '<field>=<value> filters'?: string | undefined
-              }
+              query: { fields?: 'all' | 'default'; '<field>=<value> filters'?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -634,35 +540,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               json: {
-                nodes?:
-                  | {
-                      [x: string]: {
-                        [x: string]:
-                          | { value: string | number | boolean; expiry?: string | undefined }
-                          | ({ [x: string]: unknown } | null)
-                      }
-                    }
-                  | undefined
-                comment?: string | undefined
+                nodes?: {
+                  [key: string]: {
+                    [key: string]: { value: string | number | boolean; expiry?: string } | null
+                  }
+                }
+                comment?: string
               }
             }
-            output: { [x: string]: unknown } | null
+            output: null
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { tailnet: string } } & {
               json: {
-                nodes?:
-                  | {
-                      [x: string]: {
-                        [x: string]:
-                          | { value: string | number | boolean; expiry?: string | undefined }
-                          | ({ [x: string]: unknown } | null)
-                      }
-                    }
-                  | undefined
-                comment?: string | undefined
+                nodes?: {
+                  [key: string]: {
+                    [key: string]: { value: string | number | boolean; expiry?: string } | null
+                  }
+                }
+                comment?: string
               }
             }
             output: Error
@@ -672,16 +570,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               json: {
-                nodes?:
-                  | {
-                      [x: string]: {
-                        [x: string]:
-                          | { value: string | number | boolean; expiry?: string | undefined }
-                          | ({ [x: string]: unknown } | null)
-                      }
-                    }
-                  | undefined
-                comment?: string | undefined
+                nodes?: {
+                  [key: string]: {
+                    [key: string]: { value: string | number | boolean; expiry?: string } | null
+                  }
+                }
+                comment?: string
               }
             }
             output: Error
@@ -691,16 +585,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               json: {
-                nodes?:
-                  | {
-                      [x: string]: {
-                        [x: string]:
-                          | { value: string | number | boolean; expiry?: string | undefined }
-                          | ({ [x: string]: unknown } | null)
-                      }
-                    }
-                  | undefined
-                comment?: string | undefined
+                nodes?: {
+                  [key: string]: {
+                    [key: string]: { value: string | number | boolean; expiry?: string } | null
+                  }
+                }
+                comment?: string
               }
             }
             output: Error
@@ -712,41 +602,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/device/:deviceId': {
       $get:
         | {
-            input: { param: { deviceId: string } } & {
-              query: { fields?: 'all' | 'default' | undefined }
-            }
+            input: { param: { deviceId: string } } & { query: { fields?: 'all' | 'default' } }
             output: Device
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { deviceId: string } } & {
-              query: { fields?: 'all' | 'default' | undefined }
-            }
+            input: { param: { deviceId: string } } & { query: { fields?: 'all' | 'default' } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { deviceId: string } } & {
-              query: { fields?: 'all' | 'default' | undefined }
-            }
+            input: { param: { deviceId: string } } & { query: { fields?: 'all' | 'default' } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { deviceId: string } } & {
-              query: { fields?: 'all' | 'default' | undefined }
-            }
+            input: { param: { deviceId: string } } & { query: { fields?: 'all' | 'default' } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { deviceId: string } } & {
-              query: { fields?: 'all' | 'default' | undefined }
-            }
+            input: { param: { deviceId: string } } & { query: { fields?: 'all' | 'default' } }
             output: Error
             outputFormat: 'json'
             status: 504
@@ -830,25 +710,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { deviceId: string } } & { json: { routes?: string[] | undefined } }
+            input: { param: { deviceId: string } } & { json: { routes?: string[] } }
             output: DeviceRoutes
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { deviceId: string } } & { json: { routes?: string[] | undefined } }
+            input: { param: { deviceId: string } } & { json: { routes?: string[] } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { deviceId: string } } & { json: { routes?: string[] | undefined } }
+            input: { param: { deviceId: string } } & { json: { routes?: string[] } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { deviceId: string } } & { json: { routes?: string[] | undefined } }
+            input: { param: { deviceId: string } } & { json: { routes?: string[] } }
             output: Error
             outputFormat: 'json'
             status: 504
@@ -926,25 +806,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/device/:deviceId/tags': {
       $post:
         | {
-            input: { param: { deviceId: string } } & { json: { tags?: string[] | undefined } }
+            input: { param: { deviceId: string } } & { json: { tags?: string[] } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { deviceId: string } } & { json: { tags?: string[] | undefined } }
+            input: { param: { deviceId: string } } & { json: { tags?: string[] } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { deviceId: string } } & { json: { tags?: string[] | undefined } }
+            input: { param: { deviceId: string } } & { json: { tags?: string[] } }
             output: Error
             outputFormat: 'json'
             status: 500
           }
         | {
-            input: { param: { deviceId: string } } & { json: { tags?: string[] | undefined } }
+            input: { param: { deviceId: string } } & { json: { tags?: string[] } }
             output: Error
             outputFormat: 'json'
             status: 504
@@ -1045,11 +925,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { deviceId: string; attributeKey: string } } & {
-              json: {
-                value?: string | number | boolean | undefined
-                expiry?: string | undefined
-                comment?: string | undefined
-              }
+              json: { value?: string | number | boolean; expiry?: string; comment?: string }
             }
             output: DevicePostureAttributes
             outputFormat: 'json'
@@ -1057,11 +933,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { deviceId: string; attributeKey: string } } & {
-              json: {
-                value?: string | number | boolean | undefined
-                expiry?: string | undefined
-                comment?: string | undefined
-              }
+              json: { value?: string | number | boolean; expiry?: string; comment?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1069,11 +941,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { deviceId: string; attributeKey: string } } & {
-              json: {
-                value?: string | number | boolean | undefined
-                expiry?: string | undefined
-                comment?: string | undefined
-              }
+              json: { value?: string | number | boolean; expiry?: string; comment?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1081,11 +949,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { deviceId: string; attributeKey: string } } & {
-              json: {
-                value?: string | number | boolean | undefined
-                expiry?: string | undefined
-                comment?: string | undefined
-              }
+              json: { value?: string | number | boolean; expiry?: string; comment?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1093,11 +957,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { deviceId: string; attributeKey: string } } & {
-              json: {
-                value?: string | number | boolean | undefined
-                expiry?: string | undefined
-                comment?: string | undefined
-              }
+              json: { value?: string | number | boolean; expiry?: string; comment?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -1165,11 +1025,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { deviceId: string } } & {
-              json: {
-                multiUse?: boolean | undefined
-                allowExitNode?: boolean | undefined
-                email?: string | undefined
-              }[]
+              json: { multiUse?: boolean; allowExitNode?: boolean; email?: string }[]
             }
             output: DeviceInvite[]
             outputFormat: 'json'
@@ -1177,11 +1033,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { deviceId: string } } & {
-              json: {
-                multiUse?: boolean | undefined
-                allowExitNode?: boolean | undefined
-                email?: string | undefined
-              }[]
+              json: { multiUse?: boolean; allowExitNode?: boolean; email?: string }[]
             }
             output: Error
             outputFormat: 'json'
@@ -1189,11 +1041,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { deviceId: string } } & {
-              json: {
-                multiUse?: boolean | undefined
-                allowExitNode?: boolean | undefined
-                email?: string | undefined
-              }[]
+              json: { multiUse?: boolean; allowExitNode?: boolean; email?: string }[]
             }
             output: Error
             outputFormat: 'json'
@@ -1201,11 +1049,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { deviceId: string } } & {
-              json: {
-                multiUse?: boolean | undefined
-                allowExitNode?: boolean | undefined
-                email?: string | undefined
-              }[]
+              json: { multiUse?: boolean; allowExitNode?: boolean; email?: string }[]
             }
             output: Error
             outputFormat: 'json'
@@ -1244,8 +1088,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'network-admin'
                   | 'billing-admin'
                   | 'auditor'
-                  | undefined
-                email?: string | undefined
+                email?: string
               }[]
             }
             output: UserInvite[]
@@ -1262,8 +1105,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'network-admin'
                   | 'billing-admin'
                   | 'auditor'
-                  | undefined
-                email?: string | undefined
+                email?: string
               }[]
             }
             output: Error
@@ -1280,8 +1122,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'network-admin'
                   | 'billing-admin'
                   | 'auditor'
-                  | undefined
-                email?: string | undefined
+                email?: string
               }[]
             }
             output: Error
@@ -1421,33 +1262,27 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { json: { invite: string } }
             output: {
-              device?:
-                | {
-                    id?: string | undefined
-                    os?: string | undefined
-                    name?: string | undefined
-                    fqdn?: string | undefined
-                    ipv4?: string | undefined
-                    ipv6?: string | undefined
-                    includeExitNode?: boolean | undefined
-                  }
-                | undefined
-              sharer?:
-                | {
-                    id?: string | undefined
-                    displayName?: string | undefined
-                    loginName?: string | undefined
-                    profilePicURL?: string | undefined
-                  }
-                | undefined
-              acceptedBy?:
-                | {
-                    id?: string | undefined
-                    displayName?: string | undefined
-                    loginName?: string | undefined
-                    profilePicURL?: string | undefined
-                  }
-                | undefined
+              device?: {
+                id?: string
+                os?: string
+                name?: string
+                fqdn?: string
+                ipv4?: string
+                ipv6?: string
+                includeExitNode?: boolean
+              }
+              sharer?: {
+                id?: string
+                displayName?: string
+                loginName?: string
+                profilePicURL?: string
+              }
+              acceptedBy?: {
+                id?: string
+                displayName?: string
+                loginName?: string
+                profilePicURL?: string
+              }
             }
             outputFormat: 'json'
             status: 200
@@ -1463,159 +1298,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 start: string
                 end: string
-                actor?: string[] | undefined
-                target?: string[] | undefined
-                event?:
-                  | (
-                      | 'ADMIN_CONSOLE.LOGIN'
-                      | 'ADMIN_CONSOLE.LOGOUT'
-                      | 'API_KEY.CREATE'
-                      | 'API_KEY.EXPIRED'
-                      | 'API_KEY.REVOKE'
-                      | 'BILLING.CANCEL.SUBSCRIPTION'
-                      | 'BILLING.CREATE.SUBSCRIPTION'
-                      | 'BILLING.UPDATE.ADDRESS'
-                      | 'BILLING.UPDATE.BILLING_OWNER'
-                      | 'BILLING.UPDATE.EMAIL'
-                      | 'BILLING.UPDATE.PAYMENT_INFO'
-                      | 'BILLING.UPDATE.STRIPE_CUSTOMER_ID'
-                      | 'BILLING.UPDATE.SUBSCRIPTION'
-                      | 'FAILED_REQUEST.UPDATE'
-                      | 'GROUP.PUSH_GROUP.ATTRIBUTES'
-                      | 'GROUP.UPDATE.USER_ROLE'
-                      | 'INVITE.ACCEPT.FEATURE'
-                      | 'INVITE.ACCEPT.NODE_SHARE'
-                      | 'INVITE.ACCEPT.TAILNET_INVITE'
-                      | 'INVITE.CREATE.FEATURE'
-                      | 'INVITE.CREATE.NODE_SHARE'
-                      | 'INVITE.CREATE.TAILNET_INVITE'
-                      | 'INVITE.DELETE.NODE_SHARE'
-                      | 'INVITE.DELETE.TAILNET_INVITE'
-                      | 'INVITE.RESEND.NODE_SHARE'
-                      | 'INVITE.RESEND.TAILNET_INVITE'
-                      | 'NODE.APPROVE'
-                      | 'NODE.CREATE'
-                      | 'NODE.CREATE.ATTRIBUTES'
-                      | 'NODE.DELETE'
-                      | 'NODE.DELETE.ATTRIBUTES'
-                      | 'NODE.DISABLE.KEY_EXPIRY'
-                      | 'NODE.DISCONNECT_NODE.CLIENT_LOG'
-                      | 'NODE.ENABLE.KEY_EXPIRY'
-                      | 'NODE.EXPIRED.KEY_EXPIRY_TIME'
-                      | 'NODE.LOGIN'
-                      | 'NODE.LOGOUT'
-                      | 'NODE.REVOKE'
-                      | 'NODE.UPDATE.ACL_TAGS'
-                      | 'NODE.UPDATE.ALLOWED_IPS'
-                      | 'NODE.UPDATE.ATTRIBUTES'
-                      | 'NODE.UPDATE.AUTO_APPROVED_ROUTES'
-                      | 'NODE.UPDATE.EXIT_NODE'
-                      | 'NODE.UPDATE.KEY_EXPIRY_TIME'
-                      | 'NODE.UPDATE.MACHINE_NAME'
-                      | 'NODE.UPDATE.POSTURE_IDENTITY'
-                      | 'NODE.UPDATE.TKA'
-                      | 'SHARE.CREATE'
-                      | 'SHARE.DELETE'
-                      | 'SHARE.UPDATE'
-                      | 'TAILNET.ACCEPT.FEATURE'
-                      | 'TAILNET.CREATE'
-                      | 'TAILNET.CREATE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.CREATE.POSTURE_INTEGRATION'
-                      | 'TAILNET.CREATE.TKA'
-                      | 'TAILNET.DELETE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.DELETE.POSTURE_INTEGRATION'
-                      | 'TAILNET.DELETE.TKA'
-                      | 'TAILNET.DISABLE.COLLECT_POSTURE_IDENTITY'
-                      | 'TAILNET.DISABLE.COLLECT_SERVICES'
-                      | 'TAILNET.DISABLE.FILE_SHARING'
-                      | 'TAILNET.DISABLE.GEOSTEERING'
-                      | 'TAILNET.DISABLE.HTTPS'
-                      | 'TAILNET.DISABLE.LOG_EXIT_FLOWS'
-                      | 'TAILNET.DISABLE.MACHINE_APPROVAL_NEEDED'
-                      | 'TAILNET.DISABLE.MAGIC_DNS'
-                      | 'TAILNET.DISABLE.MULLVAD_VPN'
-                      | 'TAILNET.DISABLE.NETWORK_FLOW_LOGGING'
-                      | 'TAILNET.DISABLE.SCIM'
-                      | 'TAILNET.DISABLE.TKA'
-                      | 'TAILNET.DISABLE.USER_APPROVAL_REQUIRED'
-                      | 'TAILNET.ENABLE.COLLECT_POSTURE_IDENTITY'
-                      | 'TAILNET.ENABLE.COLLECT_SERVICES'
-                      | 'TAILNET.ENABLE.FILE_SHARING'
-                      | 'TAILNET.ENABLE.GEOSTEERING'
-                      | 'TAILNET.ENABLE.HTTPS'
-                      | 'TAILNET.ENABLE.LOG_EXIT_FLOWS'
-                      | 'TAILNET.ENABLE.MACHINE_APPROVAL_NEEDED'
-                      | 'TAILNET.ENABLE.MAGIC_DNS'
-                      | 'TAILNET.ENABLE.MULLVAD_VPN'
-                      | 'TAILNET.ENABLE.NETWORK_FLOW_LOGGING'
-                      | 'TAILNET.ENABLE.SCIM'
-                      | 'TAILNET.ENABLE.TKA'
-                      | 'TAILNET.ENABLE.USER_APPROVAL_REQUIRED'
-                      | 'TAILNET.JOIN'
-                      | 'TAILNET.JOIN_WAITLIST.FEATURE'
-                      | 'TAILNET.LEAVE'
-                      | 'TAILNET.UPDATE.ACCOUNT_EMAIL'
-                      | 'TAILNET.UPDATE.ACL'
-                      | 'TAILNET.UPDATE.DNS_CONFIG'
-                      | 'TAILNET.UPDATE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.UPDATE.MAX_KEY_DURATION'
-                      | 'TAILNET.UPDATE.POSTURE_INTEGRATION'
-                      | 'TAILNET.UPDATE.ROUTE_SELECTION'
-                      | 'TAILNET.UPDATE.SECURITY_EMAIL'
-                      | 'TAILNET.UPDATE.SUPPORT_EMAIL'
-                      | 'TAILNET.UPDATE.TCD'
-                      | 'TAILNET.UPDATE.TKA'
-                      | 'TAILNET.VERIFY.ACCOUNT_EMAIL'
-                      | 'TAILNET.VERIFY.SECURITY_EMAIL'
-                      | 'TAILNET.VERIFY.SUPPORT_EMAIL'
-                      | 'USER.APPROVE'
-                      | 'USER.CREATE'
-                      | 'USER.DELETE'
-                      | 'USER.INVITE'
-                      | 'USER.PUSH_USER.ATTRIBUTES'
-                      | 'USER.RESEND.TAILNET_INVITE'
-                      | 'USER.RESTORE'
-                      | 'USER.RESTORE_GLOBAL'
-                      | 'USER.SUSPEND'
-                      | 'USER.SUSPEND_GLOBAL'
-                      | 'USER.UPDATE.USER_ROLE'
-                      | 'WEBHOOK_ENDPOINT.CREATE'
-                      | 'WEBHOOK_ENDPOINT.DELETE'
-                      | 'WEBHOOK_ENDPOINT.UPDATE.SECRET'
-                      | 'WEBHOOK_ENDPOINT.UPDATE.SUBSCRIBED_EVENTS'
-                      | 'WEB_INTERFACE.LOGIN'
-                      | 'WEB_INTERFACE.LOGOUT'
-                      | 'PAM_CONNECTOR.CREATE'
-                      | 'PAM_CONNECTOR.CREATE.ACCESS_TOKEN'
-                      | 'PAM_CONNECTOR.DELETE'
-                      | 'PAM_CONNECTOR.DISABLE.ACCESS_TOKEN'
-                      | 'PAM_CONNECTOR.UPDATE'
-                      | 'PAM_SERVICE.CREATE'
-                      | 'PAM_SERVICE.DELETE'
-                      | 'PAM_SERVICE.UPDATE'
-                      | 'PAM_SERVICE_ACCOUNT.CREATE'
-                      | 'PAM_SERVICE_ACCOUNT.CREATE.ACCESS_TOKEN'
-                      | 'PAM_SERVICE_ACCOUNT.DELETE'
-                      | 'PAM_SERVICE_ACCOUNT.UPDATE'
-                      | 'PAM_SETTINGS.CREATE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.CREATE.NOTIFICATION'
-                      | 'PAM_SETTINGS.CREATE.RECORDING_STORAGE'
-                      | 'PAM_SETTINGS.DELETE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.DELETE.NOTIFICATION'
-                      | 'PAM_SETTINGS.DELETE.RECORDING_STORAGE'
-                      | 'PAM_SETTINGS.UPDATE'
-                      | 'PAM_SETTINGS.UPDATE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.UPDATE.NOTIFICATION'
-                      | 'PAM_SETTINGS.UPDATE.SETUP_WIZARD'
-                    )[]
-                  | undefined
+                actor?: unknown
+                target?: unknown
+                event?: unknown
               }
             }
-            output: {
-              version?: string | undefined
-              tailnet?: string | undefined
-              logs?: ConfigurationAuditLog[] | undefined
-            }
+            output: { version?: string; tailnet?: string; logs?: ConfigurationAuditLog[] }
             outputFormat: 'json'
             status: 200
           }
@@ -1624,152 +1312,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 start: string
                 end: string
-                actor?: string[] | undefined
-                target?: string[] | undefined
-                event?:
-                  | (
-                      | 'ADMIN_CONSOLE.LOGIN'
-                      | 'ADMIN_CONSOLE.LOGOUT'
-                      | 'API_KEY.CREATE'
-                      | 'API_KEY.EXPIRED'
-                      | 'API_KEY.REVOKE'
-                      | 'BILLING.CANCEL.SUBSCRIPTION'
-                      | 'BILLING.CREATE.SUBSCRIPTION'
-                      | 'BILLING.UPDATE.ADDRESS'
-                      | 'BILLING.UPDATE.BILLING_OWNER'
-                      | 'BILLING.UPDATE.EMAIL'
-                      | 'BILLING.UPDATE.PAYMENT_INFO'
-                      | 'BILLING.UPDATE.STRIPE_CUSTOMER_ID'
-                      | 'BILLING.UPDATE.SUBSCRIPTION'
-                      | 'FAILED_REQUEST.UPDATE'
-                      | 'GROUP.PUSH_GROUP.ATTRIBUTES'
-                      | 'GROUP.UPDATE.USER_ROLE'
-                      | 'INVITE.ACCEPT.FEATURE'
-                      | 'INVITE.ACCEPT.NODE_SHARE'
-                      | 'INVITE.ACCEPT.TAILNET_INVITE'
-                      | 'INVITE.CREATE.FEATURE'
-                      | 'INVITE.CREATE.NODE_SHARE'
-                      | 'INVITE.CREATE.TAILNET_INVITE'
-                      | 'INVITE.DELETE.NODE_SHARE'
-                      | 'INVITE.DELETE.TAILNET_INVITE'
-                      | 'INVITE.RESEND.NODE_SHARE'
-                      | 'INVITE.RESEND.TAILNET_INVITE'
-                      | 'NODE.APPROVE'
-                      | 'NODE.CREATE'
-                      | 'NODE.CREATE.ATTRIBUTES'
-                      | 'NODE.DELETE'
-                      | 'NODE.DELETE.ATTRIBUTES'
-                      | 'NODE.DISABLE.KEY_EXPIRY'
-                      | 'NODE.DISCONNECT_NODE.CLIENT_LOG'
-                      | 'NODE.ENABLE.KEY_EXPIRY'
-                      | 'NODE.EXPIRED.KEY_EXPIRY_TIME'
-                      | 'NODE.LOGIN'
-                      | 'NODE.LOGOUT'
-                      | 'NODE.REVOKE'
-                      | 'NODE.UPDATE.ACL_TAGS'
-                      | 'NODE.UPDATE.ALLOWED_IPS'
-                      | 'NODE.UPDATE.ATTRIBUTES'
-                      | 'NODE.UPDATE.AUTO_APPROVED_ROUTES'
-                      | 'NODE.UPDATE.EXIT_NODE'
-                      | 'NODE.UPDATE.KEY_EXPIRY_TIME'
-                      | 'NODE.UPDATE.MACHINE_NAME'
-                      | 'NODE.UPDATE.POSTURE_IDENTITY'
-                      | 'NODE.UPDATE.TKA'
-                      | 'SHARE.CREATE'
-                      | 'SHARE.DELETE'
-                      | 'SHARE.UPDATE'
-                      | 'TAILNET.ACCEPT.FEATURE'
-                      | 'TAILNET.CREATE'
-                      | 'TAILNET.CREATE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.CREATE.POSTURE_INTEGRATION'
-                      | 'TAILNET.CREATE.TKA'
-                      | 'TAILNET.DELETE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.DELETE.POSTURE_INTEGRATION'
-                      | 'TAILNET.DELETE.TKA'
-                      | 'TAILNET.DISABLE.COLLECT_POSTURE_IDENTITY'
-                      | 'TAILNET.DISABLE.COLLECT_SERVICES'
-                      | 'TAILNET.DISABLE.FILE_SHARING'
-                      | 'TAILNET.DISABLE.GEOSTEERING'
-                      | 'TAILNET.DISABLE.HTTPS'
-                      | 'TAILNET.DISABLE.LOG_EXIT_FLOWS'
-                      | 'TAILNET.DISABLE.MACHINE_APPROVAL_NEEDED'
-                      | 'TAILNET.DISABLE.MAGIC_DNS'
-                      | 'TAILNET.DISABLE.MULLVAD_VPN'
-                      | 'TAILNET.DISABLE.NETWORK_FLOW_LOGGING'
-                      | 'TAILNET.DISABLE.SCIM'
-                      | 'TAILNET.DISABLE.TKA'
-                      | 'TAILNET.DISABLE.USER_APPROVAL_REQUIRED'
-                      | 'TAILNET.ENABLE.COLLECT_POSTURE_IDENTITY'
-                      | 'TAILNET.ENABLE.COLLECT_SERVICES'
-                      | 'TAILNET.ENABLE.FILE_SHARING'
-                      | 'TAILNET.ENABLE.GEOSTEERING'
-                      | 'TAILNET.ENABLE.HTTPS'
-                      | 'TAILNET.ENABLE.LOG_EXIT_FLOWS'
-                      | 'TAILNET.ENABLE.MACHINE_APPROVAL_NEEDED'
-                      | 'TAILNET.ENABLE.MAGIC_DNS'
-                      | 'TAILNET.ENABLE.MULLVAD_VPN'
-                      | 'TAILNET.ENABLE.NETWORK_FLOW_LOGGING'
-                      | 'TAILNET.ENABLE.SCIM'
-                      | 'TAILNET.ENABLE.TKA'
-                      | 'TAILNET.ENABLE.USER_APPROVAL_REQUIRED'
-                      | 'TAILNET.JOIN'
-                      | 'TAILNET.JOIN_WAITLIST.FEATURE'
-                      | 'TAILNET.LEAVE'
-                      | 'TAILNET.UPDATE.ACCOUNT_EMAIL'
-                      | 'TAILNET.UPDATE.ACL'
-                      | 'TAILNET.UPDATE.DNS_CONFIG'
-                      | 'TAILNET.UPDATE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.UPDATE.MAX_KEY_DURATION'
-                      | 'TAILNET.UPDATE.POSTURE_INTEGRATION'
-                      | 'TAILNET.UPDATE.ROUTE_SELECTION'
-                      | 'TAILNET.UPDATE.SECURITY_EMAIL'
-                      | 'TAILNET.UPDATE.SUPPORT_EMAIL'
-                      | 'TAILNET.UPDATE.TCD'
-                      | 'TAILNET.UPDATE.TKA'
-                      | 'TAILNET.VERIFY.ACCOUNT_EMAIL'
-                      | 'TAILNET.VERIFY.SECURITY_EMAIL'
-                      | 'TAILNET.VERIFY.SUPPORT_EMAIL'
-                      | 'USER.APPROVE'
-                      | 'USER.CREATE'
-                      | 'USER.DELETE'
-                      | 'USER.INVITE'
-                      | 'USER.PUSH_USER.ATTRIBUTES'
-                      | 'USER.RESEND.TAILNET_INVITE'
-                      | 'USER.RESTORE'
-                      | 'USER.RESTORE_GLOBAL'
-                      | 'USER.SUSPEND'
-                      | 'USER.SUSPEND_GLOBAL'
-                      | 'USER.UPDATE.USER_ROLE'
-                      | 'WEBHOOK_ENDPOINT.CREATE'
-                      | 'WEBHOOK_ENDPOINT.DELETE'
-                      | 'WEBHOOK_ENDPOINT.UPDATE.SECRET'
-                      | 'WEBHOOK_ENDPOINT.UPDATE.SUBSCRIBED_EVENTS'
-                      | 'WEB_INTERFACE.LOGIN'
-                      | 'WEB_INTERFACE.LOGOUT'
-                      | 'PAM_CONNECTOR.CREATE'
-                      | 'PAM_CONNECTOR.CREATE.ACCESS_TOKEN'
-                      | 'PAM_CONNECTOR.DELETE'
-                      | 'PAM_CONNECTOR.DISABLE.ACCESS_TOKEN'
-                      | 'PAM_CONNECTOR.UPDATE'
-                      | 'PAM_SERVICE.CREATE'
-                      | 'PAM_SERVICE.DELETE'
-                      | 'PAM_SERVICE.UPDATE'
-                      | 'PAM_SERVICE_ACCOUNT.CREATE'
-                      | 'PAM_SERVICE_ACCOUNT.CREATE.ACCESS_TOKEN'
-                      | 'PAM_SERVICE_ACCOUNT.DELETE'
-                      | 'PAM_SERVICE_ACCOUNT.UPDATE'
-                      | 'PAM_SETTINGS.CREATE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.CREATE.NOTIFICATION'
-                      | 'PAM_SETTINGS.CREATE.RECORDING_STORAGE'
-                      | 'PAM_SETTINGS.DELETE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.DELETE.NOTIFICATION'
-                      | 'PAM_SETTINGS.DELETE.RECORDING_STORAGE'
-                      | 'PAM_SETTINGS.UPDATE'
-                      | 'PAM_SETTINGS.UPDATE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.UPDATE.NOTIFICATION'
-                      | 'PAM_SETTINGS.UPDATE.SETUP_WIZARD'
-                    )[]
-                  | undefined
+                actor?: unknown
+                target?: unknown
+                event?: unknown
               }
             }
             output: Error
@@ -1781,152 +1326,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 start: string
                 end: string
-                actor?: string[] | undefined
-                target?: string[] | undefined
-                event?:
-                  | (
-                      | 'ADMIN_CONSOLE.LOGIN'
-                      | 'ADMIN_CONSOLE.LOGOUT'
-                      | 'API_KEY.CREATE'
-                      | 'API_KEY.EXPIRED'
-                      | 'API_KEY.REVOKE'
-                      | 'BILLING.CANCEL.SUBSCRIPTION'
-                      | 'BILLING.CREATE.SUBSCRIPTION'
-                      | 'BILLING.UPDATE.ADDRESS'
-                      | 'BILLING.UPDATE.BILLING_OWNER'
-                      | 'BILLING.UPDATE.EMAIL'
-                      | 'BILLING.UPDATE.PAYMENT_INFO'
-                      | 'BILLING.UPDATE.STRIPE_CUSTOMER_ID'
-                      | 'BILLING.UPDATE.SUBSCRIPTION'
-                      | 'FAILED_REQUEST.UPDATE'
-                      | 'GROUP.PUSH_GROUP.ATTRIBUTES'
-                      | 'GROUP.UPDATE.USER_ROLE'
-                      | 'INVITE.ACCEPT.FEATURE'
-                      | 'INVITE.ACCEPT.NODE_SHARE'
-                      | 'INVITE.ACCEPT.TAILNET_INVITE'
-                      | 'INVITE.CREATE.FEATURE'
-                      | 'INVITE.CREATE.NODE_SHARE'
-                      | 'INVITE.CREATE.TAILNET_INVITE'
-                      | 'INVITE.DELETE.NODE_SHARE'
-                      | 'INVITE.DELETE.TAILNET_INVITE'
-                      | 'INVITE.RESEND.NODE_SHARE'
-                      | 'INVITE.RESEND.TAILNET_INVITE'
-                      | 'NODE.APPROVE'
-                      | 'NODE.CREATE'
-                      | 'NODE.CREATE.ATTRIBUTES'
-                      | 'NODE.DELETE'
-                      | 'NODE.DELETE.ATTRIBUTES'
-                      | 'NODE.DISABLE.KEY_EXPIRY'
-                      | 'NODE.DISCONNECT_NODE.CLIENT_LOG'
-                      | 'NODE.ENABLE.KEY_EXPIRY'
-                      | 'NODE.EXPIRED.KEY_EXPIRY_TIME'
-                      | 'NODE.LOGIN'
-                      | 'NODE.LOGOUT'
-                      | 'NODE.REVOKE'
-                      | 'NODE.UPDATE.ACL_TAGS'
-                      | 'NODE.UPDATE.ALLOWED_IPS'
-                      | 'NODE.UPDATE.ATTRIBUTES'
-                      | 'NODE.UPDATE.AUTO_APPROVED_ROUTES'
-                      | 'NODE.UPDATE.EXIT_NODE'
-                      | 'NODE.UPDATE.KEY_EXPIRY_TIME'
-                      | 'NODE.UPDATE.MACHINE_NAME'
-                      | 'NODE.UPDATE.POSTURE_IDENTITY'
-                      | 'NODE.UPDATE.TKA'
-                      | 'SHARE.CREATE'
-                      | 'SHARE.DELETE'
-                      | 'SHARE.UPDATE'
-                      | 'TAILNET.ACCEPT.FEATURE'
-                      | 'TAILNET.CREATE'
-                      | 'TAILNET.CREATE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.CREATE.POSTURE_INTEGRATION'
-                      | 'TAILNET.CREATE.TKA'
-                      | 'TAILNET.DELETE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.DELETE.POSTURE_INTEGRATION'
-                      | 'TAILNET.DELETE.TKA'
-                      | 'TAILNET.DISABLE.COLLECT_POSTURE_IDENTITY'
-                      | 'TAILNET.DISABLE.COLLECT_SERVICES'
-                      | 'TAILNET.DISABLE.FILE_SHARING'
-                      | 'TAILNET.DISABLE.GEOSTEERING'
-                      | 'TAILNET.DISABLE.HTTPS'
-                      | 'TAILNET.DISABLE.LOG_EXIT_FLOWS'
-                      | 'TAILNET.DISABLE.MACHINE_APPROVAL_NEEDED'
-                      | 'TAILNET.DISABLE.MAGIC_DNS'
-                      | 'TAILNET.DISABLE.MULLVAD_VPN'
-                      | 'TAILNET.DISABLE.NETWORK_FLOW_LOGGING'
-                      | 'TAILNET.DISABLE.SCIM'
-                      | 'TAILNET.DISABLE.TKA'
-                      | 'TAILNET.DISABLE.USER_APPROVAL_REQUIRED'
-                      | 'TAILNET.ENABLE.COLLECT_POSTURE_IDENTITY'
-                      | 'TAILNET.ENABLE.COLLECT_SERVICES'
-                      | 'TAILNET.ENABLE.FILE_SHARING'
-                      | 'TAILNET.ENABLE.GEOSTEERING'
-                      | 'TAILNET.ENABLE.HTTPS'
-                      | 'TAILNET.ENABLE.LOG_EXIT_FLOWS'
-                      | 'TAILNET.ENABLE.MACHINE_APPROVAL_NEEDED'
-                      | 'TAILNET.ENABLE.MAGIC_DNS'
-                      | 'TAILNET.ENABLE.MULLVAD_VPN'
-                      | 'TAILNET.ENABLE.NETWORK_FLOW_LOGGING'
-                      | 'TAILNET.ENABLE.SCIM'
-                      | 'TAILNET.ENABLE.TKA'
-                      | 'TAILNET.ENABLE.USER_APPROVAL_REQUIRED'
-                      | 'TAILNET.JOIN'
-                      | 'TAILNET.JOIN_WAITLIST.FEATURE'
-                      | 'TAILNET.LEAVE'
-                      | 'TAILNET.UPDATE.ACCOUNT_EMAIL'
-                      | 'TAILNET.UPDATE.ACL'
-                      | 'TAILNET.UPDATE.DNS_CONFIG'
-                      | 'TAILNET.UPDATE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.UPDATE.MAX_KEY_DURATION'
-                      | 'TAILNET.UPDATE.POSTURE_INTEGRATION'
-                      | 'TAILNET.UPDATE.ROUTE_SELECTION'
-                      | 'TAILNET.UPDATE.SECURITY_EMAIL'
-                      | 'TAILNET.UPDATE.SUPPORT_EMAIL'
-                      | 'TAILNET.UPDATE.TCD'
-                      | 'TAILNET.UPDATE.TKA'
-                      | 'TAILNET.VERIFY.ACCOUNT_EMAIL'
-                      | 'TAILNET.VERIFY.SECURITY_EMAIL'
-                      | 'TAILNET.VERIFY.SUPPORT_EMAIL'
-                      | 'USER.APPROVE'
-                      | 'USER.CREATE'
-                      | 'USER.DELETE'
-                      | 'USER.INVITE'
-                      | 'USER.PUSH_USER.ATTRIBUTES'
-                      | 'USER.RESEND.TAILNET_INVITE'
-                      | 'USER.RESTORE'
-                      | 'USER.RESTORE_GLOBAL'
-                      | 'USER.SUSPEND'
-                      | 'USER.SUSPEND_GLOBAL'
-                      | 'USER.UPDATE.USER_ROLE'
-                      | 'WEBHOOK_ENDPOINT.CREATE'
-                      | 'WEBHOOK_ENDPOINT.DELETE'
-                      | 'WEBHOOK_ENDPOINT.UPDATE.SECRET'
-                      | 'WEBHOOK_ENDPOINT.UPDATE.SUBSCRIBED_EVENTS'
-                      | 'WEB_INTERFACE.LOGIN'
-                      | 'WEB_INTERFACE.LOGOUT'
-                      | 'PAM_CONNECTOR.CREATE'
-                      | 'PAM_CONNECTOR.CREATE.ACCESS_TOKEN'
-                      | 'PAM_CONNECTOR.DELETE'
-                      | 'PAM_CONNECTOR.DISABLE.ACCESS_TOKEN'
-                      | 'PAM_CONNECTOR.UPDATE'
-                      | 'PAM_SERVICE.CREATE'
-                      | 'PAM_SERVICE.DELETE'
-                      | 'PAM_SERVICE.UPDATE'
-                      | 'PAM_SERVICE_ACCOUNT.CREATE'
-                      | 'PAM_SERVICE_ACCOUNT.CREATE.ACCESS_TOKEN'
-                      | 'PAM_SERVICE_ACCOUNT.DELETE'
-                      | 'PAM_SERVICE_ACCOUNT.UPDATE'
-                      | 'PAM_SETTINGS.CREATE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.CREATE.NOTIFICATION'
-                      | 'PAM_SETTINGS.CREATE.RECORDING_STORAGE'
-                      | 'PAM_SETTINGS.DELETE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.DELETE.NOTIFICATION'
-                      | 'PAM_SETTINGS.DELETE.RECORDING_STORAGE'
-                      | 'PAM_SETTINGS.UPDATE'
-                      | 'PAM_SETTINGS.UPDATE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.UPDATE.NOTIFICATION'
-                      | 'PAM_SETTINGS.UPDATE.SETUP_WIZARD'
-                    )[]
-                  | undefined
+                actor?: unknown
+                target?: unknown
+                event?: unknown
               }
             }
             output: Error
@@ -1938,152 +1340,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               query: {
                 start: string
                 end: string
-                actor?: string[] | undefined
-                target?: string[] | undefined
-                event?:
-                  | (
-                      | 'ADMIN_CONSOLE.LOGIN'
-                      | 'ADMIN_CONSOLE.LOGOUT'
-                      | 'API_KEY.CREATE'
-                      | 'API_KEY.EXPIRED'
-                      | 'API_KEY.REVOKE'
-                      | 'BILLING.CANCEL.SUBSCRIPTION'
-                      | 'BILLING.CREATE.SUBSCRIPTION'
-                      | 'BILLING.UPDATE.ADDRESS'
-                      | 'BILLING.UPDATE.BILLING_OWNER'
-                      | 'BILLING.UPDATE.EMAIL'
-                      | 'BILLING.UPDATE.PAYMENT_INFO'
-                      | 'BILLING.UPDATE.STRIPE_CUSTOMER_ID'
-                      | 'BILLING.UPDATE.SUBSCRIPTION'
-                      | 'FAILED_REQUEST.UPDATE'
-                      | 'GROUP.PUSH_GROUP.ATTRIBUTES'
-                      | 'GROUP.UPDATE.USER_ROLE'
-                      | 'INVITE.ACCEPT.FEATURE'
-                      | 'INVITE.ACCEPT.NODE_SHARE'
-                      | 'INVITE.ACCEPT.TAILNET_INVITE'
-                      | 'INVITE.CREATE.FEATURE'
-                      | 'INVITE.CREATE.NODE_SHARE'
-                      | 'INVITE.CREATE.TAILNET_INVITE'
-                      | 'INVITE.DELETE.NODE_SHARE'
-                      | 'INVITE.DELETE.TAILNET_INVITE'
-                      | 'INVITE.RESEND.NODE_SHARE'
-                      | 'INVITE.RESEND.TAILNET_INVITE'
-                      | 'NODE.APPROVE'
-                      | 'NODE.CREATE'
-                      | 'NODE.CREATE.ATTRIBUTES'
-                      | 'NODE.DELETE'
-                      | 'NODE.DELETE.ATTRIBUTES'
-                      | 'NODE.DISABLE.KEY_EXPIRY'
-                      | 'NODE.DISCONNECT_NODE.CLIENT_LOG'
-                      | 'NODE.ENABLE.KEY_EXPIRY'
-                      | 'NODE.EXPIRED.KEY_EXPIRY_TIME'
-                      | 'NODE.LOGIN'
-                      | 'NODE.LOGOUT'
-                      | 'NODE.REVOKE'
-                      | 'NODE.UPDATE.ACL_TAGS'
-                      | 'NODE.UPDATE.ALLOWED_IPS'
-                      | 'NODE.UPDATE.ATTRIBUTES'
-                      | 'NODE.UPDATE.AUTO_APPROVED_ROUTES'
-                      | 'NODE.UPDATE.EXIT_NODE'
-                      | 'NODE.UPDATE.KEY_EXPIRY_TIME'
-                      | 'NODE.UPDATE.MACHINE_NAME'
-                      | 'NODE.UPDATE.POSTURE_IDENTITY'
-                      | 'NODE.UPDATE.TKA'
-                      | 'SHARE.CREATE'
-                      | 'SHARE.DELETE'
-                      | 'SHARE.UPDATE'
-                      | 'TAILNET.ACCEPT.FEATURE'
-                      | 'TAILNET.CREATE'
-                      | 'TAILNET.CREATE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.CREATE.POSTURE_INTEGRATION'
-                      | 'TAILNET.CREATE.TKA'
-                      | 'TAILNET.DELETE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.DELETE.POSTURE_INTEGRATION'
-                      | 'TAILNET.DELETE.TKA'
-                      | 'TAILNET.DISABLE.COLLECT_POSTURE_IDENTITY'
-                      | 'TAILNET.DISABLE.COLLECT_SERVICES'
-                      | 'TAILNET.DISABLE.FILE_SHARING'
-                      | 'TAILNET.DISABLE.GEOSTEERING'
-                      | 'TAILNET.DISABLE.HTTPS'
-                      | 'TAILNET.DISABLE.LOG_EXIT_FLOWS'
-                      | 'TAILNET.DISABLE.MACHINE_APPROVAL_NEEDED'
-                      | 'TAILNET.DISABLE.MAGIC_DNS'
-                      | 'TAILNET.DISABLE.MULLVAD_VPN'
-                      | 'TAILNET.DISABLE.NETWORK_FLOW_LOGGING'
-                      | 'TAILNET.DISABLE.SCIM'
-                      | 'TAILNET.DISABLE.TKA'
-                      | 'TAILNET.DISABLE.USER_APPROVAL_REQUIRED'
-                      | 'TAILNET.ENABLE.COLLECT_POSTURE_IDENTITY'
-                      | 'TAILNET.ENABLE.COLLECT_SERVICES'
-                      | 'TAILNET.ENABLE.FILE_SHARING'
-                      | 'TAILNET.ENABLE.GEOSTEERING'
-                      | 'TAILNET.ENABLE.HTTPS'
-                      | 'TAILNET.ENABLE.LOG_EXIT_FLOWS'
-                      | 'TAILNET.ENABLE.MACHINE_APPROVAL_NEEDED'
-                      | 'TAILNET.ENABLE.MAGIC_DNS'
-                      | 'TAILNET.ENABLE.MULLVAD_VPN'
-                      | 'TAILNET.ENABLE.NETWORK_FLOW_LOGGING'
-                      | 'TAILNET.ENABLE.SCIM'
-                      | 'TAILNET.ENABLE.TKA'
-                      | 'TAILNET.ENABLE.USER_APPROVAL_REQUIRED'
-                      | 'TAILNET.JOIN'
-                      | 'TAILNET.JOIN_WAITLIST.FEATURE'
-                      | 'TAILNET.LEAVE'
-                      | 'TAILNET.UPDATE.ACCOUNT_EMAIL'
-                      | 'TAILNET.UPDATE.ACL'
-                      | 'TAILNET.UPDATE.DNS_CONFIG'
-                      | 'TAILNET.UPDATE.LOGSTREAM_ENDPOINT'
-                      | 'TAILNET.UPDATE.MAX_KEY_DURATION'
-                      | 'TAILNET.UPDATE.POSTURE_INTEGRATION'
-                      | 'TAILNET.UPDATE.ROUTE_SELECTION'
-                      | 'TAILNET.UPDATE.SECURITY_EMAIL'
-                      | 'TAILNET.UPDATE.SUPPORT_EMAIL'
-                      | 'TAILNET.UPDATE.TCD'
-                      | 'TAILNET.UPDATE.TKA'
-                      | 'TAILNET.VERIFY.ACCOUNT_EMAIL'
-                      | 'TAILNET.VERIFY.SECURITY_EMAIL'
-                      | 'TAILNET.VERIFY.SUPPORT_EMAIL'
-                      | 'USER.APPROVE'
-                      | 'USER.CREATE'
-                      | 'USER.DELETE'
-                      | 'USER.INVITE'
-                      | 'USER.PUSH_USER.ATTRIBUTES'
-                      | 'USER.RESEND.TAILNET_INVITE'
-                      | 'USER.RESTORE'
-                      | 'USER.RESTORE_GLOBAL'
-                      | 'USER.SUSPEND'
-                      | 'USER.SUSPEND_GLOBAL'
-                      | 'USER.UPDATE.USER_ROLE'
-                      | 'WEBHOOK_ENDPOINT.CREATE'
-                      | 'WEBHOOK_ENDPOINT.DELETE'
-                      | 'WEBHOOK_ENDPOINT.UPDATE.SECRET'
-                      | 'WEBHOOK_ENDPOINT.UPDATE.SUBSCRIBED_EVENTS'
-                      | 'WEB_INTERFACE.LOGIN'
-                      | 'WEB_INTERFACE.LOGOUT'
-                      | 'PAM_CONNECTOR.CREATE'
-                      | 'PAM_CONNECTOR.CREATE.ACCESS_TOKEN'
-                      | 'PAM_CONNECTOR.DELETE'
-                      | 'PAM_CONNECTOR.DISABLE.ACCESS_TOKEN'
-                      | 'PAM_CONNECTOR.UPDATE'
-                      | 'PAM_SERVICE.CREATE'
-                      | 'PAM_SERVICE.DELETE'
-                      | 'PAM_SERVICE.UPDATE'
-                      | 'PAM_SERVICE_ACCOUNT.CREATE'
-                      | 'PAM_SERVICE_ACCOUNT.CREATE.ACCESS_TOKEN'
-                      | 'PAM_SERVICE_ACCOUNT.DELETE'
-                      | 'PAM_SERVICE_ACCOUNT.UPDATE'
-                      | 'PAM_SETTINGS.CREATE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.CREATE.NOTIFICATION'
-                      | 'PAM_SETTINGS.CREATE.RECORDING_STORAGE'
-                      | 'PAM_SETTINGS.DELETE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.DELETE.NOTIFICATION'
-                      | 'PAM_SETTINGS.DELETE.RECORDING_STORAGE'
-                      | 'PAM_SETTINGS.UPDATE'
-                      | 'PAM_SETTINGS.UPDATE.CUSTOM_DOMAIN'
-                      | 'PAM_SETTINGS.UPDATE.NOTIFICATION'
-                      | 'PAM_SETTINGS.UPDATE.SETUP_WIZARD'
-                    )[]
-                  | undefined
+                actor?: unknown
+                target?: unknown
+                event?: unknown
               }
             }
             output: Error
@@ -2096,7 +1355,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string } } & { query: { start: string; end: string } }
-            output: { logs?: NetworkFlowLog[] | undefined }
+            output: { logs?: NetworkFlowLog[] }
             outputFormat: 'json'
             status: 200
           }
@@ -2219,19 +1478,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/tailnet/:tailnet/aws-external-id': {
       $post:
         | {
-            input: { param: { tailnet: string } } & { json: { reusable?: boolean | undefined } }
+            input: { param: { tailnet: string } } & { json: { reusable?: boolean } }
             output: AwsExternalId
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { tailnet: string } } & { json: { reusable?: boolean | undefined } }
+            input: { param: { tailnet: string } } & { json: { reusable?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { tailnet: string } } & { json: { reusable?: boolean | undefined } }
+            input: { param: { tailnet: string } } & { json: { reusable?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -2241,34 +1500,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/tailnet/:tailnet/aws-external-id/:id/validate-aws-trust-policy': {
       $post:
         | {
-            input: { param: { tailnet: string; id: string } } & {
-              json: { roleArn?: string | undefined }
-            }
+            input: { param: { tailnet: string; id: string } } & { json: { roleArn?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { tailnet: string; id: string } } & {
-              json: { roleArn?: string | undefined }
-            }
+            input: { param: { tailnet: string; id: string } } & { json: { roleArn?: string } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { tailnet: string; id: string } } & {
-              json: { roleArn?: string | undefined }
-            }
+            input: { param: { tailnet: string; id: string } } & { json: { roleArn?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { tailnet: string; id: string } } & {
-              json: { roleArn?: string | undefined }
-            }
-            output: { message?: string | undefined }
+            input: { param: { tailnet: string; id: string } } & { json: { roleArn?: string } }
+            output: { message?: string }
             outputFormat: 'json'
             status: 422
           }
@@ -2278,7 +1529,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string } }
-            output: { dns?: string[] | undefined }
+            output: { dns?: string[] }
             outputFormat: 'json'
             status: 200
           }
@@ -2296,19 +1547,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { param: { tailnet: string } } & { json: { dns?: string[] | undefined } }
-            output: { dns?: string[] | undefined; magicDNS?: boolean | undefined }
+            input: { param: { tailnet: string } } & { json: { dns?: string[] } }
+            output: { dns?: string[]; magicDNS?: boolean }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { tailnet: string } } & { json: { dns?: string[] | undefined } }
+            input: { param: { tailnet: string } } & { json: { dns?: string[] } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { tailnet: string } } & { json: { dns?: string[] | undefined } }
+            input: { param: { tailnet: string } } & { json: { dns?: string[] } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -2501,19 +1752,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/tailnet/:tailnet/keys': {
       $get:
         | {
-            input: { param: { tailnet: string } } & { query: { all: boolean } }
-            output: { keys?: Key[] | undefined }
+            input: { param: { tailnet: string } } & { query: { all: string } }
+            output: { keys?: Key[] }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { tailnet: string } } & { query: { all: boolean } }
+            input: { param: { tailnet: string } } & { query: { all: string } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { tailnet: string } } & { query: { all: boolean } }
+            input: { param: { tailnet: string } } & { query: { all: string } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -2522,16 +1773,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               json: {
-                keyType?: 'auth' | 'client' | 'federated' | undefined
-                description?: string | undefined
-                capabilities?: KeyCapabilities | undefined
-                expirySeconds?: bigint | undefined
-                scopes?: string[] | undefined
-                tags?: string[] | undefined
-                issuer?: string | undefined
-                subject?: string | undefined
-                audience?: string | undefined
-                customClaimRules?: { [x: string]: string } | undefined
+                keyType?: 'auth' | 'client' | 'federated'
+                description?: string
+                capabilities?: KeyCapabilities
+                expirySeconds?: bigint
+                scopes?: string[]
+                tags?: string[]
+                issuer?: string
+                subject?: string
+                audience?: string
+                customClaimRules?: { [key: string]: string }
               }
             }
             output: Key
@@ -2541,16 +1792,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               json: {
-                keyType?: 'auth' | 'client' | 'federated' | undefined
-                description?: string | undefined
-                capabilities?: KeyCapabilities | undefined
-                expirySeconds?: bigint | undefined
-                scopes?: string[] | undefined
-                tags?: string[] | undefined
-                issuer?: string | undefined
-                subject?: string | undefined
-                audience?: string | undefined
-                customClaimRules?: { [x: string]: string } | undefined
+                keyType?: 'auth' | 'client' | 'federated'
+                description?: string
+                capabilities?: KeyCapabilities
+                expirySeconds?: bigint
+                scopes?: string[]
+                tags?: string[]
+                issuer?: string
+                subject?: string
+                audience?: string
+                customClaimRules?: { [key: string]: string }
               }
             }
             output: Error
@@ -2560,16 +1811,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               json: {
-                keyType?: 'auth' | 'client' | 'federated' | undefined
-                description?: string | undefined
-                capabilities?: KeyCapabilities | undefined
-                expirySeconds?: bigint | undefined
-                scopes?: string[] | undefined
-                tags?: string[] | undefined
-                issuer?: string | undefined
-                subject?: string | undefined
-                audience?: string | undefined
-                customClaimRules?: { [x: string]: string } | undefined
+                keyType?: 'auth' | 'client' | 'federated'
+                description?: string
+                capabilities?: KeyCapabilities
+                expirySeconds?: bigint
+                scopes?: string[]
+                tags?: string[]
+                issuer?: string
+                subject?: string
+                audience?: string
+                customClaimRules?: { [key: string]: string }
               }
             }
             output: Error
@@ -2627,14 +1878,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string; keyId: string } } & {
               json: {
-                keyType?: 'client' | 'federated' | undefined
-                description?: string | undefined
-                scopes?: string[] | undefined
-                tags?: string[] | undefined
-                issuer?: string | undefined
-                subject?: string | undefined
-                audience?: string | undefined
-                customClaimRules?: { [x: string]: string } | undefined
+                keyType?: 'client' | 'federated'
+                description?: string
+                scopes?: string[]
+                tags?: string[]
+                issuer?: string
+                subject?: string
+                audience?: string
+                customClaimRules?: { [key: string]: string }
               }
             }
             output: Key
@@ -2644,14 +1895,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string; keyId: string } } & {
               json: {
-                keyType?: 'client' | 'federated' | undefined
-                description?: string | undefined
-                scopes?: string[] | undefined
-                tags?: string[] | undefined
-                issuer?: string | undefined
-                subject?: string | undefined
-                audience?: string | undefined
-                customClaimRules?: { [x: string]: string } | undefined
+                keyType?: 'client' | 'federated'
+                description?: string
+                scopes?: string[]
+                tags?: string[]
+                issuer?: string
+                subject?: string
+                audience?: string
+                customClaimRules?: { [key: string]: string }
               }
             }
             output: Error
@@ -2661,14 +1912,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string; keyId: string } } & {
               json: {
-                keyType?: 'client' | 'federated' | undefined
-                description?: string | undefined
-                scopes?: string[] | undefined
-                tags?: string[] | undefined
-                issuer?: string | undefined
-                subject?: string | undefined
-                audience?: string | undefined
-                customClaimRules?: { [x: string]: string } | undefined
+                keyType?: 'client' | 'federated'
+                description?: string
+                scopes?: string[]
+                tags?: string[]
+                issuer?: string
+                subject?: string
+                audience?: string
+                customClaimRules?: { [key: string]: string }
               }
             }
             output: Error
@@ -2680,48 +1931,48 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/tailnet/:tailnet/acl': {
       $get:
         | {
-            input: { param: { tailnet: string } } & { query: { details?: boolean | undefined } } & {
-              header: { Accept?: string | undefined }
+            input: { param: { tailnet: string } } & { query: { details?: string } } & {
+              header: { Accept?: string }
             }
-            output: { [x: string]: unknown }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { tailnet: string } } & { query: { details?: boolean | undefined } } & {
-              header: { Accept?: string | undefined }
+            input: { param: { tailnet: string } } & { query: { details?: string } } & {
+              header: { Accept?: string }
             }
-            output: string
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
-            input: { param: { tailnet: string } } & { query: { details?: boolean | undefined } } & {
-              header: { Accept?: string | undefined }
+            input: { param: { tailnet: string } } & { query: { details?: string } } & {
+              header: { Accept?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { tailnet: string } } & { query: { details?: boolean | undefined } } & {
-              header: { Accept?: string | undefined }
+            input: { param: { tailnet: string } } & { query: { details?: string } } & {
+              header: { Accept?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { tailnet: string } } & { query: { details?: boolean | undefined } } & {
-              header: { Accept?: string | undefined }
+            input: { param: { tailnet: string } } & { query: { details?: string } } & {
+              header: { Accept?: string }
             }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { tailnet: string } } & { query: { details?: boolean | undefined } } & {
-              header: { Accept?: string | undefined }
+            input: { param: { tailnet: string } } & { query: { details?: string } } & {
+              header: { Accept?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -2730,56 +1981,56 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { tailnet: string } } & {
-              header: { 'If-Match'?: string | undefined; Accept?: string | undefined }
-            } & { json: { [x: string]: unknown } | string }
-            output: { [x: string]: unknown }
+              header: { 'If-Match'?: string; Accept?: string }
+            } & { json: { [key: string]: unknown } }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { tailnet: string } } & {
-              header: { 'If-Match'?: string | undefined; Accept?: string | undefined }
-            } & { json: { [x: string]: unknown } | string }
-            output: string
-            outputFormat: 'text'
+              header: { 'If-Match'?: string; Accept?: string }
+            } & { json: { [key: string]: unknown } }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { tailnet: string } } & {
-              header: { 'If-Match'?: string | undefined; Accept?: string | undefined }
-            } & { json: { [x: string]: unknown } | string }
+              header: { 'If-Match'?: string; Accept?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { tailnet: string } } & {
-              header: { 'If-Match'?: string | undefined; Accept?: string | undefined }
-            } & { json: { [x: string]: unknown } | string }
+              header: { 'If-Match'?: string; Accept?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
             input: { param: { tailnet: string } } & {
-              header: { 'If-Match'?: string | undefined; Accept?: string | undefined }
-            } & { json: { [x: string]: unknown } | string }
+              header: { 'If-Match'?: string; Accept?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
             input: { param: { tailnet: string } } & {
-              header: { 'If-Match'?: string | undefined; Accept?: string | undefined }
-            } & { json: { [x: string]: unknown } | string }
+              header: { 'If-Match'?: string; Accept?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 412
           }
         | {
             input: { param: { tailnet: string } } & {
-              header: { 'If-Match'?: string | undefined; Accept?: string | undefined }
-            } & { json: { [x: string]: unknown } | string }
+              header: { 'If-Match'?: string; Accept?: string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -2791,7 +2042,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: { type: 'user' | 'ipport'; previewFor: string }
-            } & { json: { [x: string]: unknown } | string }
+            } & { json: { [key: string]: unknown } }
             output: {
               matches: { users: string[]; ports: string[]; lineNumber: number }[]
               type: string
@@ -2803,7 +2054,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: { type: 'user' | 'ipport'; previewFor: string }
-            } & { json: { [x: string]: unknown } | string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 400
@@ -2811,7 +2062,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: { type: 'user' | 'ipport'; previewFor: string }
-            } & { json: { [x: string]: unknown } | string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 403
@@ -2819,7 +2070,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: { type: 'user' | 'ipport'; previewFor: string }
-            } & { json: { [x: string]: unknown } | string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -2827,7 +2078,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: { type: 'user' | 'ipport'; previewFor: string }
-            } & { json: { [x: string]: unknown } | string }
+            } & { json: { [key: string]: unknown } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -2841,15 +2092,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json:
                 | {
                     src: string
-                    srcPostureAttrs?: { [x: string]: string | number | boolean } | undefined
-                    proto?: string | undefined
-                    accept?: string[] | undefined
-                    deny?: string[] | undefined
+                    srcPostureAttrs?: { [key: string]: string | number | boolean }
+                    proto?: string
+                    accept?: string[]
+                    deny?: string[]
                   }[]
                 | string
-                | string
             }
-            output: { message?: string | undefined; data?: { [x: string]: unknown }[] | undefined }
+            output: { message?: string; data?: { [key: string]: unknown }[] }
             outputFormat: 'json'
             status: 200
           }
@@ -2858,12 +2108,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json:
                 | {
                     src: string
-                    srcPostureAttrs?: { [x: string]: string | number | boolean } | undefined
-                    proto?: string | undefined
-                    accept?: string[] | undefined
-                    deny?: string[] | undefined
+                    srcPostureAttrs?: { [key: string]: string | number | boolean }
+                    proto?: string
+                    accept?: string[]
+                    deny?: string[]
                   }[]
-                | string
                 | string
             }
             output: Error
@@ -2875,12 +2124,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json:
                 | {
                     src: string
-                    srcPostureAttrs?: { [x: string]: string | number | boolean } | undefined
-                    proto?: string | undefined
-                    accept?: string[] | undefined
-                    deny?: string[] | undefined
+                    srcPostureAttrs?: { [key: string]: string | number | boolean }
+                    proto?: string
+                    accept?: string[]
+                    deny?: string[]
                   }[]
-                | string
                 | string
             }
             output: Error
@@ -2892,12 +2140,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json:
                 | {
                     src: string
-                    srcPostureAttrs?: { [x: string]: string | number | boolean } | undefined
-                    proto?: string | undefined
-                    accept?: string[] | undefined
-                    deny?: string[] | undefined
+                    srcPostureAttrs?: { [key: string]: string | number | boolean }
+                    proto?: string
+                    accept?: string[]
+                    deny?: string[]
                   }[]
-                | string
                 | string
             }
             output: Error
@@ -2909,12 +2156,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               json:
                 | {
                     src: string
-                    srcPostureAttrs?: { [x: string]: string | number | boolean } | undefined
-                    proto?: string | undefined
-                    accept?: string[] | undefined
-                    deny?: string[] | undefined
+                    srcPostureAttrs?: { [key: string]: string | number | boolean }
+                    proto?: string
+                    accept?: string[]
+                    deny?: string[]
                   }[]
-                | string
                 | string
             }
             output: Error
@@ -2927,7 +2173,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string } }
-            output: { integrations?: PostureIntegration[] | undefined }
+            output: { integrations?: PostureIntegration[] }
             outputFormat: 'json'
             status: 200
           }
@@ -2997,7 +2243,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: {
-                type?: 'member' | 'shared' | 'all' | undefined
+                type?: 'member' | 'shared' | 'all'
                 role?:
                   | 'owner'
                   | 'member'
@@ -3007,17 +2253,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'billing-admin'
                   | 'auditor'
                   | 'all'
-                  | undefined
               }
             }
-            output: { users?: User[] | undefined }
+            output: { users?: User[] }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { tailnet: string } } & {
               query: {
-                type?: 'member' | 'shared' | 'all' | undefined
+                type?: 'member' | 'shared' | 'all'
                 role?:
                   | 'owner'
                   | 'member'
@@ -3027,7 +2272,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'billing-admin'
                   | 'auditor'
                   | 'all'
-                  | undefined
               }
             }
             output: Error
@@ -3037,7 +2281,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: {
-                type?: 'member' | 'shared' | 'all' | undefined
+                type?: 'member' | 'shared' | 'all'
                 role?:
                   | 'owner'
                   | 'member'
@@ -3047,7 +2291,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'billing-admin'
                   | 'auditor'
                   | 'all'
-                  | undefined
               }
             }
             output: Error
@@ -3057,7 +2300,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: {
-                type?: 'member' | 'shared' | 'all' | undefined
+                type?: 'member' | 'shared' | 'all'
                 role?:
                   | 'owner'
                   | 'member'
@@ -3067,7 +2310,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'billing-admin'
                   | 'auditor'
                   | 'all'
-                  | undefined
               }
             }
             output: Error
@@ -3077,7 +2319,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tailnet: string } } & {
               query: {
-                type?: 'member' | 'shared' | 'all' | undefined
+                type?: 'member' | 'shared' | 'all'
                 role?:
                   | 'owner'
                   | 'member'
@@ -3087,7 +2329,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'billing-admin'
                   | 'auditor'
                   | 'all'
-                  | undefined
               }
             }
             output: Error
@@ -3118,7 +2359,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'network-admin'
                   | 'billing-admin'
                   | 'auditor'
-                  | undefined
               }
             }
             output: {}
@@ -3136,7 +2376,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'network-admin'
                   | 'billing-admin'
                   | 'auditor'
-                  | undefined
               }
             }
             output: Error
@@ -3154,7 +2393,23 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'network-admin'
                   | 'billing-admin'
                   | 'auditor'
-                  | undefined
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 402
+          }
+        | {
+            input: { param: { userId: string } } & {
+              json: {
+                role?:
+                  | 'owner'
+                  | 'member'
+                  | 'admin'
+                  | 'it-admin'
+                  | 'network-admin'
+                  | 'billing-admin'
+                  | 'auditor'
               }
             }
             output: Error
@@ -3172,7 +2427,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'network-admin'
                   | 'billing-admin'
                   | 'auditor'
-                  | undefined
               }
             }
             output: Error
@@ -3190,7 +2444,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'network-admin'
                   | 'billing-admin'
                   | 'auditor'
-                  | undefined
               }
             }
             output: Error
@@ -3240,11 +2493,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string } }
-            output: {
-              account?: Contact | undefined
-              support?: Contact | undefined
-              security?: Contact | undefined
-            }
+            output: { account?: Contact; support?: Contact; security?: Contact }
             outputFormat: 'json'
             status: 200
           }
@@ -3342,7 +2591,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string } }
-            output: { webhooks?: Webhook[] | undefined }
+            output: { webhooks?: Webhook[] }
             outputFormat: 'json'
             status: 200
           }
@@ -3375,7 +2624,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 endpointUrl: string
-                providerType?: ProviderType | undefined
+                providerType?: ProviderType
                 subscriptions: Subscriptions
               }
             }
@@ -3387,7 +2636,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 endpointUrl: string
-                providerType?: ProviderType | undefined
+                providerType?: ProviderType
                 subscriptions: Subscriptions
               }
             }
@@ -3399,7 +2648,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 endpointUrl: string
-                providerType?: ProviderType | undefined
+                providerType?: ProviderType
                 subscriptions: Subscriptions
               }
             }
@@ -3411,7 +2660,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 endpointUrl: string
-                providerType?: ProviderType | undefined
+                providerType?: ProviderType
                 subscriptions: Subscriptions
               }
             }
@@ -3423,7 +2672,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 endpointUrl: string
-                providerType?: ProviderType | undefined
+                providerType?: ProviderType
                 subscriptions: Subscriptions
               }
             }
@@ -3467,41 +2716,31 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $patch:
         | {
-            input: { param: { endpointId: string } } & {
-              json: { subscriptions?: Subscriptions | undefined }
-            }
+            input: { param: { endpointId: string } } & { json: { subscriptions?: Subscriptions } }
             output: Webhook
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { endpointId: string } } & {
-              json: { subscriptions?: Subscriptions | undefined }
-            }
+            input: { param: { endpointId: string } } & { json: { subscriptions?: Subscriptions } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { endpointId: string } } & {
-              json: { subscriptions?: Subscriptions | undefined }
-            }
+            input: { param: { endpointId: string } } & { json: { subscriptions?: Subscriptions } }
             output: Error
             outputFormat: 'json'
             status: 403
           }
         | {
-            input: { param: { endpointId: string } } & {
-              json: { subscriptions?: Subscriptions | undefined }
-            }
+            input: { param: { endpointId: string } } & { json: { subscriptions?: Subscriptions } }
             output: Error
             outputFormat: 'json'
             status: 404
           }
         | {
-            input: { param: { endpointId: string } } & {
-              json: { subscriptions?: Subscriptions | undefined }
-            }
+            input: { param: { endpointId: string } } & { json: { subscriptions?: Subscriptions } }
             output: Error
             outputFormat: 'json'
             status: 500
@@ -3664,7 +2903,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string } }
-            output: { vipServices?: VIPServiceInfo[] | undefined }
+            output: { vipServices?: VIPServiceInfo[] }
             outputFormat: 'json'
             status: 200
           }
@@ -3812,7 +3051,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string; serviceName: string } }
-            output: { hosts?: ServiceHostInfo[] | undefined }
+            output: { hosts?: ServiceHostInfo[] }
             outputFormat: 'json'
             status: 200
           }
@@ -3889,7 +3128,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { tailnet: string; serviceName: string; deviceId: string } } & {
-              json: { approved?: boolean | undefined }
+              json: { approved?: boolean }
             }
             output: VIPServiceApproval
             outputFormat: 'json'
@@ -3897,7 +3136,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tailnet: string; serviceName: string; deviceId: string } } & {
-              json: { approved?: boolean | undefined }
+              json: { approved?: boolean }
             }
             output: Error
             outputFormat: 'json'
@@ -3905,7 +3144,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tailnet: string; serviceName: string; deviceId: string } } & {
-              json: { approved?: boolean | undefined }
+              json: { approved?: boolean }
             }
             output: Error
             outputFormat: 'json'
@@ -3913,7 +3152,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tailnet: string; serviceName: string; deviceId: string } } & {
-              json: { approved?: boolean | undefined }
+              json: { approved?: boolean }
             }
             output: Error
             outputFormat: 'json'
@@ -3921,7 +3160,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tailnet: string; serviceName: string; deviceId: string } } & {
-              json: { approved?: boolean | undefined }
+              json: { approved?: boolean }
             }
             output: Error
             outputFormat: 'json'
@@ -3929,7 +3168,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { tailnet: string; serviceName: string; deviceId: string } } & {
-              json: { approved?: boolean | undefined }
+              json: { approved?: boolean }
             }
             output: Error
             outputFormat: 'json'
@@ -3941,7 +3180,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { tailnet: string } }
-            output: { oauthApps?: OAuthApp[] | undefined }
+            output: { oauthApps?: OAuthApp[] }
             outputFormat: 'json'
             status: 200
           }
@@ -3974,10 +3213,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: OAuthApp
@@ -3988,10 +3227,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: Error
@@ -4002,10 +3241,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: Error
@@ -4016,10 +3255,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: Error
@@ -4030,10 +3269,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: Error
@@ -4079,10 +3318,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string; appId: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: OAuthApp
@@ -4093,10 +3332,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string; appId: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: Error
@@ -4107,10 +3346,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string; appId: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: Error
@@ -4121,10 +3360,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string; appId: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: Error
@@ -4135,10 +3374,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { tailnet: string; appId: string } } & {
               json: {
                 name: Name
-                description?: Description | undefined
+                description?: Description
                 redirectURIs: RedirectURIs
                 scopes: Scopes
-                allowedNodeAttributes?: AllowedNodeAttributes | undefined
+                allowedNodeAttributes?: AllowedNodeAttributes
               }
             }
             output: Error
@@ -4182,7 +3421,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { organization: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: ListOrganizationTailnetsResponse
             outputFormat: 'json'
@@ -4190,7 +3429,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organization: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -4198,7 +3437,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organization: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -4206,7 +3445,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organization: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -4214,7 +3453,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { organization: string } } & {
-              query: { limit?: number | undefined; cursor?: string | undefined }
+              query: { limit?: unknown; cursor?: string }
             }
             output: Error
             outputFormat: 'json'

@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getHouseCommunicationCongressCommunicationTypeCommunicationNumberRoute,
-  getHouseCommunicationCongressCommunicationTypeRoute,
-  getHouseCommunicationCongressRoute,
   getHouseCommunicationRoute,
+  getHouseCommunicationCongressRoute,
+  getHouseCommunicationCongressCommunicationTypeRoute,
+  getHouseCommunicationCongressCommunicationTypeCommunicationNumberRoute,
 } from '../routes'
 
 export const getHouseCommunicationRouteHandler: RouteHandler<

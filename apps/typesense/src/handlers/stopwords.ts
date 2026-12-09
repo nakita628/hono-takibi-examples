@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteStopwordsSetIdRoute,
   getStopwordsRoute,
-  getStopwordsSetIdRoute,
   putStopwordsSetIdRoute,
+  getStopwordsSetIdRoute,
+  deleteStopwordsSetIdRoute,
 } from '../routes'
 
 export const getStopwordsRouteHandler: RouteHandler<typeof getStopwordsRoute> = async (c) => {

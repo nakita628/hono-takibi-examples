@@ -1,37 +1,43 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteV2WorkflowsDlqCallbackDlqIdRoute,
-  deleteV2WorkflowsDlqDlqIdRoute,
-  deleteV2WorkflowsDlqRoute,
-  deleteV2WorkflowsRunsRoute,
-  deleteV2WorkflowsRunsWorkflowRunIdRoute,
-  getV2FlowControlFlowControlKeyRoute,
-  getV2FlowControlRoute,
-  getV2GlobalParallelismRoute,
-  getV2KeysRotateRoute,
-  getV2KeysRoute,
-  getV2WaitersEventIdRoute,
-  getV2WorkflowsBulkActionsActionIdRoute,
-  getV2WorkflowsBulkActionsRoute,
-  getV2WorkflowsDlqDlqIdRoute,
-  getV2WorkflowsDlqRoute,
-  getV2WorkflowsLogsRoute,
-  postV2BatchTriggerRoute,
-  postV2FlowControlFlowControlKeyPauseRoute,
-  postV2FlowControlFlowControlKeyPinRoute,
-  postV2FlowControlFlowControlKeyResetRateRoute,
-  postV2FlowControlFlowControlKeyResumeRoute,
-  postV2FlowControlFlowControlKeyUnpinRoute,
-  postV2KeysRotateRoute,
-  postV2MessagesMessageIdRetryRoute,
-  postV2NotifyEventIdRoute,
-  postV2NotifyWorkflowRunIdEventIdRoute,
   postV2TriggerWorkflowUrlRoute,
-  postV2WorkflowsDlqCallbackDlqIdRoute,
-  postV2WorkflowsDlqRestartDlqIdRoute,
-  postV2WorkflowsDlqRestartRoute,
+  postV2BatchTriggerRoute,
+  deleteV2WorkflowsRunsWorkflowRunIdRoute,
+  deleteV2WorkflowsRunsRoute,
+  postV2MessagesMessageIdRetryRoute,
+  getV2WorkflowsBulkActionsRoute,
+  getV2WorkflowsBulkActionsActionIdRoute,
+  getV2WorkflowsLogsRoute,
+  getV2WorkflowsDlqRoute,
+  deleteV2WorkflowsDlqRoute,
+  deleteV2WorkflowsDlqBulkRoute,
+  postV2WorkflowsDlqResumeBulkRoute,
+  postV2WorkflowsDlqRestartBulkRoute,
+  deleteV2WorkflowsDlqMultiRoute,
+  getV2WorkflowsDlqDlqIdRoute,
+  deleteV2WorkflowsDlqDlqIdRoute,
+  postV2WorkflowsDlqResumeMultiRoute,
   postV2WorkflowsDlqResumeDlqIdRoute,
   postV2WorkflowsDlqResumeRoute,
+  postV2WorkflowsDlqRestartMultiRoute,
+  postV2WorkflowsDlqRestartDlqIdRoute,
+  postV2WorkflowsDlqRestartRoute,
+  postV2WorkflowsDlqCallbackDlqIdRoute,
+  deleteV2WorkflowsDlqCallbackDlqIdRoute,
+  getV2FlowControlRoute,
+  getV2FlowControlFlowControlKeyRoute,
+  postV2FlowControlFlowControlKeyPauseRoute,
+  postV2FlowControlFlowControlKeyResumeRoute,
+  postV2FlowControlFlowControlKeyPinRoute,
+  postV2FlowControlFlowControlKeyUnpinRoute,
+  postV2FlowControlFlowControlKeyResetRateRoute,
+  getV2GlobalParallelismRoute,
+  getV2KeysRoute,
+  postV2KeysRotateRoute,
+  getV2KeysRotateRoute,
+  postV2NotifyEventIdRoute,
+  postV2NotifyWorkflowRunIdEventIdRoute,
+  getV2WaitersEventIdRoute,
 } from '../routes'
 
 export const postV2TriggerWorkflowUrlRouteHandler: RouteHandler<
@@ -94,6 +100,30 @@ export const deleteV2WorkflowsDlqRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
+export const deleteV2WorkflowsDlqBulkRouteHandler: RouteHandler<
+  typeof deleteV2WorkflowsDlqBulkRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2WorkflowsDlqResumeBulkRouteHandler: RouteHandler<
+  typeof postV2WorkflowsDlqResumeBulkRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2WorkflowsDlqRestartBulkRouteHandler: RouteHandler<
+  typeof postV2WorkflowsDlqRestartBulkRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2WorkflowsDlqMultiRouteHandler: RouteHandler<
+  typeof deleteV2WorkflowsDlqMultiRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const getV2WorkflowsDlqDlqIdRouteHandler: RouteHandler<
   typeof getV2WorkflowsDlqDlqIdRoute
 > = async (c) => {
@@ -106,6 +136,12 @@ export const deleteV2WorkflowsDlqDlqIdRouteHandler: RouteHandler<
   throw new Error('Not implemented')
 }
 
+export const postV2WorkflowsDlqResumeMultiRouteHandler: RouteHandler<
+  typeof postV2WorkflowsDlqResumeMultiRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
 export const postV2WorkflowsDlqResumeDlqIdRouteHandler: RouteHandler<
   typeof postV2WorkflowsDlqResumeDlqIdRoute
 > = async (c) => {
@@ -114,6 +150,12 @@ export const postV2WorkflowsDlqResumeDlqIdRouteHandler: RouteHandler<
 
 export const postV2WorkflowsDlqResumeRouteHandler: RouteHandler<
   typeof postV2WorkflowsDlqResumeRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2WorkflowsDlqRestartMultiRouteHandler: RouteHandler<
+  typeof postV2WorkflowsDlqRestartMultiRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

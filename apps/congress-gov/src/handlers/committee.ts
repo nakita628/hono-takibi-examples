@@ -1,16 +1,16 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getCommitteeChamberCommitteeCodeBillsRoute,
-  getCommitteeChamberCommitteeCodeHouseCommunicationRoute,
-  getCommitteeChamberCommitteeCodeNominationsRoute,
-  getCommitteeChamberCommitteeCodeReportsRoute,
-  getCommitteeChamberCommitteeCodeRoute,
-  getCommitteeChamberCommitteeCodeSenateCommunicationRoute,
-  getCommitteeChamberRoute,
-  getCommitteeCongressChamberCommitteeCodeRoute,
-  getCommitteeCongressChamberRoute,
-  getCommitteeCongressRoute,
   getCommitteeRoute,
+  getCommitteeChamberRoute,
+  getCommitteeCongressRoute,
+  getCommitteeCongressChamberRoute,
+  getCommitteeChamberCommitteeCodeRoute,
+  getCommitteeCongressChamberCommitteeCodeRoute,
+  getCommitteeChamberCommitteeCodeBillsRoute,
+  getCommitteeChamberCommitteeCodeReportsRoute,
+  getCommitteeChamberCommitteeCodeNominationsRoute,
+  getCommitteeChamberCommitteeCodeHouseCommunicationRoute,
+  getCommitteeChamberCommitteeCodeSenateCommunicationRoute,
 } from '../routes'
 
 export const getCommitteeRouteHandler: RouteHandler<typeof getCommitteeRoute> = async (c) => {

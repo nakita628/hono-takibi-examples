@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getCommitteeMeetingCongressChamberEventIdRoute,
-  getCommitteeMeetingCongressChamberRoute,
-  getCommitteeMeetingCongressRoute,
   getCommitteeMeetingRoute,
+  getCommitteeMeetingCongressRoute,
+  getCommitteeMeetingCongressChamberRoute,
+  getCommitteeMeetingCongressChamberEventIdRoute,
 } from '../routes'
 
 export const getCommitteeMeetingRouteHandler: RouteHandler<

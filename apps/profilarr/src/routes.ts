@@ -1034,6 +1034,414 @@ export const getArrRoute = createRoute({
   },
 })
 
+export const postArrRoute = createRoute({
+  method: 'post',
+  path: '/arr',
+  tags: ['Arr'],
+  summary: 'Create Arr Instance',
+  description:
+    'Connects a Radarr or Sonarr instance. After saving, Profilarr probes the\ninstance for its version; a failed probe is logged and does not fail the\nrequest, so an instance that is still starting can be created.\n\nDoes the same as the web UI\'s "Add instance" form, including applying the\ndefault delay profile to the Arr when that setting is enabled.\n\n**Behavior:**\n- `name` must be unique, and `(type, url)` must not already be connected (answered with `400`)\n- Credentials are never returned\n- A missing `Content-Type: application/json` is rejected with `403`\n',
+  operationId: 'createArrInstance',
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              name: z.string().openapi({ description: 'Display name (must be unique)' }),
+              type: z.enum(['radarr', 'sonarr']).openapi({ description: 'Type of Arr instance' }),
+              url: z
+                .string()
+                .openapi({
+                  description: "Instance URL used by Profilarr's backend for API calls",
+                  example: 'http://127.0.0.1:7878',
+                }),
+              external_url: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description: 'Optional browser-facing URL, used for "Open in" links only',
+                }),
+              api_key: z
+                .string()
+                .openapi({ description: "The instance's API key. Write-only; never returned." }),
+              basic_auth_username: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Basic Auth for a reverse proxy in front of the instance. Needs a password.',
+                }),
+              basic_auth_password: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'Basic Auth password. Write-only; never returned.' }),
+              tags: z.array(z.string()).exactOptional(),
+            })
+            .openapi({ required: ['name', 'type', 'url', 'api_key'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'Instance created',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z.int().openapi({ description: 'Instance ID' }),
+              name: z.string().openapi({ description: 'Display name' }),
+              type: z.enum(['radarr', 'sonarr']).openapi({ description: 'Type of Arr instance' }),
+              url: z
+                .string()
+                .openapi({ description: "Instance URL used by Profilarr's backend for API calls" }),
+              external_url: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Optional external/browser-facing URL. When set, the UI uses this for\n"Open in Radarr/Sonarr" browser links while Profilarr\'s backend continues\nto call the instance using `url`. Useful for reverse-proxied deployments\nwhere the internal and external hostnames differ.\n',
+                  example: 'https://radarr.example.com',
+                }),
+              tags: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'JSON array of tags' }),
+              enabled: z.int().openapi({ description: 'Whether the instance is active (0 or 1)' }),
+              library_refresh_interval: z
+                .int()
+                .openapi({ description: 'Library cache refresh interval in minutes (0 = manual)' }),
+              library_last_refreshed_at: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'Last library refresh timestamp' }),
+              detected_version: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'App version the instance reported on the last successful version probe,\ne.g. `5.0.0.2569`. Null until Profilarr has probed it.\n',
+                  example: '5.0.0.2569',
+                }),
+              detected_api: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "API generation the instance's unversioned `/api` route reported as\ncurrent on the last probe, e.g. `v3` or `v5`. Null when the instance\nhas no such route or has not been probed.\n",
+                  example: 'v5',
+                }),
+              detected_at: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'When the last successful version probe ran' }),
+              created_at: z.string().openapi({ description: 'Creation timestamp' }),
+              updated_at: z.string().openapi({ description: 'Last update timestamp' }),
+            })
+            .openapi({
+              required: [
+                'id',
+                'name',
+                'type',
+                'url',
+                'enabled',
+                'library_refresh_interval',
+                'created_at',
+                'updated_at',
+              ],
+            }),
+        },
+      },
+    },
+    400: {
+      description: 'Validation error',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              error: z.string().openapi({ description: 'Error message', example: 'Unauthorized' }),
+            })
+            .openapi({ required: ['error'] }),
+          example: { error: 'Name, type, URL, and API key are required' },
+        },
+      },
+    },
+    401: { description: 'Not authenticated' },
+    403: {
+      description: 'API key does not have the required permission',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              error: z.string().openapi({ description: 'Error message', example: 'Unauthorized' }),
+            })
+            .openapi({ required: ['error'] }),
+          example: { error: 'API key does not have write access to Arr' },
+        },
+      },
+    },
+  },
+})
+
+export const deleteArrIdRoute = createRoute({
+  method: 'delete',
+  path: '/arr/{id}',
+  tags: ['Arr'],
+  summary: 'Delete Arr Instance',
+  description:
+    'Removes the instance and its Profilarr-side state (sync selections,\ncleanup and drift settings) and cancels its scheduled jobs. Nothing is\nremoved from the Arr itself.\n',
+  operationId: 'deleteArrInstance',
+  request: {
+    params: z.object({
+      id: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            required: true,
+            description: 'Arr instance ID',
+            schema: { type: 'integer' },
+          },
+        }),
+    }),
+  },
+  responses: {
+    204: { description: 'Instance deleted' },
+    401: { description: 'Not authenticated' },
+    403: {
+      description: 'API key does not have the required permission',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              error: z.string().openapi({ description: 'Error message', example: 'Unauthorized' }),
+            })
+            .openapi({ required: ['error'] }),
+          example: { error: 'API key does not have write access to Arr' },
+        },
+      },
+    },
+    404: {
+      description: 'Instance not found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              error: z.string().openapi({ description: 'Error message', example: 'Unauthorized' }),
+            })
+            .openapi({ required: ['error'] }),
+          example: { error: 'Instance not found' },
+        },
+      },
+    },
+  },
+})
+
+export const patchArrIdRoute = createRoute({
+  method: 'patch',
+  path: '/arr/{id}',
+  tags: ['Arr'],
+  summary: 'Update Arr Instance',
+  description:
+    'Partial update: fields that are left out are kept. `external_url`,\n`basic_auth_username` and `basic_auth_password` are cleared by sending\n`null` or an empty string. The instance type cannot be changed.\n\n**A stored secret follows its destination.** Changing `url` requires\n`api_key` in the same request, since the stored key would otherwise be sent\nto the new host. Saved Basic Auth is dropped when `url` changes unless both\nfields are sent again.\n\nProfilarr probes the instance for its version again when `url` or\n`api_key` is sent.\n',
+  operationId: 'updateArrInstance',
+  request: {
+    params: z.object({
+      id: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .openapi({
+          param: {
+            name: 'id',
+            in: 'path',
+            required: true,
+            description: 'Arr instance ID',
+            schema: { type: 'integer' },
+          },
+        }),
+    }),
+    body: {
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              name: z.string().exactOptional(),
+              url: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Requires `api_key` in the same request' }),
+              external_url: z.string().nullable().exactOptional(),
+              api_key: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'Write-only; never returned.' }),
+              basic_auth_username: z.string().nullable().exactOptional(),
+              basic_auth_password: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'Write-only; never returned.' }),
+              tags: z.array(z.string()).exactOptional(),
+              library_refresh_interval: z
+                .int()
+                .min(0)
+                .exactOptional()
+                .openapi({ description: 'Library cache refresh interval in minutes (0 = manual)' }),
+            })
+            .refine((val) => Object.keys(val).length >= 1)
+            .openapi({ required: [] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      description: 'Instance updated',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              id: z.int().openapi({ description: 'Instance ID' }),
+              name: z.string().openapi({ description: 'Display name' }),
+              type: z.enum(['radarr', 'sonarr']).openapi({ description: 'Type of Arr instance' }),
+              url: z
+                .string()
+                .openapi({ description: "Instance URL used by Profilarr's backend for API calls" }),
+              external_url: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Optional external/browser-facing URL. When set, the UI uses this for\n"Open in Radarr/Sonarr" browser links while Profilarr\'s backend continues\nto call the instance using `url`. Useful for reverse-proxied deployments\nwhere the internal and external hostnames differ.\n',
+                  example: 'https://radarr.example.com',
+                }),
+              tags: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'JSON array of tags' }),
+              enabled: z.int().openapi({ description: 'Whether the instance is active (0 or 1)' }),
+              library_refresh_interval: z
+                .int()
+                .openapi({ description: 'Library cache refresh interval in minutes (0 = manual)' }),
+              library_last_refreshed_at: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'Last library refresh timestamp' }),
+              detected_version: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'App version the instance reported on the last successful version probe,\ne.g. `5.0.0.2569`. Null until Profilarr has probed it.\n',
+                  example: '5.0.0.2569',
+                }),
+              detected_api: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "API generation the instance's unversioned `/api` route reported as\ncurrent on the last probe, e.g. `v3` or `v5`. Null when the instance\nhas no such route or has not been probed.\n",
+                  example: 'v5',
+                }),
+              detected_at: z
+                .string()
+                .nullable()
+                .exactOptional()
+                .openapi({ description: 'When the last successful version probe ran' }),
+              created_at: z.string().openapi({ description: 'Creation timestamp' }),
+              updated_at: z.string().openapi({ description: 'Last update timestamp' }),
+            })
+            .openapi({
+              required: [
+                'id',
+                'name',
+                'type',
+                'url',
+                'enabled',
+                'library_refresh_interval',
+                'created_at',
+                'updated_at',
+              ],
+            }),
+        },
+      },
+    },
+    400: {
+      description: 'Validation error, or `url` changed without `api_key`',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              error: z.string().openapi({ description: 'Error message', example: 'Unauthorized' }),
+            })
+            .openapi({ required: ['error'] }),
+          example: { error: 'Enter the API key to change the URL.' },
+        },
+      },
+    },
+    401: { description: 'Not authenticated' },
+    403: {
+      description: 'API key does not have the required permission',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              error: z.string().openapi({ description: 'Error message', example: 'Unauthorized' }),
+            })
+            .openapi({ required: ['error'] }),
+          example: { error: 'API key does not have write access to Arr' },
+        },
+      },
+    },
+    404: {
+      description: 'Instance not found',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              error: z.string().openapi({ description: 'Error message', example: 'Unauthorized' }),
+            })
+            .openapi({ required: ['error'] }),
+          example: { error: 'Instance not found' },
+        },
+      },
+    },
+  },
+})
+
 export const getDatabasesRoute = createRoute({
   method: 'get',
   path: '/databases',

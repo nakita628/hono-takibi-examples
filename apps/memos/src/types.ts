@@ -1,839 +1,599 @@
-type TranscribeRequest = {
-  audio: {
-    content?: string | undefined
-    uri?: string | undefined
-    filename?: string | undefined
-    contentType?: string | undefined
-  }
+type EmbeddingIndexStatus = {
+  memoCount?: number
+  indexedCount?: number
+  lastFailureReason?: string
+  lastFailureTime?: string
 }
-type TranscribeResponse = { text?: string | undefined }
-type GoogleProtobufAny = { '@type'?: string | undefined }
-type Status = {
-  code?: number | undefined
-  message?: string | undefined
-  details?: GoogleProtobufAny[] | undefined
+type GoogleProtobufAny = { '@type'?: string }
+type Status = { code?: number; message?: string; details?: GoogleProtobufAny[] }
+type AICapability = {
+  kind?: 'AI_CAPABILITY_KIND_UNSPECIFIED' | 'TEXT_GENERATION' | 'TRANSCRIPTION' | 'EMBEDDING'
+  suggestedModel?: string
+}
+type AIProviderTypeInfo = {
+  type?:
+    | 'AI_PROVIDER_TYPE_UNSPECIFIED'
+    | 'OPENAI'
+    | 'GEMINI'
+    | 'ANTHROPIC'
+    | 'DEEPSEEK'
+    | 'OPENROUTER'
+    | 'OLLAMA'
+    | 'OPENAI_COMPATIBLE'
+    | 'ANTHROPIC_COMPATIBLE'
+  defaultEndpoint?: string
+  apiKeyRequired?: boolean
+  apiKeyUrl?: string
+  local?: boolean
+  capabilities?: AICapability[]
+}
+type ListAIProviderTypesResponse = { providerTypes?: AIProviderTypeInfo[] }
+type ListAIProviderModelsResponse = { models?: string[] }
+type SuggestTagsRequest = { content: string; candidateTags?: string[] }
+type SuggestTagsResponse = { tags?: string[] }
+type TranscriptionAudio = {
+  content?: string
+  uri?: string
+  filename?: string
+  contentType?: string
+}
+type TranscribeRequest = { audio: TranscriptionAudio }
+type TranscribeResponse = { text?: string }
+type MotionMedia = {
+  family?: 'MOTION_MEDIA_FAMILY_UNSPECIFIED' | 'APPLE_LIVE_PHOTO' | 'ANDROID_MOTION_PHOTO'
+  role?: 'MOTION_MEDIA_ROLE_UNSPECIFIED' | 'STILL' | 'VIDEO' | 'CONTAINER'
+  groupId?: string
+  presentationTimestampUs?: string
+  hasEmbeddedVideo?: boolean
+}
+type MediaCaptureTime = { localDateTime?: string; utcOffset?: string }
+type MediaLocation = { latitude?: number; longitude?: number; altitudeMeters?: number }
+type PhotoMetadata = {
+  captureTime?: MediaCaptureTime
+  location?: MediaLocation
+  sourceExifOrientation?: number
+  cameraMake?: string
+  cameraModel?: string
+  lensModel?: string
+  fNumber?: number
+  exposureTimeSeconds?: number
+  iso?: number
+  focalLengthMm?: number
+}
+type VideoMetadata = { durationSeconds?: number }
+type MediaMetadata = {
+  width?: number
+  height?: number
+  photo?: PhotoMetadata
+  video?: VideoMetadata
 }
 type Attachment = {
-  name?: string | undefined
-  creator?: string | undefined
+  name?: string
+  creator?: string
   filename: string
   type: string
-  content?: string | undefined
-  externalLink?: string | undefined
-  motionMedia?:
-    | {
-        family?:
-          | 'MOTION_MEDIA_FAMILY_UNSPECIFIED'
-          | 'APPLE_LIVE_PHOTO'
-          | 'ANDROID_MOTION_PHOTO'
-          | undefined
-        role?: 'MOTION_MEDIA_ROLE_UNSPECIFIED' | 'STILL' | 'VIDEO' | 'CONTAINER' | undefined
-        groupId?: string | undefined
-        presentationTimestampUs?: string | undefined
-        hasEmbeddedVideo?: boolean | undefined
-      }
-    | undefined
-  mediaMetadata?:
-    | {
-        width?: number | undefined
-        height?: number | undefined
-        photo?:
-          | {
-              captureTime?:
-                | { localDateTime?: string | undefined; utcOffset?: string | undefined }
-                | undefined
-              location?:
-                | {
-                    latitude?: number | undefined
-                    longitude?: number | undefined
-                    altitudeMeters?: number | undefined
-                  }
-                | undefined
-              sourceExifOrientation?: number | undefined
-              cameraMake?: string | undefined
-              cameraModel?: string | undefined
-              lensModel?: string | undefined
-              fNumber?: number | undefined
-              exposureTimeSeconds?: number | undefined
-              iso?: number | undefined
-              focalLengthMm?: number | undefined
-            }
-          | undefined
-        video?: { durationSeconds?: number | undefined } | undefined
-      }
-    | undefined
-  memo?: string | undefined
-  size?: string | undefined
-  createTime?: string | undefined
+  content?: string
+  externalLink?: string
+  motionMedia?: MotionMedia
+  mediaMetadata?: MediaMetadata
+  memo?: string
+  size?: string
+  createTime?: string
 }
-type ListAttachmentsResponse = {
-  attachments?: Attachment[] | undefined
-  nextPageToken?: string | undefined
-}
+type ListAttachmentsResponse = { attachments?: Attachment[]; nextPageToken?: string }
 type BatchDeleteAttachmentsRequest = { names: string[] }
+type UploadAttachmentSpec = {
+  attachment: Attachment
+  attachmentId?: string
+  totalSize?: string
+  replaceAttachment?: string
+}
 type UploadAttachmentRequest = {
-  spec?:
-    | {
-        attachment: {
-          name?: string | undefined
-          creator?: string | undefined
-          filename: string
-          type: string
-          content?: string | undefined
-          externalLink?: string | undefined
-          motionMedia?:
-            | {
-                family?:
-                  | 'MOTION_MEDIA_FAMILY_UNSPECIFIED'
-                  | 'APPLE_LIVE_PHOTO'
-                  | 'ANDROID_MOTION_PHOTO'
-                  | undefined
-                role?: 'MOTION_MEDIA_ROLE_UNSPECIFIED' | 'STILL' | 'VIDEO' | 'CONTAINER' | undefined
-                groupId?: string | undefined
-                presentationTimestampUs?: string | undefined
-                hasEmbeddedVideo?: boolean | undefined
-              }
-            | undefined
-          mediaMetadata?:
-            | {
-                width?: number | undefined
-                height?: number | undefined
-                photo?:
-                  | {
-                      captureTime?:
-                        | { localDateTime?: string | undefined; utcOffset?: string | undefined }
-                        | undefined
-                      location?:
-                        | {
-                            latitude?: number | undefined
-                            longitude?: number | undefined
-                            altitudeMeters?: number | undefined
-                          }
-                        | undefined
-                      sourceExifOrientation?: number | undefined
-                      cameraMake?: string | undefined
-                      cameraModel?: string | undefined
-                      lensModel?: string | undefined
-                      fNumber?: number | undefined
-                      exposureTimeSeconds?: number | undefined
-                      iso?: number | undefined
-                      focalLengthMm?: number | undefined
-                    }
-                  | undefined
-                video?: { durationSeconds?: number | undefined } | undefined
-              }
-            | undefined
-          memo?: string | undefined
-          size?: string | undefined
-          createTime?: string | undefined
-        }
-        attachmentId?: string | undefined
-        totalSize?: string | undefined
-        replaceAttachment?: string | undefined
-      }
-    | undefined
-  uploadId?: string | undefined
+  spec?: UploadAttachmentSpec
+  uploadId?: string
   writeOffset: string
-  data?: string | undefined
-  finishWrite?: boolean | undefined
+  data?: string
+  finishWrite?: boolean
 }
 type UploadAttachmentResponse = {
-  uploadId?: string | undefined
-  committedSize?: string | undefined
-  maxChunkSize?: number | undefined
-  attachment?:
-    | {
-        name?: string | undefined
-        creator?: string | undefined
-        filename: string
-        type: string
-        content?: string | undefined
-        externalLink?: string | undefined
-        motionMedia?:
-          | {
-              family?:
-                | 'MOTION_MEDIA_FAMILY_UNSPECIFIED'
-                | 'APPLE_LIVE_PHOTO'
-                | 'ANDROID_MOTION_PHOTO'
-                | undefined
-              role?: 'MOTION_MEDIA_ROLE_UNSPECIFIED' | 'STILL' | 'VIDEO' | 'CONTAINER' | undefined
-              groupId?: string | undefined
-              presentationTimestampUs?: string | undefined
-              hasEmbeddedVideo?: boolean | undefined
-            }
-          | undefined
-        mediaMetadata?:
-          | {
-              width?: number | undefined
-              height?: number | undefined
-              photo?:
-                | {
-                    captureTime?:
-                      | { localDateTime?: string | undefined; utcOffset?: string | undefined }
-                      | undefined
-                    location?:
-                      | {
-                          latitude?: number | undefined
-                          longitude?: number | undefined
-                          altitudeMeters?: number | undefined
-                        }
-                      | undefined
-                    sourceExifOrientation?: number | undefined
-                    cameraMake?: string | undefined
-                    cameraModel?: string | undefined
-                    lensModel?: string | undefined
-                    fNumber?: number | undefined
-                    exposureTimeSeconds?: number | undefined
-                    iso?: number | undefined
-                    focalLengthMm?: number | undefined
-                  }
-                | undefined
-              video?: { durationSeconds?: number | undefined } | undefined
-            }
-          | undefined
-        memo?: string | undefined
-        size?: string | undefined
-        createTime?: string | undefined
-      }
-    | undefined
+  uploadId?: string
+  committedSize?: string
+  maxChunkSize?: number
+  attachment?: Attachment
 }
-type GetCurrentUserResponse = {
-  user?:
-    | {
-        name?: string | undefined
-        username: string
-        displayName?: string | undefined
-        email?: string | undefined
-        avatarUrl?: string | undefined
-        description?: string | undefined
-        password?: string | undefined
-        role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
-        state: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
-        createTime?: string | undefined
-        updateTime?: string | undefined
-      }
-    | undefined
+type User = {
+  name?: string
+  username: string
+  displayName?: string
+  email?: string
+  avatarUrl?: string
+  description?: string
+  password?: string
+  role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
+  state: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
+  createTime?: string
+  updateTime?: string
 }
-type RefreshTokenRequest = { [x: string]: unknown }
-type RefreshTokenResponse = {
-  accessToken?: string | undefined
-  accessTokenExpireTime?: string | undefined
+type GetCurrentUserResponse = { user?: User }
+type RefreshTokenRequest = { [key: string]: unknown }
+type RefreshTokenResponse = { accessToken?: string; accessTokenExpireTime?: string }
+type SignInRequestPasswordCredentials = { username: string; password: string }
+type SignInRequestSsoCredentials = {
+  identityProvider: string
+  code: string
+  redirectUri: string
+  codeVerifier?: string
 }
 type SignInRequest = {
-  passwordCredentials?: { username: string; password: string } | undefined
-  ssoCredentials?:
-    | {
-        identityProvider: string
-        code: string
-        redirectUri: string
-        codeVerifier?: string | undefined
-      }
-    | undefined
+  passwordCredentials?: SignInRequestPasswordCredentials
+  ssoCredentials?: SignInRequestSsoCredentials
 }
-type SignInResponse = {
-  user?:
-    | {
-        name?: string | undefined
-        username: string
-        displayName?: string | undefined
-        email?: string | undefined
-        avatarUrl?: string | undefined
-        description?: string | undefined
-        password?: string | undefined
-        role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
-        state: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
-        createTime?: string | undefined
-        updateTime?: string | undefined
-      }
-    | undefined
-  accessToken?: string | undefined
-  accessTokenExpireTime?: string | undefined
+type SignInResponse = { user?: User; accessToken?: string; accessTokenExpireTime?: string }
+type FieldMapping = {
+  identifier?: string
+  displayName?: string
+  email?: string
+  avatarUrl?: string
 }
+type OAuth2Config = {
+  clientId?: string
+  clientSecret?: string
+  authUrl?: string
+  tokenUrl?: string
+  userInfoUrl?: string
+  scopes?: string[]
+  fieldMapping?: FieldMapping
+}
+type IdentityProviderConfig = { oauth2Config?: OAuth2Config }
 type IdentityProvider = {
-  name?: string | undefined
+  name?: string
   type: 'TYPE_UNSPECIFIED' | 'OAUTH2'
   title: string
-  identifierFilter?: string | undefined
-  config: {
-    oauth2Config?:
-      | {
-          clientId?: string | undefined
-          clientSecret?: string | undefined
-          authUrl?: string | undefined
-          tokenUrl?: string | undefined
-          userInfoUrl?: string | undefined
-          scopes?: string[] | undefined
-          fieldMapping?:
-            | {
-                identifier?: string | undefined
-                displayName?: string | undefined
-                email?: string | undefined
-                avatarUrl?: string | undefined
-              }
-            | undefined
-        }
-      | undefined
-  }
+  identifierFilter?: string
+  config: IdentityProviderConfig
 }
-type ListIdentityProvidersResponse = { identityProviders?: IdentityProvider[] | undefined }
+type ListIdentityProvidersResponse = { identityProviders?: IdentityProvider[] }
 type ConfigurationStatusManagedResource = {
-  resource?: string | undefined
-  source?: string | undefined
-  managedFields?: string[] | undefined
-  ignoredFields?: string[] | undefined
+  resource?: string
+  source?: string
+  managedFields?: string[]
+  ignoredFields?: string[]
 }
 type ConfigurationStatus = {
-  serial?: string | undefined
-  configDigest?: string | undefined
-  appliedBy?: string | undefined
-  version?: string | undefined
-  managedResources?: ConfigurationStatusManagedResource[] | undefined
-  applyTime?: string | undefined
+  serial?: string
+  configDigest?: string
+  appliedBy?: string
+  version?: string
+  managedResources?: ConfigurationStatusManagedResource[]
+  applyTime?: string
+}
+type InstanceProfileChallenge = { provider?: string; siteKey?: string }
+type InstanceProfileAIFeatures = {
+  transcription?: boolean
+  tagSuggestions?: boolean
+  semanticSearch?: boolean
 }
 type InstanceProfile = {
-  version?: string | undefined
-  commit?: string | undefined
-  demo?: boolean | undefined
-  instanceUrl?: string | undefined
+  version?: string
+  commit?: string
+  demo?: boolean
+  instanceUrl?: string
   accessMode?:
     | 'INSTANCE_ACCESS_MODE_UNSPECIFIED'
     | 'INSTANCE_ACCESS_MODE_PRIVATE'
     | 'INSTANCE_ACCESS_MODE_PUBLIC'
-    | undefined
-  needsSetup?: boolean | undefined
-  admin?:
-    | {
-        name?: string | undefined
-        username: string
-        displayName?: string | undefined
-        email?: string | undefined
-        avatarUrl?: string | undefined
-        description?: string | undefined
-        password?: string | undefined
-        role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
-        state: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
-        createTime?: string | undefined
-        updateTime?: string | undefined
-      }
-    | undefined
-  challenge?: { provider?: string | undefined; siteKey?: string | undefined } | undefined
+  needsSetup?: boolean
+  admin?: User
+  challenge?: InstanceProfileChallenge
+  aiFeatures?: InstanceProfileAIFeatures
+}
+type NotificationSettingEmailSetting = {
+  enabled?: boolean
+  smtpHost?: string
+  smtpPort?: number
+  smtpUsername?: string
+  smtpPassword?: string
+  useTls?: boolean
+  useSsl?: boolean
+  fromEmail?: string
+  fromName?: string
+  replyTo?: string
 }
 type TestInstanceEmailSettingRequest = {
-  email?:
-    | {
-        enabled?: boolean | undefined
-        smtpHost?: string | undefined
-        smtpPort?: number | undefined
-        smtpUsername?: string | undefined
-        smtpPassword?: string | undefined
-        useTls?: boolean | undefined
-        useSsl?: boolean | undefined
-        fromEmail?: string | undefined
-        fromName?: string | undefined
-        replyTo?: string | undefined
-      }
-    | undefined
-  recipientEmail?: string | undefined
+  email?: NotificationSettingEmailSetting
+  recipientEmail?: string
 }
 type BatchGetInstanceSettingsRequest = { names: string[] }
+type GeneralSettingCustomProfile = { title?: string; description?: string; logoUrl?: string }
+type InstanceSettingGeneralSetting = {
+  customProfile?: GeneralSettingCustomProfile
+  disallowUserRegistration?: boolean
+  disallowPasswordAuth?: boolean
+  disallowChangeUsername?: boolean
+  disallowChangeNickname?: boolean
+  weekStartDayOffset?: number
+  additionalStyle?: string
+  additionalScript?: string
+}
+type StorageS3Config = {
+  endpoint?: string
+  region?: string
+  bucket?: string
+  accessKeyId?: string
+  accessKeySecret?: string
+  usePathStyle?: boolean
+  insecureSkipTlsVerify?: boolean
+}
 type InstanceSettingStorage = {
-  id?: string | undefined
-  name?: string | undefined
-  type?: 'STORAGE_TYPE_UNSPECIFIED' | 'DATABASE' | 'LOCAL' | 'S3' | undefined
-  s3Config?:
-    | {
-        endpoint?: string | undefined
-        region?: string | undefined
-        bucket?: string | undefined
-        accessKeyId?: string | undefined
-        accessKeySecret?: string | undefined
-        usePathStyle?: boolean | undefined
-        insecureSkipTlsVerify?: boolean | undefined
-      }
-    | undefined
+  id?: string
+  name?: string
+  type?: 'STORAGE_TYPE_UNSPECIFIED' | 'DATABASE' | 'LOCAL' | 'S3'
+  s3Config?: StorageS3Config
 }
-type InstanceSettingTagMetadata = {
-  backgroundColor?:
-    | {
-        red?: number | undefined
-        green?: number | undefined
-        blue?: number | undefined
-        alpha?: number | undefined
-      }
-    | undefined
-  blurContent?: boolean | undefined
+type StorageSettingS3Config = {
+  endpoint?: string
+  region?: string
+  bucket?: string
+  accessKeyId?: string
+  accessKeySecret?: string
+  usePathStyle?: boolean
+  insecureSkipTlsVerify?: boolean
 }
+type InstanceSettingStorageSetting = {
+  storages?: InstanceSettingStorage[]
+  defaultStorageId?: string
+  filepathTemplate?: string
+  storageType?: 'STORAGE_TYPE_UNSPECIFIED' | 'DATABASE' | 'LOCAL' | 'S3'
+  s3Config?: StorageSettingS3Config
+}
+type Color = { red?: number; green?: number; blue?: number; alpha?: number }
+type InstanceSettingTagMetadata = { backgroundColor?: Color; blurContent?: boolean }
+type InstanceSettingTagsSetting = { tags?: { [key: string]: InstanceSettingTagMetadata } }
+type InstanceSettingNotificationSetting = { email?: NotificationSettingEmailSetting }
 type InstanceSettingAIProviderConfig = {
-  id?: string | undefined
-  title?: string | undefined
-  type?: 'AI_PROVIDER_TYPE_UNSPECIFIED' | 'OPENAI' | 'GEMINI' | undefined
-  endpoint?: string | undefined
-  apiKey?: string | undefined
-  apiKeySet?: boolean | undefined
-  apiKeyHint?: string | undefined
+  id?: string
+  title: string
+  type:
+    | 'AI_PROVIDER_TYPE_UNSPECIFIED'
+    | 'OPENAI'
+    | 'GEMINI'
+    | 'ANTHROPIC'
+    | 'DEEPSEEK'
+    | 'OPENROUTER'
+    | 'OLLAMA'
+    | 'OPENAI_COMPATIBLE'
+    | 'ANTHROPIC_COMPATIBLE'
+  endpoint?: string
+  apiKey?: string
+  apiKeySet?: boolean
+  apiKeyHint?: string
+}
+type InstanceSettingTranscriptionConfig = {
+  providerId: string
+  model: string
+  language?: string
+  prompt?: string
+}
+type InstanceSettingTextGenerationConfig = { providerId: string; model: string }
+type InstanceSettingEmbeddingConfig = { providerId: string; model: string }
+type InstanceSettingAISetting = {
+  providers?: InstanceSettingAIProviderConfig[]
+  transcription?: InstanceSettingTranscriptionConfig
+  textGeneration?: InstanceSettingTextGenerationConfig
+  embedding?: InstanceSettingEmbeddingConfig
+}
+type InstanceSettingAccessSetting = {
+  accessMode?:
+    | 'INSTANCE_ACCESS_MODE_UNSPECIFIED'
+    | 'INSTANCE_ACCESS_MODE_PRIVATE'
+    | 'INSTANCE_ACCESS_MODE_PUBLIC'
 }
 type UsageLimitsSettingUsageLimit = {
-  users?: string[] | undefined
-  allUsers?: boolean | undefined
-  memoCount?: string | undefined
-  memoContentBytes?: string | undefined
-  storageBytes?: string | undefined
-  uploadBytes?: string | undefined
+  users?: string[]
+  allUsers?: boolean
+  memoCount?: string
+  memoContentBytes?: string
+  storageBytes?: string
+  uploadBytes?: string
 }
+type InstanceSettingUsageLimitsSetting = { limits?: UsageLimitsSettingUsageLimit[] }
 type InstanceSetting = {
-  name?: string | undefined
-  generalSetting?:
-    | {
-        customProfile?:
-          | {
-              title?: string | undefined
-              description?: string | undefined
-              logoUrl?: string | undefined
-            }
-          | undefined
-        disallowUserRegistration?: boolean | undefined
-        disallowPasswordAuth?: boolean | undefined
-        disallowChangeUsername?: boolean | undefined
-        disallowChangeNickname?: boolean | undefined
-        weekStartDayOffset?: number | undefined
-        additionalStyle?: string | undefined
-        additionalScript?: string | undefined
-      }
-    | undefined
-  storageSetting?:
-    | {
-        storages?: InstanceSettingStorage[] | undefined
-        defaultStorageId?: string | undefined
-        filepathTemplate?: string | undefined
-        storageType?: 'STORAGE_TYPE_UNSPECIFIED' | 'DATABASE' | 'LOCAL' | 'S3' | undefined
-        s3Config?:
-          | {
-              endpoint?: string | undefined
-              region?: string | undefined
-              bucket?: string | undefined
-              accessKeyId?: string | undefined
-              accessKeySecret?: string | undefined
-              usePathStyle?: boolean | undefined
-              insecureSkipTlsVerify?: boolean | undefined
-            }
-          | undefined
-      }
-    | undefined
-  tagsSetting?: { tags?: { [x: string]: InstanceSettingTagMetadata } | undefined } | undefined
-  notificationSetting?:
-    | {
-        email?:
-          | {
-              enabled?: boolean | undefined
-              smtpHost?: string | undefined
-              smtpPort?: number | undefined
-              smtpUsername?: string | undefined
-              smtpPassword?: string | undefined
-              useTls?: boolean | undefined
-              useSsl?: boolean | undefined
-              fromEmail?: string | undefined
-              fromName?: string | undefined
-              replyTo?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
-  aiSetting?:
-    | {
-        providers?: InstanceSettingAIProviderConfig[] | undefined
-        transcription?:
-          | {
-              providerId?: string | undefined
-              model?: string | undefined
-              language?: string | undefined
-              prompt?: string | undefined
-            }
-          | undefined
-      }
-    | undefined
-  accessSetting?:
-    | {
-        accessMode?:
-          | 'INSTANCE_ACCESS_MODE_UNSPECIFIED'
-          | 'INSTANCE_ACCESS_MODE_PRIVATE'
-          | 'INSTANCE_ACCESS_MODE_PUBLIC'
-          | undefined
-      }
-    | undefined
-  usageLimitsSetting?: { limits?: UsageLimitsSettingUsageLimit[] | undefined } | undefined
+  name?: string
+  generalSetting?: InstanceSettingGeneralSetting
+  storageSetting?: InstanceSettingStorageSetting
+  tagsSetting?: InstanceSettingTagsSetting
+  notificationSetting?: InstanceSettingNotificationSetting
+  aiSetting?: InstanceSettingAISetting
+  accessSetting?: InstanceSettingAccessSetting
+  usageLimitsSetting?: InstanceSettingUsageLimitsSetting
 }
-type BatchGetInstanceSettingsResponse = { instanceSettings?: InstanceSetting[] | undefined }
+type BatchGetInstanceSettingsResponse = { instanceSettings?: InstanceSetting[] }
+type InstanceStatsDatabaseStats = { driver?: string; sizeBytes?: string }
 type InstanceStats = {
-  database?: { driver?: string | undefined; sizeBytes?: string | undefined } | undefined
-  localStorageBytes?: string | undefined
-  generatedTime?: string | undefined
+  database?: InstanceStatsDatabaseStats
+  localStorageBytes?: string
+  generatedTime?: string
 }
+type Location = { placeholder?: string; latitude?: number; longitude?: number }
+type MemoRelationMemoRef = { name: string; snippet?: string }
 type MemoRelation = {
-  memo: { name: string; snippet?: string | undefined }
-  relatedMemo: { name: string; snippet?: string | undefined }
+  memo: MemoRelationMemoRef
+  relatedMemo: MemoRelationMemoRef
   type: 'TYPE_UNSPECIFIED' | 'REFERENCE'
 }
-type Reaction = {
-  name?: string | undefined
-  creator?: string | undefined
-  reactionType: string
-  createTime?: string | undefined
+type Reaction = { name?: string; creator?: string; reactionType: string; createTime?: string }
+type MemoProperty = {
+  title?: string
+  hasLink?: boolean
+  hasCode?: boolean
+  hasTaskList?: boolean
+  hasIncompleteTasks?: boolean
+  hasInlineImage?: boolean
 }
 type Memo = {
-  name?: string | undefined
-  creator?: string | undefined
-  space?: string | undefined
+  name?: string
+  creator?: string
+  space?: string
   content: string
-  location?:
-    | {
-        placeholder?: string | undefined
-        latitude?: number | undefined
-        longitude?: number | undefined
-      }
-    | undefined
+  location?: Location
   visibility: 'VISIBILITY_UNSPECIFIED' | 'PRIVATE' | 'PROTECTED' | 'PUBLIC' | 'SPACE'
   state: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
-  pinned?: boolean | undefined
-  attachments?: Attachment[] | undefined
-  relations?: MemoRelation[] | undefined
-  reactions?: Reaction[] | undefined
-  parent?: string | undefined
-  tags?: string[] | undefined
-  property?:
-    | {
-        title?: string | undefined
-        hasLink?: boolean | undefined
-        hasCode?: boolean | undefined
-        hasTaskList?: boolean | undefined
-        hasIncompleteTasks?: boolean | undefined
-        hasInlineImage?: boolean | undefined
-      }
-    | undefined
-  snippet?: string | undefined
-  createTime?: string | undefined
-  updateTime?: string | undefined
-  commentCount?: number | undefined
+  pinned?: boolean
+  attachments?: Attachment[]
+  relations?: MemoRelation[]
+  reactions?: Reaction[]
+  parent?: string
+  tags?: string[]
+  property?: MemoProperty
+  snippet?: string
+  createTime?: string
+  updateTime?: string
+  commentCount?: number
 }
-type ListMemosResponse = { memos?: Memo[] | undefined; nextPageToken?: string | undefined }
-type LinkMetadata = {
-  url?: string | undefined
-  title?: string | undefined
-  description?: string | undefined
-  image?: string | undefined
-}
+type ListMemosResponse = { memos?: Memo[]; nextPageToken?: string }
+type LinkMetadata = { url?: string; title?: string; description?: string; image?: string }
 type BatchGetLinkMetadataRequest = { urls: string[] }
-type BatchGetLinkMetadataResponse = { linkMetadata?: LinkMetadata[] | undefined }
-type ListMemoAttachmentsResponse = {
-  attachments?: Attachment[] | undefined
-  nextPageToken?: string | undefined
-}
+type BatchGetLinkMetadataResponse = { linkMetadata?: LinkMetadata[] }
+type ListMemoAttachmentsResponse = { attachments?: Attachment[]; nextPageToken?: string }
 type SetMemoAttachmentsRequest = { name: string; attachments: Attachment[] }
-type ListMemoReactionsResponse = {
-  reactions?: Reaction[] | undefined
-  nextPageToken?: string | undefined
-}
-type UpsertMemoReactionRequest = {
-  parent: string
-  reaction: {
-    name?: string | undefined
-    creator?: string | undefined
-    reactionType: string
-    createTime?: string | undefined
-  }
-}
-type ListMemoRelationsResponse = {
-  relations?: MemoRelation[] | undefined
-  nextPageToken?: string | undefined
-}
+type ListMemoReactionsResponse = { reactions?: Reaction[]; nextPageToken?: string }
+type UpsertMemoReactionRequest = { parent: string; reaction: Reaction }
+type ListMemoRelationsResponse = { relations?: MemoRelation[]; nextPageToken?: string }
 type SetMemoRelationsRequest = { name: string; relations: MemoRelation[] }
-type MemoShare = {
-  name?: string | undefined
-  createTime?: string | undefined
-  expireTime?: string | undefined
-}
-type ListMemoSharesResponse = { memoShares?: MemoShare[] | undefined }
+type MemoShare = { name?: string; createTime?: string; expireTime?: string }
+type ListMemoSharesResponse = { memoShares?: MemoShare[] }
+type SemanticSearchMemosResponse = { memos?: Memo[]; nextPageToken?: string }
+type SpaceIcon = { emoji?: string; lucide?: string }
 type Space = {
-  name?: string | undefined
+  name?: string
   title: string
-  description?: string | undefined
-  icon?: { emoji?: string | undefined; lucide?: string | undefined } | undefined
-  currentUserRole?: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER' | undefined
-  memberCount?: number | undefined
+  description?: string
+  icon?: SpaceIcon
+  currentUserRole?: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
+  memberCount?: number
 }
-type ListSpacesResponse = { spaces?: Space[] | undefined; nextPageToken?: string | undefined }
+type ListSpacesResponse = { spaces?: Space[]; nextPageToken?: string }
 type SpaceInvitation = {
-  name?: string | undefined
+  name?: string
   invitee: string
   role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
-  space?:
-    | {
-        name?: string | undefined
-        title: string
-        description?: string | undefined
-        icon?: { emoji?: string | undefined; lucide?: string | undefined } | undefined
-        currentUserRole?: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER' | undefined
-        memberCount?: number | undefined
-      }
-    | undefined
+  space?: Space
 }
-type ListSpaceInvitationsResponse = {
-  spaceInvitations?: SpaceInvitation[] | undefined
-  nextPageToken?: string | undefined
-}
+type ListSpaceInvitationsResponse = { spaceInvitations?: SpaceInvitation[]; nextPageToken?: string }
 type AcceptSpaceInvitationRequest = { name: string }
-type SpaceMember = {
-  name?: string | undefined
-  user: string
-  role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
-}
+type SpaceMember = { name?: string; user: string; role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER' }
 type DeclineSpaceInvitationRequest = { name: string }
-type ListSpaceMembersResponse = {
-  spaceMembers?: SpaceMember[] | undefined
-  nextPageToken?: string | undefined
-}
-type User = {
-  name?: string | undefined
-  username: string
-  displayName?: string | undefined
-  email?: string | undefined
-  avatarUrl?: string | undefined
-  description?: string | undefined
-  password?: string | undefined
-  role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
-  state: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
-  createTime?: string | undefined
-  updateTime?: string | undefined
-}
-type ListUsersResponse = { users?: User[] | undefined; nextPageToken?: string | undefined }
-type LinkedIdentity = {
-  name?: string | undefined
-  identityProvider?: string | undefined
-  externalUid?: string | undefined
-}
-type ListLinkedIdentitiesResponse = { linkedIdentities?: LinkedIdentity[] | undefined }
+type ListSpaceMembersResponse = { spaceMembers?: SpaceMember[]; nextPageToken?: string }
+type ListUsersResponse = { users?: User[]; nextPageToken?: string }
+type LinkedIdentity = { name?: string; identityProvider?: string; externalUid?: string }
+type ListLinkedIdentitiesResponse = { linkedIdentities?: LinkedIdentity[] }
 type CreateLinkedIdentityRequest = {
   parent: string
   identityProvider: string
   code: string
   redirectUri: string
-  codeVerifier?: string | undefined
+  codeVerifier?: string
+}
+type UserNotificationMemoCommentPayload = {
+  memo?: string
+  relatedMemo?: string
+  memoSnippet?: string
+  relatedMemoSnippet?: string
+}
+type UserNotificationMemoMentionPayload = {
+  memo?: string
+  relatedMemo?: string
+  memoSnippet?: string
+  relatedMemoSnippet?: string
+}
+type UserNotificationSpaceInvitationPayload = {
+  spaceInvitation?: string
+  space?: Space
+  role?: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
+  state?: 'STATE_UNSPECIFIED' | 'PENDING' | 'ACCEPTED'
 }
 type UserNotification = {
-  name?: string | undefined
-  sender?: string | undefined
-  senderUser?:
-    | {
-        name?: string | undefined
-        username: string
-        displayName?: string | undefined
-        email?: string | undefined
-        avatarUrl?: string | undefined
-        description?: string | undefined
-        password?: string | undefined
-        role: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER'
-        state: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
-        createTime?: string | undefined
-        updateTime?: string | undefined
-      }
-    | undefined
-  type?: 'TYPE_UNSPECIFIED' | 'MEMO_COMMENT' | 'MEMO_MENTION' | 'SPACE_INVITATION' | undefined
-  memoComment?:
-    | {
-        memo?: string | undefined
-        relatedMemo?: string | undefined
-        memoSnippet?: string | undefined
-        relatedMemoSnippet?: string | undefined
-      }
-    | undefined
-  memoMention?:
-    | {
-        memo?: string | undefined
-        relatedMemo?: string | undefined
-        memoSnippet?: string | undefined
-        relatedMemoSnippet?: string | undefined
-      }
-    | undefined
-  spaceInvitation?:
-    | {
-        spaceInvitation?: string | undefined
-        space?:
-          | {
-              name?: string | undefined
-              title: string
-              description?: string | undefined
-              icon?: { emoji?: string | undefined; lucide?: string | undefined } | undefined
-              currentUserRole?: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER' | undefined
-              memberCount?: number | undefined
-            }
-          | undefined
-        role?: 'ROLE_UNSPECIFIED' | 'ADMIN' | 'USER' | undefined
-        state?: 'STATE_UNSPECIFIED' | 'PENDING' | 'ACCEPTED' | undefined
-      }
-    | undefined
-  status?: 'STATUS_UNSPECIFIED' | 'UNREAD' | 'ARCHIVED' | undefined
-  createTime?: string | undefined
+  name?: string
+  sender?: string
+  senderUser?: User
+  type?: 'TYPE_UNSPECIFIED' | 'MEMO_COMMENT' | 'MEMO_MENTION' | 'SPACE_INVITATION'
+  memoComment?: UserNotificationMemoCommentPayload
+  memoMention?: UserNotificationMemoMentionPayload
+  spaceInvitation?: UserNotificationSpaceInvitationPayload
+  status?: 'STATUS_UNSPECIFIED' | 'UNREAD' | 'ARCHIVED'
+  createTime?: string
 }
-type ListUserNotificationsResponse = {
-  notifications?: UserNotification[] | undefined
-  nextPageToken?: string | undefined
-}
+type ListUserNotificationsResponse = { notifications?: UserNotification[]; nextPageToken?: string }
 type PersonalAccessToken = {
-  name?: string | undefined
-  description?: string | undefined
-  createTime?: string | undefined
-  expireTime?: string | undefined
-  lastUseTime?: string | undefined
+  name?: string
+  description?: string
+  createTime?: string
+  expireTime?: string
+  lastUseTime?: string
 }
 type ListPersonalAccessTokensResponse = {
-  personalAccessTokens?: PersonalAccessToken[] | undefined
-  nextPageToken?: string | undefined
+  personalAccessTokens?: PersonalAccessToken[]
+  nextPageToken?: string
 }
 type CreatePersonalAccessTokenRequest = {
   parent: string
-  description?: string | undefined
-  expiresInDays?: number | undefined
+  description?: string
+  expiresInDays?: number
 }
 type CreatePersonalAccessTokenResponse = {
-  personalAccessToken?:
-    | {
-        name?: string | undefined
-        description?: string | undefined
-        createTime?: string | undefined
-        expireTime?: string | undefined
-        lastUseTime?: string | undefined
-      }
-    | undefined
-  token?: string | undefined
+  personalAccessToken?: PersonalAccessToken
+  token?: string
+}
+type UserSettingGeneralSetting = {
+  locale?: string
+  memoVisibility?: string
+  theme?: string
+  saveMediaMetadata?: boolean
 }
 type UserWebhook = {
-  name?: string | undefined
-  displayName?: string | undefined
-  url?: string | undefined
-  signingSecret?: string | undefined
-  signingSecretSet?: boolean | undefined
-  createTime?: string | undefined
-  updateTime?: string | undefined
+  name?: string
+  displayName?: string
+  url?: string
+  signingSecret?: string
+  signingSecretSet?: boolean
+  createTime?: string
+  updateTime?: string
 }
-type UserSettingTagMetadata = {
-  backgroundColor?:
-    | {
-        red?: number | undefined
-        green?: number | undefined
-        blue?: number | undefined
-        alpha?: number | undefined
-      }
-    | undefined
-  blurContent?: boolean | undefined
-}
+type UserSettingWebhooksSetting = { webhooks?: UserWebhook[] }
+type UserSettingTagMetadata = { backgroundColor?: Color; blurContent?: boolean }
+type UserSettingTagsSetting = { tags?: { [key: string]: UserSettingTagMetadata } }
+type UserSettingEditorSetting = { sourceMode?: boolean }
 type UserSetting = {
-  name?: string | undefined
-  generalSetting?:
-    | {
-        locale?: string | undefined
-        memoVisibility?: string | undefined
-        theme?: string | undefined
-        saveMediaMetadata?: boolean | undefined
-      }
-    | undefined
-  webhooksSetting?: { webhooks?: UserWebhook[] | undefined } | undefined
-  tagsSetting?: { tags?: { [x: string]: UserSettingTagMetadata } | undefined } | undefined
-  editorSetting?: { sourceMode?: boolean | undefined } | undefined
+  name?: string
+  generalSetting?: UserSettingGeneralSetting
+  webhooksSetting?: UserSettingWebhooksSetting
+  tagsSetting?: UserSettingTagsSetting
+  editorSetting?: UserSettingEditorSetting
 }
-type ListUserSettingsResponse = {
-  userSettings?: UserSetting[] | undefined
-  nextPageToken?: string | undefined
-}
+type ListUserSettingsResponse = { userSettings?: UserSetting[]; nextPageToken?: string }
 type ListUserSpaceInvitationsResponse = {
-  spaceInvitations?: SpaceInvitation[] | undefined
-  nextPageToken?: string | undefined
+  spaceInvitations?: SpaceInvitation[]
+  nextPageToken?: string
+}
+type UserStatsMemoTypeStats = {
+  linkCount?: number
+  codeCount?: number
+  todoCount?: number
+  undoCount?: number
 }
 type UserStats = {
-  name?: string | undefined
-  totalMemoCount?: number | undefined
-  memoTypeStats?:
-    | {
-        linkCount?: number | undefined
-        codeCount?: number | undefined
-        todoCount?: number | undefined
-        undoCount?: number | undefined
-      }
-    | undefined
-  tagCounts?: { [x: string]: number } | undefined
-  pinnedMemos?: string[] | undefined
-  memoCreatedTimestamps?: string[] | undefined
-  memoUpdatedTimestamps?: string[] | undefined
-  attachmentStorageBytes?: string | undefined
+  name?: string
+  totalMemoCount?: number
+  memoTypeStats?: UserStatsMemoTypeStats
+  tagCounts?: { [key: string]: number }
+  pinnedMemos?: string[]
+  memoCreatedTimestamps?: string[]
+  memoUpdatedTimestamps?: string[]
+  attachmentStorageBytes?: string
 }
-type ListUserStatsResponse = { userStats?: UserStats[] | undefined }
+type ListUserStatsResponse = { userStats?: UserStats[] }
+type UserUsageLimits = {
+  memoCount?: string
+  memoContentBytes?: string
+  storageBytes?: string
+  uploadBytes?: string
+}
 type UserUsage = {
-  name?: string | undefined
-  memoCount?: string | undefined
-  storageBytes?: string | undefined
-  limits?:
-    | {
-        memoCount?: string | undefined
-        memoContentBytes?: string | undefined
-        storageBytes?: string | undefined
-        uploadBytes?: string | undefined
-      }
-    | undefined
-  limitIndex?: number | undefined
+  name?: string
+  memoCount?: string
+  storageBytes?: string
+  limits?: UserUsageLimits
+  limitIndex?: number
 }
-type MemoView = {
-  name?: string | undefined
-  title: string
-  filter: string
-  icon?: { emoji?: string | undefined; lucide?: string | undefined } | undefined
-}
-type ListMemoViewsResponse = { memoViews?: MemoView[] | undefined }
+type MemoViewIcon = { emoji?: string; lucide?: string }
+type MemoView = { name?: string; title: string; filter: string; icon?: MemoViewIcon }
+type ListMemoViewsResponse = { memoViews?: MemoView[] }
 type ReorderMemoViewsRequest = { parent: string; names: string[] }
-type ReorderMemoViewsResponse = { memoViews?: MemoView[] | undefined }
-type ListUserWebhooksResponse = { webhooks?: UserWebhook[] | undefined }
-type GetUserWebhookSigningSecretResponse = { signingSecret?: string | undefined }
+type ReorderMemoViewsResponse = { memoViews?: MemoView[] }
+type ListUserWebhooksResponse = { webhooks?: UserWebhook[] }
+type GetUserWebhookSigningSecretResponse = { signingSecret?: string }
+type ImportMemosSpec = { totalSize?: string }
 type ImportMemosRequest = {
   name: string
-  spec?: { totalSize?: string | undefined } | undefined
-  uploadId?: string | undefined
+  spec?: ImportMemosSpec
+  uploadId?: string
   writeOffset: string
-  data?: string | undefined
-  finishWrite?: boolean | undefined
-  conflictPolicy?: 'CONFLICT_POLICY_UNSPECIFIED' | 'SKIP' | 'REPLACE' | 'DUPLICATE' | undefined
-  validateOnly?: boolean | undefined
+  data?: string
+  finishWrite?: boolean
+  conflictPolicy?: 'CONFLICT_POLICY_UNSPECIFIED' | 'SKIP' | 'REPLACE' | 'DUPLICATE'
+  validateOnly?: boolean
 }
-type ImportMemosIssue = { memoUid?: string | undefined; message?: string | undefined }
+type ImportMemosIssue = { memoUid?: string; message?: string }
+type ImportMemosPlan = {
+  exportTime?: string
+  exporter?: string
+  generator?: string
+  memoCount?: number
+  attachmentCount?: number
+  new?: number
+  existing?: number
+  renamed?: number
+  warnings?: ImportMemosIssue[]
+}
+type ImportMemosReport = {
+  created?: number
+  updated?: number
+  skipped?: number
+  failed?: number
+  warnings?: ImportMemosIssue[]
+  failures?: ImportMemosIssue[]
+}
 type ImportMemosResponse = {
-  uploadId?: string | undefined
-  committedSize?: string | undefined
-  maxChunkSize?: number | undefined
-  plan?:
-    | {
-        exportTime?: string | undefined
-        exporter?: string | undefined
-        generator?: string | undefined
-        memoCount?: number | undefined
-        attachmentCount?: number | undefined
-        new?: number | undefined
-        existing?: number | undefined
-        renamed?: number | undefined
-        warnings?: ImportMemosIssue[] | undefined
-      }
-    | undefined
-  report?:
-    | {
-        created?: number | undefined
-        updated?: number | undefined
-        skipped?: number | undefined
-        failed?: number | undefined
-        warnings?: ImportMemosIssue[] | undefined
-        failures?: ImportMemosIssue[] | undefined
-      }
-    | undefined
+  uploadId?: string
+  committedSize?: string
+  maxChunkSize?: number
+  plan?: ImportMemosPlan
+  report?: ImportMemosReport
 }
 type BatchGetUsersRequest = { names: string[] }
-type BatchGetUsersResponse = { users?: User[] | undefined }
+type BatchGetUsersResponse = { users?: User[] }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
+    '/api/ai/embeddingIndexStatus': {
+      $get:
+        | { input: {}; output: EmbeddingIndexStatus; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: Status; outputFormat: 'json'; status: 200 }
+    }
+  } & {
+    '/api/ai/providerTypes': {
+      $get:
+        | { input: {}; output: ListAIProviderTypesResponse; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: Status; outputFormat: 'json'; status: 200 }
+    }
+  } & {
+    '/api/ai/providers/:providerId/models': {
+      $get:
+        | {
+            input: { param: { providerId: string } }
+            output: ListAIProviderModelsResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { providerId: string } }
+            output: Status
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
+    '/api/ai:suggestTags': {
+      $post:
+        | {
+            input: { json: SuggestTagsRequest }
+            output: SuggestTagsResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | { input: { json: SuggestTagsRequest }; output: Status; outputFormat: 'json'; status: 200 }
+    }
+  } & {
     '/api/ai:transcribe': {
       $post:
         | {
@@ -849,12 +609,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                filter?: string | undefined
-                orderBy?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; filter?: string; orderBy?: string }
             }
             output: ListAttachmentsResponse
             outputFormat: 'json'
@@ -862,12 +617,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                filter?: string | undefined
-                orderBy?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; filter?: string; orderBy?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -875,13 +625,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { query: { attachmentId?: string | undefined } } & { json: Attachment }
+            input: { query: { attachmentId?: string } } & { json: Attachment }
             output: Attachment
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { attachmentId?: string | undefined } } & { json: Attachment }
+            input: { query: { attachmentId?: string } } & { json: Attachment }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -917,17 +667,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $patch:
         | {
-            input: { param: { attachment: string } } & {
-              query: { updateMask?: string | undefined }
-            } & { json: Attachment }
+            input: { param: { attachment: string } } & { query: { updateMask?: string } } & {
+              json: Attachment
+            }
             output: Attachment
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { attachment: string } } & {
-              query: { updateMask?: string | undefined }
-            } & { json: Attachment }
+            input: { param: { attachment: string } } & { query: { updateMask?: string } } & {
+              json: Attachment
+            }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -1011,17 +761,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: Status; outputFormat: 'json'; status: 200 }
       $post:
         | {
-            input: { query: { identityProviderId?: string | undefined } } & {
-              json: IdentityProvider
-            }
+            input: { query: { identityProviderId?: string } } & { json: IdentityProvider }
             output: IdentityProvider
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { identityProviderId?: string | undefined } } & {
-              json: IdentityProvider
-            }
+            input: { query: { identityProviderId?: string } } & { json: IdentityProvider }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -1058,7 +804,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { 'identity-provider': string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: IdentityProvider }
             output: IdentityProvider
             outputFormat: 'json'
@@ -1066,7 +812,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { 'identity-provider': string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: IdentityProvider }
             output: Status
             outputFormat: 'json'
@@ -1140,17 +886,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $patch:
         | {
-            input: { param: { instance: string } } & {
-              query: { updateMask?: string | undefined }
-            } & { json: InstanceSetting }
+            input: { param: { instance: string } } & { query: { updateMask?: string } } & {
+              json: InstanceSetting
+            }
             output: InstanceSetting
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { instance: string } } & {
-              query: { updateMask?: string | undefined }
-            } & { json: InstanceSetting }
+            input: { param: { instance: string } } & { query: { updateMask?: string } } & {
+              json: InstanceSetting
+            }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -1162,12 +908,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                filter?: string | undefined
-                orderBy?: string | undefined
-                showDeleted?: boolean | undefined
-                state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED' | undefined
+                pageSize?: unknown
+                pageToken?: string
+                filter?: string
+                orderBy?: string
+                showDeleted?: string
+                state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
               }
             }
             output: ListMemosResponse
@@ -1177,12 +923,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                filter?: string | undefined
-                orderBy?: string | undefined
-                showDeleted?: boolean | undefined
-                state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED' | undefined
+                pageSize?: unknown
+                pageToken?: string
+                filter?: string
+                orderBy?: string
+                showDeleted?: string
+                state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
               }
             }
             output: Status
@@ -1191,13 +937,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: { query: { memoId?: string | undefined } } & { json: Memo }
+            input: { query: { memoId?: string } } & { json: Memo }
             output: Memo
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { memoId?: string | undefined } } & { json: Memo }
+            input: { query: { memoId?: string } } & { json: Memo }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -1207,17 +953,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/memos/-/linkMetadata': {
       $get:
         | {
-            input: { query: { url?: string | undefined } }
+            input: { query: { url?: string } }
             output: LinkMetadata
             outputFormat: 'json'
             status: 200
           }
-        | {
-            input: { query: { url?: string | undefined } }
-            output: Status
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { query: { url?: string } }; output: Status; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/api/memos/-/linkMetadata:batchGet': {
@@ -1242,30 +983,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { memo: string } }; output: Status; outputFormat: 'json'; status: 200 }
       $delete:
         | {
-            input: { param: { memo: string } } & { query: { force?: boolean | undefined } }
+            input: { param: { memo: string } } & { query: { force?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { memo: string } } & { query: { force?: boolean | undefined } }
+            input: { param: { memo: string } } & { query: { force?: string } }
             output: Status
             outputFormat: 'json'
             status: 200
           }
       $patch:
         | {
-            input: { param: { memo: string } } & { query: { updateMask?: string | undefined } } & {
-              json: Memo
-            }
+            input: { param: { memo: string } } & { query: { updateMask?: string } } & { json: Memo }
             output: Memo
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { memo: string } } & { query: { updateMask?: string | undefined } } & {
-              json: Memo
-            }
+            input: { param: { memo: string } } & { query: { updateMask?: string } } & { json: Memo }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -1276,7 +1013,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { memo: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: ListMemoAttachmentsResponse
             outputFormat: 'json'
@@ -1284,7 +1021,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { memo: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -1309,7 +1046,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { memo: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: ListMemoReactionsResponse
             outputFormat: 'json'
@@ -1317,7 +1054,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { memo: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -1358,7 +1095,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { memo: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: ListMemoRelationsResponse
             outputFormat: 'json'
@@ -1366,7 +1103,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { memo: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -1427,6 +1164,38 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
     }
   } & {
+    '/api/memos:semanticSearch': {
+      $get:
+        | {
+            input: {
+              query: {
+                query?: string
+                pageSize?: unknown
+                pageToken?: string
+                filter?: string
+                state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
+              }
+            }
+            output: SemanticSearchMemosResponse
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: {
+              query: {
+                query?: string
+                pageSize?: unknown
+                pageToken?: string
+                filter?: string
+                state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED'
+              }
+            }
+            output: Status
+            outputFormat: 'json'
+            status: 200
+          }
+    }
+  } & {
     '/api/shares/:shareToken/memo': {
       $get:
         | {
@@ -1446,26 +1215,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/spaces': {
       $get:
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: ListSpacesResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { pageSize?: number | undefined; pageToken?: string | undefined } }
+            input: { query: { pageSize?: unknown; pageToken?: string } }
             output: Status
             outputFormat: 'json'
             status: 200
           }
       $post:
         | {
-            input: { query: { spaceId?: string | undefined } } & { json: Space }
+            input: { query: { spaceId?: string } } & { json: Space }
             output: Space
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { spaceId?: string | undefined } } & { json: Space }
+            input: { query: { spaceId?: string } } & { json: Space }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -1481,7 +1250,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { space: string } }; output: Status; outputFormat: 'json'; status: 200 }
       $patch:
         | {
-            input: { param: { space: string } } & { query: { updateMask?: string | undefined } } & {
+            input: { param: { space: string } } & { query: { updateMask?: string } } & {
               json: Space
             }
             output: Space
@@ -1489,7 +1258,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 200
           }
         | {
-            input: { param: { space: string } } & { query: { updateMask?: string | undefined } } & {
+            input: { param: { space: string } } & { query: { updateMask?: string } } & {
               json: Space
             }
             output: Status
@@ -1502,7 +1271,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { space: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: ListSpaceInvitationsResponse
             outputFormat: 'json'
@@ -1510,7 +1279,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { space: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -1604,7 +1373,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { space: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: ListSpaceMembersResponse
             outputFormat: 'json'
@@ -1612,7 +1381,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { space: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -1650,7 +1419,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { space: string; member: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: SpaceMember }
             output: SpaceMember
             outputFormat: 'json'
@@ -1658,7 +1427,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { space: string; member: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: SpaceMember }
             output: Status
             outputFormat: 'json'
@@ -1671,10 +1440,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                filter?: string | undefined
-                showDeleted?: boolean | undefined
+                pageSize?: unknown
+                pageToken?: string
+                filter?: string
+                showDeleted?: string
               }
             }
             output: ListUsersResponse
@@ -1684,10 +1453,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                filter?: string | undefined
-                showDeleted?: boolean | undefined
+                pageSize?: unknown
+                pageToken?: string
+                filter?: string
+                showDeleted?: string
               }
             }
             output: Status
@@ -1696,25 +1465,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $post:
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                validateOnly?: boolean | undefined
-                requestId?: string | undefined
-              }
-            } & { json: User }
+            input: { query: { userId?: string; validateOnly?: string; requestId?: string } } & {
+              json: User
+            }
             output: User
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                userId?: string | undefined
-                validateOnly?: boolean | undefined
-                requestId?: string | undefined
-              }
-            } & { json: User }
+            input: { query: { userId?: string; validateOnly?: string; requestId?: string } } & {
+              json: User
+            }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -1724,26 +1485,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/users/:user': {
       $get:
         | {
-            input: { param: { user: string } } & { query: { readMask?: string | undefined } }
+            input: { param: { user: string } } & { query: { readMask?: string } }
             output: User
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user: string } } & { query: { readMask?: string | undefined } }
+            input: { param: { user: string } } & { query: { readMask?: string } }
             output: Status
             outputFormat: 'json'
             status: 200
           }
       $delete:
         | {
-            input: { param: { user: string } } & { query: { force?: boolean | undefined } }
+            input: { param: { user: string } } & { query: { force?: string } }
             output: {}
             outputFormat: string
             status: 200
           }
         | {
-            input: { param: { user: string } } & { query: { force?: boolean | undefined } }
+            input: { param: { user: string } } & { query: { force?: string } }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -1751,7 +1512,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { user: string } } & {
-              query: { updateMask?: string | undefined; allowMissing?: boolean | undefined }
+              query: { updateMask?: string; allowMissing?: string }
             } & { json: User }
             output: User
             outputFormat: 'json'
@@ -1759,7 +1520,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string } } & {
-              query: { updateMask?: string | undefined; allowMissing?: boolean | undefined }
+              query: { updateMask?: string; allowMissing?: string }
             } & { json: User }
             output: Status
             outputFormat: 'json'
@@ -1824,11 +1585,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { user: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                filter?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; filter?: string }
             }
             output: ListUserNotificationsResponse
             outputFormat: 'json'
@@ -1836,11 +1593,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string } } & {
-              query: {
-                pageSize?: number | undefined
-                pageToken?: string | undefined
-                filter?: string | undefined
-              }
+              query: { pageSize?: unknown; pageToken?: string; filter?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -1865,7 +1618,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { user: string; notification: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: UserNotification }
             output: UserNotification
             outputFormat: 'json'
@@ -1873,7 +1626,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string; notification: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: UserNotification }
             output: Status
             outputFormat: 'json'
@@ -1885,7 +1638,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { user: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: ListPersonalAccessTokensResponse
             outputFormat: 'json'
@@ -1893,7 +1646,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -1934,7 +1687,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { user: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: ListUserSettingsResponse
             outputFormat: 'json'
@@ -1942,7 +1695,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -1967,7 +1720,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { user: string; setting: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: UserSetting }
             output: UserSetting
             outputFormat: 'json'
@@ -1975,7 +1728,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string; setting: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: UserSetting }
             output: Status
             outputFormat: 'json'
@@ -1987,7 +1740,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { user: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: ListUserSpaceInvitationsResponse
             outputFormat: 'json'
@@ -1995,7 +1748,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string } } & {
-              query: { pageSize?: number | undefined; pageToken?: string | undefined }
+              query: { pageSize?: unknown; pageToken?: string }
             }
             output: Status
             outputFormat: 'json'
@@ -2007,10 +1760,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { user: string } } & {
-              query: {
-                filter?: string | undefined
-                state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED' | undefined
-              }
+              query: { filter?: string; state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED' }
             }
             output: ListUserStatsResponse
             outputFormat: 'json'
@@ -2018,10 +1768,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string } } & {
-              query: {
-                filter?: string | undefined
-                state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED' | undefined
-              }
+              query: { filter?: string; state?: 'STATE_UNSPECIFIED' | 'NORMAL' | 'ARCHIVED' }
             }
             output: Status
             outputFormat: 'json'
@@ -2051,17 +1798,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { user: string } }; output: Status; outputFormat: 'json'; status: 200 }
       $post:
         | {
-            input: { param: { user: string } } & {
-              query: { validateOnly?: boolean | undefined }
-            } & { json: MemoView }
+            input: { param: { user: string } } & { query: { validateOnly?: string } } & {
+              json: MemoView
+            }
             output: MemoView
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user: string } } & {
-              query: { validateOnly?: boolean | undefined }
-            } & { json: MemoView }
+            input: { param: { user: string } } & { query: { validateOnly?: string } } & {
+              json: MemoView
+            }
             output: Status
             outputFormat: 'json'
             status: 200
@@ -2098,7 +1845,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { user: string; view: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: MemoView }
             output: MemoView
             outputFormat: 'json'
@@ -2106,7 +1853,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string; view: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: MemoView }
             output: Status
             outputFormat: 'json'
@@ -2171,7 +1918,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { user: string; webhook: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: UserWebhook }
             output: UserWebhook
             outputFormat: 'json'
@@ -2179,7 +1926,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { user: string; webhook: string } } & {
-              query: { updateMask?: string | undefined }
+              query: { updateMask?: string }
             } & { json: UserWebhook }
             output: Status
             outputFormat: 'json'
@@ -2206,13 +1953,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/users/:user:getStats': {
       $get:
         | {
-            input: { param: { user: string } } & { query: { filter?: string | undefined } }
+            input: { param: { user: string } } & { query: { filter?: string } }
             output: UserStats
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { user: string } } & { query: { filter?: string | undefined } }
+            input: { param: { user: string } } & { query: { filter?: string } }
             output: Status
             outputFormat: 'json'
             status: 200

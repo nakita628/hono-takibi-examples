@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteDeviceInvitesDeviceInviteIdRoute,
   getDeviceInvitesDeviceInviteIdRoute,
-  postDeviceInvitesDashAcceptRoute,
+  deleteDeviceInvitesDeviceInviteIdRoute,
   postDeviceInvitesDeviceInviteIdResendRoute,
+  postDeviceInvitesDashAcceptRoute,
 } from '../routes'
 
 export const getDeviceInvitesDeviceInviteIdRouteHandler: RouteHandler<

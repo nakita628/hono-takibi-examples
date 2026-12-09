@@ -1,8 +1,8 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getServicesAddonNameManifestRoute,
-  getServicesAddonNameRoute,
   getServicesIndexRoute,
+  getServicesAddonNameRoute,
+  getServicesAddonNameManifestRoute,
 } from '../routes'
 
 export const getServicesIndexRouteHandler: RouteHandler<typeof getServicesIndexRoute> = async (

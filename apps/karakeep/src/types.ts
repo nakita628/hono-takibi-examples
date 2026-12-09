@@ -1,71 +1,55 @@
 type Cursor = string
 type Bookmark = {
   id: string
-  firstCreatedAt?: string | undefined
+  firstCreatedAt?: string
   createdAt: string
   modifiedAt: string | null
-  title?: (string | null) | undefined
+  title?: string | null
   archived: boolean
   favourited: boolean
   taggingStatus: 'success' | 'failure' | 'pending' | null
   summarizationStatus: 'success' | 'failure' | 'pending' | null
   embeddingStatus: 'success' | 'failure' | 'pending' | null
-  note?: (string | null) | undefined
-  summary?: (string | null) | undefined
-  source?:
-    | 'api'
-    | 'web'
-    | 'cli'
-    | 'mobile'
-    | 'extension'
-    | 'singlefile'
-    | 'rss'
-    | 'import'
-    | null
-    | undefined
+  note?: string | null
+  summary?: string | null
+  source?: 'api' | 'web' | 'cli' | 'mobile' | 'extension' | 'singlefile' | 'rss' | 'import' | null
   userId: string
   tags: { id: string; name: string; attachedBy: 'ai' | 'human' }[]
   content:
     | {
         type: 'link'
         url: string
-        title?: (string | null) | undefined
-        description?: (string | null) | undefined
-        imageUrl?: (string | null) | undefined
-        imageAssetId?: (string | null) | undefined
-        screenshotAssetId?: (string | null) | undefined
-        pdfAssetId?: (string | null) | undefined
-        fullPageArchiveAssetId?: (string | null) | undefined
-        precrawledArchiveAssetId?: (string | null) | undefined
-        videoAssetId?: (string | null) | undefined
-        favicon?: (string | null) | undefined
-        htmlContent?: (string | null) | undefined
-        contentAssetId?: (string | null) | undefined
-        readerViewStatus?:
-          | 'readable'
-          | 'not_readable'
-          | 'uncertain'
-          | 'unavailable'
-          | null
-          | undefined
-        readerViewScore?: (number | null) | undefined
-        preferredPreview?: 'reader_view' | 'screenshot' | 'overview' | null | undefined
-        crawledAt?: (string | null) | undefined
-        crawlStatus?: 'success' | 'failure' | 'pending' | null | undefined
-        author?: (string | null) | undefined
-        publisher?: (string | null) | undefined
-        datePublished?: (string | null) | undefined
-        dateModified?: (string | null) | undefined
+        title?: string | null
+        description?: string | null
+        imageUrl?: string | null
+        imageAssetId?: string | null
+        screenshotAssetId?: string | null
+        pdfAssetId?: string | null
+        fullPageArchiveAssetId?: string | null
+        precrawledArchiveAssetId?: string | null
+        videoAssetId?: string | null
+        favicon?: string | null
+        htmlContent?: string | null
+        contentAssetId?: string | null
+        readerViewStatus?: 'readable' | 'not_readable' | 'uncertain' | 'unavailable' | null
+        readerViewScore?: number | null
+        preferredPreview?: 'reader_view' | 'screenshot' | 'overview' | null
+        crawledAt?: string | null
+        crawlStatus?: 'success' | 'failure' | 'pending' | null
+        author?: string | null
+        publisher?: string | null
+        datePublished?: string | null
+        dateModified?: string | null
       }
-    | { type: 'text'; text: string; sourceUrl?: (string | null) | undefined }
+    | { type: 'text'; text: string; sourceUrl?: string | null }
     | {
         type: 'asset'
         assetType: 'image' | 'pdf'
         assetId: string
-        fileName?: (string | null) | undefined
-        sourceUrl?: (string | null) | undefined
-        size?: (number | null) | undefined
-        content?: (string | null) | undefined
+        fileName?: string | null
+        sourceUrl?: string | null
+        size?: number | null
+        content?: string | null
       }
     | { type: 'unknown' }
   assets: {
@@ -83,8 +67,8 @@ type Bookmark = {
       | 'userUploaded'
       | 'avatar'
       | 'unknown'
-    fileName?: (string | null) | undefined
-    size?: (number | null) | undefined
+    fileName?: string | null
+    size?: number | null
   }[]
 }
 type PaginatedBookmarks = { bookmarks: Bookmark[]; nextCursor: string | null }
@@ -104,11 +88,11 @@ type TagId = string
 type List = {
   id: string
   name: string
-  description?: (string | null) | undefined
+  description?: string | null
   icon: string
   parentId: string | null
-  type?: 'manual' | 'smart' | undefined
-  query?: (string | null) | undefined
+  type?: 'manual' | 'smart'
+  query?: string | null
   public: boolean
   hasCollaborators: boolean
   userRole: 'owner' | 'editor' | 'viewer' | 'public'
@@ -117,7 +101,7 @@ type Highlight = {
   bookmarkId: string
   startOffset: number
   endOffset: number
-  color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
+  color?: 'yellow' | 'red' | 'green' | 'blue'
   text: string | null
   prefix: string | null
   suffix: string | null
@@ -132,13 +116,13 @@ type Tag = {
   id: string
   name: string
   numBookmarks: number
-  numBookmarksByAttachedType: { ai?: number | undefined; human?: number | undefined }
+  numBookmarksByAttachedType: { ai?: number; human?: number }
 }
 type HighlightWithBookmark = {
   bookmarkId: string
   startOffset: number
   endOffset: number
-  color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
+  color?: 'yellow' | 'red' | 'green' | 'blue'
   text: string | null
   prefix: string | null
   suffix: string | null
@@ -172,12 +156,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                archived?: string
+                favourited?: string
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: PaginatedBookmarks
@@ -187,12 +171,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                archived?: string
+                favourited?: string
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: string
@@ -203,14 +187,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                title?: (string | null) | undefined
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                note?: string | undefined
-                summary?: string | undefined
-                createdAt?: string | undefined
-                crawlPriority?: 'low' | 'normal' | undefined
-                importSessionId?: string | undefined
+                title?: string | null
+                archived?: boolean
+                favourited?: boolean
+                note?: string
+                summary?: string
+                createdAt?: string
+                crawlPriority?: 'low' | 'normal'
+                importSessionId?: string
                 source?:
                   | 'api'
                   | 'web'
@@ -220,8 +204,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'singlefile'
                   | 'rss'
                   | 'import'
-                  | undefined
-              }
+              } & (
+                | { type: 'link'; url: string; precrawledArchiveId?: string }
+                | { type: 'text'; text: string; sourceUrl?: string }
+                | {
+                    type: 'asset'
+                    assetType: 'image' | 'pdf'
+                    assetId: string
+                    fileName?: string
+                    sourceUrl?: string
+                  }
+              )
             }
             output: Bookmark
             outputFormat: 'json'
@@ -230,14 +223,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                title?: (string | null) | undefined
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                note?: string | undefined
-                summary?: string | undefined
-                createdAt?: string | undefined
-                crawlPriority?: 'low' | 'normal' | undefined
-                importSessionId?: string | undefined
+                title?: string | null
+                archived?: boolean
+                favourited?: boolean
+                note?: string
+                summary?: string
+                createdAt?: string
+                crawlPriority?: 'low' | 'normal'
+                importSessionId?: string
                 source?:
                   | 'api'
                   | 'web'
@@ -247,8 +240,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'singlefile'
                   | 'rss'
                   | 'import'
-                  | undefined
-              }
+              } & (
+                | { type: 'link'; url: string; precrawledArchiveId?: string }
+                | { type: 'text'; text: string; sourceUrl?: string }
+                | {
+                    type: 'asset'
+                    assetType: 'image' | 'pdf'
+                    assetId: string
+                    fileName?: string
+                    sourceUrl?: string
+                  }
+              )
             }
             output: Bookmark
             outputFormat: 'json'
@@ -257,14 +259,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                title?: (string | null) | undefined
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                note?: string | undefined
-                summary?: string | undefined
-                createdAt?: string | undefined
-                crawlPriority?: 'low' | 'normal' | undefined
-                importSessionId?: string | undefined
+                title?: string | null
+                archived?: boolean
+                favourited?: boolean
+                note?: string
+                summary?: string
+                createdAt?: string
+                crawlPriority?: 'low' | 'normal'
+                importSessionId?: string
                 source?:
                   | 'api'
                   | 'web'
@@ -274,8 +276,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'singlefile'
                   | 'rss'
                   | 'import'
-                  | undefined
-              }
+              } & (
+                | { type: 'link'; url: string; precrawledArchiveId?: string }
+                | { type: 'text'; text: string; sourceUrl?: string }
+                | {
+                    type: 'asset'
+                    assetType: 'image' | 'pdf'
+                    assetId: string
+                    fileName?: string
+                    sourceUrl?: string
+                  }
+              )
             }
             output: Error
             outputFormat: 'json'
@@ -284,14 +295,14 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                title?: (string | null) | undefined
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                note?: string | undefined
-                summary?: string | undefined
-                createdAt?: string | undefined
-                crawlPriority?: 'low' | 'normal' | undefined
-                importSessionId?: string | undefined
+                title?: string | null
+                archived?: boolean
+                favourited?: boolean
+                note?: string
+                summary?: string
+                createdAt?: string
+                crawlPriority?: 'low' | 'normal'
+                importSessionId?: string
                 source?:
                   | 'api'
                   | 'web'
@@ -301,8 +312,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                   | 'singlefile'
                   | 'rss'
                   | 'import'
-                  | undefined
-              }
+              } & (
+                | { type: 'link'; url: string; precrawledArchiveId?: string }
+                | { type: 'text'; text: string; sourceUrl?: string }
+                | {
+                    type: 'asset'
+                    assetType: 'image' | 'pdf'
+                    assetId: string
+                    fileName?: string
+                    sourceUrl?: string
+                  }
+              )
             }
             output: string
             outputFormat: 'text'
@@ -316,11 +336,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 q: string
-                searchMode?: 'fts' | 'semantic' | 'hybrid' | undefined
-                sortOrder?: 'asc' | 'desc' | 'relevance' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                searchMode?: 'fts' | 'semantic' | 'hybrid'
+                sortOrder?: 'asc' | 'desc' | 'relevance'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: PaginatedBookmarks
@@ -331,11 +351,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               query: {
                 q: string
-                searchMode?: 'fts' | 'semantic' | 'hybrid' | undefined
-                sortOrder?: 'asc' | 'desc' | 'relevance' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                searchMode?: 'fts' | 'semantic' | 'hybrid'
+                sortOrder?: 'asc' | 'desc' | 'relevance'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: string
@@ -358,25 +378,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/bookmarks/:bookmarkId': {
       $get:
         | {
-            input: { param: { bookmarkId: BookmarkId } } & {
-              query: { includeContent?: boolean | undefined }
-            }
+            input: { param: { bookmarkId: BookmarkId } } & { query: { includeContent?: string } }
             output: Bookmark
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { bookmarkId: BookmarkId } } & {
-              query: { includeContent?: boolean | undefined }
-            }
+            input: { param: { bookmarkId: BookmarkId } } & { query: { includeContent?: string } }
             output: string
             outputFormat: 'text'
             status: 401
           }
         | {
-            input: { param: { bookmarkId: BookmarkId } } & {
-              query: { includeContent?: boolean | undefined }
-            }
+            input: { param: { bookmarkId: BookmarkId } } & { query: { includeContent?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -404,35 +418,35 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
               json: {
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                summary?: (string | null) | undefined
-                note?: string | undefined
-                title?: (string | null) | undefined
-                createdAt?: string | undefined
-                url?: string | undefined
-                description?: (string | null) | undefined
-                author?: (string | null) | undefined
-                publisher?: (string | null) | undefined
-                datePublished?: (string | null) | undefined
-                dateModified?: (string | null) | undefined
-                text?: (string | null) | undefined
-                assetContent?: (string | null) | undefined
+                archived?: boolean
+                favourited?: boolean
+                summary?: string | null
+                note?: string
+                title?: string | null
+                createdAt?: string
+                url?: string
+                description?: string | null
+                author?: string | null
+                publisher?: string | null
+                datePublished?: string | null
+                dateModified?: string | null
+                text?: string | null
+                assetContent?: string | null
               }
             }
             output: {
               id: string
-              firstCreatedAt?: string | undefined
+              firstCreatedAt?: string
               createdAt: string
               modifiedAt: string | null
-              title?: (string | null) | undefined
+              title?: string | null
               archived: boolean
               favourited: boolean
               taggingStatus: 'success' | 'failure' | 'pending' | null
               summarizationStatus: 'success' | 'failure' | 'pending' | null
               embeddingStatus: 'success' | 'failure' | 'pending' | null
-              note?: (string | null) | undefined
-              summary?: (string | null) | undefined
+              note?: string | null
+              summary?: string | null
               source?:
                 | 'api'
                 | 'web'
@@ -443,7 +457,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 | 'rss'
                 | 'import'
                 | null
-                | undefined
               userId: string
             }
             outputFormat: 'json'
@@ -452,20 +465,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
               json: {
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                summary?: (string | null) | undefined
-                note?: string | undefined
-                title?: (string | null) | undefined
-                createdAt?: string | undefined
-                url?: string | undefined
-                description?: (string | null) | undefined
-                author?: (string | null) | undefined
-                publisher?: (string | null) | undefined
-                datePublished?: (string | null) | undefined
-                dateModified?: (string | null) | undefined
-                text?: (string | null) | undefined
-                assetContent?: (string | null) | undefined
+                archived?: boolean
+                favourited?: boolean
+                summary?: string | null
+                note?: string
+                title?: string | null
+                createdAt?: string
+                url?: string
+                description?: string | null
+                author?: string | null
+                publisher?: string | null
+                datePublished?: string | null
+                dateModified?: string | null
+                text?: string | null
+                assetContent?: string | null
               }
             }
             output: string
@@ -475,20 +488,20 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
               json: {
-                archived?: boolean | undefined
-                favourited?: boolean | undefined
-                summary?: (string | null) | undefined
-                note?: string | undefined
-                title?: (string | null) | undefined
-                createdAt?: string | undefined
-                url?: string | undefined
-                description?: (string | null) | undefined
-                author?: (string | null) | undefined
-                publisher?: (string | null) | undefined
-                datePublished?: (string | null) | undefined
-                dateModified?: (string | null) | undefined
-                text?: (string | null) | undefined
-                assetContent?: (string | null) | undefined
+                archived?: boolean
+                favourited?: boolean
+                summary?: string | null
+                note?: string
+                title?: string | null
+                createdAt?: string
+                url?: string
+                description?: string | null
+                author?: string | null
+                publisher?: string | null
+                datePublished?: string | null
+                dateModified?: string | null
+                text?: string | null
+                assetContent?: string | null
               }
             }
             output: Error
@@ -501,11 +514,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              query: {
-                format?: 'markdown' | 'text' | undefined
-                maxChars?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { format?: 'markdown' | 'text'; maxChars?: unknown; cursor?: string }
             }
             output: BookmarkReadableContent
             outputFormat: 'json'
@@ -513,11 +522,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              query: {
-                format?: 'markdown' | 'text' | undefined
-                maxChars?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { format?: 'markdown' | 'text'; maxChars?: unknown; cursor?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -525,11 +530,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              query: {
-                format?: 'markdown' | 'text' | undefined
-                maxChars?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { format?: 'markdown' | 'text'; maxChars?: unknown; cursor?: string }
             }
             output: string
             outputFormat: 'text'
@@ -537,11 +538,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              query: {
-                format?: 'markdown' | 'text' | undefined
-                maxChars?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { format?: 'markdown' | 'text'; maxChars?: unknown; cursor?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -549,11 +546,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              query: {
-                format?: 'markdown' | 'text' | undefined
-                maxChars?: number | undefined
-                cursor?: string | undefined
-              }
+              query: { format?: 'markdown' | 'text'; maxChars?: unknown; cursor?: string }
             }
             output: Error
             outputFormat: 'json'
@@ -567,17 +560,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: { param: { bookmarkId: BookmarkId } }
             output: {
               id: string
-              firstCreatedAt?: string | undefined
+              firstCreatedAt?: string
               createdAt: string
               modifiedAt: string | null
-              title?: (string | null) | undefined
+              title?: string | null
               archived: boolean
               favourited: boolean
               taggingStatus: 'success' | 'failure' | 'pending' | null
               summarizationStatus: 'success' | 'failure' | 'pending' | null
               embeddingStatus: 'success' | 'failure' | 'pending' | null
-              note?: (string | null) | undefined
-              summary?: (string | null) | undefined
+              note?: string | null
+              summary?: string | null
               source?:
                 | 'api'
                 | 'web'
@@ -588,7 +581,6 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 | 'rss'
                 | 'import'
                 | null
-                | undefined
               userId: string
             }
             outputFormat: 'json'
@@ -612,13 +604,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              json: {
-                tags: {
-                  tagId?: string | undefined
-                  tagName?: string | undefined
-                  attachedBy?: 'ai' | 'human' | undefined
-                }[]
-              }
+              json: { tags: { tagId?: string; tagName?: string; attachedBy?: 'ai' | 'human' }[] }
             }
             output: { attached: TagId[] }
             outputFormat: 'json'
@@ -626,13 +612,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              json: {
-                tags: {
-                  tagId?: string | undefined
-                  tagName?: string | undefined
-                  attachedBy?: 'ai' | 'human' | undefined
-                }[]
-              }
+              json: { tags: { tagId?: string; tagName?: string; attachedBy?: 'ai' | 'human' }[] }
             }
             output: string
             outputFormat: 'text'
@@ -640,13 +620,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              json: {
-                tags: {
-                  tagId?: string | undefined
-                  tagName?: string | undefined
-                  attachedBy?: 'ai' | 'human' | undefined
-                }[]
-              }
+              json: { tags: { tagId?: string; tagName?: string; attachedBy?: 'ai' | 'human' }[] }
             }
             output: Error
             outputFormat: 'json'
@@ -655,13 +629,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $delete:
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              json: {
-                tags: {
-                  tagId?: string | undefined
-                  tagName?: string | undefined
-                  attachedBy?: 'ai' | 'human' | undefined
-                }[]
-              }
+              json: { tags: { tagId?: string; tagName?: string; attachedBy?: 'ai' | 'human' }[] }
             }
             output: { detached: TagId[] }
             outputFormat: 'json'
@@ -669,13 +637,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              json: {
-                tags: {
-                  tagId?: string | undefined
-                  tagName?: string | undefined
-                  attachedBy?: 'ai' | 'human' | undefined
-                }[]
-              }
+              json: { tags: { tagId?: string; tagName?: string; attachedBy?: 'ai' | 'human' }[] }
             }
             output: string
             outputFormat: 'text'
@@ -683,13 +645,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { bookmarkId: BookmarkId } } & {
-              json: {
-                tags: {
-                  tagId?: string | undefined
-                  tagName?: string | undefined
-                  attachedBy?: 'ai' | 'human' | undefined
-                }[]
-              }
+              json: { tags: { tagId?: string; tagName?: string; attachedBy?: 'ai' | 'human' }[] }
             }
             output: Error
             outputFormat: 'json'
@@ -777,8 +733,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 | 'userUploaded'
                 | 'avatar'
                 | 'unknown'
-              fileName?: (string | null) | undefined
-              size?: (number | null) | undefined
+              fileName?: string | null
+              size?: number | null
             }
             outputFormat: 'json'
             status: 201
@@ -887,11 +843,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                description?: string | undefined
+                description?: string
                 icon: string
-                type?: 'manual' | 'smart' | undefined
-                query?: string | undefined
-                parentId?: (string | null) | undefined
+                type?: 'manual' | 'smart'
+                query?: string
+                parentId?: string | null
               }
             }
             output: List
@@ -902,11 +858,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                description?: string | undefined
+                description?: string
                 icon: string
-                type?: 'manual' | 'smart' | undefined
-                query?: string | undefined
-                parentId?: (string | null) | undefined
+                type?: 'manual' | 'smart'
+                query?: string
+                parentId?: string | null
               }
             }
             output: Error
@@ -917,11 +873,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 name: string
-                description?: string | undefined
+                description?: string
                 icon: string
-                type?: 'manual' | 'smart' | undefined
-                query?: string | undefined
-                parentId?: (string | null) | undefined
+                type?: 'manual' | 'smart'
+                query?: string
+                parentId?: string | null
               }
             }
             output: string
@@ -953,12 +909,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { listId: ListId } } & {
               json: {
-                name?: string | undefined
-                description?: (string | null) | undefined
-                icon?: string | undefined
-                parentId?: (string | null) | undefined
-                query?: string | undefined
-                public?: boolean | undefined
+                name?: string
+                description?: string | null
+                icon?: string
+                parentId?: string | null
+                query?: string
+                public?: boolean
               }
             }
             output: List
@@ -968,12 +924,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { listId: ListId } } & {
               json: {
-                name?: string | undefined
-                description?: (string | null) | undefined
-                icon?: string | undefined
-                parentId?: (string | null) | undefined
-                query?: string | undefined
-                public?: boolean | undefined
+                name?: string
+                description?: string | null
+                icon?: string
+                parentId?: string | null
+                query?: string
+                public?: boolean
               }
             }
             output: string
@@ -983,12 +939,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { listId: ListId } } & {
               json: {
-                name?: string | undefined
-                description?: (string | null) | undefined
-                icon?: string | undefined
-                parentId?: (string | null) | undefined
-                query?: string | undefined
-                public?: boolean | undefined
+                name?: string
+                description?: string | null
+                icon?: string
+                parentId?: string | null
+                query?: string
+                public?: boolean
               }
             }
             output: Error
@@ -1002,10 +958,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { listId: ListId } } & {
               query: {
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: PaginatedBookmarks
@@ -1015,10 +971,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { listId: ListId } } & {
               query: {
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: string
@@ -1028,10 +984,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { listId: ListId } } & {
               query: {
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: Error
@@ -1092,11 +1048,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                nameContains?: string | undefined
-                sort?: 'name' | 'usage' | 'relevance' | undefined
-                attachedBy?: 'ai' | 'human' | 'none' | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                nameContains?: string
+                sort?: 'name' | 'usage' | 'relevance'
+                attachedBy?: 'ai' | 'human' | 'none'
+                cursor?: string
+                limit?: unknown
               }
             }
             output: { tags: Tag[]; nextCursor: string | null }
@@ -1106,11 +1062,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               query: {
-                nameContains?: string | undefined
-                sort?: 'name' | 'usage' | 'relevance' | undefined
-                attachedBy?: 'ai' | 'human' | 'none' | undefined
-                cursor?: string | undefined
-                limit?: number | undefined
+                nameContains?: string
+                sort?: 'name' | 'usage' | 'relevance'
+                attachedBy?: 'ai' | 'human' | 'none'
+                cursor?: string
+                limit?: unknown
               }
             }
             output: string
@@ -1138,19 +1094,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: { param: { tagId: TagId } }; output: Error; outputFormat: 'json'; status: 404 }
       $patch:
         | {
-            input: { param: { tagId: TagId } } & { json: { name?: string | undefined } }
+            input: { param: { tagId: TagId } } & { json: { name?: string } }
             output: { id: string; name: string }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { tagId: TagId } } & { json: { name?: string | undefined } }
+            input: { param: { tagId: TagId } } & { json: { name?: string } }
             output: string
             outputFormat: 'text'
             status: 401
           }
         | {
-            input: { param: { tagId: TagId } } & { json: { name?: string | undefined } }
+            input: { param: { tagId: TagId } } & { json: { name?: string } }
             output: Error
             outputFormat: 'json'
             status: 404
@@ -1162,10 +1118,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tagId: TagId } } & {
               query: {
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: PaginatedBookmarks
@@ -1175,10 +1131,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tagId: TagId } } & {
               query: {
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: string
@@ -1188,10 +1144,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { tagId: TagId } } & {
               query: {
-                sortOrder?: 'asc' | 'desc' | undefined
-                limit?: number | undefined
-                cursor?: Cursor | undefined
-                includeContent?: boolean | undefined
+                sortOrder?: 'asc' | 'desc'
+                limit?: unknown
+                cursor?: Cursor
+                includeContent?: string
               }
             }
             output: Error
@@ -1203,13 +1159,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/highlights': {
       $get:
         | {
-            input: { query: { limit?: number | undefined; cursor?: Cursor | undefined } }
+            input: { query: { limit?: unknown; cursor?: Cursor } }
             output: PaginatedHighlights
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { limit?: number | undefined; cursor?: Cursor | undefined } }
+            input: { query: { limit?: unknown; cursor?: Cursor } }
             output: string
             outputFormat: 'text'
             status: 401
@@ -1221,10 +1177,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 bookmarkId: string
                 startOffset: number
                 endOffset: number
-                color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
+                color?: 'yellow' | 'red' | 'green' | 'blue'
                 text: string | null
-                prefix?: (string | null) | undefined
-                suffix?: (string | null) | undefined
+                prefix?: string | null
+                suffix?: string | null
                 note: string | null
               }
             }
@@ -1238,10 +1194,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 bookmarkId: string
                 startOffset: number
                 endOffset: number
-                color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
+                color?: 'yellow' | 'red' | 'green' | 'blue'
                 text: string | null
-                prefix?: (string | null) | undefined
-                suffix?: (string | null) | undefined
+                prefix?: string | null
+                suffix?: string | null
                 note: string | null
               }
             }
@@ -1255,10 +1211,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 bookmarkId: string
                 startOffset: number
                 endOffset: number
-                color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
+                color?: 'yellow' | 'red' | 'green' | 'blue'
                 text: string | null
-                prefix?: (string | null) | undefined
-                suffix?: (string | null) | undefined
+                prefix?: string | null
+                suffix?: string | null
                 note: string | null
               }
             }
@@ -1272,10 +1228,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 bookmarkId: string
                 startOffset: number
                 endOffset: number
-                color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
+                color?: 'yellow' | 'red' | 'green' | 'blue'
                 text: string | null
-                prefix?: (string | null) | undefined
-                suffix?: (string | null) | undefined
+                prefix?: string | null
+                suffix?: string | null
                 note: string | null
               }
             }
@@ -1327,10 +1283,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { highlightId: HighlightId } } & {
-              json: {
-                color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
-                note?: (string | null) | undefined
-              }
+              json: { color?: 'yellow' | 'red' | 'green' | 'blue'; note?: string | null }
             }
             output: Highlight
             outputFormat: 'json'
@@ -1338,10 +1291,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { highlightId: HighlightId } } & {
-              json: {
-                color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
-                note?: (string | null) | undefined
-              }
+              json: { color?: 'yellow' | 'red' | 'green' | 'blue'; note?: string | null }
             }
             output: string
             outputFormat: 'text'
@@ -1349,10 +1299,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { highlightId: HighlightId } } & {
-              json: {
-                color?: 'yellow' | 'red' | 'green' | 'blue' | undefined
-                note?: (string | null) | undefined
-              }
+              json: { color?: 'yellow' | 'red' | 'green' | 'blue'; note?: string | null }
             }
             output: Error
             outputFormat: 'json'
@@ -1366,9 +1313,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {}
             output: {
               id: string
-              name?: (string | null) | undefined
-              email?: (string | null) | undefined
-              image?: (string | null) | undefined
+              name?: string | null
+              email?: string | null
+              image?: string | null
               localUser: boolean
             }
             outputFormat: 'json'
@@ -1463,10 +1410,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { userId: string } } & {
               json: {
-                role?: 'user' | 'admin' | undefined
-                bookmarkQuota?: (number | null) | undefined
-                storageQuota?: (number | null) | undefined
-                browserCrawlingEnabled?: (boolean | null) | undefined
+                role?: 'user' | 'admin'
+                bookmarkQuota?: number | null
+                storageQuota?: number | null
+                browserCrawlingEnabled?: boolean | null
               }
             }
             output: { success: boolean }
@@ -1476,10 +1423,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { userId: string } } & {
               json: {
-                role?: 'user' | 'admin' | undefined
-                bookmarkQuota?: (number | null) | undefined
-                storageQuota?: (number | null) | undefined
-                browserCrawlingEnabled?: (boolean | null) | undefined
+                role?: 'user' | 'admin'
+                bookmarkQuota?: number | null
+                storageQuota?: number | null
+                browserCrawlingEnabled?: boolean | null
               }
             }
             output: Error
@@ -1489,10 +1436,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { userId: string } } & {
               json: {
-                role?: 'user' | 'admin' | undefined
-                bookmarkQuota?: (number | null) | undefined
-                storageQuota?: (number | null) | undefined
-                browserCrawlingEnabled?: (boolean | null) | undefined
+                role?: 'user' | 'admin'
+                bookmarkQuota?: number | null
+                storageQuota?: number | null
+                browserCrawlingEnabled?: boolean | null
               }
             }
             output: string
@@ -1502,10 +1449,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { userId: string } } & {
               json: {
-                role?: 'user' | 'admin' | undefined
-                bookmarkQuota?: (number | null) | undefined
-                storageQuota?: (number | null) | undefined
-                browserCrawlingEnabled?: (boolean | null) | undefined
+                role?: 'user' | 'admin'
+                bookmarkQuota?: number | null
+                storageQuota?: number | null
+                browserCrawlingEnabled?: boolean | null
               }
             }
             output: Error
@@ -1515,10 +1462,10 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { userId: string } } & {
               json: {
-                role?: 'user' | 'admin' | undefined
-                bookmarkQuota?: (number | null) | undefined
-                storageQuota?: (number | null) | undefined
-                browserCrawlingEnabled?: (boolean | null) | undefined
+                role?: 'user' | 'admin'
+                bookmarkQuota?: number | null
+                storageQuota?: number | null
+                browserCrawlingEnabled?: boolean | null
               }
             }
             output: Error
@@ -1532,9 +1479,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                crawlStatus?: 'success' | 'failure' | 'pending' | 'all' | undefined
-                runInference?: boolean | undefined
-                modifiedWithinSeconds?: number | undefined
+                crawlStatus?: 'success' | 'failure' | 'pending' | 'all'
+                runInference?: boolean
+                modifiedWithinSeconds?: number
               }
             }
             output: { success: boolean }
@@ -1544,9 +1491,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                crawlStatus?: 'success' | 'failure' | 'pending' | 'all' | undefined
-                runInference?: boolean | undefined
-                modifiedWithinSeconds?: number | undefined
+                crawlStatus?: 'success' | 'failure' | 'pending' | 'all'
+                runInference?: boolean
+                modifiedWithinSeconds?: number
               }
             }
             output: Error
@@ -1556,9 +1503,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                crawlStatus?: 'success' | 'failure' | 'pending' | 'all' | undefined
-                runInference?: boolean | undefined
-                modifiedWithinSeconds?: number | undefined
+                crawlStatus?: 'success' | 'failure' | 'pending' | 'all'
+                runInference?: boolean
+                modifiedWithinSeconds?: number
               }
             }
             output: string
@@ -1568,9 +1515,9 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: {
               json: {
-                crawlStatus?: 'success' | 'failure' | 'pending' | 'all' | undefined
-                runInference?: boolean | undefined
-                modifiedWithinSeconds?: number | undefined
+                crawlStatus?: 'success' | 'failure' | 'pending' | 'all'
+                runInference?: boolean
+                modifiedWithinSeconds?: number
               }
             }
             output: Error
@@ -1582,19 +1529,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/admin/jobs/trigger/reindex': {
       $post:
         | {
-            input: { json: { modifiedWithinSeconds?: number | undefined } }
+            input: { json: { modifiedWithinSeconds?: number } }
             output: { success: boolean }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { json: { modifiedWithinSeconds?: number | undefined } }
+            input: { json: { modifiedWithinSeconds?: number } }
             output: string
             outputFormat: 'text'
             status: 401
           }
         | {
-            input: { json: { modifiedWithinSeconds?: number | undefined } }
+            input: { json: { modifiedWithinSeconds?: number } }
             output: Error
             outputFormat: 'json'
             status: 403
@@ -1607,8 +1554,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'tag' | 'summarize'
-                status?: 'success' | 'failure' | 'pending' | 'all' | undefined
-                modifiedWithinSeconds?: number | undefined
+                status?: 'success' | 'failure' | 'pending' | 'all'
+                modifiedWithinSeconds?: number
               }
             }
             output: { success: boolean }
@@ -1619,8 +1566,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'tag' | 'summarize'
-                status?: 'success' | 'failure' | 'pending' | 'all' | undefined
-                modifiedWithinSeconds?: number | undefined
+                status?: 'success' | 'failure' | 'pending' | 'all'
+                modifiedWithinSeconds?: number
               }
             }
             output: Error
@@ -1631,8 +1578,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'tag' | 'summarize'
-                status?: 'success' | 'failure' | 'pending' | 'all' | undefined
-                modifiedWithinSeconds?: number | undefined
+                status?: 'success' | 'failure' | 'pending' | 'all'
+                modifiedWithinSeconds?: number
               }
             }
             output: string
@@ -1643,8 +1590,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             input: {
               json: {
                 type: 'tag' | 'summarize'
-                status?: 'success' | 'failure' | 'pending' | 'all' | undefined
-                modifiedWithinSeconds?: number | undefined
+                status?: 'success' | 'failure' | 'pending' | 'all'
+                modifiedWithinSeconds?: number
               }
             }
             output: Error
@@ -1666,7 +1613,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
                 size: number
                 bookmarkCount: number
                 status: 'pending' | 'success' | 'failure'
-                errorMessage?: (string | null) | undefined
+                errorMessage?: string | null
               }[]
             }
             outputFormat: 'json'
@@ -1684,7 +1631,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               size: number
               bookmarkCount: number
               status: 'pending' | 'success' | 'failure'
-              errorMessage?: (string | null) | undefined
+              errorMessage?: string | null
             }
             outputFormat: 'json'
             status: 201
@@ -1704,7 +1651,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
               size: number
               bookmarkCount: number
               status: 'pending' | 'success' | 'failure'
-              errorMessage?: (string | null) | undefined
+              errorMessage?: string | null
             }
             outputFormat: 'json'
             status: 200
@@ -1746,8 +1693,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { backupId: BackupId } }
-            output: File
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
@@ -1770,40 +1717,19 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | { input: {}; output: string; outputFormat: 'text'; status: 401 }
       $post:
         | {
-            input: {
-              json: {
-                name: string
-                url: string
-                enabled: boolean
-                importTags?: boolean | undefined
-              }
-            }
+            input: { json: { name: string; url: string; enabled: boolean; importTags?: boolean } }
             output: Feed
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: {
-              json: {
-                name: string
-                url: string
-                enabled: boolean
-                importTags?: boolean | undefined
-              }
-            }
+            input: { json: { name: string; url: string; enabled: boolean; importTags?: boolean } }
             output: Error
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: {
-              json: {
-                name: string
-                url: string
-                enabled: boolean
-                importTags?: boolean | undefined
-              }
-            }
+            input: { json: { name: string; url: string; enabled: boolean; importTags?: boolean } }
             output: string
             outputFormat: 'text'
             status: 401
@@ -1823,12 +1749,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { feedId: FeedId } } & {
-              json: {
-                name?: string | undefined
-                url?: string | undefined
-                enabled?: boolean | undefined
-                importTags?: boolean | undefined
-              }
+              json: { name?: string; url?: string; enabled?: boolean; importTags?: boolean }
             }
             output: Feed
             outputFormat: 'json'
@@ -1836,12 +1757,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { feedId: FeedId } } & {
-              json: {
-                name?: string | undefined
-                url?: string | undefined
-                enabled?: boolean | undefined
-                importTags?: boolean | undefined
-              }
+              json: { name?: string; url?: string; enabled?: boolean; importTags?: boolean }
             }
             output: string
             outputFormat: 'text'
@@ -1849,12 +1765,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { feedId: FeedId } } & {
-              json: {
-                name?: string | undefined
-                url?: string | undefined
-                enabled?: boolean | undefined
-                importTags?: boolean | undefined
-              }
+              json: { name?: string; url?: string; enabled?: boolean; importTags?: boolean }
             }
             output: Error
             outputFormat: 'json'
@@ -1881,6 +1792,82 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 401
           }
         | { input: { param: { feedId: FeedId } }; output: Error; outputFormat: 'json'; status: 404 }
+    }
+  } & {
+    '/problem-reports': {
+      $post:
+        | {
+            input: {
+              json: {
+                category: 'bug' | 'content' | 'performance' | 'account' | 'other'
+                description: string
+                diagnostics?: {
+                  pageUrl?: string
+                  userAgent?: string
+                  language?: string
+                  timezone?: string
+                  viewport?: string
+                  screen?: string
+                  devicePixelRatio?: number
+                  theme?: string
+                  online?: boolean
+                  clientTimestamp?: string
+                  recentErrors?: { message: string; source?: string; timestamp: string }[]
+                }
+              }
+            }
+            output: { reportId: string }
+            outputFormat: 'json'
+            status: 201
+          }
+        | {
+            input: {
+              json: {
+                category: 'bug' | 'content' | 'performance' | 'account' | 'other'
+                description: string
+                diagnostics?: {
+                  pageUrl?: string
+                  userAgent?: string
+                  language?: string
+                  timezone?: string
+                  viewport?: string
+                  screen?: string
+                  devicePixelRatio?: number
+                  theme?: string
+                  online?: boolean
+                  clientTimestamp?: string
+                  recentErrors?: { message: string; source?: string; timestamp: string }[]
+                }
+              }
+            }
+            output: string
+            outputFormat: 'text'
+            status: 401
+          }
+        | {
+            input: {
+              json: {
+                category: 'bug' | 'content' | 'performance' | 'account' | 'other'
+                description: string
+                diagnostics?: {
+                  pageUrl?: string
+                  userAgent?: string
+                  language?: string
+                  timezone?: string
+                  viewport?: string
+                  screen?: string
+                  devicePixelRatio?: number
+                  theme?: string
+                  online?: boolean
+                  clientTimestamp?: string
+                  recentErrors?: { message: string; source?: string; timestamp: string }[]
+                }
+              }
+            }
+            output: Error
+            outputFormat: 'json'
+            status: 412
+          }
     }
   },
   '/'

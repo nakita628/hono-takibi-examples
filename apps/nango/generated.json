@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-09",
     "generated": true,
-    "config": "470f5cf2394f5cccd48582dee21990cc4b54a00c073cc8eb8efff033252b9322",
+    "config": "d607065be24e2194c80702c1eb86a19e617171f94508e06f2e2992ab18edce92",
     "sources": {
       "https://raw.githubusercontent.com/NangoHQ/nango/master/docs/spec.yaml": {
-        "etag": "W/\"a8cc09251451f3ad4ed0402d9fdf3e4fe11908a99c67bf631b400fafa6d2cd72\"",
-        "sha256": "54d786f4ec95c0fb3df71f1224f3f733bc14de59b42e4e2a4796ebbbca4048b2"
+        "etag": "W/\"e8ca67fbc2c6dd531f906caac8842ef763a9ca59c5e4004942f1235a5cfab995\"",
+        "sha256": "aa74cb88a84fa638b5c3351c36bc09e6ae1abf467e518cb00e61cce874dd6bab"
       }
     },
     "typecheck": {

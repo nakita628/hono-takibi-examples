@@ -6,6 +6,27 @@ export async function getArr(options?: ClientRequestOptions) {
   return await parseResponse(client.arr.$get(undefined, options))
 }
 
+export async function postArr(
+  args: InferRequestType<typeof client.arr.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.arr.$post(args, options))
+}
+
+export async function deleteArrId(
+  args: InferRequestType<(typeof client.arr)[':id']['$delete']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.arr[':id'].$delete(args, options))
+}
+
+export async function patchArrId(
+  args: InferRequestType<(typeof client.arr)[':id']['$patch']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.arr[':id'].$patch(args, options))
+}
+
 export async function getDatabases(options?: ClientRequestOptions) {
   return await parseResponse(client.databases.$get(undefined, options))
 }

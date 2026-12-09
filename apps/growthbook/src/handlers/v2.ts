@@ -1,48 +1,54 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteV2FeaturesIdRevisionsVersionLogLogIdRoute,
-  deleteV2FeaturesIdRevisionsVersionRulesRuleIdRampScheduleRoute,
-  deleteV2FeaturesIdRevisionsVersionRulesRuleIdRoute,
-  deleteV2FeaturesIdRoute,
-  getV2FeatureKeysRoute,
-  getV2FeatureRevisionsRoute,
-  getV2FeaturesIdRevisionsLatestRoute,
-  getV2FeaturesIdRevisionsRoute,
-  getV2FeaturesIdRevisionsVersionDiffRoute,
-  getV2FeaturesIdRevisionsVersionLogRoute,
-  getV2FeaturesIdRevisionsVersionMergeStatusRoute,
-  getV2FeaturesIdRevisionsVersionRoute,
-  getV2FeaturesIdRoute,
   getV2FeaturesRoute,
-  getV2StaleFeaturesRoute,
-  postV2DashboardsRoute,
+  postV2FeaturesRoute,
+  getV2FeaturesIdRoute,
+  postV2FeaturesIdRoute,
+  deleteV2FeaturesIdRoute,
+  postV2FeaturesIdToggleRoute,
   postV2FeaturesIdRevertRoute,
+  getV2FeatureKeysRoute,
+  getV2StaleFeaturesRoute,
+  getV2FeatureRevisionsRoute,
+  getV2FeaturesIdRevisionsRoute,
   postV2FeaturesIdRevisionsRoute,
-  postV2FeaturesIdRevisionsVersionDiscardRoute,
-  postV2FeaturesIdRevisionsVersionPublishRoute,
-  postV2FeaturesIdRevisionsVersionRebasePreviewRoute,
-  postV2FeaturesIdRevisionsVersionRebaseRoute,
-  postV2FeaturesIdRevisionsVersionRecallReviewRoute,
-  postV2FeaturesIdRevisionsVersionReopenRoute,
-  postV2FeaturesIdRevisionsVersionRequestReviewRoute,
-  postV2FeaturesIdRevisionsVersionRevertRoute,
-  postV2FeaturesIdRevisionsVersionRulesReorderRoute,
+  getV2FeaturesIdRevisionsLatestRoute,
+  getV2FeaturesIdRevisionsVersionRoute,
+  getV2FeaturesIdRevisionsVersionDiffRoute,
+  putV2FeaturesIdRevisionsVersionMetadataRoute,
+  putV2FeaturesIdRevisionsVersionDefaultValueRoute,
+  putV2FeaturesIdRevisionsVersionPrerequisitesRoute,
+  putV2FeaturesIdRevisionsVersionHoldoutRoute,
+  putV2FeaturesIdRevisionsVersionArchiveRoute,
+  postV2FeaturesIdRevisionsVersionToggleRoute,
   postV2FeaturesIdRevisionsVersionRulesRoute,
+  putV2FeaturesIdRevisionsVersionRulesRuleIdRoute,
+  deleteV2FeaturesIdRevisionsVersionRulesRuleIdRoute,
+  postV2FeaturesIdRevisionsVersionRulesReorderRoute,
+  putV2FeaturesIdRevisionsVersionRulesRuleIdRampScheduleRoute,
+  deleteV2FeaturesIdRevisionsVersionRulesRuleIdRampScheduleRoute,
+  postV2FeaturesIdRevisionsVersionRequestReviewRoute,
   postV2FeaturesIdRevisionsVersionSchedulePublishRoute,
   postV2FeaturesIdRevisionsVersionSubmitReviewRoute,
-  postV2FeaturesIdRevisionsVersionToggleRoute,
+  postV2FeaturesIdRevisionsVersionRecallReviewRoute,
   postV2FeaturesIdRevisionsVersionUndoReviewRoute,
-  postV2FeaturesIdRoute,
-  postV2FeaturesIdToggleRoute,
-  postV2FeaturesRoute,
-  putV2FeaturesIdRevisionsVersionArchiveRoute,
-  putV2FeaturesIdRevisionsVersionDefaultValueRoute,
-  putV2FeaturesIdRevisionsVersionHoldoutRoute,
+  getV2FeaturesIdRevisionsVersionLogRoute,
   putV2FeaturesIdRevisionsVersionLogLogIdRoute,
-  putV2FeaturesIdRevisionsVersionMetadataRoute,
-  putV2FeaturesIdRevisionsVersionPrerequisitesRoute,
-  putV2FeaturesIdRevisionsVersionRulesRuleIdRampScheduleRoute,
-  putV2FeaturesIdRevisionsVersionRulesRuleIdRoute,
+  deleteV2FeaturesIdRevisionsVersionLogLogIdRoute,
+  getV2FeaturesIdRevisionsVersionMergeStatusRoute,
+  postV2FeaturesIdRevisionsVersionRebasePreviewRoute,
+  postV2FeaturesIdRevisionsVersionRebaseRoute,
+  postV2FeaturesIdRevisionsVersionPublishRoute,
+  postV2FeaturesIdRevisionsVersionDiscardRoute,
+  postV2FeaturesIdRevisionsVersionReopenRoute,
+  postV2FeaturesIdRevisionsVersionRevertRoute,
+  postV2DashboardsRoute,
+  getV2DashboardsIdDraftRoute,
+  putV2DashboardsIdDraftRoute,
+  postV2DashboardsIdDraftBlocksRoute,
+  putV2DashboardsIdDraftBlocksBlockIdRoute,
+  deleteV2DashboardsIdDraftBlocksBlockIdRoute,
+  postV2DashboardsIdDraftPublishRoute,
 } from '../routes'
 
 export const getV2FeaturesRouteHandler: RouteHandler<typeof getV2FeaturesRoute> = async (c) => {
@@ -294,5 +300,41 @@ export const postV2FeaturesIdRevisionsVersionRevertRouteHandler: RouteHandler<
 export const postV2DashboardsRouteHandler: RouteHandler<typeof postV2DashboardsRoute> = async (
   c,
 ) => {
+  throw new Error('Not implemented')
+}
+
+export const getV2DashboardsIdDraftRouteHandler: RouteHandler<
+  typeof getV2DashboardsIdDraftRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putV2DashboardsIdDraftRouteHandler: RouteHandler<
+  typeof putV2DashboardsIdDraftRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2DashboardsIdDraftBlocksRouteHandler: RouteHandler<
+  typeof postV2DashboardsIdDraftBlocksRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const putV2DashboardsIdDraftBlocksBlockIdRouteHandler: RouteHandler<
+  typeof putV2DashboardsIdDraftBlocksBlockIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2DashboardsIdDraftBlocksBlockIdRouteHandler: RouteHandler<
+  typeof deleteV2DashboardsIdDraftBlocksBlockIdRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2DashboardsIdDraftPublishRouteHandler: RouteHandler<
+  typeof postV2DashboardsIdDraftPublishRoute
+> = async (c) => {
   throw new Error('Not implemented')
 }

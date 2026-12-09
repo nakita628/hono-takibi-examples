@@ -1,17 +1,9 @@
-import {
-  injectQuery,
-  injectMutation,
-  queryOptions,
-  mutationOptions,
-} from '@tanstack/angular-query-experimental'
+import { injectQuery, injectMutation, queryOptions, mutationOptions } from '@tanstack/angular-query'
 import type {
   CreateQueryOptions,
   CreateMutationOptions,
   DefaultError,
-  InjectQueryOptions,
-  InjectInfiniteQueryOptions,
-  InjectMutationOptions,
-} from '@tanstack/angular-query-experimental'
+} from '@tanstack/angular-query'
 import type { ClientRequestOptions, InferRequestType } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from '../client'
@@ -66,7 +58,6 @@ export function injectPostV2PublishDestination<TError = DefaultError, TOnMutateR
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -78,7 +69,7 @@ export function injectPostV2PublishDestination<TError = DefaultError, TOnMutateR
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2EnqueueQueueNameDestinationMutationKey() {
@@ -132,7 +123,6 @@ export function injectPostV2EnqueueQueueNameDestination<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -145,7 +135,7 @@ export function injectPostV2EnqueueQueueNameDestination<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2BatchMutationKey() {
@@ -183,7 +173,6 @@ export function injectPostV2Batch<TError = DefaultError, TOnMutateResult = unkno
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -193,7 +182,7 @@ export function injectPostV2Batch<TError = DefaultError, TOnMutateResult = unkno
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2MessagesMessageIdQueryKey(
@@ -262,12 +251,11 @@ export function injectV2MessagesMessageId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2MessagesMessageIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2MessagesMessageIdMutationKey() {
@@ -316,7 +304,6 @@ export function injectDeleteV2MessagesMessageId<TError = DefaultError, TOnMutate
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -328,7 +315,7 @@ export function injectDeleteV2MessagesMessageId<TError = DefaultError, TOnMutate
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2MessagesMessageIdRetryMutationKey() {
@@ -382,7 +369,6 @@ export function injectPostV2MessagesMessageIdRetry<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -395,7 +381,7 @@ export function injectPostV2MessagesMessageIdRetry<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2MessagesMutationKey() {
@@ -436,7 +422,6 @@ export function injectDeleteV2Messages<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -448,7 +433,7 @@ export function injectDeleteV2Messages<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2BulkActionsQueryKey(
@@ -501,12 +486,11 @@ export function injectV2BulkActions<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2BulkActionsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2BulkActionsActionIdQueryKey(
@@ -577,7 +561,6 @@ export function injectV2BulkActionsActionId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -585,7 +568,7 @@ export function injectV2BulkActionsActionId<
       ...getV2BulkActionsActionIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2QueuesQueryKey() {
@@ -633,12 +616,11 @@ export function injectV2Queues<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2QueuesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2QueuesMutationKey() {
@@ -676,7 +658,6 @@ export function injectPostV2Queues<TError = DefaultError, TOnMutateResult = unkn
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -686,7 +667,7 @@ export function injectPostV2Queues<TError = DefaultError, TOnMutateResult = unkn
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2QueuesQueueNameQueryKey(
@@ -755,12 +736,11 @@ export function injectV2QueuesQueueName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2QueuesQueueNameQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2QueuesQueueNameMutationKey() {
@@ -809,7 +789,6 @@ export function injectDeleteV2QueuesQueueName<TError = DefaultError, TOnMutateRe
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -821,7 +800,7 @@ export function injectDeleteV2QueuesQueueName<TError = DefaultError, TOnMutateRe
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2QueuesQueueNamePauseMutationKey() {
@@ -872,7 +851,6 @@ export function injectPostV2QueuesQueueNamePause<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -884,7 +862,7 @@ export function injectPostV2QueuesQueueNamePause<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2QueuesQueueNameResumeMutationKey() {
@@ -935,7 +913,6 @@ export function injectPostV2QueuesQueueNameResume<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -947,7 +924,7 @@ export function injectPostV2QueuesQueueNameResume<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2SchedulesDestinationMutationKey() {
@@ -998,7 +975,6 @@ export function injectPostV2SchedulesDestination<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1010,7 +986,7 @@ export function injectPostV2SchedulesDestination<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2SchedulesQueryKey() {
@@ -1058,12 +1034,11 @@ export function injectV2Schedules<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2SchedulesQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2SchedulesScheduleIdQueryKey(
@@ -1134,7 +1109,6 @@ export function injectV2SchedulesScheduleId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1142,7 +1116,7 @@ export function injectV2SchedulesScheduleId<
       ...getV2SchedulesScheduleIdQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2SchedulesScheduleIdMutationKey() {
@@ -1193,7 +1167,6 @@ export function injectDeleteV2SchedulesScheduleId<TError = DefaultError, TOnMuta
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1205,7 +1178,7 @@ export function injectDeleteV2SchedulesScheduleId<TError = DefaultError, TOnMuta
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2SchedulesScheduleIdPauseMutationKey() {
@@ -1259,7 +1232,6 @@ export function injectPostV2SchedulesScheduleIdPause<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1272,7 +1244,7 @@ export function injectPostV2SchedulesScheduleIdPause<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2SchedulesScheduleIdResumeMutationKey() {
@@ -1326,7 +1298,6 @@ export function injectPostV2SchedulesScheduleIdResume<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1339,7 +1310,7 @@ export function injectPostV2SchedulesScheduleIdResume<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2TopicsQueryKey() {
@@ -1387,12 +1358,11 @@ export function injectV2Topics<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2TopicsQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2TopicsUrlGroupNameQueryKey(
@@ -1463,7 +1433,6 @@ export function injectV2TopicsUrlGroupName<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -1471,7 +1440,7 @@ export function injectV2TopicsUrlGroupName<
       ...getV2TopicsUrlGroupNameQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2TopicsUrlGroupNameMutationKey() {
@@ -1522,7 +1491,6 @@ export function injectDeleteV2TopicsUrlGroupName<TError = DefaultError, TOnMutat
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1534,7 +1502,7 @@ export function injectDeleteV2TopicsUrlGroupName<TError = DefaultError, TOnMutat
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2TopicsUrlGroupNameEndpointsMutationKey() {
@@ -1588,7 +1556,6 @@ export function injectPostV2TopicsUrlGroupNameEndpoints<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1601,7 +1568,7 @@ export function injectPostV2TopicsUrlGroupNameEndpoints<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2TopicsUrlGroupNameEndpointsMutationKey() {
@@ -1657,7 +1624,6 @@ export function injectDeleteV2TopicsUrlGroupNameEndpoints<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1670,7 +1636,7 @@ export function injectDeleteV2TopicsUrlGroupNameEndpoints<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2DlqQueryKey(args: InferRequestType<typeof client.v2.dlq.$get>) {
@@ -1713,12 +1679,11 @@ export function injectV2Dlq<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2DlqQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2DlqMutationKey() {
@@ -1756,7 +1721,6 @@ export function injectDeleteV2Dlq<TError = DefaultError, TOnMutateResult = unkno
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1766,7 +1730,164 @@ export function injectDeleteV2Dlq<TError = DefaultError, TOnMutateResult = unkno
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getDeleteV2DlqBulkMutationKey() {
+  return ['v2', '/v2/dlq/bulk', 'DELETE'] as const
+}
+
+export function getDeleteV2DlqBulkMutationOptions<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: ClientRequestOptions,
+) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.bulk.$delete>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v2.dlq.bulk.$delete>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2DlqBulkMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.dlq.bulk.$delete>) {
+      return parseResponse(client.v2.dlq.bulk.$delete(args, options))
+    },
+  })
+}
+
+export function injectDeleteV2DlqBulk<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.bulk.$delete>>>>
+        >,
+        TError,
+        InferRequestType<typeof client.v2.dlq.bulk.$delete>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getDeleteV2DlqBulkMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getPostV2DlqRetryBulkMutationKey() {
+  return ['v2', '/v2/dlq/retry/bulk', 'POST'] as const
+}
+
+export function getPostV2DlqRetryBulkMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.bulk.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v2.dlq.retry.bulk.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2DlqRetryBulkMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.dlq.retry.bulk.$post>) {
+      return parseResponse(client.v2.dlq.retry.bulk.$post(args, options))
+    },
+  })
+}
+
+export function injectPostV2DlqRetryBulk<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.bulk.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.v2.dlq.retry.bulk.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostV2DlqRetryBulkMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}
+
+export function getDeleteV2DlqMultiMutationKey() {
+  return ['v2', '/v2/dlq/multi', 'DELETE'] as const
+}
+
+export function getDeleteV2DlqMultiMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.multi.$delete>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v2.dlq.multi.$delete>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteV2DlqMultiMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.dlq.multi.$delete>) {
+      return parseResponse(client.v2.dlq.multi.$delete(args, options))
+    },
+  })
+}
+
+export function injectDeleteV2DlqMulti<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.multi.$delete>>>>
+        >,
+        TError,
+        InferRequestType<typeof client.v2.dlq.multi.$delete>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getDeleteV2DlqMultiMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getV2DlqDlqIdQueryKey(
@@ -1826,12 +1947,11 @@ export function injectV2DlqDlqId<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2DlqDlqIdQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getDeleteV2DlqDlqIdMutationKey() {
@@ -1876,7 +1996,6 @@ export function injectDeleteV2DlqDlqId<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1888,7 +2007,61 @@ export function injectDeleteV2DlqDlqId<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
+}
+
+export function getPostV2DlqRetryMultiMutationKey() {
+  return ['v2', '/v2/dlq/retry/multi', 'POST'] as const
+}
+
+export function getPostV2DlqRetryMultiMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.multi.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.v2.dlq.retry.multi.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostV2DlqRetryMultiMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.v2.dlq.retry.multi.$post>) {
+      return parseResponse(client.v2.dlq.retry.multi.$post(args, options))
+    },
+  })
+}
+
+export function injectPostV2DlqRetryMulti<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<typeof client.v2.dlq.retry.multi.$post>>>
+          >
+        >,
+        TError,
+        InferRequestType<typeof client.v2.dlq.retry.multi.$post>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+) {
+  return injectMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostV2DlqRetryMultiMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
 }
 
 export function getPostV2DlqRetryDlqIdMutationKey() {
@@ -1935,7 +2108,6 @@ export function injectPostV2DlqRetryDlqId<TError = DefaultError, TOnMutateResult
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1947,7 +2119,7 @@ export function injectPostV2DlqRetryDlqId<TError = DefaultError, TOnMutateResult
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2DlqRetryMutationKey() {
@@ -1987,7 +2159,6 @@ export function injectPostV2DlqRetry<TError = DefaultError, TOnMutateResult = un
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -1999,7 +2170,7 @@ export function injectPostV2DlqRetry<TError = DefaultError, TOnMutateResult = un
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2FlowControlQueryKey() {
@@ -2049,12 +2220,11 @@ export function injectV2FlowControl<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2FlowControlQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2FlowControlFlowControlKeyQueryKey(
@@ -2129,7 +2299,6 @@ export function injectV2FlowControlFlowControlKey<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
@@ -2137,7 +2306,7 @@ export function injectV2FlowControlFlowControlKey<
       ...getV2FlowControlFlowControlKeyQueryOptions<TData, TError>(args(), clientOptions),
       ...query,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2FlowControlFlowControlKeyPauseMutationKey() {
@@ -2193,7 +2362,6 @@ export function injectPostV2FlowControlFlowControlKeyPause<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2206,7 +2374,7 @@ export function injectPostV2FlowControlFlowControlKeyPause<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2FlowControlFlowControlKeyResumeMutationKey() {
@@ -2262,7 +2430,6 @@ export function injectPostV2FlowControlFlowControlKeyResume<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2275,7 +2442,7 @@ export function injectPostV2FlowControlFlowControlKeyResume<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2FlowControlFlowControlKeyPinMutationKey() {
@@ -2329,7 +2496,6 @@ export function injectPostV2FlowControlFlowControlKeyPin<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2342,7 +2508,7 @@ export function injectPostV2FlowControlFlowControlKeyPin<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2FlowControlFlowControlKeyUnpinMutationKey() {
@@ -2398,7 +2564,6 @@ export function injectPostV2FlowControlFlowControlKeyUnpin<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2411,7 +2576,7 @@ export function injectPostV2FlowControlFlowControlKeyUnpin<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2FlowControlFlowControlKeyResetRateMutationKey() {
@@ -2471,7 +2636,6 @@ export function injectPostV2FlowControlFlowControlKeyResetRate<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2484,7 +2648,7 @@ export function injectPostV2FlowControlFlowControlKeyResetRate<
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2GlobalParallelismQueryKey() {
@@ -2539,12 +2703,11 @@ export function injectV2GlobalParallelism<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2GlobalParallelismQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getV2KeysQueryKey() {
@@ -2590,12 +2753,11 @@ export function injectV2Keys<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2KeysQueryOptions<TData, TError>(clientOptions), ...query }
-  }, injectOptions)
+  })
 }
 
 export function getPostV2KeysRotateMutationKey() {
@@ -2636,7 +2798,6 @@ export function injectPostV2KeysRotate<TError = DefaultError, TOnMutateResult = 
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectMutationOptions,
 ) {
   return injectMutation(() => {
     const { mutation, options: clientOptions } = options?.() ?? {}
@@ -2648,7 +2809,7 @@ export function injectPostV2KeysRotate<TError = DefaultError, TOnMutateResult = 
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
     }
-  }, injectOptions)
+  })
 }
 
 export function getV2LogsQueryKey(args: InferRequestType<typeof client.v2.logs.$get>) {
@@ -2695,10 +2856,9 @@ export function injectV2Logs<
     >
     options?: ClientRequestOptions
   },
-  injectOptions?: InjectQueryOptions,
 ) {
   return injectQuery(() => {
     const { query, options: clientOptions } = options?.() ?? {}
     return { ...getV2LogsQueryOptions<TData, TError>(args(), clientOptions), ...query }
-  }, injectOptions)
+  })
 }

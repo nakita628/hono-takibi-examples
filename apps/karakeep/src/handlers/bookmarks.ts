@@ -1,21 +1,21 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteBookmarksBookmarkIdAssetsAssetIdRoute,
-  deleteBookmarksBookmarkIdRoute,
-  deleteBookmarksBookmarkIdTagsRoute,
-  getBookmarksBookmarkIdContentRoute,
-  getBookmarksBookmarkIdHighlightsRoute,
-  getBookmarksBookmarkIdListsRoute,
-  getBookmarksBookmarkIdRoute,
-  getBookmarksCheckUrlRoute,
   getBookmarksRoute,
+  postBookmarksRoute,
   getBookmarksSearchRoute,
+  getBookmarksCheckUrlRoute,
+  getBookmarksBookmarkIdRoute,
+  deleteBookmarksBookmarkIdRoute,
   patchBookmarksBookmarkIdRoute,
-  postBookmarksBookmarkIdAssetsRoute,
+  getBookmarksBookmarkIdContentRoute,
   postBookmarksBookmarkIdSummarizeRoute,
   postBookmarksBookmarkIdTagsRoute,
-  postBookmarksRoute,
+  deleteBookmarksBookmarkIdTagsRoute,
+  getBookmarksBookmarkIdListsRoute,
+  getBookmarksBookmarkIdHighlightsRoute,
+  postBookmarksBookmarkIdAssetsRoute,
   putBookmarksBookmarkIdAssetsAssetIdRoute,
+  deleteBookmarksBookmarkIdAssetsAssetIdRoute,
 } from '../routes'
 
 export const getBookmarksRouteHandler: RouteHandler<typeof getBookmarksRoute> = async (c) => {

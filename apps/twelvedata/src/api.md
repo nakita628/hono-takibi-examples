@@ -5,7 +5,7 @@
 ## Overview
 
 Welcome to Twelve Data developer docs — your gateway to comprehensive financial market data through a powerful and easy-to-use API.
-Twelve Data provides access to financial markets across over 50 global countries, covering more than 1 million public instruments, including stocks, forex, ETFs, mutual funds, commodities, and cryptocurrencies.
+Twelve Data provides access to financial markets across over 50 global countries, covering more than 500K public instruments, including stocks, forex, ETFs, mutual funds, commodities, and cryptocurrencies.
 
 ## Quickstart
 
@@ -27889,8 +27889,8 @@ The fixed income endpoint provides a daily updated list of available bonds. It r
 |format|query|[FormatEnum](#schemaformatenum)|false|The format of the response data|
 |delimiter|query|string|false|The separator used in the CSV response data|
 |show_plan|query|boolean|false|Adds info on which plan symbol is available|
-|page|query|integer(int64)|false|Page number of the results to fetch|
-|outputsize|query|integer(int64)|false|Determines the number of data points returned in the output. If not specified, all available records are returned|
+|page|query|integer(int64)|false|Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.|
+|outputsize|query|integer(int64)|false|Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.|
 
 #### Enumerated Values
 
@@ -28040,8 +28040,8 @@ The commodities endpoint provides a daily updated list of available commodity pa
 |category|query|string|false|Filter by category of commodity|
 |format|query|[FormatEnum](#schemaformatenum)|false|The format of the response data|
 |delimiter|query|string|false|The separator used in the CSV response data|
-|page|query|integer(int64)|false|Page number of the results to fetch|
-|outputsize|query|integer(int64)|false|Determines the number of data points returned in the output. If not specified, all available records are returned|
+|page|query|integer(int64)|false|Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.|
+|outputsize|query|integer(int64)|false|Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.|
 
 #### Enumerated Values
 
@@ -28470,8 +28470,8 @@ The cryptocurrencies endpoint provides a daily updated list of all available cry
 |currency_quote|query|string|false|Filter by currency quote|
 |format|query|[FormatEnum](#schemaformatenum)|false|The format of the response data|
 |delimiter|query|string|false|The separator used in the CSV response data|
-|page|query|integer(int64)|false|Page number of the results to fetch|
-|outputsize|query|integer(int64)|false|Determines the number of data points returned in the output. If not specified, all available records are returned|
+|page|query|integer(int64)|false|Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.|
+|outputsize|query|integer(int64)|false|Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.|
 
 #### Enumerated Values
 
@@ -28915,8 +28915,8 @@ The ETFs endpoint provides a daily updated list of all available Exchange-Traded
 |delimiter|query|string|false|The separator used in the CSV response data|
 |show_plan|query|boolean|false|Adds info on which plan symbol is available|
 |include_delisted|query|boolean|false|Include delisted identifiers|
-|page|query|integer(int64)|false|Page number of the results to fetch|
-|outputsize|query|integer(int64)|false|Determines the number of data points returned in the output. If not specified, all available records are returned|
+|page|query|integer(int64)|false|Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.|
+|outputsize|query|integer(int64)|false|Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.|
 
 #### Enumerated Values
 
@@ -29253,7 +29253,7 @@ The exchanges endpoint provides a comprehensive list of all available equity exc
       "access": {
         "global": "Pro",
         "plan": "Pro",
-        "plan_business": "Basic"
+        "plan_business": "Venture"
       }
     }
   ],
@@ -29374,8 +29374,8 @@ The forex pairs endpoint provides a comprehensive list of all available foreign 
 |currency_quote|query|string|false|Filter by currency quote|
 |format|query|[FormatEnum](#schemaformatenum)|false|The format of the response data|
 |delimiter|query|string|false|The separator used in the CSV response data|
-|page|query|integer(int64)|false|Page number of the results to fetch|
-|outputsize|query|integer(int64)|false|Determines the number of data points returned in the output. If not specified, all available records are returned|
+|page|query|integer(int64)|false|Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.|
+|outputsize|query|integer(int64)|false|Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.|
 
 #### Enumerated Values
 
@@ -29522,8 +29522,8 @@ The funds endpoint provides a daily updated list of available investment funds. 
 |format|query|[FormatEnum](#schemaformatenum)|false|The format of the response data|
 |delimiter|query|string|false|The separator used in the CSV response data|
 |show_plan|query|boolean|false|Adds info on which plan symbol is available|
-|page|query|integer(int64)|false|Page number of the results to fetch|
-|outputsize|query|integer(int64)|false|Determines the number of data points returned in the output. If not specified, all available records are returned|
+|page|query|integer(int64)|false|Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.|
+|outputsize|query|integer(int64)|false|Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.|
 
 #### Enumerated Values
 
@@ -30094,8 +30094,8 @@ The stocks endpoint provides a daily updated list of all available stock symbols
 |delimiter|query|string|false|The separator used in the CSV response data|
 |show_plan|query|boolean|false|Adds info on which plan symbol is available|
 |include_delisted|query|boolean|false|Include delisted identifiers|
-|page|query|integer(int64)|false|Page number of the results to fetch|
-|outputsize|query|integer(int64)|false|Determines the number of data points returned in the output. If not specified, all available records are returned|
+|page|query|integer(int64)|false|Page number of the results to fetch, starting from 1. A value below 1 returns the first page. Applies only together with outputsize.|
+|outputsize|query|integer(int64)|false|Number of records per page, from 1 to 1000. A value outside this range returns an error. If not specified, all available records are returned.|
 
 #### Enumerated Values
 
@@ -33076,7 +33076,7 @@ The ETFs directory endpoint provides a daily updated list of exchange-traded fun
 |delimiter|query|string|false|The separator used in the CSV response data|
 |dp|query|integer(int64)|false|Number of decimal places for floating values|
 |page|query|integer(int64)|false|Page number|
-|outputsize|query|integer(int64)|false|Number of records in response|
+|outputsize|query|integer(int64)|false|Number of records in response, from 1 to 50, or to 1000 on the Enterprise plan. A value outside this range returns an error.|
 
 #### Enumerated Values
 
@@ -34200,7 +34200,7 @@ The money market funds directory endpoint provides a list of money market funds,
 |format|query|[FormatMoneyMarketFundsListEnum](#schemaformatmoneymarketfundslistenum)|false|The format of the response data|
 |delimiter|query|string|false|The separator used in the CSV response data|
 |page|query|integer(int64)|false|Page number|
-|outputsize|query|integer(int64)|false|Number of records in response|
+|outputsize|query|integer(int64)|false|Number of records in response, from 1 to 50, or to 1000 on the Ultra and Enterprise plans. A value outside this range returns an error.|
 
 #### Enumerated Values
 
@@ -34678,7 +34678,7 @@ The mutual funds directory endpoint provides a daily updated list of mutual fund
 |delimiter|query|string|false|The separator used in the CSV response data|
 |dp|query|integer(int64)|false|Number of decimal places for floating values|
 |page|query|integer(int64)|false|Page number|
-|outputsize|query|integer(int64)|false|Number of records in response|
+|outputsize|query|integer(int64)|false|Number of records in response, from 1 to 50, or to 1000 on the Ultra and Enterprise plans. A value outside this range returns an error.|
 
 #### Enumerated Values
 
@@ -35271,6 +35271,14 @@ The mutual funds compositions endpoint provides detailed information about the p
           "weight": 0.1742
         }
       ],
+      "asset_allocation": {
+        "cash": 0.0043,
+        "stocks": 0.9956,
+        "preferred_stocks": 0,
+        "convertables": 0,
+        "bonds": 0,
+        "others": 0
+      },
       "top_holdings": [
         {
           "symbol": "BBWI",
@@ -35280,29 +35288,21 @@ The mutual funds compositions endpoint provides detailed information about the p
           "weight": 0.00624
         }
       ],
-      "asset_allocation": {
-        "cash": 0.0043,
-        "stocks": 0.9956,
-        "preferred_stocks": 0,
-        "convertables": 0,
-        "bonds": 0,
-        "others": 0
-      },
       "bond_breakdown": {
         "average_maturity": {
           "fund": 0,
           "category": 1.97
+        },
+        "average_duration": {
+          "fund": 0,
+          "category": 1.64
         },
         "credit_quality": [
           {
             "grade": "U.S. Government",
             "weight": 0
           }
-        ],
-        "average_duration": {
-          "fund": 0,
-          "category": 1.64
-        }
+        ]
       }
     }
   },
@@ -37644,8 +37644,8 @@ EtfResponseItem represents details of an ETF
 |country|string|true|none|Country where the ETF is located|
 |figi_code|string|true|none|Financial instrument global identifier (FIGI)|
 |cfi_code|string|true|none|Classification of Financial Instruments (CFI)|
-|isin|string|true|none|International securities identification number (ISIN)|
-|cusip|string|true|none|A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset|
+|isin|string|true|none|International securities identification number (ISIN). Available with the <a href="https://twelvedata.com/account/add-ons">ISIN Data add-on</a>.|
+|cusip|string|true|none|A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset. Available with the <a href="https://twelvedata.com/account/add-ons">CUSIP Data add-on</a>.|
 |access|[EtfResponseItem_access](#schemaetfresponseitem_access)|false|none|Info on which plan symbol is available (displayed then `show_plan` is `true`)|
 
 <h2 id="tocS_ExchangeScheduleResponseItem">ExchangeScheduleResponseItem</h2>
@@ -37730,7 +37730,7 @@ ExchangeScheduleSession represents a trading session
   "access": {
     "global": "Pro",
     "plan": "Pro",
-    "plan_business": "Basic"
+    "plan_business": "Venture"
   }
 }
 ```
@@ -37759,7 +37759,7 @@ ExchangesResponseItem represents details of an exchange
 {
   "global": "Pro",
   "plan": "Pro",
-  "plan_business": "Basic"
+  "plan_business": "Venture"
 }
 ```
 
@@ -37870,8 +37870,8 @@ FundResponseItem represents details of a fund
 |type|string|true|none|Type of the fund|
 |figi_code|string|true|none|Financial instrument global identifier (FIGI)|
 |cfi_code|string|true|none|Classification of Financial Instruments (CFI)|
-|isin|string|true|none|International securities identification number (ISIN)|
-|cusip|string|true|none|A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset|
+|isin|string|true|none|International securities identification number (ISIN). Available with the <a href="https://twelvedata.com/account/add-ons">ISIN Data add-on</a>.|
+|cusip|string|true|none|A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset. Available with the <a href="https://twelvedata.com/account/add-ons">CUSIP Data add-on</a>.|
 |access|[EtfResponseItem_access](#schemaetfresponseitem_access)|false|none|Info on which plan symbol is available (displayed then `show_plan` is `true`)|
 
 <h2 id="tocS_GetAssetsResponseItem">GetAssetsResponseItem</h2>
@@ -38596,6 +38596,14 @@ upstream wire shape and the documented response block, so the two cannot drift a
       "weight": 0.1742
     }
   ],
+  "asset_allocation": {
+    "cash": 0.0043,
+    "stocks": 0.9956,
+    "preferred_stocks": 0,
+    "convertables": 0,
+    "bonds": 0,
+    "others": 0
+  },
   "top_holdings": [
     {
       "symbol": "BBWI",
@@ -38605,29 +38613,21 @@ upstream wire shape and the documented response block, so the two cannot drift a
       "weight": 0.00624
     }
   ],
-  "asset_allocation": {
-    "cash": 0.0043,
-    "stocks": 0.9956,
-    "preferred_stocks": 0,
-    "convertables": 0,
-    "bonds": 0,
-    "others": 0
-  },
   "bond_breakdown": {
     "average_maturity": {
       "fund": 0,
       "category": 1.97
+    },
+    "average_duration": {
+      "fund": 0,
+      "category": 1.64
     },
     "credit_quality": [
       {
         "grade": "U.S. Government",
         "weight": 0
       }
-    ],
-    "average_duration": {
-      "fund": 0,
-      "category": 1.64
-    }
+    ]
   }
 }
 ```
@@ -38639,9 +38639,9 @@ Mutual fund composition
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |major_market_sectors|[[GetMutualFundsWorld_200_response_mutual_fund_composition_major_market_sectors_inner](#schemagetmutualfundsworld_200_response_mutual_fund_composition_major_market_sectors_inner)]|false|none|Breakdown of the fund’s portfolio by major industry sectors and their respective weights|
-|top_holdings|[[GetMutualFundsWorld_200_response_mutual_fund_composition_top_holdings_inner](#schemagetmutualfundsworld_200_response_mutual_fund_composition_top_holdings_inner)]|false|none|Top holdings of the fund with their respective weights in the overall portfolio composition|
 |asset_allocation|[GetMutualFundsWorld_200_response_mutual_fund_composition_asset_allocation](#schemagetmutualfundsworld_200_response_mutual_fund_composition_asset_allocation)|false|none|Asset allocation of the fund by different asset classes and their respective weights|
-|bond_breakdown|[ResponseMutualFundWorldComposition_bond_breakdown](#schemaresponsemutualfundworldcomposition_bond_breakdown)|false|none|Breakdown of the fund’s bond holdings by maturity, duration, and credit quality|
+|top_holdings|[[GetMutualFundsWorld_200_response_mutual_fund_composition_top_holdings_inner](#schemagetmutualfundsworld_200_response_mutual_fund_composition_top_holdings_inner)]|false|none|Top holdings of the fund with their respective weights in the overall portfolio composition|
+|bond_breakdown|[GetMutualFundsWorld_200_response_mutual_fund_composition_bond_breakdown](#schemagetmutualfundsworld_200_response_mutual_fund_composition_bond_breakdown)|false|none|Breakdown of the fund’s bond holdings by maturity, duration, and credit quality|
 
 <h2 id="tocS_ResponseMutualFundWorldPerformance">ResponseMutualFundWorldPerformance</h2>
 <!-- backwards compatibility -->
@@ -39089,8 +39089,8 @@ StocksResponseItem represents details of a stock instrument
 |type|string|true|none|Common issue type|
 |figi_code|string|true|none|Financial instrument global identifier (FIGI)|
 |cfi_code|string|true|none|Classification of Financial Instruments (CFI)|
-|isin|string|true|none|International securities identification number (ISIN), available by individual request to support|
-|cusip|string|true|none|A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset|
+|isin|string|true|none|International securities identification number (ISIN). Available with the <a href="https://twelvedata.com/account/add-ons">ISIN Data add-on</a>.|
+|cusip|string|true|none|A unique nine-character alphanumeric code used to identify financial securities, ensuring accurate data retrieval for the specified asset. Available with the <a href="https://twelvedata.com/account/add-ons">CUSIP Data add-on</a>.|
 |access|[EtfResponseItem_access](#schemaetfresponseitem_access)|false|none|Info on which plan symbol is available (displayed then `show_plan` is `true`)|
 
 <h2 id="tocS_SymbolSearchResponseItem">SymbolSearchResponseItem</h2>
@@ -46732,7 +46732,7 @@ Etf information
       "access": {
         "global": "Pro",
         "plan": "Pro",
-        "plan_business": "Basic"
+        "plan_business": "Venture"
       }
     }
   ],
@@ -54962,6 +54962,14 @@ Mutual fund information
         "weight": 0.1742
       }
     ],
+    "asset_allocation": {
+      "cash": 0.0043,
+      "stocks": 0.9956,
+      "preferred_stocks": 0,
+      "convertables": 0,
+      "bonds": 0,
+      "others": 0
+    },
     "top_holdings": [
       {
         "symbol": "BBWI",
@@ -54971,29 +54979,21 @@ Mutual fund information
         "weight": 0.00624
       }
     ],
-    "asset_allocation": {
-      "cash": 0.0043,
-      "stocks": 0.9956,
-      "preferred_stocks": 0,
-      "convertables": 0,
-      "bonds": 0,
-      "others": 0
-    },
     "bond_breakdown": {
       "average_maturity": {
         "fund": 0,
         "category": 1.97
+      },
+      "average_duration": {
+        "fund": 0,
+        "category": 1.64
       },
       "credit_quality": [
         {
           "grade": "U.S. Government",
           "weight": 0
         }
-      ],
-      "average_duration": {
-        "fund": 0,
-        "category": 1.64
-      }
+      ]
     }
   }
 }
@@ -55024,6 +55024,14 @@ Mutual fund information
           "weight": 0.1742
         }
       ],
+      "asset_allocation": {
+        "cash": 0.0043,
+        "stocks": 0.9956,
+        "preferred_stocks": 0,
+        "convertables": 0,
+        "bonds": 0,
+        "others": 0
+      },
       "top_holdings": [
         {
           "symbol": "BBWI",
@@ -55033,29 +55041,21 @@ Mutual fund information
           "weight": 0.00624
         }
       ],
-      "asset_allocation": {
-        "cash": 0.0043,
-        "stocks": 0.9956,
-        "preferred_stocks": 0,
-        "convertables": 0,
-        "bonds": 0,
-        "others": 0
-      },
       "bond_breakdown": {
         "average_maturity": {
           "fund": 0,
           "category": 1.97
+        },
+        "average_duration": {
+          "fund": 0,
+          "category": 1.64
         },
         "credit_quality": [
           {
             "grade": "U.S. Government",
             "weight": 0
           }
-        ],
-        "average_duration": {
-          "fund": 0,
-          "category": 1.64
-        }
+        ]
       }
     }
   },
@@ -64335,42 +64335,6 @@ Fund identity and screener metrics
 |yield_3m|number(double)|false|none|3-month yield|
 |yield_6m|number(double)|false|none|6-month yield|
 |yield_1y|number(double)|false|none|1-year yield|
-
-<h2 id="tocS_ResponseMutualFundWorldComposition_bond_breakdown">ResponseMutualFundWorldComposition_bond_breakdown</h2>
-<!-- backwards compatibility -->
-<a id="schemaresponsemutualfundworldcomposition_bond_breakdown"></a>
-<a id="schema_ResponseMutualFundWorldComposition_bond_breakdown"></a>
-<a id="tocSresponsemutualfundworldcomposition_bond_breakdown"></a>
-<a id="tocsresponsemutualfundworldcomposition_bond_breakdown"></a>
-
-```json
-{
-  "average_maturity": {
-    "fund": 0,
-    "category": 1.97
-  },
-  "credit_quality": [
-    {
-      "grade": "U.S. Government",
-      "weight": 0
-    }
-  ],
-  "average_duration": {
-    "fund": 0,
-    "category": 1.64
-  }
-}
-```
-
-Breakdown of the fund’s bond holdings by maturity, duration, and credit quality
-
-### Properties
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|average_maturity|[GetMutualFundsWorld_200_response_mutual_fund_composition_bond_breakdown_average_maturity](#schemagetmutualfundsworld_200_response_mutual_fund_composition_bond_breakdown_average_maturity)|false|none|Average maturity of bond holdings for the fund and its category|
-|credit_quality|[[GetMutualFundsWorld_200_response_mutual_fund_composition_bond_breakdown_credit_quality_inner](#schemagetmutualfundsworld_200_response_mutual_fund_composition_bond_breakdown_credit_quality_inner)]|false|none|Breakdown of the fund’s bond holdings by credit rating and their respective portfolio weights|
-|average_duration|[GetMutualFundsWorld_200_response_mutual_fund_composition_bond_breakdown_average_duration](#schemagetmutualfundsworld_200_response_mutual_fund_composition_bond_breakdown_average_duration)|false|none|Average duration of bond holdings for the fund and its category|
 
 <h2 id="tocS_inline_object">inline_object</h2>
 <!-- backwards compatibility -->

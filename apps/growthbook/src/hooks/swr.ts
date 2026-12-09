@@ -19928,6 +19928,138 @@ export function useImmutableGetV1Version<TError = unknown>(options?: {
   }
 }
 
+export function getGetV1DocsSearchKey(args: InferRequestType<typeof client.v1.docs.search.$get>) {
+  return ['v1', '/v1/docs/search', args] as const
+}
+
+export function useGetV1DocsSearch<TError = unknown>(
+  args: InferRequestType<typeof client.v1.docs.search.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.search.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetV1DocsSearchKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.search.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.docs.search.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1DocsSearch<TError = unknown>(
+  args: InferRequestType<typeof client.v1.docs.search.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.search.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetV1DocsSearchKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.search.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.docs.search.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetV1DocsPageKey(args: InferRequestType<typeof client.v1.docs.page.$get>) {
+  return ['v1', '/v1/docs/page', args] as const
+}
+
+export function useGetV1DocsPage<TError = unknown>(
+  args: InferRequestType<typeof client.v1.docs.page.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.page.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetV1DocsPageKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.page.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.docs.page.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV1DocsPage<TError = unknown>(
+  args: InferRequestType<typeof client.v1.docs.page.$get>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.page.$get>>>>
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false ? (customKey === undefined ? getGetV1DocsPageKey(args) : customKey) : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.v1.docs.page.$get>>>>
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v1.docs.page.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getGetV1ConfirmationsKey(
   args: InferRequestType<typeof client.v1.confirmations.$get>,
 ) {
@@ -22845,6 +22977,305 @@ export function usePostV2Dashboards<TError = unknown>(options?: {
       swrKey,
       async (_: Key, { arg }: { arg: InferRequestType<typeof client.v2.dashboards.$post> }) =>
         parseResponse(client.v2.dashboards.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetV2DashboardsIdDraftKey(
+  args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$get']>,
+) {
+  return ['v2', '/v2/dashboards/:id/draft', args] as const
+}
+
+export function useGetV2DashboardsIdDraft<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DashboardsIdDraftKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.dashboards[':id'].draft.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetV2DashboardsIdDraft<TError = unknown>(
+  args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$get']>,
+  options?: {
+    swr?: SWRConfiguration<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>
+          >
+        >
+      >,
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: ClientRequestOptions
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetV2DashboardsIdDraftKey(args)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Awaited<
+        ReturnType<
+          typeof parseResponse<
+            Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$get']>>
+          >
+        >
+      >,
+      TError
+    >(
+      swrKey,
+      async () => parseResponse(client.v2.dashboards[':id'].draft.$get(args, clientOptions)),
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPutV2DashboardsIdDraftKey() {
+  return ['v2', '/v2/dashboards/:id/draft', 'PUT'] as const
+}
+
+export function usePutV2DashboardsIdDraft<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['$put']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutV2DashboardsIdDraftKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        { arg }: { arg: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$put']> },
+      ) => parseResponse(client.v2.dashboards[':id'].draft.$put(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2DashboardsIdDraftBlocksKey() {
+  return ['v2', '/v2/dashboards/:id/draft/blocks', 'POST'] as const
+}
+
+export function usePostV2DashboardsIdDraftBlocks<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2DashboardsIdDraftBlocksKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>
+        },
+      ) => parseResponse(client.v2.dashboards[':id'].draft.blocks.$post(arg, clientOptions)),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPutV2DashboardsIdDraftBlocksBlockIdKey() {
+  return ['v2', '/v2/dashboards/:id/draft/blocks/:blockId', 'PUT'] as const
+}
+
+export function usePutV2DashboardsIdDraftBlocksBlockId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<(typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']>
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPutV2DashboardsIdDraftBlocksBlockIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.dashboards[':id'].draft.blocks[':blockId'].$put(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteV2DashboardsIdDraftBlocksBlockIdKey() {
+  return ['v2', '/v2/dashboards/:id/draft/blocks/:blockId', 'DELETE'] as const
+}
+
+export function useDeleteV2DashboardsIdDraftBlocksBlockId<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<
+            ReturnType<
+              (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']
+            >
+          >
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteV2DashboardsIdDraftBlocksBlockIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<
+            (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']
+          >
+        },
+      ) =>
+        parseResponse(
+          client.v2.dashboards[':id'].draft.blocks[':blockId'].$delete(arg, clientOptions),
+        ),
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getPostV2DashboardsIdDraftPublishKey() {
+  return ['v2', '/v2/dashboards/:id/draft/publish', 'POST'] as const
+}
+
+export function usePostV2DashboardsIdDraftPublish<TError = unknown>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>>
+        >
+      >
+    >,
+    TError,
+    Key,
+    InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>
+  > & { swrKey?: Key; throwOnError?: boolean }
+  options?: ClientRequestOptions
+}) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostV2DashboardsIdDraftPublishKey()
+  return {
+    swrKey,
+    ...useSWRMutation(
+      swrKey,
+      async (
+        _: Key,
+        {
+          arg,
+        }: {
+          arg: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>
+        },
+      ) => parseResponse(client.v2.dashboards[':id'].draft.publish.$post(arg, clientOptions)),
       restMutationOptions,
     ),
   }

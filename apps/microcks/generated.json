@@ -1,0 +1,17 @@
+{
+  "hono-takibi.config.ts": {
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-09",
+    "generated": true,
+    "config": "078360a4d4e707cf4a35a945ce23c19546a38f09df8f42e9b178d7f793127624",
+    "sources": {
+      "https://raw.githubusercontent.com/microcks/microcks/master/api/microcks-openapi-v1.7.yaml": {
+        "etag": "W/\"10b426f50bce4944b298efaeb1e45c6c27001217b44e609144581ef9d4a3bf6a\"",
+        "sha256": "cc062ec2519258e0d13376956e9ecf67bb297f5d94de04b5445777e757096a8a"
+      }
+    },
+    "typecheck": {
+      "errors": 0
+    }
+  }
+}

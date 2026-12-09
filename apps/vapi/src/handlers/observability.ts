@@ -1,9 +1,9 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteObservabilityScorecardIdRoute,
   getObservabilityScorecardIdRoute,
-  getObservabilityScorecardRoute,
   patchObservabilityScorecardIdRoute,
+  deleteObservabilityScorecardIdRoute,
+  getObservabilityScorecardRoute,
   postObservabilityScorecardRoute,
 } from '../routes'
 

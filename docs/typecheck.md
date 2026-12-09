@@ -6,7 +6,7 @@ the repository's (`strict`, `exactOptionalPropertyTypes`, `noUncheckedIndexedAcc
 no CI: `scripts/typecheck.sh` records each result in the app's `generated.json`, and `scripts/typecheck.mjs write`
 writes this file from them.
 
-Generated with hono-takibi 0.35.25 (43), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12), 0.35.6 (16), 0.33.7 (1924); each app's `generated.json` has the version of each document. 2053 documents: 2018 with no errors, 31 with errors, 4 not checked.
+Generated with hono-takibi 0.35.26 (23), 0.35.25 (43), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12), 0.35.6 (16), 0.33.7 (1904); each app's `generated.json` has the version of each document. 2056 documents: 2021 with no errors, 31 with errors, 4 not checked.
 
 ## Errors
 
@@ -200,6 +200,7 @@ Generated with hono-takibi 0.35.25 (43), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12
 - [mailchimp-transactional](../apps/mailchimp-transactional)
 - [manticore](../apps/manticore)
 - [martin](../apps/martin)
+- [mbus](../apps/mbus)
 - [medusa-admin](../apps/medusa-admin)
 - [medusa-store](../apps/medusa-store)
 - [meilisearch](../apps/meilisearch)
@@ -207,6 +208,7 @@ Generated with hono-takibi 0.35.25 (43), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12
 - [meraki](../apps/meraki)
 - [mercure](../apps/mercure)
 - [mermade-openapi3-examples](../apps/mermade-openapi3-examples): 3-0-cyclical, 3-0-deprecated, 3-0-extensionseverywhere, 3-0-externalpathitemref, 3-0-fuzz1-50aea792-0425-474d-938b-fc8a7387739a, 3-0-fuzz1-f8c97f2c-efa9-4a93-bd39-e7008df12b47, 3-0-gluecon-example1-from-different-parameters-md, 3-0-gluecon-example1-from-fixed-file-md, 3-0-gluecon-example1-from-fixed-multipart-md, 3-0-gluecon-example1-from-improved-examples-md, 3-0-gluecon-example1-from-improved-pathdescriptions-md, 3-0-gluecon-example1-from-improved-securityschemes-md, 3-0-gluecon-example1-from-improved-serverseverywhere-md, 3-0-gluecon-example1-from-new-callbacks-md, 3-0-gluecon-example1-from-new-links-md, 3-0-gluecon-example2-from-different-parameters-md, 3-0-gluecon-example2-from-different-requestbody-md, 3-0-gluecon-example2-from-different-servers-md, 3-0-gluecon-example2-from-fixed-multipart-md, 3-0-gluecon-example2-from-improved-securityschemes-md, 3-0-gluecon-example2-from-new-callbacks-md, 3-0-gluecon-example2-from-new-links-md, 3-0-gluecon-example3-from-different-parameters-md, 3-0-gluecon-example3-from-different-servers-md, 3-0-gluecon-example4-from-different-parameters-md, 3-0-gluecon-example5-from-different-parameters-md, 3-0-hello, 3-0-minimal, 3-0-nonbearerhttpsec, 3-0-oai-api-with-examples, 3-0-oai-callback-example, 3-0-oai-link-example, 3-0-oai-petstore, 3-0-oai-petstore-expanded, 3-0-oai-uber, 3-0-oai-uspto, 3-0-openapi, 3-0-swagger2openapi-openapi, 3-1-mega, 3-1-minimal-hooks, 3-1-minimal-paths, 3-1-path-no-response, 3-1-path-var-empty-pathitem, 3-1-schema
+- [microcks](../apps/microcks)
 - [microsoft-ccf](../apps/microsoft-ccf): app, gov, node
 - [microsoft-mcp-gateway](../apps/microsoft-mcp-gateway)
 - [misp](../apps/misp)
@@ -275,6 +277,7 @@ Generated with hono-takibi 0.35.25 (43), 0.35.24 (41), 0.35.13 (17), 0.35.12 (12
 - [ray-jobs](../apps/ray-jobs)
 - [readarr](../apps/readarr)
 - [readme-oas-examples](../apps/readme-oas-examples): 3-0-callbacks, 3-0-circular, 3-0-circular-paths, 3-0-complex-nesting, 3-0-discriminators, 3-0-file-uploads, 3-0-form-data, 3-0-link-example, 3-0-parameters-common, 3-0-parameters-cookies, 3-0-parameters-extreme, 3-0-parameters-style, 3-0-petstore, 3-0-petstore-expanded, 3-0-petstore-simple, 3-0-petstore-simple-no-tags, 3-0-polymorphism, 3-0-readme, 3-0-readme-extensions, 3-0-request-examples, 3-0-response-examples, 3-0-response-http-behavior, 3-0-response-multiple-mediatypes, 3-0-response-schemas, 3-0-schema-additional-properties, 3-0-schema-circular, 3-0-schema-deprecated, 3-0-schema-encoding-style, 3-0-schema-enums, 3-0-schema-types, 3-0-schema-validation, 3-0-schema-visibility, 3-0-security, 3-0-security-multiple, 3-0-server-variables, 3-0-star-trek, 3-0-uspto, 3-1-parameters-style, 3-1-petstore, 3-1-petstore-simple, 3-1-readme-extensions, 3-1-schema-encoding-style, 3-1-schema-types, 3-1-schema-validation-local, 3-1-schema-validation-top-level, 3-1-security, 3-1-train-travel, 3-1-webhooks
+- [redhat-catalog-inventory](../apps/redhat-catalog-inventory)
 - [redocly-museum](../apps/redocly-museum)
 - [render](../apps/render)
 - [replicate](../apps/replicate)

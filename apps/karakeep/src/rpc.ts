@@ -372,3 +372,10 @@ export async function postFeedsFeedIdFetch(
 ) {
   return await parseResponse(client.feeds[':feedId'].fetch.$post(args, options))
 }
+
+export async function postProblemReports(
+  args: InferRequestType<(typeof client)['problem-reports']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client['problem-reports'].$post(args, options))
+}

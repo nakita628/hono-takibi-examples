@@ -4588,6 +4588,152 @@ To perform this operation, you must be authenticated by means of one of the foll
 bearerAuth
 </aside>
 
+<h1 id="karakeep-api-problem-reports">Problem Reports</h1>
+
+Report problems and send feedback to the administrator of the Karakeep server.
+
+## Submit a problem report
+
+<a id="opIdsubmitProblemReport"></a>
+
+> Code samples
+
+```bash
+curl http://localhost:3000/api/v1/problem-reports \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+  -d '{
+    "category": "bug",
+    "description": "stringstri",
+    "diagnostics": {
+      "pageUrl": "string",
+      "userAgent": "string",
+      "language": "string",
+      "timezone": "string",
+      "viewport": "string",
+      "screen": "string",
+      "devicePixelRatio": 0,
+      "theme": "string",
+      "online": true,
+      "clientTimestamp": "string",
+      "recentErrors": [
+        {
+          "message": "string",
+          "source": "string",
+          "timestamp": "string"
+        }
+      ]
+    }
+  }'
+```
+
+`POST /problem-reports`
+
+Report a problem or send feedback to the administrator of this Karakeep server. The report is emailed to the administrator along with the reporter's account details and a report ID that is also logged server-side. Requires problem reports to be enabled on the server.
+
+> Body parameter
+
+```json
+{
+  "category": "bug",
+  "description": "stringstri",
+  "diagnostics": {
+    "pageUrl": "string",
+    "userAgent": "string",
+    "language": "string",
+    "timezone": "string",
+    "viewport": "string",
+    "screen": "string",
+    "devicePixelRatio": 0,
+    "theme": "string",
+    "online": true,
+    "clientTimestamp": "string",
+    "recentErrors": [
+      {
+        "message": "string",
+        "source": "string",
+        "timestamp": "string"
+      }
+    ]
+  }
+}
+```
+
+<h3 id="submit-a-problem-report-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|body|body|object|true|The problem report to submit.|
+|» category|body|string|true|none|
+|» description|body|string|true|none|
+|» diagnostics|body|object|false|none|
+|» » pageUrl|body|string|false|none|
+|» » userAgent|body|string|false|none|
+|» » language|body|string|false|none|
+|» » timezone|body|string|false|none|
+|» » viewport|body|string|false|none|
+|» » screen|body|string|false|none|
+|» » devicePixelRatio|body|number|false|none|
+|» » theme|body|string|false|none|
+|» » online|body|boolean|false|none|
+|» » clientTimestamp|body|string|false|none|
+|» » recentErrors|body|[object]|false|none|
+|» » » message|body|string|true|none|
+|» » » source|body|string|false|none|
+|» » » timestamp|body|string|true|none|
+
+#### Enumerated Values
+
+|Parameter|Value|
+|---|---|
+|» category|bug|
+|» category|content|
+|» category|performance|
+|» category|account|
+|» category|other|
+
+> Example responses
+
+> 201 Response
+
+```json
+{
+  "reportId": "string"
+}
+```
+
+> 412 Response
+
+```json
+{
+  "code": "string",
+  "message": "string"
+}
+```
+
+<h3 id="submit-a-problem-report-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|201|Created|The report was sent to the server administrator.|Inline|
+|401|Unauthorized|Unauthorized — the Bearer token is missing, invalid, or expired.|Inline|
+|412|Precondition Failed|Problem reports are not enabled on this server.|[Error](#schemaerror)|
+
+<h3 id="submit-a-problem-report-responseschema">Response Schema</h3>
+
+Status Code **201**
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|reportId|string|true|none|A reference ID for the report, also logged server-side.|
+
+<aside class="warning">
+To perform this operation, you must be authenticated by means of one of the following methods:
+bearerAuth
+</aside>
+
 # Schemas
 
 <h2 id="tocS_BookmarkId">BookmarkId</h2>

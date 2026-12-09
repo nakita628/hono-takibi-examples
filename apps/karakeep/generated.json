@@ -1,13 +1,14 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-09",
     "generated": true,
     "config": "271dd1066f413c5b0ca07777934274b1a6a8b5faad63c0d03a145aa7e7461e23",
     "sources": {
       "https://raw.githubusercontent.com/karakeep-app/karakeep/main/packages/open-api/karakeep-openapi-spec.json": {
-        "etag": "W/\"55d8ea33443f4062314cc508749c697e617440e9c5863818e7f630b82da81779\"",
-        "sha256": "bdf84f61832bb697c8fc9833d44e850e51ccd63a20da763f4b171e872c623915"
+        "etag": "W/\"c5925b2913c99cd15e95325ff2f2264f0e970c3636f1eb4861d505223b52ab98\"",
+        "sha256": "deac7cee4d90dc4bd20ae27f5b86f6fe62a84fc291990be0a521392561855629",
+        "canonical": "a1dcfc5cefb204c6bce7209e9d6452362ccf02d84a8ecae4c99d54bd8618c90a"
       }
     },
     "typecheck": {

@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteNlSearchModelsModelIdRoute,
-  getNlSearchModelsModelIdRoute,
   getNlSearchModelsRoute,
   postNlSearchModelsRoute,
+  getNlSearchModelsModelIdRoute,
   putNlSearchModelsModelIdRoute,
+  deleteNlSearchModelsModelIdRoute,
 } from '../routes'
 
 export const getNlSearchModelsRouteHandler: RouteHandler<typeof getNlSearchModelsRoute> = async (

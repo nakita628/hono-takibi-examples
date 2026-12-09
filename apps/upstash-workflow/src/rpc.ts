@@ -72,6 +72,34 @@ export async function deleteV2WorkflowsDlq(
   return await parseResponse(client.v2.workflows.dlq.$delete(args, options))
 }
 
+export async function deleteV2WorkflowsDlqBulk(
+  args: InferRequestType<typeof client.v2.workflows.dlq.bulk.$delete>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.workflows.dlq.bulk.$delete(args, options))
+}
+
+export async function postV2WorkflowsDlqResumeBulk(
+  args: InferRequestType<typeof client.v2.workflows.dlq.resume.bulk.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.workflows.dlq.resume.bulk.$post(args, options))
+}
+
+export async function postV2WorkflowsDlqRestartBulk(
+  args: InferRequestType<typeof client.v2.workflows.dlq.restart.bulk.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.workflows.dlq.restart.bulk.$post(args, options))
+}
+
+export async function deleteV2WorkflowsDlqMulti(
+  args: InferRequestType<typeof client.v2.workflows.dlq.multi.$delete>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.workflows.dlq.multi.$delete(args, options))
+}
+
 export async function getV2WorkflowsDlqDlqId(
   args: InferRequestType<(typeof client.v2.workflows.dlq)[':dlqId']['$get']>,
   options?: ClientRequestOptions,
@@ -86,6 +114,13 @@ export async function deleteV2WorkflowsDlqDlqId(
   return await parseResponse(client.v2.workflows.dlq[':dlqId'].$delete(args, options))
 }
 
+export async function postV2WorkflowsDlqResumeMulti(
+  args: InferRequestType<typeof client.v2.workflows.dlq.resume.multi.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.workflows.dlq.resume.multi.$post(args, options))
+}
+
 export async function postV2WorkflowsDlqResumeDlqId(
   args: InferRequestType<(typeof client.v2.workflows.dlq.resume)[':dlqId']['$post']>,
   options?: ClientRequestOptions,
@@ -98,6 +133,13 @@ export async function postV2WorkflowsDlqResume(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v2.workflows.dlq.resume.$post(args, options))
+}
+
+export async function postV2WorkflowsDlqRestartMulti(
+  args: InferRequestType<typeof client.v2.workflows.dlq.restart.multi.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.workflows.dlq.restart.multi.$post(args, options))
 }
 
 export async function postV2WorkflowsDlqRestartDlqId(

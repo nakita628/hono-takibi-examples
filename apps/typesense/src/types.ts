@@ -1,582 +1,442 @@
 type Field = {
   name: string
   type: string
-  optional?: boolean | undefined
-  facet?: boolean | undefined
-  index?: boolean | undefined
-  locale?: string | undefined
-  sort?: boolean | undefined
-  infix?: boolean | undefined
-  reference?: string | undefined
-  async_reference?: boolean | undefined
-  num_dim?: number | undefined
-  drop?: boolean | undefined
-  store?: boolean | undefined
-  vec_dist?: string | undefined
-  range_index?: boolean | undefined
-  stem?: boolean | undefined
-  stem_dictionary?: string | undefined
-  token_separators?: string[] | undefined
-  symbols_to_index?: string[] | undefined
-  embed?:
-    | {
-        from: string[]
-        model_config: {
-          model_name: string
-          api_key?: string | undefined
-          url?: string | undefined
-          access_token?: string | undefined
-          refresh_token?: string | undefined
-          client_id?: string | undefined
-          client_secret?: string | undefined
-          project_id?: string | undefined
-          indexing_prefix?: string | undefined
-          query_prefix?: string | undefined
-        }
-      }
-    | undefined
+  optional?: boolean
+  facet?: boolean
+  index?: boolean
+  locale?: string
+  sort?: boolean
+  infix?: boolean
+  reference?: string
+  async_reference?: boolean
+  cascade_delete?: boolean
+  num_dim?: number
+  hnsw_params?: { ef_construction?: number; M?: number }
+  drop?: boolean
+  store?: boolean
+  vec_dist?: string
+  range_index?: boolean
+  stem?: boolean
+  stem_dictionary?: string
+  truncate_len?: number
+  token_separators?: string[]
+  symbols_to_index?: string[]
+  embed?: {
+    from: string[]
+    model_config: {
+      model_name: string
+      api_key?: string
+      url?: string
+      access_token?: string
+      refresh_token?: string
+      client_id?: string
+      client_secret?: string
+      project_id?: string
+      region?: string
+      service_account?: { client_email: string; private_key: string; token_uri?: string }
+      document_task?: string
+      query_task?: string
+      indexing_prefix?: string
+      query_prefix?: string
+    }
+  }
 }
-type VoiceQueryModelCollectionConfig = { model_name?: string | undefined }
-type CollectionResponse = {
-  name: string
-  fields: Field[]
-  default_sorting_field?: string | undefined
-  token_separators?: string[] | undefined
-  synonym_sets?: string[] | undefined
-  enable_nested_fields?: boolean | undefined
-  symbols_to_index?: string[] | undefined
-  voice_query_model?: VoiceQueryModelCollectionConfig | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  num_documents: bigint
-  created_at: bigint
-}
+type VoiceQueryModelCollectionConfig = { model_name?: string }
 type CollectionSchema = {
   name: string
   fields: Field[]
-  default_sorting_field?: string | undefined
-  token_separators?: string[] | undefined
-  synonym_sets?: string[] | undefined
-  enable_nested_fields?: boolean | undefined
-  symbols_to_index?: string[] | undefined
-  voice_query_model?: VoiceQueryModelCollectionConfig | undefined
-  metadata?: { [x: string]: unknown } | undefined
+  default_sorting_field?: string
+  token_separators?: string[]
+  synonym_sets?: string[]
+  enable_nested_fields?: boolean
+  symbols_to_index?: string[]
+  curation_sets?: string[]
+  voice_query_model?: VoiceQueryModelCollectionConfig
+  metadata?: { [key: string]: unknown }
 }
+type CollectionResponse = CollectionSchema & { num_documents: bigint; created_at: bigint }
 type ApiResponse = { message: string }
 type CollectionUpdateSchema = {
-  fields?: Field[] | undefined
-  synonym_sets?: string[] | undefined
-  metadata?: { [x: string]: unknown } | undefined
+  fields?: Field[]
+  synonym_sets?: string[]
+  curation_sets?: string[]
+  metadata?: { [key: string]: unknown }
 }
 type IndexAction = 'create' | 'update' | 'upsert' | 'emplace'
 type DirtyValues = 'coerce_or_reject' | 'coerce_or_drop' | 'drop' | 'reject'
 type DropTokensMode = 'right_to_left' | 'left_to_right' | 'both_sides:3'
 type SearchParameters = {
-  q?: string | undefined
-  query_by?: string | undefined
-  validate_field_names?: boolean | undefined
-  nl_query?: boolean | undefined
-  nl_model_id?: string | undefined
-  query_by_weights?: string | undefined
-  text_match_type?: string | undefined
-  prefix?: string | undefined
-  infix?: string | undefined
-  max_extra_prefix?: number | undefined
-  max_extra_suffix?: number | undefined
-  filter_by?: string | undefined
-  enable_lazy_filter?: boolean | undefined
-  max_filter_by_candidates?: number | undefined
-  sort_by?: string | undefined
-  facet_by?: string | undefined
-  max_facet_values?: number | undefined
-  facet_query?: string | undefined
-  facet_query_num_typos?: number | undefined
-  num_typos?: string | undefined
-  page?: number | undefined
-  per_page?: number | undefined
-  limit?: number | undefined
-  offset?: number | undefined
-  group_by?: string | undefined
-  group_limit?: number | undefined
-  group_missing_values?: boolean | undefined
-  group_max_candidates?: number | undefined
-  include_fields?: string | undefined
-  exclude_fields?: string | undefined
-  highlight_full_fields?: string | undefined
-  highlight_affix_num_tokens?: number | undefined
-  highlight_start_tag?: string | undefined
-  highlight_end_tag?: string | undefined
-  enable_highlight_v1?: boolean | undefined
-  enable_analytics?: boolean | undefined
-  snippet_threshold?: number | undefined
-  synonym_sets?: string | undefined
-  drop_tokens_threshold?: number | undefined
-  drop_tokens_mode?: DropTokensMode | undefined
-  typo_tokens_threshold?: number | undefined
-  enable_typos_for_alpha_numerical_tokens?: boolean | undefined
-  filter_curated_hits?: boolean | undefined
-  enable_synonyms?: boolean | undefined
-  synonym_prefix?: boolean | undefined
-  demote_synonym_match?: boolean | undefined
-  synonym_num_typos?: number | undefined
-  pinned_hits?: string | undefined
-  hidden_hits?: string | undefined
-  curation_tags?: string | undefined
-  highlight_fields?: string | undefined
-  rerank_hybrid_matches?: boolean | undefined
-  split_join_tokens?: string | undefined
-  pre_segmented_query?: boolean | undefined
-  preset?: string | undefined
-  enable_curations?: boolean | undefined
-  prioritize_exact_match?: boolean | undefined
-  max_candidates?: number | undefined
-  prioritize_token_position?: boolean | undefined
-  prioritize_num_matching_fields?: boolean | undefined
-  enable_typos_for_numerical_tokens?: boolean | undefined
-  exhaustive_search?: boolean | undefined
-  search_cutoff_ms?: number | undefined
-  limit_hits?: number | undefined
-  use_cache?: boolean | undefined
-  cache_ttl?: number | undefined
-  min_len_1typo?: number | undefined
-  min_len_2typo?: number | undefined
-  vector_query?: string | undefined
-  remote_embedding_timeout_ms?: number | undefined
-  remote_embedding_num_tries?: number | undefined
-  facet_strategy?: string | undefined
-  stopwords?: string | undefined
-  facet_return_parent?: string | undefined
-  facet_sample_percent?: number | undefined
-  facet_sample_threshold?: number | undefined
-  facet_sample_slope?: number | undefined
-  voice_query?: string | undefined
-  conversation?: boolean | undefined
-  conversation_model_id?: string | undefined
-  conversation_id?: string | undefined
+  q?: string
+  query_by?: string
+  validate_field_names?: boolean
+  nl_query?: boolean
+  nl_model_id?: string
+  nl_query_prompt_cache_ttl?: number
+  query_by_weights?: string
+  text_match_type?: string
+  prefix?: string
+  infix?: string
+  max_extra_prefix?: number
+  max_extra_suffix?: number
+  filter_by?: string
+  enable_lazy_filter?: boolean
+  max_filter_by_candidates?: number
+  sort_by?: string
+  facet_by?: string
+  max_facet_values?: number
+  facet_query?: string
+  facet_query_num_typos?: number
+  num_typos?: string
+  page?: number
+  per_page?: number
+  limit?: number
+  offset?: number
+  group_by?: string
+  group_limit?: number
+  group_missing_values?: boolean
+  group_max_candidates?: number
+  include_fields?: string
+  exclude_fields?: string
+  highlight_full_fields?: string
+  highlight_affix_num_tokens?: number
+  highlight_start_tag?: string
+  highlight_end_tag?: string
+  enable_highlight_v1?: boolean
+  enable_analytics?: boolean
+  analytics_tag?: string
+  snippet_threshold?: number
+  synonym_sets?: string
+  drop_tokens_threshold?: number
+  drop_tokens_mode?: DropTokensMode
+  typo_tokens_threshold?: number
+  enable_typos_for_alpha_numerical_tokens?: boolean
+  filter_curated_hits?: boolean
+  enable_synonyms?: boolean
+  synonym_prefix?: boolean
+  demote_synonym_match?: boolean
+  synonym_num_typos?: number
+  pinned_hits?: string
+  hidden_hits?: string
+  curation_tags?: string
+  highlight_fields?: string
+  rerank_hybrid_matches?: boolean
+  split_join_tokens?: string
+  pre_segmented_query?: boolean
+  preset?: string
+  enable_curations?: boolean
+  prioritize_exact_match?: boolean
+  max_candidates?: number
+  prioritize_token_position?: boolean
+  prioritize_num_matching_fields?: boolean
+  enable_typos_for_numerical_tokens?: boolean
+  exhaustive_search?: boolean
+  search_cutoff_ms?: number
+  limit_hits?: number
+  use_cache?: boolean
+  cache_ttl?: number
+  min_len_1typo?: number
+  min_len_2typo?: number
+  vector_query?: string
+  remote_embedding_timeout_ms?: number
+  remote_embedding_num_tries?: number
+  facet_strategy?: string
+  stopwords?: string
+  facet_return_parent?: string
+  facet_sample_percent?: number
+  facet_sample_threshold?: number
+  facet_sample_slope?: number
+  voice_query?: string
+  conversation?: boolean
+  conversation_model_id?: string
+  conversation_id?: string
+  diversity_lambda?: number
 }
 type FacetCounts = {
-  counts?:
-    | {
-        count?: number | undefined
-        highlighted?: string | undefined
-        value?: string | undefined
-        parent?: { [x: string]: unknown } | undefined
-      }[]
-    | undefined
-  field_name?: string | undefined
-  sampled?: boolean | undefined
-  stats?:
-    | {
-        max?: number | undefined
-        min?: number | undefined
-        sum?: number | undefined
-        total_values?: number | undefined
-        avg?: number | undefined
-      }
-    | undefined
+  counts?: {
+    count?: number
+    highlighted?: string
+    value?: string
+    parent?: { [key: string]: unknown }
+  }[]
+  field_name?: string
+  sampled?: boolean
+  stats?: { max?: number; min?: number; sum?: number; total_values?: number; avg?: number }
 }
 type SearchHighlight = {
-  field?: string | undefined
-  snippet?: string | undefined
-  snippets?: string[] | undefined
-  value?: string | undefined
-  values?: string[] | undefined
-  indices?: number[] | undefined
-  matched_tokens?: { [x: string]: unknown }[] | undefined
+  field?: string
+  snippet?: string
+  snippets?: string[]
+  value?: string
+  values?: string[]
+  indices?: number[]
+  matched_tokens?: { [key: string]: unknown }[]
 }
 type SearchResultHit = {
-  highlights?: SearchHighlight[] | undefined
-  highlight?: { [x: string]: unknown } | undefined
-  document?: { [x: string]: { [x: string]: unknown } } | undefined
-  text_match?: bigint | undefined
-  text_match_info?:
-    | {
-        best_field_score?: string | undefined
-        best_field_weight?: number | undefined
-        fields_matched?: number | undefined
-        num_tokens_dropped?: bigint | undefined
-        score?: string | undefined
-        tokens_matched?: number | undefined
-        typo_prefix_score?: number | undefined
-      }
-    | undefined
-  geo_distance_meters?: { [x: string]: number } | undefined
-  vector_distance?: number | undefined
-  hybrid_search_info?: { rank_fusion_score?: number | undefined } | undefined
-  search_index?: number | undefined
+  highlights?: SearchHighlight[]
+  highlight?: { [key: string]: unknown }
+  document?: { [key: string]: { [key: string]: unknown } }
+  text_match?: bigint
+  text_match_info?: {
+    best_field_score?: string
+    best_field_weight?: number
+    fields_matched?: number
+    num_tokens_dropped?: bigint
+    score?: string
+    tokens_matched?: number
+    typo_prefix_score?: number
+  }
+  geo_distance_meters?: { [key: string]: number }
+  vector_distance?: number
+  hybrid_search_info?: { rank_fusion_score?: number }
+  search_index?: number
 }
-type SearchGroupedHit = {
-  found?: number | undefined
-  group_key: { [x: string]: unknown }[]
-  hits: SearchResultHit[]
-}
+type SearchGroupedHit = { found?: number; group_key: any[]; hits: SearchResultHit[] }
 type SearchRequestParams = {
   collection_name: string
-  first_q?: string | undefined
+  first_q?: string
   q: string
   per_page: number
-  voice_query?: { transcribed_query?: string | undefined } | undefined
+  voice_query?: { transcribed_query?: string }
 }
 type SearchResultConversation = {
   answer: string
-  conversation_history: { [x: string]: unknown }[]
+  conversation_history: { [key: string]: unknown }[]
   conversation_id: string
   query: string
 }
 type SearchResult = {
-  facet_counts?: FacetCounts[] | undefined
-  found?: number | undefined
-  found_docs?: number | undefined
-  search_time_ms?: number | undefined
-  out_of?: number | undefined
-  search_cutoff?: boolean | undefined
-  page?: number | undefined
-  grouped_hits?: SearchGroupedHit[] | undefined
-  hits?: SearchResultHit[] | undefined
-  request_params?: SearchRequestParams | undefined
-  conversation?: SearchResultConversation | undefined
-  union_request_params?: SearchRequestParams[] | undefined
-  metadata?: { [x: string]: unknown } | undefined
+  facet_counts?: FacetCounts[]
+  found?: number
+  found_docs?: number
+  search_time_ms?: number
+  out_of?: number
+  search_cutoff?: boolean
+  page?: number
+  grouped_hits?: SearchGroupedHit[]
+  hits?: SearchResultHit[]
+  request_params?: SearchRequestParams
+  conversation?: SearchResultConversation
+  union_request_params?: SearchRequestParams[]
+  metadata?: { [key: string]: unknown }
 }
-type SynonymItemSchema = {
-  id: string
-  synonyms: string[]
-  root?: string | undefined
-  locale?: string | undefined
-  symbols_to_index?: string[] | undefined
-}
-type SynonymSetSchema = { items: SynonymItemSchema[]; name: string }
-type SynonymSetCreateSchema = { items: SynonymItemSchema[] }
-type SynonymSetDeleteSchema = { name: string }
 type SynonymItemUpsertSchema = {
   synonyms: string[]
-  root?: string | undefined
-  locale?: string | undefined
-  symbols_to_index?: string[] | undefined
+  root?: string
+  locale?: string
+  symbols_to_index?: string[]
 }
+type SynonymItemSchema = { id: string } & SynonymItemUpsertSchema
+type SynonymSetCreateSchema = { items: SynonymItemSchema[] }
+type SynonymSetSchema = SynonymSetCreateSchema & { name: string }
+type SynonymSetDeleteSchema = { name: string }
 type SynonymItemDeleteSchema = { id: string }
 type CurationRule = {
-  tags?: string[] | undefined
-  query?: string | undefined
-  match?: 'exact' | 'contains' | undefined
-  filter_by?: string | undefined
+  tags?: string[]
+  query?: string
+  match?: 'exact' | 'contains'
+  filter_by?: string
+  synonyms?: boolean
+  stem?: boolean
+  stemming_dictionary?: string
 }
 type CurationInclude = { id: string; position: number }
 type CurationExclude = { id: string }
 type CurationItemCreateSchema = {
   rule: CurationRule
-  includes?: CurationInclude[] | undefined
-  excludes?: CurationExclude[] | undefined
-  filter_by?: string | undefined
-  remove_matched_tokens?: boolean | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  sort_by?: string | undefined
-  replace_query?: string | undefined
-  filter_curated_hits?: boolean | undefined
-  effective_from_ts?: number | undefined
-  effective_to_ts?: number | undefined
-  stop_processing?: boolean | undefined
-  id?: string | undefined
+  includes?: CurationInclude[]
+  excludes?: CurationExclude[]
+  filter_by?: string
+  remove_matched_tokens?: boolean
+  metadata?: { [key: string]: unknown }
+  sort_by?: string
+  replace_query?: string
+  filter_curated_hits?: boolean
+  effective_from_ts?: number
+  effective_to_ts?: number
+  stop_processing?: boolean
+  id?: string
+  diversity?: {
+    similarity_metric?: {
+      field: string
+      method: 'equality' | 'jaccard' | 'vector_distance'
+      weight?: number
+    }[]
+  }
 }
-type CurationSetSchema = {
-  items: CurationItemCreateSchema[]
-  description?: string | undefined
-  name: string
-}
-type CurationSetCreateSchema = {
-  items: CurationItemCreateSchema[]
-  description?: string | undefined
-}
+type CurationSetCreateSchema = { items: CurationItemCreateSchema[]; description?: string }
+type CurationSetSchema = CurationSetCreateSchema & { name: string }
 type CurationSetDeleteSchema = { name: string }
-type CurationItemSchema = {
-  rule: CurationRule
-  includes?: CurationInclude[] | undefined
-  excludes?: CurationExclude[] | undefined
-  filter_by?: string | undefined
-  remove_matched_tokens?: boolean | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  sort_by?: string | undefined
-  replace_query?: string | undefined
-  filter_curated_hits?: boolean | undefined
-  effective_from_ts?: number | undefined
-  effective_to_ts?: number | undefined
-  stop_processing?: boolean | undefined
-  id: string
-}
+type CurationItemSchema = CurationItemCreateSchema & { id: string }
 type CurationItemDeleteSchema = { id: string }
-type ConversationModelSchema = {
-  id: string
-  model_name: string
-  api_key?: string | undefined
-  history_collection: string
-  account_id?: string | undefined
-  system_prompt?: string | undefined
-  ttl?: number | undefined
-  max_bytes: number
-  vllm_url?: string | undefined
-}
-type ConversationModelCreateSchema = {
-  id?: string | undefined
-  model_name: string
-  api_key?: string | undefined
-  history_collection: string
-  account_id?: string | undefined
-  system_prompt?: string | undefined
-  ttl?: number | undefined
-  max_bytes: number
-  vllm_url?: string | undefined
-}
 type ConversationModelUpdateSchema = {
-  id?: string | undefined
-  model_name?: string | undefined
-  api_key?: string | undefined
-  history_collection?: string | undefined
-  account_id?: string | undefined
-  system_prompt?: string | undefined
-  ttl?: number | undefined
-  max_bytes?: number | undefined
-  vllm_url?: string | undefined
+  id?: string
+  model_name?: string
+  api_key?: string
+  history_collection?: string
+  account_id?: string
+  system_prompt?: string
+  ttl?: number
+  max_bytes?: number
+  vllm_url?: string
+  openai_url?: string
+  openai_path?: string
+  url?: string
 }
-type ApiKey = {
-  value?: string | undefined
-  description: string
-  actions: string[]
-  collections: string[]
-  expires_at?: bigint | undefined
-  id?: bigint | undefined
-  value_prefix?: string | undefined
+type ConversationModelCreateSchema = ConversationModelUpdateSchema & {
+  model_name: string
+  max_bytes: number
+  history_collection: string
 }
-type ApiKeysResponse = { keys: ApiKey[] }
+type ConversationModelSchema = ConversationModelCreateSchema & { id: string }
 type ApiKeySchema = {
-  value?: string | undefined
+  value?: string
   description: string
   actions: string[]
   collections: string[]
-  expires_at?: bigint | undefined
+  expires_at?: bigint
+  autodelete?: boolean
 }
+type ApiKey = ApiKeySchema & { id?: bigint; value_prefix?: string }
+type ApiKeysResponse = { keys: ApiKey[] }
 type ApiKeyDeleteResponse = { id: bigint }
 type CollectionAlias = { name: string; collection_name: string }
 type CollectionAliasesResponse = { aliases: CollectionAlias[] }
 type CollectionAliasSchema = { collection_name: string }
 type HealthStatus = { ok: boolean }
-type SchemaChangeStatus = {
-  collection?: string | undefined
-  validated_docs?: number | undefined
-  altered_docs?: number | undefined
-}
+type SchemaChangeStatus = { collection?: string; validated_docs?: number; altered_docs?: number }
 type SuccessStatus = { success: boolean }
 type MultiSearchParameters = {
-  q?: string | undefined
-  query_by?: string | undefined
-  query_by_weights?: string | undefined
-  text_match_type?: string | undefined
-  prefix?: string | undefined
-  infix?: string | undefined
-  max_extra_prefix?: number | undefined
-  max_extra_suffix?: number | undefined
-  filter_by?: string | undefined
-  enable_lazy_filter?: boolean | undefined
-  max_filter_by_candidates?: number | undefined
-  sort_by?: string | undefined
-  facet_by?: string | undefined
-  max_facet_values?: number | undefined
-  facet_query?: string | undefined
-  facet_query_num_typos?: number | undefined
-  num_typos?: string | undefined
-  page?: number | undefined
-  per_page?: number | undefined
-  limit?: number | undefined
-  offset?: number | undefined
-  group_by?: string | undefined
-  group_limit?: number | undefined
-  group_missing_values?: boolean | undefined
-  group_max_candidates?: number | undefined
-  include_fields?: string | undefined
-  exclude_fields?: string | undefined
-  highlight_full_fields?: string | undefined
-  highlight_affix_num_tokens?: number | undefined
-  highlight_start_tag?: string | undefined
-  highlight_end_tag?: string | undefined
-  snippet_threshold?: number | undefined
-  drop_tokens_threshold?: number | undefined
-  drop_tokens_mode?: DropTokensMode | undefined
-  typo_tokens_threshold?: number | undefined
-  enable_typos_for_alpha_numerical_tokens?: boolean | undefined
-  filter_curated_hits?: boolean | undefined
-  enable_synonyms?: boolean | undefined
-  enable_analytics?: boolean | undefined
-  synonym_prefix?: boolean | undefined
-  demote_synonym_match?: boolean | undefined
-  synonym_num_typos?: number | undefined
-  pinned_hits?: string | undefined
-  hidden_hits?: string | undefined
-  curation_tags?: string | undefined
-  highlight_fields?: string | undefined
-  rerank_hybrid_matches?: boolean | undefined
-  pre_segmented_query?: boolean | undefined
-  preset?: string | undefined
-  enable_curations?: boolean | undefined
-  prioritize_exact_match?: boolean | undefined
-  prioritize_token_position?: boolean | undefined
-  prioritize_num_matching_fields?: boolean | undefined
-  enable_typos_for_numerical_tokens?: boolean | undefined
-  exhaustive_search?: boolean | undefined
-  search_cutoff_ms?: number | undefined
-  limit_hits?: number | undefined
-  use_cache?: boolean | undefined
-  cache_ttl?: number | undefined
-  min_len_1typo?: number | undefined
-  min_len_2typo?: number | undefined
-  vector_query?: string | undefined
-  remote_embedding_timeout_ms?: number | undefined
-  remote_embedding_num_tries?: number | undefined
-  facet_strategy?: string | undefined
-  stopwords?: string | undefined
-  facet_return_parent?: string | undefined
-  facet_sample_percent?: number | undefined
-  facet_sample_threshold?: number | undefined
-  facet_sample_slope?: number | undefined
-  voice_query?: string | undefined
-  conversation?: boolean | undefined
-  conversation_model_id?: string | undefined
-  conversation_id?: string | undefined
-  validate_field_names?: boolean | undefined
+  q?: string
+  query_by?: string
+  nl_query?: boolean
+  nl_model_id?: string
+  nl_query_prompt_cache_ttl?: number
+  query_by_weights?: string
+  text_match_type?: string
+  prefix?: string
+  infix?: string
+  max_extra_prefix?: number
+  max_extra_suffix?: number
+  filter_by?: string
+  enable_lazy_filter?: boolean
+  max_filter_by_candidates?: number
+  sort_by?: string
+  facet_by?: string
+  max_facet_values?: number
+  facet_query?: string
+  facet_query_num_typos?: number
+  num_typos?: string
+  page?: number
+  per_page?: number
+  limit?: number
+  offset?: number
+  group_by?: string
+  group_limit?: number
+  group_missing_values?: boolean
+  group_max_candidates?: number
+  include_fields?: string
+  exclude_fields?: string
+  highlight_full_fields?: string
+  highlight_affix_num_tokens?: number
+  highlight_start_tag?: string
+  highlight_end_tag?: string
+  enable_highlight_v1?: boolean
+  snippet_threshold?: number
+  drop_tokens_threshold?: number
+  drop_tokens_mode?: DropTokensMode
+  typo_tokens_threshold?: number
+  enable_typos_for_alpha_numerical_tokens?: boolean
+  filter_curated_hits?: boolean
+  enable_synonyms?: boolean
+  synonym_sets?: string
+  enable_analytics?: boolean
+  analytics_tag?: string
+  synonym_prefix?: boolean
+  demote_synonym_match?: boolean
+  synonym_num_typos?: number
+  pinned_hits?: string
+  hidden_hits?: string
+  curation_tags?: string
+  highlight_fields?: string
+  rerank_hybrid_matches?: boolean
+  split_join_tokens?: string
+  pre_segmented_query?: boolean
+  preset?: string
+  enable_curations?: boolean
+  prioritize_exact_match?: boolean
+  max_candidates?: number
+  prioritize_token_position?: boolean
+  prioritize_num_matching_fields?: boolean
+  enable_typos_for_numerical_tokens?: boolean
+  exhaustive_search?: boolean
+  search_cutoff_ms?: number
+  limit_hits?: number
+  use_cache?: boolean
+  cache_ttl?: number
+  min_len_1typo?: number
+  min_len_2typo?: number
+  vector_query?: string
+  remote_embedding_timeout_ms?: number
+  remote_embedding_num_tries?: number
+  facet_strategy?: string
+  stopwords?: string
+  facet_return_parent?: string
+  facet_sample_percent?: number
+  facet_sample_threshold?: number
+  facet_sample_slope?: number
+  voice_query?: string
+  conversation?: boolean
+  conversation_model_id?: string
+  conversation_id?: string
+  conversation_stream?: boolean
+  collection?: string
+  limit_multi_searches?: number
+  validate_field_names?: boolean
+  diversity_lambda?: number
 }
-type MultiSearchCollectionParameters = {
-  q?: string | undefined
-  query_by?: string | undefined
-  query_by_weights?: string | undefined
-  text_match_type?: string | undefined
-  prefix?: string | undefined
-  infix?: string | undefined
-  max_extra_prefix?: number | undefined
-  max_extra_suffix?: number | undefined
-  filter_by?: string | undefined
-  enable_lazy_filter?: boolean | undefined
-  max_filter_by_candidates?: number | undefined
-  sort_by?: string | undefined
-  facet_by?: string | undefined
-  max_facet_values?: number | undefined
-  facet_query?: string | undefined
-  facet_query_num_typos?: number | undefined
-  num_typos?: string | undefined
-  page?: number | undefined
-  per_page?: number | undefined
-  limit?: number | undefined
-  offset?: number | undefined
-  group_by?: string | undefined
-  group_limit?: number | undefined
-  group_missing_values?: boolean | undefined
-  group_max_candidates?: number | undefined
-  include_fields?: string | undefined
-  exclude_fields?: string | undefined
-  highlight_full_fields?: string | undefined
-  highlight_affix_num_tokens?: number | undefined
-  highlight_start_tag?: string | undefined
-  highlight_end_tag?: string | undefined
-  snippet_threshold?: number | undefined
-  drop_tokens_threshold?: number | undefined
-  drop_tokens_mode?: DropTokensMode | undefined
-  typo_tokens_threshold?: number | undefined
-  enable_typos_for_alpha_numerical_tokens?: boolean | undefined
-  filter_curated_hits?: boolean | undefined
-  enable_synonyms?: boolean | undefined
-  enable_analytics?: boolean | undefined
-  synonym_prefix?: boolean | undefined
-  demote_synonym_match?: boolean | undefined
-  synonym_num_typos?: number | undefined
-  pinned_hits?: string | undefined
-  hidden_hits?: string | undefined
-  curation_tags?: string | undefined
-  highlight_fields?: string | undefined
-  rerank_hybrid_matches?: boolean | undefined
-  pre_segmented_query?: boolean | undefined
-  preset?: string | undefined
-  enable_curations?: boolean | undefined
-  prioritize_exact_match?: boolean | undefined
-  prioritize_token_position?: boolean | undefined
-  prioritize_num_matching_fields?: boolean | undefined
-  enable_typos_for_numerical_tokens?: boolean | undefined
-  exhaustive_search?: boolean | undefined
-  search_cutoff_ms?: number | undefined
-  limit_hits?: number | undefined
-  use_cache?: boolean | undefined
-  cache_ttl?: number | undefined
-  min_len_1typo?: number | undefined
-  min_len_2typo?: number | undefined
-  vector_query?: string | undefined
-  remote_embedding_timeout_ms?: number | undefined
-  remote_embedding_num_tries?: number | undefined
-  facet_strategy?: string | undefined
-  stopwords?: string | undefined
-  facet_return_parent?: string | undefined
-  facet_sample_percent?: number | undefined
-  facet_sample_threshold?: number | undefined
-  facet_sample_slope?: number | undefined
-  voice_query?: string | undefined
-  conversation?: boolean | undefined
-  conversation_model_id?: string | undefined
-  conversation_id?: string | undefined
-  validate_field_names?: boolean | undefined
-  collection?: string | undefined
-  'x-typesense-api-key'?: string | undefined
-}
+type MultiSearchCollectionParameters = MultiSearchParameters & { 'x-typesense-api-key'?: string }
 type MultiSearchSearchesParameter = {
-  union?: boolean | undefined
+  union?: boolean
+  remove_duplicates?: boolean
   searches: MultiSearchCollectionParameters[]
 }
-type MultiSearchResultItem = {
-  facet_counts?: FacetCounts[] | undefined
-  found?: number | undefined
-  found_docs?: number | undefined
-  search_time_ms?: number | undefined
-  out_of?: number | undefined
-  search_cutoff?: boolean | undefined
-  page?: number | undefined
-  grouped_hits?: SearchGroupedHit[] | undefined
-  hits?: SearchResultHit[] | undefined
-  request_params?: SearchRequestParams | undefined
-  conversation?: SearchResultConversation | undefined
-  union_request_params?: SearchRequestParams[] | undefined
-  metadata?: { [x: string]: unknown } | undefined
-  code?: bigint | undefined
-  error?: string | undefined
-}
+type MultiSearchResultItem = SearchResult & { code?: bigint; error?: string }
 type MultiSearchResult = {
   results: MultiSearchResultItem[]
-  conversation?: SearchResultConversation | undefined
+  conversation?: SearchResultConversation
 }
 type AnalyticsEvent = {
   name: string
   event_type: string
   data: {
-    user_id?: string | undefined
-    doc_id?: string | undefined
-    doc_ids?: string[] | undefined
-    q?: string | undefined
-    analytics_tag?: string | undefined
+    user_id?: string
+    doc_id?: string
+    doc_ids?: string[]
+    q?: string
+    analytics_tag?: string
   }
 }
 type AnalyticsEventCreateResponse = { ok: boolean }
 type AnalyticsEventsResponse = {
   events: {
-    name?: string | undefined
-    event_type?: string | undefined
-    collection?: string | undefined
-    timestamp?: bigint | undefined
-    user_id?: string | undefined
-    doc_id?: string | undefined
-    doc_ids?: string[] | undefined
-    query?: string | undefined
+    name?: string
+    event_type?: string
+    collection?: string
+    timestamp?: bigint
+    user_id?: string
+    doc_id?: string
+    doc_ids?: string[]
+    query?: string
   }[]
 }
 type AnalyticsStatus = {
-  popular_prefix_queries?: number | undefined
-  nohits_prefix_queries?: number | undefined
-  log_prefix_queries?: number | undefined
-  query_log_events?: number | undefined
-  query_counter_events?: number | undefined
-  doc_log_events?: number | undefined
-  doc_counter_events?: number | undefined
+  popular_prefix_queries?: number
+  nohits_prefix_queries?: number
+  log_prefix_queries?: number
+  query_log_events?: number
+  query_counter_events?: number
+  doc_log_events?: number
+  doc_counter_events?: number
 }
 type AnalyticsRuleType = 'popular_queries' | 'nohits_queries' | 'counter' | 'log'
 type AnalyticsRuleCreate = {
@@ -584,118 +444,82 @@ type AnalyticsRuleCreate = {
   type: AnalyticsRuleType
   collection: string
   event_type: string
-  rule_tag?: string | undefined
-  params?:
-    | {
-        destination_collection?: string | undefined
-        limit?: number | undefined
-        capture_search_requests?: boolean | undefined
-        meta_fields?: string[] | undefined
-        expand_query?: boolean | undefined
-        counter_field?: string | undefined
-        weight?: number | undefined
-      }
-    | undefined
+  rule_tag?: string
+  params?: {
+    destination_collection?: string
+    limit?: number
+    capture_search_requests?: boolean
+    meta_fields?: string[]
+    expand_query?: boolean
+    counter_field?: string
+    weight?: number
+  }
 }
-type AnalyticsRule = {
-  name: string
-  type: AnalyticsRuleType
-  collection: string
-  event_type: string
-  rule_tag?: string | undefined
-  params?:
-    | {
-        destination_collection?: string | undefined
-        limit?: number | undefined
-        capture_search_requests?: boolean | undefined
-        meta_fields?: string[] | undefined
-        expand_query?: boolean | undefined
-        counter_field?: string | undefined
-        weight?: number | undefined
-      }
-    | undefined
-}
+type AnalyticsRule = AnalyticsRuleCreate & { [key: string]: unknown }
 type AnalyticsRuleUpdate = {
-  name?: string | undefined
-  rule_tag?: string | undefined
-  params?:
-    | {
-        destination_collection?: string | undefined
-        limit?: number | undefined
-        capture_search_requests?: boolean | undefined
-        meta_fields?: string[] | undefined
-        expand_query?: boolean | undefined
-        counter_field?: string | undefined
-        weight?: number | undefined
-      }
-    | undefined
+  name?: string
+  type?: AnalyticsRuleType
+  collection?: string
+  event_type?: string
+  rule_tag?: string
+  params?: {
+    destination_collection?: string
+    limit?: number
+    capture_search_requests?: boolean
+    meta_fields?: string[]
+    expand_query?: boolean
+    counter_field?: string
+    weight?: number
+  }
 }
 type APIStatsResponse = {
-  delete_latency_ms?: number | undefined
-  delete_requests_per_second?: number | undefined
-  import_latency_ms?: number | undefined
-  import_requests_per_second?: number | undefined
-  latency_ms?: { [x: string]: unknown } | undefined
-  overloaded_requests_per_second?: number | undefined
-  pending_write_batches?: number | undefined
-  requests_per_second?: { [x: string]: unknown } | undefined
-  search_latency_ms?: number | undefined
-  search_requests_per_second?: number | undefined
-  total_requests_per_second?: number | undefined
-  write_latency_ms?: number | undefined
-  write_requests_per_second?: number | undefined
+  delete_latency_ms?: number
+  delete_requests_per_second?: number
+  import_latency_ms?: number
+  import_requests_per_second?: number
+  latency_ms?: { [key: string]: unknown }
+  overloaded_requests_per_second?: number
+  pending_write_batches?: number
+  requests_per_second?: { [key: string]: unknown }
+  search_latency_ms?: number
+  search_requests_per_second?: number
+  total_requests_per_second?: number
+  write_latency_ms?: number
+  write_requests_per_second?: number
 }
-type StopwordsSetSchema = { id: string; stopwords: string[]; locale?: string | undefined }
+type StopwordsSetSchema = { id: string; stopwords: string[]; locale?: string }
 type StopwordsSetsRetrieveAllSchema = { stopwords: StopwordsSetSchema[] }
-type StopwordsSetUpsertSchema = { stopwords: string[]; locale?: string | undefined }
+type StopwordsSetUpsertSchema = { stopwords: string[]; locale?: string }
 type StopwordsSetRetrieveSchema = { stopwords: StopwordsSetSchema }
-type PresetSchema = { value: SearchParameters | MultiSearchSearchesParameter; name: string }
-type PresetsRetrieveSchema = { presets: PresetSchema[] }
 type PresetUpsertSchema = { value: SearchParameters | MultiSearchSearchesParameter }
+type PresetSchema = PresetUpsertSchema & { name: string }
+type PresetsRetrieveSchema = { presets: PresetSchema[] }
 type PresetDeleteSchema = { name: string }
 type StemmingDictionary = { id: string; words: { word: string; root: string }[] }
-type NLSearchModelSchema = {
-  model_name?: string | undefined
-  api_key?: string | undefined
-  api_url?: string | undefined
-  max_bytes?: number | undefined
-  temperature?: number | undefined
-  system_prompt?: string | undefined
-  top_p?: number | undefined
-  top_k?: number | undefined
-  stop_sequences?: string[] | undefined
-  api_version?: string | undefined
-  project_id?: string | undefined
-  access_token?: string | undefined
-  refresh_token?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  region?: string | undefined
-  max_output_tokens?: number | undefined
-  account_id?: string | undefined
-  id: string
+type NLSearchModelBase = {
+  model_name?: string
+  api_key?: string
+  api_url?: string
+  url?: string
+  max_bytes?: number
+  temperature?: number
+  system_prompt?: string
+  top_p?: number
+  top_k?: number
+  stop_sequences?: string[]
+  api_version?: string
+  project_id?: string
+  access_token?: string
+  refresh_token?: string
+  client_id?: string
+  client_secret?: string
+  service_account?: { client_email: string; private_key: string; token_uri?: string }
+  region?: string
+  max_output_tokens?: number
+  account_id?: string
 }
-type NLSearchModelCreateSchema = {
-  model_name?: string | undefined
-  api_key?: string | undefined
-  api_url?: string | undefined
-  max_bytes?: number | undefined
-  temperature?: number | undefined
-  system_prompt?: string | undefined
-  top_p?: number | undefined
-  top_k?: number | undefined
-  stop_sequences?: string[] | undefined
-  api_version?: string | undefined
-  project_id?: string | undefined
-  access_token?: string | undefined
-  refresh_token?: string | undefined
-  client_id?: string | undefined
-  client_secret?: string | undefined
-  region?: string | undefined
-  max_output_tokens?: number | undefined
-  account_id?: string | undefined
-  id?: string | undefined
-}
+type NLSearchModelCreateSchema = NLSearchModelBase & { id?: string }
+type NLSearchModelSchema = NLSearchModelCreateSchema & { id: string }
 type NLSearchModelDeleteSchema = { id: string }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
@@ -704,13 +528,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get: {
         input: {
           query: {
-            getCollectionsParameters?:
-              | {
-                  exclude_fields?: string | undefined
-                  limit?: number | undefined
-                  offset?: number | undefined
-                }
-              | undefined
+            getCollectionsParameters?: { exclude_fields?: string; limit?: number; offset?: number }
           }
         }
         output: CollectionResponse[]
@@ -719,19 +537,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       }
       $post:
         | {
-            input: { json: CollectionSchema }
+            input: { query: { src_name?: string; copy_documents?: string } } & {
+              json: CollectionSchema
+            }
             output: CollectionResponse
             outputFormat: 'json'
             status: 201
           }
         | {
-            input: { json: CollectionSchema }
+            input: { query: { src_name?: string; copy_documents?: string } } & {
+              json: CollectionSchema
+            }
             output: ApiResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { json: CollectionSchema }
+            input: { query: { src_name?: string; copy_documents?: string } } & {
+              json: CollectionSchema
+            }
             output: ApiResponse
             outputFormat: 'json'
             status: 409
@@ -773,13 +597,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $delete:
         | {
-            input: { param: { collectionName: string } }
+            input: { param: { collectionName: string } } & { query: { compact_store?: string } }
             output: CollectionResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { collectionName: string } }
+            input: { param: { collectionName: string } } & { query: { compact_store?: string } }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
@@ -790,16 +614,26 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { param: { collectionName: string } } & {
-              query: { action?: IndexAction | undefined; dirty_values?: DirtyValues | undefined }
-            } & { json: { [x: string]: unknown } }
-            output: { [x: string]: unknown }
+              query: {
+                action?: IndexAction
+                dirty_values?: DirtyValues
+                remote_embedding_timeout_ms?: unknown
+                remote_embedding_num_tries?: unknown
+              }
+            } & { json: { [key: string]: unknown } }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 201
           }
         | {
             input: { param: { collectionName: string } } & {
-              query: { action?: IndexAction | undefined; dirty_values?: DirtyValues | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: {
+                action?: IndexAction
+                dirty_values?: DirtyValues
+                remote_embedding_timeout_ms?: unknown
+                remote_embedding_num_tries?: unknown
+              }
+            } & { json: { [key: string]: unknown } }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
@@ -807,24 +641,24 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { collectionName: string } } & {
-              query: { updateDocumentsParameters?: { filter_by?: string | undefined } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { updateDocumentsParameters?: { filter_by?: string } }
+            } & { json: { [key: string]: unknown } }
             output: { num_updated: number }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { collectionName: string } } & {
-              query: { updateDocumentsParameters?: { filter_by?: string | undefined } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { updateDocumentsParameters?: { filter_by?: string } }
+            } & { json: { [key: string]: unknown } }
             output: ApiResponse
             outputFormat: 'json'
             status: 400
           }
         | {
             input: { param: { collectionName: string } } & {
-              query: { updateDocumentsParameters?: { filter_by?: string | undefined } | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { updateDocumentsParameters?: { filter_by?: string } }
+            } & { json: { [key: string]: unknown } }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
@@ -833,14 +667,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collectionName: string } } & {
               query: {
-                deleteDocumentsParameters?:
-                  | {
-                      filter_by: string
-                      batch_size?: number | undefined
-                      ignore_not_found?: boolean | undefined
-                      truncate?: boolean | undefined
-                    }
-                  | undefined
+                deleteDocumentsParameters?: {
+                  filter_by: string
+                  batch_size?: number
+                  ignore_not_found?: boolean
+                  truncate?: boolean
+                }
               }
             }
             output: { num_deleted: number }
@@ -850,14 +682,12 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collectionName: string } } & {
               query: {
-                deleteDocumentsParameters?:
-                  | {
-                      filter_by: string
-                      batch_size?: number | undefined
-                      ignore_not_found?: boolean | undefined
-                      truncate?: boolean | undefined
-                    }
-                  | undefined
+                deleteDocumentsParameters?: {
+                  filter_by: string
+                  batch_size?: number
+                  ignore_not_found?: boolean
+                  truncate?: boolean
+                }
               }
             }
             output: ApiResponse
@@ -1115,29 +945,25 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collectionName: string } } & {
               query: {
-                exportDocumentsParameters?:
-                  | {
-                      filter_by?: string | undefined
-                      include_fields?: string | undefined
-                      exclude_fields?: string | undefined
-                    }
-                  | undefined
+                exportDocumentsParameters?: {
+                  filter_by?: string
+                  include_fields?: string
+                  exclude_fields?: string
+                }
               }
             }
-            output: string
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { collectionName: string } } & {
               query: {
-                exportDocumentsParameters?:
-                  | {
-                      filter_by?: string | undefined
-                      include_fields?: string | undefined
-                      exclude_fields?: string | undefined
-                    }
-                  | undefined
+                exportDocumentsParameters?: {
+                  filter_by?: string
+                  include_fields?: string
+                  exclude_fields?: string
+                }
               }
             }
             output: ApiResponse
@@ -1151,37 +977,37 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collectionName: string } } & {
               query: {
-                importDocumentsParameters?:
-                  | {
-                      batch_size?: number | undefined
-                      return_id?: boolean | undefined
-                      remote_embedding_batch_size?: number | undefined
-                      return_doc?: boolean | undefined
-                      action?: IndexAction | undefined
-                      dirty_values?: DirtyValues | undefined
-                    }
-                  | undefined
+                importDocumentsParameters?: {
+                  batch_size?: number
+                  return_id?: boolean
+                  remote_embedding_batch_size?: number
+                  remote_embedding_timeout_ms?: number
+                  remote_embedding_num_tries?: number
+                  return_doc?: boolean
+                  action?: IndexAction
+                  dirty_values?: DirtyValues
+                }
               }
-            } & { json: string }
-            output: string
-            outputFormat: 'text'
+            }
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {
             input: { param: { collectionName: string } } & {
               query: {
-                importDocumentsParameters?:
-                  | {
-                      batch_size?: number | undefined
-                      return_id?: boolean | undefined
-                      remote_embedding_batch_size?: number | undefined
-                      return_doc?: boolean | undefined
-                      action?: IndexAction | undefined
-                      dirty_values?: DirtyValues | undefined
-                    }
-                  | undefined
+                importDocumentsParameters?: {
+                  batch_size?: number
+                  return_id?: boolean
+                  remote_embedding_batch_size?: number
+                  remote_embedding_timeout_ms?: number
+                  remote_embedding_num_tries?: number
+                  return_doc?: boolean
+                  action?: IndexAction
+                  dirty_values?: DirtyValues
+                }
               }
-            } & { json: string }
+            }
             output: ApiResponse
             outputFormat: 'json'
             status: 400
@@ -1189,18 +1015,18 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { collectionName: string } } & {
               query: {
-                importDocumentsParameters?:
-                  | {
-                      batch_size?: number | undefined
-                      return_id?: boolean | undefined
-                      remote_embedding_batch_size?: number | undefined
-                      return_doc?: boolean | undefined
-                      action?: IndexAction | undefined
-                      dirty_values?: DirtyValues | undefined
-                    }
-                  | undefined
+                importDocumentsParameters?: {
+                  batch_size?: number
+                  return_id?: boolean
+                  remote_embedding_batch_size?: number
+                  remote_embedding_timeout_ms?: number
+                  remote_embedding_num_tries?: number
+                  return_doc?: boolean
+                  action?: IndexAction
+                  dirty_values?: DirtyValues
+                }
               }
-            } & { json: string }
+            }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
@@ -1210,13 +1036,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/collections/:collectionName/documents/:documentId': {
       $get:
         | {
-            input: { param: { collectionName: string; documentId: string } }
-            output: { [x: string]: unknown }
+            input: { param: { collectionName: string; documentId: string } } & {
+              query: { include_fields?: string; exclude_fields?: string }
+            }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { collectionName: string; documentId: string } }
+            input: { param: { collectionName: string; documentId: string } } & {
+              query: { include_fields?: string; exclude_fields?: string }
+            }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
@@ -1224,29 +1054,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $patch:
         | {
             input: { param: { collectionName: string; documentId: string } } & {
-              query: { dirty_values?: DirtyValues | undefined }
-            } & { json: { [x: string]: unknown } }
-            output: { [x: string]: unknown }
+              query: { dirty_values?: DirtyValues }
+            } & { json: { [key: string]: unknown } }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
             input: { param: { collectionName: string; documentId: string } } & {
-              query: { dirty_values?: DirtyValues | undefined }
-            } & { json: { [x: string]: unknown } }
+              query: { dirty_values?: DirtyValues }
+            } & { json: { [key: string]: unknown } }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
           }
       $delete:
         | {
-            input: { param: { collectionName: string; documentId: string } }
-            output: { [x: string]: unknown }
+            input: { param: { collectionName: string; documentId: string } } & {
+              query: { ignore_not_found?: string }
+            }
+            output: { [key: string]: unknown }
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { collectionName: string; documentId: string } }
+            input: { param: { collectionName: string; documentId: string } } & {
+              query: { ignore_not_found?: string }
+            }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
@@ -1301,28 +1135,33 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/keys/:keyId': {
       $get:
-        | { input: { param: { keyId: bigint } }; output: ApiKey; outputFormat: 'json'; status: 200 }
         | {
-            input: { param: { keyId: bigint } }
+            input: { param: { keyId: unknown } }
+            output: ApiKey
+            outputFormat: 'json'
+            status: 200
+          }
+        | {
+            input: { param: { keyId: unknown } }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
           }
       $delete:
         | {
-            input: { param: { keyId: bigint } }
+            input: { param: { keyId: unknown } }
             output: ApiKeyDeleteResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { keyId: bigint } }
+            input: { param: { keyId: unknown } }
             output: ApiResponse
             outputFormat: 'json'
             status: 400
           }
         | {
-            input: { param: { keyId: bigint } }
+            input: { param: { keyId: unknown } }
             output: ApiResponse
             outputFormat: 'json'
             status: 404
@@ -1382,12 +1221,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/debug': {
-      $get: {
-        input: {}
-        output: { version?: string | undefined }
-        outputFormat: 'json'
-        status: 200
-      }
+      $get: { input: {}; output: { version?: string }; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/health': { $get: { input: {}; output: HealthStatus; outputFormat: 'json'; status: 200 } }
@@ -1462,13 +1296,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
       $get:
         | {
-            input: { query: { user_id: string; name: string; n: number } }
+            input: { query: { user_id: string; name: string; n: unknown } }
             output: AnalyticsEventsResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { user_id: string; name: string; n: number } }
+            input: { query: { user_id: string; name: string; n: unknown } }
             output: ApiResponse
             outputFormat: 'json'
             status: 400
@@ -1487,7 +1321,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { json: AnalyticsRuleCreate | AnalyticsRuleCreate[] }
-            output: AnalyticsRule | (AnalyticsRule | { error?: string | undefined })[]
+            output: AnalyticsRule | (AnalyticsRule | { error?: string })[]
             outputFormat: 'json'
             status: 200
           }
@@ -1498,7 +1332,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
             status: 400
           }
       $get: {
-        input: { query: { rule_tag?: string | undefined } }
+        input: { query: { rule_tag?: string } }
         output: AnalyticsRule[]
         outputFormat: 'json'
         status: 200
@@ -1548,7 +1382,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/metrics.json': {
-      $get: { input: {}; output: { [x: string]: unknown }; outputFormat: 'json'; status: 200 }
+      $get: { input: {}; output: { [key: string]: unknown }; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/stats.json': {
@@ -1648,12 +1482,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     }
   } & {
     '/stemming/dictionaries': {
-      $get: {
-        input: {}
-        output: { dictionaries?: string[] | undefined }
-        outputFormat: 'json'
-        status: 200
-      }
+      $get: { input: {}; output: { dictionaries?: string[] }; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/stemming/dictionaries/:dictionaryId': {
@@ -1676,8 +1505,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $post:
         | {
             input: { query: { id: string } } & { json: string }
-            output: string
-            outputFormat: 'text'
+            output: {}
+            outputFormat: string
             status: 200
           }
         | {

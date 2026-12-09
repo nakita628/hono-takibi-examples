@@ -5109,7 +5109,7 @@ OAuth Scope: `users`.
 |---|---|---|---|---|
 |userId|path|string|true|ID of the user.<br>|
 |body|body|object|false|none|
-|» role|body|string|false|The role of the user. Learn more about [user roles](/docs/reference/user-roles).<br>|
+|» role|body|string|false|The role of the user. Learn more about [user roles](/docs/reference/user-roles).<br>A pending user cannot be made the owner until they are approved.<br>|
 
 #### Enumerated Values
 
@@ -5130,6 +5130,14 @@ OAuth Scope: `users`.
 ```json
 {
   "message": "bad request"
+}
+```
+
+> 402 Response
+
+```json
+{
+  "message": "payment required"
 }
 ```
 
@@ -5163,6 +5171,7 @@ OAuth Scope: `users`.
 |---|---|---|---|
 |200|OK|Successful operation.|None|
 |400|Bad Request|Bad request.|[Error](#schemaerror)|
+|402|Payment Required|Payment required. The tailnet's plan or billing state does not allow the<br>operation, and resolving it requires a billing change rather than a<br>different request. The `message` field says which change.<br>|[Error](#schemaerror)|
 |403|Forbidden|Forbidden.|[Error](#schemaerror)|
 |404|Not Found|Not found.|[Error](#schemaerror)|
 |500|Internal Server Error|Internal server error.|[Error](#schemaerror)|
@@ -8220,6 +8229,7 @@ OAuth Scope: `services:read`.
 {
   "vipServices": [
     {
+      "id": "vrf411111111CNTRL",
       "name": "svc:example",
       "displayName": "Example Service",
       "addrs": [
@@ -8326,6 +8336,7 @@ OAuth Scope: `services:read`.
 
 ```json
 {
+  "id": "vrf411111111CNTRL",
   "name": "svc:example",
   "displayName": "Example Service",
   "addrs": [
@@ -8482,6 +8493,7 @@ OAuth Scope: `services`.
 
 ```json
 {
+  "id": "vrf411111111CNTRL",
   "name": "svc:example",
   "displayName": "Example Service",
   "addrs": [
@@ -11056,6 +11068,7 @@ Settings for a tailnet.
 
 ```json
 {
+  "id": "vrf411111111CNTRL",
   "name": "svc:example",
   "displayName": "Example Service",
   "addrs": [
@@ -11082,6 +11095,7 @@ and optional tags.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
+|id|string|false|read-only|A stable identifier for the Service, assigned by the system. It is unique within the<br>tailnet and, unlike the name, does not change when the Service is renamed.<br>|
 |name|string|false|none|The unique name of the Service.|
 |displayName|string|false|none|An optional human-readable label for the Service, shown in the Tailscale admin console<br>and to clients with access to the Service.<br>Must be 64 characters or fewer.<br>|
 |addrs|[string]|false|none|The IP addresses assigned to the Service: the IPv4 followed by the IPv6.<br>|
@@ -11102,6 +11116,7 @@ and optional tags.
     "100.93.49.180",
     "fd7a:115c:a1e0::3456:3cb4"
   ],
+  "id": "vrf411111111CNTRL",
   "name": "svc:example",
   "displayName": "Example Service",
   "comment": "Example Service",
@@ -11120,6 +11135,7 @@ and optional tags.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |addrs|[string]|false|none|The IP addresses assigned to the Service.<br><br>- For new Services: either unset or a single IPv4 to assign the Service.<br>- For existing Services: an IPv4 and an IPv6. The IPv4 can be updated, but not the IPv6.<br>|
+|id|string|false|read-only|A stable identifier for the Service, assigned by the system. It is unique within the<br>tailnet and, unlike the name, does not change when the Service is renamed.<br>|
 |name|string|false|none|The unique name of the Service.|
 |displayName|string|false|none|An optional human-readable label for the Service, shown in the Tailscale admin console<br>and to clients with access to the Service.<br>Must be 64 characters or fewer.<br>|
 |addrs|[string]|false|none|The IP addresses assigned to the Service: the IPv4 followed by the IPv6.<br>|

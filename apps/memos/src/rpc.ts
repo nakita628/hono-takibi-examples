@@ -2,6 +2,28 @@ import type { InferRequestType, ClientRequestOptions } from 'hono/client'
 import { parseResponse } from 'hono/client'
 import { client } from './client'
 
+export async function getApiAiEmbeddingIndexStatus(options?: ClientRequestOptions) {
+  return await parseResponse(client.api.ai.embeddingIndexStatus.$get(undefined, options))
+}
+
+export async function getApiAiProviderTypes(options?: ClientRequestOptions) {
+  return await parseResponse(client.api.ai.providerTypes.$get(undefined, options))
+}
+
+export async function getApiAiProvidersProviderIdModels(
+  args: InferRequestType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api.ai.providers[':providerId'].models.$get(args, options))
+}
+
+export async function postApiAiSuggestTags(
+  args: InferRequestType<(typeof client.api)['ai:suggestTags']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api['ai:suggestTags'].$post(args, options))
+}
+
 export async function postApiAiTranscribe(
   args: InferRequestType<(typeof client.api)['ai:transcribe']['$post']>,
   options?: ClientRequestOptions,
@@ -281,6 +303,13 @@ export async function deleteApiMemosMemoSharesShare(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.api.memos[':memo'].shares[':share'].$delete(args, options))
+}
+
+export async function getApiMemosSemanticSearch(
+  args: InferRequestType<(typeof client.api)['memos:semanticSearch']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.api['memos:semanticSearch'].$get(args, options))
 }
 
 export async function getApiSharesShareTokenMemo(

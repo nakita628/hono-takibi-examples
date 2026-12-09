@@ -1,13 +1,13 @@
 {
   "hono-takibi.config.ts": {
-    "hono-takibi": "0.33.7",
-    "date": "2026-11-23",
+    "hono-takibi": "0.35.26",
+    "date": "2026-12-09",
     "generated": true,
     "config": "a3451a6e194c91a5fa54d7d8b0d32eedb4184409a54547fbce5461b399f50e4f",
     "sources": {
       "https://raw.githubusercontent.com/upstash/docs/main/workflow/openapi.yaml": {
-        "etag": "W/\"50fde0bdee13108b9b52573ea1341c56d8676cffbf47bde885a7552054716594\"",
-        "sha256": "251bee05a7ecbbcc689ca16b2de6eb8e903cca89bff6ef8459c731776f7eba6c"
+        "etag": "W/\"9d471be40ae0c32a9b63af9407ba45a85fa20dca96f2fe17502f05762d74e4bb\"",
+        "sha256": "bb78ee18b4e7d675d6f32f51b153d2dd9a9332722aa3bd6b6c9c37fef9661228"
       }
     },
     "typecheck": {

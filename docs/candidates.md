@@ -8,9 +8,6 @@ been added. This file only holds what is still to do and what has been ruled out
 One line per document: `name | raw URL | note`. Take them from the top, at most three a day.
 The first three were checked with `node scripts/probe-spec.mjs` on 2026-11-25. Later lines name the day they were checked.
 
-- microcks | https://raw.githubusercontent.com/microcks/microcks/master/api/microcks-openapi-v1.7.yaml | OpenAPI 3.0.2, 44 operations, 1 file. Checked 2026-12-02
-- redhat-catalog-inventory | https://raw.githubusercontent.com/RedHatInsights/catalog_inventory-api/master/public/doc/openapi-3-v1.0.json | OpenAPI 3.0.0, 38 operations, 1 file. Checked 2026-12-02
-- mbus | https://raw.githubusercontent.com/packom/mbus-api/master/api/openapi.yaml | OpenAPI 3.0.3, 7 operations, 1 file. Checked 2026-12-02
 - seerr | https://raw.githubusercontent.com/seerr-team/seerr/develop/seerr-api.yml | OpenAPI 3.0.2, 217 operations, 1 file. Checked 2026-12-08
 - firefly-iii | https://raw.githubusercontent.com/firefly-iii/api-docs/v6.7.8/dist/firefly-iii-v6.7.8-v1.yaml | OpenAPI 3.0.0, 244 operations, 1 file. Checked 2026-12-08
 - dependency-track | https://raw.githubusercontent.com/DependencyTrack/dependency-track/main/api/src/main/openapi/openapi.yaml | OpenAPI 3.0.3, 56 operations, 155 files. WARN: 43 deep $refs. Checked 2026-12-08

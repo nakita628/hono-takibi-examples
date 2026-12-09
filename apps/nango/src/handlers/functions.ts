@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  getFunctionsDeploymentsIdRoute,
-  getFunctionsDryrunsIdRoute,
   postFunctionsCompileRoute,
-  postFunctionsDeploymentsRoute,
   postFunctionsDryrunsRoute,
+  getFunctionsDryrunsIdRoute,
+  postFunctionsDeploymentsRoute,
+  getFunctionsDeploymentsIdRoute,
 } from '../routes'
 
 export const postFunctionsCompileRouteHandler: RouteHandler<

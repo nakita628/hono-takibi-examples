@@ -662,7 +662,7 @@ export const postBookmarksRoute = createRoute({
               title: z.string().max(1000).nullable().exactOptional(),
               archived: z.boolean().exactOptional(),
               favourited: z.boolean().exactOptional(),
-              note: z.string().exactOptional(),
+              note: z.string().max(50000).exactOptional(),
               summary: z.string().exactOptional(),
               createdAt: z.iso.datetime({ offset: true }).exactOptional(),
               crawlPriority: z.enum(['low', 'normal']).exactOptional(),
@@ -684,7 +684,7 @@ export const postBookmarksRoute = createRoute({
                 z
                   .object({
                     type: z.literal('text'),
-                    text: z.string(),
+                    text: z.string().max(100000),
                     sourceUrl: z.string().exactOptional(),
                   })
                   .openapi({ required: ['type', 'text'] }),
@@ -1000,7 +1000,7 @@ export const patchBookmarksBookmarkIdRoute = createRoute({
               archived: z.boolean().exactOptional(),
               favourited: z.boolean().exactOptional(),
               summary: z.string().nullable().exactOptional(),
-              note: z.string().exactOptional(),
+              note: z.string().max(50000).exactOptional(),
               title: z.string().max(1000).nullable().exactOptional(),
               createdAt: z.iso.datetime({ offset: true }).exactOptional(),
               url: z.url().exactOptional(),
@@ -1009,7 +1009,7 @@ export const patchBookmarksBookmarkIdRoute = createRoute({
               publisher: z.string().nullable().exactOptional(),
               datePublished: z.iso.datetime({ offset: true }).nullable().exactOptional(),
               dateModified: z.iso.datetime({ offset: true }).nullable().exactOptional(),
-              text: z.string().nullable().exactOptional(),
+              text: z.string().max(100000).nullable().exactOptional(),
               assetContent: z.string().nullable().exactOptional(),
             })
             .openapi({ required: [] }),
@@ -3306,6 +3306,86 @@ export const postFeedsFeedIdFetchRoute = createRoute({
     },
     404: {
       description: 'Feed not found.',
+      content: { 'application/json': { schema: ErrorSchema } },
+    },
+  },
+  security: [{ bearerAuth: [] }],
+})
+
+export const postProblemReportsRoute = createRoute({
+  method: 'post',
+  path: '/problem-reports',
+  tags: ['Problem Reports'],
+  summary: 'Submit a problem report',
+  description:
+    "Report a problem or send feedback to the administrator of this Karakeep server. The report is emailed to the administrator along with the reporter's account details and a report ID that is also logged server-side. Requires problem reports to be enabled on the server.",
+  operationId: 'submitProblemReport',
+  request: {
+    body: {
+      description: 'The problem report to submit.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              category: z.enum(['bug', 'content', 'performance', 'account', 'other']),
+              description: z.string().min(10).max(5000),
+              diagnostics: z
+                .object({
+                  pageUrl: z.string().max(2000).exactOptional(),
+                  userAgent: z.string().max(1000).exactOptional(),
+                  language: z.string().max(100).exactOptional(),
+                  timezone: z.string().max(100).exactOptional(),
+                  viewport: z.string().max(50).exactOptional(),
+                  screen: z.string().max(50).exactOptional(),
+                  devicePixelRatio: z.number().exactOptional(),
+                  theme: z.string().max(50).exactOptional(),
+                  online: z.boolean().exactOptional(),
+                  clientTimestamp: z.string().max(64).exactOptional(),
+                  recentErrors: z
+                    .array(
+                      z
+                        .object({
+                          message: z.string().max(2000),
+                          source: z.string().max(500).exactOptional(),
+                          timestamp: z.string().max(64),
+                        })
+                        .openapi({ required: ['message', 'timestamp'] }),
+                    )
+                    .max(20)
+                    .exactOptional(),
+                })
+                .exactOptional()
+                .openapi({ required: [] }),
+            })
+            .openapi({ required: ['category', 'description'] }),
+        },
+      },
+      required: true,
+    },
+  },
+  responses: {
+    201: {
+      description: 'The report was sent to the server administrator.',
+      content: {
+        'application/json': {
+          schema: z
+            .object({
+              reportId: z
+                .string()
+                .openapi({
+                  description: 'A reference ID for the report, also logged server-side.',
+                }),
+            })
+            .openapi({ required: ['reportId'] }),
+        },
+      },
+    },
+    401: {
+      description: 'Unauthorized — the Bearer token is missing, invalid, or expired.',
+      content: { 'text/plain': { schema: z.string().openapi({ example: 'Unauthorized' }) } },
+    },
+    412: {
+      description: 'Problem reports are not enabled on this server.',
       content: { 'application/json': { schema: ErrorSchema } },
     },
   },

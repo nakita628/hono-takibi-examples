@@ -312,7 +312,36 @@ const FieldSchema = z
         description:
           "Allow documents to be indexed successfully even when the referenced document doesn't exist yet.\n",
       }),
+    cascade_delete: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Delete this document once every document it references is deleted. Can only be false on a `reference` field with `async_reference` set to true. Default: true.\n',
+      }),
     num_dim: z.int().exactOptional().openapi({ example: 256 }),
+    hnsw_params: z
+      .object({
+        ef_construction: z
+          .int()
+          .min(1)
+          .exactOptional()
+          .openapi({
+            description: 'Size of the candidate list while building the index. Default: 200.',
+          }),
+        M: z
+          .int()
+          .min(1)
+          .exactOptional()
+          .openapi({
+            description: 'Number of connections each node keeps in the index. Default: 16.',
+          }),
+      })
+      .exactOptional()
+      .openapi({
+        description: 'Parameters of the HNSW index built for a vector field.',
+        required: [],
+      }),
     drop: z.boolean().exactOptional().openapi({ example: true }),
     store: z
       .boolean()
@@ -346,6 +375,14 @@ const FieldSchema = z
         description: 'Name of the stemming dictionary to use for this field',
         example: 'irregular-plurals',
       }),
+    truncate_len: z
+      .int()
+      .min(0)
+      .exactOptional()
+      .openapi({
+        description:
+          'String tokens longer than this many characters are truncated when indexed and filtered. 0 disables truncation. Default: 100.\n',
+      }),
     token_separators: z
       .array(z.string().length(1))
       .default([])
@@ -372,6 +409,41 @@ const FieldSchema = z
             client_id: z.string().exactOptional(),
             client_secret: z.string().exactOptional(),
             project_id: z.string().exactOptional(),
+            region: z
+              .string()
+              .exactOptional()
+              .openapi({
+                description: 'GCP region of the Vertex AI model. Default: `us-central1`.',
+              }),
+            service_account: z
+              .object({
+                client_email: z.string(),
+                private_key: z.string(),
+                token_uri: z
+                  .string()
+                  .exactOptional()
+                  .openapi({ description: 'Default: `https://oauth2.googleapis.com/token`.' }),
+              })
+              .exactOptional()
+              .openapi({
+                description:
+                  'GCP service account credentials, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`.\n',
+                required: ['client_email', 'private_key'],
+              }),
+            document_task: z
+              .string()
+              .exactOptional()
+              .openapi({
+                description:
+                  'GCP task type used when embedding documents. Default: `RETRIEVAL_DOCUMENT`.',
+              }),
+            query_task: z
+              .string()
+              .exactOptional()
+              .openapi({
+                description:
+                  'GCP task type used when embedding queries. Default: `RETRIEVAL_QUERY`.',
+              }),
             indexing_prefix: z.string().exactOptional(),
             query_prefix: z.string().exactOptional(),
           })
@@ -434,6 +506,10 @@ const CollectionSchemaSchema = z
       .default([])
       .exactOptional()
       .openapi({ description: 'List of symbols or special characters to be indexed.\n' }),
+    curation_sets: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({ description: 'List of curation set names to associate with this collection' }),
     voice_query_model: VoiceQueryModelCollectionConfigSchema.exactOptional(),
     metadata: z
       .looseObject({})
@@ -463,6 +539,10 @@ const CollectionUpdateSchemaSchema = z
       .array(z.string().openapi({ example: 'synonym_set_1' }))
       .exactOptional()
       .openapi({ description: 'List of synonym set names to associate with this collection' }),
+    curation_sets: z
+      .array(z.string())
+      .exactOptional()
+      .openapi({ description: 'List of curation set names to associate with this collection' }),
     metadata: z
       .looseObject({})
       .exactOptional()
@@ -634,6 +714,13 @@ const ApiKeySchemaSchema = z
       )
       .exactOptional()
       .openapi({ type: 'integer', format: 'int64' }),
+    autodelete: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Delete the key once it has expired, instead of keeping it. Expired keys are purged hourly. Default: false.\n',
+      }),
   })
   .openapi({ required: ['actions', 'collections', 'description'] })
   .openapi('ApiKeySchema')
@@ -731,6 +818,13 @@ const SearchParametersSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'The ID of the natural language model to use.' }),
+    nl_query_prompt_cache_ttl: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.\n',
+      }),
     query_by_weights: z
       .string()
       .exactOptional()
@@ -931,6 +1025,12 @@ const SearchParametersSchema = z
         description:
           'Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script).\n',
       }),
+    analytics_tag: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'A tag recorded with the analytics events this search query generates.\n',
+      }),
     snippet_threshold: z
       .int()
       .exactOptional()
@@ -1041,7 +1141,7 @@ const SearchParametersSchema = z
       .exactOptional()
       .openapi({
         description:
-          'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always``. To disable, set value to `off`. Default is `fallback`.\n',
+          'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.\n',
       }),
     pre_segmented_query: z
       .boolean()
@@ -1059,7 +1159,7 @@ const SearchParametersSchema = z
       }),
     enable_curations: z
       .boolean()
-      .default(false)
+      .default(true)
       .exactOptional()
       .openapi({
         description:
@@ -1226,6 +1326,13 @@ const SearchParametersSchema = z
         description:
           'The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.\n',
       }),
+    diversity_lambda: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          'Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.\n',
+      }),
   })
   .openapi({ required: [] })
   .openapi('SearchParameters')
@@ -1245,6 +1352,21 @@ const MultiSearchParametersSchema = z
       .openapi({
         description:
           'A list of `string` fields that should be queried against. Multiple fields are separated with a comma.',
+      }),
+    nl_query: z
+      .boolean()
+      .exactOptional()
+      .openapi({ description: 'Whether to use natural language processing to parse the query.' }),
+    nl_model_id: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'The ID of the natural language model to use.' }),
+    nl_query_prompt_cache_ttl: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.\n',
       }),
     query_by_weights: z
       .string()
@@ -1429,6 +1551,14 @@ const MultiSearchParametersSchema = z
       .openapi({
         description: 'The end tag used for the highlighted snippets. Default: `</mark>`\n',
       }),
+    enable_highlight_v1: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        description:
+          'Flag for enabling/disabling the deprecated, old highlight structure in the response. Default: true\n',
+      }),
     snippet_threshold: z
       .int()
       .exactOptional()
@@ -1472,6 +1602,13 @@ const MultiSearchParametersSchema = z
         description:
           'If you have some synonyms defined but want to disable all of them for a particular search query, set enable_synonyms to false. Default: true\n',
       }),
+    synonym_sets: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'List of synonym set names to associate with this search query',
+        example: 'synonym_set_1,synonym_set_2',
+      }),
     enable_analytics: z
       .boolean()
       .default(true)
@@ -1479,6 +1616,12 @@ const MultiSearchParametersSchema = z
       .openapi({
         description:
           'Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script).\n',
+      }),
+    analytics_tag: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'A tag recorded with the analytics events this search query generates.\n',
       }),
     synonym_prefix: z
       .boolean()
@@ -1535,6 +1678,13 @@ const MultiSearchParametersSchema = z
         description:
           'When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score.\n',
       }),
+    split_join_tokens: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.\n',
+      }),
     pre_segmented_query: z
       .boolean()
       .default(false)
@@ -1552,7 +1702,7 @@ const MultiSearchParametersSchema = z
       }),
     enable_curations: z
       .boolean()
-      .default(false)
+      .default(true)
       .exactOptional()
       .openapi({
         description:
@@ -1565,6 +1715,13 @@ const MultiSearchParametersSchema = z
       .openapi({
         description:
           'Set this parameter to true to ensure that an exact match is ranked above the others\n',
+      }),
+    max_candidates: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'Control the number of words that Typesense considers for typo and prefix searching.\n',
       }),
     prioritize_token_position: z
       .boolean()
@@ -1712,12 +1869,40 @@ const MultiSearchParametersSchema = z
         description:
           'The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.\n',
       }),
+    conversation_stream: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'When `conversation` is true, streams the response as server-sent events. Only read from the query string.\n',
+      }),
+    collection: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The collection to search in. In the query string, it applies to each search that doesn't name its own.\n",
+      }),
+    limit_multi_searches: z
+      .int()
+      .exactOptional()
+      .openapi({
+        description:
+          'Maximum number of searches the request may contain. A value embedded in a scoped API key overrides it. Only read from the query string. Default: 50.\n',
+      }),
     validate_field_names: z
       .boolean()
       .exactOptional()
       .openapi({
         description:
           'Controls whether Typesense should validate if the fields exist in the schema. When set to false, Typesense will not throw an error if a field is missing. This is useful for programmatic grouping where not all fields may exist.\n',
+      }),
+    diversity_lambda: z
+      .number()
+      .exactOptional()
+      .openapi({
+        description:
+          'Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.\n',
       }),
   })
   .openapi({ description: 'Parameters for the multi search API.\n', required: [] })
@@ -1726,10 +1911,6 @@ const MultiSearchParametersSchema = z
 const MultiSearchCollectionParametersSchema = MultiSearchParametersSchema.and(
   z
     .object({
-      collection: z
-        .string()
-        .exactOptional()
-        .openapi({ description: 'The collection to search in.\n' }),
       'x-typesense-api-key': z
         .string()
         .exactOptional()
@@ -1749,6 +1930,14 @@ const MultiSearchSearchesParameterSchema = z
       .openapi({
         description:
           'When true, merges the search results from each search query into a single ordered set of hits.',
+      }),
+    remove_duplicates: z
+      .boolean()
+      .default(true)
+      .exactOptional()
+      .openapi({
+        description:
+          'When `union` is true, keeps only the highest-ranked hit of a document that more than one search returns. Ignored when the searches use `group_by`.\n',
       }),
     searches: z.array(MultiSearchCollectionParametersSchema),
   })
@@ -1842,6 +2031,19 @@ const AnalyticsRuleCreateSchema = z
 const AnalyticsRuleUpdateSchema = z
   .object({
     name: z.string().exactOptional(),
+    type: AnalyticsRuleTypeSchema.exactOptional(),
+    collection: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: "Required when creating the rule. Can't be changed on an existing rule.",
+      }),
+    event_type: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: "Required when creating the rule. Can't be changed on an existing rule.",
+      }),
     rule_tag: z.string().exactOptional(),
     params: z
       .object({
@@ -1856,7 +2058,11 @@ const AnalyticsRuleUpdateSchema = z
       .exactOptional()
       .openapi({ required: [] }),
   })
-  .openapi({ description: 'Fields allowed to update on an analytics rule', required: [] })
+  .openapi({
+    description:
+      'Fields allowed to update on an analytics rule. When no rule has this name, the rule is created, and `type`, `collection` and `event_type` are required.\n',
+    required: [],
+  })
   .openapi('AnalyticsRuleUpdate')
 
 const AnalyticsRuleSchema = AnalyticsRuleCreateSchema.and(z.looseObject({})).openapi(
@@ -1998,6 +2204,26 @@ const ConversationModelUpdateSchemaSchema = z
           "The maximum number of bytes to send to the LLM in every API call. Consult the LLM's documentation on the number of bytes supported in the context window.\n",
       }),
     vllm_url: z.string().exactOptional().openapi({ description: 'URL of vLLM service' }),
+    openai_url: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Base URL of an OpenAI-compatible service, for `openai/` models. Default: `https://api.openai.com`.',
+      }),
+    openai_path: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Path of the chat completions endpoint under `openai_url`. Default: `/v1/chat/completions`.',
+      }),
+    url: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.',
+      }),
   })
   .openapi({ required: [] })
   .openapi('ConversationModelUpdateSchema')
@@ -2088,6 +2314,12 @@ const NLSearchModelBaseSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'Custom API URL for the NL model service' }),
+    url: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description: 'Endpoint URL of the Azure OpenAI deployment. Required for `azure/` models.',
+      }),
     max_bytes: z
       .int()
       .exactOptional()
@@ -2130,6 +2362,21 @@ const NLSearchModelBaseSchema = z
       .string()
       .exactOptional()
       .openapi({ description: 'Client secret for GCP Vertex AI' }),
+    service_account: z
+      .object({
+        client_email: z.string(),
+        private_key: z.string(),
+        token_uri: z
+          .string()
+          .exactOptional()
+          .openapi({ description: 'Default: `https://oauth2.googleapis.com/token`.' }),
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'GCP service account credentials for Vertex AI, used instead of `access_token`, `refresh_token`, `client_id` and `client_secret`.\n',
+        required: ['client_email', 'private_key'],
+      }),
     region: z.string().exactOptional().openapi({ description: 'Region for GCP Vertex AI' }),
     max_output_tokens: z
       .int()
@@ -2258,6 +2505,27 @@ const CurationRuleSchema = z
         description:
           'Indicates that the curation should apply when the filter_by parameter in a search query exactly matches the string specified here (including backticks, spaces, brackets, etc).\n',
       }),
+    synonyms: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Also match search queries that match `query` through synonyms. Default: false.\n',
+      }),
+    stem: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "Stem both the rule's `query` and the search query before matching them. Default: false.\n",
+      }),
+    stemming_dictionary: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'Name of the stemming dictionary to stem with. Only used when `stem` is true.\n',
+      }),
   })
   .openapi({ required: [] })
   .openapi('CurationRule')
@@ -2363,6 +2631,39 @@ const CurationItemCreateSchemaSchema = z
           'When set to true, curation processing will stop at the first matching rule. When set to false curation processing will continue and multiple curation actions will be triggered in sequence. Curations are processed in the lexical sort order of their id field.\n',
       }),
     id: z.string().exactOptional().openapi({ description: 'ID of the curation item' }),
+    diversity: z
+      .object({
+        similarity_metric: z
+          .array(
+            z
+              .object({
+                field: z.string().openapi({ description: 'The field to compare.' }),
+                method: z
+                  .enum(['equality', 'jaccard', 'vector_distance'])
+                  .openapi({
+                    description: "How the field's values are compared (case-insensitive).",
+                  }),
+                weight: z
+                  .number()
+                  .exactOptional()
+                  .openapi({
+                    description: 'Weight of this measure in the combined similarity. Default: 1.',
+                  }),
+              })
+              .openapi({ required: ['field', 'method'] }),
+          )
+          .min(1)
+          .exactOptional()
+          .openapi({
+            description: 'The measures that are combined to score how similar two hits are.',
+          }),
+      })
+      .exactOptional()
+      .openapi({
+        description:
+          'Diversifies the top hits of search queries that match the curation rule, by penalising hits similar to those ranked above them. An empty object turns diversification off. The search param `diversity_lambda` tunes it.\n',
+        required: [],
+      }),
   })
   .openapi({ required: ['rule'] })
   .openapi('CurationItemCreateSchema')
@@ -2535,6 +2836,34 @@ export const postCollectionsRoute = createRoute({
     'When a collection is created, we give it a name and describe the fields that will be indexed from the documents added to the collection.',
   operationId: 'createCollection',
   request: {
+    query: z.object({
+      src_name: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'src_name',
+            in: 'query',
+            description:
+              'Name of an existing collection to clone. The new collection copies its fields and settings, but not its `metadata`, and only `name` is read from the request body.\n',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      copy_documents: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'copy_documents',
+            in: 'query',
+            description:
+              "With `src_name`, also copy the source collection's documents. The server only checks that the parameter is present, so any value, including `false`, copies them.\n",
+            schema: { type: 'boolean' },
+            required: false,
+          },
+        }),
+    }),
     body: {
       description: 'The collection object to be created',
       content: { 'application/json': { schema: CollectionSchemaSchema } },
@@ -2610,6 +2939,21 @@ export const deleteCollectionsCollectionNameRoute = createRoute({
             description: 'The name of the collection to delete',
             required: true,
             schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      compact_store: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'compact_store',
+            in: 'query',
+            description:
+              "Compact the on-disk store's key range for the collection after deleting it, to reclaim disk space immediately. Default: false.\n",
+            schema: { type: 'boolean' },
+            required: false,
           },
         }),
     }),
@@ -2710,6 +3054,47 @@ export const postCollectionsCollectionNameDocumentsRoute = createRoute({
           required: false,
         },
       }).exactOptional(),
+      remote_embedding_timeout_ms: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'remote_embedding_timeout_ms',
+            in: 'query',
+            description:
+              'Timeout (in milliseconds) for fetching remote embeddings. Default: 60000.',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
+      remote_embedding_num_tries: z
+        .preprocess(
+          (val) =>
+            typeof val === 'string' &&
+            /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+            (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+              ? Number(val)
+              : val,
+          z.int(),
+        )
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'remote_embedding_num_tries',
+            in: 'query',
+            description: 'Number of times to retry fetching remote embeddings. Default: 2.',
+            schema: { type: 'integer' },
+            required: false,
+          },
+        }),
     }),
     body: {
       description: 'The document object to be indexed',
@@ -3042,6 +3427,7 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
           ['validate_field_names', ['searchParameters']],
           ['nl_query', ['searchParameters']],
           ['nl_model_id', ['searchParameters']],
+          ['nl_query_prompt_cache_ttl', ['searchParameters']],
           ['query_by_weights', ['searchParameters']],
           ['text_match_type', ['searchParameters']],
           ['prefix', ['searchParameters']],
@@ -3073,6 +3459,7 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
           ['highlight_end_tag', ['searchParameters']],
           ['enable_highlight_v1', ['searchParameters']],
           ['enable_analytics', ['searchParameters']],
+          ['analytics_tag', ['searchParameters']],
           ['snippet_threshold', ['searchParameters']],
           ['synonym_sets', ['searchParameters']],
           ['drop_tokens_threshold', ['searchParameters']],
@@ -3118,6 +3505,7 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
           ['conversation', ['searchParameters']],
           ['conversation_model_id', ['searchParameters']],
           ['conversation_id', ['searchParameters']],
+          ['diversity_lambda', ['searchParameters']],
         ])
         for (const [key, item] of Object.entries(val)) {
           const owners = spread.get(key)
@@ -3178,6 +3566,21 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                 .string()
                 .exactOptional()
                 .openapi({ description: 'The ID of the natural language model to use.' }),
+              nl_query_prompt_cache_ttl: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int(),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.\n',
+                }),
               query_by_weights: z
                 .string()
                 .exactOptional()
@@ -3509,6 +3912,13 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                   description:
                     'Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script).\n',
                 }),
+              analytics_tag: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'A tag recorded with the analytics events this search query generates.\n',
+                }),
               snippet_threshold: z
                 .preprocess(
                   (val) =>
@@ -3689,7 +4099,7 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                 .exactOptional()
                 .openapi({
                   description:
-                    'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always``. To disable, set value to `off`. Default is `fallback`.\n',
+                    'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.\n',
                 }),
               pre_segmented_query: z
                 .preprocess(
@@ -3719,7 +4129,7 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                   })(z.stringbool()),
                   z.boolean(),
                 )
-                .default(false)
+                .default(true)
                 .exactOptional()
                 .openapi({
                   description:
@@ -4020,6 +4430,21 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                   description:
                     'The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.\n',
                 }),
+              diversity_lambda: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.number(),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.\n',
+                }),
             })
             .openapi({
               param: {
@@ -4051,6 +4476,11 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                     nl_model_id: {
                       description: 'The ID of the natural language model to use.',
                       type: 'string',
+                    },
+                    nl_query_prompt_cache_ttl: {
+                      description:
+                        'How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.\n',
+                      type: 'integer',
                     },
                     query_by_weights: {
                       description:
@@ -4208,6 +4638,11 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                       type: 'boolean',
                       default: true,
                     },
+                    analytics_tag: {
+                      description:
+                        'A tag recorded with the analytics events this search query generates.\n',
+                      type: 'string',
+                    },
                     snippet_threshold: {
                       description:
                         'Field values under this length will be fully highlighted, instead of showing a snippet of relevant portion. Default: 30\n',
@@ -4287,7 +4722,7 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                     },
                     split_join_tokens: {
                       description:
-                        'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always``. To disable, set value to `off`. Default is `fallback`.\n',
+                        'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.\n',
                       type: 'string',
                     },
                     pre_segmented_query: {
@@ -4304,7 +4739,7 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                       description:
                         'If you have some curation sets defined but want to disable all of them during query time, you can do that by setting this parameter to false\n',
                       type: 'boolean',
-                      default: false,
+                      default: true,
                     },
                     prioritize_exact_match: {
                       description:
@@ -4428,6 +4863,11 @@ export const getCollectionsCollectionNameDocumentsSearchRoute = createRoute({
                       description:
                         'The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.\n',
                       type: 'string',
+                    },
+                    diversity_lambda: {
+                      description:
+                        'Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.\n',
+                      type: 'number',
                     },
                   },
                 },
@@ -5210,6 +5650,8 @@ export const postCollectionsCollectionNameDocumentsImportRoute = createRoute({
           ['batch_size', ['importDocumentsParameters']],
           ['return_id', ['importDocumentsParameters']],
           ['remote_embedding_batch_size', ['importDocumentsParameters']],
+          ['remote_embedding_timeout_ms', ['importDocumentsParameters']],
+          ['remote_embedding_num_tries', ['importDocumentsParameters']],
           ['return_doc', ['importDocumentsParameters']],
           ['action', ['importDocumentsParameters']],
           ['dirty_values', ['importDocumentsParameters']],
@@ -5265,6 +5707,35 @@ export const postCollectionsCollectionNameDocumentsImportRoute = createRoute({
                   z.int(),
                 )
                 .exactOptional(),
+              remote_embedding_timeout_ms: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int(),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Timeout (in milliseconds) for fetching remote embeddings. Default: 60000.',
+                }),
+              remote_embedding_num_tries: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int(),
+                )
+                .exactOptional()
+                .openapi({
+                  description: 'Number of times to retry fetching remote embeddings. Default: 2.',
+                }),
               return_doc: z
                 .preprocess(
                   ((read) => (val: unknown) => {
@@ -5292,6 +5763,16 @@ export const postCollectionsCollectionNameDocumentsImportRoute = createRoute({
                         "Returning the id of the imported documents. If you want the import response to return the ingested document's id in the response, you can use the return_id parameter.",
                     },
                     remote_embedding_batch_size: { type: 'integer' },
+                    remote_embedding_timeout_ms: {
+                      type: 'integer',
+                      description:
+                        'Timeout (in milliseconds) for fetching remote embeddings. Default: 60000.',
+                    },
+                    remote_embedding_num_tries: {
+                      type: 'integer',
+                      description:
+                        'Number of times to retry fetching remote embeddings. Default: 2.',
+                    },
                     return_doc: { type: 'boolean' },
                     action: { $ref: '#/components/schemas/IndexAction' },
                     dirty_values: { $ref: '#/components/schemas/DirtyValues' },
@@ -5371,6 +5852,34 @@ export const getCollectionsCollectionNameDocumentsDocumentIdRoute = createRoute(
           },
         }),
     }),
+    query: z.object({
+      include_fields: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'include_fields',
+            in: 'query',
+            description:
+              'Comma-separated list of fields from the document to include in the response',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+      exclude_fields: z
+        .string()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'exclude_fields',
+            in: 'query',
+            description:
+              'Comma-separated list of fields from the document to exclude from the response',
+            schema: { type: 'string' },
+            required: false,
+          },
+        }),
+    }),
   },
   responses: {
     200: {
@@ -5417,6 +5926,21 @@ export const deleteCollectionsCollectionNameDocumentsDocumentIdRoute = createRou
             description: 'The Document ID',
             required: true,
             schema: { type: 'string' },
+          },
+        }),
+    }),
+    query: z.object({
+      ignore_not_found: z
+        .stringbool()
+        .exactOptional()
+        .openapi({
+          param: {
+            name: 'ignore_not_found',
+            in: 'query',
+            description:
+              'Respond 200 with `{"id": documentId}` instead of 404 when the document doesn\'t exist.\n',
+            schema: { type: 'boolean' },
+            required: false,
           },
         }),
     }),
@@ -6087,6 +6611,9 @@ export const postMultiSearchRoute = createRoute({
         const spread = new Map<string, string[]>([
           ['q', ['multiSearchParameters']],
           ['query_by', ['multiSearchParameters']],
+          ['nl_query', ['multiSearchParameters']],
+          ['nl_model_id', ['multiSearchParameters']],
+          ['nl_query_prompt_cache_ttl', ['multiSearchParameters']],
           ['query_by_weights', ['multiSearchParameters']],
           ['text_match_type', ['multiSearchParameters']],
           ['prefix', ['multiSearchParameters']],
@@ -6116,6 +6643,7 @@ export const postMultiSearchRoute = createRoute({
           ['highlight_affix_num_tokens', ['multiSearchParameters']],
           ['highlight_start_tag', ['multiSearchParameters']],
           ['highlight_end_tag', ['multiSearchParameters']],
+          ['enable_highlight_v1', ['multiSearchParameters']],
           ['snippet_threshold', ['multiSearchParameters']],
           ['drop_tokens_threshold', ['multiSearchParameters']],
           ['drop_tokens_mode', ['multiSearchParameters']],
@@ -6123,7 +6651,9 @@ export const postMultiSearchRoute = createRoute({
           ['enable_typos_for_alpha_numerical_tokens', ['multiSearchParameters']],
           ['filter_curated_hits', ['multiSearchParameters']],
           ['enable_synonyms', ['multiSearchParameters']],
+          ['synonym_sets', ['multiSearchParameters']],
           ['enable_analytics', ['multiSearchParameters']],
+          ['analytics_tag', ['multiSearchParameters']],
           ['synonym_prefix', ['multiSearchParameters']],
           ['demote_synonym_match', ['multiSearchParameters']],
           ['synonym_num_typos', ['multiSearchParameters']],
@@ -6132,10 +6662,12 @@ export const postMultiSearchRoute = createRoute({
           ['curation_tags', ['multiSearchParameters']],
           ['highlight_fields', ['multiSearchParameters']],
           ['rerank_hybrid_matches', ['multiSearchParameters']],
+          ['split_join_tokens', ['multiSearchParameters']],
           ['pre_segmented_query', ['multiSearchParameters']],
           ['preset', ['multiSearchParameters']],
           ['enable_curations', ['multiSearchParameters']],
           ['prioritize_exact_match', ['multiSearchParameters']],
+          ['max_candidates', ['multiSearchParameters']],
           ['prioritize_token_position', ['multiSearchParameters']],
           ['prioritize_num_matching_fields', ['multiSearchParameters']],
           ['enable_typos_for_numerical_tokens', ['multiSearchParameters']],
@@ -6159,7 +6691,11 @@ export const postMultiSearchRoute = createRoute({
           ['conversation', ['multiSearchParameters']],
           ['conversation_model_id', ['multiSearchParameters']],
           ['conversation_id', ['multiSearchParameters']],
+          ['conversation_stream', ['multiSearchParameters']],
+          ['collection', ['multiSearchParameters']],
+          ['limit_multi_searches', ['multiSearchParameters']],
           ['validate_field_names', ['multiSearchParameters']],
+          ['diversity_lambda', ['multiSearchParameters']],
         ])
         for (const [key, item] of Object.entries(val)) {
           const owners = spread.get(key)
@@ -6190,6 +6726,37 @@ export const postMultiSearchRoute = createRoute({
                 .openapi({
                   description:
                     'A list of `string` fields that should be queried against. Multiple fields are separated with a comma.',
+                }),
+              nl_query: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .exactOptional()
+                .openapi({
+                  description: 'Whether to use natural language processing to parse the query.',
+                }),
+              nl_model_id: z
+                .string()
+                .exactOptional()
+                .openapi({ description: 'The ID of the natural language model to use.' }),
+              nl_query_prompt_cache_ttl: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int(),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.\n',
                 }),
               query_by_weights: z
                 .string()
@@ -6493,6 +7060,20 @@ export const postMultiSearchRoute = createRoute({
                   description:
                     'The end tag used for the highlighted snippets. Default: `</mark>`\n',
                 }),
+              enable_highlight_v1: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .default(true)
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Flag for enabling/disabling the deprecated, old highlight structure in the response. Default: true\n',
+                }),
               snippet_threshold: z
                 .preprocess(
                   (val) =>
@@ -6578,6 +7159,13 @@ export const postMultiSearchRoute = createRoute({
                   description:
                     'If you have some synonyms defined but want to disable all of them for a particular search query, set enable_synonyms to false. Default: true\n',
                 }),
+              synonym_sets: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description: 'List of synonym set names to associate with this search query',
+                  example: 'synonym_set_1,synonym_set_2',
+                }),
               enable_analytics: z
                 .preprocess(
                   ((read) => (val: unknown) => {
@@ -6591,6 +7179,13 @@ export const postMultiSearchRoute = createRoute({
                 .openapi({
                   description:
                     'Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script).\n',
+                }),
+              analytics_tag: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'A tag recorded with the analytics events this search query generates.\n',
                 }),
               synonym_prefix: z
                 .preprocess(
@@ -6675,6 +7270,13 @@ export const postMultiSearchRoute = createRoute({
                   description:
                     'When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score.\n',
                 }),
+              split_join_tokens: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.\n',
+                }),
               pre_segmented_query: z
                 .preprocess(
                   ((read) => (val: unknown) => {
@@ -6704,7 +7306,7 @@ export const postMultiSearchRoute = createRoute({
                   })(z.stringbool()),
                   z.boolean(),
                 )
-                .default(false)
+                .default(true)
                 .exactOptional()
                 .openapi({
                   description:
@@ -6723,6 +7325,21 @@ export const postMultiSearchRoute = createRoute({
                 .openapi({
                   description:
                     'Set this parameter to true to ensure that an exact match is ranked above the others\n',
+                }),
+              max_candidates: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int(),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Control the number of words that Typesense considers for typo and prefix searching.\n',
                 }),
               prioritize_token_position: z
                 .preprocess(
@@ -6990,6 +7607,41 @@ export const postMultiSearchRoute = createRoute({
                   description:
                     'The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.\n',
                 }),
+              conversation_stream: z
+                .preprocess(
+                  ((read) => (val: unknown) => {
+                    const result = read.safeParse(val)
+                    return result.success ? result.data : val
+                  })(z.stringbool()),
+                  z.boolean(),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'When `conversation` is true, streams the response as server-sent events. Only read from the query string.\n',
+                }),
+              collection: z
+                .string()
+                .exactOptional()
+                .openapi({
+                  description:
+                    "The collection to search in. In the query string, it applies to each search that doesn't name its own.\n",
+                }),
+              limit_multi_searches: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.int(),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Maximum number of searches the request may contain. A value embedded in a scoped API key overrides it. Only read from the query string. Default: 50.\n',
+                }),
               validate_field_names: z
                 .preprocess(
                   ((read) => (val: unknown) => {
@@ -7002,6 +7654,21 @@ export const postMultiSearchRoute = createRoute({
                 .openapi({
                   description:
                     'Controls whether Typesense should validate if the fields exist in the schema. When set to false, Typesense will not throw an error if a field is missing. This is useful for programmatic grouping where not all fields may exist.\n',
+                }),
+              diversity_lambda: z
+                .preprocess(
+                  (val) =>
+                    typeof val === 'string' &&
+                    /^-?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(val) &&
+                    (!/^-?\d+$/.test(val) || Number.isSafeInteger(Number(val)))
+                      ? Number(val)
+                      : val,
+                  z.number(),
+                )
+                .exactOptional()
+                .openapi({
+                  description:
+                    'Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.\n',
                 }),
             })
             .openapi({
@@ -7022,6 +7689,19 @@ export const postMultiSearchRoute = createRoute({
                       description:
                         'A list of `string` fields that should be queried against. Multiple fields are separated with a comma.',
                       type: 'string',
+                    },
+                    nl_query: {
+                      description: 'Whether to use natural language processing to parse the query.',
+                      type: 'boolean',
+                    },
+                    nl_model_id: {
+                      description: 'The ID of the natural language model to use.',
+                      type: 'string',
+                    },
+                    nl_query_prompt_cache_ttl: {
+                      description:
+                        'How long (in seconds) the collection schema prompt sent to the natural language model is cached. Default: 86400.\n',
+                      type: 'integer',
                     },
                     query_by_weights: {
                       description:
@@ -7166,6 +7846,12 @@ export const postMultiSearchRoute = createRoute({
                         'The end tag used for the highlighted snippets. Default: `</mark>`\n',
                       type: 'string',
                     },
+                    enable_highlight_v1: {
+                      description:
+                        'Flag for enabling/disabling the deprecated, old highlight structure in the response. Default: true\n',
+                      type: 'boolean',
+                      default: true,
+                    },
                     snippet_threshold: {
                       description:
                         'Field values under this length will be fully highlighted, instead of showing a snippet of relevant portion. Default: 30\n',
@@ -7197,11 +7883,21 @@ export const postMultiSearchRoute = createRoute({
                       description:
                         'If you have some synonyms defined but want to disable all of them for a particular search query, set enable_synonyms to false. Default: true\n',
                     },
+                    synonym_sets: {
+                      type: 'string',
+                      description: 'List of synonym set names to associate with this search query',
+                      example: 'synonym_set_1,synonym_set_2',
+                    },
                     enable_analytics: {
                       description:
                         'Flag for enabling/disabling analytics aggregation for specific search queries (for e.g. those originating from a test script).\n',
                       type: 'boolean',
                       default: true,
+                    },
+                    analytics_tag: {
+                      description:
+                        'A tag recorded with the analytics events this search query generates.\n',
+                      type: 'string',
                     },
                     synonym_prefix: {
                       type: 'boolean',
@@ -7244,6 +7940,11 @@ export const postMultiSearchRoute = createRoute({
                         'When true, computes both text match and vector distance scores for all matches in hybrid search. Documents found only through keyword search will get a vector distance score, and documents found only through vector search will get a text match score.\n',
                       default: false,
                     },
+                    split_join_tokens: {
+                      description:
+                        'Treat space as typo: search for q=basket ball if q=basketball is not found or vice-versa. Splitting/joining of tokens will only be attempted if the original query produces no results. To always trigger this behavior, set value to `always`. To disable, set value to `off`. Default is `fallback`.\n',
+                      type: 'string',
+                    },
                     pre_segmented_query: {
                       description:
                         'You can index content from any logographic language into Typesense if you are able to segment / split the text into space-separated words yourself before indexing and querying.\nSet this parameter to true to do the same\n',
@@ -7259,13 +7960,18 @@ export const postMultiSearchRoute = createRoute({
                       description:
                         'If you have some curation sets defined but want to disable all of them during query time, you can do that by setting this parameter to false\n',
                       type: 'boolean',
-                      default: false,
+                      default: true,
                     },
                     prioritize_exact_match: {
                       description:
                         'Set this parameter to true to ensure that an exact match is ranked above the others\n',
                       type: 'boolean',
                       default: true,
+                    },
+                    max_candidates: {
+                      description:
+                        'Control the number of words that Typesense considers for typo and prefix searching.\n',
+                      type: 'integer',
                     },
                     prioritize_token_position: {
                       description:
@@ -7379,10 +8085,30 @@ export const postMultiSearchRoute = createRoute({
                         'The Id of a previous conversation to continue, this tells Typesense to include prior context when communicating with the LLM.\n',
                       type: 'string',
                     },
+                    conversation_stream: {
+                      description:
+                        'When `conversation` is true, streams the response as server-sent events. Only read from the query string.\n',
+                      type: 'boolean',
+                    },
+                    collection: {
+                      description:
+                        "The collection to search in. In the query string, it applies to each search that doesn't name its own.\n",
+                      type: 'string',
+                    },
+                    limit_multi_searches: {
+                      description:
+                        'Maximum number of searches the request may contain. A value embedded in a scoped API key overrides it. Only read from the query string. Default: 50.\n',
+                      type: 'integer',
+                    },
                     validate_field_names: {
                       description:
                         'Controls whether Typesense should validate if the fields exist in the schema. When set to false, Typesense will not throw an error if a field is missing. This is useful for programmatic grouping where not all fields may exist.\n',
                       type: 'boolean',
+                    },
+                    diversity_lambda: {
+                      description:
+                        'Balances relevance against diversity when a matching curation rule diversifies results: 1 ranks purely by relevance, 0 purely by diversity. Values outside 0 to 1 fall back to the default. Default: 0.5.\n',
+                      type: 'number',
                     },
                   },
                 },

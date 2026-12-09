@@ -175,6 +175,8 @@ const ColumnTypeNameSchema = z
     'NULL',
     'USER_DEFINED_TYPE',
     'TABLE_TYPE',
+    'GEOMETRY',
+    'GEOGRAPHY',
   ])
   .openapi({ description: 'Name of type (INT, STRUCT, MAP, etc.).' })
   .openapi('ColumnTypeName')
@@ -871,14 +873,36 @@ const UpdateFunctionSchema = z
 
 const UpdateTableSchema = z
   .object({
+    new_name: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'New name for the table or view.' }),
+    comment: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'User-provided free-form text description.' }),
+    properties: z
+      .record(z.string(), z.string())
+      .exactOptional()
+      .openapi({ description: 'A map of key-value properties attached to the securable.' }),
+    columns: z
+      .array(ColumnInfoSchema)
+      .exactOptional()
+      .openapi({ description: "The array of __ColumnInfo__ definitions of the table's columns." }),
+    view_definition: z
+      .string()
+      .exactOptional()
+      .openapi({ description: 'Definition text for the view.' }),
+    view_dependencies: DependencyListSchema.exactOptional(),
     owner: z
       .string()
+      .exactOptional()
       .openapi({
         description:
           'Username of the new owner. Only a metastore admin can transfer a view to another user.',
       }),
   })
-  .openapi({ required: ['owner'] })
+  .openapi({ required: [] })
   .openapi('UpdateTable')
 
 const FunctionInfoSchema = z
@@ -1114,20 +1138,6 @@ const AwsCredentialsSchema = z
       .exactOptional()
       .openapi({
         description: 'The token that users must pass to AWS API to use the temporary credentials.',
-      }),
-    s3_endpoint: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          'EXPERIMENTAL. The S3 API endpoint to send requests for the path to, set when the path is on S3-compatible storage. It is the `s3_endpoint` of the storage credential of the external location covering the path. Requests to it always use path-style addressing. Absent for AWS S3. When that credential does not vend keys, this and `s3_region` are the only fields set. A client that does not support this field must not use the credentials, and must not send their requests to AWS S3.',
-      }),
-    s3_region: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "EXPERIMENTAL. The region to sign S3 requests with, set together with `s3_endpoint`. Unity Catalog asks the storage for the bucket's region, and uses `us-east-1` if it does not say.",
       }),
   })
   .openapi({ required: [] })
@@ -1509,16 +1519,56 @@ const GenerateTemporaryPathCredentialSchema = z
       .string()
       .openapi({
         description:
-          'The URL of the storage path for which temporary credentials need to be generated.',
+          'URL of the storage path for which temporary credentials are generated. Paths above, at,\nor below pending storage cleanup or a retired registered directory are denied, including\nwhen authorization is disabled.\n',
       }),
     operation: PathOperationSchema,
   })
   .openapi({ required: ['url', 'operation'] })
   .openapi('GenerateTemporaryPathCredential')
 
+const S3CompatibleSettingsSchema = z
+  .object({
+    endpoint: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          'The S3 API endpoint to send requests for the path to: the `endpoint` of\nthe external location covering it.\n',
+      }),
+    region: z
+      .string()
+      .exactOptional()
+      .openapi({
+        description:
+          "The region to sign S3 requests with. Unity Catalog asks the storage for\nthe bucket's region, and uses `us-east-1` if it does not say.\n",
+      }),
+    path_style_access: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          'Whether requests name the bucket in the path rather than in the host name,\nas the external location says; always set. A client that finds it missing uses\nvirtual-hosted requests.\n',
+      }),
+  })
+  .openapi({
+    description: 'How to reach the S3-compatible storage of the external location.',
+    required: [],
+  })
+  .openapi('S3CompatibleSettings')
+
+const ExternalLocationSettingsSchema = z
+  .object({ s3_compatible: S3CompatibleSettingsSchema.exactOptional() })
+  .openapi({
+    description:
+      'Settings of the external location covering a vended path that a client needs,\nbeside the credential, to reach the storage: the credential carries only keys, so the\nendpoint, region and addressing style match the keys it signs with. Set exactly when the\npath is on S3-compatible storage. A client that does not support this field must not use\nthe credentials, and must not send their requests to AWS S3.\n',
+    required: [],
+  })
+  .openapi('ExternalLocationSettings')
+
 const TemporaryCredentialsSchema = z
   .object({
     aws_temp_credentials: AwsCredentialsSchema.exactOptional(),
+    external_location_settings: ExternalLocationSettingsSchema.exactOptional(),
     azure_user_delegation_sas: AzureUserDelegationSASSchema.exactOptional(),
     gcp_oauth_token: GcpOauthTokenSchema.exactOptional(),
     expiration_time: z
@@ -1536,7 +1586,7 @@ const TemporaryCredentialsSchema = z
         type: 'integer',
         format: 'int64',
         description:
-          'Server time when the credential will expire, in epoch milliseconds.\nThe API client is advised to cache the credential given this expiration time.\nEXPERIMENTAL: for S3-compatible storage without `assume_role`, it is a refetch time an\nhour ahead, not when the keys expire: a vended key pair stays valid until the storage\nrotates or revokes it, and a vend without keys has none to expire. A running client\nneed not fetch again then; the UC Hadoop connector picks up a changed endpoint on its\nfirst table load after this time.\n',
+          'Server time when the credential will expire, in epoch milliseconds.\nThe API client is advised to cache the credential given this expiration time.\nFor S3-compatible storage without `role_arn`, it is a refetch time an\nhour ahead, not when the keys expire: a vended key pair stays valid until the storage\nrotates or revokes it, and a vend without keys has none to expire. A running client\nneed not fetch again then; the UC Hadoop connector picks up a changed endpoint on its\nfirst table load after this time.\n',
       }),
     url: z
       .string()
@@ -1706,51 +1756,56 @@ const AwsIamRoleResponseSchema = z
   .openapi({ required: ['role_arn'] })
   .openapi('AwsIamRoleResponse')
 
-const S3CompatibleS3EndpointSchema = z
+const S3CompatibleStsEndpointSchema = z
   .string()
   .openapi({
     description:
-      'EXPERIMENTAL. S3 API endpoint of the S3-compatible storage, for example\n`https://minio.example.com:9000`: an http or https URL with a host, and without user info, a\nquery or a fragment; other values fail with `INVALID_ARGUMENT`. Credential vending returns\nit with the region engines need to reach the storage; requests to it use path-style\naddressing.\n',
+      'STS endpoint of the storage to call AssumeRole on, for example\n`https://minio.example.com:9000`: `http[s]://host[:port]`, without a path (not even a\ntrailing `/`), user info, a query or a fragment; other values fail with `INVALID_ARGUMENT`.\nStored with the scheme and host in lowercase. Allowed only with `role_arn`; otherwise the\nrequest fails with `INVALID_ARGUMENT`. Absent when not set:\nAssumeRole then goes to the `endpoint` of the external location covering the requested path.\n',
   })
-  .openapi('S3CompatibleS3Endpoint')
+  .openapi('S3CompatibleStsEndpoint')
 
-const S3AssumeRoleSchema = z
+const S3CompatibleRoleArnSchema = z
+  .string()
+  .regex(/^arn:/)
+  .openapi({
+    description:
+      "The ARN of the role to assume, for example `arn:aws:iam:::role/uc-tables`;\nstorage that ignores the role, such as MinIO, still needs an ARN-shaped value. Unity\nCatalog sends it unchanged as AssumeRole's `RoleArn`; a value that does not start with\n`arn:` fails with `INVALID_ARGUMENT`. When set, the key pair signs AssumeRole on the\nstorage's STS, and Unity Catalog vends the resulting short-lived credentials scoped to the\nrequested path and privilege. AssumeRole is signed with the region the server detects for\nthe requested path's bucket.\n",
+  })
+  .openapi('S3CompatibleRoleArn')
+
+const S3CompatibleAccessKeyResponseSchema = z
   .object({
-    sts_endpoint: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "EXPERIMENTAL. STS endpoint of the storage to call AssumeRole on, for example\n`https://minio.example.com:9000`: an http or https URL with a host, and without user\ninfo, a query or a fragment; other values fail with `INVALID_ARGUMENT`. Absent when not\nset: AssumeRole then goes to the credential's `s3_endpoint`, so a change of\n`s3_endpoint` moves it too.\n",
-      }),
-    role_arn: z.string().openapi({ description: 'EXPERIMENTAL. The role to assume.' }),
-    sts_region: z
-      .string()
-      .exactOptional()
-      .openapi({
-        description:
-          "EXPERIMENTAL. The region to sign the AssumeRole request with, of letters, digits, '.',\n'_' and '-'. If not set, the region of the S3-compatible storage holding the requested\npath is used.\n",
-      }),
+    access_key_id: z.string().openapi({ description: 'The access key ID.' }),
+    sts_endpoint: S3CompatibleStsEndpointSchema.exactOptional(),
+    role_arn: S3CompatibleRoleArnSchema.exactOptional(),
   })
   .openapi({
     description:
-      "EXPERIMENTAL. AssumeRole on the STS of S3-compatible storage, signed with the credential's\nkey pair; see `S3CompatibleRequest`.\n",
-    required: ['role_arn'],
+      'An `s3_compatible_access_key` storage credential as returned, without its\nwrite-only `secret_access_key`; see `S3CompatibleAccessKeyRequest`.\n',
+    required: ['access_key_id'],
   })
-  .openapi('S3AssumeRole')
+  .openapi('S3CompatibleAccessKeyResponse')
 
-const S3CompatibleResponseSchema = z
-  .object({
-    s3_endpoint: S3CompatibleS3EndpointSchema,
-    access_key_id: z.string().openapi({ description: 'EXPERIMENTAL. The access key ID.' }),
-    assume_role: S3AssumeRoleSchema.exactOptional(),
-  })
+const GcpServiceAccountEmailSchema = z
+  .string()
+  .max(1024)
+  .openapi({ description: 'The email of the Google Cloud service account.' })
+  .openapi('GcpServiceAccountEmail')
+
+const GcpPrivateKeyIdSchema = z
+  .string()
+  .max(1024)
+  .openapi({ description: 'The ID of the service account key.' })
+  .openapi('GcpPrivateKeyId')
+
+const GcpServiceAccountKeyResponseSchema = z
+  .object({ email: GcpServiceAccountEmailSchema, private_key_id: GcpPrivateKeyIdSchema })
   .openapi({
     description:
-      'EXPERIMENTAL. An `s3_compatible` storage credential as returned, without its write-only\n`secret_access_key`; see `S3CompatibleRequest`.\n',
-    required: ['access_key_id', 's3_endpoint'],
+      'The service account key of a `gcp_service_account_key` credential, without its write-only `private_key`.',
+    required: ['email', 'private_key_id'],
   })
-  .openapi('S3CompatibleResponse')
+  .openapi('GcpServiceAccountKeyResponse')
 
 const CredentialPurposeSchema = z.literal('STORAGE').openapi('CredentialPurpose')
 
@@ -1763,7 +1818,8 @@ const CredentialInfoSchema = z
         description: 'The credential name. The name must be unique within the metastore.',
       }),
     aws_iam_role: AwsIamRoleResponseSchema.exactOptional(),
-    s3_compatible: S3CompatibleResponseSchema.exactOptional(),
+    s3_compatible_access_key: S3CompatibleAccessKeyResponseSchema.exactOptional(),
+    gcp_service_account_key: GcpServiceAccountKeyResponseSchema.exactOptional(),
     comment: z
       .string()
       .exactOptional()
@@ -1830,21 +1886,42 @@ const AwsIamRoleRequestSchema = z
   .openapi({ required: ['role_arn'] })
   .openapi('AwsIamRoleRequest')
 
-const S3CompatibleRequestSchema = z
+const S3CompatibleAccessKeyRequestSchema = z
   .object({
-    s3_endpoint: S3CompatibleS3EndpointSchema,
-    access_key_id: z.string().openapi({ description: 'EXPERIMENTAL. The access key ID.' }),
+    access_key_id: z.string().min(1).openapi({ description: 'The access key ID.' }),
     secret_access_key: z
       .string()
-      .openapi({ description: 'EXPERIMENTAL. The secret access key. Write-only; never returned.' }),
-    assume_role: S3AssumeRoleSchema.exactOptional(),
+      .min(1)
+      .openapi({ description: 'The secret access key. Write-only; never returned.' }),
+    sts_endpoint: S3CompatibleStsEndpointSchema.exactOptional(),
+    role_arn: S3CompatibleRoleArnSchema.exactOptional(),
   })
   .openapi({
     description:
-      "EXPERIMENTAL. Available only when the server property `server.s3-compatible-storage.enabled`\nis `true`; otherwise a create or update request that sets one, and vending for paths under\none, fail with `INVALID_ARGUMENT`. Access key pair of S3-compatible storage, and the\nstorage's S3 endpoint. With `assume_role`, the key pair signs AssumeRole on the storage's\nSTS, and Unity Catalog vends the resulting short-lived credentials scoped to the requested\npath and privilege. Without `assume_role`, the key pair is the only identity, and the\nserver property `server.s3-compatible-storage.static-key-vending` decides what clients\nreceive:\n * `endpoint-only` (default): the S3 endpoint and region, but no keys. The server uses the\n   key pair for its own storage access; engines bring their own keys. Its\n   `expiration_time`, an hour ahead, tells engines when they may fetch again, to pick up a\n   changed endpoint; one that does not, such as the UC Hadoop connector, picks it up on\n   its first table load after that time.\n * `static-key`: the key pair itself. Its `expiration_time`, an hour ahead, only\n   tells engines when to fetch credentials again, so that they pick up an updated key pair:\n   the key pair stays valid until the storage rotates or revokes it, and changing Unity\n   Catalog permissions does not revoke a key pair already vended. The storage applies the\n   key pair's own permissions rather than the requested path and privilege. The Iceberg REST\n   table config carries no expiration, so Iceberg clients keep the key pair until they\n   load the table again.\nPaths stay `s3://<bucket>/<path>` everywhere: a path reaches the storage of the credential\nof the external location covering it. External locations cannot overlap, so each path has\none storage, and one bucket name can be on several storage systems under different\nlocations. An update replaces the whole object (see `updateCredential`); changing the\nendpoint moves every path under the credential's locations, for example to the storage's new\nhost name.\n",
-    required: ['access_key_id', 'secret_access_key', 's3_endpoint'],
+      "Access key pair of S3-compatible storage, whose secret access key the server stores\nencrypted with `server.credential-encryption-key` (see `createCredential`). The storage's\nS3 endpoint is the `endpoint` of each external location that uses the credential. With\n`role_arn`, the key pair signs AssumeRole on the storage's STS, and Unity Catalog vends\nthe resulting short-lived credentials scoped to the requested path and privilege. Without\n`role_arn`, the key pair is the only identity, and the server property\n`server.s3-compatible-storage.static-key-vending` decides what clients receive:\n * `endpoint-only` (default): the location's `external_location_settings`, but no keys. The\n   server uses the key pair for its own storage access; engines bring their own keys. Its\n   `expiration_time`, an hour ahead, tells engines when they may fetch again, to pick up a\n   changed endpoint; one that does not, such as the UC Hadoop connector, picks it up on\n   its first table load after that time.\n * `static-key`: the key pair itself. Its `expiration_time`, an hour ahead, only\n   tells engines when to fetch credentials again, so that they pick up an updated key pair:\n   the key pair stays valid until the storage rotates or revokes it, and changing Unity\n   Catalog permissions does not revoke a key pair already vended. The storage applies the\n   key pair's own permissions rather than the requested path and privilege. The Iceberg REST\n   table config carries no expiration, so Iceberg clients keep the key pair until they\n   load the table again.\nPaths stay `s3://<bucket>/<path>` everywhere: a path reaches the storage at the `endpoint`\nof the external location covering it. External locations cannot overlap, so each path has\none storage, and one bucket name can be on several storage systems under different\nlocations. An update replaces the whole object (see `updateCredential`).\n",
+    required: ['access_key_id', 'secret_access_key'],
   })
-  .openapi('S3CompatibleRequest')
+  .openapi('S3CompatibleAccessKeyRequest')
+
+const GcpServiceAccountKeyRequestSchema = z
+  .object({
+    email: GcpServiceAccountEmailSchema,
+    private_key_id: GcpPrivateKeyIdSchema,
+    private_key: z
+      .string()
+      .max(4096)
+      .openapi({
+        description:
+          'The PEM-encoded PKCS#8 private key of the service account key. Write-only; never returned.',
+        writeOnly: true,
+      }),
+  })
+  .openapi({
+    description:
+      "A key of a Google Cloud service account with access to Google Cloud Storage. Set `email`\nfrom the key file's `client_email`, and copy `private_key_id` and `private_key`. Its\nlocations must be `gs://` paths. The server stores `private_key` encrypted with\n`server.credential-encryption-key`, so it cannot create one without that key. It checks the\nfields and that the private key parses, not that Google accepts the key.\n",
+    required: ['email', 'private_key_id', 'private_key'],
+  })
+  .openapi('GcpServiceAccountKeyRequest')
 
 const CreateCredentialRequestSchema = z
   .object({
@@ -1858,10 +1935,11 @@ const CreateCredentialRequestSchema = z
       .exactOptional()
       .openapi({ description: 'Comment associated with the credential.' }),
     aws_iam_role: AwsIamRoleRequestSchema.exactOptional(),
-    s3_compatible: S3CompatibleRequestSchema.exactOptional(),
-    purpose: CredentialPurposeSchema.exactOptional(),
+    s3_compatible_access_key: S3CompatibleAccessKeyRequestSchema.exactOptional(),
+    gcp_service_account_key: GcpServiceAccountKeyRequestSchema.exactOptional(),
+    purpose: CredentialPurposeSchema,
   })
-  .openapi({ required: ['name'] })
+  .openapi({ required: ['name', 'purpose'] })
   .openapi('CreateCredentialRequest')
 
 const UpdateCredentialRequestSchema = z
@@ -1875,11 +1953,28 @@ const UpdateCredentialRequestSchema = z
       .exactOptional()
       .openapi({ description: 'Username of the new owner. The user must already exist.' }),
     aws_iam_role: AwsIamRoleRequestSchema.exactOptional(),
-    s3_compatible: S3CompatibleRequestSchema.exactOptional(),
+    s3_compatible_access_key: S3CompatibleAccessKeyRequestSchema.exactOptional(),
     new_name: z.string().exactOptional().openapi({ description: 'New name for the credential.' }),
   })
   .openapi({ required: [] })
   .openapi('UpdateCredentialRequest')
+
+const S3CompatibleEndpointSchema = z
+  .string()
+  .max(2048)
+  .openapi({
+    description:
+      'S3 API endpoint of the S3-compatible storage an external location is on, in the form\n`http[s]://host[:port]`, for example `https://minio.example.com:9000`. It has at most 2048\ncharacters, and no path (not even a trailing `/`), user info, query or fragment; other values\nfail with `INVALID_ARGUMENT`. Stored, returned and vended with the scheme and host in lowercase.\nA location has an endpoint exactly when it is on S3-compatible storage: creating a location\nwith an `s3_compatible_access_key` credential requires one, and any other location is refused\none. A location keeps its endpoint when its credential is force-deleted, and an update that\nleaves it out keeps the stored one (see `updateExternalLocation`, also for when changing it\nneeds `force`). Credential vending returns it in `external_location_settings`, with the\nregion and addressing style engines need to reach the storage.\n',
+  })
+  .openapi('S3CompatibleEndpoint')
+
+const S3PathStyleAccessSchema = z
+  .boolean()
+  .openapi({
+    description:
+      'Whether requests to the `endpoint` of an external location name the bucket in\nthe path (`<endpoint>/<bucket>/<key>`) rather than in the host name\n(`<bucket>.<endpoint host>/<key>`, virtual-hosted). Self-hosted storage usually serves only\npath-style requests, while some hosted services accept only virtual-hosted ones. Allowed\nonly with an `endpoint`; otherwise the request fails with `INVALID_ARGUMENT`. Left out, the\nlocation is virtual-hosted. A location with an `endpoint` always returns it, except in a\n`browse_only` response, which leaves out both. Virtual-hosted requests put the bucket in the\nhost name, so the bucket name must then be a host name label: 3 to 63 lowercase letters, digits\nand hyphens, starting and ending with a letter or digit. A dot is not allowed, since it\nbreaks wildcard TLS certificates. Creating or updating a virtual-hosted location whose\nbucket does not qualify fails with `INVALID_ARGUMENT`.\n',
+  })
+  .openapi('S3PathStyleAccess')
 
 const ListCredentialsResponseSchema = z
   .object({
@@ -1932,6 +2027,8 @@ const ExternalLocationInfoSchema = z
       .string()
       .exactOptional()
       .openapi({ description: "Unique ID of the location's storage credential." }),
+    endpoint: S3CompatibleEndpointSchema.exactOptional(),
+    path_style_access: S3PathStyleAccessSchema.exactOptional(),
     created_at: z
       .preprocess(
         (val) =>
@@ -1984,6 +2081,8 @@ const CreateExternalLocationSchema = z
     credential_name: z
       .string()
       .openapi({ description: 'Name of the storage credential used with this location.' }),
+    endpoint: S3CompatibleEndpointSchema.exactOptional(),
+    path_style_access: S3PathStyleAccessSchema.exactOptional(),
     comment: z
       .string()
       .exactOptional()
@@ -2002,6 +2101,14 @@ const UpdateExternalLocationSchema = z
         description:
           'Name of the storage credential used with this location. Setting it on an external location whose credential was force-deleted repairs the location.',
       }),
+    endpoint: S3CompatibleEndpointSchema.exactOptional(),
+    path_style_access: z
+      .boolean()
+      .exactOptional()
+      .openapi({
+        description:
+          "Whether requests to the location's `endpoint` name the bucket in the path rather than in\nthe host name, as described for `S3PathStyleAccess`. Allowed only on a location that has\na stored `endpoint`; otherwise the request fails with `INVALID_ARGUMENT`. Left out, the\nstored value is kept. Setting it to false needs a bucket name that is a host name label,\nas for a create.\n",
+      }),
     comment: z
       .string()
       .exactOptional()
@@ -2017,7 +2124,10 @@ const UpdateExternalLocationSchema = z
     force: z
       .boolean()
       .exactOptional()
-      .openapi({ description: 'Force the url change even if the external location is in use.' }),
+      .openapi({
+        description:
+          'Force a change of the url, endpoint or path_style_access even if the external location is in use.',
+      }),
   })
   .openapi({ required: [] })
   .openapi('UpdateExternalLocation')
@@ -2241,7 +2351,7 @@ const DeltaCommitSchema = z
     metadata: DeltaMetadataSchema.exactOptional(),
     uniform: DeltaUniformSchema.exactOptional().openapi({
       description:
-        "Optional UniForm metadata to be committed alongside this Delta commit. Whether this field is\nstrictly required by a UC API compatible implementation is left up to the implementation.\nIt is set by UniForm conversion processes after converting a Delta commit. When set, \nUC will atomically update the table's format-specific metadata (e.g. DeltaUniformIceberg),\nkeeping the conversion state synchronized with the Delta version.\nUniform enables Delta tables to be read by other table formats (e.g., Iceberg) without data conversion.\nIndependent of the `metadata` field, both can be provided together or separately.\n",
+        "Optional UniForm metadata to be committed alongside this Delta commit. Whether this field is\nstrictly required by a UC API compatible implementation is left up to the implementation.\nIt is set by UniForm conversion processes after converting a Delta commit. When set, \nUC will atomically update the table's format-specific metadata (e.g. DeltaUniformIceberg),\nkeeping the conversion state synchronized with the Delta version.\nUniform enables Delta tables to be read by other table formats (e.g., Iceberg) without data conversion.\nIndependent of the `metadata` field, both can be provided together or separately.\n`commit_info` must be set for this to be set. A request that only sets `latest_backfilled_version`\nadds no commit to convert.\n",
     }),
   })
   .openapi({
@@ -2916,8 +3026,9 @@ export const patchTablesFullNameRoute = createRoute({
   method: 'patch',
   path: '/tables/{full_name}',
   tags: ['Tables'],
-  summary: 'Update a table owner',
-  description: 'Transfers ownership of a table or view to an existing user.',
+  summary: 'Update a table',
+  description:
+    'Partially updates a table or view. Omitted fields remain unchanged. Renames stay within\nthe same schema. Comment, properties, and columns apply to views and non-Delta tables;\nDelta tables change them through the UC Delta API. View definition and dependencies apply\nonly to views. The server currently supports only owner updates and rejects requests that\nset other fields.',
   operationId: 'updateTable',
   request: {
     params: z.object({
@@ -2937,7 +3048,7 @@ export const patchTablesFullNameRoute = createRoute({
   },
   responses: {
     200: {
-      description: 'The table owner was successfully updated.',
+      description: 'The table was successfully updated.',
       content: { 'application/json': { schema: TableInfoSchema } },
     },
   },
@@ -4071,7 +4182,7 @@ export const getPermissionsSecurableTypeFullNameRoute = createRoute({
             name: 'principal',
             in: 'query',
             description:
-              'If provided, only the permissions for the specified principal (user or group) are returned.\n',
+              "If provided, only the permissions for the specified principal, a user's email, are returned. Grants to groups are not supported yet. A principal that names no user, or an empty one, returns NOT_FOUND, and a caller who can only see their own grants gets PERMISSION_DENIED for another principal.\n",
             schema: { type: 'string' },
             required: false,
           },
@@ -4210,7 +4321,7 @@ export const postCredentialsRoute = createRoute({
   tags: ['Credentials'],
   summary: 'Create a credential',
   description:
-    "Creates a new credential. The type of credential to be created is determined by the **purpose** field.\nSet exactly one of `aws_iam_role` and `s3_compatible`; otherwise the request fails with\n`INVALID_ARGUMENT`.\n\nEXPERIMENTAL: `s3_compatible` is available only when the server property\n`server.s3-compatible-storage.enabled` is `true`. Otherwise a create or update request that\nsets `s3_compatible`, and vending for a path under one, fail with `INVALID_ARGUMENT`; other\nupdates, reads, lists and deletes of existing ones still work. An `s3_compatible`\ncredential holds an access key pair of S3-compatible storage and the storage's S3 endpoint.\n`s3_endpoint` and `assume_role.sts_endpoint` are http or https URLs with a host, and\nwithout user info, a query or a fragment; other values fail with `INVALID_ARGUMENT`. With\n`assume_role`, the key pair signs AssumeRole on the storage's STS, and Unity Catalog vends\nshort-lived credentials scoped to the requested path and privilege. Without it, the server\nproperty `server.s3-compatible-storage.static-key-vending` decides what clients receive:\n\n* `endpoint-only` (default): the S3 endpoint and region, but no keys; engines bring their\n  own.\n* `static-key`: the key pair itself. It is not scoped to the requested path or privilege,\n  and changing Unity Catalog permissions does not revoke a key pair already vended.\n\nVends with keys (`assume_role` sessions and `static-key` key pairs) suit only servers whose\nclients all read `s3_endpoint`: a client that does not would send the keys to AWS S3.\nWithout `assume_role`, in both modes the vended `expiration_time` is a refetch time an hour\nahead, not when the keys expire, and the Iceberg REST table config of a `static-key` vend\ncarries no expiration. A running client need not fetch again then; the UC Hadoop connector\npicks up a changed endpoint on its first table load after `expiration_time`. The external\nlocations of an `s3_compatible` credential must be `s3://` paths. Paths stay\n`s3://<bucket>/<path>` everywhere: a path reaches the storage of the credential of the\nexternal location covering it, so one bucket name can be on several storage systems under\ndifferent, non-overlapping locations.",
+    "Creates a new credential. The credential type is determined by which credential field is set.\nSet exactly one of `aws_iam_role`, `s3_compatible_access_key` and `gcp_service_account_key`;\notherwise the request fails with `INVALID_ARGUMENT`.\n\nA `gcp_service_account_key` credential holds a Google Cloud service account key: the server\nencrypts its `private_key` with `server.credential-encryption-key` and never returns it, and\nits external locations must be `gs://` paths. A request for access under such a location is\nvended from the stored key. It fails with `FAILED_PRECONDITION` if Google rejects or refuses\nthe key, `INVALID_ARGUMENT` if Google rejects the location, `UNAVAILABLE` if Google cannot be\nreached, and `INTERNAL` if Google rejects the server's clock.\n\nAn `s3_compatible_access_key` credential holds an access key pair of S3-compatible storage.\nThe server stores its secret access key encrypted with the server property\n`server.credential-encryption-key`; without that key, a create or update request that sets\n`s3_compatible_access_key` fails with `FAILED_PRECONDITION`. The credential holds no S3\nendpoint: the S3 endpoint of the storage is the `endpoint` of each external location that\nuses the credential, so one credential can serve locations on several storage hosts, and\nvended credentials carry that location `endpoint`. The credential's optional `sts_endpoint`\nis where the server itself calls STS; it is never vended. `sts_endpoint` is `http[s]://host[:port]`, without a path (not even a trailing `/`), user\ninfo, a query or a fragment; other values fail with `INVALID_ARGUMENT`. It is stored with\nthe scheme and host in lowercase. With\n`role_arn`, the key pair signs AssumeRole on the storage's STS, and Unity Catalog vends\nshort-lived credentials scoped to the requested path and privilege. Without it, the server\nproperty `server.s3-compatible-storage.static-key-vending` decides what clients receive:\n\n* `endpoint-only` (default): the location's `external_location_settings`, but no keys;\n  engines bring their own.\n* `static-key`: the key pair itself. It is not scoped to the requested path or privilege,\n  and changing Unity Catalog permissions does not revoke a key pair already vended.\n\nVends with keys (`role_arn` sessions and `static-key` key pairs) suit only servers whose\nclients all read the vended `external_location_settings`: a client that does not would send\nthe keys to AWS S3.\nWithout `role_arn`, in both modes the vended `expiration_time` is a refetch time an hour\nahead, not when the keys expire, and the Iceberg REST table config of a `static-key` vend\ncarries no expiration. A running client need not fetch again then; the UC Hadoop connector\npicks up a changed endpoint on its first table load after `expiration_time`. The external\nlocations of an `s3_compatible_access_key` credential must be `s3://` paths. Paths stay\n`s3://<bucket>/<path>` everywhere: a path reaches the storage at the `endpoint` of the\nexternal location covering it, so one bucket name can be on several storage systems under\ndifferent, non-overlapping locations.",
   operationId: 'createCredential',
   request: { body: { content: { 'application/json': { schema: CreateCredentialRequestSchema } } } },
   responses: {
@@ -4304,7 +4415,7 @@ export const patchCredentialsNameRoute = createRoute({
   tags: ['Credentials'],
   summary: 'Update a credential',
   description:
-    'Updates a credential.\nThe caller must be a metastore admin, the credential owner,\nor have MANAGE on the credential.\nSet at most one of `aws_iam_role` and `s3_compatible`; setting both fails with\n`INVALID_ARGUMENT`. Either one replaces the stored credential as a whole, with no field-level\nmerge, and can change its type: an `s3_compatible` update carries `secret_access_key` again,\nand leaving out `assume_role` removes it. Updates without either, such as of the name or\ncomment, keep the stored credential.\n\nEXPERIMENTAL: whoever may update a credential is trusted with where the data under it lives.\nChanging `s3_endpoint` of an `s3_compatible` credential moves data access for every path\nunder its external locations, including tables and volumes other principals own, to the new\nhost; changing `sts_endpoint` moves where their credentials are issued. The server itself\nconnects to both endpoints. An `s3_compatible` credential has only `s3://` external\nlocations: setting `s3_compatible` while a location outside `s3://` uses the credential,\nor creating or updating such a location to use it, fails with `INVALID_ARGUMENT`.',
+    "Updates a credential.\nThe caller must be a metastore admin, the credential owner,\nor have MANAGE on the credential.\nSet at most one of `aws_iam_role` and `s3_compatible_access_key`; setting both fails with\n`INVALID_ARGUMENT`. Either one replaces the stored credential as a whole, with no field-level\nmerge: an `s3_compatible_access_key` update carries `secret_access_key` again, and leaving\nout `role_arn` removes it. Either one can change the credential's type only while no\nexternal location uses it; otherwise the request fails with `INVALID_ARGUMENT`. Updates\nwithout either, such as of the name or comment, keep the stored credential.\n\nA `gcp_service_account_key` credential cannot change its type or private key through this\nendpoint. Its name and comment can still be updated.\n\nWhoever may update a credential is trusted with how the data under it is\nreached. Changing `sts_endpoint` of an `s3_compatible_access_key` credential\nmoves where the credentials for every path under its external locations are issued,\nincluding for tables and volumes other principals own. The server itself connects to that\nendpoint.",
   operationId: 'updateCredential',
   request: {
     params: z.object({
@@ -4390,7 +4501,7 @@ export const postExternalLocationsRoute = createRoute({
   tags: ['External Locations'],
   summary: 'Create an external location',
   description:
-    'Creates a new external location entry in the metastore. The caller must be a metastore admin to be able to create external locations.\nEXPERIMENTAL: a location whose credential is `s3_compatible` must have an `s3://` URL;\notherwise the request fails with `INVALID_ARGUMENT`.\n',
+    'Creates a new external location entry in the metastore. The caller must be a metastore admin to be able to create external locations.\nA location whose credential is `s3_compatible_access_key` must have an `s3://`\nURL and an `endpoint`; one whose credential is `gcp_service_account_key` must have a `gs://`\nURL; a location with a credential other than `s3_compatible_access_key` must not have an\n`endpoint`. Otherwise the request fails with `INVALID_ARGUMENT`.\n',
   operationId: 'createExternalLocation',
   request: {
     body: {
@@ -4484,7 +4595,7 @@ export const patchExternalLocationsNameRoute = createRoute({
   tags: ['External Locations'],
   summary: 'Update an external location',
   description:
-    'Updates an external location in the metastore.\nThe caller must be a metastore admin, the external location owner,\nor have MANAGE on the external location.\nUnless force is true, changing the url fails if the location is in use (as described for\ndeleting it), unless the new url is the same as, or a parent of, the old one.\nEXPERIMENTAL: a location whose credential is `s3_compatible` must have an `s3://` URL;\notherwise the request fails with `INVALID_ARGUMENT`.',
+    'Updates an external location in the metastore.\nThe caller must be a metastore admin, the external location owner,\nor have MANAGE on the external location.\nUnless force is true, changing the url fails if the location is in use (as described for\ndeleting it), unless the new url is the same as, or a parent of, the old one. Changing\n`endpoint` or `path_style_access` fails the same way while the location is in use, unless\nforce is true; an `endpoint` that differs from the stored one only in the case of its\nscheme or host is no change. Such a refusal fails with `INVALID_ARGUMENT`, or with\n`FAILED_PRECONDITION` when a storage cleanup is pending at, above or under the url.\nA location whose credential is `s3_compatible_access_key` must have an `s3://`\nURL and an `endpoint`; one whose credential is `gcp_service_account_key` must have a `gs://`\nURL; a location with a credential other than `s3_compatible_access_key` must not have an\n`endpoint`. An update without `endpoint` keeps the stored one. A location keeps its storage\nkind, even after its credential was force-deleted: one with an `endpoint` can only get an\n`s3_compatible_access_key` credential, and one without can get neither an `endpoint` nor\nsuch a credential. To move a location to other storage, delete it and create a new one. An\nupdate that breaks any of these storage rules fails with `INVALID_ARGUMENT`.\nWhoever may update a location is trusted with\nwhere the data under it lives: changing `endpoint` moves data access for every path under\nthe location, including tables and volumes other principals own, to the new host, which the\nserver itself connects to.',
   operationId: 'updateExternalLocation',
   request: {
     params: z.object({

@@ -1,48 +1,52 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteV2DlqDlqIdRoute,
-  deleteV2DlqRoute,
-  deleteV2MessagesMessageIdRoute,
-  deleteV2MessagesRoute,
-  deleteV2QueuesQueueNameRoute,
-  deleteV2SchedulesScheduleIdRoute,
-  deleteV2TopicsUrlGroupNameEndpointsRoute,
-  deleteV2TopicsUrlGroupNameRoute,
-  getV2BulkActionsActionIdRoute,
-  getV2BulkActionsRoute,
-  getV2DlqDlqIdRoute,
-  getV2DlqRoute,
-  getV2FlowControlFlowControlKeyRoute,
-  getV2FlowControlRoute,
-  getV2GlobalParallelismRoute,
-  getV2KeysRoute,
-  getV2LogsRoute,
-  getV2MessagesMessageIdRoute,
-  getV2QueuesQueueNameRoute,
-  getV2QueuesRoute,
-  getV2SchedulesRoute,
-  getV2SchedulesScheduleIdRoute,
-  getV2TopicsRoute,
-  getV2TopicsUrlGroupNameRoute,
-  postV2BatchRoute,
-  postV2DlqRetryDlqIdRoute,
-  postV2DlqRetryRoute,
-  postV2EnqueueQueueNameDestinationRoute,
-  postV2FlowControlFlowControlKeyPauseRoute,
-  postV2FlowControlFlowControlKeyPinRoute,
-  postV2FlowControlFlowControlKeyResetRateRoute,
-  postV2FlowControlFlowControlKeyResumeRoute,
-  postV2FlowControlFlowControlKeyUnpinRoute,
-  postV2KeysRotateRoute,
-  postV2MessagesMessageIdRetryRoute,
   postV2PublishDestinationRoute,
+  postV2EnqueueQueueNameDestinationRoute,
+  postV2BatchRoute,
+  getV2MessagesMessageIdRoute,
+  deleteV2MessagesMessageIdRoute,
+  postV2MessagesMessageIdRetryRoute,
+  deleteV2MessagesRoute,
+  getV2BulkActionsRoute,
+  getV2BulkActionsActionIdRoute,
+  postV2QueuesRoute,
+  getV2QueuesRoute,
+  getV2QueuesQueueNameRoute,
+  deleteV2QueuesQueueNameRoute,
   postV2QueuesQueueNamePauseRoute,
   postV2QueuesQueueNameResumeRoute,
-  postV2QueuesRoute,
   postV2SchedulesDestinationRoute,
+  getV2SchedulesRoute,
+  getV2SchedulesScheduleIdRoute,
+  deleteV2SchedulesScheduleIdRoute,
   postV2SchedulesScheduleIdPauseRoute,
   postV2SchedulesScheduleIdResumeRoute,
+  getV2TopicsRoute,
+  getV2TopicsUrlGroupNameRoute,
+  deleteV2TopicsUrlGroupNameRoute,
   postV2TopicsUrlGroupNameEndpointsRoute,
+  deleteV2TopicsUrlGroupNameEndpointsRoute,
+  getV2DlqRoute,
+  deleteV2DlqRoute,
+  deleteV2DlqBulkRoute,
+  postV2DlqRetryBulkRoute,
+  deleteV2DlqMultiRoute,
+  getV2DlqDlqIdRoute,
+  deleteV2DlqDlqIdRoute,
+  postV2DlqRetryMultiRoute,
+  postV2DlqRetryDlqIdRoute,
+  postV2DlqRetryRoute,
+  getV2FlowControlRoute,
+  getV2FlowControlFlowControlKeyRoute,
+  postV2FlowControlFlowControlKeyPauseRoute,
+  postV2FlowControlFlowControlKeyResumeRoute,
+  postV2FlowControlFlowControlKeyPinRoute,
+  postV2FlowControlFlowControlKeyUnpinRoute,
+  postV2FlowControlFlowControlKeyResetRateRoute,
+  getV2GlobalParallelismRoute,
+  getV2KeysRoute,
+  postV2KeysRotateRoute,
+  getV2LogsRoute,
 } from '../routes'
 
 export const postV2PublishDestinationRouteHandler: RouteHandler<
@@ -199,6 +203,22 @@ export const deleteV2DlqRouteHandler: RouteHandler<typeof deleteV2DlqRoute> = as
   throw new Error('Not implemented')
 }
 
+export const deleteV2DlqBulkRouteHandler: RouteHandler<typeof deleteV2DlqBulkRoute> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2DlqRetryBulkRouteHandler: RouteHandler<typeof postV2DlqRetryBulkRoute> = async (
+  c,
+) => {
+  throw new Error('Not implemented')
+}
+
+export const deleteV2DlqMultiRouteHandler: RouteHandler<typeof deleteV2DlqMultiRoute> = async (
+  c,
+) => {
+  throw new Error('Not implemented')
+}
+
 export const getV2DlqDlqIdRouteHandler: RouteHandler<typeof getV2DlqDlqIdRoute> = async (c) => {
   throw new Error('Not implemented')
 }
@@ -206,6 +226,12 @@ export const getV2DlqDlqIdRouteHandler: RouteHandler<typeof getV2DlqDlqIdRoute> 
 export const deleteV2DlqDlqIdRouteHandler: RouteHandler<typeof deleteV2DlqDlqIdRoute> = async (
   c,
 ) => {
+  throw new Error('Not implemented')
+}
+
+export const postV2DlqRetryMultiRouteHandler: RouteHandler<
+  typeof postV2DlqRetryMultiRoute
+> = async (c) => {
   throw new Error('Not implemented')
 }
 

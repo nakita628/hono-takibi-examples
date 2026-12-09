@@ -44,6 +44,10 @@ export function getListsKey() {
   return ['lists'] as const
 }
 
+export function getProblemReportsKey() {
+  return ['problem-reports'] as const
+}
+
 export function getTagsKey() {
   return ['tags'] as const
 }
@@ -4325,6 +4329,64 @@ export function usePostFeedsFeedIdFetch<TError = DefaultError, TOnMutateResult =
 ) {
   const { mutation: mutationOptions, options: clientOptions } = options ?? {}
   const mutationDefaults = getPostFeedsFeedIdFetchMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getPostProblemReportsMutationKey() {
+  return ['problem-reports', '/problem-reports', 'POST'] as const
+}
+
+export function getPostProblemReportsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client)['problem-reports']['$post']>>>
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client)['problem-reports']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostProblemReportsMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client)['problem-reports']['$post']>) {
+      return parseResponse(client['problem-reports'].$post(args, options))
+    },
+  })
+}
+
+export function usePostProblemReports<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Awaited<
+          ReturnType<
+            typeof parseResponse<Awaited<ReturnType<(typeof client)['problem-reports']['$post']>>>
+          >
+        >,
+        TError,
+        InferRequestType<(typeof client)['problem-reports']['$post']>,
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostProblemReportsMutationOptions<TError, TOnMutateResult>(
     clientOptions,
   )
   return useMutation(

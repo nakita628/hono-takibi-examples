@@ -1,10 +1,10 @@
 type InternalStateColumn = {
-  name?: string | undefined
-  version?: number | undefined
-  rows?: number | undefined
-  keyBytes?: bigint | undefined
-  valueBytes?: bigint | undefined
-  updated?: string | undefined
+  name?: string
+  version?: number
+  rows?: number
+  keyBytes?: bigint
+  valueBytes?: bigint
+  updated?: string
 }
 type BlockbookInfo = {
   coin: string
@@ -17,70 +17,70 @@ type BlockbookInfo = {
   initialSync: boolean
   inSync: boolean
   bestHeight: number
-  lastBlockTime?: string | undefined
-  inSyncMempool?: boolean | undefined
-  lastMempoolTime?: string | undefined
-  mempoolSize?: number | undefined
+  lastBlockTime?: string
+  inSyncMempool?: boolean
+  lastMempoolTime?: string
+  mempoolSize?: number
   decimals: number
-  dbSize?: bigint | undefined
-  hasFiatRates?: boolean | undefined
-  hasTokenFiatRates?: boolean | undefined
-  currentFiatRatesTime?: string | undefined
-  historicalFiatRatesTime?: string | undefined
-  historicalTokenFiatRatesTime?: string | undefined
-  supportedStakingPools?: string[] | undefined
-  dbSizeFromColumns?: bigint | undefined
-  dbColumns?: InternalStateColumn[] | undefined
+  dbSize?: bigint
+  hasFiatRates?: boolean
+  hasTokenFiatRates?: boolean
+  currentFiatRatesTime?: string
+  historicalFiatRatesTime?: string
+  historicalTokenFiatRatesTime?: string
+  supportedStakingPools?: string[]
+  dbSizeFromColumns?: bigint
+  dbColumns?: InternalStateColumn[]
   about: string
 }
 type BackendInfo = {
-  error?: string | undefined
-  chain?: string | undefined
-  blocks?: number | undefined
-  headers?: number | undefined
-  bestBlockHash?: string | undefined
-  difficulty?: string | undefined
-  sizeOnDisk?: bigint | undefined
-  version?: string | undefined
-  subversion?: string | undefined
-  protocolVersion?: string | undefined
-  timeOffset?: number | undefined
-  warnings?: string | undefined
-  consensus_version?: string | undefined
-  consensus?: { [x: string]: unknown } | undefined
+  error?: string
+  chain?: string
+  blocks?: number
+  headers?: number
+  bestBlockHash?: string
+  difficulty?: string
+  sizeOnDisk?: bigint
+  version?: string
+  subversion?: string
+  protocolVersion?: string
+  timeOffset?: number
+  warnings?: string
+  consensus_version?: string
+  consensus?: any
 }
-type SystemInfo = { blockbook?: BlockbookInfo | undefined; backend?: BackendInfo | undefined }
+type SystemInfo = { blockbook?: BlockbookInfo; backend?: BackendInfo }
 type ErrorResponse = { error: string }
 type BlockHashResponse = { blockHash: string }
 type AmountString = string
 type Vin = {
-  txid?: string | undefined
-  vout?: number | undefined
-  sequence?: number | undefined
+  txid?: string
+  vout?: number
+  sequence?: number
   n: number
-  addresses?: string[] | undefined
+  addresses?: string[]
   isAddress: boolean
-  isOwn?: boolean | undefined
-  value?: AmountString | undefined
-  hex?: string | undefined
-  asm?: string | undefined
-  coinbase?: string | undefined
+  isOwn?: boolean
+  value?: AmountString
+  hex?: string
+  asm?: string
+  coinbase?: string
 }
 type Vout = {
-  value?: AmountString | undefined
+  value?: AmountString
   n: number
-  spent?: boolean | undefined
-  spentTxId?: string | undefined
-  spentIndex?: number | undefined
-  spentHeight?: number | undefined
-  hex?: string | undefined
-  asm?: string | undefined
-  addresses: string[] | ({ [x: string]: unknown } | null)
+  spent?: boolean
+  spentTxId?: string
+  spentIndex?: number
+  spentHeight?: number
+  hex?: string
+  asm?: string
+  addresses: string[] | null
   isAddress: boolean
-  isOwn?: boolean | undefined
-  type?: string | undefined
+  isOwn?: boolean
+  type?: string
 }
-type TxChainExtraData = { payloadType: string; payload?: { [x: string]: unknown } | undefined }
+type TxChainExtraData = { payloadType: string; payload?: any }
 type TokenStandard =
   | ''
   | 'XPUBAddress'
@@ -93,150 +93,136 @@ type TokenStandard =
   | 'TRC20'
   | 'TRC721'
   | 'TRC1155'
-type MultiTokenValue = { id?: AmountString | undefined; value?: AmountString | undefined }
+type MultiTokenValue = { id?: AmountString; value?: AmountString }
 type TokenTransfer = {
   type: TokenStandard
   standard: TokenStandard
   from: string
   to: string
   contract: string
-  name?: string | undefined
-  symbol?: string | undefined
+  name?: string
+  symbol?: string
   decimals: number
-  value?: AmountString | undefined
-  multiTokenValues?: MultiTokenValue[] | undefined
+  value?: AmountString
+  multiTokenValues?: MultiTokenValue[]
 }
-type EthereumParsedInputParam = { type: string; values?: string[] | undefined }
+type EthereumParsedInputParam = { type: string; values?: string[] }
 type EthereumParsedInputData = {
   methodId: string
   name: string
-  function?: string | undefined
-  params?: EthereumParsedInputParam[] | undefined
-  parsedDataTruncated?: boolean | undefined
+  function?: string
+  params?: EthereumParsedInputParam[]
+  parsedDataTruncated?: boolean
 }
-type EthereumInternalTransfer = {
-  type: number
-  from: string
-  to: string
-  value?: AmountString | undefined
-}
+type EthereumInternalTransfer = { type: number; from: string; to: string; value?: AmountString }
 type EthereumSpecific = {
-  type?: number | undefined
-  createdContract?: string | undefined
+  type?: number
+  createdContract?: string
   status: number
-  error?: string | undefined
+  error?: string
   nonce: bigint
-  gasLimit?: bigint | undefined
-  gasUsed?: bigint | undefined
-  gasPrice?: AmountString | undefined
-  effectiveGasPrice?: AmountString | undefined
-  maxPriorityFeePerGas?: AmountString | undefined
-  maxFeePerGas?: AmountString | undefined
-  baseFeePerGas?: AmountString | undefined
-  l1Fee?: bigint | undefined
-  l1FeeScalar?: string | undefined
-  l1GasPrice?: AmountString | undefined
-  l1GasUsed?: bigint | undefined
-  data?: string | undefined
-  parsedData?: EthereumParsedInputData | undefined
-  internalTransfers?: EthereumInternalTransfer[] | undefined
+  gasLimit?: bigint
+  gasUsed?: bigint
+  gasPrice?: AmountString
+  effectiveGasPrice?: AmountString
+  maxPriorityFeePerGas?: AmountString
+  maxFeePerGas?: AmountString
+  baseFeePerGas?: AmountString
+  l1Fee?: bigint
+  l1FeeScalar?: string
+  l1GasPrice?: AmountString
+  l1GasUsed?: bigint
+  data?: string
+  parsedData?: EthereumParsedInputData
+  internalTransfers?: EthereumInternalTransfer[]
 }
-type AddressAlias = { Type?: string | undefined; Alias?: string | undefined }
-type AddressAliases = { [x: string]: AddressAlias }
+type AddressAlias = { Type?: string; Alias?: string }
+type AddressAliases = { [key: string]: AddressAlias }
 type Tx = {
   txid: string
-  version?: number | undefined
-  lockTime?: number | undefined
+  version?: number
+  lockTime?: number
   vin: Vin[]
   vout: Vout[]
-  blockHash?: string | undefined
+  blockHash?: string
   blockHeight: number
   confirmations: number
-  confirmationETABlocks?: number | undefined
-  confirmationETASeconds?: bigint | undefined
+  confirmationETABlocks?: number
+  confirmationETASeconds?: bigint
   blockTime: bigint
-  size?: number | undefined
-  vsize?: number | undefined
-  value?: AmountString | undefined
-  valueIn?: AmountString | undefined
-  fees?: AmountString | undefined
-  hex?: string | undefined
-  rbf?: boolean | undefined
-  coinSpecificData?: { [x: string]: unknown } | undefined
-  chainExtraData?: TxChainExtraData | undefined
-  tokenTransfers?: TokenTransfer[] | undefined
-  ethereumSpecific?: EthereumSpecific | undefined
-  addressAliases?: AddressAliases | undefined
+  size?: number
+  vsize?: number
+  value?: AmountString
+  valueIn?: AmountString
+  fees?: AmountString
+  hex?: string
+  rbf?: boolean
+  coinSpecificData?: any
+  chainExtraData?: TxChainExtraData
+  tokenTransfers?: TokenTransfer[]
+  ethereumSpecific?: EthereumSpecific
+  addressAliases?: AddressAliases
 }
 type Block = {
-  page?: number | undefined
-  totalPages?: number | undefined
-  itemsOnPage?: number | undefined
+  page?: number
+  totalPages?: number
+  itemsOnPage?: number
   hash: string
-  previousBlockHash?: string | undefined
-  nextBlockHash?: string | undefined
+  previousBlockHash?: string
+  nextBlockHash?: string
   height: number
   confirmations: number
-  size?: number | undefined
-  time?: bigint | undefined
-  version?: string | number | undefined
-  merkleRoot?: string | undefined
-  nonce?: string | undefined
-  bits?: string | undefined
-  difficulty?: string | undefined
-  tx?: string[] | undefined
+  size?: number
+  time?: bigint
+  version?: string | number
+  merkleRoot?: string
+  nonce?: string
+  bits?: string
+  difficulty?: string
+  tx?: string[]
   txCount: number
-  txs?: Tx[] | undefined
-  addressAliases?: AddressAliases | undefined
+  txs?: Tx[]
+  addressAliases?: AddressAliases
 }
 type BlockRaw = { hex: string }
 type BlockFilters = {
   P: number
   M: bigint
   zeroedKey: boolean
-  blockFilters: { [x: string]: { blockHash: string; filter: string } }
+  blockFilters: { [key: string]: { blockHash: string; filter: string } }
 }
 type SendTransactionResponse = { result: string }
 type Token = {
   type: TokenStandard
   standard: TokenStandard
   name: string
-  path?: string | undefined
-  contract?: string | undefined
+  path?: string
+  contract?: string
   transfers: number
-  symbol?: string | undefined
+  symbol?: string
   decimals: number
-  balance?: AmountString | undefined
-  baseValue?: number | undefined
-  secondaryValue?: number | undefined
-  ids?: AmountString[] | undefined
-  multiTokenValues?: MultiTokenValue[] | undefined
-  totalReceived?: AmountString | undefined
-  totalSent?: AmountString | undefined
-  protocols?: string[] | undefined
+  balance?: AmountString
+  baseValue?: number
+  secondaryValue?: number
+  ids?: AmountString[]
+  multiTokenValues?: MultiTokenValue[]
+  totalReceived?: AmountString
+  totalSent?: AmountString
+  protocols?: string[]
 }
-type ContractInfoRates = {
-  baseRate?: number | undefined
-  currency?: string | undefined
-  secondaryRate?: number | undefined
-}
-type Erc4626TokenMetadata = {
-  contract: string
-  name?: string | undefined
-  symbol?: string | undefined
-  decimals: number
-}
+type ContractInfoRates = { baseRate?: number; currency?: string; secondaryRate?: number }
+type Erc4626TokenMetadata = { contract: string; name?: string; symbol?: string; decimals: number }
 type Erc4626Token = {
-  asset?: Erc4626TokenMetadata | undefined
-  share?: Erc4626TokenMetadata | undefined
-  totalAssets?: AmountString | undefined
-  convertToAssets1Share?: AmountString | undefined
-  convertToShares1Asset?: AmountString | undefined
-  previewDeposit1Asset?: AmountString | undefined
-  previewRedeem1Share?: AmountString | undefined
-  error?: string | undefined
+  asset?: Erc4626TokenMetadata
+  share?: Erc4626TokenMetadata
+  totalAssets?: AmountString
+  convertToAssets1Share?: AmountString
+  convertToShares1Asset?: AmountString
+  previewDeposit1Asset?: AmountString
+  previewRedeem1Share?: AmountString
+  error?: string
 }
-type ContractInfoProtocols = { erc4626?: Erc4626Token | undefined }
+type ContractInfoProtocols = { erc4626?: Erc4626Token }
 type ContractInfoResult = {
   type: TokenStandard
   standard: TokenStandard
@@ -244,95 +230,88 @@ type ContractInfoResult = {
   name: string
   symbol: string
   decimals: number
-  createdInBlock?: number | undefined
-  destructedInBlock?: number | undefined
-  rates?: ContractInfoRates | undefined
-  protocols?: ContractInfoProtocols | undefined
+  createdInBlock?: number
+  destructedInBlock?: number
+  rates?: ContractInfoRates
+  protocols?: ContractInfoProtocols
   blockHeight: number
 }
 type StakingPool = {
   contract: string
   name: string
-  pendingBalance?: AmountString | undefined
-  pendingDepositedBalance?: AmountString | undefined
-  depositedBalance?: AmountString | undefined
-  withdrawTotalAmount?: AmountString | undefined
-  claimableAmount?: AmountString | undefined
-  restakedReward?: AmountString | undefined
-  autocompoundBalance?: AmountString | undefined
+  pendingBalance?: AmountString
+  pendingDepositedBalance?: AmountString
+  depositedBalance?: AmountString
+  withdrawTotalAmount?: AmountString
+  claimableAmount?: AmountString
+  restakedReward?: AmountString
+  autocompoundBalance?: AmountString
 }
-type AccountChainExtraData = { payloadType: string; payload?: { [x: string]: unknown } | undefined }
+type AccountChainExtraData = { payloadType: string; payload?: any }
 type Address = {
-  page?: number | undefined
-  totalPages?: number | undefined
-  itemsOnPage?: number | undefined
+  page?: number
+  totalPages?: number
+  itemsOnPage?: number
   address: string
-  balance?: AmountString | undefined
-  totalReceived?: AmountString | undefined
-  totalSent?: AmountString | undefined
-  unconfirmedBalance?: AmountString | undefined
+  balance?: AmountString
+  totalReceived?: AmountString
+  totalSent?: AmountString
+  unconfirmedBalance?: AmountString
   unconfirmedTxs: number
-  unconfirmedSending?: AmountString | undefined
-  unconfirmedReceiving?: AmountString | undefined
+  unconfirmedSending?: AmountString
+  unconfirmedReceiving?: AmountString
+  immatureBalance?: AmountString
   txs: number
-  addrTxCount?: number | undefined
-  nonTokenTxs?: number | undefined
-  internalTxs?: number | undefined
-  transactions?: Tx[] | undefined
-  txids?: string[] | undefined
-  nonce?: string | undefined
-  confirmedNonce?: string | undefined
-  usedTokens?: number | undefined
-  tokens?: Token[] | undefined
-  secondaryValue?: number | undefined
-  tokensBaseValue?: number | undefined
-  tokensSecondaryValue?: number | undefined
-  totalBaseValue?: number | undefined
-  totalSecondaryValue?: number | undefined
-  contractInfo?: ContractInfoResult | undefined
-  erc20Contract?: ContractInfoResult | undefined
-  addressAliases?: AddressAliases | undefined
-  stakingPools?: StakingPool[] | undefined
-  chainExtraData?: AccountChainExtraData | undefined
+  addrTxCount?: number
+  nonTokenTxs?: number
+  internalTxs?: number
+  transactions?: Tx[]
+  txids?: string[]
+  nonce?: string
+  confirmedNonce?: string
+  usedTokens?: number
+  tokens?: Token[]
+  secondaryValue?: number
+  tokensBaseValue?: number
+  tokensSecondaryValue?: number
+  totalBaseValue?: number
+  totalSecondaryValue?: number
+  contractInfo?: ContractInfoResult
+  erc20Contract?: ContractInfoResult
+  addressAliases?: AddressAliases
+  stakingPools?: StakingPool[]
+  chainExtraData?: AccountChainExtraData
 }
 type Utxo = {
   txid: string
   vout: number
-  value?: AmountString | undefined
-  height?: number | undefined
+  value?: AmountString
+  height?: number
   confirmations: number
-  address?: string | undefined
-  path?: string | undefined
-  lockTime?: number | undefined
-  coinbase?: boolean | undefined
+  address?: string
+  path?: string
+  lockTime?: number
+  coinbase?: boolean
 }
 type BalanceHistory = {
   time: bigint
   txs: number
-  received?: AmountString | undefined
-  sent?: AmountString | undefined
-  sentToSelf?: AmountString | undefined
-  rates?: { [x: string]: number } | undefined
-  txid?: string | undefined
+  received?: AmountString
+  sent?: AmountString
+  sentToSelf?: AmountString
+  rates?: { [key: string]: number }
+  txid?: string
 }
 type ResultStringResponse = { result: string }
 type FeeStats = {
   txCount: number
-  totalFeesSat?: AmountString | undefined
+  totalFeesSat?: AmountString
   averageFeePerKb: number
   decilesFeePerKb: number[]
 }
-type FiatTicker = {
-  ts?: bigint | undefined
-  rates: { [x: string]: number }
-  error?: string | undefined
-}
-type AvailableVsCurrencies = {
-  ts?: bigint | undefined
-  available_currencies: string[]
-  error?: string | undefined
-}
-type LegacyObject = { [x: string]: unknown }
+type FiatTicker = { ts?: bigint; rates: { [key: string]: number }; error?: string }
+type AvailableVsCurrencies = { ts?: bigint; available_currencies: string[]; error?: string }
+type LegacyObject = { [key: string]: unknown }
 declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   import('hono/types').Env,
   {
@@ -351,13 +330,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/block-index/:height': {
       $get:
         | {
-            input: { param: { height: number } }
+            input: { param: { height: unknown } }
             output: BlockHashResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { height: number } }
+            input: { param: { height: unknown } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 200
@@ -368,7 +347,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { blockId: string } } & {
-              query: { page?: number | undefined; pageSize?: number | undefined }
+              query: { page?: unknown; pageSize?: unknown }
             }
             output: Block
             outputFormat: 'json'
@@ -376,7 +355,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { blockId: string } } & {
-              query: { page?: number | undefined; pageSize?: number | undefined }
+              query: { page?: unknown; pageSize?: unknown }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -403,27 +382,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/block-filters/': {
       $get:
         | {
-            input: {
-              query: {
-                scriptType: string
-                lastN?: number | undefined
-                from?: number | undefined
-                to?: number | undefined
-              }
-            }
+            input: { query: { scriptType: string; lastN?: unknown; from?: unknown; to?: unknown } }
             output: BlockFilters
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                scriptType: string
-                lastN?: number | undefined
-                from?: number | undefined
-                to?: number | undefined
-              }
-            }
+            input: { query: { scriptType: string; lastN?: unknown; from?: unknown; to?: unknown } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 200
@@ -433,13 +398,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/tx/:txid': {
       $get:
         | {
-            input: { param: { txid: string } } & { query: { spending?: boolean | undefined } }
+            input: { param: { txid: string } } & { query: { spending?: string } }
             output: Tx
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { txid: string } } & { query: { spending?: boolean | undefined } }
+            input: { param: { txid: string } } & { query: { spending?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 200
@@ -448,12 +413,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/tx-specific/:txid': {
       $get:
-        | {
-            input: { param: { txid: string } }
-            output: { [x: string]: unknown }
-            outputFormat: 'json'
-            status: 200
-          }
+        | { input: { param: { txid: string } }; output: any; outputFormat: 'json'; status: 200 }
         | {
             input: { param: { txid: string } }
             output: ErrorResponse
@@ -491,13 +451,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v2/sendtx/': {
       $post:
-        | {
-            input: { json: string }
-            output: SendTransactionResponse
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: string }; output: ErrorResponse; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: SendTransactionResponse; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: ErrorResponse; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/api/v2/address/:address': {
@@ -505,23 +460,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { address: string } } & {
               query: {
-                page?: number | undefined
-                pageSize?: number | undefined
-                from?: number | undefined
-                to?: number | undefined
-                details?:
-                  | 'basic'
-                  | 'tokens'
-                  | 'tokenBalances'
-                  | 'txids'
-                  | 'txslight'
-                  | 'txs'
-                  | undefined
-                filter?: 'inputs' | 'outputs' | number | undefined
-                contract?: string | undefined
-                protocols?: string[] | undefined
-                secondary?: string | undefined
-                confirmedNonce?: boolean | undefined
+                page?: unknown
+                pageSize?: unknown
+                from?: unknown
+                to?: unknown
+                details?: 'basic' | 'tokens' | 'tokenBalances' | 'txids' | 'txslight' | 'txs'
+                filter?: unknown
+                contract?: string
+                protocols?: unknown
+                secondary?: string
+                confirmedNonce?: string
               }
             }
             output: Address
@@ -531,23 +479,16 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { address: string } } & {
               query: {
-                page?: number | undefined
-                pageSize?: number | undefined
-                from?: number | undefined
-                to?: number | undefined
-                details?:
-                  | 'basic'
-                  | 'tokens'
-                  | 'tokenBalances'
-                  | 'txids'
-                  | 'txslight'
-                  | 'txs'
-                  | undefined
-                filter?: 'inputs' | 'outputs' | number | undefined
-                contract?: string | undefined
-                protocols?: string[] | undefined
-                secondary?: string | undefined
-                confirmedNonce?: boolean | undefined
+                page?: unknown
+                pageSize?: unknown
+                from?: unknown
+                to?: unknown
+                details?: 'basic' | 'tokens' | 'tokenBalances' | 'txids' | 'txslight' | 'txs'
+                filter?: unknown
+                contract?: string
+                protocols?: unknown
+                secondary?: string
+                confirmedNonce?: string
               }
             }
             output: ErrorResponse
@@ -561,24 +502,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { xpub: string } } & {
               query: {
-                page?: number | undefined
-                pageSize?: number | undefined
-                from?: number | undefined
-                to?: number | undefined
-                details?:
-                  | 'basic'
-                  | 'tokens'
-                  | 'tokenBalances'
-                  | 'txids'
-                  | 'txslight'
-                  | 'txs'
-                  | undefined
-                tokens?: 'nonzero' | 'used' | 'derived' | undefined
-                filter?: 'inputs' | 'outputs' | number | undefined
-                contract?: string | undefined
-                protocols?: string[] | undefined
-                secondary?: string | undefined
-                gap?: number | undefined
+                page?: unknown
+                pageSize?: unknown
+                from?: unknown
+                to?: unknown
+                details?: 'basic' | 'tokens' | 'tokenBalances' | 'txids' | 'txslight' | 'txs'
+                tokens?: 'nonzero' | 'used' | 'derived'
+                filter?: unknown
+                contract?: string
+                protocols?: unknown
+                secondary?: string
+                gap?: unknown
               }
             }
             output: Address
@@ -588,24 +522,17 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { xpub: string } } & {
               query: {
-                page?: number | undefined
-                pageSize?: number | undefined
-                from?: number | undefined
-                to?: number | undefined
-                details?:
-                  | 'basic'
-                  | 'tokens'
-                  | 'tokenBalances'
-                  | 'txids'
-                  | 'txslight'
-                  | 'txs'
-                  | undefined
-                tokens?: 'nonzero' | 'used' | 'derived' | undefined
-                filter?: 'inputs' | 'outputs' | number | undefined
-                contract?: string | undefined
-                protocols?: string[] | undefined
-                secondary?: string | undefined
-                gap?: number | undefined
+                page?: unknown
+                pageSize?: unknown
+                from?: unknown
+                to?: unknown
+                details?: 'basic' | 'tokens' | 'tokenBalances' | 'txids' | 'txslight' | 'txs'
+                tokens?: 'nonzero' | 'used' | 'derived'
+                filter?: unknown
+                contract?: string
+                protocols?: unknown
+                secondary?: string
+                gap?: unknown
               }
             }
             output: ErrorResponse
@@ -618,7 +545,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { descriptor: string } } & {
-              query: { confirmed?: boolean | undefined; gap?: number | undefined }
+              query: { confirmed?: string; gap?: unknown }
             }
             output: Utxo[]
             outputFormat: 'json'
@@ -626,7 +553,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { descriptor: string } } & {
-              query: { confirmed?: boolean | undefined; gap?: number | undefined }
+              query: { confirmed?: string; gap?: unknown }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -639,11 +566,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { descriptor: string } } & {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                fiatcurrency?: string | undefined
-                groupBy?: number | undefined
-                gap?: number | undefined
+                from?: unknown
+                to?: unknown
+                fiatcurrency?: string
+                groupBy?: unknown
+                gap?: unknown
               }
             }
             output: BalanceHistory[]
@@ -653,11 +580,11 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
         | {
             input: { param: { descriptor: string } } & {
               query: {
-                from?: bigint | undefined
-                to?: bigint | undefined
-                fiatcurrency?: string | undefined
-                groupBy?: number | undefined
-                gap?: number | undefined
+                from?: unknown
+                to?: unknown
+                fiatcurrency?: string
+                groupBy?: unknown
+                gap?: unknown
               }
             }
             output: ErrorResponse
@@ -670,7 +597,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: { param: { contract: string } } & {
-              query: { currency?: string | undefined; protocols?: string[] | undefined }
+              query: { currency?: string; protocols?: unknown }
             }
             output: ContractInfoResult
             outputFormat: 'json'
@@ -678,7 +605,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: { param: { contract: string } } & {
-              query: { currency?: string | undefined; protocols?: string[] | undefined }
+              query: { currency?: string; protocols?: unknown }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -689,13 +616,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/estimatefee/:blocks': {
       $get:
         | {
-            input: { param: { blocks: number } } & { query: { conservative?: boolean | undefined } }
+            input: { param: { blocks: unknown } } & { query: { conservative?: string } }
             output: ResultStringResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { blocks: number } } & { query: { conservative?: boolean | undefined } }
+            input: { param: { blocks: unknown } } & { query: { conservative?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 200
@@ -722,12 +649,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
       $get:
         | {
             input: {
-              query: {
-                currency?: string | undefined
-                timestamp?: bigint | undefined
-                block?: string | undefined
-                token?: string | undefined
-              }
+              query: { currency?: string; timestamp?: unknown; block?: string; token?: string }
             }
             output: FiatTicker
             outputFormat: 'json'
@@ -735,12 +657,7 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
           }
         | {
             input: {
-              query: {
-                currency?: string | undefined
-                timestamp?: bigint | undefined
-                block?: string | undefined
-                token?: string | undefined
-              }
+              query: { currency?: string; timestamp?: unknown; block?: string; token?: string }
             }
             output: ErrorResponse
             outputFormat: 'json'
@@ -751,25 +668,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/multi-tickers/': {
       $get:
         | {
-            input: {
-              query: {
-                timestamp: string
-                currency?: string | undefined
-                token?: string | undefined
-              }
-            }
+            input: { query: { timestamp: string; currency?: string; token?: string } }
             output: FiatTicker[]
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: {
-              query: {
-                timestamp: string
-                currency?: string | undefined
-                token?: string | undefined
-              }
-            }
+            input: { query: { timestamp: string; currency?: string; token?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 200
@@ -779,13 +684,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v2/tickers-list/': {
       $get:
         | {
-            input: { query: { timestamp: bigint; token?: string | undefined } }
+            input: { query: { timestamp: unknown; token?: string } }
             output: AvailableVsCurrencies
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { query: { timestamp: bigint; token?: string | undefined } }
+            input: { query: { timestamp: unknown; token?: string } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 200
@@ -795,13 +700,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v1/block-index/:height': {
       $get:
         | {
-            input: { param: { height: number } }
+            input: { param: { height: unknown } }
             output: BlockHashResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { height: number } }
+            input: { param: { height: unknown } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 200
@@ -875,13 +780,13 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
     '/api/v1/estimatefee/:blocks': {
       $get:
         | {
-            input: { param: { blocks: number } }
+            input: { param: { blocks: unknown } }
             output: ResultStringResponse
             outputFormat: 'json'
             status: 200
           }
         | {
-            input: { param: { blocks: number } }
+            input: { param: { blocks: unknown } }
             output: ErrorResponse
             outputFormat: 'json'
             status: 200
@@ -906,13 +811,8 @@ declare const routes: import('@hono/zod-openapi').OpenAPIHono<
   } & {
     '/api/v1/sendtx/': {
       $post:
-        | {
-            input: { json: string }
-            output: SendTransactionResponse
-            outputFormat: 'json'
-            status: 200
-          }
-        | { input: { json: string }; output: ErrorResponse; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: SendTransactionResponse; outputFormat: 'json'; status: 200 }
+        | { input: {}; output: ErrorResponse; outputFormat: 'json'; status: 200 }
     }
   } & {
     '/websocket': {

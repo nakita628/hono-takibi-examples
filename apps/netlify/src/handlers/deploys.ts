@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteDeploysDeployIdRoute,
-  getDeploysDeployIdRoute,
   postDeploysDeployIdCancelRoute,
+  getDeploysDeployIdRoute,
+  deleteDeploysDeployIdRoute,
   postDeploysDeployIdLockRoute,
   postDeploysDeployIdUnlockRoute,
-  putDeploysDeployIdEdgeFunctionsCodeShaRoute,
   putDeploysDeployIdFilesPathRoute,
   putDeploysDeployIdFunctionsNameRoute,
   putDeploysDeployIdServerCodeShaRoute,
+  putDeploysDeployIdEdgeFunctionsCodeShaRoute,
 } from '../routes'
 
 export const postDeploysDeployIdCancelRouteHandler: RouteHandler<

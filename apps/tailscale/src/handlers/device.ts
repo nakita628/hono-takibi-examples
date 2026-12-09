@@ -1,20 +1,20 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteDeviceDeviceIdAttributesAttributeKeyRoute,
-  deleteDeviceDeviceIdRoute,
-  getDeviceDeviceIdAttributesRoute,
-  getDeviceDeviceIdDeviceInvitesRoute,
   getDeviceDeviceIdRoute,
-  getDeviceDeviceIdRoutesRoute,
-  postDeviceDeviceIdAttributesAttributeKeyRoute,
-  postDeviceDeviceIdAuthorizedRoute,
-  postDeviceDeviceIdDeviceInvitesRoute,
+  deleteDeviceDeviceIdRoute,
   postDeviceDeviceIdExpireRoute,
-  postDeviceDeviceIdIpRoute,
-  postDeviceDeviceIdKeyRoute,
-  postDeviceDeviceIdNameRoute,
+  getDeviceDeviceIdRoutesRoute,
   postDeviceDeviceIdRoutesRoute,
+  postDeviceDeviceIdAuthorizedRoute,
+  postDeviceDeviceIdNameRoute,
   postDeviceDeviceIdTagsRoute,
+  postDeviceDeviceIdKeyRoute,
+  postDeviceDeviceIdIpRoute,
+  getDeviceDeviceIdAttributesRoute,
+  postDeviceDeviceIdAttributesAttributeKeyRoute,
+  deleteDeviceDeviceIdAttributesAttributeKeyRoute,
+  getDeviceDeviceIdDeviceInvitesRoute,
+  postDeviceDeviceIdDeviceInvitesRoute,
 } from '../routes'
 
 export const getDeviceDeviceIdRouteHandler: RouteHandler<typeof getDeviceDeviceIdRoute> = async (

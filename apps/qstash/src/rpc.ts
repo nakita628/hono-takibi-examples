@@ -189,6 +189,27 @@ export async function deleteV2Dlq(
   return await parseResponse(client.v2.dlq.$delete(args, options))
 }
 
+export async function deleteV2DlqBulk(
+  args: InferRequestType<typeof client.v2.dlq.bulk.$delete>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.dlq.bulk.$delete(args, options))
+}
+
+export async function postV2DlqRetryBulk(
+  args: InferRequestType<typeof client.v2.dlq.retry.bulk.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.dlq.retry.bulk.$post(args, options))
+}
+
+export async function deleteV2DlqMulti(
+  args: InferRequestType<typeof client.v2.dlq.multi.$delete>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.dlq.multi.$delete(args, options))
+}
+
 export async function getV2DlqDlqId(
   args: InferRequestType<(typeof client.v2.dlq)[':dlqId']['$get']>,
   options?: ClientRequestOptions,
@@ -201,6 +222,13 @@ export async function deleteV2DlqDlqId(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v2.dlq[':dlqId'].$delete(args, options))
+}
+
+export async function postV2DlqRetryMulti(
+  args: InferRequestType<typeof client.v2.dlq.retry.multi.$post>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.dlq.retry.multi.$post(args, options))
 }
 
 export async function postV2DlqRetryDlqId(

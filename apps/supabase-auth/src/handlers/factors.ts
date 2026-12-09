@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteFactorsFactorIdRoute,
-  deleteFactorsRecoveryCodesRoute,
-  getFactorsRecoveryCodesRoute,
+  postFactorsRoute,
   postFactorsFactorIdChallengeRoute,
   postFactorsFactorIdVerifyRoute,
-  postFactorsRecoveryCodesRegenerateRoute,
+  deleteFactorsFactorIdRoute,
+  getFactorsRecoveryCodesRoute,
   postFactorsRecoveryCodesRoute,
+  deleteFactorsRecoveryCodesRoute,
   postFactorsRecoveryCodesVerifyRoute,
-  postFactorsRoute,
+  postFactorsRecoveryCodesRegenerateRoute,
 } from '../routes'
 
 export const postFactorsRouteHandler: RouteHandler<typeof postFactorsRoute> = async (c) => {

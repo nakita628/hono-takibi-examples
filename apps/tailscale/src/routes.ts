@@ -2220,6 +2220,15 @@ const TailnetSettingsSchema = z
 
 const VIPServiceInfoSchema = z
   .object({
+    id: z
+      .string()
+      .exactOptional()
+      .openapi({
+        readOnly: true,
+        description:
+          'A stable identifier for the Service, assigned by the system. It is unique within the\ntailnet and, unlike the name, does not change when the Service is renamed.\n',
+        example: 'vrf411111111CNTRL',
+      }),
     name: z
       .string()
       .exactOptional()
@@ -5985,7 +5994,7 @@ export const postUsersUserIdRoleRoute = createRoute({
                 .openapi({
                   example: 'member',
                   description:
-                    'The role of the user. Learn more about [user roles](/docs/reference/user-roles).\n',
+                    'The role of the user. Learn more about [user roles](/docs/reference/user-roles).\nA pending user cannot be made the owner until they are approved.\n',
                 }),
             })
             .openapi({ required: [] }),
@@ -5996,6 +6005,7 @@ export const postUsersUserIdRoleRoute = createRoute({
   responses: {
     200: { description: 'Successful operation.' },
     400: _400Response,
+    402: _402Response,
     403: _403Response,
     404: _404Response,
     500: _500Response,

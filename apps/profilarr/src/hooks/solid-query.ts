@@ -90,6 +90,164 @@ export function createArr<
   }, queryClient)
 }
 
+export function getPostArrMutationKey() {
+  return ['arr', '/arr', 'POST'] as const
+}
+
+export function getPostArrMutationOptions<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: ClientRequestOptions,
+) {
+  return mutationOptions<
+    Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.arr.$post>>>>>,
+    TError,
+    InferRequestType<typeof client.arr.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostArrMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.arr.$post>) {
+      return parseResponse(client.arr.$post(args, options))
+    },
+  })
+}
+
+export function createPostArr<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.arr.$post>>>>>,
+          TError,
+          InferRequestType<typeof client.arr.$post>,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostArrMutationOptions<TError, TOnMutateResult>(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getDeleteArrIdMutationKey() {
+  return ['arr', '/arr/:id', 'DELETE'] as const
+}
+
+export function getDeleteArrIdMutationOptions<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: ClientRequestOptions,
+) {
+  return mutationOptions<
+    | Awaited<
+        ReturnType<typeof parseResponse<Awaited<ReturnType<(typeof client.arr)[':id']['$delete']>>>>
+      >
+    | undefined,
+    TError,
+    InferRequestType<(typeof client.arr)[':id']['$delete']>,
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteArrIdMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client.arr)[':id']['$delete']>) {
+      return parseResponse(client.arr[':id'].$delete(args, options))
+    },
+  })
+}
+
+export function createDeleteArrId<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          | Awaited<
+              ReturnType<
+                typeof parseResponse<Awaited<ReturnType<(typeof client.arr)[':id']['$delete']>>>
+              >
+            >
+          | undefined,
+          TError,
+          InferRequestType<(typeof client.arr)[':id']['$delete']>,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getDeleteArrIdMutationOptions<TError, TOnMutateResult>(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
+export function getPatchArrIdMutationKey() {
+  return ['arr', '/arr/:id', 'PATCH'] as const
+}
+
+export function getPatchArrIdMutationOptions<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: ClientRequestOptions,
+) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<(typeof client.arr)[':id']['$patch']>>>>
+    >,
+    TError,
+    InferRequestType<(typeof client.arr)[':id']['$patch']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPatchArrIdMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client.arr)[':id']['$patch']>) {
+      return parseResponse(client.arr[':id'].$patch(args, options))
+    },
+  })
+}
+
+export function createPatchArrId<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<(typeof client.arr)[':id']['$patch']>>>
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.arr)[':id']['$patch']>,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPatchArrIdMutationOptions<TError, TOnMutateResult>(clientOptions)
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
 export function getDatabasesQueryKey() {
   return ['databases', '/databases'] as const
 }

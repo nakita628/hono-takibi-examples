@@ -1,98 +1,127 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteApiAttachmentsAttachmentRoute,
-  deleteApiIdentityProvidersIdentityProviderRoute,
-  deleteApiMemosMemoReactionsReactionRoute,
-  deleteApiMemosMemoRoute,
-  deleteApiMemosMemoSharesShareRoute,
-  deleteApiSpacesSpaceInvitationsInvitationRoute,
-  deleteApiSpacesSpaceMembersMemberRoute,
-  deleteApiSpacesSpaceRoute,
-  deleteApiUsersUserLinkedIdentitiesLinkedIdentityRoute,
-  deleteApiUsersUserNotificationsNotificationRoute,
-  deleteApiUsersUserPersonalAccessTokensPersonalAccessTokenRoute,
-  deleteApiUsersUserRoute,
-  deleteApiUsersUserViewsViewRoute,
-  deleteApiUsersUserWebhooksWebhookRoute,
-  getApiAttachmentsAttachmentRoute,
+  getApiAiEmbeddingIndexStatusRoute,
+  getApiAiProviderTypesRoute,
+  getApiAiProvidersProviderIdModelsRoute,
+  postApiAiSuggestTagsRoute,
+  postApiAiTranscribeRoute,
   getApiAttachmentsRoute,
+  postApiAttachmentsRoute,
+  getApiAttachmentsAttachmentRoute,
+  deleteApiAttachmentsAttachmentRoute,
+  patchApiAttachmentsAttachmentRoute,
+  postApiAttachmentsBatchDeleteRoute,
+  postApiAttachmentsUploadRoute,
   getApiAuthMeRoute,
-  getApiIdentityProvidersIdentityProviderRoute,
+  postApiAuthRefreshRoute,
+  postApiAuthSigninRoute,
+  postApiAuthSignoutRoute,
   getApiIdentityProvidersRoute,
+  postApiIdentityProvidersRoute,
+  getApiIdentityProvidersIdentityProviderRoute,
+  deleteApiIdentityProvidersIdentityProviderRoute,
+  patchApiIdentityProvidersIdentityProviderRoute,
   getApiInstanceConfigurationRoute,
-  getApiInstanceInstanceStarRoute,
   getApiInstanceProfileRoute,
+  postApiInstanceSettingsNotificationTestEmailRoute,
+  postApiInstanceSettingsBatchGetRoute,
   getApiInstanceStatsRoute,
-  getApiMemosDashLinkMetadataRoute,
-  getApiMemosMemoAttachmentsRoute,
-  getApiMemosMemoReactionsRoute,
-  getApiMemosMemoRelationsRoute,
-  getApiMemosMemoRoute,
-  getApiMemosMemoSharesRoute,
+  getApiInstanceInstanceStarRoute,
+  patchApiInstanceInstanceStarRoute,
   getApiMemosRoute,
+  postApiMemosRoute,
+  getApiMemosDashLinkMetadataRoute,
+  postApiMemosDashLinkMetadataBatchGetRoute,
+  getApiMemosMemoRoute,
+  deleteApiMemosMemoRoute,
+  patchApiMemosMemoRoute,
+  getApiMemosMemoAttachmentsRoute,
+  patchApiMemosMemoAttachmentsRoute,
+  getApiMemosMemoReactionsRoute,
+  postApiMemosMemoReactionsRoute,
+  deleteApiMemosMemoReactionsReactionRoute,
+  getApiMemosMemoRelationsRoute,
+  patchApiMemosMemoRelationsRoute,
+  getApiMemosMemoSharesRoute,
+  postApiMemosMemoSharesRoute,
+  deleteApiMemosMemoSharesShareRoute,
+  getApiMemosSemanticSearchRoute,
   getApiSharesShareTokenMemoRoute,
   getApiSpacesRoute,
-  getApiSpacesSpaceInvitationsInvitationRoute,
-  getApiSpacesSpaceInvitationsRoute,
-  getApiSpacesSpaceMembersMemberRoute,
-  getApiSpacesSpaceMembersRoute,
+  postApiSpacesRoute,
   getApiSpacesSpaceRoute,
+  deleteApiSpacesSpaceRoute,
+  patchApiSpacesSpaceRoute,
+  getApiSpacesSpaceInvitationsRoute,
+  postApiSpacesSpaceInvitationsRoute,
+  getApiSpacesSpaceInvitationsInvitationRoute,
+  deleteApiSpacesSpaceInvitationsInvitationRoute,
+  postApiSpacesSpaceInvitationsInvitationAcceptRoute,
+  postApiSpacesSpaceInvitationsInvitationDeclineRoute,
+  getApiSpacesSpaceMembersRoute,
+  getApiSpacesSpaceMembersMemberRoute,
+  deleteApiSpacesSpaceMembersMemberRoute,
+  patchApiSpacesSpaceMembersMemberRoute,
   getApiUsersRoute,
-  getApiUsersUserGetStatsRoute,
-  getApiUsersUserLinkedIdentitiesLinkedIdentityRoute,
-  getApiUsersUserLinkedIdentitiesRoute,
-  getApiUsersUserNotificationsRoute,
-  getApiUsersUserPersonalAccessTokensRoute,
+  postApiUsersRoute,
   getApiUsersUserRoute,
+  deleteApiUsersUserRoute,
+  patchApiUsersUserRoute,
+  getApiUsersUserLinkedIdentitiesRoute,
+  postApiUsersUserLinkedIdentitiesRoute,
+  getApiUsersUserLinkedIdentitiesLinkedIdentityRoute,
+  deleteApiUsersUserLinkedIdentitiesLinkedIdentityRoute,
+  getApiUsersUserNotificationsRoute,
+  deleteApiUsersUserNotificationsNotificationRoute,
+  patchApiUsersUserNotificationsNotificationRoute,
+  getApiUsersUserPersonalAccessTokensRoute,
+  postApiUsersUserPersonalAccessTokensRoute,
+  deleteApiUsersUserPersonalAccessTokensPersonalAccessTokenRoute,
   getApiUsersUserSettingsRoute,
   getApiUsersUserSettingsSettingRoute,
+  patchApiUsersUserSettingsSettingRoute,
   getApiUsersUserSpaceInvitationsRoute,
   getApiUsersUserStatsRoute,
   getApiUsersUserUsageRoute,
   getApiUsersUserViewsRoute,
-  getApiUsersUserViewsViewRoute,
-  getApiUsersUserWebhooksRoute,
-  getApiUsersUserWebhooksWebhookGetSigningSecretRoute,
-  patchApiAttachmentsAttachmentRoute,
-  patchApiIdentityProvidersIdentityProviderRoute,
-  patchApiInstanceInstanceStarRoute,
-  patchApiMemosMemoAttachmentsRoute,
-  patchApiMemosMemoRelationsRoute,
-  patchApiMemosMemoRoute,
-  patchApiSpacesSpaceMembersMemberRoute,
-  patchApiSpacesSpaceRoute,
-  patchApiUsersUserNotificationsNotificationRoute,
-  patchApiUsersUserRoute,
-  patchApiUsersUserSettingsSettingRoute,
-  patchApiUsersUserViewsViewRoute,
-  patchApiUsersUserWebhooksWebhookRoute,
-  postApiAiTranscribeRoute,
-  postApiAttachmentsBatchDeleteRoute,
-  postApiAttachmentsRoute,
-  postApiAttachmentsUploadRoute,
-  postApiAuthRefreshRoute,
-  postApiAuthSigninRoute,
-  postApiAuthSignoutRoute,
-  postApiIdentityProvidersRoute,
-  postApiInstanceSettingsBatchGetRoute,
-  postApiInstanceSettingsNotificationTestEmailRoute,
-  postApiMemosDashLinkMetadataBatchGetRoute,
-  postApiMemosMemoReactionsRoute,
-  postApiMemosMemoSharesRoute,
-  postApiMemosRoute,
-  postApiSpacesRoute,
-  postApiSpacesSpaceInvitationsInvitationAcceptRoute,
-  postApiSpacesSpaceInvitationsInvitationDeclineRoute,
-  postApiSpacesSpaceInvitationsRoute,
-  postApiUsersBatchGetRoute,
-  postApiUsersRoute,
-  postApiUsersUserImportMemosRoute,
-  postApiUsersUserLinkedIdentitiesRoute,
-  postApiUsersUserPersonalAccessTokensRoute,
-  postApiUsersUserViewsReorderRoute,
   postApiUsersUserViewsRoute,
+  getApiUsersUserViewsViewRoute,
+  deleteApiUsersUserViewsViewRoute,
+  patchApiUsersUserViewsViewRoute,
+  postApiUsersUserViewsReorderRoute,
+  getApiUsersUserWebhooksRoute,
   postApiUsersUserWebhooksRoute,
+  deleteApiUsersUserWebhooksWebhookRoute,
+  patchApiUsersUserWebhooksWebhookRoute,
+  getApiUsersUserWebhooksWebhookGetSigningSecretRoute,
+  getApiUsersUserGetStatsRoute,
+  postApiUsersUserImportMemosRoute,
+  postApiUsersBatchGetRoute,
 } from '../routes'
+
+export const getApiAiEmbeddingIndexStatusRouteHandler: RouteHandler<
+  typeof getApiAiEmbeddingIndexStatusRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getApiAiProviderTypesRouteHandler: RouteHandler<
+  typeof getApiAiProviderTypesRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getApiAiProvidersProviderIdModelsRouteHandler: RouteHandler<
+  typeof getApiAiProvidersProviderIdModelsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const postApiAiSuggestTagsRouteHandler: RouteHandler<
+  typeof postApiAiSuggestTagsRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
 
 export const postApiAiTranscribeRouteHandler: RouteHandler<
   typeof postApiAiTranscribeRoute
@@ -328,6 +357,12 @@ export const postApiMemosMemoSharesRouteHandler: RouteHandler<
 
 export const deleteApiMemosMemoSharesShareRouteHandler: RouteHandler<
   typeof deleteApiMemosMemoSharesShareRoute
+> = async (c) => {
+  throw new Error('Not implemented')
+}
+
+export const getApiMemosSemanticSearchRouteHandler: RouteHandler<
+  typeof getApiMemosSemanticSearchRoute
 > = async (c) => {
   throw new Error('Not implemented')
 }

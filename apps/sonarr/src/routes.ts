@@ -1028,6 +1028,7 @@ type ReleaseResourceType = {
   tvdbId?: number
   tvRageId?: number
   imdbId?: string | null
+  tmdbId?: number
   rejections?: string[] | null
   publishDate?: string
   commentUrl?: string | null
@@ -2173,6 +2174,7 @@ const ReleaseResourceSchema: z.ZodType<ReleaseResourceType> = z
     tvdbId: z.int32().exactOptional(),
     tvRageId: z.int32().exactOptional(),
     imdbId: z.string().nullable().exactOptional(),
+    tmdbId: z.int32().exactOptional(),
     rejections: z.array(z.string()).nullable().exactOptional(),
     publishDate: z.iso.datetime({ offset: true }).exactOptional(),
     commentUrl: z.string().nullable().exactOptional(),
@@ -2568,6 +2570,33 @@ export const getLogoutRoute = createRoute({
   path: '/logout',
   tags: ['Authentication'],
   responses: { 302: { description: 'Found' } },
+})
+
+export const postLogoutBackchannelRoute = createRoute({
+  method: 'post',
+  path: '/logout/backchannel',
+  tags: ['Authentication'],
+  request: {
+    body: {
+      content: {
+        'application/x-www-form-urlencoded': {
+          schema: z.object({ logout_token: z.string().exactOptional() }).openapi({ required: [] }),
+          encoding: { logout_token: {} },
+        },
+      },
+    },
+  },
+  responses: {
+    200: { description: 'OK' },
+    400: {
+      description: 'Bad Request',
+      content: {
+        'text/plain': { schema: ProblemDetailsSchema },
+        'application/json': { schema: ProblemDetailsSchema },
+        'text/json': { schema: ProblemDetailsSchema },
+      },
+    },
+  },
 })
 
 export const getApiV3AutotaggingRoute = createRoute({

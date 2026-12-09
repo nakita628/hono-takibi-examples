@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteProxyAnyPathRoute,
   getProxyAnyPathRoute,
-  patchProxyAnyPathRoute,
   postProxyAnyPathRoute,
   putProxyAnyPathRoute,
+  patchProxyAnyPathRoute,
+  deleteProxyAnyPathRoute,
 } from '../routes'
 
 export const getProxyAnyPathRouteHandler: RouteHandler<typeof getProxyAnyPathRoute> = async (c) => {

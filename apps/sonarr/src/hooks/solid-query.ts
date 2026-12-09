@@ -418,6 +418,63 @@ export function createLogout<
   }, queryClient)
 }
 
+export function getPostLogoutBackchannelMutationKey() {
+  return ['logout', '/logout/backchannel', 'POST'] as const
+}
+
+export function getPostLogoutBackchannelMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.logout.backchannel.$post>>>>
+    >,
+    TError,
+    InferRequestType<typeof client.logout.backchannel.$post>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostLogoutBackchannelMutationKey(),
+    async mutationFn(args: InferRequestType<typeof client.logout.backchannel.$post>) {
+      return parseResponse(client.logout.backchannel.$post(args, options))
+    },
+  })
+}
+
+export function createPostLogoutBackchannel<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: () => {
+    mutation?: Omit<
+      ReturnType<
+        CreateMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.logout.backchannel.$post>>>
+            >
+          >,
+          TError,
+          InferRequestType<typeof client.logout.backchannel.$post>,
+          TOnMutateResult
+        >
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createMutation(() => {
+    const { mutation, options: clientOptions } = options?.() ?? {}
+    const mutationDefaults = getPostLogoutBackchannelMutationOptions<TError, TOnMutateResult>(
+      clientOptions,
+    )
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  }, queryClient)
+}
+
 export function getApiV3AutotaggingQueryKey() {
   return ['api', '/api/v3/autotagging'] as const
 }
@@ -14259,7 +14316,7 @@ export function getQueryOptions<
   })
 }
 
-export function create<
+export function createGet<
   TData = Awaited<ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.index.$get>>>>>,
   TError = DefaultError,
 >(

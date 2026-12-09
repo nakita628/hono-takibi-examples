@@ -2985,6 +2985,20 @@ export async function getV1Version(options?: ClientRequestOptions) {
   return await parseResponse(client.v1.version.$get(undefined, options))
 }
 
+export async function getV1DocsSearch(
+  args: InferRequestType<typeof client.v1.docs.search.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.docs.search.$get(args, options))
+}
+
+export async function getV1DocsPage(
+  args: InferRequestType<typeof client.v1.docs.page.$get>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v1.docs.page.$get(args, options))
+}
+
 export async function getV1Confirmations(
   args: InferRequestType<typeof client.v1.confirmations.$get>,
   options?: ClientRequestOptions,
@@ -3420,6 +3434,56 @@ export async function postV2Dashboards(
   options?: ClientRequestOptions,
 ) {
   return await parseResponse(client.v2.dashboards.$post(args, options))
+}
+
+export async function getV2DashboardsIdDraft(
+  args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$get']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.dashboards[':id'].draft.$get(args, options))
+}
+
+export async function putV2DashboardsIdDraft(
+  args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['$put']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.dashboards[':id'].draft.$put(args, options))
+}
+
+export async function postV2DashboardsIdDraftBlocks(
+  args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['blocks']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.dashboards[':id'].draft.blocks.$post(args, options))
+}
+
+export async function putV2DashboardsIdDraftBlocksBlockId(
+  args: InferRequestType<
+    (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$put']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.dashboards[':id'].draft.blocks[':blockId'].$put(args, options),
+  )
+}
+
+export async function deleteV2DashboardsIdDraftBlocksBlockId(
+  args: InferRequestType<
+    (typeof client.v2.dashboards)[':id']['draft']['blocks'][':blockId']['$delete']
+  >,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(
+    client.v2.dashboards[':id'].draft.blocks[':blockId'].$delete(args, options),
+  )
+}
+
+export async function postV2DashboardsIdDraftPublish(
+  args: InferRequestType<(typeof client.v2.dashboards)[':id']['draft']['publish']['$post']>,
+  options?: ClientRequestOptions,
+) {
+  return await parseResponse(client.v2.dashboards[':id'].draft.publish.$post(args, options))
 }
 
 export async function getV1DashboardsByExperimentExperimentId(

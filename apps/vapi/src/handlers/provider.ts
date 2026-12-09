@@ -1,10 +1,10 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteProviderProviderResourceNameIdRoute,
-  getProviderProviderResourceNameIdRoute,
-  getProviderProviderResourceNameRoute,
-  patchProviderProviderResourceNameIdRoute,
   postProviderProviderResourceNameRoute,
+  getProviderProviderResourceNameRoute,
+  getProviderProviderResourceNameIdRoute,
+  deleteProviderProviderResourceNameIdRoute,
+  patchProviderProviderResourceNameIdRoute,
 } from '../routes'
 
 export const postProviderProviderResourceNameRouteHandler: RouteHandler<

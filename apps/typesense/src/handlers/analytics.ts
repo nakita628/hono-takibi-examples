@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteAnalyticsRulesRuleNameRoute,
-  getAnalyticsEventsRoute,
-  getAnalyticsRulesRoute,
-  getAnalyticsRulesRuleNameRoute,
-  getAnalyticsStatusRoute,
   postAnalyticsEventsRoute,
+  getAnalyticsEventsRoute,
   postAnalyticsFlushRoute,
+  getAnalyticsStatusRoute,
   postAnalyticsRulesRoute,
+  getAnalyticsRulesRoute,
   putAnalyticsRulesRuleNameRoute,
+  getAnalyticsRulesRuleNameRoute,
+  deleteAnalyticsRulesRuleNameRoute,
 } from '../routes'
 
 export const postAnalyticsEventsRouteHandler: RouteHandler<

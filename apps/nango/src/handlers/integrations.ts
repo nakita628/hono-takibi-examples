@@ -1,15 +1,15 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteIntegrationsUniqueKeyFunctionsNameRoute,
-  deleteIntegrationsUniqueKeyRoute,
   getIntegrationsRoute,
-  getIntegrationsUniqueKeyFunctionsNameCodeRoute,
-  getIntegrationsUniqueKeyFunctionsNameRoute,
-  getIntegrationsUniqueKeyFunctionsRoute,
+  postIntegrationsRoute,
+  postIntegrationsQuickstartRoute,
   getIntegrationsUniqueKeyRoute,
   patchIntegrationsUniqueKeyRoute,
-  postIntegrationsQuickstartRoute,
-  postIntegrationsRoute,
+  deleteIntegrationsUniqueKeyRoute,
+  getIntegrationsUniqueKeyFunctionsRoute,
+  getIntegrationsUniqueKeyFunctionsNameRoute,
+  deleteIntegrationsUniqueKeyFunctionsNameRoute,
+  getIntegrationsUniqueKeyFunctionsNameCodeRoute,
 } from '../routes'
 
 export const getIntegrationsRouteHandler: RouteHandler<typeof getIntegrationsRoute> = async (c) => {

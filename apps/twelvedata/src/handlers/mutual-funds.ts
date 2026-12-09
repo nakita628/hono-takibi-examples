@@ -3,12 +3,12 @@ import type {
   getMutualFundsFamilyRoute,
   getMutualFundsListRoute,
   getMutualFundsTypeRoute,
+  getMutualFundsWorldRoute,
   getMutualFundsWorldCompositionRoute,
   getMutualFundsWorldPerformanceRoute,
   getMutualFundsWorldPurchaseInfoRoute,
   getMutualFundsWorldRatingsRoute,
   getMutualFundsWorldRiskRoute,
-  getMutualFundsWorldRoute,
   getMutualFundsWorldSummaryRoute,
   getMutualFundsWorldSustainabilityRoute,
 } from '../routes'

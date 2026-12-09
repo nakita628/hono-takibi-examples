@@ -1,18 +1,18 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteReportingBoardIdRoute,
-  deleteReportingInsightIdRoute,
-  getReportingBoardDefaultMetricsOverviewRoute,
-  getReportingBoardIdRoute,
-  getReportingBoardRoute,
-  getReportingInsightIdRoute,
+  postReportingInsightRoute,
   getReportingInsightRoute,
-  patchReportingBoardIdRoute,
   patchReportingInsightIdRoute,
-  postReportingBoardRoute,
+  getReportingInsightIdRoute,
+  deleteReportingInsightIdRoute,
   postReportingInsightIdRunRoute,
   postReportingInsightPreviewRoute,
-  postReportingInsightRoute,
+  postReportingBoardRoute,
+  getReportingBoardRoute,
+  getReportingBoardDefaultMetricsOverviewRoute,
+  patchReportingBoardIdRoute,
+  getReportingBoardIdRoute,
+  deleteReportingBoardIdRoute,
 } from '../routes'
 
 export const postReportingInsightRouteHandler: RouteHandler<

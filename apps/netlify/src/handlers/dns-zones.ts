@@ -1,14 +1,14 @@
 import type { RouteHandler } from '@hono/zod-openapi'
 import type {
-  deleteDnsZonesZoneIdDnsRecordsDnsRecordIdRoute,
-  deleteDnsZonesZoneIdRoute,
-  getDnsZonesRoute,
-  getDnsZonesZoneIdDnsRecordsDnsRecordIdRoute,
-  getDnsZonesZoneIdDnsRecordsRoute,
-  getDnsZonesZoneIdRoute,
   postDnsZonesRoute,
-  postDnsZonesZoneIdDnsRecordsRoute,
+  getDnsZonesRoute,
+  getDnsZonesZoneIdRoute,
+  deleteDnsZonesZoneIdRoute,
   putDnsZonesZoneIdTransferRoute,
+  getDnsZonesZoneIdDnsRecordsRoute,
+  postDnsZonesZoneIdDnsRecordsRoute,
+  getDnsZonesZoneIdDnsRecordsDnsRecordIdRoute,
+  deleteDnsZonesZoneIdDnsRecordsDnsRecordIdRoute,
 } from '../routes'
 
 export const postDnsZonesRouteHandler: RouteHandler<typeof postDnsZonesRoute> = async (c) => {

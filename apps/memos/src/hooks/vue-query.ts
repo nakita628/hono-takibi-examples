@@ -16,6 +16,330 @@ export function getApiKey() {
   return ['api'] as const
 }
 
+export function getApiAiEmbeddingIndexStatusQueryKey() {
+  return ['api', '/api/ai/embeddingIndexStatus'] as const
+}
+
+export function getApiAiEmbeddingIndexStatusQueryOptions(options?: ClientRequestOptions) {
+  return {
+    queryKey: getApiAiEmbeddingIndexStatusQueryKey(),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.ai.embeddingIndexStatus.$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiAiEmbeddingIndexStatus<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.embeddingIndexStatus.$get>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client.api.ai.embeddingIndexStatus.$get>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<typeof client.api.ai.embeddingIndexStatus.$get>>
+              >
+            >
+          >,
+          ReturnType<typeof getApiAiEmbeddingIndexStatusQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.embeddingIndexStatus.$get>>>
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAiEmbeddingIndexStatusQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: getApiAiEmbeddingIndexStatusQueryKey(),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.ai.embeddingIndexStatus.$get(undefined, {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiAiProviderTypesQueryKey() {
+  return ['api', '/api/ai/providerTypes'] as const
+}
+
+export function getApiAiProviderTypesQueryOptions(options?: ClientRequestOptions) {
+  return {
+    queryKey: getApiAiProviderTypesQueryKey(),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.ai.providerTypes.$get(undefined, {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiAiProviderTypes<
+  TData = Awaited<
+    ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.providerTypes.$get>>>>
+  >,
+  TError = DefaultError,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.providerTypes.$get>>>
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.providerTypes.$get>>>
+            >
+          >,
+          ReturnType<typeof getApiAiProviderTypesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<typeof parseResponse<Awaited<ReturnType<typeof client.api.ai.providerTypes.$get>>>>
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAiProviderTypesQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: getApiAiProviderTypesQueryKey(),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.ai.providerTypes.$get(undefined, {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getApiAiProvidersProviderIdModelsQueryKey(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>
+  >,
+) {
+  return ['api', '/api/ai/providers/:providerId/models', toValue(args)] as const
+}
+
+export function getApiAiProvidersProviderIdModelsQueryOptions(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>
+  >,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getApiAiProvidersProviderIdModelsQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api.ai.providers[':providerId'].models.$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiAiProvidersProviderIdModels<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<
+        Awaited<ReturnType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>>
+      >
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<
+    InferRequestType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>
+                >
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<
+                  ReturnType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>
+                >
+              >
+            >
+          >,
+          ReturnType<typeof getApiAiProvidersProviderIdModelsQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api.ai.providers)[':providerId']['models']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiAiProvidersProviderIdModelsQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiAiProvidersProviderIdModelsQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api.ai.providers[':providerId'].models.$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostApiAiSuggestTagsMutationKey() {
+  return ['api', '/api/ai:suggestTags', 'POST'] as const
+}
+
+export function getPostApiAiSuggestTagsMutationOptions<
+  TError = DefaultError,
+  TOnMutateResult = unknown,
+>(options?: ClientRequestOptions) {
+  return mutationOptions<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<Awaited<ReturnType<(typeof client.api)['ai:suggestTags']['$post']>>>
+      >
+    >,
+    TError,
+    InferRequestType<(typeof client.api)['ai:suggestTags']['$post']>,
+    TOnMutateResult
+  >({
+    mutationKey: getPostApiAiSuggestTagsMutationKey(),
+    async mutationFn(args: InferRequestType<(typeof client.api)['ai:suggestTags']['$post']>) {
+      return parseResponse(client.api['ai:suggestTags'].$post(args, options))
+    },
+  })
+}
+
+export function usePostApiAiSuggestTags<TError = DefaultError, TOnMutateResult = unknown>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.api)['ai:suggestTags']['$post']>>
+              >
+            >
+          >,
+          TError,
+          InferRequestType<(typeof client.api)['ai:suggestTags']['$post']>,
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation: mutationOptions, options: clientOptions } = options ?? {}
+  const mutationDefaults = getPostApiAiSuggestTagsMutationOptions<TError, TOnMutateResult>(
+    clientOptions,
+  )
+  return useMutation(
+    {
+      ...mutationOptions,
+      ...mutationDefaults,
+      mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getPostApiAiTranscribeMutationKey() {
   return ['api', '/api/ai:transcribe', 'POST'] as const
 }
@@ -3082,6 +3406,97 @@ export function useDeleteApiMemosMemoSharesShare<TError = DefaultError, TOnMutat
       ...mutationOptions,
       ...mutationDefaults,
       mutationKey: mutationOptions?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiMemosSemanticSearchQueryKey(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.api)['memos:semanticSearch']['$get']>>,
+) {
+  return ['api', '/api/memos:semanticSearch', toValue(args)] as const
+}
+
+export function getApiMemosSemanticSearchQueryOptions(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.api)['memos:semanticSearch']['$get']>>,
+  options?: ClientRequestOptions,
+) {
+  return {
+    queryKey: computed(() => getApiMemosSemanticSearchQueryKey(args)),
+    queryFn({ signal }: QueryFunctionContext) {
+      return parseResponse(
+        client.api['memos:semanticSearch'].$get(toValue(args), {
+          ...options,
+          init: { ...options?.init, signal },
+        }),
+      )
+    },
+  }
+}
+
+export function useApiMemosSemanticSearch<
+  TData = Awaited<
+    ReturnType<
+      typeof parseResponse<Awaited<ReturnType<(typeof client.api)['memos:semanticSearch']['$get']>>>
+    >
+  >,
+  TError = DefaultError,
+>(
+  args: MaybeRefOrGetter<InferRequestType<(typeof client.api)['memos:semanticSearch']['$get']>>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.api)['memos:semanticSearch']['$get']>>
+              >
+            >
+          >,
+          TError,
+          TData,
+          Awaited<
+            ReturnType<
+              typeof parseResponse<
+                Awaited<ReturnType<(typeof client.api)['memos:semanticSearch']['$get']>>
+              >
+            >
+          >,
+          ReturnType<typeof getApiMemosSemanticSearchQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: ClientRequestOptions
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery<
+    Awaited<
+      ReturnType<
+        typeof parseResponse<
+          Awaited<ReturnType<(typeof client.api)['memos:semanticSearch']['$get']>>
+        >
+      >
+    >,
+    TError,
+    TData,
+    ReturnType<typeof getApiMemosSemanticSearchQueryKey>
+  >(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getApiMemosSemanticSearchQueryKey(args)),
+      queryFn({ signal }) {
+        return parseResponse(
+          client.api['memos:semanticSearch'].$get(toValue(args), {
+            ...clientOptions,
+            init: { ...clientOptions?.init, signal },
+          }),
+        )
+      },
     },
     queryClient,
   )
